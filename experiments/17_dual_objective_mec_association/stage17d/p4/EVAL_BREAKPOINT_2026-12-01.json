@@ -1,0 +1,197 @@
+{
+  "created": "2026-12-01T14:22:55+08:00",
+  "reason": "User decision: reward convergence curves for DQN/DDPG/TD3/SAC are not converged; defer their 2,498-task closed-loop evaluations. Keep PPO training only.",
+  "policy": "No closed-loop evaluation for DQN/DDPG/TD3/SAC while EVAL_DEFERRED.json exists. PPO training continues. Remove EVAL_DEFERRED.json to resume.",
+  "ppo": {
+    "pid": 1259722,
+    "status": "RUNNING",
+    "episode": 1869,
+    "history": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/ppo/history.jsonl"
+  },
+  "aborted": {
+    "algorithm": "dqn",
+    "shard": "shard_b",
+    "started": "2026-12-01T14:07:52+08:00",
+    "stopped": "2026-12-01T14:22:55+08:00",
+    "note": "evaluate_p4_val_seen.py writes journal/CSV/summary only at shard completion; mid-shard progress is not resumable and was discarded."
+  },
+  "completed": {
+    "dqn_shard_a": {
+      "n": 1249,
+      "sr": 0.5852682145716573,
+      "osr": 0.6068855084067254,
+      "spl": 0.5332155504655962,
+      "ne_m": 72.02950917278336,
+      "d_sum_ms": 10104.264884025815,
+      "mean_steps": 55.46677341873499,
+      "stop_rate": 0.6645316253002402,
+      "stop_precision": 0.880722891566265,
+      "summary_path": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/evaluation/dqn_shard_a/summary.json",
+      "journal_path": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/evaluation/dqn_shard_a/journal.jsonl",
+      "journal_sha256": "4b495556e9acdf136e7706fa9ec3c1043417f1b64dfff12484bb6ed93027d98b",
+      "summary_sha256": "3c23906aa22df465d9245a97ccabf3cfd89ec12b6ccd19d2c3210fd9e1901ff0"
+    }
+  },
+  "pending": [
+    "dqn_shard_b + merge",
+    "ddpg shard_a+b + merge",
+    "td3 shard_a+b + merge",
+    "sac shard_a+b + merge"
+  ],
+  "checkpoints": {
+    "dqn": {
+      "best.pt": {
+        "path": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/dqn/best.pt",
+        "bytes": 1664157,
+        "sha256": "b3732dcd20bb4e17db58c00c1f8726f6fbd68125c6d55cdd3b78146d00a5be38"
+      },
+      "last.pt": {
+        "path": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/dqn/last.pt",
+        "bytes": 1651229,
+        "sha256": "ae7211c073793272b58ff564601203d8ddf8240ed305afc2430a7ee683843714"
+      },
+      "training_finished": {
+        "algorithm": "dqn",
+        "episode": 4000,
+        "best_dev_score": 0.5911700275254421,
+        "best_episode": 3000,
+        "best_pt": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/dqn/best.pt",
+        "last_pt": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/dqn/last.pt",
+        "best_sha256": "b3732dcd20bb4e17db58c00c1f8726f6fbd68125c6d55cdd3b78146d00a5be38",
+        "finished": "2026-12-01T11:13:04+08:00"
+      },
+      "progress": {
+        "episode": 4000,
+        "updated": "2026-12-01T11:13:04+08:00",
+        "train_sr_ma100": 0.61,
+        "reward_ma100": 0.5367344825743776,
+        "d_sum_ma100": 11722.482788099576,
+        "energy_ma100": 17898.438016879674,
+        "ep_s": 0.3721713110155235,
+        "eta_min": 0.0,
+        "dev_sr": 0.5666666666666667,
+        "dev_d_sum_ms": 12305.809501951608,
+        "best_dev_score": 0.5911700275254421,
+        "best_episode": 3000
+      }
+    },
+    "ddpg": {
+      "best.pt": {
+        "path": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/ddpg/best.pt",
+        "bytes": 3293457,
+        "sha256": "9b3db3d7f8c1cc9ac9675357ee4fb0360578987db6fb6deb219a56dc576dabe1"
+      },
+      "last.pt": {
+        "path": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/ddpg/last.pt",
+        "bytes": 3280145,
+        "sha256": "854664c946e27758c5c98e0df61dac5ec2c76b1f37c1993b48c398c9f6ea4f0d"
+      },
+      "training_finished": {
+        "algorithm": "ddpg",
+        "episode": 4000,
+        "best_dev_score": 0.6067266688937434,
+        "best_episode": 300,
+        "best_pt": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/ddpg/best.pt",
+        "last_pt": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/ddpg/last.pt",
+        "best_sha256": "9b3db3d7f8c1cc9ac9675357ee4fb0360578987db6fb6deb219a56dc576dabe1",
+        "finished": "2026-12-01T11:13:04+08:00"
+      },
+      "progress": {
+        "episode": 4000,
+        "updated": "2026-12-01T11:13:04+08:00",
+        "train_sr_ma100": 0.63,
+        "reward_ma100": 0.5535693230187054,
+        "d_sum_ma100": 12228.908317007123,
+        "energy_ma100": 18947.99263317489,
+        "ep_s": 0.37238023952095706,
+        "eta_min": 0.0,
+        "dev_sr": 0.6833333333333333,
+        "dev_d_sum_ms": 12257.066310334389,
+        "best_dev_score": 0.6067266688937434,
+        "best_episode": 300
+      }
+    },
+    "td3": {
+      "best.pt": {
+        "path": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/td3/best.pt",
+        "bytes": 4917725,
+        "sha256": "eac00b342c1d58930b5244b075325120a33b499ba9a367f500f26e29ce5ebdd3"
+      },
+      "last.pt": {
+        "path": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/td3/last.pt",
+        "bytes": 4905821,
+        "sha256": "e4fde3ab25d91ad83fc94d04b9201863183ec4d29db01a9ca575fa99cc3e4c49"
+      },
+      "training_finished": {
+        "algorithm": "td3",
+        "episode": 4000,
+        "best_dev_score": 0.5568026078321214,
+        "best_episode": 2700,
+        "best_pt": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/td3/best.pt",
+        "last_pt": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/td3/last.pt",
+        "best_sha256": "eac00b342c1d58930b5244b075325120a33b499ba9a367f500f26e29ce5ebdd3",
+        "finished": "2026-12-01T12:23:25+08:00"
+      },
+      "progress": {
+        "episode": 4000,
+        "updated": "2026-12-01T13:26:45+08:00",
+        "train_sr_ma100": 0.5,
+        "reward_ma100": 0.4292781998640925,
+        "d_sum_ma100": 11315.488021745205,
+        "energy_ma100": 18259.279500488206,
+        "ep_s": 0.3525868178596742,
+        "eta_min": 0.0,
+        "dev_sr": 0.5166666666666667,
+        "dev_d_sum_ms": 10767.256422731043,
+        "best_dev_score": 0.5568026078321214,
+        "best_episode": 2700
+      }
+    },
+    "sac": {
+      "best.pt": {
+        "path": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/sac/best.pt",
+        "bytes": 4512629,
+        "sha256": "242fd77106843fa50ca504d35445e68f353b59d76449027ef4092808be6f7457"
+      },
+      "last.pt": {
+        "path": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/sac/last.pt",
+        "bytes": 4499253,
+        "sha256": "84fcfb1f958e489e6c23e4e378cb707cef6fb64ea7a0b19d9c14145237d4dfb0"
+      },
+      "training_finished": {
+        "algorithm": "sac",
+        "episode": 4000,
+        "best_dev_score": 0.5762585634707931,
+        "best_episode": 3400,
+        "best_pt": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/sac/best.pt",
+        "last_pt": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/sac/last.pt",
+        "best_sha256": "242fd77106843fa50ca504d35445e68f353b59d76449027ef4092808be6f7457",
+        "finished": "2026-12-01T13:26:46+08:00"
+      },
+      "progress": {
+        "episode": 4000,
+        "updated": "2026-12-01T13:26:46+08:00",
+        "train_sr_ma100": 0.5,
+        "reward_ma100": 0.4163328540924578,
+        "d_sum_ma100": 13386.743345206745,
+        "energy_ma100": 20956.947148791714,
+        "ep_s": 0.23414519355218222,
+        "eta_min": 0.0,
+        "dev_sr": 0.55,
+        "dev_d_sum_ms": 12447.13738741749,
+        "best_dev_score": 0.5762585634707931,
+        "best_episode": 3400
+      }
+    }
+  },
+  "task_files": [
+    "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/configs/val_seen_ids_a.txt",
+    "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/configs/val_seen_ids_b.txt"
+  ],
+  "eval_scripts": {
+    "evaluate": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/evaluate_p4_val_seen.py",
+    "merge": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/merge_p4_eval.py"
+  },
+  "resume_note": "See resume_deferred_evals.sh and EVAL_BREAKPOINT_2026-12-01.md. Do not delete best.pt/last.pt.",
+  "archive_dir": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/stage17d/p4/evaluation_deferred_2026-12-01"
+}

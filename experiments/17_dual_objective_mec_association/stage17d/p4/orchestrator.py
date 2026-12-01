@@ -39,6 +39,7 @@ MANIFEST = (REPO / "experiments/06_closed_loop_success_rate"
             "/results/seed42/manifest.json")
 POOL_CFG = ROOT17 / "configs/expert_pool_p4.json"
 STATE = P4 / "state.json"
+EVAL_DEFERRED = P4 / "EVAL_DEFERRED.json"
 LOCK = P4 / "orchestrator.lock"
 LOG = P4 / "orchestrator.log"
 PY = sys.executable
@@ -652,6 +653,8 @@ def _merge_cmd(algo):
 
 def conc_tick():
     """One eval shard at a time while PPO trains (PPO ~13.7 GB + eval ~9.5 GB)."""
+    if EVAL_DEFERRED.exists():
+        return
     p = CONC.get("proc")
     if p is not None:
         if p.poll() is None:
@@ -712,6 +715,9 @@ def eval_all_parallel(max_shards=2):
     """After all training: run up to two eval shards concurrently, possibly
     from different algorithms (each shard ~9.5 GB; 2 x 9.5 GB fits, 4 does not).
     Merges run alongside as they become ready."""
+    if EVAL_DEFERRED.exists():
+        log("eval_all_parallel: EVAL_DEFERRED marker present; skip")
+        return
     shard_procs = {}   # (algo, shard_idx) -> Popen
     merge_procs = {}   # algo -> Popen
     done = {}          # algo -> set(shard_idx)
@@ -935,6 +941,12 @@ def main():
         # PPO takes TD3's slot as soon as TD3 finishes; after SAC ends PPO
         # runs solo and evaluates finished algorithms one shard at a time.
         train_td3_sac_ppo()
+        if EVAL_DEFERRED.exists():
+            state(phase="PPO_TRAINING_FINISHED_EVAL_DEFERRED",
+                  training="FINISHED", eval="DEFERRED")
+            log("EVAL_DEFERRED marker present; stop after PPO training "
+                "(no closed-loop evaluation)")
+            return 0
         state(phase="P4_EVALUATION", training="FINISHED")
         eval_all_parallel()
         state(phase="P4_BASELINE_EVALUATION")
