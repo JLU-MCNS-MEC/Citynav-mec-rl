@@ -32,6 +32,11 @@ def main():
     ap.add_argument("--root", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--algos", default="dqn,ddpg,td3,sac,ppo")
+    ap.add_argument("--ref-sr", type=float, default=0.6167,
+                    help="Max-Quality reference SR (P4: re-evaluated baseline)")
+    ap.add_argument("--ref-ccsl", type=float, default=9482.0,
+                    help="Max-Quality reference CCSL ms (P4: re-evaluated)")
+    ap.add_argument("--ref-label", default="Max-Quality")
     args = ap.parse_args()
     root, out = Path(args.root), Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -54,7 +59,7 @@ def main():
     for a in algos:
         if d[a] is not None:
             ax.plot(d[a].episode, d[a].sr, marker="o", ms=3, label=a, color=C[a])
-    ax.axhline(0.6167, ls="--", color="gray", label="Max-Quality")
+    ax.axhline(args.ref_sr, ls="--", color="gray", label=args.ref_label)
     ax.set_xlabel("episode"); ax.set_ylabel("Dev SR"); ax.grid(alpha=0.3)
     ax.legend(frameon=False, ncol=3)
     fig.tight_layout(); fig.savefig(out / "dev_sr.png"); plt.close(fig)
@@ -63,7 +68,7 @@ def main():
     for a in algos:
         if d[a] is not None:
             ax.plot(d[a].episode, d[a].d_sum_ms, marker="o", ms=3, label=a, color=C[a])
-    ax.axhline(9482.0, ls="--", color="gray", label="Max-Quality")
+    ax.axhline(args.ref_ccsl, ls="--", color="gray", label=args.ref_label)
     ax.set_xlabel("episode"); ax.set_ylabel("Dev D_sum (ms)"); ax.grid(alpha=0.3)
     ax.legend(frameon=False, ncol=3)
     fig.tight_layout(); fig.savefig(out / "dev_d_sum.png"); plt.close(fig)

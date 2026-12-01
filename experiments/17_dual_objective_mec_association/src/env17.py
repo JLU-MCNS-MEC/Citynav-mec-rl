@@ -35,10 +35,10 @@ for p in [HERE, REPO / "experiments/16_cumulative_e2e_association/p1",
     sys.path.insert(0, str(p))
 
 from env16 import (AGREE_M, BEL, CAL, EMPTY_BELIEF, EMPTY_MATCH,  # noqa: E402
-                   FORWARD_M, STOP_RADIUS, TAU, TURN_RAD, EpisodeEnv16,
-                   belief_features, history_inputs, landmark_inputs,
-                   matching, pool_history_from_current, segment_status,
-                   subpixel_match)
+                   FORWARD_M, MODEL_GFLOPS_MEASURED, STOP_RADIUS, TAU,
+                   TURN_RAD, EpisodeEnv16, NodeModel, belief_features,
+                   history_inputs, landmark_inputs, matching,
+                   pool_history_from_current, segment_status, subpixel_match)
 from compute17 import uav_compute_ms                    # noqa: E402
 from config17 import Stage17Config                      # noqa: E402
 from energy17 import e_coll_j, e_motion_j, step_energy_j  # noqa: E402
@@ -50,11 +50,14 @@ NORMALIZED_MODELS = {"ts", "tm", "large"}
 
 class EpisodeEnv17(EpisodeEnv16):
     def __init__(self, by_map, device, models, norm, cfg: Stage17Config,
-                 flops_map=None, **kw):
+                 flops_map=None, state_e2e_from_pool=False, **kw):
         kw.setdefault("record_steps", True)
         super().__init__(by_map, device, models, norm, reward_variant="A", **kw)
         self.cfg = cfg
         self.flops_map = dict(flops_map) if flops_map else None
+        # P4: keep the 74-dim base state on the same FLOPs map as the
+        # candidate latency/energy.  False preserves V1/P3 behaviour.
+        self.state_e2e_from_pool = bool(state_e2e_from_pool)
         self.payload = calculate_uplink_payload_bits(cfg)
         self.uav_compute = uav_compute_ms(cfg)
 
@@ -78,6 +81,24 @@ class EpisodeEnv17(EpisodeEnv16):
         self.service_attempt_count = 0
         self.completed_inference_count = 0
         self.executed_navigation_action_count = 0
+
+    # ------------------------------------------------------------------
+    def metrics(self):
+        """NodeModel with inf/e2e taken from the active pool's FLOPs map.
+
+        For V1 (flops_map == MODEL_GFLOPS_MEASURED) this is bit-identical to
+        the parent; for V2/P4 it keeps the 74-dim base state, the candidate
+        table and the energy model on one FLOPs map.
+        """
+        out = []
+        flops = self.flops_map or MODEL_GFLOPS_MEASURED
+        for n in self.nodes:
+            m = NodeModel(n, self.pos, self.enc_ms)
+            m.inf_ms = float(flops[n["model_type"]]) / float(self.cfg.mec_tflops)
+            m.e2e_ms = self.enc_ms + m.comm_ms + m.inf_ms
+            m._pos = self.pos
+            out.append(m)
+        return out
 
     # ------------------------------------------------------------------
     def candidate_table(self) -> list[dict]:
@@ -387,7 +408,8 @@ class EpisodeEnv17(EpisodeEnv16):
         self.cumulative_coll_latency_ms += latency["d_coll_ms"]
         self.model_selection[node] += 1
         legacy = legacy_stage16_e2e_ms(rec["distance_m"], rec["model_type"])
-        self.episode_e2e.append(legacy)
+        self.episode_e2e.append(
+            float(latency["d_coll_ms"]) if self.state_e2e_from_pool else legacy)
 
         if self.done and self.failure:
             self.terminated_reason = self.failure

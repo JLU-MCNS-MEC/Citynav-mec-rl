@@ -1,0 +1,73 @@
+{
+  "probe_start": "2026-11-30T10:58:40+08:00",
+  "probe_end_sample": "2026-11-30T11:08:55+08:00",
+  "samples": 117,
+  "steady_window_samples": 87,
+  "large": {
+    "sec_per_update": 0.92,
+    "updates_per_s": 1.0869565217391304,
+    "epoch_est_min": 150.328,
+    "baseline_sec_per_update": 0.8712,
+    "baseline_epoch_min": 142.36,
+    "slowdown_pct": 5.60146923783289,
+    "mem_mib_max": 25848.0,
+    "update_points": [
+      {
+        "epoch": 15,
+        "update": 3800,
+        "elapsed_s": 3281
+      },
+      {
+        "epoch": 15,
+        "update": 4000,
+        "elapsed_s": 3468
+      },
+      {
+        "epoch": 15,
+        "update": 4200,
+        "elapsed_s": 3649
+      }
+    ]
+  },
+  "small": {
+    "sec_per_update": 0.1575,
+    "updates_per_s": 6.349206349206349,
+    "mem_mib_max": 854.0,
+    "update_points": [
+      {
+        "epoch": 0,
+        "update": 1000,
+        "elapsed_s": 140
+      },
+      {
+        "epoch": 0,
+        "update": 2000,
+        "elapsed_s": 299
+      },
+      {
+        "epoch": 0,
+        "update": 3000,
+        "elapsed_s": 455
+      }
+    ]
+  },
+  "gpu": {
+    "mem_used_mib_max": 27369.0,
+    "mem_free_mib_min": 4733.0,
+    "util_pct_mean": 87.47008547008546,
+    "util_pct_min": 0.0,
+    "util_pct_max": 100.0,
+    "temp_c_mean": 62.30769230769231,
+    "power_w_mean": 426.6135042735043
+  },
+  "checks": {
+    "samples_ge_100": true,
+    "large_throughput_measured": true,
+    "large_slowdown_le_5pct": false,
+    "gpu_free_min_gt_512mib": true,
+    "no_oom_or_cuda_error": true,
+    "no_nan": true
+  },
+  "PASS": false,
+  "recommendation": "SWITCH TO SERIAL"
+}

@@ -1,0 +1,54 @@
+{
+  "gamma": 1.0,
+  "episodes": 4000,
+  "seed": 42,
+  "batch": 128,
+  "warmup": 2000,
+  "replay_cap": 50000,
+  "hidden": 256,
+  "lr_dqn": 0.0001,
+  "lr_actor": 0.0003,
+  "tau": 0.005,
+  "target_sync_steps": 200,
+  "ppo_epochs": 4,
+  "ppo_clip": 0.2,
+  "gae_lambda": 0.95,
+  "eval_every": 100,
+  "sac_eta": 0.5,
+  "policy_delay": 2,
+  "sac_critic_clip": 1.0,
+  "lambda_quality": 1.0,
+  "lambda_latency": 0.5,
+  "_pool": {
+    "version": "p4",
+    "sha256": {
+      "small": "b875e5a894308ff8143b9f28c154f7e00c95b0a72e5a95093855b9cb36e13c12",
+      "medium": "68f9250f795f7d8f7fda97ab61a97532e41a10abbef291340dc45957703bc2e6",
+      "ts": "9f9596164cbd8dc9e5128ac65846604d27e2c501af43b084c51ddf86ef22306b",
+      "tm": "abbfbfe89de6236f6ad5f831c13d409eb92e161763235fc4f264c973d68760d6",
+      "large": "6dce35bc03c81be45260ae35235c0127a4517827384f0fdd9d16169355311b51"
+    },
+    "checkpoints": {
+      "small": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/14_mec_expert_retraining/small_r3_original_architecture/checkpoints/Small-R3/best.pt",
+      "medium": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/14_mec_expert_retraining/checkpoints/Medium/best.pt",
+      "ts": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/14_mec_expert_retraining/stability_revision/runs/ts/seed42/checkpoints/best.pt",
+      "tm": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/14_mec_expert_retraining/tm_r3_lr_continuation/runs/tm/seed42/checkpoints/best.pt",
+      "large": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/14_mec_expert_retraining/large_r4_lr_continuation/runs/large/seed42/checkpoints/best.pt"
+    },
+    "flops": {
+      "small": 0.004473344,
+      "medium": 14.978528,
+      "ts": 39.671126,
+      "tm": 100.025418,
+      "large": 199.723981
+    },
+    "quality": {
+      "small": 0.6107223211721821,
+      "medium": 0.6025218695377346,
+      "ts": 0.6499584583066078,
+      "tm": 0.6407195110674299,
+      "large": 0.6304785806488449
+    },
+    "state_e2e_from_pool": true
+  }
+}

@@ -417,9 +417,13 @@ def main() -> int:
                     pass
         if hist:
             f1s = [h["dev"]["macro_f1"] for h in hist]
-            best_epoch = int(np.argmax(f1s))
-            best = max(best, float(f1s[best_epoch]))
-            n_best_epochs = len(f1s) - 1 - best_epoch
+            best_idx = int(np.argmax(f1s))
+            # hist is a list, so the best record's index is NOT its epoch
+            # number (continuation runs start at epoch > 0). Report the
+            # record's own epoch field and count patience by position.
+            best_epoch = int(hist[best_idx].get("epoch", best_idx))
+            best = max(best, float(f1s[best_idx]))
+            n_best_epochs = len(f1s) - 1 - best_idx
         resume_info = {"path": str(rp), "ckpt_epoch": int(ck["epoch"]),
                        "ckpt_global_step": global_step}
         print(f"[{name}] resumed from {rp} (epoch {ck['epoch']} -> "
@@ -449,6 +453,9 @@ def main() -> int:
         print(f"[{name}] schedule: cosine_cont {args.lr:.1e} -> "
               f"{args.lr_end:.1e} over {total} updates, offset "
               f"{args.sched_offset_steps}, no warmup", flush=True)
+        print(f"[{name}] resumed scheduler LR = "
+              f"{scheduler.get_last_lr()[0]:.10e} "
+              f"(offset {args.sched_offset_steps}/{total})", flush=True)
     config["resume"] = resume_info
     config["remaining_epochs"] = remaining_epochs
     (run_dir / "config.json").write_text(json.dumps(config, indent=2) + "\n")

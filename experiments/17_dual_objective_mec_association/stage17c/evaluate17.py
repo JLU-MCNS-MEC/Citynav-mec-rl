@@ -62,7 +62,7 @@ def greedy(net, kind, s, mask, device):
     return int(p[0].argmax())
 
 
-def baseline_choice(name, table, rng):
+def baseline_choice(name, table, rng, quality=None):
     feas = [r for r in table if r["feasible"]]
     if not feas:
         return None
@@ -71,9 +71,14 @@ def baseline_choice(name, table, rng):
     if name == "min_latency":
         return int(min(feas, key=lambda r: r["latency"]["d_coll_ms"])["node"])
     if name == "max_quality":
-        ts = [r for r in feas if r["model_type"] == "ts"]
-        pool = ts if ts else feas
-        return int(min(pool, key=lambda r: r["latency"]["d_coll_ms"])["node"])
+        if quality:
+            best_key = max({r["model_type"] for r in feas},
+                           key=lambda k: quality.get(k, -1.0))
+            cand = [r for r in feas if r["model_type"] == best_key]
+        else:                       # V1 fallback before the pool quality existed
+            ts = [r for r in feas if r["model_type"] == "ts"]
+            cand = ts if ts else feas
+        return int(min(cand, key=lambda r: r["latency"]["d_coll_ms"])["node"])
     raise ValueError(name)
 
 
@@ -118,7 +123,7 @@ def main():
     ap.add_argument("--split", choices=["dev"], default="dev")
     ap.add_argument("--n", type=int, default=60)
     ap.add_argument("--device", default="cuda")
-    ap.add_argument("--pool", choices=["v1", "v2"], default="v1")
+    ap.add_argument("--pool", choices=["v1", "v2", "p4"], default="v1")
     ap.add_argument("--out", default="")
     args = ap.parse_args()
 
@@ -128,7 +133,8 @@ def main():
     from pool17 import load_pool
     pool = load_pool(args.pool, args.device)
     env = EpisodeEnv17(build_deployment_by_map(), args.device, pool.models,
-                       load_norm(), cfg, flops_map=pool.flops)
+                       load_norm(), cfg, flops_map=pool.flops,
+                       state_e2e_from_pool=(args.pool == "p4"))
     res = {}
 
     if args.ckpt:
@@ -143,7 +149,8 @@ def main():
     for name in [b for b in args.baselines.split(",") if b]:
         rng = np.random.default_rng(42)
         rows = [run_episode(env, t,
-                            lambda e, n=name: baseline_choice(n, e.candidate_table(), rng))
+                            lambda e, n=name: baseline_choice(
+                                n, e.candidate_table(), rng, pool.quality))
                 for t in tasks]
         res[name] = {**summarize(rows), "per_task": rows}
 

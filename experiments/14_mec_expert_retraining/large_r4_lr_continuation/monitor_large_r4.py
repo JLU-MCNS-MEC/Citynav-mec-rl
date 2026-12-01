@@ -8,7 +8,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 HERE=Path(__file__).resolve().parent; EXP14=HERE.parent
-NEW=HERE/"runs/large/seed42/history.jsonl"
+_rd = HERE / "runs/large/seed42"
+NEW = _rd / "training_history.jsonl"
+if not NEW.exists():
+    NEW = _rd / "history.jsonl"
 HIST={"Large(orig)":EXP14/"stability_revision/runs/large/seed42/training_history.json",
       "TS":EXP14/"stability_revision/runs/ts/seed42/training_history.json",
       "TM-R3":EXP14/"tm_r3_lr_continuation/runs/tm/seed42/training_history.jsonl"}

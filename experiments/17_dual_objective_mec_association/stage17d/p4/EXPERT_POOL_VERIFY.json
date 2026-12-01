@@ -1,0 +1,85 @@
+{
+  "pool_version": "p4",
+  "checks": {
+    "version_p4": true,
+    "keys": true,
+    "flops_keys": true,
+    "sha_keys": true,
+    "deployment": true,
+    "normalization": true,
+    "flops_latency": true,
+    "logits_identical": true,
+    "shapes": true,
+    "params": true
+  },
+  "deployment": {
+    "maps": 24,
+    "per_model": {
+      "small": 2,
+      "medium": 2,
+      "ts": 2,
+      "tm": 2,
+      "large": 2
+    }
+  },
+  "normalized": [
+    "large",
+    "tm",
+    "ts"
+  ],
+  "d_inf_ms": {
+    "small": 0.0004473344,
+    "medium": 1.4978528,
+    "ts": 3.9671126,
+    "tm": 10.0025418,
+    "large": 19.9723981
+  },
+  "equivalence": {
+    "small": {
+      "max_abs_diff": 0.0,
+      "out_shape": [
+        1,
+        4
+      ],
+      "params": 2239236,
+      "ckpt_epoch": 16
+    },
+    "medium": {
+      "max_abs_diff": 0.0,
+      "out_shape": [
+        1,
+        4
+      ],
+      "params": 166011908,
+      "ckpt_epoch": 15
+    },
+    "ts": {
+      "max_abs_diff": 0.0,
+      "out_shape": [
+        1,
+        4
+      ],
+      "params": 211181060,
+      "ckpt_epoch": 16
+    },
+    "tm": {
+      "max_abs_diff": 0.0,
+      "out_shape": [
+        1,
+        4
+      ],
+      "params": 498567684,
+      "ckpt_epoch": 15
+    },
+    "large": {
+      "max_abs_diff": 0.0,
+      "out_shape": [
+        1,
+        4
+      ],
+      "params": 1034877444,
+      "ckpt_epoch": 16
+    }
+  },
+  "PASS": true
+}

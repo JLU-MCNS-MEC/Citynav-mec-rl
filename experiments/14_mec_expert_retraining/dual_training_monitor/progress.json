@@ -1,0 +1,117 @@
+{
+  "ts": "2026-12-01T09:11:30+08:00",
+  "large": {
+    "status": "STOPPED",
+    "epoch": 18,
+    "max_epoch": 19,
+    "update": 9800,
+    "updates_per_epoch": 9804,
+    "latest_dev_f1": 0.6233071368281219,
+    "best_dev_f1": 0.6304785806488449,
+    "best_epoch": 16,
+    "lr": 5.34e-07,
+    "sec_per_update": 0.91125,
+    "steps_per_s": 1.0973936899862826,
+    "epoch_min": 148.89825000000002,
+    "history_epoch_min": 144.97444444444443,
+    "remaining_min": null,
+    "peak_mem_gb": 24.324981248,
+    "epochs_done": 17
+  },
+  "small": {
+    "status": "FINISHED",
+    "epoch": 19,
+    "max_epoch": 19,
+    "update": 9000,
+    "updates_per_epoch": 9804,
+    "latest_train_loss": 0.5276668437707516,
+    "latest_train_acc": 0.7943613010273408,
+    "latest_dev_f1": 0.6051413975030927,
+    "best_dev_f1": 0.6107223211721821,
+    "best_epoch": 16,
+    "lr": 1.20002046205014e-09,
+    "sec_per_update": 0.1955,
+    "steps_per_s": 5.115089514066496,
+    "epoch_min": 33.97833333333333,
+    "remaining_min": null,
+    "peak_mem_gb": 0.23307776,
+    "epochs_done": 20,
+    "patience_left": null
+  },
+  "gpu": {
+    "util_pct": 32.0,
+    "mem_used_mib": 28074.0,
+    "mem_free_mib": 4028.0,
+    "mem_total_mib": 32607.0,
+    "temp_c": 44.0,
+    "power_w": 145.16,
+    "apps": [
+      {
+        "pid": 2782,
+        "mem_mib": 558.0
+      },
+      {
+        "pid": 1137018,
+        "mem_mib": 13704.0
+      },
+      {
+        "pid": 1137020,
+        "mem_mib": 13704.0
+      }
+    ]
+  },
+  "system": {
+    "load1": 70.76904296875,
+    "cpu_count": 32,
+    "ram_total_gb": 62.62495422363281,
+    "ram_available_gb": 51.72043228149414,
+    "disk_free_gb": 1395.675185152
+  },
+  "evaluation": {
+    "model": "Large-R4",
+    "status": "FINISHED",
+    "done": 2498,
+    "total": 2498,
+    "out_dir": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/14_mec_expert_retraining/large_r4_lr_continuation/evaluation",
+    "summary": {
+      "model": "large_preset_transformer_l",
+      "ckpt": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/14_mec_expert_retraining/large_r4_lr_continuation/runs/large/seed42/checkpoints/best.pt",
+      "ckpt_sha": "6dce35bc03c81be45260ae35235c0127a4517827384f0fdd9d16169355311b51",
+      "manifest_sha": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+      "step_cap": 200,
+      "success_radius_m": 20.0,
+      "completed_episodes": 2498,
+      "expected_episodes": 2498,
+      "complete": true,
+      "sr": 0.5920736589271417,
+      "osr": 0.6409127301841473,
+      "spl": 0.5189083894766048,
+      "ne_m": 72.20878687509983,
+      "ndtw": 0.521039715804788,
+      "ndtw_coverage": 2498,
+      "mean_steps": 77.52642113690953,
+      "stop_rate": 0.6757405924739792,
+      "stop_success_rate": 0.5920736589271417,
+      "stop_precision": 0.8761848341232228,
+      "success_tasks": 1479,
+      "failure_tasks": 1019,
+      "max_step_tasks": 294,
+      "early_stop_tasks": 209,
+      "collisions": 0,
+      "out_of_bounds": 516,
+      "unreached_tasks": 897,
+      "exceptions": 0,
+      "failure_taxonomy": {
+        "success": 1479,
+        "premature_stop": 196,
+        "never_stop": 244,
+        "out_of_bounds": 457,
+        "reached_but_not_stopped": 122
+      },
+      "finished": "2026-11-30T21:27:20+0800"
+    }
+  },
+  "large_slowdown_pct": 4.597107438016534,
+  "parallel": false,
+  "decision": "Hold"
+}

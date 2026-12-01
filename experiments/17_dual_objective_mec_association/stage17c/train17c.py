@@ -42,8 +42,9 @@ for p in [HERE, ROOT / "src", REPO / "experiments/16_cumulative_e2e_association/
     sys.path.insert(0, str(p))
 
 from config17 import load_config                                  # noqa: E402
-from env16 import build_deployment_by_map, load_models, load_norm  # noqa: E402
+from env16 import build_deployment_by_map, load_norm             # noqa: E402
 from env17 import EpisodeEnv17                                    # noqa: E402
+from pool17 import load_pool                                      # noqa: E402
 from state17 import build_state17                                 # noqa: E402
 from train_association_rl import load_tasks_and_split             # noqa: E402
 from nets17 import (N_ACT, STATE17_DIM, ActorCritic17, QNet17,    # noqa: E402
@@ -540,6 +541,7 @@ def save_checkpoint(path, algo, ag, cfg, env_cfg, episode, global_step,
         "algorithm": algo, "state_dim": STATE17_DIM, "n_act": N_ACT,
         "policy": policy_state(algo, ag), "optimizers": optimizer_state(algo, ag),
         "config": cfg, "gamma": float(cfg["gamma"]),
+        "pool": cfg.get("_pool") if isinstance(cfg, dict) else None,
         "reward": {"lambda_quality": float(cfg["lambda_quality"]),
                    "lambda_latency": float(cfg["lambda_latency"])},
         "environment": {"d_max_ms": env_cfg.d_max_ms,
@@ -570,7 +572,7 @@ def main():
     ap.add_argument("--config", default=str(ROOT / "configs/default.json"))
     ap.add_argument("--train-config", default=str(HERE / "train_config.json"))
     ap.add_argument("--out", required=True)
-    ap.add_argument("--pool", choices=["v1", "v2"], default="v1")
+    ap.add_argument("--pool", choices=["v1", "v2", "p4"], default="v1")
     ap.add_argument("--resume", default="", help="checkpoint to continue from")
     args = ap.parse_args()
 
@@ -586,12 +588,30 @@ def main():
             "gamma": args.gamma, "seed": args.seed,
             "eval_every": args.eval_every}.items() if v is not None})
         cfg = {**cfg, **saved}
+        saved_pool = saved.get("_pool") or {}
+        if args.pool == "p4" and saved_pool.get("version") != "p4":
+            raise SystemExit("refusing to resume a non-P4 checkpoint into P4")
+        if saved_pool.get("version") and saved_pool["version"] != args.pool:
+            raise SystemExit(f"pool mismatch: checkpoint={saved_pool['version']} "
+                             f"requested={args.pool}")
         print(f"[resume] from {args.resume} at episode {resume_sd.get('episode')}",
               flush=True)
     torch.set_num_threads(int(os.environ.get("S17C_THREADS", "4")))
     torch.manual_seed(cfg["seed"]); np.random.seed(cfg["seed"])
     random.seed(cfg["seed"])
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
+    # Single source of truth for weights + FLOPs.  For --pool v1 this is
+    # bit-identical to the previous load_models() path; for v2/p4 it makes
+    # training, Dev evaluation and candidate latency use the same PoolSpec.
+    pool = load_pool(args.pool, args.device)
+    cfg["_pool"] = {
+        "version": pool.version,
+        "sha256": dict(pool.sha256),
+        "checkpoints": dict(pool.checkpoints),
+        "flops": dict(pool.flops),
+        "quality": dict(pool.quality),
+        "state_e2e_from_pool": args.pool == "p4",
+    }
     (out / "effective_config.json").write_text(json.dumps(cfg, indent=2))
     print("[config] " + json.dumps(cfg), flush=True)
 
@@ -601,7 +621,9 @@ def main():
         d_max_ms=env_cfg.d_max_ms, t_max=env_cfg.max_steps)
     train_tasks, dev_tasks = load_tasks_and_split()
     env = EpisodeEnv17(build_deployment_by_map(), args.device,
-                       load_models(args.device), load_norm(), env_cfg)
+                       pool.models, load_norm(), env_cfg,
+                       flops_map=pool.flops,
+                       state_e2e_from_pool=(args.pool == "p4"))
     ag = make_agents(args.algorithm, args.device, cfg)
     start_ep = 0
     if resume_sd is not None:
@@ -685,7 +707,12 @@ def main():
             for k in buf:
                 buf[k] = []
 
+        expert_sel = {k: 0 for k in ("small", "medium", "ts", "tm", "large")}
+        for i, v in enumerate(env.model_selection):
+            expert_sel[env.nodes[i]["model_type"]] += int(v)
         rec = {"episode": ep, "reward": ep_r, "success": bool(env.success),
+               "map": train_tasks[task_idx].get("map"),
+               "expert_selection": expert_sel,
                "failure": env.failure, "steps": int(env.step_idx),
                "d_sum_ms": float(env.cumulative_coll_latency_ms),
                "energy_j": float(env.cumulative_energy_j),

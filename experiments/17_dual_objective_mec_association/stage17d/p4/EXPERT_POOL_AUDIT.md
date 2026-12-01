@@ -1,0 +1,13 @@
+# Stage 17-P4 Expert Pool Audit
+
+Frozen from Stage-14 Train-Dev best checkpoints.
+
+| Expert | Epoch | Dev Macro-F1 | GFLOPs | SHA256 |
+|---|---:|---:|---:|---|
+| small | 16 | 0.6107 | 0.004473344 | `b875e5a894308ff8143b9f28c154f7e00c95b0a72e5a95093855b9cb36e13c12` |
+| medium | 15 | 0.6025 | 14.978528 | `68f9250f795f7d8f7fda97ab61a97532e41a10abbef291340dc45957703bc2e6` |
+| ts | 16 | 0.6500 | 39.671126 | `9f9596164cbd8dc9e5128ac65846604d27e2c501af43b084c51ddf86ef22306b` |
+| tm | 15 | 0.6407 | 100.025418 | `abbfbfe89de6236f6ad5f831c13d409eb92e161763235fc4f264c973d68760d6` |
+| large | 16 | 0.6305 | 199.723981 | `6dce35bc03c81be45260ae35235c0127a4517827384f0fdd9d16169355311b51` |
+
+Small-R3 Val-Seen: complete=True, n=2498, SR=0.43755004003202563, OSR=0.4463570856685348, SPL=0.4084101358384625, NE=92.89608614094968

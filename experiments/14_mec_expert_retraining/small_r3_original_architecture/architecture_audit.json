@@ -1,0 +1,40 @@
+{
+  "model": "SmallMEC4",
+  "source": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/11_teacher_geometry_ablation/11B_transformer_m_v4/scripts/model11_small.py",
+  "source_sha256": "f2c8b9ca63854d73bddbd61c4158922b53f2bf1107fa7dd432c0c44d9bf3633e",
+  "d_model": 256,
+  "dropout": 0.1,
+  "params": 2239236,
+  "flops": 4473344,
+  "flops_giga": 0.004473344,
+  "flop_counter": "stage13 analyze_model_flops.count_flops (2x MACs on Linear/MHA)",
+  "output_shape": [
+    1,
+    4
+  ],
+  "flop_breakdown": {
+    "cur_proj.0": 1048576,
+    "target_proj.0": 262144,
+    "hist_vis_proj.0": 1048576,
+    "hist_pose_proj.0": 1536,
+    "hist_act_proj.0": 2048,
+    "state_proj.0": 6144,
+    "lm_proj.0": 1536,
+    "rel_proj.0": 1536,
+    "head.0": 2097152,
+    "head.3": 4096
+  },
+  "data": {
+    "ep_ranges": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/11_teacher_geometry_ablation/11B_transformer_m_v4/results/data/train_seen_memmap/ep_ranges.json",
+    "meta": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/11_teacher_geometry_ablation/11B_transformer_m_v4/results/data/train_seen_memmap/meta.json",
+    "total_episodes": 18521,
+    "total_states": 1279882,
+    "dev_episodes": 370,
+    "dev_states": 25089,
+    "train_episodes": 18151,
+    "train_states": 1254793,
+    "split": "seed 42, dev_frac 0.02, episode-level hold-out"
+  },
+  "PASS": true,
+  "failed_checks": []
+}

@@ -29,6 +29,13 @@ for p in [HERE, REPO / "experiments/16_cumulative_e2e_association/p1",
 
 KEYS = ["small", "medium", "ts", "tm", "large"]
 
+# Explicit version -> manifest.  Unknown names must never silently fall back
+# to another pool: a P4 run that loaded V2 weights would be invalid.
+POOL_CONFIGS = {
+    "v2": "configs/expert_pool_v2.json",
+    "p4": "configs/expert_pool_p4.json",
+}
+
 
 @dataclass(frozen=True)
 class PoolSpec:
@@ -58,7 +65,10 @@ def load_pool(version: str = "v2", device: str = "cuda",
                         dict(QUALITY_DEV_F1), {k: str(v) for k, v in CKPTS.items()},
                         {})
 
-    cfg = json.loads((ROOT / "configs/expert_pool_v2.json").read_text())
+    if version not in POOL_CONFIGS:
+        raise ValueError(f"unknown pool version {version!r}; "
+                         f"choices: v1, {sorted(POOL_CONFIGS)}")
+    cfg = json.loads((ROOT / POOL_CONFIGS[version]).read_text())
     from models import build_model                       # noqa: E402
     from env16 import NORMALIZED                         # noqa: E402
     models, flops, quality, ckpts, shas = {}, {}, {}, {}, {}
@@ -85,7 +95,7 @@ def load_pool(version: str = "v2", device: str = "cuda",
         flops[key] = float(e["gflops"])
         quality[key] = e.get("dev_macro_f1")
         ckpts[key] = str(ck)
-    return PoolSpec("v2", models, flops, quality, ckpts, shas)
+    return PoolSpec(version, models, flops, quality, ckpts, shas)
 
 
 def normalized_models(spec: PoolSpec) -> set:
@@ -100,4 +110,14 @@ POOL_V2_SUMMARY = {
     "ts": {"source": "Stage-14 TS", "gflops": 39.671126},
     "tm": {"source": "Stage-14-R3 TM (epoch 15)", "gflops": 100.025418},
     "large": {"source": "Stage-14 Large (unchanged)", "gflops": 199.723981},
+}
+
+POOL_P4_SUMMARY = {
+    "small": {"source": "Stage-14-R3 SmallMEC4 (Train-Dev best)",
+              "gflops": 0.004473344},
+    "medium": {"source": "Stage-14 Medium (unchanged)", "gflops": 14.978528},
+    "ts": {"source": "Stage-14 TS (unchanged)", "gflops": 39.671126},
+    "tm": {"source": "Stage-14-R3 TM (unchanged)", "gflops": 100.025418},
+    "large": {"source": "Stage-14-R4 Large (Train-Dev best)",
+              "gflops": 199.723981},
 }

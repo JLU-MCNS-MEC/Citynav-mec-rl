@@ -1,0 +1,69 @@
+{
+  "version": "p4",
+  "created": "2026-12-01",
+  "frozen": true,
+  "note": "Stage 17-P4: Small-R3 and Large-R4 replace the corresponding frozen experts; Medium/TS/TM-R3 unchanged. Only the expert weights and their Train-Dev quality priors change.",
+  "experts": {
+    "small": {
+      "loader": "stage11_small_mec4",
+      "checkpoint": "experiments/14_mec_expert_retraining/small_r3_original_architecture/checkpoints/Small-R3/best.pt",
+      "sha256": "b875e5a894308ff8143b9f28c154f7e00c95b0a72e5a95093855b9cb36e13c12",
+      "gflops": 0.004473344,
+      "dev_macro_f1": 0.6107223211721821,
+      "ckpt_epoch": 16,
+      "provenance": "Stage-14 Small-R3 (SmallMEC4, Train-Dev best)",
+      "kwargs": {
+        "d_model": 256,
+        "dropout": 0.1
+      },
+      "val_seen_sr": 0.43755004003202563
+    },
+    "medium": {
+      "loader": "stage14_preset",
+      "checkpoint": "experiments/14_mec_expert_retraining/checkpoints/Medium/best.pt",
+      "sha256": "68f9250f795f7d8f7fda97ab61a97532e41a10abbef291340dc45957703bc2e6",
+      "gflops": 14.978528,
+      "dev_macro_f1": 0.6025218695377346,
+      "ckpt_epoch": 15,
+      "provenance": "Stage-14 Medium (unchanged)"
+    },
+    "ts": {
+      "loader": "stage14_preset",
+      "checkpoint": "experiments/14_mec_expert_retraining/stability_revision/runs/ts/seed42/checkpoints/best.pt",
+      "sha256": "9f9596164cbd8dc9e5128ac65846604d27e2c501af43b084c51ddf86ef22306b",
+      "gflops": 39.671126,
+      "dev_macro_f1": 0.6499584583066078,
+      "ckpt_epoch": 16,
+      "provenance": "Stage-14 TS (unchanged)"
+    },
+    "tm": {
+      "loader": "stage14_preset",
+      "checkpoint": "experiments/14_mec_expert_retraining/tm_r3_lr_continuation/runs/tm/seed42/checkpoints/best.pt",
+      "sha256": "abbfbfe89de6236f6ad5f831c13d409eb92e161763235fc4f264c973d68760d6",
+      "gflops": 100.025418,
+      "dev_macro_f1": 0.6407195110674299,
+      "ckpt_epoch": 15,
+      "provenance": "Stage-14 TM-R3 (unchanged)"
+    },
+    "large": {
+      "loader": "stage14_preset",
+      "checkpoint": "experiments/14_mec_expert_retraining/large_r4_lr_continuation/runs/large/seed42/checkpoints/best.pt",
+      "sha256": "6dce35bc03c81be45260ae35235c0127a4517827384f0fdd9d16169355311b51",
+      "gflops": 199.723981,
+      "dev_macro_f1": 0.6304785806488449,
+      "ckpt_epoch": 16,
+      "provenance": "Stage-14 Large-R4 (Train-Dev best)"
+    }
+  },
+  "deployment": {
+    "nodes": 10,
+    "per_model": 2,
+    "mec_tflops": 10.0,
+    "coverage_m": 500.0
+  },
+  "unchanged": {
+    "d_max_ms": 400.0,
+    "battery_j": 360000.0,
+    "reward": "lambda_Q=1.0, lambda_D=0.5, gamma=1.0"
+  }
+}

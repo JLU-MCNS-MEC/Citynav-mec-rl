@@ -1,0 +1,145 @@
+{
+  "ts": "2026-12-01T09:24:14+08:00",
+  "phase": "P4_FIVE_ALGORITHM_TRAINING",
+  "small_r3": {
+    "status": "FINISHED",
+    "epochs_done": 20,
+    "last_epoch": 19,
+    "epoch": 19,
+    "update": 9000,
+    "best": 0.6107223211721821,
+    "best_epoch": 16,
+    "sec_per_update": 0.194625,
+    "epoch_min": 31.801724999999998,
+    "remaining_min": null,
+    "best_path": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/14_mec_expert_retraining/small_r3_original_architecture/checkpoints/Small-R3/best.pt",
+    "best_sha": "b875e5a894308ff8143b9f28c154f7e00c95b0a72e5a95093855b9cb36e13c12"
+  },
+  "p4_pool": {
+    "frozen": true,
+    "manifest": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/configs/expert_pool_p4.json",
+    "experts": {
+      "small": {
+        "sha256": "b875e5a894308ff8143b9f28c154f7e00c95b0a72e5a95093855b9cb36e13c12",
+        "epoch": 16,
+        "dev_macro_f1": 0.6107223211721821
+      },
+      "medium": {
+        "sha256": "68f9250f795f7d8f7fda97ab61a97532e41a10abbef291340dc45957703bc2e6",
+        "epoch": 15,
+        "dev_macro_f1": 0.6025218695377346
+      },
+      "ts": {
+        "sha256": "9f9596164cbd8dc9e5128ac65846604d27e2c501af43b084c51ddf86ef22306b",
+        "epoch": 16,
+        "dev_macro_f1": 0.6499584583066078
+      },
+      "tm": {
+        "sha256": "abbfbfe89de6236f6ad5f831c13d409eb92e161763235fc4f264c973d68760d6",
+        "epoch": 15,
+        "dev_macro_f1": 0.6407195110674299
+      },
+      "large": {
+        "sha256": "6dce35bc03c81be45260ae35235c0127a4517827384f0fdd9d16169355311b51",
+        "epoch": 16,
+        "dev_macro_f1": 0.6304785806488449
+      }
+    }
+  },
+  "algorithms": {
+    "dqn": {
+      "status": "FINISHED",
+      "episode": 4000,
+      "train_sr_ma100": 0.61,
+      "reward_ma100": 0.5367344825743776,
+      "dev_sr": 0.5666666666666667,
+      "best_dev_score": 0.5911700275254421,
+      "best_episode": 3000,
+      "eta_min": 0.0,
+      "ep_s": 0.3721713110155235,
+      "eval_status": "QUEUED",
+      "eval_summary": null
+    },
+    "ddpg": {
+      "status": "FINISHED",
+      "episode": 4000,
+      "train_sr_ma100": 0.63,
+      "reward_ma100": 0.5535693230187054,
+      "dev_sr": 0.6833333333333333,
+      "best_dev_score": 0.6067266688937434,
+      "best_episode": 300,
+      "eta_min": 0.0,
+      "ep_s": 0.37238023952095706,
+      "eval_status": "QUEUED",
+      "eval_summary": null
+    },
+    "td3": {
+      "status": "RUNNING",
+      "episode": 900,
+      "train_sr_ma100": 0.49,
+      "reward_ma100": 0.41129292393316946,
+      "dev_sr": 0.6,
+      "best_dev_score": 0.5280043001619933,
+      "best_episode": 800,
+      "eta_min": 139.9,
+      "ep_s": 0.3692707366858415,
+      "eval_status": "QUEUED",
+      "eval_summary": null
+    },
+    "sac": {
+      "status": "RUNNING",
+      "episode": 716,
+      "train_sr_ma100": 0.59,
+      "reward_ma100": 0.5144454991505722,
+      "dev_sr": 0.55,
+      "best_dev_score": 0.5646762658615494,
+      "best_episode": 100,
+      "eta_min": 230.1,
+      "ep_s": 0.23786755916806124,
+      "eval_status": "QUEUED",
+      "eval_summary": null
+    },
+    "ppo": {
+      "status": "QUEUED",
+      "episode": null,
+      "train_sr_ma100": null,
+      "reward_ma100": null,
+      "dev_sr": null,
+      "best_dev_score": null,
+      "best_episode": null,
+      "eta_min": null,
+      "ep_s": null,
+      "eval_status": "QUEUED",
+      "eval_summary": null
+    }
+  },
+  "gpu": {
+    "util": 57.0,
+    "used": 28074.0,
+    "free": 4027.0,
+    "total": 32607.0,
+    "temp": 44.0,
+    "power": 122.78,
+    "apps": [
+      {
+        "pid": 2782,
+        "mem": 558.0
+      },
+      {
+        "pid": 1137018,
+        "mem": 13704.0
+      },
+      {
+        "pid": 1137020,
+        "mem": 13704.0
+      }
+    ]
+  },
+  "system": {
+    "load1": 64.6552734375,
+    "cpu": 32,
+    "ram_avail_gb": 51.702415466308594,
+    "ram_total_gb": 62.62495422363281,
+    "disk_free_gb": 1395.673751552
+  }
+}

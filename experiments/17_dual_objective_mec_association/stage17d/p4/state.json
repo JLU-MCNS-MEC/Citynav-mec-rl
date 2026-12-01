@@ -1,0 +1,65 @@
+{
+  "phase": "P4_FIVE_ALGORITHM_TRAINING",
+  "updated": "2026-12-01T09:10:06+08:00",
+  "small_r3": {
+    "status": "FINISHED",
+    "best_pt": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/14_mec_expert_retraining/small_r3_original_architecture/checkpoints/Small-R3/best.pt",
+    "best_sha": "b875e5a894308ff8143b9f28c154f7e00c95b0a72e5a95093855b9cb36e13c12"
+  },
+  "p4_pool": {
+    "frozen": true,
+    "manifest": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/17_dual_objective_mec_association/configs/expert_pool_p4.json",
+    "experts": {
+      "small": {
+        "sha256": "b875e5a894308ff8143b9f28c154f7e00c95b0a72e5a95093855b9cb36e13c12",
+        "epoch": 16,
+        "dev_macro_f1": 0.6107223211721821
+      },
+      "medium": {
+        "sha256": "68f9250f795f7d8f7fda97ab61a97532e41a10abbef291340dc45957703bc2e6",
+        "epoch": 15,
+        "dev_macro_f1": 0.6025218695377346
+      },
+      "ts": {
+        "sha256": "9f9596164cbd8dc9e5128ac65846604d27e2c501af43b084c51ddf86ef22306b",
+        "epoch": 16,
+        "dev_macro_f1": 0.6499584583066078
+      },
+      "tm": {
+        "sha256": "abbfbfe89de6236f6ad5f831c13d409eb92e161763235fc4f264c973d68760d6",
+        "epoch": 15,
+        "dev_macro_f1": 0.6407195110674299
+      },
+      "large": {
+        "sha256": "6dce35bc03c81be45260ae35235c0127a4517827384f0fdd9d16169355311b51",
+        "epoch": 16,
+        "dev_macro_f1": 0.6304785806488449
+      }
+    }
+  },
+  "algorithms": {
+    "dqn": "QUEUED",
+    "ddpg": "QUEUED",
+    "td3": "QUEUED",
+    "sac": "QUEUED",
+    "ppo": "QUEUED"
+  },
+  "notes": "P4 training running on frozen P4 pool",
+  "small_r3_eval": {
+    "protocol": "two shards 1249+1249 then merge",
+    "shards": [
+      "small_r3_original_architecture/evaluation_shard_a",
+      "small_r3_original_architecture/evaluation_shard_b"
+    ],
+    "merge_script": "small_r3_original_architecture/merge_eval_shards.py"
+  },
+  "orchestrator_pid": 1158165,
+  "small_eval": "FINISHED",
+  "deployment_audit": "PASS",
+  "error": null,
+  "concurrency": 2,
+  "group": [
+    "td3",
+    "sac"
+  ]
+}
