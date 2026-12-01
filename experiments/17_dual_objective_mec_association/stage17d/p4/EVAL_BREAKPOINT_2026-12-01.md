@@ -45,3 +45,10 @@ Full paths/SHAs: `EVAL_BREAKPOINT_2026-12-01.json`.
 
 - Training histories (`history.jsonl`, `dev.jsonl`) and checkpoints remain on disk.
 - The four algorithms can be retrained/continued later and re-evaluated from this breakpoint.
+
+## Final decision (2026-12-01)
+
+- **DO NOT RESUME** the four-algorithm closed-loop evaluation.
+- Reason: DQN/DDPG/TD3/SAC reward curves did not converge; their closed-loop results are considered meaningless.
+- PPO training finished 4,000 episodes (best Dev 0.6100 @ ep100); no evaluation was run.
+- `EVAL_DEFERRED.json` is permanent until the algorithms are retrained to convergence and the marker is explicitly removed.

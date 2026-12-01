@@ -2,7 +2,10 @@
   "deferred": true,
   "created": "2026-12-01T14:22:55+08:00",
   "reason": "User decision: reward convergence curves for DQN/DDPG/TD3/SAC are not converged; defer their 2,498-task closed-loop evaluations. Keep PPO training only.",
-  "policy": "No closed-loop evaluation for DQN/DDPG/TD3/SAC while EVAL_DEFERRED.json exists. PPO training continues. Remove EVAL_DEFERRED.json to resume.",
+  "policy": "Permanent deferral. Do not run DQN/DDPG/TD3/SAC/PPO closed-loop evaluation unless the algorithms are retrained to convergence and this marker is explicitly removed.",
   "breakpoint": "EVAL_BREAKPOINT_2026-12-01.json",
-  "ppo_pid": 1259722
+  "ppo_pid": 1259722,
+  "final_decision": "DO_NOT_RESUME",
+  "decided_at": "2026-12-01T15:58:52+08:00",
+  "decision_reason": "DQN/DDPG/TD3/SAC reward curves did not converge; closed-loop results are considered meaningless for these checkpoints."
 }
