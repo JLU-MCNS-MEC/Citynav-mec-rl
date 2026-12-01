@@ -1,6 +1,6 @@
 # Stage 17-P4 · Updated Heterogeneous MEC Expert Pool
 
-Timestamp: 2026-12-01T09:24:14+08:00
+Timestamp: 2026-12-01T09:27:17+08:00
 Phase: **P4_FIVE_ALGORITHM_TRAINING**
 
 ## Stage 14 Small-R3 (waiting / prerequisite)
@@ -27,14 +27,14 @@ Phase: **P4_FIVE_ALGORITHM_TRAINING**
 |---|---|---:|---:|---:|---:|---:|---|---:|
 | DQN | FINISHED | 4000 | 0.6100 | 0.5367 | 0.5667 | 0.5912 | QUEUED | 0.0 |
 | DDPG | FINISHED | 4000 | 0.6300 | 0.5536 | 0.6833 | 0.6067 | QUEUED | 0.0 |
-| TD3 | RUNNING | 900 | 0.4900 | 0.4113 | 0.6000 | 0.5280 | QUEUED | 139.9 |
-| SAC | RUNNING | 716 | 0.5900 | 0.5144 | 0.5500 | 0.5647 | QUEUED | 230.1 |
+| TD3 | RUNNING | 933 | 0.4100 | 0.3325 | 0.5833 | 0.5280 | QUEUED | 166.5 |
+| SAC | RUNNING | 755 | 0.5400 | 0.4538 | 0.5500 | 0.5647 | QUEUED | 244.5 |
 | PPO | QUEUED | — | — | — | — | — | QUEUED | None |
 
 ## GPU / system
 
-- GPU: 28074 / 32607 MiB used, 4027 free · 57% · 44°C · 123 W
-- CPU: load1 64.66 (32 cores) · RAM avail 51.7 GB · disk free 1396 GB
+- GPU: 28074 / 32607 MiB used, 4027 free · 72% · 46°C · 201 W
+- CPU: load1 64.55 (32 cores) · RAM avail 51.7 GB · disk free 1396 GB
 - Active DRL training processes: 2
 
 ## Notes
