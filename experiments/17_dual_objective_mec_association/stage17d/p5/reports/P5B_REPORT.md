@@ -82,6 +82,19 @@ The largest complementary pairs are **small–tm (8.9%)**, small–large (8.2%),
 medium–tm (8.0%) and small–ts (7.8%). The high-capacity pairs (ts–large,
 ts–tm) are the most redundant.
 
+### Where the Oracle gain lives (20,000 states)
+
+| True action | n | Best single | Best expert | Oracle | Oracle − best |
+|---|---:|---:|---|---:|---:|
+| Stop | 304 | 0.921 | medium | 0.964 | +4.3 pp |
+| Forward | 14,953 | 0.967 | medium | 0.986 | +1.9 pp |
+| TurnLeft | 2,352 | 0.310 | ts | 0.404 | **+9.4 pp** |
+| TurnRight | 2,391 | 0.339 | tm | 0.425 | **+8.6 pp** |
+
+On Val-Seen the same pattern holds: TurnRight +8.2 pp, TurnLeft +5.3 pp,
+Forward +1.2 pp, Stop +4.5 pp. The complementarity is therefore concentrated
+in turn decisions, not in straight-line/stop states.
+
 ### Low-complexity correct, high-complexity wrong (20,000 states)
 
 | Pair | Count | Rate |

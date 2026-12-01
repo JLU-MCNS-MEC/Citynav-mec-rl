@@ -308,8 +308,11 @@ def run(split: str, limit: int, batch_size: int, device: str, out: Path, seed: i
             vals = [r[k] for r in rows]
             ax.bar(x + (i - 2) * w, vals, w, color=COLORS[k], label=k)
         ax.set_xticks(x)
-        ax.set_xticklabels([f"{r['bin']}\nn={r['n']}" for r in rows],
-                           fontsize=7.5)
+        if name == "action":
+            labels = [f"{CLASSES[i]}\nn={r['n']}" for i, r in enumerate(rows)]
+        else:
+            labels = [f"{r['bin']}\nn={r['n']}" for r in rows]
+        ax.set_xticklabels(labels, fontsize=7.5)
         ax.set_ylim(0, 1.0); ax.set_ylabel("accuracy")
         ax.set_title(f"Accuracy by {name}", loc="left", fontsize=10.5,
                      fontweight="semibold")

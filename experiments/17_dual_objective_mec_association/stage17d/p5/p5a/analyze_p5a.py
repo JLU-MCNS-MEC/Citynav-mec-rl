@@ -231,12 +231,29 @@ def p4_diagnostics() -> dict:
         stats[a] = row
     (OUT / "p4_success_failure_stats.json").write_text(json.dumps(stats, indent=2))
 
+    # epsilon floor episode and map-level variance share
+    eps_floor = {}
+    for a in ("dqn", "ddpg", "td3"):
+        d = data[a]
+        hit = d.loc[d["total_steps"] >= 57000, "episode"]
+        eps_floor[a] = int(hit.iloc[0]) if len(hit) else None
+    eta2_map = {}
+    for a in ALGOS:
+        d = data[a]
+        mu = d["success"].mean()
+        ss = sum(len(g) * (g["success"].mean() - mu) ** 2
+                 for _, g in d.groupby("map"))
+        var = d["success"].var(ddof=0)
+        eta2_map[a] = float(ss / len(d) / var) if var > 0 else None
+
     return {
         "n_aligned": int(n),
         "reward_corr": {f"{ALGOS[i]}|{ALGOS[j]}": float(corr_r[i, j])
                         for i in range(5) for j in range(i + 1, 5)},
         "success_corr": {f"{ALGOS[i]}|{ALGOS[j]}": float(corr_s[i, j])
                          for i in range(5) for j in range(i + 1, 5)},
+        "epsilon_floor_episode": eps_floor,
+        "map_eta_squared": eta2_map,
         "map_success": {m: {a: (None if pd.isna(map_df.loc[m, a]) else float(map_df.loc[m, a]))
                             for a in ALGOS} for m in maps},
         "reward_scale_audit": {"T_max": T_MAX, "D_max": D_MAX,
@@ -376,6 +393,14 @@ def p5a_weights() -> dict:
             "expert_share": {
                 e: float(h["expert_selection"].apply(lambda x: x.get(e, 0)).sum() /
                          max(h["expert_selection"].apply(lambda x: sum(x.values())).sum(), 1))
+                for e in EXP},
+            "expert_share_success": {
+                e: float(h.loc[h.success == 1, "expert_selection"].apply(lambda x: x.get(e, 0)).sum() /
+                         max(h.loc[h.success == 1, "expert_selection"].apply(lambda x: sum(x.values())).sum(), 1))
+                for e in EXP},
+            "expert_share_failure": {
+                e: float(h.loc[h.success == 0, "expert_selection"].apply(lambda x: x.get(e, 0)).sum() /
+                         max(h.loc[h.success == 0, "expert_selection"].apply(lambda x: sum(x.values())).sum(), 1))
                 for e in EXP},
         }
     with (OUT / "p5a_weight_summary.json").open("w") as fh:
