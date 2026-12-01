@@ -58,3 +58,31 @@ evaluations will add time. Exact timings will be updated after 500 episodes.
 
 These are required before the P6-B/C conclusions; no reward-comparison result
 is claimed yet.
+
+## 2026-12-01 21:22 — predictors validated; stage-1 screening launched
+
+### Predictor data and validation
+
+- 20 predictor-train tasks × 8 behavior policies (five experts, Random,
+  Max-Quality, expert mixture) → 10,138 states; 10 disjoint predictor-val
+  tasks → 6,648 states.
+- R2 (remaining length, successful trajectories only; 3,118 train / 2,359 val):
+  MAE **15.2 steps**, RMSE 24.7, R² **0.427**.
+- R3 (success probability; 10,138 / 6,648): accuracy **0.683**, Brier
+  **0.191**, ECE **0.042**, AUROC **0.744**; val base rate 0.355.
+- Predictor features (13): predicted target distance/heading, belief
+  entropy/uncertainty, history length/revisit, step fraction, remaining energy,
+  candidate latency/energy min/mean, feasible fraction. No true target,
+  future trajectory or action label.
+- R2/R3/R4 potentials smoke-tested; per-episode telescoping
+  `shaping_sum = -phi_start` is exact for all three.
+
+### Stage-1 screening
+
+- R1 DQN was 400/1000 at 21:21.
+- Queue `run_stage1_queue.sh` launched at 21:22: R1_ppo is the second active
+  slot; R2_dqn/R2_ppo/R3_dqn/R3_ppo/R4_dqn/R4_ppo follow as slots free.
+- Max two trainers concurrently (GPU 32 GB; 2 × ~13.7 GB).
+- Each run: 1,000 episodes, Dev-60 every 100, 4,000-episode schedules.
+- Current ETA: R1 DQN ~22:00; stage-1 all eight runs roughly 5–6 h from 21:20,
+  i.e. around 02:30–03:30, depending on observed per-episode time.
