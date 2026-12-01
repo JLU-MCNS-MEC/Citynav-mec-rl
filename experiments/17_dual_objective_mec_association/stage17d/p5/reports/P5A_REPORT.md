@@ -1,9 +1,8 @@
-# Stage 17-P5-A: reward-function and training-mechanism diagnosis
+# Stage 17-P5-A final report: reward function and training-mechanism diagnosis
 
-Date: 2026-12-01. Status: P4 existing-record diagnosis complete; latency-weight
-experiment A0–A3 in progress (A0 reused, A1 running, A2/A3 queued).
-
+Date: 2026-12-01. Status: complete.
 Code: `stage17d/p5/p5a/analyze_p5a.py`; configs: `p5a/configs/`.
+A0 reuses P4 DQN episodes 1–1000; A1–A3 are fresh 1,000-episode DQN runs.
 
 ## 1. Reward implementation audit
 
@@ -11,57 +10,52 @@ Actual code (`stage17c/reward17c.py`):
 
 - Per step: `r_t = lambda_Q * 1[success terminal] - lambda_D * D_coll_t / (T_max * D_max)`.
 - Episode: `G = lambda_Q * S - lambda_D * D_sum / (T_max * D_max)`.
-- `T_max = max_steps = 200`, `D_max = 400 ms`, so the normaliser is
-  **200 × 400 = 80,000 ms**.
-- `lambda_Q = 1.0`; P4 uses `lambda_D = 0.5` (`stage17c/train_config.json`).
+- `T_max = 200`, `D_max = 400 ms` → normaliser **200 × 400 = 80,000 ms**.
+- P4 uses `lambda_Q = 1.0`, `lambda_D = 0.5`.
 
-Numerical check on every P4 episode: reconstructing
-`success - 0.5 * d_sum_ms / 80000` matches the logged reward to
-**≤ 5e-16** for all five algorithms. The report and code agree; there is no
-hidden extra reward, progress bonus, failure penalty or alternative
-normaliser.
+Reconstructing every P4 episode reward from `success` and `d_sum_ms`
+(`success - 0.5 * d_sum_ms / 80000`) matches the logged reward to
+**≤ 5e-16** for all five algorithms: code, config and report agree. There is
+no hidden progress reward, failure penalty or alternative normaliser.
 
 ## 2. P4 existing-record diagnosis (no retraining)
 
-### 2.1 Dev-60 metrics
+### 2.1 Dev-60 curves
 
 ![P4 Dev-60](../p5a/results/p4_dev60_five_algorithms.png)
 
-All five algorithms fluctuate without a stable plateau; PPO and DDPG show
-step-like changes (greedy policy switches), TD3 stays at a lower delay band
-but also at lower SR. PPO's Dev SR drops from ~0.68 to ~0.46 late in training;
-DQN and SAC oscillate around 0.50–0.62.
+All five algorithms fluctuate without a stable plateau. DDPG and PPO show
+step-like changes from greedy policy switches; PPO's Dev SR falls from ~0.68
+to ~0.46 late; TD3 keeps a lower delay but also lower SR; DQN/SAC oscillate
+around 0.50–0.62.
 
-### 2.2 Synchrony and task difficulty
+### 2.2 Synchrony and task order
 
-- Per-episode reward correlation across algorithms (same seeded task order):
-  **0.45–0.54**; success correlation **0.42–0.51**.
-- Cross-algorithm success is therefore partially synchronized, consistent with
-  a shared episode-difficulty component.
-- However, map identity explains only **1–3%** of per-episode success variance
-  (eta-squared 0.010–0.028); most difficulty variation is within-map, not
-  between-map.
-- The five algorithms see the same task permutation and map sequence; this
-  shared task order is the source of the visible common dips, but it does not
-  explain the algorithm-specific instability or the late collapse.
+- Same seeded task order and map sequence across the five algorithms.
+- Per-episode reward correlation across algorithms: **0.45–0.54**;
+  success correlation **0.42–0.51**.
+- Map identity explains only **1–3%** of per-episode success variance
+  (eta-squared 0.010–0.028); most difficulty variation is within-map.
+- Conclusion: shared task order/difficulty contributes a moderate common
+  component (visible synchronized dips), but cannot explain the
+  algorithm-specific instability or late collapse.
 
 ### 2.3 Exploration, entropy, loss, gradient and Q
 
 ![P4 diagnostics](../p5a/results/p4_training_diagnostics.png)
 
-- DQN/DDPG/TD3 epsilon reaches its 0.05 floor at episode **852 / 840 / 861**
-  (of 4,000). The remaining ~79% of training is almost purely greedy.
-- DQN `grad_q` grows strongly in the second half (up to ~60–90) while `loss_q`
-  is tiny; this is a large-gradient, small-loss regime consistent with
-  bootstrap instability rather than a well-conditioned regression.
-- PPO policy entropy and approx-KL are highly volatile; SAC maintains a
-  non-trivial entropy but its early critic loss is very large.
-- DDPG ends with **96.2%** of selections on the Large expert; PPO reaches
-  **66.4%** late. This is expert-selection collapse, not task-driven routing.
+- DQN/DDPG/TD3 epsilon reaches the 0.05 floor at episode **852 / 840 / 861**
+  (of 4,000): ~79% of training is almost purely greedy.
+- DQN `grad_q` grows from ~0 to **60–90** in the second half while `loss_q`
+  stays tiny — a large-gradient, small-loss bootstrap regime.
+- PPO policy entropy and approx-KL are highly volatile; SAC's early critic
+  loss is very large.
+- DDPG ends at **96.2%** Large-expert selection; PPO reaches **66.4%** late:
+  expert-selection collapse, not task-driven routing.
 
 ![P4 expert shares](../p5a/results/p4_expert_shares.png)
 
-### 2.4 Success vs failure
+### 2.4 Success vs failure (P4, all 4,000 episodes)
 
 | Algo | SR | Success delay / steps | Failure delay / steps |
 |---|---:|---|---|
@@ -72,47 +66,100 @@ DQN and SAC oscillate around 0.50–0.62.
 | PPO | 55.5% | 8.91 s / 48.5 | 19.95 s / 103.4 |
 
 Failures are long, high-delay episodes dominated by out-of-bounds and
-step-cap; premature stops are 9–15%. At `lambda_D=0.5` the mean latency
-penalty is only **14–16%** of the success bonus, which makes the latency term
-a weak secondary signal.
+step-cap; premature stops are 9–15%. At `lambda_D=0.5` the latency penalty is
+only **14–16%** of the success bonus.
 
 ## 3. Latency-weight sensitivity (DQN, 1,000 episodes)
 
-| Group | lambda_Q | lambda_D |
-|---|---:|---:|
-| A0 | 1.0 | 0.5 |
-| A1 | 1.0 | 1.0 |
-| A2 | 1.0 | 2.0 |
-| A3 | 1.0 | 4.0 |
+### 3.1 Design
 
-A0 reuses P4 DQN episodes 1–1000. The task map sequence is identical (verified);
-DQN epsilon depends only on total steps, so the first 1000 episodes are
-identical to a fresh A0 run. A1–A3 are fresh runs with the same pool, seed,
-network, task order and Dev-60 schedule.
+| Group | lambda_Q | lambda_D | Source |
+|---|---:|---:|---|
+| A0 | 1.0 | 0.5 | P4 DQN episodes 1–1000 (reused) |
+| A1 | 1.0 | 1.0 | fresh |
+| A2 | 1.0 | 2.0 | fresh |
+| A3 | 1.0 | 4.0 | fresh |
 
-**Results table will be completed when A2/A3 finish.** Preliminary A1 at
-episode 200: Dev SR 0.533, delay 12.66 s; A0 at the same episode: SR 0.600,
-delay 13.23 s. Higher latency weight lowers delay but also lowers SR early;
-the final 1000-episode comparison will test whether this is a real trade-off
-or an early transient, and whether failures/premature stops are being used to
-reduce delay.
+Same P4 pool, environment, constraints, network, seed 42, task order and
+Dev-60 schedule. The task map sequence is verified identical. DQN epsilon
+depends only on total steps, so A0's first 1,000 episodes are identical to a
+fresh A0 run.
 
-Planned outputs (generated by `analyze_p5a.py`):
-MA100 reward / SR / delay, unified-reference reward, Dev-60 curves, expert
-shares, reward-term scales, success/failure statistics, failure taxonomy and
-the gaming check.
+### 3.2 Training metrics
 
-## 4. Preliminary conclusion for question (1)
+| Group | SR | Failure rate | Premature stop | Success delay | Failure delay | Success steps | Failure steps |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A0 (0.5) | 53.9% | 46.1% | 9.5% | 8.53 s | 16.48 s | 47.9 | 90.6 |
+| A1 (1.0) | **55.7%** | 44.3% | 9.1% | 8.38 s | 18.11 s | 46.4 | 96.1 |
+| A2 (2.0) | 53.3% | 46.7% | 9.3% | 8.52 s | 17.72 s | 48.0 | 95.4 |
+| A3 (4.0) | 52.3% | 47.7% | 9.5% | **8.21 s** | 17.27 s | 46.5 | 94.6 |
 
-The evidence so far points to a **training-mechanism problem**, not primarily a
-missing reward term:
+Reward decomposition:
 
-- The latency weight at 0.5 is weak (14–16% of the success term), but the more
-  striking issues are exploration ending by episode ~850, large Q gradients,
-  volatile PPO entropy/KL and DDPG/PPO expert collapse.
-- Shared task order creates moderate synchrony (r≈0.45–0.54), while map labels
-  explain only 1–3% of variance; task difficulty contributes but does not
-  dominate.
-- The A1–A3 sensitivity experiment will quantify how much of the delay/SR
-  trade-off is attributable to the latency scale. A definitive answer will be
-  added after those runs.
+| Group | Success bonus | Latency penalty | Own reward | Penalty / bonus |
+|---|---:|---:|---:|---:|
+| A0 | 0.539 | −0.076 | 0.463 | 0.14 |
+| A1 | 0.557 | −0.159 | 0.398 | 0.28 |
+| A2 | 0.533 | −0.320 | 0.213 | 0.60 |
+| A3 | 0.523 | −0.627 | −0.104 | 1.20 |
+
+Own rewards are not cross-comparable; the unified-reference reward
+(`lambda_D=0.5`) is used for comparison.
+
+### 3.3 Dev-60 results
+
+| Group | Final Dev SR | Final Dev delay | Final ref reward | Best ref reward (ep) | Best Dev SR |
+|---|---:|---:|---:|---:|---:|
+| A0 | 56.7% | 11.53 s | 0.495 | 0.575 (800) | 0.650 |
+| A1 | **63.3%** | 13.34 s | **0.550** | 0.608 (900) | 0.683 |
+| A2 | 60.0% | 11.58 s | 0.528 | **0.633 (100)** | **0.700** |
+| A3 | 61.7% | 12.57 s | 0.538 | 0.538 (1000) | 0.617 |
+
+All groups fluctuate; A1 has the best final reference reward, A2 the best
+early peak, A3 recovers late. The differences are within the noise of 1,000
+episodes and a 60-task Dev set.
+
+### 3.4 Figures
+
+- MA100 reward / reference reward / SR / delay:
+  `../p5a/results/p5a_ma100_curves.png`
+- Dev-60 curves: `../p5a/results/p5a_dev60_curves.png`
+- Expert shares: `../p5a/results/p5a_expert_shares.png`
+- Reward-term scales: `../p5a/results/p5a_reward_terms.png`
+- Success vs failure: `../p5a/results/p5a_success_failure.png`
+- Failure taxonomy: `../p5a/results/p5a_failure_taxonomy.png`
+- Gaming check: `../p5a/results/p5a_gaming_check.png`
+
+## 4. Does a larger latency weight buy delay by failing early?
+
+No.
+
+- Premature-stop rate is essentially flat: 9.5% / 9.1% / 9.3% / 9.5%.
+- Failure rate does **not** fall; it rises slightly at λ_D=4 (46.1% → 47.7%).
+- Failure cumulative delay does **not** fall; it is 16.48 s at A0 and
+  17.3–18.1 s at A1–A3.
+- The small success-delay reduction (8.53 → 8.21 s, −3.7%) is far smaller
+  than the 8× weight increase and comes with a small SR loss.
+- Out-of-bounds and step-cap counts remain similar; there is no evidence of
+  deliberate short-failure exploitation.
+
+## 5. Conclusion for question (1): source of instability
+
+The latency-reward scale is **not the primary cause**:
+
+1. An 8× increase in `lambda_D` yields no material success-delay improvement
+   and no monotonic SR/Dev-reward gain; the best group changes with the metric.
+2. There is no failure/early-stop gaming.
+3. The stronger signals are training-mechanism problems:
+   - epsilon exhaustion at ~850/4,000 episodes;
+   - large Q gradients with tiny Q loss;
+   - volatile PPO entropy/KL;
+   - DDPG/PPO expert-selection collapse.
+4. Shared task order produces moderate synchrony (r≈0.45–0.54), but map
+   identity explains only 1–3% of success variance; task difficulty is a
+   secondary contributor, not the dominant one.
+
+**Primary diagnosis: DRL training mechanism (exploration schedule, off-policy
+bootstrap stability, entropy/regularisation and expert routing), with task
+difficulty as a secondary shared component and the latency weight as a weak
+tuning knob rather than the root cause.**
