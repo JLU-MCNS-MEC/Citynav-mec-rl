@@ -431,6 +431,122 @@ def train_group(group, episodes=4000, concurrent_evals=False):
         log(f"{algo}: TRAINING_FINISHED best_score={best.get('score')}")
 
 
+def algo_live(algo):
+    return bool(pgrep(f"train17c.py.*--algorithm {algo}.*--pool p4"))
+
+
+def algo_finished(algo, episodes=4000):
+    d = P4 / algo
+    if (d / "TRAINING_FINISHED").exists():
+        return True
+    if algo_live(algo):
+        return False
+    hist = read_jsonl(d / "history.jsonl")
+    last_ep = int(hist[-1].get("episode", 0)) if hist else 0
+    return last_ep >= episodes and (d / "best.pt").exists()
+
+
+def ensure_algo(algo, episodes=4000):
+    """Attach to a live trainer, accept a completed dir, or launch from scratch."""
+    d = P4 / algo
+    if (d / "TRAINING_FINISHED").exists():
+        return None
+    if algo_live(algo):
+        log(f"{algo}: live trainer detected; attach (no duplicate)")
+        return None
+    hist = read_jsonl(d / "history.jsonl")
+    last_ep = int(hist[-1].get("episode", 0)) if hist else 0
+    if last_ep >= episodes and (d / "best.pt").exists():
+        return None
+    if d.exists() and (d / "history.jsonl").exists():
+        arch = P4 / "archive" / f"{algo}_{int(time.time())}"
+        arch.parent.mkdir(parents=True, exist_ok=True)
+        d.rename(arch)
+        log(f"{algo}: archived incomplete dir -> {arch}")
+    d.mkdir(parents=True, exist_ok=True)
+    return launch(train_cmd(algo, d, episodes), d / "train.log")
+
+
+def finalize_algo(algo):
+    d = P4 / algo
+    if (d / "TRAINING_FINISHED").exists():
+        return
+    if not (d / "best.pt").exists():
+        raise RuntimeError(f"{algo}: best.pt missing")
+    dev = read_jsonl(d / "dev.jsonl")
+    best = max(dev, key=lambda r: float(r.get("score", -1e9))) if dev else {}
+    pr = update_progress(algo) or {}
+    atomic_json(d / "TRAINING_FINISHED", {
+        "algorithm": algo, "episode": pr.get("episode"),
+        "best_dev_score": best.get("score"),
+        "best_episode": best.get("episode"),
+        "best_pt": str(d / "best.pt"), "last_pt": str(d / "last.pt"),
+        "best_sha256": sha256(d / "best.pt"),
+        "finished": now()})
+    log(f"{algo}: TRAINING_FINISHED best_score={best.get('score')}")
+
+
+def train_td3_sac_ppo(episodes=4000):
+    """TD3+SAC pair, then hand over TD3's GPU slot to PPO as soon as TD3
+    finishes while SAC is still running (2 trainers max, ~27.4 GB peak).
+    After SAC ends, PPO runs solo and evaluates finished algorithms one shard
+    at a time.  If PPO dies during the SAC overlap it is retried solo."""
+    for algo in ("td3", "sac"):
+        ensure_algo(algo, episodes)
+    ppo_started = ((P4 / "ppo" / "TRAINING_FINISHED").exists()
+                   or algo_live("ppo"))
+    ppo_retry = False
+    while True:
+        for algo in ("td3", "sac"):
+            update_progress(algo)
+        for t in range(500, 4001, 500):
+            milestone(t)
+        for algo in ("td3", "sac"):
+            if not algo_live(algo) and not algo_finished(algo, episodes):
+                pr = read_json(P4 / algo / "progress.json") or {}
+                raise RuntimeError(
+                    f"{algo} trainer exited before {episodes} episodes "
+                    f"(ep={pr.get('episode')})")
+        if (ppo_started and not ppo_retry and not algo_live("ppo")
+                and not algo_finished("ppo", episodes)):
+            log("handoff: PPO exited during SAC overlap; retry after SAC")
+            ppo_retry = True
+            ppo_started = False
+        if not ppo_started and algo_finished("td3", episodes):
+            finalize_algo("td3")
+            free = gpu_free_mib()
+            if free is not None and free >= 16000:
+                try:
+                    ensure_algo("ppo", episodes)
+                    ppo_started = True
+                    log(f"handoff: PPO launched while SAC still training "
+                        f"(free={free:.0f} MiB)")
+                except Exception as exc:  # noqa: BLE001
+                    log(f"handoff: PPO launch failed ({exc}); retry after SAC")
+            else:
+                log(f"handoff: TD3 done, free={free} MiB < 16000; wait")
+        if (algo_finished("td3", episodes)
+                and algo_finished("sac", episodes)):
+            finalize_algo("td3")
+            finalize_algo("sac")
+            break
+        time.sleep(60)
+    if not ppo_started or ppo_retry:
+        ensure_algo("ppo", episodes)
+        ppo_started = True
+        log("handoff: PPO started after SAC")
+    while not algo_finished("ppo", episodes):
+        update_progress("ppo")
+        for t in range(500, 4001, 500):
+            milestone(t)
+        conc_tick()
+        if not algo_live("ppo") and not algo_finished("ppo", episodes):
+            raise RuntimeError("ppo trainer exited before 4000 episodes")
+        time.sleep(60)
+    conc_finish()
+    finalize_algo("ppo")
+
+
 def smoke_test():
     smoke = P4 / "smoke"
     res_path = smoke / "smoke.json"
@@ -499,6 +615,11 @@ def eval_algorithm(algo):
                P4 / f"merge_{algo}.log")
     if m.wait() != 0:
         raise RuntimeError(f"{algo} eval merge failed")
+    write_eval_report(algo)
+
+
+def write_eval_report(algo):
+    final = P4 / "evaluation" / algo
     s = read_json(final / "summary.json") or {}
     if int(s.get("n", 0)) != 2498:
         raise RuntimeError(f"{algo} eval incomplete n={s.get('n')}")
@@ -585,6 +706,68 @@ def conc_finish():
                                     P4 / f"merge_{algo}.log"))
             continue
         CONC.update(algo=None, phase=None, proc=None)
+
+
+def eval_all_parallel(max_shards=2):
+    """After all training: run up to two eval shards concurrently, possibly
+    from different algorithms (each shard ~9.5 GB; 2 x 9.5 GB fits, 4 does not).
+    Merges run alongside as they become ready."""
+    shard_procs = {}   # (algo, shard_idx) -> Popen
+    merge_procs = {}   # algo -> Popen
+    done = {}          # algo -> set(shard_idx)
+    merged = set()
+    while True:
+        for key, p in list(shard_procs.items()):
+            if p.poll() is not None:
+                algo, i = key
+                rc = p.returncode
+                del shard_procs[key]
+                log(f"parallel eval {algo} shard {'ab'[i]} rc={rc}")
+                if rc != 0:
+                    raise RuntimeError(f"{algo} shard {'ab'[i]} rc={rc}")
+                done.setdefault(algo, set()).add(i)
+        for algo, p in list(merge_procs.items()):
+            if p.poll() is not None:
+                rc = p.returncode
+                del merge_procs[algo]
+                log(f"parallel eval {algo} merge rc={rc}")
+                if rc != 0:
+                    raise RuntimeError(f"{algo} eval merge rc={rc}")
+                write_eval_report(algo)
+                merged.add(algo)
+        pending = [a for a in ALGOS
+                   if (P4 / a / "TRAINING_FINISHED").exists()
+                   and a not in merged
+                   and not (P4 / "evaluation" / a / "summary.json").exists()]
+        if not pending and not shard_procs and not merge_procs:
+            break
+        for algo in pending:
+            if algo in merge_procs or len(done.get(algo, set())) < 2:
+                continue
+            merge_procs[algo] = launch(_merge_cmd(algo),
+                                       P4 / f"merge_{algo}.log")
+        for i in (0, 1):
+            for algo in pending:
+                if algo in merge_procs:
+                    continue
+                if i in done.get(algo, ()) or (algo, i) in shard_procs:
+                    continue
+                if len(shard_procs) >= max_shards:
+                    break
+                free = gpu_free_mib()
+                if free is None or free < 10000:
+                    log(f"parallel eval: free={free} MiB < 10000; wait")
+                    break
+                shard_procs[(algo, i)] = launch(
+                    _shard_cmd(algo, i),
+                    P4 / f"eval_{algo}_shard_{'ab'[i]}.log")
+                log(f"parallel eval: start {algo} shard {'ab'[i]} "
+                    f"(free={free:.0f} MiB)")
+        time.sleep(30)
+    for algo in ALGOS:
+        if ((P4 / algo / "TRAINING_FINISHED").exists()
+                and not (P4 / "evaluation" / algo / "summary.json").exists()):
+            raise RuntimeError(f"{algo} eval missing")
 
 
 def gpu_free_mib():
@@ -746,14 +929,14 @@ def main():
         audit_pool()
         conc = smoke_test()
         state(phase="P4_FIVE_ALGORITHM_TRAINING", concurrency=conc)
-        for group in PAIRS:
-            state(phase="P4_FIVE_ALGORITHM_TRAINING", group=group)
-            # During the solo PPO run (~18 GB free) evaluate the finished
-            # algorithms one shard at a time, in parallel with PPO training.
-            train_group(group, concurrent_evals=(group == ["ppo"]))
+        state(phase="P4_FIVE_ALGORITHM_TRAINING", group=["dqn", "ddpg"])
+        train_group(["dqn", "ddpg"])
+        state(phase="P4_FIVE_ALGORITHM_TRAINING", group=["td3", "sac", "ppo"])
+        # PPO takes TD3's slot as soon as TD3 finishes; after SAC ends PPO
+        # runs solo and evaluates finished algorithms one shard at a time.
+        train_td3_sac_ppo()
         state(phase="P4_EVALUATION", training="FINISHED")
-        for algo in ALGOS:
-            eval_algorithm(algo)
+        eval_all_parallel()
         state(phase="P4_BASELINE_EVALUATION")
         eval_baselines()
         plots_and_final()
