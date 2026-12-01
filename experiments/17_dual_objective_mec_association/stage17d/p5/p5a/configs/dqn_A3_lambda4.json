@@ -1,0 +1,29 @@
+{
+  "gamma": 1.0,
+  "episodes": 1000,
+  "seed": 42,
+  "batch": 128,
+  "warmup": 2000,
+  "replay_cap": 50000,
+  "hidden": 256,
+  "lr_dqn": 0.0001,
+  "lr_actor": 0.0003,
+  "tau": 0.005,
+  "target_sync_steps": 200,
+  "ppo_epochs": 4,
+  "ppo_clip": 0.2,
+  "gae_lambda": 0.95,
+  "eval_every": 100,
+  "sac_eta": 0.5,
+  "reward": {
+    "lambda_quality": 1.0,
+    "lambda_latency": 4.0
+  },
+  "notes": {
+    "experiment": "P5-A A3",
+    "gamma": "1.0",
+    "episodes": "1000",
+    "reuse": "A0 reuses P4 DQN first 1000 episodes; A1-A3 fresh runs",
+    "normaliser": "T_max*D_max=200*400=80000 ms"
+  }
+}

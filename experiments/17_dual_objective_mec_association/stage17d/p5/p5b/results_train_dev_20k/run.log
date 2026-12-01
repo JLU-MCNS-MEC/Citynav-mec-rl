@@ -1,0 +1,56 @@
+/home/jlu-mcns/miniconda3/envs/citynav-mec/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  batch 0 states=64
+  batch 20 states=1344
+  batch 40 states=2624
+  batch 60 states=3904
+  batch 80 states=5184
+  batch 100 states=6464
+  batch 120 states=7744
+  batch 140 states=9024
+  batch 160 states=10304
+  batch 180 states=11584
+  batch 200 states=12864
+  batch 220 states=14144
+  batch 240 states=15424
+  batch 260 states=16704
+  batch 280 states=17984
+  batch 300 states=19264
+{
+ "n": 20000,
+ "oracle": {
+  "oracle_accuracy": 0.85025,
+  "best_single": 0.796,
+  "gap_best_single_to_oracle": 0.05424999999999991,
+  "unique_correct": {
+   "small": {
+    "count": 141,
+    "rate": 0.00705
+   },
+   "medium": {
+    "count": 101,
+    "rate": 0.00505
+   },
+   "ts": {
+    "count": 50,
+    "rate": 0.0025
+   },
+   "tm": {
+    "count": 124,
+    "rate": 0.0062
+   },
+   "large": {
+    "count": 82,
+    "rate": 0.0041
+   }
+  }
+ },
+ "experts": {
+  "small": 0.7839,
+  "medium": 0.7892,
+  "ts": 0.796,
+  "tm": 0.79205,
+  "large": 0.7933
+ }
+}
+wrote results_train_dev_20k
