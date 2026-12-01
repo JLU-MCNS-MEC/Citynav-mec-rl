@@ -150,7 +150,7 @@ def dqn_update_p6(ag, replay, device, gamma, total_steps, cfg):
     ag["opt"].step()
     if int(total_steps) % int(cfg["target_sync_steps"]) == 0:
         ag["qt"].load_state_dict(ag["q"].state_dict())
-    return {"loss_q": float(loss.detach()), "grad_q": float(gn_grad),
+    return {"loss_q": float(loss.detach()), "grad_q": float(gn_pre),
             "grad_clip": float(nn_grad), "td_error": float((qv - tgt).abs().mean()),
             "mean_q": float(qv.mean()), "mean_target_q": float(tgt.mean())}
 
@@ -275,6 +275,7 @@ def save_p6(path, algo, ag, cfg, env_cfg, episode, global_step, state,
         }
     if ppo_buf is not None:
         d["ppo_rows"] = len(ppo_buf.rows)
+        d["ppo_buffer"] = list(ppo_buf.rows)
     torch.save(d, path)
 
 
@@ -366,9 +367,8 @@ def main():
             replay.s2[:n] = rp["s2"]; replay.m2[:n] = rp["m2"]
             replay.d[:n] = rp["d"]; replay.size = n; replay.ptr = int(rp["ptr"])
             replay.rng.bit_generator.state = rp["rng"]
-        if args.algorithm == "ppo" and int(ck.get("ppo_rows", 0)) > 0:
-            raise SystemExit("PPO checkpoint has an unconsumed rollout; "
-                             "only post-update checkpoints are supported")
+        if args.algorithm == "ppo":
+            ppo_buf.rows = list(ck.get("ppo_buffer", []))
         print(f"[resume] {args.resume} episode={start_ep} step={total_steps}",
               flush=True)
     hist = (out / "history.jsonl").open("a")

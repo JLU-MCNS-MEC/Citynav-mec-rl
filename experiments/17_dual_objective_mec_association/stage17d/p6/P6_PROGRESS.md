@@ -30,6 +30,7 @@ New independent directory `stage17d/p6/`; Stage 14/P4/P5 untouched.
 |---|---|
 | DQN R0, 5 ep | runs; shaped = base |
 | DQN R1, 5 ep | runs; `shaping_sum = -phi_start` exactly (telescoping) |
+| DQN R1, 60 ep | replay warmup reached; loss_q/grad_q/TD error finite and logged |
 | PPO R0, 50 ep | rollout update fires; approx-KL ≈0.024, 4 epochs; finite losses |
 | DDPG/TD3/SAC R0, 3 ep | all run with P6 schedules |
 | DQN checkpoint→resume | episodes 4–6 exactly match uninterrupted run |
@@ -42,7 +43,10 @@ evaluations will add time. Exact timings will be updated after 500 episodes.
 ## Running
 
 - Stage-1 R1 DQN: `runs/stage1/R1_dqn/`, 1,000 episodes, Dev-60 every 100.
-  Started 21:00; expected ~40–60 min.
+  The first launch exposed a DQN diagnostics-variable bug after replay warmup;
+  it was fixed, a 60-episode update smoke passed, and the run was restarted at
+  21:03 (3/1,000 at 21:04). Expected ~40–60 min. The crashed directory is kept
+  locally as `runs/stage1/R1_dqn_crash_2101/` and is not used.
 
 ## Not yet done
 
