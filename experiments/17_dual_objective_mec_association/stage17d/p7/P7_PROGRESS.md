@@ -1,0 +1,54 @@
+# P7 progress
+
+Updated: 2026-12-02 10:00 (Asia/Shanghai)
+
+## P7-A numerical audit — complete
+
+- R2/R3 DQN last checkpoints are **entirely NaN** in policy and optimizer;
+  first non-finite episode is **768**. Replay contains 18/138 NaN rewards.
+  R3 DQN's node-0 lock is a consequence of NaN Q values (`argmax` → 0), not
+  learned behaviour.
+- R2/R3/R4 PPO have a few NaN shaped-reward episodes at 768 but finite
+  policies; the guarded PPO skipped those updates. Old R2 PPO is fully NaN
+  after ep792.
+- R1 DQN/PPO and R4 DQN are finite; DDPG/TD3 pre-fix runs did not reach ep768
+  and are finite.
+- PPO high entropy + concentrated greedy eval is not a NaN signature; old R2
+  PPO is the real collapse.
+- Report: `reports/P7_NUMERICAL_AUDIT.md`; raw audit `audit/p7a_audit.json`.
+
+## P7-A2 fixes — designed, tests pending
+
+P7 trainer must treat 200-step exhaustion as terminal (no bootstrap), zero
+value on empty masks, flush n-step at episode boundaries, per-task PPO GAE,
+finite replay/update checks, and stop with diagnostics on non-finite values.
+Unit tests on constructed success/failure/timeout/empty-mask trajectories are
+still to be written before P7-E/F.
+
+## P7-B fixed policies — running
+
+Policies: Random, Max-Rate, Min-Latency, Max-Quality, Fixed-Small/TS/Large,
+Frozen-PPO (P6 R3 PPO best). Same first 1,000 P6 tasks and order; 1,000
+episodes each, two processes in parallel. Started 09:58; current progress will
+be reported by the 30-min cron. ETA roughly 2.5–3 h.
+
+## P7-C state design — complete
+
+`P7_STATE_DESIGN.md` and `p7c/state_p7.py`:
+S0 = 127-d original; S1 = 53-d compact MEC state; S2 = 60-d (S1 + 7 directly
+observable navigation features). No predictor, no expert-scoring network, no
+full visual token stream. Training not started.
+
+## P7-D action effectiveness — collector implemented
+
+`p7d/collect_action_states.py` records the percept at each decision, runs all
+five frozen experts on the identical percept, stores S0/S1/S2 and expert
+actions. GPU is currently occupied by the two P7-B processes; collection will
+start after one slot frees.
+
+## Next
+
+1. Finish P7-B; compute fixed-policy MA100/statistics/correlations and ΔG.
+2. Run P7-D state collection and agreement/branch analysis.
+3. Write P7-A2 unit tests/small smoke, then P7-E fixed-20-task S0/S1/S2.
+4. Only after demonstrated learning, consider P7-F and larger training.
