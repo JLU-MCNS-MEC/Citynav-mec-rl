@@ -77,3 +77,11 @@ Only DQN×S0 improved both training and Dev (return +0.080 / +0.130);
 DDPG×S1 and TD3×S0 improved training but Dev stayed 25%; SAC had high Dev
 without training gain; PPO mostly flat/degrading. S1/S2 did not show a general
 advantage. Full table: `reports/P7E_REPORT.md`.
+
+## 2026-12-02 19:05 — P7-D full counterfactual branches
+
+78 divergent states × 5 experts: 37.2% of states change final success across
+experts; 79.5% change length; mean 5/10-step position divergence 2.98/6.78 m.
+Large has the highest branch success (55.1%) at +0.49 s delay vs TS; TS remains
+delay-optimal. Oracle over these states changes 29/1,000 overall successes
+(≈2.9 pp). Report: `reports/P7_COUNTERFACTUAL_REPORT.md`.
