@@ -52,3 +52,20 @@ start after one slot frees.
 2. Run P7-D state collection and agreement/branch analysis.
 3. Write P7-A2 unit tests/small smoke, then P7-E fixed-20-task S0/S1/S2.
 4. Only after demonstrated learning, consider P7-F and larger training.
+
+## 2026-12-02 12:55 — P7-B and P7-D first pass complete
+
+- P7-B all 8 fixed policies, 1,000 tasks each, complete.
+  Max-Quality = Fixed-TS: reward 0.520, SR 58.7%, delay 10.66 s.
+  Frozen-PPO: 0.511 / 58.6% / 11.96 s. Random: 0.460 / 53.9% / 12.63 s.
+  Fixed-policy MA100 relative std 7.6–16.7%; mean pairwise reward
+  correlation 0.543.
+- ΔG (P6 R3 PPO − Max-Quality/TS): mean −0.023, last-100 −0.183.
+  P6 DRL has no sustained gain over the fixed expert baseline.
+- P7-D 1,000 states per trajectory policy: 92.2% all-expert agreement,
+  7.7% two actions, 0.1% three; late-stage disagreement rises slightly.
+  Same-action latency spread mean 110–112 ms.
+- P7-A2 return utilities/unit test pass (terminal step-cap, no cross-episode
+  n-step/GAE, finite replay guards). Full P7 trainer still pending.
+- Next: counterfactual 5/10-step branches on divergent states; P7 trainer and
+  P7-E fixed-20-task tests.
