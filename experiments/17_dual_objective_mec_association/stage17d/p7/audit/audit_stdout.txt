@@ -1,0 +1,743 @@
+{
+ "R1_dqn": {
+  "history": {
+   "episodes": 1000,
+   "nonfinite": {},
+   "first_nonfinite_episode": null,
+   "zero_step_episodes": [],
+   "invalid_mec_episodes": [],
+   "dev_last": {
+    "episode": 1000,
+    "sr": 0.6333333333333333,
+    "d_sum_ms": 12712.282679158832,
+    "policy_entropy_dev": 2.2810731945921745,
+    "max_prob_dev": 0.14078695833914365,
+    "action_hist": [
+     123,
+     0,
+     0,
+     0,
+     0,
+     648,
+     0,
+     0,
+     18,
+     3462
+    ]
+   }
+  },
+  "checkpoints": {
+   "best.pt": {
+    "episode": 1000,
+    "policy_bad": 0,
+    "policy_numel": 202260,
+    "optimizer_bad": 0,
+    "optimizer_numel": 202266,
+    "replay": {
+     "size": 50000,
+     "s_bad": 0,
+     "r_bad": 0,
+     "d_bad": 0
+    }
+   },
+   "last.pt": {
+    "episode": 1000,
+    "policy_bad": 0,
+    "policy_numel": 202260,
+    "optimizer_bad": 0,
+    "optimizer_numel": 202266,
+    "replay": {
+     "size": 50000,
+     "s_bad": 0,
+     "r_bad": 0,
+     "d_bad": 0
+    }
+   }
+  }
+ },
+ "R1_ppo": {
+  "history": {
+   "episodes": 1000,
+   "nonfinite": {},
+   "first_nonfinite_episode": null,
+   "zero_step_episodes": [],
+   "invalid_mec_episodes": [],
+   "dev_last": {
+    "episode": 1000,
+    "sr": 0.5833333333333334,
+    "d_sum_ms": 13988.902590656398,
+    "policy_entropy_dev": 1.9903115966654292,
+    "max_prob_dev": 0.2884816930519373,
+    "action_hist": [
+     2064,
+     0,
+     0,
+     0,
+     1909,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "checkpoints": {
+   "best.pt": {
+    "episode": 100,
+    "policy_bad": 0,
+    "policy_numel": 101387,
+    "optimizer_bad": 0,
+    "optimizer_numel": 202782,
+    "replay": {
+     "size": 0,
+     "s_bad": 0,
+     "r_bad": 0,
+     "d_bad": 0
+    },
+    "ppo_buffer_rows": 483,
+    "ppo_buffer_reward_bad": 0
+   },
+   "last.pt": {
+    "episode": 1000,
+    "policy_bad": 0,
+    "policy_numel": 101387,
+    "optimizer_bad": 0,
+    "optimizer_numel": 202782,
+    "replay": {
+     "size": 0,
+     "s_bad": 0,
+     "r_bad": 0,
+     "d_bad": 0
+    },
+    "ppo_buffer_rows": 264,
+    "ppo_buffer_reward_bad": 0
+   }
+  }
+ },
+ "R2_dqn": {
+  "history": {
+   "episodes": 2000,
+   "nonfinite": {
+    "reward": [
+     768,
+     1083,
+     1723
+    ],
+    "loss_q": [
+     768,
+     769,
+     770,
+     771,
+     772
+    ],
+    "grad_q": [
+     768,
+     769,
+     770,
+     771,
+     772
+    ],
+    "mean_q": [
+     768,
+     769,
+     770,
+     771,
+     772
+    ],
+    "mean_target_q": [
+     768,
+     769,
+     770,
+     771,
+     772
+    ],
+    "shaping_sum": [
+     768,
+     1083,
+     1723
+    ]
+   },
+   "first_nonfinite_episode": 768,
+   "zero_step_episodes": [],
+   "invalid_mec_episodes": [],
+   "dev_last": {
+    "episode": 2000,
+    "sr": 0.43333333333333335,
+    "d_sum_ms": 13476.802708252982,
+    "policy_entropy_dev": null,
+    "max_prob_dev": null,
+    "action_hist": [
+     3660,
+     61,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "checkpoints": {
+   "best.pt": "missing",
+   "last.pt": {
+    "episode": 2000,
+    "policy_bad": 202260,
+    "policy_numel": 202260,
+    "optimizer_bad": 202260,
+    "optimizer_numel": 202266,
+    "replay": {
+     "size": 50000,
+     "s_bad": 0,
+     "r_bad": 18,
+     "d_bad": 0
+    }
+   }
+  }
+ },
+ "R2_ppo_fixed": {
+  "history": {
+   "episodes": 2000,
+   "nonfinite": {
+    "reward": [
+     768,
+     1083
+    ],
+    "shaping_sum": [
+     768,
+     1083
+    ]
+   },
+   "first_nonfinite_episode": 768,
+   "zero_step_episodes": [],
+   "invalid_mec_episodes": [],
+   "dev_last": {
+    "episode": 2000,
+    "sr": 0.48333333333333334,
+    "d_sum_ms": 14961.184235405857,
+    "policy_entropy_dev": 1.9191243447169761,
+    "max_prob_dev": 0.28663984137561255,
+    "action_hist": [
+     3756,
+     0,
+     210,
+     30,
+     0,
+     0,
+     0,
+     0,
+     70,
+     90
+    ]
+   }
+  },
+  "checkpoints": {
+   "best.pt": "missing",
+   "last.pt": {
+    "episode": 2000,
+    "policy_bad": 0,
+    "policy_numel": 101387,
+    "optimizer_bad": 0,
+    "optimizer_numel": 202782,
+    "replay": {
+     "size": 0,
+     "s_bad": 0,
+     "r_bad": 0,
+     "d_bad": 0
+    },
+    "ppo_buffer_rows": 742,
+    "ppo_buffer_reward_bad": 0
+   }
+  }
+ },
+ "R3_dqn": {
+  "history": {
+   "episodes": 4000,
+   "nonfinite": {
+    "reward": [
+     768,
+     1083,
+     1723,
+     2774,
+     2995
+    ],
+    "loss_q": [
+     768,
+     769,
+     770,
+     771,
+     772
+    ],
+    "grad_q": [
+     768,
+     769,
+     770,
+     771,
+     772
+    ],
+    "mean_q": [
+     768,
+     769,
+     770,
+     771,
+     772
+    ],
+    "mean_target_q": [
+     768,
+     769,
+     770,
+     771,
+     772
+    ],
+    "shaping_sum": [
+     768,
+     1083,
+     1723,
+     2774,
+     2995
+    ]
+   },
+   "first_nonfinite_episode": 768,
+   "zero_step_episodes": [],
+   "invalid_mec_episodes": [],
+   "dev_last": {
+    "episode": 4000,
+    "sr": 0.43333333333333335,
+    "d_sum_ms": 13476.802708252982,
+    "policy_entropy_dev": null,
+    "max_prob_dev": null,
+    "action_hist": [
+     3660,
+     61,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "checkpoints": {
+   "best.pt": "missing",
+   "last.pt": {
+    "episode": 4000,
+    "policy_bad": 202260,
+    "policy_numel": 202260,
+    "optimizer_bad": 202260,
+    "optimizer_numel": 202266,
+    "replay": {
+     "size": 50000,
+     "s_bad": 0,
+     "r_bad": 138,
+     "d_bad": 0
+    }
+   }
+  }
+ },
+ "R3_ppo_fixed": {
+  "history": {
+   "episodes": 4000,
+   "nonfinite": {
+    "reward": [
+     768,
+     1083,
+     2995,
+     3246,
+     3719
+    ],
+    "shaping_sum": [
+     768,
+     1083,
+     2995,
+     3246,
+     3719
+    ]
+   },
+   "first_nonfinite_episode": 768,
+   "zero_step_episodes": [],
+   "invalid_mec_episodes": [],
+   "dev_last": {
+    "episode": 4000,
+    "sr": 0.65,
+    "d_sum_ms": 10778.913390791207,
+    "policy_entropy_dev": 2.1382183801184715,
+    "max_prob_dev": 0.20449153802619882,
+    "action_hist": [
+     0,
+     0,
+     606,
+     0,
+     0,
+     0,
+     62,
+     0,
+     0,
+     3263
+    ]
+   }
+  },
+  "checkpoints": {
+   "best.pt": {
+    "episode": 2200,
+    "policy_bad": 0,
+    "policy_numel": 101387,
+    "optimizer_bad": 0,
+    "optimizer_numel": 202782,
+    "replay": {
+     "size": 0,
+     "s_bad": 0,
+     "r_bad": 0,
+     "d_bad": 0
+    },
+    "ppo_buffer_rows": 1160,
+    "ppo_buffer_reward_bad": 0
+   },
+   "last.pt": {
+    "episode": 4000,
+    "policy_bad": 0,
+    "policy_numel": 101387,
+    "optimizer_bad": 0,
+    "optimizer_numel": 202782,
+    "replay": {
+     "size": 0,
+     "s_bad": 0,
+     "r_bad": 0,
+     "d_bad": 0
+    },
+    "ppo_buffer_rows": 1658,
+    "ppo_buffer_reward_bad": 0
+   }
+  }
+ },
+ "R4_dqn": {
+  "history": {
+   "episodes": 1000,
+   "nonfinite": {},
+   "first_nonfinite_episode": null,
+   "zero_step_episodes": [],
+   "invalid_mec_episodes": [],
+   "dev_last": {
+    "episode": 1000,
+    "sr": 0.45,
+    "d_sum_ms": 9557.825398491941,
+    "policy_entropy_dev": 2.2998480494490128,
+    "max_prob_dev": 0.10548831072044329,
+    "action_hist": [
+     117,
+     961,
+     165,
+     26,
+     309,
+     417,
+     597,
+     382,
+     189,
+     94
+    ]
+   }
+  },
+  "checkpoints": {
+   "best.pt": {
+    "episode": 100,
+    "policy_bad": 0,
+    "policy_numel": 202260,
+    "optimizer_bad": 0,
+    "optimizer_numel": 202266,
+    "replay": {
+     "size": 6552,
+     "s_bad": 0,
+     "r_bad": 0,
+     "d_bad": 0
+    }
+   },
+   "last.pt": {
+    "episode": 1000,
+    "policy_bad": 0,
+    "policy_numel": 202260,
+    "optimizer_bad": 0,
+    "optimizer_numel": 202266,
+    "replay": {
+     "size": 50000,
+     "s_bad": 0,
+     "r_bad": 0,
+     "d_bad": 0
+    }
+   }
+  }
+ },
+ "R4_ppo": {
+  "history": {
+   "episodes": 1000,
+   "nonfinite": {
+    "reward": [
+     768
+    ],
+    "shaping_sum": [
+     768
+    ]
+   },
+   "first_nonfinite_episode": 768,
+   "zero_step_episodes": [],
+   "invalid_mec_episodes": [],
+   "dev_last": {
+    "episode": 1000,
+    "sr": 0.6166666666666667,
+    "d_sum_ms": 12497.407461767927,
+    "policy_entropy_dev": 2.071569003870286,
+    "max_prob_dev": 0.2759017409150112,
+    "action_hist": [
+     0,
+     0,
+     3844,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "checkpoints": {
+   "best.pt": {
+    "episode": 600,
+    "policy_bad": 0,
+    "policy_numel": 101387,
+    "optimizer_bad": 0,
+    "optimizer_numel": 202782,
+    "replay": {
+     "size": 0,
+     "s_bad": 0,
+     "r_bad": 0,
+     "d_bad": 0
+    },
+    "ppo_buffer_rows": 861,
+    "ppo_buffer_reward_bad": 0
+   },
+   "last.pt": {
+    "episode": 1000,
+    "policy_bad": 0,
+    "policy_numel": 101387,
+    "optimizer_bad": 0,
+    "optimizer_numel": 202782,
+    "replay": {
+     "size": 0,
+     "s_bad": 0,
+     "r_bad": 0,
+     "d_bad": 0
+    },
+    "ppo_buffer_rows": 1301,
+    "ppo_buffer_reward_bad": 0
+   }
+  }
+ },
+ "R2_ppo_old": {
+  "history": {
+   "episodes": 1000,
+   "nonfinite": {
+    "reward": [
+     768
+    ],
+    "shaping_sum": [
+     768
+    ],
+    "loss_pi": [
+     792,
+     793,
+     794,
+     795,
+     796
+    ],
+    "loss_v": [
+     792,
+     793,
+     794,
+     795,
+     796
+    ],
+    "grad_pi": [
+     792,
+     793,
+     794,
+     795,
+     796
+    ]
+   },
+   "first_nonfinite_episode": 768,
+   "zero_step_episodes": [
+    793,
+    794,
+    795,
+    796,
+    797
+   ],
+   "invalid_mec_episodes": [
+    793,
+    794,
+    795,
+    796,
+    797
+   ],
+   "dev_last": {
+    "episode": 1000,
+    "sr": 0.0,
+    "d_sum_ms": 0.0,
+    "policy_entropy_dev": null,
+    "max_prob_dev": null,
+    "action_hist": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "checkpoints": {
+   "best.pt": {
+    "episode": 100,
+    "policy_bad": 0,
+    "policy_numel": 101387,
+    "optimizer_bad": 0,
+    "optimizer_numel": 202782,
+    "replay": {
+     "size": 0,
+     "s_bad": 0,
+     "r_bad": 0,
+     "d_bad": 0
+    },
+    "ppo_buffer_rows": 392,
+    "ppo_buffer_reward_bad": 0
+   },
+   "last.pt": {
+    "episode": 1000,
+    "policy_bad": 101387,
+    "policy_numel": 101387,
+    "optimizer_bad": 202774,
+    "optimizer_numel": 202782,
+    "replay": {
+     "size": 0,
+     "s_bad": 0,
+     "r_bad": 0,
+     "d_bad": 0
+    }
+   }
+  }
+ },
+ "DDPG_pre_fix": {
+  "history": {
+   "episodes": 328,
+   "nonfinite": {},
+   "first_nonfinite_episode": null,
+   "zero_step_episodes": [],
+   "invalid_mec_episodes": [],
+   "dev_last": {
+    "episode": 300,
+    "sr": 0.55,
+    "d_sum_ms": 10300.511294477312,
+    "policy_entropy_dev": 0.1673959528874617,
+    "max_prob_dev": 0.9332635591143653,
+    "action_hist": [
+     0,
+     0,
+     450,
+     595,
+     0,
+     1630,
+     0,
+     212,
+     7,
+     781
+    ]
+   }
+  },
+  "checkpoints": {
+   "best.pt": {
+    "episode": 300,
+    "policy_bad": 0,
+    "policy_numel": 405034,
+    "optimizer_bad": 0,
+    "optimizer_numel": 404532,
+    "replay": {
+     "size": 19843,
+     "s_bad": 0,
+     "r_bad": 0,
+     "d_bad": 0
+    }
+   },
+   "last.pt": {
+    "episode": 300,
+    "policy_bad": 0,
+    "policy_numel": 405034,
+    "optimizer_bad": 0,
+    "optimizer_numel": 404532,
+    "replay": {
+     "size": 19843,
+     "s_bad": 0,
+     "r_bad": 0,
+     "d_bad": 0
+    }
+   }
+  }
+ },
+ "TD3_pre_fix": {
+  "history": {
+   "episodes": 300,
+   "nonfinite": {},
+   "first_nonfinite_episode": null,
+   "zero_step_episodes": [],
+   "invalid_mec_episodes": [],
+   "dev_last": {
+    "episode": 200,
+    "sr": 0.5833333333333334,
+    "d_sum_ms": 10928.575739330858,
+    "policy_entropy_dev": 0.2112987656094314,
+    "max_prob_dev": 0.9154873897272031,
+    "action_hist": [
+     221,
+     0,
+     1676,
+     0,
+     0,
+     716,
+     336,
+     140,
+     479,
+     572
+    ]
+   }
+  },
+  "checkpoints": {
+   "best.pt": {
+    "episode": 200,
+    "policy_bad": 0,
+    "policy_numel": 607294,
+    "optimizer_bad": 0,
+    "optimizer_numel": 606798,
+    "replay": {
+     "size": 12781,
+     "s_bad": 0,
+     "r_bad": 0,
+     "d_bad": 0
+    }
+   },
+   "last.pt": {
+    "episode": 300,
+    "policy_bad": 0,
+    "policy_numel": 607294,
+    "optimizer_bad": 0,
+    "optimizer_numel": 606798,
+    "replay": {
+     "
