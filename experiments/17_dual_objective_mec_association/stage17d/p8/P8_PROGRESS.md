@@ -39,3 +39,17 @@ Updated: 2026-12-02 19:27
   max_quality + fixed_large first, then max_rate/min_latency/random.
 - Formal 4,000-episode training has NOT started; it waits for the baselines
   and the checkpoint/resume test.
+
+## 2026-12-02 20:00 — formal training started
+
+- Checkpoint resume test PASS (DQN ep20 resume matches uninterrupted ep21–30).
+- Five Dev-300 fixed baselines complete; under the new reward Fixed-Large
+  (0.419) > Max-Quality/TS (0.394) > Max-Rate (0.388) > Min-Latency (0.367)
+  > Random (0.304).
+- DQN and PPO launched 20:00 with two-way concurrency; SAC/TD3/DDPG queued.
+- At 20:28 DQN/PPO are at 500/4000; Dev-300 evaluation in progress.
+- First-500 return: DQN 0.3167 (std 0.620, P5–P95 −0.745–0.965), PPO 0.3060
+  (std 0.618, P5–P95 −0.745–0.964). MA100 mean/std: DQN 0.315/0.069,
+  PPO 0.297/0.034. No NaN/Inf.
+- Note: the first 500 history rows did not yet include node/expert shares;
+  logging was added for subsequent starts. Dev-300 at 500 is pending.

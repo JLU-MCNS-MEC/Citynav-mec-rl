@@ -218,7 +218,12 @@ def main():
             (out / "NUMERIC_FAILURE.json").write_text(json.dumps(
                 {"episode": ep, "metrics": last}, indent=2))
             raise SystemExit("non-finite update; diagnostic saved")
+        expert_sel = {k: 0 for k in ("small", "medium", "ts", "tm", "large")}
+        for i, v in enumerate(env.model_selection):
+            expert_sel[env.nodes[i]["model_type"]] += int(v)
         rec = {"episode": ep, "task_index": int(task["index"]),
+               "expert_selection": expert_sel,
+               "model_selection": env.model_selection.astype(int).tolist(),
                "reward": ep_r, "success": bool(env.success),
                "failure": env.failure, "steps": int(env.step_idx),
                "d_sum_ms": float(env.cumulative_coll_latency_ms),
