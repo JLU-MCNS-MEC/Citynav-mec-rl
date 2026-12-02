@@ -47,7 +47,8 @@ def phi_progress(env) -> float:
         near = sum(float(np.linalg.norm(np.asarray(p[:2], np.float64) - pos)) < 10.0
                    for p in hist[1])
         revisit = near / max(len(hist[1]), 1)
-    return float(-(dist / 500.0) - 0.1 * head_err - 0.05 * revisit)
+    val = float(-(dist / 500.0) - 0.1 * head_err - 0.05 * revisit)
+    return val if math.isfinite(val) else 0.0
 
 
 def terminal_phi() -> float:
@@ -95,7 +96,7 @@ def nav_features(env) -> np.ndarray:
     feas = np.asarray([r["feasible"] for r in rows], np.float64)
     budget = max(float(getattr(env, "energy_budget_j", 360000.0)), 1e-9)
     dmax = max(float(env.cfg.d_max_ms), 1e-9)
-    return np.asarray([
+    vec = np.asarray([
         dist / 500.0, head, ent, unc / 100.0, hlen, revisit,
         float(getattr(env, "step_idx", 0)) / 200.0,
         float(getattr(env, "remaining_energy_j", budget)) / budget,
@@ -105,6 +106,7 @@ def nav_features(env) -> np.ndarray:
         float(costs.mean() / budget) if len(costs) else 0.0,
         float(feas.mean()) if len(feas) else 0.0,
     ], np.float32)
+    return np.nan_to_num(vec, nan=0.0, posinf=1e6, neginf=-1e6)
 
 
 class _Predictor:
@@ -137,10 +139,13 @@ class _Predictor:
     def __call__(self, feat: np.ndarray) -> float:
         import torch
         x = (np.asarray(feat, np.float32) - self.mean) / (self.std + 1e-8)
+        x = np.nan_to_num(x, nan=0.0, posinf=1e6, neginf=-1e6)
         with torch.no_grad():
             out = float(self.model(torch.as_tensor(x[None], dtype=torch.float32))[0])
+        if not math.isfinite(out):
+            return 0.0
         if self.kind == "success":
-            return 1.0 / (1.0 + math.exp(-out))
+            return 1.0 / (1.0 + math.exp(-max(min(out, 60.0), -60.0)))
         return out
 
 
@@ -167,8 +172,10 @@ def phi_from_config(env, reward_cfg: dict) -> float:
         p3 = _load_predictor(reward_cfg["r3_path"])
         p_hat = p3(feat)
     if kind == "R2":
-        return float(-l_hat / 200.0)
-    if kind == "R3":
-        return float(p_hat)
-    w = float(reward_cfg.get("omega", 0.5))
-    return float(w * p_hat - (1.0 - w) * l_hat / 200.0)
+        val = float(-l_hat / 200.0)
+    elif kind == "R3":
+        val = float(p_hat)
+    else:
+        w = float(reward_cfg.get("omega", 0.5))
+        val = float(w * p_hat - (1.0 - w) * l_hat / 200.0)
+    return val if math.isfinite(val) else 0.0

@@ -205,9 +205,16 @@ def ppo_update_p6(ag, buf, device, cfg, gamma=1.0, gae_lambda=0.95):
             delta = R[t] + gamma * (1 - TERM[t]) * v_next - float(VAL[t])
             last_gae = delta + gamma * gae_lambda * (1 - TERM[t]) * last_gae
             adv[t] = last_gae
-    returns = torch.as_tensor(adv + VAL, dtype=torch.float32, device=device)
-    adv_t = torch.as_tensor(adv, dtype=torch.float32, device=device)
+    if not (np.isfinite(R).all() and np.isfinite(VAL).all()
+            and np.isfinite(LOGP.cpu().numpy()).all()
+            and np.isfinite(adv).all()):
+        buf.clear()
+        return {"ppo_skipped_nonfinite": 1}
+    returns = torch.as_tensor(np.nan_to_num(adv + VAL), dtype=torch.float32,
+                              device=device)
+    adv_t = torch.as_tensor(np.nan_to_num(adv), dtype=torch.float32, device=device)
     adv_t = (adv_t - adv_t.mean()) / (adv_t.std() + 1e-8)
+    adv_t = torch.nan_to_num(torch.clamp(adv_t, -10.0, 10.0))
     n = len(rows)
     mb = int(cfg.get("ppo_minibatch", 128))
     last = {}
@@ -219,7 +226,7 @@ def ppo_update_p6(ag, buf, device, cfg, gamma=1.0, gae_lambda=0.95):
             logits, val = ag["ac"](S[idx])
             p = base.masked_softmax(logits, M[idx])
             logp = torch.log(p.gather(1, A[idx, None]).squeeze(1) + 1e-12)
-            ratio = torch.exp(logp - LOGP[idx])
+            ratio = torch.exp(torch.clamp(logp - LOGP[idx], -20.0, 20.0))
             surr1 = ratio * adv_t[idx]
             surr2 = torch.clamp(ratio, 1 - float(cfg.get("ppo_clip", 0.2)),
                                 1 + float(cfg.get("ppo_clip", 0.2))) * adv_t[idx]
@@ -228,8 +235,14 @@ def ppo_update_p6(ag, buf, device, cfg, gamma=1.0, gae_lambda=0.95):
                 - float(cfg.get("ppo_entropy", 0.01)) * ent
             loss_v = F.mse_loss(val, returns[idx])
             loss = loss_pi + 0.5 * loss_v
+            if not torch.isfinite(loss):
+                ag["opt"].zero_grad()
+                continue
             ag["opt"].zero_grad(); loss.backward()
             gn = base.grad_norm(ag["ac"].parameters())
+            if not np.isfinite(gn):
+                ag["opt"].zero_grad()
+                continue
             torch.nn.utils.clip_grad_norm_(ag["ac"].parameters(), 1.0)
             ag["opt"].step()
             with torch.no_grad():
