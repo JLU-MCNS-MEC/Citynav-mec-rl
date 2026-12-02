@@ -21,6 +21,7 @@ for p in [HERE,
           REPO / "experiments/17_dual_objective_mec_association/stage17c",
           REPO / "experiments/17_dual_objective_mec_association/src",
           REPO / "experiments/17_dual_objective_mec_association/stage17d/p7/p7c",
+          REPO / "experiments/17_dual_objective_mec_association/stage17d/p6",
           REPO / "experiments/16_cumulative_e2e_association/p1",
           REPO / "experiments/12_hetero_mec_association/scripts"]:
     sys.path.insert(0, str(p))
@@ -98,8 +99,9 @@ def main():
                  state_e2e_from_pool=True, step_cap=cfg.max_steps)
     env.expert_quality = dict(pool.quality)
     net = load_ppo(args.ppo_ckpt, args.device) if args.policy == "frozen_ppo" else None
-    nodes = expert_nodes(env)
     tasks = splits()["train"][:args.tasks]
+    env.start(tasks[0])
+    nodes = expert_nodes(env)
     rows = []
     for ti, task in enumerate(tasks):
         env.start(task)

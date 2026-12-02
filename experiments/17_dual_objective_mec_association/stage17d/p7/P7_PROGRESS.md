@@ -69,3 +69,11 @@ start after one slot frees.
   n-step/GAE, finite replay guards). Full P7 trainer still pending.
 - Next: counterfactual 5/10-step branches on divergent states; P7 trainer and
   P7-E fixed-20-task tests.
+
+## 2026-12-02 17:20 — P7-E complete
+
+All 15 runs (DQN/DDPG/TD3/SAC/PPO × S0/S1/S2, 500 episodes) finished.
+Only DQN×S0 improved both training and Dev (return +0.080 / +0.130);
+DDPG×S1 and TD3×S0 improved training but Dev stayed 25%; SAC had high Dev
+without training gain; PPO mostly flat/degrading. S1/S2 did not show a general
+advantage. Full table: `reports/P7E_REPORT.md`.
