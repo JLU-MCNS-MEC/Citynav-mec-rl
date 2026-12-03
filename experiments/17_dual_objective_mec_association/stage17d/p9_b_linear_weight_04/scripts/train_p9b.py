@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+"""P9 trainer: DQN / PPO / SAC, S0, reward -0.3*D_coll/10000 + success."""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import random
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+
+HERE = Path(__file__).resolve().parent
+P9 = HERE.parent
+REPO = P9.parents[3]
+for p in [HERE, P9 / "rewards",
+          REPO / "experiments/17_dual_objective_mec_association/stage17d/p9/rewards",
+          REPO / "experiments/17_dual_objective_mec_association/stage17c",
+          REPO / "experiments/17_dual_objective_mec_association/src",
+          REPO / "experiments/17_dual_objective_mec_association/stage17d/p6",
+          REPO / "experiments/17_dual_objective_mec_association/stage17d/p7"]:
+    sys.path.insert(0, str(p))
+
+import train17c as base  # noqa: E402
+from reward_p9 import RewardP9  # noqa: E402
+from tasks_p6 import splits  # noqa: E402
+from train_p6 import PPOBuffer, NStepReplay, epsilon  # noqa: E402
+from updates_p9 import (act_p9, make_agents_p9, dqn_update_p9,
+                        sac_update_p9, ppo_update_p9)  # noqa: E402
+
+SCHEDULE = 4000
+TYPES = ("small", "medium", "ts", "tm", "large")
+UPDATE_EVERY = 4
+
+
+def state_s0(env, cfg):
+    return base.build_state17(env, cfg)
+
+
+def shares(env):
+    ex = {k: 0 for k in TYPES}
+    for i, v in enumerate(env.model_selection):
+        ex[env.nodes[i]["model_type"]] += int(v)
+    return ex, env.model_selection.astype(int).tolist()
+
+
+def finish_eval_row(env, task, reward, regret, n_reg):
+    nodes, node_list = shares(env)
+    svc = max(int(env.service_attempt_count), 1)
+    return {"task_index": int(task["index"]), "success": bool(env.success),
+            "failure": env.failure, "reward": float(reward),
+            "steps": int(env.step_idx), "d_sum_ms": float(env.cumulative_coll_latency_ms),
+            "service_count": int(env.service_attempt_count),
+            "mean_step_latency_ms": float(env.cumulative_coll_latency_ms) / svc,
+            "latency_regret_mean": float(np.mean(regret)) if regret else None,
+            "latency_min_mean": None,  # filled by caller
+            "expert_selection": nodes, "model_selection": node_list}
+
+
+def evaluate(algo, ag, env, tasks, cfg, device, delay_weight=0.4):
+    rows = []
+    for t in tasks:
+        env.start(t); reward = RewardP9(delay_weight); reward.reset(env)
+        s, meta = state_s0(env, cfg); done = False; total = 0.0
+        regret, mins = [], []
+        while not done:
+            a, _, _ = act_p9(algo, ag, s, meta["feasible_mec_mask"], device,
+                             np.random.default_rng(0), 1, explore=False)
+            if a is None:
+                _, done, info = env.step(None)
+            else:
+                lat = np.asarray(meta["candidate_service_latency_ms"], np.float64)
+                mask = np.asarray(meta["feasible_mec_mask"]) > 0.5
+                if mask.any():
+                    mn = float(lat[mask].min()); mins.append(mn)
+                    regret.append(float(lat[a] - mn))
+                _, done, info = env.step(a)
+            total += reward.step(env, info, done)
+            if not done:
+                s, meta = state_s0(env, cfg)
+        row = finish_eval_row(env, t, total, regret, len(regret))
+        row["latency_min_mean"] = float(np.mean(mins)) if mins else None
+        rows.append(row)
+    succ = [r for r in rows if r["success"]]
+    fail = [r for r in rows if not r["success"]]
+    def mean(xs, k):
+        v = [x[k] for x in xs if x[k] is not None]
+        return float(np.mean(v)) if v else None
+    agg = {"n": len(rows), "reward": float(np.mean([r["reward"] for r in rows])),
+           "sr": float(np.mean([r["success"] for r in rows])),
+           "delay_ms": float(np.mean([r["d_sum_ms"] for r in rows])),
+           "steps": float(np.mean([r["steps"] for r in rows])),
+           "success_delay_ms": mean(succ, "d_sum_ms"),
+           "failure_delay_ms": mean(fail, "d_sum_ms"),
+           "mean_step_latency_ms": mean(rows, "mean_step_latency_ms"),
+           "service_count": float(np.mean([r["service_count"] for r in rows])),
+           "latency_regret_mean": mean(rows, "latency_regret_mean"),
+           "latency_min_mean": mean(rows, "latency_min_mean"),
+           "failure_counts": {k: int(sum(r["failure"] == k for r in rows))
+                              for k in sorted({r["failure"] for r in rows})}}
+    return agg, rows
+
+
+def save_ckpt(path, algo, ag, cfg, ep, global_step, updates, perm, ptr, rng,
+              perm_rng, replay, ppo_buf, best):
+    d = {"p9": True, "algorithm": algo, "episode": ep,
+         "global_step": global_step, "updates": updates,
+         "critic_updates": int(ag.get("critic_updates", 0)),
+         "config": cfg, "policy": base.policy_state(algo, ag),
+         "optimizers": base.optimizer_state(algo, ag),
+         "state": {"perm": perm.tolist(), "ptr": ptr,
+                   "np_rng": rng.bit_generator.state,
+                   "perm_rng": perm_rng.bit_generator.state},
+         "rng": {"torch": torch.get_rng_state(),
+                 "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [],
+                 "numpy": np.random.get_state(),
+                 "python": random.getstate()},
+         "best": best}
+    if replay is not None:
+        d["replay"] = {"s": replay.s[:replay.size].copy(),
+                       "m": replay.m[:replay.size].copy(),
+                       "a": replay.a[:replay.size].copy(),
+                       "r": replay.r[:replay.size].copy(),
+                       "s2": replay.s2[:replay.size].copy(),
+                       "m2": replay.m2[:replay.size].copy(),
+                       "d": replay.d[:replay.size].copy(),
+                       "size": replay.size, "ptr": replay.ptr,
+                       "rng": replay.rng.bit_generator.state}
+    if ppo_buf is not None:
+        d["ppo_rows"] = list(ppo_buf.rows)
+    torch.save(d, path)
+
+
+def load_ckpt(path, algo, ag):
+    ck = torch.load(path, map_location="cpu", weights_only=False)
+    if not ck.get("p9"):
+        raise SystemExit("not a P9 checkpoint")
+    for k, v in ck["policy"].items():
+        if k == "log_alpha":
+            with torch.no_grad():
+                ag["log_alpha"].copy_(v.to(ag["log_alpha"].device))
+        elif k in ag:
+            ag[k].load_state_dict(v)
+    for k, v in ck["optimizers"].items():
+        if k in ag:
+            ag[k].load_state_dict(v)
+    ag["critic_updates"] = int(ck.get("critic_updates", 0))
+    return ck
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--algorithm", choices=["dqn", "ppo", "sac"], required=True)
+    ap.add_argument("--episodes", type=int, default=4000)
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--eval-every", type=int, default=500)
+    ap.add_argument("--save-every", type=int, default=100)
+    ap.add_argument("--resume", default="")
+    ap.add_argument("--no-final-residual", action="store_true")
+    ap.add_argument("--delay-weight", type=float, default=0.4)
+    args = ap.parse_args()
+    cfg = base.resolve_config({"episodes": args.episodes, "seed": args.seed,
+                               "eval_every": args.eval_every},
+                              Path(REPO / "experiments/17_dual_objective_mec_association/stage17c/train_config.json"))
+    cfg.update({"ppo_minibatch": 128, "ppo_entropy": 0.001,
+                "ppo_target_kl": 0.02, "ppo_gae_lambda": 0.99,
+                "sac_alpha_init": 3e-4, "sac_alpha_min": 1e-5,
+                "sac_alpha_max": 1e-3, "sac_eta": 0.5, "sac_auto_alpha": True,
+                "target_sync_steps": 200, "update_every": UPDATE_EVERY})
+    torch.set_num_threads(int(os.environ.get("S17C_THREADS", "4")))
+    torch.manual_seed(args.seed); np.random.seed(args.seed); random.seed(args.seed)
+    out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
+    pool = base.load_pool("p4", args.device)
+    cfg["_pool"] = {"version": pool.version, "sha256": dict(pool.sha256),
+                    "checkpoints": dict(pool.checkpoints)}
+    env_cfg = base.load_config(str(REPO / "experiments/17_dual_objective_mec_association/configs/default.json"))
+    sp = splits(); train_tasks, dev300 = sp["train"], sp["dev300"]
+    env = base.EpisodeEnv17(base.build_deployment_by_map(), args.device,
+                            pool.models, base.load_norm(), env_cfg,
+                            flops_map=pool.flops, state_e2e_from_pool=True,
+                            step_cap=env_cfg.max_steps)
+    env.expert_quality = dict(pool.quality)
+    ag = make_agents_p9(args.algorithm, args.device, cfg, 127)
+    replay = base.Replay17(127, base.N_ACT, int(cfg["replay_cap"]), args.seed)
+    nstep = NStepReplay(5, replay) if args.algorithm == "dqn" else None
+    ppo_buf = PPOBuffer() if args.algorithm == "ppo" else None
+    rng = np.random.default_rng(args.seed)
+    perm_rng = np.random.default_rng(args.seed)
+    perm = perm_rng.permutation(len(train_tasks))
+    ptr = 0; global_step = 0; start_ep = 0; updates = 0; best = None
+    if args.resume:
+        ck = load_ckpt(args.resume, args.algorithm, ag)
+        st = ck["state"]
+        perm = np.asarray(st["perm"], np.int64); ptr = int(st["ptr"])
+        rng.bit_generator.state = st["np_rng"]
+        perm_rng.bit_generator.state = st["perm_rng"]
+        torch.set_rng_state(ck["rng"]["torch"])
+        if ck["rng"].get("cuda"):
+            torch.cuda.set_rng_state_all(ck["rng"]["cuda"])
+        np.random.set_state(ck["rng"]["numpy"]); random.setstate(ck["rng"]["python"])
+        global_step = int(ck.get("global_step", 0)); start_ep = int(ck.get("episode", 0))
+        updates = int(ck.get("updates", 0)); best = ck.get("best")
+        if "replay" in ck:
+            rp = ck["replay"]; n = rp["size"]
+            replay.s[:n] = rp["s"]; replay.m[:n] = rp["m"]; replay.a[:n] = rp["a"]
+            replay.r[:n] = rp["r"]; replay.s2[:n] = rp["s2"]; replay.m2[:n] = rp["m2"]
+            replay.d[:n] = rp["d"]; replay.size = n; replay.ptr = rp["ptr"]
+            replay.rng.bit_generator.state = rp["rng"]
+        if ppo_buf is not None:
+            ppo_buf.rows = list(ck.get("ppo_rows", []))
+        print(f"[resume] ep={start_ep} step={global_step} updates={updates}", flush=True)
+    (out / "effective_config.json").write_text(json.dumps(
+        {"algorithm": args.algorithm, "delay_weight": args.delay_weight,
+         "episodes": args.episodes,
+         "seed": args.seed, "eval_every": args.eval_every,
+         "save_every": args.save_every, "config": cfg}, indent=2, default=str))
+    hist = (out / "history.jsonl").open("a")
+    devp = (out / "dev.jsonl").open("a")
+    devrows = (out / "dev_tasks.jsonl").open("a")
+    reward = RewardP9(args.delay_weight)
+    for ep in range(start_ep + 1, args.episodes + 1):
+        frac = (ep - 1) / (SCHEDULE - 1)
+        lo = 1e-4 if args.algorithm == "dqn" else 3e-4
+        hi = 3e-5 if args.algorithm == "dqn" else 1e-4
+        for key, opt in ag.items():
+            if key.startswith("opt") and key != "opt_alpha":
+                for g in opt.param_groups:
+                    g["lr"] = lo + (hi - lo) * frac
+        if ptr >= len(perm):
+            perm = perm_rng.permutation(len(train_tasks)); ptr = 0
+        task = train_tasks[int(perm[ptr])]; ptr += 1
+        env.start(task); reward.reset(env); s, meta = state_s0(env, env_cfg)
+        done, ep_r = False, 0.0
+        regret, mins = [], []
+        last = {}
+        while not done:
+            a, logp, val = act_p9(args.algorithm, ag, s, meta["feasible_mec_mask"],
+                                  args.device, rng, ep)
+            if a is None:
+                _, done, info = env.step(None)
+                ep_r += reward.step(env, info, done)
+                break
+            lat = np.asarray(meta["candidate_service_latency_ms"], np.float64)
+            mask = np.asarray(meta["feasible_mec_mask"]) > 0.5
+            if mask.any():
+                mn = float(lat[mask].min()); mins.append(mn)
+                regret.append(float(lat[a] - mn))
+            _, done, info = env.step(a)
+            r = reward.step(env, info, done); ep_r += r
+            s2, meta2 = state_s0(env, env_cfg)
+            if args.algorithm == "dqn":
+                nstep.add(s, meta["feasible_mec_mask"], a, r, bool(done),
+                          s2, meta2["feasible_mec_mask"])
+            elif args.algorithm == "ppo":
+                ppo_buf.add(s, meta["feasible_mec_mask"], a, r, bool(done), False,
+                            logp, val, s2, meta2["feasible_mec_mask"])
+            else:
+                replay.add(s, meta["feasible_mec_mask"], a, r, s2,
+                           meta2["feasible_mec_mask"], 1.0 if done else 0.0)
+            s, meta = s2, meta2
+            global_step += 1
+            if args.algorithm in ("dqn", "sac") and replay.size >= int(cfg["warmup"]) \
+                    and global_step % UPDATE_EVERY == 0:
+                if args.algorithm == "dqn":
+                    last = dqn_update_p9(ag, replay, args.device, 1.0, cfg)
+                else:
+                    last = sac_update_p9(ag, replay, args.device, 1.0, cfg)
+                updates += 1
+            elif args.algorithm == "ppo" and len(ppo_buf) >= 2048:
+                last = ppo_update_p9(ag, ppo_buf, args.device, cfg, 1.0,
+                                     float(cfg.get("ppo_gae_lambda", 0.99)))
+                updates += 1
+            if last and any(isinstance(v, (int, float)) and not math.isfinite(float(v))
+                            for v in last.values()):
+                (out / "NUMERIC_FAILURE.json").write_text(json.dumps(
+                    {"episode": ep, "step": global_step, "metrics": last}, indent=2))
+                raise SystemExit("non-finite update; diagnostic saved")
+        if args.algorithm == "dqn":
+            nstep.flush(terminal=True)
+        ex, node_list = shares(env)
+        svc = max(int(env.service_attempt_count), 1)
+        rec = {"episode": ep, "task_index": int(task["index"]),
+               "reward": ep_r, "success": bool(env.success),
+               "failure": env.failure, "steps": int(env.step_idx),
+               "d_sum_ms": float(env.cumulative_coll_latency_ms),
+               "mean_step_latency_ms": float(env.cumulative_coll_latency_ms) / svc,
+               "service_count": int(env.service_attempt_count),
+               "latency_regret_mean": float(np.mean(regret)) if regret else None,
+               "latency_min_mean": float(np.mean(mins)) if mins else None,
+               "expert_selection": ex, "model_selection": node_list,
+               "lr": float(next(v for k, v in ag.items()
+                                if k.startswith("opt") and k != "opt_alpha").param_groups[0]["lr"]),
+               "epsilon": epsilon(ep, SCHEDULE) if args.algorithm == "dqn" else None,
+               "effective_updates": updates,
+               "target_updates": int(ag.get("critic_updates", 0)) // int(cfg["target_sync_steps"])
+               if args.algorithm == "dqn" else None,
+               **last}
+        hist.write(json.dumps(rec) + "\n"); hist.flush()
+        if ep % args.save_every == 0 or ep % args.eval_every == 0:
+            save_ckpt(out / "last.pt", args.algorithm, ag, cfg, ep, global_step,
+                      updates, perm, ptr, rng, perm_rng, replay, ppo_buf, best)
+            (out / "training_state.json").write_text(json.dumps(
+                {"episode": ep, "global_step": global_step, "updates": updates,
+                 "critic_updates": int(ag.get("critic_updates", 0)),
+                 "alpha": float(ag["log_alpha"].detach().exp()) if args.algorithm == "sac" else None},
+                indent=2))
+        if (not args.no_final_residual and args.algorithm == "ppo"
+                and ep == args.episodes and len(ppo_buf) > 0):
+            last = ppo_update_p9(ag, ppo_buf, args.device, cfg, 1.0,
+                                 float(cfg.get("ppo_gae_lambda", 0.99)))
+            updates += 1
+            (out / "final_residual_update.json").write_text(
+                json.dumps({"episode": ep, **last}, indent=2))
+            save_ckpt(out / "last.pt", args.algorithm, ag, cfg, ep, global_step,
+                      updates, perm, ptr, rng, perm_rng, replay, ppo_buf, best)
+        if ep % args.eval_every == 0:
+            d, rows = evaluate(args.algorithm, ag, env, dev300, env_cfg, args.device,
+                               args.delay_weight)
+            d["episode"] = ep
+            devp.write(json.dumps(d) + "\n"); devp.flush()
+            for r in rows:
+                r["episode"] = ep
+                devrows.write(json.dumps(r) + "\n")
+            devrows.flush()
+            print(f"[{args.algorithm}] ep {ep} trainR={ep_r:.4f} "
+                  f"devR={d['reward']:.4f} devSR={d['sr']:.3f} "
+                  f"reg={d['latency_regret_mean']}", flush=True)
+            if best is None or d["reward"] > best:
+                best = d["reward"]
+                save_ckpt(out / "best.pt", args.algorithm, ag, cfg, ep, global_step,
+                          updates, perm, ptr, rng, perm_rng, replay, ppo_buf, best)
+    print("DONE", args.algorithm, flush=True)
+
+
+if __name__ == "__main__":
+    main()
