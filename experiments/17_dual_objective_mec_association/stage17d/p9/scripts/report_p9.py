@@ -42,6 +42,17 @@ def main():
    'regret':float(last.latency_regret_mean.mean())},
    'ma100':{'mean':float(ma.mean()),'std':float(ma.std()),'min':float(ma.min()),
     'max':float(ma.max()),'p5':float(ma.quantile(.05)),'p95':float(ma.quantile(.95))},
+   'last500_extra':{
+     'success_delay':float(last[last.success].d_sum_ms.mean()) if last.success.any() else None,
+     'failure_delay':float(last[~last.success].d_sum_ms.mean()) if (~last.success).any() else None,
+     'failure_counts':{k:int(v) for k,v in last.failure.value_counts().items()},
+     'expert_share':(lambda tot:{k:float(sum(x.get(k,0) for x in last.expert_selection))/max(tot,1) for k in ('small','medium','ts','tm','large')})(sum(sum(x.values()) for x in last.expert_selection)),
+     'node_share':(lambda ns:{str(i):float(ns[i]/max(sum(ns),1)) for i in range(10)})(np.sum(np.asarray(list(last.model_selection)),axis=0)),
+     'last_diag':{k:float(last[k].dropna().iloc[-1]) for k in ('loss_q','loss_pi','loss_v','alpha','entropy','approx_kl','grad_q','grad_pi','td_error','target_updates','effective_updates') if k in last and last[k].notna().any()}},
+   'ma100_by_metric':{c:{'mean':float(h[c].rolling(100,min_periods=100).mean().mean()),
+     'std':float(h[c].rolling(100,min_periods=100).mean().std()),
+     'min':float(h[c].rolling(100,min_periods=100).mean().min()),
+     'max':float(h[c].rolling(100,min_periods=100).mean().max())} for c in ('reward','success','d_sum_ms','mean_step_latency_ms','latency_regret_mean')},
    'dev':d.iloc[-1].to_dict() if len(d) else None,
    'dev_history':d[['episode','reward','sr','delay_ms','latency_regret_mean']].to_dict('records') if len(d) else [],
    'update_fields':[k for k in h.columns if k in ('loss_q','loss_pi','loss_v','alpha','entropy','approx_kl','grad_q','grad_pi','critic_updates','target_updates','td_error')]}
