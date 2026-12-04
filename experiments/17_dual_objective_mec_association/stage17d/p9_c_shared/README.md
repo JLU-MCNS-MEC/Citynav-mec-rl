@@ -3,7 +3,7 @@
 Two independent reward modes with the same lambda=0.3:
 
 - C1 (`p9_c1_inverse_success_gated/`): G = S + 0.3*S*10000/(D+1000); failed = 0.
-- C2 (`p9_c2_inverse_no_success_gate/`): G = S + 0.3*10000/D; failures keep
+- C2 (`p9_c2_inverse_no_success_gate/`): G = S + 0.3*10000/(D+1000); failures keep
   the inverse term.
 
 All reward is on the terminal transition, so episode return equals the

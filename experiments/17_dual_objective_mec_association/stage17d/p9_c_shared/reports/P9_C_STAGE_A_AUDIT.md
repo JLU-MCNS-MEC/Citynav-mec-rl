@@ -77,3 +77,23 @@ shortening. C1 cannot receive a failure reward by construction.
   (C1/C2 DQN, then C1/C2 PPO, then C1/C2 SAC).
 - Each run has an isolated directory and Checkpoint; no P9-A path is reused.
 - P9-B is not started until all six C runs finish or are explicitly closed.
+
+## 2026-12-04 correction after recovery review
+
+Control-variable check found that C2 had been implemented as
+`S + 0.3*10000/D` (no D0), while C1 used `D+D0`. C2 had **not started formal
+training**; only its smoke records used the old formula. Before any C2 formal
+episode, C2 was corrected to:
+
+`G_C2 = S + 0.3*10000/(D+1000)`
+
+so C1 and C2 now differ only in the success gate. C1-DQN's already-started
+C1 rewards are unchanged. Old C2 smoke files are being overwritten by a
+corrected smoke run; no C2 formal data is affected.
+
+With D0=1000, the success rewards are identical in C1/C2:
+6/8/10/12/15 s = 1.4286/1.3333/1.2727/1.2308/1.1875. C2 failure rewards are
+0.4286/0.3333/0.2727/0.2308/0.1875. On historical P9 episodes, C2 failure
+max is 2.77 (very short failures) and 49–64/4000 failures exceed 1.1; this
+residual early-failure risk is documented and monitored, but is much smaller
+than the previous no-D0 implementation (max 43.9).

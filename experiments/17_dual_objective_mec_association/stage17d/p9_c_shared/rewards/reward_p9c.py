@@ -19,4 +19,5 @@ class RewardP9C:
         d = max(float(d_sum_ms), 1e-6)
         if self.mode == "c1":
             return (1.0 + self.lam * 10000.0 / (d + self.d0)) if success else 0.0
-        return (1.0 if success else 0.0) + self.lam * 10000.0 / d
+        # Control variable: same D0 denominator as C1; only the success gate differs.
+        return (1.0 if success else 0.0) + self.lam * 10000.0 / (d + self.d0)

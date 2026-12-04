@@ -9,5 +9,5 @@ for D in [6000,8000,10000,12000,15000]:
           round(c1.terminal(False,D),4), round(c2.terminal(False,D),4))
 assert abs(RewardP9C('c1').terminal(True,6000)-(1+lam*10000/7000))<1e-12
 assert RewardP9C('c1').terminal(False,6000)==0.0
-assert abs(RewardP9C('c2').terminal(False,8000)-lam*10000/8000)<1e-12
+assert abs(RewardP9C('c2').terminal(False,8000)-lam*10000/9000)<1e-12
 print('P9-C reward tests PASS')
