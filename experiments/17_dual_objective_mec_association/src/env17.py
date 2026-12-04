@@ -96,6 +96,7 @@ class EpisodeEnv17(EpisodeEnv16):
             m = NodeModel(n, self.pos, self.enc_ms)
             m.inf_ms = float(flops[n["model_type"]]) / float(self.cfg.mec_tflops)
             m.e2e_ms = self.enc_ms + m.comm_ms + m.inf_ms
+            m.available = bool(m.distance <= self.cfg.coverage_m)
             m._pos = self.pos
             out.append(m)
         return out

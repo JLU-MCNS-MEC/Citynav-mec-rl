@@ -169,6 +169,8 @@ def main():
     ap.add_argument("--no-final-residual", action="store_true")
     ap.add_argument("--reward-mode", choices=["c1", "c2", "c3"], default="c3")
     ap.add_argument("--delay-weight", type=float, default=1.0)
+    ap.add_argument("--sac-alpha-init", type=float, default=3e-4)
+    ap.add_argument("--sac-alpha-max", type=float, default=1e-3)
     ap.add_argument("--d0-ms", type=float, default=1000.0)
     args = ap.parse_args()
     cfg = base.resolve_config({"episodes": args.episodes, "seed": args.seed,
@@ -176,8 +178,8 @@ def main():
                               Path(REPO / "experiments/17_dual_objective_mec_association/stage17c/train_config.json"))
     cfg.update({"ppo_minibatch": 128, "ppo_entropy": 0.001,
                 "ppo_target_kl": 0.02, "ppo_gae_lambda": 0.99,
-                "sac_alpha_init": 3e-4, "sac_alpha_min": 1e-5,
-                "sac_alpha_max": 1e-3, "sac_eta": 0.5, "sac_auto_alpha": True,
+                "sac_alpha_init": args.sac_alpha_init, "sac_alpha_min": 1e-5,
+                "sac_alpha_max": args.sac_alpha_max, "sac_eta": 0.5, "sac_auto_alpha": True,
                 "target_sync_steps": 200, "update_every": UPDATE_EVERY})
     torch.set_num_threads(int(os.environ.get("S17C_THREADS", "4")))
     torch.manual_seed(args.seed); np.random.seed(args.seed); random.seed(args.seed)
@@ -237,6 +239,7 @@ def main():
     (out / "effective_config.json").write_text(json.dumps(
         {"algorithm": args.algorithm, "reward_mode": "p9d_c3",
          "delay_weight": args.delay_weight, "d0_ms": args.d0_ms, "state_dim": 129,
+         "sac_alpha_init": args.sac_alpha_init, "sac_alpha_max": args.sac_alpha_max,
          "hist_sr_window": 100, "episodes": args.episodes,
          "train_tasks": 1000, "rounds": 4, "seed": args.seed,
          "train1000_sha256": selmeta["train1000_sha256"],

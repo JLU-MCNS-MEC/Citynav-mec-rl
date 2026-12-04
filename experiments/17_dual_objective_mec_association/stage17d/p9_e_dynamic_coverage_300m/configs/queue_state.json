@@ -1,0 +1,12 @@
+{
+  "updated": "2026-12-04T23:00:00+08:00",
+  "P9-D-DQN": {"status": "RUNNING", "start_condition": "none"},
+  "P9-D-SAC-fix": {"status": "RUNNING", "start_condition": "none"},
+  "P9-E-DQN": {"status": "QUEUED", "start_condition": "P9-D-DQN completes; 40-ep smoke must pass", "priority": 1},
+  "P9-E-SAC": {"status": "QUEUED", "start_condition": "P9-D-SAC-fix completes; 40-ep smoke must pass", "priority": 2},
+  "P9-E-PPO": {"status": "CANCELLED_BY_PLAN_UNTIL_RESULTS", "start_condition": "review P9-D/E evidence"},
+  "P9-E-DDPG": {"status": "CANCELLED_BY_PLAN_UNTIL_RESULTS", "start_condition": "review P9-D/E evidence"},
+  "P9-E-TD3": {"status": "CANCELLED_BY_PLAN_UNTIL_RESULTS", "start_condition": "review P9-D/E evidence"},
+  "P9-F": {"status": "PREPARING", "start_condition": "P9-E shows no stable joint improvement or SR regression"},
+  "P9-B": {"status": "CANCELLED_BY_PLAN", "start_condition": "disabled"}
+}

@@ -7,7 +7,7 @@ BASE=Path(__file__).resolve().parents[1]
 COLS=[('reward_m100','Reward MA100'),('reward_ref_m100','G_ref MA100'),('sr_m100','SR MA100'),
       ('e2e_m100','Cumulative E2E MA100'),('regret_m100','Latency Regret MA100'),('step_m100','Mean step latency MA100')]
 data={}
-for a in ('dqn','sac'):
+for a in ('dqn','sac_fix'):
  p=BASE/'runs'/a/'history.jsonl'
  if not p.exists(): continue
  h=pd.DataFrame([json.loads(l) for l in p.read_text().splitlines() if l.strip()]).sort_values('episode')

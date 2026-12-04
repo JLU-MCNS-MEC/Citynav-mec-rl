@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np,pandas as pd
 BASE=Path(__file__).resolve().parents[1]
 rows=[]
-for a in ('dqn','sac'):
+for a in ('dqn','sac_fix'):
  p=BASE/'runs'/a/'history.jsonl'
  if not p.exists(): rows.append((a,0,0,None,None,None,None,None,None,None)); continue
  h=pd.DataFrame([json.loads(l) for l in p.read_text().splitlines() if l.strip()])

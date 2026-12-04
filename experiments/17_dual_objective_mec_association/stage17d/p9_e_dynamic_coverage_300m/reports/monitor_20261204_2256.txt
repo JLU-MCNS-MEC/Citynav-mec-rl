@@ -1,0 +1,10 @@
+P9-D/E monitor 2026-12-04 22:56:43
+GPU 28070 MiB, 4031 MiB, 72 %
+PROCS
+428088 /home/jlu-mcns/miniconda3/envs/citynav-mec/bin/python -I p9_d_repeated_task_training/scripts/train_p9d.py --algorithm dqn --delay-weight 1.0 --episodes 4000 --save-every 100 --out p9_d_repeated_task_training/runs/dqn
+464596 /home/jlu-mcns/miniconda3/envs/citynav-mec/bin/python -I p9_d_repeated_task_training/scripts/train_p9d.py --algorithm sac --delay-weight 1.0 --sac-alpha-init 0.01 --sac-alpha-max 0.02 --episodes 4000 --save-every 100 --out p9_d_repeated_task_training/runs/sac_fix
+| exp | algo | ep | round | reward_ma100 | gref_ma100 | sr_ma100 | e2e_ma100 | regret_ma100 | lr | eps | alpha | entropy | ckpt |
+| D | dqn | 2184/4000 | 3 | -8.693 | 1.744 | 0.460 | 13315 | 78.7 | 6.18e-05 | 0.481 | - | - | 2100 |
+| D | sac_fix | 908/4000 | 1 | -7.980 | 2.443 | 0.430 | 9309 | 34.0 | 2.55e-04 | - | 0.003609 | 0.955 | 900 |
+| E | dqn | 0/4000 | 0 | - | - | - | - | - | - | - | - | - | None |
+| E | sac | 0/4000 | 0 | - | - | - | - | - | - | - | - | - | None |
