@@ -37,3 +37,5 @@ done
 
 # resume/launch P9-E queue as well
 ./p9_e_dynamic_coverage_300m/scripts/p9e_boot_recover.sh
+
+./p9_f_partial_historical_sr/scripts/p9f_boot_recover.sh

@@ -1,0 +1,89 @@
+{
+  "algorithm": "sac",
+  "reward_mode": "p9f_partial_sr",
+  "delay_weight": 1.0,
+  "d0_ms": 1000.0,
+  "state_dim": 129,
+  "coverage_m": 300.0,
+  "sac_alpha_init": 0.01,
+  "sac_alpha_max": 0.02,
+  "hist_sr_window": 100,
+  "beta": 0.5,
+  "episodes": 40,
+  "train_tasks": 1000,
+  "rounds": 4,
+  "seed": 42,
+  "train1000_sha256": "84e174d23a423475788fcee0e2a7a8788d475ce53c901642081fdaf5f0d05292",
+  "orders_sha256": [
+    "6abf1a321d5829edee3a659d971fc65abad9353aa30d043a7664dd7ec33a9556",
+    "f7ca50510249f1cb40eb8f527a090b995546136aee8ef90e1a8c4f00e6c65d7f",
+    "aba06d093eaea12fa7ee1e321c98d08c56d5620563202b7e5a6a08cabf561d33",
+    "0c92eb83a342e719a3c167e0a80f1c8f0569dbdf10754d5e5bfa24c1e1889254"
+  ],
+  "save_every": 20,
+  "config": {
+    "gamma": 1.0,
+    "episodes": 40,
+    "seed": 42,
+    "batch": 128,
+    "warmup": 2000,
+    "replay_cap": 50000,
+    "hidden": 256,
+    "lr_dqn": 0.0001,
+    "lr_actor": 0.0003,
+    "tau": 0.005,
+    "target_sync_steps": 200,
+    "ppo_epochs": 4,
+    "ppo_clip": 0.2,
+    "gae_lambda": 0.95,
+    "eval_every": 500,
+    "sac_eta": 0.5,
+    "policy_delay": 2,
+    "sac_critic_clip": 1.0,
+    "lambda_quality": 1.0,
+    "lambda_latency": 0.5,
+    "ppo_minibatch": 128,
+    "ppo_entropy": 0.001,
+    "ppo_target_kl": 0.02,
+    "ppo_gae_lambda": 0.99,
+    "sac_alpha_init": 0.01,
+    "sac_alpha_min": 1e-05,
+    "sac_alpha_max": 0.02,
+    "sac_auto_alpha": true,
+    "update_every": 4,
+    "_pool": {
+      "version": "p4",
+      "sha256": {
+        "small": "b875e5a894308ff8143b9f28c154f7e00c95b0a72e5a95093855b9cb36e13c12",
+        "medium": "68f9250f795f7d8f7fda97ab61a97532e41a10abbef291340dc45957703bc2e6",
+        "ts": "9f9596164cbd8dc9e5128ac65846604d27e2c501af43b084c51ddf86ef22306b",
+        "tm": "abbfbfe89de6236f6ad5f831c13d409eb92e161763235fc4f264c973d68760d6",
+        "large": "6dce35bc03c81be45260ae35235c0127a4517827384f0fdd9d16169355311b51"
+      },
+      "checkpoints": {
+        "small": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/14_mec_expert_retraining/small_r3_original_architecture/checkpoints/Small-R3/best.pt",
+        "medium": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/14_mec_expert_retraining/checkpoints/Medium/best.pt",
+        "ts": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/14_mec_expert_retraining/stability_revision/runs/ts/seed42/checkpoints/best.pt",
+        "tm": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/14_mec_expert_retraining/tm_r3_lr_continuation/runs/tm/seed42/checkpoints/best.pt",
+        "large": "/mnt/hdd2t/workspaces/Citynav-mec-rl-fixed50m/experiments/14_mec_expert_retraining/large_r4_lr_continuation/runs/large/seed42/checkpoints/best.pt"
+      }
+    },
+    "p9f": {
+      "beta": 0.5
+    },
+    "p9d": {
+      "delay_weight": 1.0,
+      "d0_ms": 1000.0,
+      "state_dim": 129,
+      "train_tasks": 1000,
+      "rounds": 4,
+      "train1000_sha256": "84e174d23a423475788fcee0e2a7a8788d475ce53c901642081fdaf5f0d05292",
+      "orders_sha256": [
+        "6abf1a321d5829edee3a659d971fc65abad9353aa30d043a7664dd7ec33a9556",
+        "f7ca50510249f1cb40eb8f527a090b995546136aee8ef90e1a8c4f00e6c65d7f",
+        "aba06d093eaea12fa7ee1e321c98d08c56d5620563202b7e5a6a08cabf561d33",
+        "0c92eb83a342e719a3c167e0a80f1c8f0569dbdf10754d5e5bfa24c1e1889254"
+      ]
+    }
+  }
+}
