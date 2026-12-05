@@ -3,7 +3,7 @@ import json,subprocess,datetime
 from pathlib import Path
 import numpy as np,pandas as pd
 BASE=Path(__file__).resolve().parents[2]
-RUNS=[('D','dqn',BASE/'p9_d_repeated_task_training/runs/dqn'),('D','sac_fix',BASE/'p9_d_repeated_task_training/runs/sac_fix'),('E','dqn',BASE/'p9_e_dynamic_coverage_300m/runs/dqn'),('E','sac',BASE/'p9_e_dynamic_coverage_300m/runs/sac'),('F','dqn',BASE/'p9_f_partial_historical_sr/runs/dqn'),('F','sac',BASE/'p9_f_partial_historical_sr/runs/sac')]
+RUNS=[('D','dqn',BASE/'p9_d_repeated_task_training/runs/dqn'),('D','sac_fix',BASE/'p9_d_repeated_task_training/runs/sac_fix'),('E','dqn',BASE/'p9_e_dynamic_coverage_300m/runs/dqn'),('E','sac',BASE/'p9_e_dynamic_coverage_300m/runs/sac'),('F','dqn',BASE/'p9_f_partial_historical_sr/runs/dqn'),('F','sac',BASE/'p9_f_partial_historical_sr/runs/sac'),('G','dqn',BASE/'p9_g_positive_linear_reward/runs/dqn'),('G','sac',BASE/'p9_g_positive_linear_reward/runs/sac')]
 rows=[]
 for exp,a,d in RUNS:
  p=d/'history.jsonl'

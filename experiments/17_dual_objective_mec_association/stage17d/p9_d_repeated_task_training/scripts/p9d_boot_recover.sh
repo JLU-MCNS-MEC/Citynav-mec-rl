@@ -39,3 +39,5 @@ done
 ./p9_e_dynamic_coverage_300m/scripts/p9e_boot_recover.sh
 
 ./p9_f_partial_historical_sr/scripts/p9f_boot_recover.sh
+
+./p9_g_positive_linear_reward/scripts/p9g_boot_recover.sh
