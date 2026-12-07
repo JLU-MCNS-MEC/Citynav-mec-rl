@@ -1,0 +1,407 @@
+{
+  "repo": "/home/zhangty/workspaces/Citynav-mec-rl",
+  "python": "/home/zhangty/envs/citynav-mec/bin/python",
+  "seed": 42,
+  "max_epochs": 20,
+  "citynav_data": "/data/citynav_mec/datasets/citynav_data",
+  "manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/06_closed_loop_success_rate/results/seed42/manifest.json",
+  "manifest_sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+  "val_seen_ids": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/14_mec_expert_retraining/retrain_2026_12/data/val_seen_ids.txt",
+  "val_seen_count": 2498,
+  "norm_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/14_mec_expert_retraining/stability_revision/normalization_statistics.json",
+  "norm_sha256": "64f55b1d2d2cb96ae25119c05c5924c42c288ac812dcf1e052609472c10dfac7",
+  "queues": {
+    "0": [
+      "small_r3",
+      "ts",
+      "large_r4"
+    ],
+    "2": [
+      "medium",
+      "tm_r3"
+    ]
+  },
+  "models": {
+    "small_r3": {
+      "display": "Small-R3",
+      "train_key": "small_r3",
+      "architecture": "SmallMEC4",
+      "params": 2239236,
+      "flops": 4473344,
+      "normalized": false,
+      "peak_mem_gb": 1.64,
+      "run_root": "/data/citynav_mec/runs/stage14/small_r3",
+      "run_dir": "/data/citynav_mec/runs/stage14/small_r3/results/Small-R3",
+      "ckpt_dir": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3",
+      "best_ckpt": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt",
+      "last_ckpt": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/last.pt",
+      "stages": [
+        {
+          "name": "train",
+          "script": "experiments/14_mec_expert_retraining/small_r3_original_architecture/train_small_r3.py",
+          "args": [
+            "--epochs",
+            "20",
+            "--patience",
+            "10",
+            "--workers",
+            "8"
+          ],
+          "env": {
+            "SMALL_R3_OUT_ROOT": "{run_root}"
+          }
+        }
+      ],
+      "eval": {
+        "script": "experiments/14_mec_expert_retraining/small_r3_original_architecture/eval_small_r3.py",
+        "model": "small_r3",
+        "norm": false
+      },
+      "historical": {
+        "history_files": [
+          {
+            "path": "experiments/14_mec_expert_retraining/small_r3_original_architecture/results/Small-R3/training_history.jsonl"
+          }
+        ],
+        "best_dev_f1": 0.6107223211721821,
+        "best_epoch": 16,
+        "epochs_run": 20,
+        "mean_epoch_s": 1814.9,
+        "val_seen_sr": 0.43755004003202563,
+        "val_seen_osr": 0.4463570856685348,
+        "val_seen_spl": 0.4084101358384625
+      }
+    },
+    "medium": {
+      "display": "Medium",
+      "train_key": "medium",
+      "architecture": "MediumPreset",
+      "params": 166011908,
+      "flops": 14978528000.0,
+      "normalized": false,
+      "peak_mem_gb": 4.04,
+      "run_root": "/data/citynav_mec/runs/stage14/medium",
+      "run_dir": "/data/citynav_mec/runs/stage14/medium/results/Medium",
+      "ckpt_dir": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium",
+      "best_ckpt": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt",
+      "last_ckpt": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/last.pt",
+      "stages": [
+        {
+          "name": "train",
+          "script": "experiments/14_mec_expert_retraining/train_expert.py",
+          "args": [
+            "--model",
+            "medium",
+            "--epochs",
+            "20",
+            "--patience",
+            "10",
+            "--workers",
+            "8",
+            "--out-root",
+            "{run_root}"
+          ],
+          "env": {}
+        }
+      ],
+      "eval": {
+        "script": "experiments/14_mec_expert_retraining/eval_val_seen.py",
+        "model": "medium",
+        "norm": false
+      },
+      "historical": {
+        "history_files": [
+          {
+            "path": "experiments/14_mec_expert_retraining/results/Medium/training_history.jsonl"
+          }
+        ],
+        "best_dev_f1": 0.6025218695377346,
+        "best_epoch": 15,
+        "epochs_run": 17,
+        "mean_epoch_s": 1698.5,
+        "val_seen_sr": 0.31945556445156126,
+        "val_seen_osr": 0.32586068855084066,
+        "val_seen_spl": 0.31842114633672575
+      }
+    },
+    "ts": {
+      "display": "Transformer-S",
+      "train_key": "ts",
+      "architecture": "TransformerPreset(1408,8,8)",
+      "params": 211181060,
+      "flops": 39671126000.0,
+      "normalized": true,
+      "peak_mem_gb": 10.08,
+      "run_root": "/data/citynav_mec/runs/stage14/ts",
+      "run_dir": "/data/citynav_mec/runs/stage14/ts/ts/seed42",
+      "ckpt_dir": "/data/citynav_mec/runs/stage14/ts/ts/seed42/checkpoints",
+      "best_ckpt": "/data/citynav_mec/runs/stage14/ts/ts/seed42/checkpoints/best.pt",
+      "last_ckpt": "/data/citynav_mec/runs/stage14/ts/ts/seed42/checkpoints/last.pt",
+      "stability_ckpt": "/data/citynav_mec/runs/stage14/ts/ts/seed42/checkpoints_stability_2ep/last.pt",
+      "stages": [
+        {
+          "name": "stability",
+          "script": "experiments/14_mec_expert_retraining/stability_revision/train_stable.py",
+          "args": [
+            "--model",
+            "ts",
+            "--epochs",
+            "2",
+            "--out-dir",
+            "{run_root}",
+            "--norm-file",
+            "{norm}",
+            "--workers",
+            "8"
+          ],
+          "env": {}
+        },
+        {
+          "name": "continuation",
+          "script": "experiments/14_mec_expert_retraining/stability_revision/train_stable.py",
+          "args": [
+            "--model",
+            "ts",
+            "--epochs",
+            "20",
+            "--resume",
+            "{stability_ckpt}",
+            "--out-dir",
+            "{run_root}",
+            "--norm-file",
+            "{norm}",
+            "--patience",
+            "10",
+            "--workers",
+            "8"
+          ],
+          "env": {}
+        }
+      ],
+      "eval": {
+        "script": "experiments/14_mec_expert_retraining/stability_revision/eval_val_seen_norm.py",
+        "model": "ts",
+        "norm": true
+      },
+      "historical": {
+        "history_files": [
+          {
+            "path": "experiments/14_mec_expert_retraining/stability_revision/runs/ts/seed42/training_history.jsonl"
+          }
+        ],
+        "best_dev_f1": 0.6499584583066078,
+        "best_epoch": 16,
+        "epochs_run": 20,
+        "mean_epoch_s": 2542.6,
+        "val_seen_sr": 0.6301040832666133,
+        "val_seen_osr": 0.6397117694155324,
+        "val_seen_spl": 0.5449643227330835
+      }
+    },
+    "tm_r3": {
+      "display": "Transformer-M-R3",
+      "train_key": "tm",
+      "architecture": "TransformerM12Fix(2048,10,16)",
+      "params": 498567684,
+      "flops": 100025418000.0,
+      "normalized": true,
+      "peak_mem_gb": 21.2,
+      "run_root": "/data/citynav_mec/runs/stage14/tm_r3",
+      "run_dir": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42",
+      "ckpt_dir": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints",
+      "best_ckpt": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt",
+      "last_ckpt": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/last.pt",
+      "stability_ckpt": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints_stability_2ep/last.pt",
+      "stages": [
+        {
+          "name": "stability",
+          "script": "experiments/14_mec_expert_retraining/stability_revision/train_stable.py",
+          "args": [
+            "--model",
+            "tm",
+            "--epochs",
+            "2",
+            "--out-dir",
+            "{run_root}",
+            "--norm-file",
+            "{norm}",
+            "--workers",
+            "8"
+          ],
+          "env": {}
+        },
+        {
+          "name": "continuation",
+          "script": "experiments/14_mec_expert_retraining/stability_revision/train_stable.py",
+          "args": [
+            "--model",
+            "tm",
+            "--epochs",
+            "20",
+            "--resume",
+            "{stability_ckpt}",
+            "--out-dir",
+            "{run_root}",
+            "--norm-file",
+            "{norm}",
+            "--scheduler",
+            "cosine_cont",
+            "--lr",
+            "5e-6",
+            "--lr-end",
+            "5e-7",
+            "--sched-total-steps",
+            "176472",
+            "--sched-offset-steps",
+            "0",
+            "--patience",
+            "0",
+            "--min-epochs",
+            "0",
+            "--workers",
+            "8"
+          ],
+          "env": {}
+        }
+      ],
+      "eval": {
+        "script": "experiments/14_mec_expert_retraining/stability_revision/eval_val_seen_norm.py",
+        "model": "tm",
+        "norm": true
+      },
+      "historical": {
+        "history_files": [
+          {
+            "path": "experiments/14_mec_expert_retraining/stability_revision/runs/tm/seed42/training_history.jsonl",
+            "epochs": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": "experiments/14_mec_expert_retraining/tm_r3_lr_continuation/runs/tm/seed42/training_history.jsonl",
+            "epochs": [
+              2,
+              19
+            ]
+          }
+        ],
+        "best_dev_f1": 0.6407195110674299,
+        "best_epoch": 15,
+        "epochs_run": 20,
+        "mean_epoch_s": 3998.5,
+        "val_seen_sr": 0.5604483586869495,
+        "val_seen_osr": 0.5684547638110489,
+        "val_seen_spl": 0.4913934232799488
+      }
+    },
+    "large_r4": {
+      "display": "Large-R4",
+      "train_key": "large",
+      "architecture": "TransformerPreset(2560,12,16)",
+      "params": 1034877444,
+      "flops": 199723981000.0,
+      "normalized": true,
+      "peak_mem_gb": 28.29,
+      "run_root": "/data/citynav_mec/runs/stage14/large_r4",
+      "run_dir": "/data/citynav_mec/runs/stage14/large_r4/large/seed42",
+      "ckpt_dir": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints",
+      "best_ckpt": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt",
+      "last_ckpt": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/last.pt",
+      "stability_ckpt": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints_stability_2ep/last.pt",
+      "stages": [
+        {
+          "name": "stability",
+          "script": "experiments/14_mec_expert_retraining/stability_revision/train_stable.py",
+          "args": [
+            "--model",
+            "large",
+            "--epochs",
+            "2",
+            "--out-dir",
+            "{run_root}",
+            "--norm-file",
+            "{norm}",
+            "--grad-checkpoint",
+            "--workers",
+            "8"
+          ],
+          "env": {
+            "PYTORCH_ALLOC_CONF": "expandable_segments:True"
+          }
+        },
+        {
+          "name": "continuation",
+          "script": "experiments/14_mec_expert_retraining/stability_revision/train_stable.py",
+          "args": [
+            "--model",
+            "large",
+            "--epochs",
+            "20",
+            "--resume",
+            "{stability_ckpt}",
+            "--out-dir",
+            "{run_root}",
+            "--norm-file",
+            "{norm}",
+            "--scheduler",
+            "cosine_cont",
+            "--lr",
+            "5e-6",
+            "--lr-end",
+            "5e-7",
+            "--sched-total-steps",
+            "176472",
+            "--sched-offset-steps",
+            "0",
+            "--patience",
+            "0",
+            "--min-epochs",
+            "0",
+            "--grad-checkpoint",
+            "--workers",
+            "8"
+          ],
+          "env": {
+            "PYTORCH_ALLOC_CONF": "expandable_segments:True"
+          }
+        }
+      ],
+      "eval": {
+        "script": "experiments/14_mec_expert_retraining/stability_revision/eval_val_seen_norm.py",
+        "model": "large",
+        "norm": true
+      },
+      "historical": {
+        "history_files": [
+          {
+            "path": "experiments/14_mec_expert_retraining/stability_revision/runs/large/seed42/training_history.jsonl",
+            "epochs": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": "experiments/14_mec_expert_retraining/large_r4_lr_continuation/PROGRESS_REPORT.md",
+            "kind": "progress_markdown",
+            "epochs": [
+              2,
+              14
+            ]
+          }
+        ],
+        "special_f1": {
+          "16": 0.6304786
+        },
+        "best_dev_f1": 0.6304786,
+        "best_epoch": 16,
+        "epochs_run": 19,
+        "mean_epoch_s": 8570.7,
+        "val_seen_sr": 0.5920736589271417,
+        "val_seen_osr": 0.6409127301841473,
+        "val_seen_spl": 0.5189083894766048
+      }
+    }
+  },
+  "norm_file_retrain": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json"
+}
