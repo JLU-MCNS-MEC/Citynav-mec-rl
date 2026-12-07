@@ -167,8 +167,11 @@ GPU 2: Medium     -> Transformer-M-R3
    TS 中断后必须从 2-ep checkpoint 重跑续训（历史行为，未修改代码）。
 7. **Large 历史停在第 18 epoch（19 个 epoch）**：本次计划跑满 20；
    若需严格复刻历史请确认改为 18。
-8. **GitHub 不可达**：`github.com:443` 超时（DNS 正常，TCP 不通）；无法 push。
-   本地提交/报告已准备，待网络/代理恢复后推送。
+8. **GitHub 不可达/无凭据**：`github.com:443` TCP 超时，`git push` 还提示
+   `could not read Username`。本地已提交 `785a827de`
+   （“Stage 14: preparation, data audit and dual-GPU retraining queue”），
+   补丁备份 `/data/citynav_mec/backups/stage14_prep_785a827de.patch`；
+   待网络/代理恢复后从该 commit push。
 9. Large-R4 的 `SMOKE_AUDIT.md` 与 R4 配置在 gradient checkpointing 上不一致；
    本计划按用户配置使用 **true**。
 10. candidates24 / 特征缓存 / memmap 的 SHA 与历史的一致性只能在构建后核对。
@@ -206,6 +209,8 @@ GPU 2: Medium     -> Transformer-M-R3
 - 五模型 params MATCH；CPU forward shape（104-token）通过；
 - 合成 best/last checkpoint 验证通过；缺 RNG 正确拒绝；
 - 队列 dry-run 通过；逐 epoch 报告/ETA/健康报告生成通过；
+- 合成 memmap 测试：`make_ep_ranges.py` 与 `recompute_normalizer.py` 通过；
+- 逐 epoch 梯度范数从 `grad_trace.jsonl` 聚合（历史 TS 20 epoch 验证）；
 - 未执行正式训练、未真实重启、未断 SSH、未测试其他用户 GPU。
 
 ### Phase 5：报告
@@ -221,8 +226,16 @@ GPU 2: Medium     -> Transformer-M-R3
 | `STAGE14_DATA_AUDIT.md` | 数据完整性、缓存规格、缺失地图影响 |
 | `STAGE14_CHECKPOINT_RECOVERY_AUDIT.md` | 权重搜索与恢复结论 |
 | `STAGE14_RESOURCE_SCHEDULE.md` | GPU/存储/队列安排 |
+| `STAGE14_OLD_PATH_AUDIT.md` | 旧服务器绝对路径扫描与绕开方式 |
 | `STAGE14_ETA_ESTIMATION.md` | 历史 epoch 耗时与 ETA |
 | `STAGE17_P9_FG_RESTART_PLAN.md` | P9-F/P9-G 新专家池方案 |
+
+## 3.1 本地 Git
+
+- 分支：`exp/citynav-mec-fixed50m-topdown`
+- 本地提交：`785a827de`（31 files, +6,029）
+- 远端：`JLU-MCNS-MEC/Citynav-mec-rl`（HTTPS）；push 失败（网络/凭据）。
+- 补丁：`/data/citynav_mec/backups/stage14_prep_785a827de.patch`
 
 ## 4. 需要你确认/提供的
 

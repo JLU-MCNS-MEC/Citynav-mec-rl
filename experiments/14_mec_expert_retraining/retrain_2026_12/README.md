@@ -35,7 +35,7 @@ retrain_2026_12/
 │   ├── run_stage14_queues.sh      人工启动入口（cron 不调用）
 │   ├── run_epoch_report.sh        cron 包装（只读）
 │   └── run_health_report.sh       cron 包装（只读）
-├── STAGE14_*.md                   7 份准备/审计报告
+├── STAGE14_*.md                   8 份准备/审计报告（含旧路径审计）
 └── STAGE17_P9_FG_RESTART_PLAN.md  P9-F/G 新专家池方案
 ```
 

@@ -122,4 +122,7 @@
 - 2026-12-07：确认本机无 Stage 14 checkpoint，五模型需重训；P9-F/P9-G
   新专家池方案已写入 `STAGE17_P9_FG_RESTART_PLAN.md`。
 - 2026-12-07：恢复个人 Context 百分比状态栏（`claude-context-statusline`，
-  仅个人 settings）。GitHub `github.com:443` 超时，暂无法 push。
+  仅个人 settings）。
+- 2026-12-07：Stage 14 准备提交本地 Git `785a827de`（31 files, +6029）；
+  GitHub `github.com:443` 超时且无凭据，push 未成功；补丁备份
+  `/data/citynav_mec/backups/stage14_prep_785a827de.patch`。
