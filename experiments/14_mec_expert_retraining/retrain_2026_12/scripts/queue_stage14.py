@@ -19,6 +19,7 @@ import argparse
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import threading
@@ -28,6 +29,8 @@ from pathlib import Path
 
 REPO = Path("/home/zhangty/workspaces/Citynav-mec-rl")
 HERE = REPO / "experiments/14_mec_expert_retraining/retrain_2026_12"
+sys.path.insert(0, str(HERE / "scripts"))
+import epoch_report as er  # noqa: E402
 STATE = Path("/data/citynav_mec/runs/stage14/scheduler_state.json")
 LOG_DIR = Path("/data/citynav_mec/logs/stage14")
 EVAL_ROOT = Path("/data/citynav_mec/evaluations/stage14")
@@ -102,15 +105,122 @@ def eval_complete(spec: dict) -> bool:
     return bool(d.get("complete")) and int(d.get("completed_episodes", 0)) == 2498
 
 
-def run(argv: list[str], env: dict, log_path: Path, cwd: Path) -> int:
+def read_history_rows(path: Path) -> list[dict]:
+    rows = []
+    if not path.exists():
+        return rows
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        try:
+            rows.append(json.loads(line))
+        except Exception:
+            pass
+    return rows
+
+
+def early_stop_monitor(model: dict, history_path: Path, proc,
+                       stop_marker: Path, log_file: Path) -> None:
+    """Stop at the historical-best epoch only when the run matches history.
+
+    The trainer's LR schedule was built for the full epoch budget, so we do NOT
+    shorten --epochs; we terminate at an epoch boundary after the completed
+    epoch's checkpoints are durable.  If the run deviates from history beyond
+    the tolerances, training continues to the configured maximum.
+    """
+    es = model.get("early_stop") or {}
+    if not es.get("enabled"):
+        return
+    hist = er.historical_rows(model)
+    min_epoch = int(es.get("min_epoch", model["historical"]["best_epoch"]))
+    hist_best = float(model["historical"]["best_dev_f1"])
+    window = int(es.get("consistency_window", 3))
+    epoch_tol = float(es.get("epoch_tol_pp", 0.5)) / 100.0
+    best_tol = float(es.get("best_tol_pp", 0.5)) / 100.0
+    grace = float(es.get("checkpoint_grace_s", 180))
+    last_logged = -1
+    log_file.parent.mkdir(parents=True, exist_ok=True)
+
+    def mlog(msg: str) -> None:
+        with log_file.open("a", encoding="utf-8") as f:
+            f.write(f"[{now()}] {msg}\n")
+
+    while proc.poll() is None:
+        rows = read_history_rows(history_path)
+        by = {}
+        for r in rows:
+            try:
+                by[int(r["epoch"])] = r.get("dev", {}).get("macro_f1")
+            except Exception:
+                pass
+        if not by:
+            time.sleep(10)
+            continue
+        last_epoch = max(by)
+        cur_best = max((v for v in by.values() if isinstance(v, (int, float))),
+                       default=-1.0)
+        if last_epoch != last_logged:
+            mlog(f"epoch={last_epoch} best={cur_best:.4f} "
+                 f"hist_best={hist_best:.4f} min_epoch={min_epoch}")
+            last_logged = last_epoch
+        if last_epoch >= min_epoch and abs(cur_best - hist_best) <= best_tol:
+            comparable, ok = 0, True
+            for ep in range(last_epoch - window + 1, last_epoch + 1):
+                c = by.get(ep)
+                h = hist.get(ep, {}).get("dev_f1")
+                if not isinstance(c, (int, float)) or not isinstance(h, (int, float)):
+                    continue
+                comparable += 1
+                if abs(c - h) > epoch_tol:
+                    ok = False
+                    break
+            if ok and comparable >= 2:
+                # Wait until the completed epoch's last.pt is durable.
+                hstat = history_path.stat()
+                deadline = time.time() + grace
+                last_ckpt = Path(model["last_ckpt"])
+                while time.time() < deadline:
+                    if last_ckpt.exists() and last_ckpt.stat().st_mtime >= hstat.st_mtime - 2:
+                        break
+                    time.sleep(2)
+                stop_marker.write_text(json.dumps({
+                    "time": now(), "epoch": last_epoch, "best": cur_best,
+                    "historical_best": hist_best,
+                    "reason": "historical-consistent best checkpoint reached",
+                    "window": window, "epoch_tol_pp": epoch_tol * 100,
+                }, indent=2) + "\n", encoding="utf-8")
+                mlog(f"EARLY_STOP epoch={last_epoch} best={cur_best:.4f} "
+                     f"hist_best={hist_best:.4f}; terminating at epoch boundary")
+                try:
+                    os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
+                return
+        time.sleep(10)
+
+
+def run(argv: list[str], env: dict, log_path: Path, cwd: Path,
+        monitor_model: dict | None = None,
+        stop_marker: Path | None = None) -> int:
     log_path.parent.mkdir(parents=True, exist_ok=True)
     with log_path.open("a", encoding="utf-8") as fh:
         fh.write(f"\n===== launch {now()} =====\n")
         fh.write(" ".join(argv) + "\n")
         fh.flush()
         p = subprocess.Popen(argv, cwd=cwd, env=env, stdout=fh,
-                             stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
-        return p.wait()
+                             stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                             start_new_session=True)
+        monitor = None
+        if monitor_model is not None and stop_marker is not None:
+            hist_path = Path(monitor_model["run_dir"]) / "training_history.jsonl"
+            monitor = threading.Thread(
+                target=early_stop_monitor,
+                args=(monitor_model, hist_path, p, stop_marker,
+                      LOG_DIR / f"{monitor_model['_key']}_early_stop.log"),
+                daemon=True)
+            monitor.start()
+        rc = p.wait()
+        if monitor is not None:
+            monitor.join(timeout=5)
+        return rc
 
 
 def subst(value: str, mapping: dict) -> str:
@@ -137,17 +247,19 @@ def stage_argv(schedule: dict, model: dict, stage: dict, mapping: dict) -> list[
     return [schedule["python"], "-I", str(script), *args]
 
 
-def require_gpu(gpu: int, model: dict) -> int:
-    free = gpu_free_mib(gpu)
+def require_gpu(gpu: int, model: dict, wait_s: int = 0) -> int:
     need = int(model["peak_mem_gb"] * 953.674) + 2048
-    if free is None:
-        raise RuntimeError(f"cannot query GPU {gpu}")
-    if free < need:
-        raise RuntimeError(
-            f"GPU {gpu} free={free} MiB < required {need} MiB for "
-            f"{model['display']} (peak {model['peak_mem_gb']} GB + 2 GB margin); "
-            f"pause and free the GPU instead of risking OOM")
-    return need
+    deadline = time.time() + max(0, wait_s)
+    while True:
+        free = gpu_free_mib(gpu)
+        if free is not None and free >= need:
+            return need
+        msg = (f"GPU {gpu} free={free} MiB < required {need} MiB for "
+               f"{model['display']} (peak {model['peak_mem_gb']} GB + 2 GB margin)")
+        if time.time() >= deadline:
+            raise RuntimeError(msg + "; pause and wait for free GPU instead of risking OOM")
+        log(msg + f"; waiting up to {int(deadline - time.time())}s")
+        time.sleep(min(60, max(5, deadline - time.time())))
 
 
 def copy_stability(model: dict) -> None:
@@ -225,7 +337,8 @@ def run_eval(schedule: dict, model: dict, gpu: int, env: dict) -> dict:
 
 
 def run_model(schedule: dict, model: dict, gpu: int, skip_eval: bool,
-              dry: bool, state: dict, state_lock: threading.Lock) -> None:
+              dry: bool, state: dict, state_lock: threading.Lock,
+              wait_gpu: int = 0) -> None:
     key = model["_key"]
     log(f"{key}: queue start on GPU {gpu}")
 
@@ -244,7 +357,7 @@ def run_model(schedule: dict, model: dict, gpu: int, skip_eval: bool,
                 f"normalization statistics missing: {norm}; run "
                 f"scripts/recompute_normalizer.sh after materialising the memmap")
     if not dry:
-        need = require_gpu(gpu, model)
+        need = require_gpu(gpu, model, wait_gpu)
         log(f"{key}: GPU {gpu} free memory OK (need {need} MiB)")
 
     with state_lock:
@@ -307,8 +420,15 @@ def run_model(schedule: dict, model: dict, gpu: int, skip_eval: bool,
             log(f"{key}: stage {name} command: {' '.join(argv)}")
             if dry:
                 continue
+            stop_marker = Path(model["run_root"]) / f".stage14_{name}_EARLY_STOP.json"
+            monitor_model = model if name in ("train", "continuation") else None
             rc = run(argv, base_env(schedule, model, stage),
-                     LOG_DIR / f"{key}_{name}.log", REPO)
+                     LOG_DIR / f"{key}_{name}.log", REPO,
+                     monitor_model=monitor_model,
+                     stop_marker=stop_marker if monitor_model else None)
+            if rc != 0 and stop_marker.exists():
+                log(f"{key}: early-stopped at epoch boundary; treating as success")
+                rc = 0
             if rc != 0:
                 raise RuntimeError(f"{key}: stage {name} exited rc={rc}; "
                                    f"queue stopped (no blind retry)")
@@ -367,7 +487,7 @@ def queue_worker(schedule: dict, gpu: int, keys: list[str], args,
         model["_key"] = key
         try:
             run_model(schedule, model, gpu, args.skip_eval, args.dry_run,
-                      state, state_lock)
+                      state, state_lock, args.wait_gpu)
         except Exception as exc:  # noqa: BLE001
             msg = f"{key}: FAILED on GPU {gpu}: {exc}"
             log(msg)
@@ -391,6 +511,8 @@ def main() -> int:
     ap.add_argument("--model", default="")
     ap.add_argument("--skip-eval", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--wait-gpu", type=int, default=0,
+                    help="seconds to wait for enough free GPU memory (0=fail fast)")
     args = ap.parse_args()
 
     SCHEDULE = json.loads(Path(args.schedule).read_text(encoding="utf-8"))

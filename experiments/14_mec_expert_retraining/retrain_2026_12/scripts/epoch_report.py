@@ -396,7 +396,8 @@ def model_eta(key: str, model: dict, cur: list[dict]) -> dict:
     completed = last + 1
     hist_run = int(model["historical"].get("epochs_run", 20))
     rem_hist = max(0, hist_run - completed)
-    rem_full = max(0, 20 - completed)
+    max_epochs = int(model.get("max_epochs", 20))
+    rem_full = max(0, max_epochs - completed)
     now_ts = time.time()
     eval_done = False
     try:
@@ -485,8 +486,8 @@ def write_five_model(summaries: dict) -> None:
                        for keys in SCHEDULE["queues"].values())
     lines.append(f"- **overall wall-clock, historical span (both queues in parallel): ≈ {overall / 3600:.2f} h**")
     lines.append(f"- estimated completion (historical span): {(datetime.now().astimezone() + timedelta(seconds=overall)).isoformat(timespec='seconds')}")
-    lines.append(f"- overall wall-clock, full 20 epochs: ≈ {overall_full / 3600:.2f} h")
-    lines.append(f"- estimated completion (full 20 epochs): {(datetime.now().astimezone() + timedelta(seconds=overall_full)).isoformat(timespec='seconds')}")
+    lines.append(f"- overall wall-clock, configured max epochs: ≈ {overall_full / 3600:.2f} h")
+    lines.append(f"- estimated completion (configured max): {(datetime.now().astimezone() + timedelta(seconds=overall_full)).isoformat(timespec='seconds')}")
     lines.append("")
     lines.append("Data preparation (rgbd/labels == done; candidates/features/memmap) is **not** included.")
     (OUT_ROOT / "ETA.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

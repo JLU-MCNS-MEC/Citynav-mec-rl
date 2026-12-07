@@ -70,6 +70,15 @@
         "val_seen_sr": 0.43755004003202563,
         "val_seen_osr": 0.4463570856685348,
         "val_seen_spl": 0.4084101358384625
+      },
+      "max_epochs": 20,
+      "early_stop": {
+        "enabled": true,
+        "consistency_window": 3,
+        "epoch_tol_pp": 0.5,
+        "best_tol_pp": 0.5,
+        "checkpoint_grace_s": 180,
+        "min_epoch": 16
       }
     },
     "medium": {
@@ -122,6 +131,15 @@
         "val_seen_sr": 0.31945556445156126,
         "val_seen_osr": 0.32586068855084066,
         "val_seen_spl": 0.31842114633672575
+      },
+      "max_epochs": 20,
+      "early_stop": {
+        "enabled": true,
+        "consistency_window": 3,
+        "epoch_tol_pp": 0.5,
+        "best_tol_pp": 0.5,
+        "checkpoint_grace_s": 180,
+        "min_epoch": 15
       }
     },
     "ts": {
@@ -196,6 +214,15 @@
         "val_seen_sr": 0.6301040832666133,
         "val_seen_osr": 0.6397117694155324,
         "val_seen_spl": 0.5449643227330835
+      },
+      "max_epochs": 20,
+      "early_stop": {
+        "enabled": true,
+        "consistency_window": 3,
+        "epoch_tol_pp": 0.5,
+        "best_tol_pp": 0.5,
+        "checkpoint_grace_s": 180,
+        "min_epoch": 16
       }
     },
     "tm_r3": {
@@ -293,6 +320,15 @@
         "val_seen_sr": 0.5604483586869495,
         "val_seen_osr": 0.5684547638110489,
         "val_seen_spl": 0.4913934232799488
+      },
+      "max_epochs": 20,
+      "early_stop": {
+        "enabled": true,
+        "consistency_window": 3,
+        "epoch_tol_pp": 0.5,
+        "best_tol_pp": 0.5,
+        "checkpoint_grace_s": 180,
+        "min_epoch": 15
       }
     },
     "large_r4": {
@@ -337,7 +373,7 @@
             "--model",
             "large",
             "--epochs",
-            "20",
+            "19",
             "--resume",
             "{stability_ckpt}",
             "--out-dir",
@@ -400,6 +436,15 @@
         "val_seen_sr": 0.5920736589271417,
         "val_seen_osr": 0.6409127301841473,
         "val_seen_spl": 0.5189083894766048
+      },
+      "max_epochs": 19,
+      "early_stop": {
+        "enabled": true,
+        "consistency_window": 3,
+        "epoch_tol_pp": 0.5,
+        "best_tol_pp": 0.5,
+        "checkpoint_grace_s": 180,
+        "min_epoch": 16
       }
     }
   },
