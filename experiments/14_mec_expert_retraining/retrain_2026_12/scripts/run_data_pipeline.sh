@@ -52,7 +52,9 @@ echo "using GPU $GPU"
 if [ ! -d "$ROOT/../../11_teacher_geometry_ablation/11B_transformer_m_v4/results/data/train_seen_memmap" ]; then
   GPU=$GPU nice -n 10 bash "$HERE/build_candidates24.sh"
   rc=$?; echo "candidates rc=$rc"; [ "$rc" -eq 0 ] || exit "$rc"
-  GPU=$GPU nice -n 10 bash "$HERE/build_features_11b.sh"
+  # Parallel feature workers: 6 shards across the three authorized GPUs
+  # (GPU 1 is fully free; GPU 2 has room; one light worker on GPU 0).
+  GPUS="1 1 1 2 2 0" nice -n 10 bash "$HERE/build_features_11b.sh"
   rc=$?; echo "features rc=$rc"; [ "$rc" -eq 0 ] || exit "$rc"
   bash "$HERE/materialize_11b.sh"
   rc=$?; echo "materialize rc=$rc"; [ "$rc" -eq 0 ] || exit "$rc"

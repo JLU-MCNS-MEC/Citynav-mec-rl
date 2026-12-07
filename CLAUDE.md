@@ -14,8 +14,9 @@
 
 - Python 虚拟环境：`/home/zhangty/envs/citynav-mec/bin/python`（torch cu128，
   支持 RTX 5090 sm_120；安装记录见 `~/.local/state/citynav/`）。
-- GPU：3 × RTX 5090。**GPU 1 保留给其他用户，禁止占用**；优先 GPU 0/2。
-  启动前用 `nvidia-smi` 确认空闲显存，禁止终止其他用户进程。
+- GPU：3 × RTX 5090。2026-12-07 用户明确授权 Stage 14 使用 GPU 0/1/2；
+  其他任务占用 GPU 1 前仍需确认。启动前用 `nvidia-smi` 确认空闲显存，
+  禁止终止其他用户进程。
 - 共享数据（只读）：
   - `CITYNAV_DATA_ROOT=/data/datasets/CityNav/data`
   - `CITYNAV_CITYNAV_SUBDIR=citynav`
@@ -50,14 +51,16 @@ SSH 断开不影响会话；服务器重启由用户级 `@reboot` crontab 调用
 
 - 工作区：`experiments/14_mec_expert_retraining/retrain_2026_12/`；
   所有新训练写入 `/data/citynav_mec/runs/stage14/`，不覆盖历史结果。
-- 启动入口：`scripts/run_stage14_queues.sh`，**仅限用户明确命令后人工运行**；
-  未被 cron/开机恢复引用。未授权时不得启动正式训练。
-- 当前数据阻塞：缺 `cambridge_block_6/7/9` 的 PLY/rgbd；
-  11B 特征/memmap 未构建。先补齐数据再训练。
-- 计划队列：GPU 0 = Small-R3→TS→Large-R4；GPU 2 = Medium→TM-R3；
-  训练完立即同卡跑 2498 条 Val-Seen，再启动下一个模型。
-- 逐 epoch 报告：`/data/citynav_mec/logs/stage14/`；
-  健康报告：`/data/citynav_mec/logs/health/latest.md`。
+- 启动入口：`scripts/run_stage14_queues.sh`；用户已授权数据校验通过后由
+  `scripts/run_data_pipeline.sh` 自动启动正式训练。未被 cron/开机恢复引用。
+- 数据状态：24/24 RGBD 已校验；candidates24 完成；11B 特征并行构建中，
+  之后物化 memmap、重算 Train-only 归一化并校验完整池。
+- 当前队列：GPU 0 = Small-R3→Medium；GPU 1 = Large-R4；
+  GPU 2 = TM-R3→TS。训练完立即同卡跑 2498 条 Val-Seen，再启动下一个模型。
+- 汇报机制：`scripts/event_monitor.py` 由 cron 每 2 分钟检查，仅在新 epoch、
+  模型完成、异常或距上次报告满 30 分钟时生成简洁报告，写入
+  `/data/citynav_mec/logs/monitor/latest.md`；逐 epoch 明细在
+  `/data/citynav_mec/logs/stage14/`。
 - 详细配置与差异：`STAGE14_RETRAIN_CONFIG_MATRIX.md`；
   准备总报告：`STAGE14_RETRAIN_PREPARATION_REPORT.md`。
 
@@ -77,7 +80,8 @@ SSH 断开不影响会话；服务器重启由用户级 `@reboot` crontab 调用
 
 - 不使用 `sudo`；不修改 `/etc`、`/usr/local`、系统 Python、其他用户目录。
 - 不修改奖励函数、训练超参数、实验配置；不删除 checkpoint、数据和 Git 历史。
-- 启动/终止训练、覆盖 checkpoint、占用 GPU 1、任何破坏性操作前先询问用户。
+- 启动/终止训练、覆盖 checkpoint、任何破坏性操作前先询问用户；
+  Stage 14 使用 GPU 1 已获授权，其他任务占用 GPU 1 前仍需确认。
 - 已知阻塞：Stage 14 的 5 个 expert checkpoint（`*.pt`）不在本机，
   `pool17.load_pool("p4")` 会失败；旧队列脚本中的 `/home/jlu-mcns/...`、
   `/home/20261024_1/Workspace/DATA` 路径在本机不存在，不可直接运行。

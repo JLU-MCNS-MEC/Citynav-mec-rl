@@ -8,26 +8,31 @@
 
 | 项目 | 状态 |
 |---|---|
-| zhangty 的训练/评测进程 | **无** |
+| zhangty 的训练/评测进程 | **数据准备中**：11B 特征构建（GPU 2）；正式训练未启动 |
 | P9-G（positive linear reward） | **未在本机启动**：无 `runs/`、无 checkpoint、无日志 |
 | P9-F（partial historical SR） | 不可恢复：`runs/dqn/history.jsonl` 15 行、`runs/sac/history.jsonl` 17 行，且无任何 `.pt` |
 | tmux 工作区 | `citynav_mec_hetero_rl`：0 claude / 1 project / 2 train |
-| GPU 使用 | GPU 0/2 由 qiuyh 的 AirVLN 评测占用；GPU 1 空闲但按约定保留 |
+| GPU 使用 | GPU 1/2 已由用户明确授权用于 Stage 14；GPU 0 空闲时加入队列；不终止他人进程 |
 
 ## 1.1 Stage 14 五专家重训准备（2026-12-07）
 
 - 工作区：`experiments/14_mec_expert_retraining/retrain_2026_12/`
-- 状态：**配置/队列/报告工具已完成并测试；正式训练未启动。**
-- 数据：21/24 必需地图的 RGBD 已重建；**缺 cambridge_block_6/7/9**
-  （最终池 2,533 eps / 208,197 states；Val-Seen 375 条）；
-  candidates24 / 11B 特征缓存 / memmap 未构建。
+- 状态：**数据准备中；正式训练未启动。**
+- 数据：24/24 必需地图的 RGBD 已重建并通过 z 统计逐值校验；
+  c6/c7 的 nodata 边界差约 1.6e-4（0.016% 像素），容差放宽至 5e-4；
+  candidates24 已完成；11B 特征构建中（约 16:30 完成），
+  随后物化 memmap、重算 Train-only 归一化并做完整池校验。
 - Checkpoint：本机未找到任何 Stage 14 专家权重，五模型均需重训
   （TS/TM-R3/Large-R4 需 2-epoch 稳定性初始化后再续训）。
-- GPU：计划 GPU 0 = Small-R3→TS→Large-R4，GPU 2 = Medium→TM-R3；
-  当前 GPU 0/2 被其他用户占用，GPU 1 禁用。
-- ETA（历史口径）：GPU 0 队列 76.94 h，GPU 2 队列 35.23 h，总体约 77 h；
-  数据准备另需约 4–7 h（GPU 空闲后）。
+- GPU：三卡队列 GPU 0 = Small-R3→Medium，GPU 1 = Large-R4，
+  GPU 2 = TM-R3→TS；用户已授权三卡，GPU 0 仍可能被他人占用，队列等待。
+- ETA（上限）：数据准备约 12-07 16:30；训练/评测完成约
+  GPU 0 = 12-08 17:00，GPU 1 = 12-09 16:12，GPU 2 = 12-09 09:48；
+  逐 epoch 与历史一致时会在历史最佳 epoch 后提前停止。
 - 报告：`STAGE14_RETRAIN_PREPARATION_REPORT.md` 等 7 份，见该目录 README。
+  新汇报机制：`scripts/event_monitor.py` 每 2 分钟检查，仅在新 epoch、
+  模型完成、异常或距上次报告满 30 分钟时生成简洁报告，
+  写入 `/data/citynav_mec/logs/monitor/`。
 - 启动入口 `scripts/run_stage14_queues.sh` 仅人工调用；cron/开机不触发。
 - 论文初稿未在本机找到；输入契约以 10C INPUT_CONTRACT + 实际代码为准。
 
@@ -37,7 +42,7 @@
 |---|---|
 | 主机 / 用户 | `s8030` / `zhangty` (uid 1003) |
 | 项目 | `/home/zhangty/workspaces/Citynav-mec-rl` |
-| 分支 | `exp/citynav-mec-fixed50m-topdown` @ `35e9e540f` |
+| 分支 | `exp/citynav-mec-fixed50m-topdown` @ `9c0a2f148`（汇报改动待提交） |
 | Python | `/home/zhangty/envs/citynav-mec/bin/python`（3.12 venv，torch 2.11.0+cu128，sm_120 已验证） |
 | 驱动 / CUDA | 595.99.02 / 驱动支持 CUDA 13.2；未安装系统 CUDA Toolkit |
 | GPU | 3 × RTX 5090 32 GB（sm_120） |
@@ -126,3 +131,16 @@
 - 2026-12-07：Stage 14 准备提交本地 Git `785a827de`（31 files, +6029）；
   GitHub `github.com:443` 超时且无凭据，push 未成功；补丁备份
   `/data/citynav_mec/backups/stage14_prep_785a827de.patch`。
+- 2026-12-07：SensatUrban 完整包校验通过（SHA `a9193be5…`，15.47GB），
+  c6/7/9 PLY 已解压并重建 RGBD；z_min/median/max 与历史逐值一致，
+  c6/c7 nodata 边界差约 1.6e-4，容差放宽至 5e-4 后全部通过。
+- 2026-12-07：补齐 venv 的 `scipy 1.18.1`；修正
+  `build_features_11b.sh` 未启用 `pipefail` 导致 worker 崩溃却误报成功。
+- 2026-12-07：11B 特征构建改为 6 分片并行（GPU1×3、GPU2×2、GPU0×1），
+  单 worker 实测占 8 CPU 核/2.2GB 显存，并行后预计特征阶段由约 3 小时
+  缩短到约 30–50 分钟；journal 可续跑。
+- 2026-12-07：新汇报机制上线：cron 每 2 分钟运行 `event_monitor.py`，
+  仅在新 epoch、模型完成、异常或距上次报告满 30 分钟时生成简洁报告；
+  旧的每 5 分钟逐 epoch cron 已移除。
+- 2026-12-07：Git 已推送至 `9c0a2f148`（SensatUrban 校验/解压容错）；
+  汇报与并行特征构建改动待提交。
