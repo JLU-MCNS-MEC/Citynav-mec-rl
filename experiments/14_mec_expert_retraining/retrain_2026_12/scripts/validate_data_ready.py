@@ -32,8 +32,8 @@ def main() -> int:
     total = sum(int(v[1]) - int(v[0]) for v in ep.values())
     if total != 1279882:
         fail(f"ep_ranges total={total} != 1279882")
-    if len(ep) != 18151:
-        fail(f"train episodes={len(ep)} != 18151")
+    if len(ep) != 18521:
+        fail(f"episodes={len(ep)} != 18521 (18,151 train + 370 dev)")
 
     train_maps = set()
     for r in json.loads((SPLITS / "citynav_train_seen.json").read_text()):
@@ -44,21 +44,38 @@ def main() -> int:
 
     if not NORM.exists():
         fail(f"normalizer missing: {NORM}")
-    new = json.loads(NORM.read_text(encoding="utf-8"))["standardized"]
+    norm = json.loads(NORM.read_text(encoding="utf-8"))
+    meta = norm.get("meta", {})
+    if int(meta.get("n_train_episodes", 0)) != 18151:
+        fail(f"normalizer train episodes={meta.get('n_train_episodes')} != 18151")
+    if int(meta.get("n_train_states", 0)) != 1254793:
+        fail(f"normalizer train states={meta.get('n_train_states')} != 1254793")
+    new = norm["standardized"]
     old = json.loads(HIST_NORM.read_text(encoding="utf-8"))["standardized"]
-    worst = 0.0
+    worst_abs = 0.0
+    worst_std_units = 0.0
     for key in ("belief", "match", "history_pose"):
+        old_std = np.asarray(old[key]["std"], np.float64)
+        scale = np.maximum(np.abs(old_std), 1e-6)
         for field in ("mean", "std"):
             a = np.asarray(old[key][field], np.float64)
             b = np.asarray(new[key][field], np.float64)
-            worst = max(worst, float(np.abs(a - b).max()))
-    if worst > 0.02:
-        fail(f"normalizer deviates from historical by {worst:.6g} (>0.02)")
+            worst_abs = max(worst_abs, float(np.abs(a - b).max()))
+            # Scale-aware check: a rebuilt feature set may shift a mean by a
+            # small fraction of its standard deviation; this catches gross
+            # mismatch without failing on coordinates whose old mean is ~0.
+            worst_std_units = max(worst_std_units,
+                                  float((np.abs(a - b) / scale).max()))
+    if worst_std_units > 0.05:
+        fail(f"normalizer deviates from historical by "
+             f"{worst_std_units:.4f} standard deviations (>0.05)")
 
-    print(json.dumps({"n_states": 1279882, "train_episodes": 18151,
+    print(json.dumps({"n_states": 1279882, "episodes": 18521,
+                      "train_episodes": 18151, "train_states": 1254793,
                       "train_maps": len(train_maps),
                       "candidates_ok": True,
-                      "normalizer_max_delta": worst,
+                      "normalizer_max_abs_delta": worst_abs,
+                      "normalizer_max_std_units_delta": worst_std_units,
                       "PASS": True}, indent=2))
     return 0
 

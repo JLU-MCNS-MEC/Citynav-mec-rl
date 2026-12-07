@@ -55,6 +55,7 @@ for p in [EXP, SCRIPTS,
 from models import MODEL_NAMES, build_model                       # noqa: E402
 from dataset11b import ChunkedMemmapDataset                       # noqa: E402
 from train_11b import collate11, to_model_batch11, build_blank_mask  # noqa: E402
+from dataset_v2 import FrozenEncoder  # noqa: E402
 from train_10d import metrics, rng_state, restore_rng, set_seed   # noqa: E402
 
 DATA = REPO / "experiments/11_teacher_geometry_ablation/11B_transformer_m_v4/results/data/train_seen_memmap"
@@ -258,7 +259,7 @@ def make_train_loader(idx, blank_mask, batch, workers):
 
 
 @torch.no_grad()
-def evaluate_dev(model, dev_idx, norm, device, batch=128) -> dict:
+def evaluate_dev(model, dev_idx, norm, device, encoder, batch=128) -> dict:
     model.eval()
     ds = ChunkedMemmapDataset("train_seen", dev_idx, blank_mask=None)
     loader = DataLoader(ds, batch_size=batch, shuffle=False, num_workers=4,
@@ -267,7 +268,7 @@ def evaluate_dev(model, dev_idx, norm, device, batch=128) -> dict:
     for b in loader:
         b = normalize_np(b, norm)
         label = torch.from_numpy(b["label"]).to(device)
-        mb = to_model_batch11(b, None, device)
+        mb = to_model_batch11(b, encoder, device)
         with torch.autocast("cuda", dtype=torch.bfloat16):
             logits = model(mb)
             loss = F.cross_entropy(logits, label)
@@ -330,6 +331,10 @@ def main() -> int:
     batch, accum = TRAIN_BATCH[key]
     set_seed(args.seed)
     device = args.device
+    # Historical 11B memmaps do not materialise current.npy; the dataset then
+    # yields image crops and this frozen encoder computes current features in
+    # the training loop, exactly as train_11b.py does.
+    encoder = FrozenEncoder(device)
 
     run_dir = Path(args.out_dir) / key / f"seed{args.seed}"
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -488,7 +493,7 @@ def main() -> int:
             micro += 1
             b = normalize_np(b, norm)
             label = torch.from_numpy(b["label"]).to(device)
-            mb = to_model_batch11(b, None, device)
+            mb = to_model_batch11(b, encoder, device)
             with torch.autocast("cuda", dtype=torch.bfloat16):
                 logits = model(mb)
                 loss = F.cross_entropy(logits, label)
@@ -580,7 +585,7 @@ def main() -> int:
 
         train_loss = total / max(count, 1)
         train_acc = correct / max(count, 1)
-        dev = evaluate_dev(model, dev_idx, norm, device)
+        dev = evaluate_dev(model, dev_idx, norm, device, encoder)
         rec = {"epoch": epoch, "train_loss": train_loss, "train_acc": train_acc,
                "micro_steps": micro, "optimizer_steps": updates,
                "global_step": global_step, "dev": dev,

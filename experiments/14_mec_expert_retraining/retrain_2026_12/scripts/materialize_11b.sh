@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Stream the 11B episode cache into the training memmap (~90 GB) and create
 # ep_ranges.json.  CPU/disk only.
-set -eu
+set -euo pipefail
 PY=/home/zhangty/envs/citynav-mec/bin/python
 REPO=/home/zhangty/workspaces/Citynav-mec-rl
 B11="$REPO/experiments/11_teacher_geometry_ablation/11B_transformer_m_v4"

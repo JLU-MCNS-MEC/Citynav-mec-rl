@@ -17,18 +17,20 @@
 ## 1.1 Stage 14 五专家重训准备（2026-12-07）
 
 - 工作区：`experiments/14_mec_expert_retraining/retrain_2026_12/`
-- 状态：**数据准备中；正式训练未启动。**
+- 状态：**正式训练已启动（2026-12-07 14:12）。**
 - 数据：24/24 必需地图的 RGBD 已重建并通过 z 统计逐值校验；
   c6/c7 的 nodata 边界差约 1.6e-4（0.016% 像素），容差放宽至 5e-4；
-  candidates24 已完成；11B 特征构建中（约 16:30 完成），
-  随后物化 memmap、重算 Train-only 归一化并做完整池校验。
+  candidates24、11B 特征（18,521 eps / 1,279,882 states）、memmap、
+  ep_ranges、Train-only 归一化全部完成并通过校验。
 - Checkpoint：本机未找到任何 Stage 14 专家权重，五模型均需重训
   （TS/TM-R3/Large-R4 需 2-epoch 稳定性初始化后再续训）。
-- GPU：三卡队列 GPU 0 = Small-R3→Medium，GPU 1 = Large-R4，
-  GPU 2 = TM-R3→TS；用户已授权三卡，GPU 0 仍可能被他人占用，队列等待。
-- ETA（上限）：数据准备约 12-07 16:30；训练/评测完成约
-  GPU 0 = 12-08 17:00，GPU 1 = 12-09 16:12，GPU 2 = 12-09 09:48；
-  逐 epoch 与历史一致时会在历史最佳 epoch 后提前停止。
+- 当前运行：GPU 0 = Transformer-S，GPU 2 = Small-R3（均 14:12 起）；
+  GPU 1 的 Medium 等待显存（qiuyh 占用约 31GB，仅约 0.6GB 空闲）。
+- 运行时队列（按启动瞬间空闲显存分配，不改模型配置/超参数）：
+  GPU 0 = TS→Large-R4，GPU 1 = Medium，GPU 2 = Small-R3→TM-R3。
+- ETA（上限）：TS 训练 12-08 04:20、评测 06:50；Small 12-08 00:17/02:47；
+  Medium 12-07 23:39/12-08 02:09；TM 12-09 01:00/03:30；
+  Large 12-10 04:04/06:34；逐 epoch 与历史一致时会在最佳 epoch 后提前停止。
 - 报告：`STAGE14_RETRAIN_PREPARATION_REPORT.md` 等 7 份，见该目录 README。
   新汇报机制：`scripts/event_monitor.py` 每 2 分钟检查，仅在新 epoch、
   模型完成、异常或距上次报告满 30 分钟时生成简洁报告，
@@ -148,3 +150,12 @@
   EARLY_STOP marker 并终止训练；历史偏离 2pp 时继续训练。
 - 2026-12-07：新增运行时队列重排：训练启动瞬间按各卡空闲显存，
   把当前能放下的模型排到队首；不改模型配置或超参数。
+- 2026-12-07：修复 `make_ep_ranges.py` 的 states.csv 路径（改读
+  meta.json 的 `source_cache`），生成 18,521 episodes / 1,279,882 states；
+  `materialize_11b.sh` 启用 `pipefail`，避免子步骤失败被 `tee` 掩盖。
+- 2026-12-07：数据校验改为 18,521 总 episodes（18,151 train + 370 dev），
+  归一化采用标准差尺度容差（最大 1.29% 标准差）并通过；24/24 地图。
+- 2026-12-07：修复 `train_stable.py` 无 `current.npy` 回退路径：
+  创建并传入 `FrozenEncoder`；TS 小样本 smoke test 2 epochs 通过。
+- 2026-12-07：14:12 正式训练重启：GPU0 TS stability、GPU2 Small-R3 运行；
+  GPU1 Medium 等待显存；TS 首个 epoch 按历史速度预计约 42 分钟。

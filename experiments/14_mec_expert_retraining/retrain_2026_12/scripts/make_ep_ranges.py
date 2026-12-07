@@ -22,11 +22,17 @@ DEFAULT_ROOT = Path(
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", default=str(DEFAULT_ROOT))
+    ap.add_argument("--states-csv", default="",
+                    help="states.csv path (default: meta.json source_cache)")
     args = ap.parse_args()
     root = Path(args.root)
     meta = json.loads((root / "meta.json").read_text(encoding="utf-8"))
+    states_csv = Path(args.states_csv) if args.states_csv else \
+        Path(meta.get("source_cache", "")) / "states.csv"
+    if not states_csv.exists():
+        raise SystemExit(f"states.csv missing: {states_csv}")
     by_ep: dict[int, list[int]] = {}
-    with (root / "states.csv").open(encoding="utf-8") as fh:
+    with states_csv.open(encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
             ep = int(row["ep"])
             by_ep.setdefault(ep, []).append(int(row["state_id"]))
