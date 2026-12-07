@@ -70,11 +70,15 @@ echo "validate rc=$rc"
 [ "$rc" -eq 0 ] || { echo "PIPELINE_STOP validation failed"; exit "$rc"; }
 touch /data/citynav_mec/datasets/.data_ready
 
+RUNTIME=/data/citynav_mec/runs/stage14/schedule_runtime.json
+/home/zhangty/envs/citynav-mec/bin/python -I "$HERE/prepare_runtime_schedule.py" \
+  --out "$RUNTIME" || echo "runtime schedule preparation failed; using default queues"
+
 echo "=== data ready; launching formal training queues $(date -Is) ==="
 if tmux has-session -t citynav_stage14_train 2>/dev/null; then
   echo "training tmux session already exists; not relaunching"
 else
   tmux new-session -d -s citynav_stage14_train \
-    "cd '$ROOT' && bash scripts/run_stage14_queues.sh --wait-gpu 86400"
+    "cd '$ROOT' && STAGE14_SCHEDULE='$RUNTIME' bash scripts/run_stage14_queues.sh --wait-gpu 86400"
 fi
 echo "=== data pipeline done $(date -Is) ==="

@@ -19,6 +19,14 @@ from pathlib import Path
 REPO = Path("/home/zhangty/workspaces/Citynav-mec-rl")
 HERE = REPO / "experiments/14_mec_expert_retraining/retrain_2026_12"
 SCHEDULE = json.loads((HERE / "configs/schedule.json").read_text(encoding="utf-8"))
+RUNTIME_SCHEDULE = Path("/data/citynav_mec/runs/stage14/schedule_runtime.json")
+if RUNTIME_SCHEDULE.exists():
+    try:
+        _runtime = json.loads(RUNTIME_SCHEDULE.read_text(encoding="utf-8"))
+        if _runtime.get("queues") and _runtime.get("models"):
+            SCHEDULE = _runtime
+    except Exception:
+        pass
 STATE = Path("/data/citynav_mec/runs/stage14/scheduler_state.json")
 MON = Path("/data/citynav_mec/logs/monitor/state.json")
 LOGS = Path("/data/citynav_mec/logs")
