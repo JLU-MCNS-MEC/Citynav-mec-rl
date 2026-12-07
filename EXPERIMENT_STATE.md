@@ -42,7 +42,7 @@
 |---|---|
 | 主机 / 用户 | `s8030` / `zhangty` (uid 1003) |
 | 项目 | `/home/zhangty/workspaces/Citynav-mec-rl` |
-| 分支 | `exp/citynav-mec-fixed50m-topdown` @ `9c0a2f148`（汇报改动待提交） |
+| 分支 | `exp/citynav-mec-fixed50m-topdown` @ `3b39126fb` |
 | Python | `/home/zhangty/envs/citynav-mec/bin/python`（3.12 venv，torch 2.11.0+cu128，sm_120 已验证） |
 | 驱动 / CUDA | 595.99.02 / 驱动支持 CUDA 13.2；未安装系统 CUDA Toolkit |
 | GPU | 3 × RTX 5090 32 GB（sm_120） |
@@ -142,5 +142,5 @@
 - 2026-12-07：新汇报机制上线：cron 每 2 分钟运行 `event_monitor.py`，
   仅在新 epoch、模型完成、异常或距上次报告满 30 分钟时生成简洁报告；
   旧的每 5 分钟逐 epoch cron 已移除。
-- 2026-12-07：Git 已推送至 `9c0a2f148`（SensatUrban 校验/解压容错）；
-  汇报与并行特征构建改动待提交。
+- 2026-12-07：Git 已推送至 `3b39126fb`（并行特征构建、事件驱动汇报、
+  c6/c7 容差与状态文档）。
