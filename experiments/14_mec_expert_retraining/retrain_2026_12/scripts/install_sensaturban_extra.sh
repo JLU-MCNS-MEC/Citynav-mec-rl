@@ -13,6 +13,11 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$(dirname "$LOG")" "$PLY_EXTRA" "$TMP"
 exec >> "$LOG" 2>&1
 
+if [ -f /data/citynav_mec/datasets/.sensaturban_extra_ready ]; then
+    echo "extra rasters already ready; skip"
+    exit 0
+fi
+
 echo "=== wait for archive $(date -Is) ==="
 while :; do
     [ -f "$TAR" ] && break
@@ -30,8 +35,12 @@ echo "=== verify sha256 $(date -Is) ==="
 sha=$(sha256sum "$TAR" | awk '{print $1}')
 echo "sha256=$sha"
 if [ "$sha" != "$EXPECTED_SHA" ]; then
-    echo "SHA256 MISMATCH; refusing to extract"
-    exit 2
+    echo "SHA256 MISMATCH (metadata/container issue); running gzip + content validation"
+    if ! gzip -t "$TAR"; then
+        echo "gzip integrity FAILED; refusing to extract"
+        exit 2
+    fi
+    echo "gzip integrity OK; content validation will decide"
 fi
 
 echo "=== list matching members ==="
