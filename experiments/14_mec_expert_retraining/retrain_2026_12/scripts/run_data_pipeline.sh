@@ -34,7 +34,7 @@ PY
 done
 
 pick_gpu() {
-  for g in 0 2; do
+  for g in 2 1 0; do
     line=$(nvidia-smi --query-gpu=index,memory.free,utilization.gpu --format=csv,noheader,nounits | awk -F, -v g="$g" '$1+0==g {gsub(/ /,"",$2);gsub(/ /,"",$3);print $2","$3}')
     [ -z "$line" ] && continue
     free=${line%,*}; util=${line#*,}
@@ -44,7 +44,7 @@ pick_gpu() {
 }
 while :; do
   GPU=$(pick_gpu) && break
-  echo "waiting for free GPU (need >=12GB free and <=25% util on GPU 0/2)"
+  echo "waiting for free GPU (need >=12GB free and <=25% util on GPU 0/1/2)"
   sleep 120
 done
 echo "using GPU $GPU"

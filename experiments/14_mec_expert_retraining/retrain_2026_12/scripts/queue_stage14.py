@@ -507,7 +507,7 @@ def main() -> int:
     global SCHEDULE
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--schedule", default=str(HERE / "configs/schedule.json"))
-    ap.add_argument("--gpu", type=int, choices=[0, 2], default=None)
+    ap.add_argument("--gpu", type=int, choices=[0, 1, 2], default=None)
     ap.add_argument("--model", default="")
     ap.add_argument("--skip-eval", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
