@@ -82,9 +82,10 @@ def incident_scan(st: dict) -> list[tuple[str, str]]:
     incs: list[tuple[str, str]] = []
 
     for key, sm in cs.scheduler_models().items():
-        if sm.get("status") in ("failed", "circuit_breaker"):
+        status = cs.effective_status(key)
+        if status in ("failed", "circuit_breaker"):
             err = str(sm.get("error", ""))[:100]
-            incs.append((f"failed:{key}:{err}", f"{key} 状态 {sm.get('status')}：{err}"))
+            incs.append((f"failed:{key}:{err}", f"{key} 状态 {status}：{err}"))
 
     if not cs.READY.exists():
         running = bool(cs.sh(["pgrep", "-u", "zhangty", "-f", "run_data_pipeline[.]sh"]))
@@ -114,6 +115,8 @@ def incident_scan(st: dict) -> list[tuple[str, str]]:
                 incs.append(("scheduler-exit", "训练调度器未运行，但仍有模型未完成。"))
 
     for key in cs.SCHEDULE["models"]:
+        if cs.effective_status(key) not in ("training", "evaluating"):
+            continue
         for name in cs.HIST_FILES:
             path = cs.LOGS / "stage14" / f"{key}_{name}.log"
             try:

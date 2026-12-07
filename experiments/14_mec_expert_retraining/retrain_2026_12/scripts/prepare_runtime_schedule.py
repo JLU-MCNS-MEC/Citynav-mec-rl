@@ -98,12 +98,22 @@ def main() -> int:
         used.add(m)
 
     remaining = [m for m in models if m not in used]
-    remaining.sort(key=lambda m: need[m], reverse=True)
+    # Small first: give each remaining model the earliest reachable slot.
+    remaining.sort(key=lambda m: need[m])
+    queue_est = {g: sum(est_seconds(sched["models"][k])
+                        for k in queues[str(g)]) for g in gpus}
     with_extra = set()
     for m in remaining:
-        candidates = [g for g in gpus if g not in with_extra] or gpus
-        g = max(candidates, key=lambda x: free.get(x, 0.0) - need[m])
+        fitting = [g for g in gpus
+                   if need[m] + MARGIN_MIB <= free.get(g, 0.0)]
+        if fitting:
+            g = min(fitting, key=lambda x: (queue_est[x],
+                                            -(free.get(x, 0.0) - need[m])))
+        else:
+            pool = [g for g in gpus if g not in with_extra] or gpus
+            g = max(pool, key=lambda x: free.get(x, 0.0) - need[m])
         queues[str(g)].append(m)
+        queue_est[g] += est_seconds(sched["models"][m])
         with_extra.add(g)
         used.add(m)
 

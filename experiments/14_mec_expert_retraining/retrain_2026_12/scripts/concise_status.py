@@ -227,6 +227,30 @@ def model_status(key: str) -> str:
     return str(scheduler_models().get(key, {}).get("status", "pending"))
 
 
+def effective_status(key: str) -> str:
+    """Ignore a failed flag left over from a previous scheduler invocation.
+
+    A failure is stale when the scheduler was restarted after it (updated_at
+    is later than failed_at) and the scheduler is currently running; the
+    model is then queued for a retry, not failed in this run.
+    """
+    status = model_status(key)
+    if status not in ("failed", "circuit_breaker"):
+        return status
+    state = load_json(STATE, {}) or {}
+    failed = state.get("models", {}).get(key, {}).get("failed_at")
+    updated = state.get("updated_at")
+    try:
+        failed_dt = datetime.fromisoformat(str(failed))
+        updated_dt = datetime.fromisoformat(str(updated))
+    except Exception:
+        return status
+    if updated_dt > failed_dt and sh(["pgrep", "-u", "zhangty",
+                                      "-f", "queue_stage14[.]py"]):
+        return "pending"
+    return status
+
+
 def eval_summary(key: str) -> dict:
     return load_json(EVAL_ROOT / key / "val_seen_summary.json", {}) or {}
 
@@ -252,7 +276,7 @@ def model_best(rows: list[dict]) -> tuple[float | None, int | None]:
 def training_line() -> str:
     parts = []
     for key, model in SCHEDULE["models"].items():
-        st = model_status(key)
+        st = effective_status(key)
         rows = history_rows(model)
         max_ep = max((int(r["epoch"]) for r in rows if isinstance(r.get("epoch"), int)),
                      default=-1)
@@ -330,7 +354,7 @@ def eta_lines(now: datetime, prep_eta: datetime | None) -> list[str]:
         parts = []
         for key in keys:
             model = SCHEDULE["models"][key]
-            st = model_status(key)
+            st = effective_status(key)
             if st == "done" or is_done(key):
                 parts.append(f"{model['display']} 已完成")
                 continue
@@ -363,9 +387,10 @@ def incident_lines() -> list[str]:
     lines = []
     models = scheduler_models()
     for key, st in models.items():
-        if st.get("status") in ("failed", "circuit_breaker"):
+        status = effective_status(key)
+        if status in ("failed", "circuit_breaker"):
             err = str(st.get("error", ""))[:100]
-            lines.append(f"异常：{key} {st.get('status')}，{err}。")
+            lines.append(f"异常：{key} {status}，{err}。")
     if not READY.exists():
         if not sh(["pgrep", "-u", "zhangty", "-f", "run_data_pipeline[.]sh"]):
             text = tail(LOGS / "data_pipeline.log", 40)
@@ -381,6 +406,8 @@ def incident_lines() -> list[str]:
             if not done and ready_age > 180:
                 lines.append("异常：训练调度器未运行，但仍有模型未完成。")
     for key in SCHEDULE["models"]:
+        if effective_status(key) not in ("training", "evaluating"):
+            continue
         for name in HIST_FILES:
             path = LOGS / "stage14" / f"{key}_{name}.log"
             try:

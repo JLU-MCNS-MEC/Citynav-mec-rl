@@ -24,13 +24,13 @@
   ep_ranges、Train-only 归一化全部完成并通过校验。
 - Checkpoint：本机未找到任何 Stage 14 专家权重，五模型均需重训
   （TS/TM-R3/Large-R4 需 2-epoch 稳定性初始化后再续训）。
-- 当前运行：GPU 0 = Transformer-S，GPU 2 = Small-R3（均 14:12 起）；
-  GPU 1 的 Medium 等待显存（qiuyh 占用约 31GB，仅约 0.6GB 空闲）。
+- 当前运行（14:22 起）：GPU 0 = Transformer-S，GPU 1 = Small-R3，
+  GPU 2 = Medium；TM 排在 GPU 0（TS 后），Large 排在 GPU 2（Medium 后）。
 - 运行时队列（按启动瞬间空闲显存分配，不改模型配置/超参数）：
-  GPU 0 = TS→Large-R4，GPU 1 = Medium，GPU 2 = Small-R3→TM-R3。
-- ETA（上限）：TS 训练 12-08 04:20、评测 06:50；Small 12-08 00:17/02:47；
-  Medium 12-07 23:39/12-08 02:09；TM 12-09 01:00/03:30；
-  Large 12-10 04:04/06:34；逐 epoch 与历史一致时会在最佳 epoch 后提前停止。
+  GPU 0 = TS→TM-R3，GPU 1 = Small-R3，GPU 2 = Medium→Large-R4。
+- ETA（上限）：TS 训练 12-08 04:30、评测 07:00；Small 12-08 00:27/02:57；
+  Medium 12-07 23:49/12-08 02:19；TM 12-09 05:13/07:43；
+  Large 12-09 23:33/12-10 02:03；逐 epoch 与历史一致会提前停止。
 - 报告：`STAGE14_RETRAIN_PREPARATION_REPORT.md` 等 7 份，见该目录 README。
   新汇报机制：`scripts/event_monitor.py` 每 2 分钟检查，仅在新 epoch、
   模型完成、异常或距上次报告满 30 分钟时生成简洁报告，
@@ -159,3 +159,9 @@
   创建并传入 `FrozenEncoder`；TS 小样本 smoke test 2 epochs 通过。
 - 2026-12-07：14:12 正式训练重启：GPU0 TS stability、GPU2 Small-R3 运行；
   GPU1 Medium 等待显存；TS 首个 epoch 按历史速度预计约 42 分钟。
+- 2026-12-07：14:17 Large-R4 在 GPU1 显存达标后启动，但训练命令未传
+  `--device`，进程默认落到 GPU0 并与 TS 冲突而 OOM；已修正
+  `queue_stage14.py` 为每个训练阶段追加 `--device cuda:{gpu}`。
+- 2026-12-07：14:22 重新启动，三卡并行：TS→cuda:0、Small→cuda:1、
+  Medium→cuda:2；TM 排 TS 后，Large 排 Medium 后。旧失败状态在调度器
+  重启后按“重试排队”显示，不再误报为当前异常。

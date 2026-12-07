@@ -241,10 +241,16 @@ def base_env(schedule: dict, model: dict, stage: dict) -> dict:
     return env
 
 
-def stage_argv(schedule: dict, model: dict, stage: dict, mapping: dict) -> list[str]:
+def stage_argv(schedule: dict, model: dict, stage: dict, mapping: dict,
+               gpu: int | None = None) -> list[str]:
     script = REPO / stage["script"]
     args = [subst(a, mapping) for a in stage.get("args", [])]
-    return [schedule["python"], "-I", str(script), *args]
+    argv = [schedule["python"], "-I", str(script), *args]
+    # Pin training to the GPU the scheduler reserved.  Without this the
+    # trainer defaults to cuda:0 even when the queue selected another card.
+    if gpu is not None and "--device" not in args:
+        argv += ["--device", f"cuda:{gpu}"]
+    return argv
 
 
 def require_gpu(gpu: int, model: dict, wait_s: int = 0) -> int:
@@ -416,7 +422,7 @@ def run_model(schedule: dict, model: dict, gpu: int, skip_eval: bool,
                         stage["args"].append("--resume")
                     log(f"{key}: resuming from {last}")
 
-            argv = stage_argv(schedule, model, stage, mapping)
+            argv = stage_argv(schedule, model, stage, mapping, gpu)
             log(f"{key}: stage {name} command: {' '.join(argv)}")
             if dry:
                 continue
