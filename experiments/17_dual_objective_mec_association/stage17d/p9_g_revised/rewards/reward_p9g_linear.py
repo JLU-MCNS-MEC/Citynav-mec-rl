@@ -76,3 +76,32 @@ def g_ref(success, d_ms, success_weight=0.2, delay_weight=0.8,
     """Unified reference reward (A weights), used for logging only."""
     return (float(success_weight) * (1.0 if success else 0.0)
             + float(delay_weight) * (1.0 - float(d_ms) / float(d_upper_ms)))
+
+
+class P9GGatedLinearBudgetReward(P9GLinearBudgetReward):
+    """Success-gated delay budget (2026-12-10 change).
+
+    Episode return:
+        success:  a + b * (1 - D/D_upper)      (unchanged joint objective)
+        failure:  0      for ANY D              (no delay reward without success)
+
+    Implementation keeps the stepwise budget difference
+        r_t = F(D_t) - F(D_{t-1}) = -b * d_t / D_upper
+    and settles at the terminal step:
+        success: +b + a
+        failure: +b * D / D_upper   (refund of the accumulated consumption)
+    so failure episodes sum to exactly 0 and are independent of when the
+    episode failed; this removes the "fail early to bank delay reward"
+    incentive seen in G1-C TD3/DDPG.
+    """
+
+    def step(self, d_new, done, success):
+        d = float(d_new)
+        r_d = self.F(d) - self.F(self.d_prev)
+        success_sub = self.a * (1.0 if success else 0.0)
+        if done:
+            terminal = (self.b + success_sub) if success else (self.b * d / self.d_upper)
+        else:
+            terminal = 0.0
+        self.d_prev = d
+        return r_d + terminal, r_d, success_sub, terminal

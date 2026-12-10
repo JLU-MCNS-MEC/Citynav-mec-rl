@@ -32,26 +32,42 @@ DATA_ENV = {"CITYNAV_DATA": "/data/citynav_mec/datasets/citynav_data",
             "S17C_THREADS": "4"}
 TRAIN = P9 / "scripts/train_p9g_revised.py"
 NORM = "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json"
-GROUPS = {"G1-A": P9 / "configs/g1_A.json", "G1-B": P9 / "configs/g1_B.json"}
+GROUPS = {"G1-A": P9 / "configs/g1_A.json", "G1-B": P9 / "configs/g1_B.json",
+          "G1-C": P9 / "configs/g1_C.json", "G1-D": P9 / "configs/g1_D.json",
+          "G1-E": P9 / "configs/g1_E.json", "G1-F": P9 / "configs/g1_F.json"}
 SMOKE_EPISODES = 20
 FORMAL_EPISODES = 4000
-GPU_MIN_FREE_MIB = 9000
+EXTEND = False
+GPU_MIN_FREE_MIB = 10500
 EXPECTED_PROC_MIB = 10000
+# Peak per-process GPU memory observed after the 5 experts are loaded:
+# dqn ~9.7 GiB, td3 ~12.4 GiB, ppo ~13.7 GiB; sac/ddpg assumed td3-like.
+NEED_MIB = {"dqn": 10500, "sac": 13500, "ppo": 14500, "td3": 13000, "ddpg": 13000}
 _ACTIVE = {}
+_PENDING = {}
+_REQUEUE = {}
 _LAUNCH_LOCK = __import__("threading").Lock()
 
 
-def reserve_gpu(gpu, timeout=6 * 3600):
-    """Atomically reserve ~EXPECTED_PROC_MIB on a GPU before launching."""
+def reserve_gpu(gpu, need_mib=GPU_MIN_FREE_MIB, timeout=6 * 3600):
+    """Atomically reserve need_mib on a GPU before launching.
+
+    Processes take ~1-2 min to load experts, during which nvidia-smi still
+    reports the memory as free.  _PENDING tracks those in-flight reservations
+    for 240 s so two launches cannot overcommit the same free block.
+    """
     t0 = time.time()
     while time.time() - t0 < timeout:
         with _LAUNCH_LOCK:
+            now = time.time()
+            lst = [(t, m) for (t, m) in _PENDING.get(gpu, []) if now - t < 240]
+            _PENDING[gpu] = lst
+            pending = sum(m for _, m in lst)
             free = gpu_free_mib(gpu)
-            need = GPU_MIN_FREE_MIB + EXPECTED_PROC_MIB * _ACTIVE.get(gpu, 0)
-            if free >= need:
-                _ACTIVE[gpu] = _ACTIVE.get(gpu, 0) + 1
+            if free - pending >= need_mib:
+                lst.append((now, need_mib))
                 return True
-        log(f"GPU{gpu} free={free}MiB need={need}MiB (active={_ACTIVE.get(gpu,0)}); waiting")
+        log(f"GPU{gpu} free={free}MiB pending={pending}MiB need={need_mib}MiB; waiting")
         time.sleep(30)
     return False
 
@@ -59,6 +75,16 @@ def reserve_gpu(gpu, timeout=6 * 3600):
 def release_gpu(gpu):
     with _LAUNCH_LOCK:
         _ACTIVE[gpu] = max(0, _ACTIVE.get(gpu, 0) - 1)
+
+
+def oom_in_log(path, tail_bytes=200000):
+    try:
+        with open(path, "rb") as f:
+            f.seek(0, 2)
+            f.seek(max(0, f.tell() - tail_bytes))
+            return "OutOfMemoryError" in f.read().decode("utf-8", "ignore")
+    except Exception:
+        return False
 
 
 def log(msg):
@@ -99,7 +125,10 @@ def train_cmd(group_cfg, algo, gpu, out, episodes, resume=""):
     cmd = [PY, "-I", str(TRAIN), "--algorithm", algo,
            "--reward-a", str(group_cfg["reward_a"]),
            "--reward-b", str(group_cfg["reward_b"]),
-           "--d-upper-ms", str(group_cfg["d_upper_ms"]),
+           "--d-upper-ms", str(group_cfg["d_upper_ms"])]
+    if group_cfg.get("reward_mode"):
+        cmd += ["--reward-mode", str(group_cfg["reward_mode"])]
+    cmd += [
            "--episodes", str(episodes), "--seed", str(group_cfg["seed"]),
            "--save-every", "100", "--pool-version", "stage14r",
            "--norm-file", NORM, "--device", f"cuda:{gpu}", "--out", str(out)]
@@ -172,16 +201,28 @@ def do_run(name, gpu, lane_log):
     gcfg = load_group_cfg(group)
     out = P9 / "runs" / group / algo
     out.mkdir(parents=True, exist_ok=True)
+    run_need = NEED_MIB.get(algo, GPU_MIN_FREE_MIB)
     done_marker = out / "DONE.json"
     if done_marker.exists():
-        log(f"{name} already DONE; skip")
-        return True
+        try:
+            ep_done = int(json.loads(done_marker.read_text()).get("episode", 0))
+        except Exception:
+            ep_done = FORMAL_EPISODES
+        if ep_done >= FORMAL_EPISODES:
+            log(f"{name} already DONE at episode {ep_done}; skip")
+            return True
+        log(f"{name}: extending {ep_done} -> {FORMAL_EPISODES}")
 
     # ---- smoke (20 episodes, same GPU) ---------------------------------
     smoke = out / "smoke"
     smoke_done = smoke / "SMOKE_DONE.json"
+    last_for_ext = out / "last.pt"
+    if EXTEND and last_for_ext.exists():
+        log(f"{name}: extension mode, skip smoke")
+        smoke_done.write_text(json.dumps({"episodes": SMOKE_EPISODES,
+                                          "skipped": "extension"}))
     if not smoke_done.exists():
-        if not reserve_gpu(gpu):
+        if not reserve_gpu(gpu, run_need):
             lane_log(f"{name}: GPU{gpu} never freed for smoke")
             return False
         cmd = train_cmd(gcfg, algo, gpu, smoke, SMOKE_EPISODES)
@@ -225,7 +266,7 @@ def do_run(name, gpu, lane_log):
             log(f"{name}: already at episode {start_ep}; DONE")
             done_marker.write_text(json.dumps({"episode": start_ep}))
             return True
-        if not reserve_gpu(gpu):
+        if not reserve_gpu(gpu, run_need):
             lane_log(f"{name}: GPU{gpu} never freed for formal")
             return False
         cmd = train_cmd(gcfg, algo, gpu, out, FORMAL_EPISODES, resume)
@@ -240,6 +281,9 @@ def do_run(name, gpu, lane_log):
             log(f"{name}: formal DONE rc={rc} history={n}")
             return True
         lane_log(f"{name}: formal exit rc={rc} history={n} (attempt {attempt})")
+        if oom_in_log(out / "train.log"):
+            lane_log(f"{name}: OOM on entry; requeue (GPU memory may free later)")
+            return "OOM"
         (out / "FAILED.json").write_text(json.dumps(
             {"stage": "formal", "rc": rc, "history": n, "attempt": attempt,
              "time": time.strftime("%F %T")}, indent=2))
@@ -268,6 +312,12 @@ def lane_loop(gpu, runs, status_path):
             else:
                 log(f"[GPU{gpu}] slot freed by {name}")
         active = still
+        with _LAUNCH_LOCK:
+            retry = _REQUEUE.pop(gpu, [])
+        if retry:
+            pending.extend(retry)
+            log(f"[GPU{gpu}] requeued after OOM: {retry}")
+            time.sleep(60)
     log(f"[GPU{gpu}] lane finished")
 
 
@@ -275,6 +325,9 @@ def _lane_run_wrapper(name, gpu, status_path):
     def lane_log(msg):
         log(f"[GPU{gpu}] {msg}")
     ok = do_run(name, gpu, lane_log)
+    if ok == "OOM":
+        with _LAUNCH_LOCK:
+            _REQUEUE.setdefault(gpu, []).append(name)
     st = {}
     sp = Path(status_path)
     try:
@@ -289,7 +342,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", required=True)
     ap.add_argument("--status", default=str(P9 / "runs/queue_status.json"))
+    ap.add_argument("--episodes", type=int, default=0,
+                    help="override formal episode target (e.g. 6000)")
+    ap.add_argument("--extend", action="store_true",
+                    help="continue runs whose DONE episode is below the target")
     args = ap.parse_args()
+    global FORMAL_EPISODES, EXTEND
+    if args.episodes:
+        FORMAL_EPISODES = int(args.episodes)
+    EXTEND = bool(args.extend)
     plan = json.loads(Path(args.plan).read_text())
     lanes = plan["lanes"]
     import threading

@@ -77,3 +77,35 @@ def test_g_ref_uses_fixed_A_weights():
     assert abs(g_ref(True, 0.0) - 1.0) < 1e-12
     assert abs(g_ref(False, U) - 0.0) < 1e-12
     assert abs(g_ref(False, 10000.0) - 0.8 * (1.0 - 10000.0 / U)) < 1e-12
+
+
+def test_gated_success_identity():
+    from reward_p9g_linear import P9GGatedLinearBudgetReward
+    for weights in (A, B, (0.01, 0.99), (0.1, 0.9)):
+        for d in (0.0, 10000.0, 80000.0):
+            r = P9GGatedLinearBudgetReward(weights[0], weights[1], U, 100)
+            total = 0.0
+            total += r.step(d, True, True)[0]
+            expect = weights[0] + weights[1] * (1.0 - d / U)
+            assert abs(total - expect) < 1e-9
+
+
+def test_gated_failure_is_zero_for_any_delay():
+    from reward_p9g_linear import P9GGatedLinearBudgetReward
+    for d in (0.0, 400.0, 10000.0, 80000.0, 90000.0):
+        r = P9GGatedLinearBudgetReward(0.01, 0.99, U, 100)
+        total = 0.0
+        for i, dd in enumerate([d * 0.5, d]):
+            done = i == 1
+            total += r.step(dd, done, False)[0]
+        assert abs(total) < 1e-9
+
+
+def test_gated_stepwise_plus_refund():
+    from reward_p9g_linear import P9GGatedLinearBudgetReward
+    r = P9GGatedLinearBudgetReward(0.1, 0.9, U, 100)
+    total = r.step(400.0, False, False)[0]
+    step2, rl, rs, term = r.step(1200.0, True, False)
+    total += step2
+    assert abs(total) < 1e-12
+    assert abs(term - 0.9 * 1200.0 / U) < 1e-12

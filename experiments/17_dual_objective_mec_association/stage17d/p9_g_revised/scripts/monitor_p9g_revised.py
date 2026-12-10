@@ -18,7 +18,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 P9 = HERE.parent
 P9_ROOT = P9 / "runs"
-GROUPS = ("G1-A", "G1-B", "G1-C")
+GROUPS = ("G1-A", "G1-B", "G1-C", "G1-E", "G1-F")
 ALGOS = ("dqn", "sac", "ppo", "td3", "ddpg")
 METRICS = ("reward", "success", "d_sum_ms", "latency_regret_mean", "g_ref")
 
@@ -112,9 +112,17 @@ def run_proc_pid(out: Path):
     return None
 
 
-def status_of(out: Path):
-    if (out / "DONE.json").exists():
-        return "已完成"
+def status_of(out: Path, target=4000):
+    pid = run_proc_pid(out)
+    if pid:
+        return "训练中"
+    done = out / "DONE.json"
+    if done.exists():
+        try:
+            ep = int(json.loads(done.read_text()).get("episode", 0))
+        except Exception:
+            ep = target
+        return "已完成" if ep >= target else "待续训"
     if (out / "FAILED.json").exists():
         return "失败"
     if run_proc_pid(out):
@@ -189,7 +197,8 @@ def main():
             n = len(rows)
             pid = run_proc_pid(out)
             gpu = gmap.get(pid, "?") if pid else "?"
-            st = status_of(out)
+            target = 6000 if g in ("G1-E", "G1-F") else 4000
+            st = status_of(out, target)
             # throughput from previous snapshot
             prev = state.get("snapshot", {}).get(key)
             rate = None
@@ -200,8 +209,8 @@ def main():
                     rate = dn / dt
             eta = None
             if rate and rate > 0:
-                eta = (4000 - n) / rate
-            if n >= 4000:
+                eta = (target - n) / rate
+            if n >= target:
                 eta = 0.0
             trend = trend_label(rows, "reward", span=200, win=100)
             sr_now = ma(rows, "success")
@@ -209,7 +218,7 @@ def main():
             rg_now = ma(rows, "latency_regret_mean")
             eta_s = "已完成" if st == "已完成" else (
                 "吞吐未稳定" if eta is None else f"{eta/60:.1f} h")
-            table.append(f"| {g}-{a.upper()} | {gpu} | {n}/4000 | {trend} | {eta_s} | {st} |")
+            table.append(f"| {g}-{a.upper()} | {gpu} | {n}/{target} | {trend} | {eta_s} | {st} |")
             if n:
                 notes.append(f"- {g}-{a.upper()}：SR(MA100) {pct(sr_now)}，"
                              f"E2E(MA100) {fmt(d_now,1)} ms，Regret(MA100) {fmt(rg_now,2)} ms。")

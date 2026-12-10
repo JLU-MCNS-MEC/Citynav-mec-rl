@@ -1,0 +1,5 @@
+{"note":"Phase-2 6000 extension under external GPU pressure (other user holds ~41GB on GPU0/1). Running as orphans: E-PPO,F-PPO,E-TD3. Queue runs the remaining 7; OOM launches are requeued automatically.",
+ "lanes":[
+  {"gpu":2,"runs":["G1-E/sac","G1-F/sac","G1-F/td3","G1-F/ddpg"]},
+  {"gpu":1,"runs":["G1-E/dqn","G1-F/dqn","G1-E/ddpg"]}
+ ]}

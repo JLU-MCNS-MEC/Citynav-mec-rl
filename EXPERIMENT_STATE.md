@@ -482,3 +482,26 @@
   （tm_ext，gradient checkpointing，workers=8）：从 ep15 last.pt 恢复，
   start_epoch 16、best 0.6421、cosine offset 137256/176472，
   恢复 LR 1.0264e-6 与 ep15 结束值一致；预计 2 个 epoch 约 3–3.5 小时。
+- 2026-12-11 01:24：E/F 6000 Episode 扩展连续遇到两个问题并修复：
+  (1) 恢复检查把字符串 reward_mode 当 float 比较（已改为字符串比较）；
+  (2) 训练循环 round_idx=(ep-1)//1000 在 ep>4000 时越界
+  （round_orders 只有 4 轮），已改为按 len(orders) 循环取轮
+  （ep4001 起 round=5/6、order_round=1/2），history 新增 order_round 字段。
+  E-PPO/F-PPO/E-TD3 已验证越过 4000（4024/4027/4030）。
+  (3) qiuyh 用户在 GPU0/1 新增大进程（GPU0 约 21.5GB、GPU1 约 19.2GB），
+  DQN 进程加载五专家峰值约 9.7GB，F-DQN 两次在 GPU0 OOM（history 仍为
+  4000，未丢数据）。队列已改为按算法设显存门槛
+  （dqn 10.5GB / td3 13.0GB / ddpg 13.0GB / sac 13.5GB / ppo 14.5GB）、
+  加载期预留 240s，OOM 自动重新排队。当前 3 个进程继续：
+  E-PPO/F-PPO（GPU2）、E-TD3（GPU1）；其余 7 个由 phase-2 队列
+  在显存释放后自动启动。
+- 2026-12-11 05:30：G1-E/G1-F 十个算法全部完成 6000 Episode（10/10
+  DONE.json=6000，history 各 6000 行）。6000 终值（MA100 reward / SR /
+  累积 E2E）：E-DQN 0.539/60%/12287ms、E-SAC 0.549/61%/13470ms、
+  E-PPO 0.497/56%/12967ms、E-TD3 0.537/58%/8466ms（SR+8pp 且时延
+  −1000ms，双目标同时改善）、E-DDPG 0.523/58%/12429ms；
+  F-DQN 0.500/55%/13753ms、F-SAC 0.557/62%/13728ms、
+  F-PPO 0.563/62%/14386ms（SR−1pp、时延+2922ms，退化）、
+  F-TD3 0.481/51%/8066ms（SR+9pp）、F-DDPG 0.473/52%/14539ms
+  （末段回落）。报告 `p9_g_revised/reports/G1_EF_6000_RESULTS.md`，
+  曲线 `reports/plots/g1_ef_6000/`（每组五算法 reward/SR/E2E MA100，0–6000）。

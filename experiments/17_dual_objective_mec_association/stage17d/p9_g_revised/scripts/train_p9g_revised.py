@@ -30,6 +30,7 @@ for p in [HERE, P9 / "rewards", P9 / "../p9_c3_stepwise_inverse_historical_sr/re
 
 import train17c as base  # noqa: E402
 from reward_p9g_linear import (P9GLinearBudgetReward as P9GReward,  # noqa: E402
+                               P9GGatedLinearBudgetReward as P9GGatedReward,
                                g_ref as compute_g_ref)
 from pool17 import load_pool  # noqa: E402
 from tasks_p6 import splits  # noqa: E402
@@ -187,6 +188,8 @@ def main():
                     help="success weight a (P9-G1-A 0.2, P9-G1-B 0.364)")
     ap.add_argument("--reward-b", type=float, default=0.8,
                     help="delay-budget weight b = 1 - a")
+    ap.add_argument("--reward-mode", choices=["linear", "gated"], default="linear",
+                    help="linear = original a*S+b*(1-D/U); gated = S*[a+b(1-D/U)] with failure return 0")
     ap.add_argument("--d-upper-ms", type=float, default=80000.0,
                     help="theoretical cumulative delay upper bound (200 x 400 ms)")
     ap.add_argument("--pool-version", default="stage14r",
@@ -234,13 +237,16 @@ def main():
     ptr = 0; global_step = 0; start_ep = 0; updates = 0; best = None
     cfg["p9g"] = {"reward_a": args.reward_a, "reward_b": args.reward_b,
                    "d_upper_ms": args.d_upper_ms,
-                   "formula": "a*S + b*(1-D/D_upper)"}
+                   "reward_mode": args.reward_mode,
+                   "formula": ("a*S + b*(1-D/D_upper)" if args.reward_mode == "linear"
+                               else "S*[a + b*(1-D/D_upper)], failure=0")}
     cfg["p9d"] = {"reward_a": args.reward_a, "reward_b": args.reward_b,
                   "d_upper_ms": args.d_upper_ms, "d0_ms": args.d0_ms,
                   "state_dim": 129, "train_tasks": 1000, "rounds": 4,
                   "train1000_sha256": selmeta["train1000_sha256"],
                   "orders_sha256": selmeta["orders_sha256"]}
-    reward = P9GReward(args.reward_a, args.reward_b, args.d_upper_ms, 100)
+    RewardCls = P9GReward if args.reward_mode == "linear" else P9GGatedReward
+    reward = RewardCls(args.reward_a, args.reward_b, args.d_upper_ms, 100)
     if args.resume:
         ck = load_ckpt(args.resume, args.algorithm, ag)
         old = ck.get("config", {}).get("p9g", {})
@@ -248,6 +254,8 @@ def main():
                      ("d_upper_ms", args.d_upper_ms)):
             if old.get(k) is not None and abs(float(old[k]) - float(v)) > 1e-12:
                 raise SystemExit(f"{k} mismatch: checkpoint {old[k]} vs {v}")
+        if old.get("reward_mode") is not None and old["reward_mode"] != args.reward_mode:
+            raise SystemExit(f"reward_mode mismatch: checkpoint {old['reward_mode']} vs {args.reward_mode}")
         st = ck["state"]
         perm = np.asarray(st["perm"], np.int64); ptr = int(st["ptr"])
         rng.bit_generator.state = st["np_rng"]
@@ -271,7 +279,8 @@ def main():
     (out / "effective_config.json").write_text(json.dumps(
         {"algorithm": args.algorithm, "reward_mode": "p9g_linear_budget",
          "reward_a": args.reward_a, "reward_b": args.reward_b,
-         "d_upper_ms": args.d_upper_ms, "d0_ms": args.d0_ms,
+         "d_upper_ms": args.d_upper_ms, "reward_mode": args.reward_mode,
+         "d0_ms": args.d0_ms,
          "state_dim": 129, "coverage_m": 500.0,
          "sac_alpha_init": args.sac_alpha_init, "sac_alpha_max": args.sac_alpha_max,
          "hist_sr_window": 100,
@@ -282,14 +291,15 @@ def main():
          "save_every": args.save_every, "config": cfg}, indent=2, default=str))
     hist = (out / "history.jsonl").open("a")
     for ep in range(start_ep + 1, args.episodes + 1):
-        frac = (ep - 1) / (SCHEDULE - 1)
+        frac = min((ep - 1) / (SCHEDULE - 1), 1.0)  # hold final LR after 4000
         lo = 1e-4 if args.algorithm == "dqn" else 3e-4
         hi = 3e-5 if args.algorithm == "dqn" else 1e-4
         for key, opt in ag.items():
             if key.startswith("opt") and key != "opt_alpha":
                 for g in opt.param_groups:
                     g["lr"] = lo + (hi - lo) * frac
-        round_idx = (ep - 1) // 1000
+        round_cycle = (ep - 1) // 1000  # absolute round; repeats orders when extending past 4000
+        round_idx = round_cycle % len(orders)
         round_pos = (ep - 1) % 1000
         task = train_tasks[int(orders[round_idx][round_pos])]
         ptr = round_pos + 1
@@ -360,7 +370,8 @@ def main():
             nstep.flush(terminal=True)
         ex, node_list = shares(env)
         svc = max(int(env.service_attempt_count), 1)
-        rec = {"episode": ep, "round": int(round_idx + 1),
+        rec = {"episode": ep, "round": int(round_cycle + 1),
+               "order_round": int(round_idx + 1),
                "round_pos": int(round_pos), "task_index": int(task["index"]),
                "reward": ep_r, "success": bool(env.success),
                "failure": env.failure, "steps": int(env.step_idx),
