@@ -18,8 +18,8 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 P9 = HERE.parent
 P9_ROOT = P9 / "runs"
-GROUPS = ("G1-A", "G1-B")
-ALGOS = ("dqn", "sac", "ppo")
+GROUPS = ("G1-A", "G1-B", "G1-C")
+ALGOS = ("dqn", "sac", "ppo", "td3", "ddpg")
 METRICS = ("reward", "success", "d_sum_ms", "latency_regret_mean", "g_ref")
 
 
@@ -150,6 +150,21 @@ def milestone_report(rows, out_dir, state, key):
     return block
 
 
+def gpu_lines():
+    import subprocess
+    out = []
+    try:
+        q = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=index,memory.used,memory.free,utilization.gpu",
+             "--format=csv,noheader"], text=True)
+        for line in q.splitlines():
+            i, used, free, util = [x.strip() for x in line.split(",")]
+            out.append(f"- GPU{i}：已用 {used} / 空闲 {free} / 利用率 {util}")
+    except Exception as e:
+        out.append(f"- GPU query failed: {e}")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", default=str(P9_ROOT))
@@ -205,7 +220,7 @@ def main():
                          "episode": len(load_rows(runs / g / a / "history.jsonl"))}
                          for g in GROUPS for a in ALGOS}
     state_path.write_text(json.dumps(state, indent=2))
-    text = "\n".join(lines + [""] + table + [""] + notes) + "\n"
+    text = "\n".join(lines + [""] + table + [""] + notes + [""] + gpu_lines()) + "\n"
     (logs / "latest.md").write_text(text)
     with (logs / "monitor.log").open("a") as f:
         f.write(text + "\n")

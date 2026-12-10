@@ -16,7 +16,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-COLORS = {"dqn": "#1f77b4", "sac": "#ff7f0e", "ppo": "#2ca02c"}
+COLORS = {"dqn": "#1f77b4", "sac": "#ff7f0e", "ppo": "#2ca02c",
+          "td3": "#9467bd", "ddpg": "#8c564b"}
 STYLES = {"G1-A": "-", "G1-B": "--"}
 ALGOS = ("dqn", "sac", "ppo")
 METRICS = [
