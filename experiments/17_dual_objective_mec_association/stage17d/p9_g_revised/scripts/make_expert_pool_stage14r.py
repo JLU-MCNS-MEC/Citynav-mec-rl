@@ -36,7 +36,7 @@ EXPERTS = {
         "checkpoint": "/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt",
         "gflops": 39.671126,
         "provenance": "Stage-14 2026-12 Transformer-S retrain + ep12-16 extension",
-        "ckpt_epoch": 16, "dev_macro_f1": 0.6444042783219647,
+        "ckpt_epoch": 17, "dev_macro_f1": 0.6456119563835756,
     },
     "tm": {
         "loader": "stage14_preset",

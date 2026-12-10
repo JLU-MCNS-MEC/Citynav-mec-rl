@@ -1,0 +1,167 @@
+{
+  "created": "2026-12-10T14:49:37+0800",
+  "n_experts": 5,
+  "note": "Weights live under /data/citynav_mec/runs/stage14 (not pushed to GitHub).",
+  "experts": {
+    "small": {
+      "name": "Small-R3",
+      "architecture": "SmallMEC4",
+      "params": 2239236,
+      "gflops": 0.004473344,
+      "checkpoint": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt",
+      "sha256": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+      "checkpoint_bytes": 8965209,
+      "epochs_completed": 19,
+      "best_epoch": 15,
+      "best_dev_macro_f1": 0.6132454103678778,
+      "historical_best_epoch": 16,
+      "historical_best_f1": 0.6107223211721821,
+      "current_val_seen": {
+        "sr": 0.41793434747798236,
+        "osr": 0.42834267413931143,
+        "spl": 0.39422134723947233,
+        "ne_m": 97.54526815721476,
+        "ndtw": 0.5024337679975498,
+        "mean_steps": 64.12770216172939
+      },
+      "historical_val_seen": {
+        "sr": 0.43755004003202563,
+        "osr": 0.4463570856685348,
+        "spl": 0.4084101358384625,
+        "ne": 92.89608614094968
+      },
+      "current_completed_episodes": 2498,
+      "current_ckpt_sha": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+      "training_seconds": 72375.8,
+      "training_hours": 20.1
+    },
+    "medium": {
+      "name": "Medium",
+      "architecture": "MediumPreset",
+      "params": 166011908,
+      "gflops": 14.978528,
+      "checkpoint": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt",
+      "sha256": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+      "checkpoint_bytes": 664060153,
+      "epochs_completed": 20,
+      "best_epoch": 13,
+      "best_dev_macro_f1": 0.5994739901581578,
+      "historical_best_epoch": 15,
+      "historical_best_f1": 0.6025218695377346,
+      "current_val_seen": {
+        "sr": 0.3542834267413931,
+        "osr": 0.37469975980784626,
+        "spl": 0.3519126583245996,
+        "ne_m": 87.34285114190533,
+        "ndtw": 0.5457290816760192,
+        "mean_steps": 52.469975980784625
+      },
+      "historical_val_seen": {
+        "sr": 0.31945556445156126,
+        "osr": 0.32586068855084066,
+        "spl": 0.31842114633672575,
+        "ne": 91.19997021304052
+      },
+      "current_completed_episodes": 2498,
+      "current_ckpt_sha": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+      "training_seconds": 63077.0,
+      "training_hours": 17.52
+    },
+    "ts": {
+      "name": "Transformer-S",
+      "architecture": "TransformerPreset(1408,8,8)",
+      "params": 211181060,
+      "gflops": 39.671126,
+      "checkpoint": "/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt",
+      "sha256": "3db3b23abd63f5cff3331b8660247e246d0c20ee4ba951fba618af23c91021ed",
+      "checkpoint_bytes": 844774583,
+      "epochs_completed": 19,
+      "best_epoch": 17,
+      "best_dev_macro_f1": 0.6456119563835756,
+      "historical_best_epoch": 16,
+      "historical_best_f1": 0.6499584583066078,
+      "current_val_seen": {
+        "sr": 0.588070456365092,
+        "osr": 0.5932746196957566,
+        "spl": 0.5211041579274857,
+        "ne_m": 74.0715284280765,
+        "ndtw": 0.5286371819869301,
+        "mean_steps": 76.20576461168935
+      },
+      "historical_val_seen": {
+        "sr": 0.6301040832666133,
+        "osr": 0.6397117694155324,
+        "spl": 0.5449643227330835,
+        "ne": 64.22922399742077
+      },
+      "current_completed_episodes": 2498,
+      "current_ckpt_sha": "3db3b23abd63f5cff3331b8660247e246d0c20ee4ba951fba618af23c91021ed",
+      "training_seconds": 83356.9,
+      "training_hours": 23.15
+    },
+    "tm": {
+      "name": "Transformer-M-R3",
+      "architecture": "TransformerM12Fix(2048,10,16)",
+      "params": 498567684,
+      "gflops": 100.025418,
+      "checkpoint": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt",
+      "sha256": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+      "checkpoint_bytes": 1994326545,
+      "epochs_completed": 19,
+      "best_epoch": 8,
+      "best_dev_macro_f1": 0.6421292805855306,
+      "historical_best_epoch": 15,
+      "historical_best_f1": 0.6407195110674299,
+      "current_val_seen": {
+        "sr": 0.5612489991993594,
+        "osr": 0.5804643714971978,
+        "spl": 0.497633595714754,
+        "ne_m": 85.09785670649113,
+        "ndtw": 0.49883299457928604,
+        "mean_steps": 83.03362690152122
+      },
+      "historical_val_seen": {
+        "sr": 0.5604483586869495,
+        "osr": 0.5684547638110489,
+        "spl": 0.4913934232799488,
+        "ne": 72.50829943660932
+      },
+      "current_completed_episodes": 2498,
+      "current_ckpt_sha": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+      "training_seconds": 95872.2,
+      "training_hours": 26.63
+    },
+    "large": {
+      "name": "Large-R4",
+      "architecture": "TransformerPreset(2560,12,16)",
+      "params": 1034877444,
+      "gflops": 199.723981,
+      "checkpoint": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt",
+      "sha256": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b",
+      "checkpoint_bytes": 4139578263,
+      "epochs_completed": 19,
+      "best_epoch": 16,
+      "best_dev_macro_f1": 0.6394591636780703,
+      "historical_best_epoch": 16,
+      "historical_best_f1": 0.6304786,
+      "current_val_seen": {
+        "sr": 0.5368294635708567,
+        "osr": 0.5788630904723779,
+        "spl": 0.47377010457724633,
+        "ne_m": 76.15412369684138,
+        "ndtw": 0.5152828437900692,
+        "mean_steps": 78.57085668534828
+      },
+      "historical_val_seen": {
+        "sr": 0.5920736589271417,
+        "osr": 0.6409127301841473,
+        "spl": 0.5189083894766048,
+        "ne": 72.20878687509983
+      },
+      "current_completed_episodes": 2498,
+      "current_ckpt_sha": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b",
+      "training_seconds": 180645.8,
+      "training_hours": 50.18
+    }
+  }
+}
