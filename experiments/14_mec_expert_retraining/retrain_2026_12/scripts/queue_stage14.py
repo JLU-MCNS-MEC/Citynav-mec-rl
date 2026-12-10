@@ -91,6 +91,16 @@ def history(model: dict) -> list[dict]:
     return rows
 
 
+def last_meta(model: dict) -> dict:
+    path = Path(model["ckpt_dir"]) / "last_meta.json"
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
 def last_epoch(model: dict) -> int:
     rows = history(model)
     return max((int(r.get("epoch", -1)) for r in rows), default=-1)
@@ -241,11 +251,18 @@ def base_env(schedule: dict, model: dict, stage: dict) -> dict:
     return env
 
 
+MID_EPOCH_EVERY = 0
+
+
 def stage_argv(schedule: dict, model: dict, stage: dict, mapping: dict,
                gpu: int | None = None) -> list[str]:
     script = REPO / stage["script"]
     args = [subst(a, mapping) for a in stage.get("args", [])]
     argv = [schedule["python"], "-I", str(script), *args]
+    if (MID_EPOCH_EVERY and "--mid-epoch-every" not in args
+            and ("train_stable.py" in str(script)
+                 or "train_expert.py" in str(script))):
+        argv += ["--mid-epoch-every", str(MID_EPOCH_EVERY)]
     # Pin training to the GPU the scheduler reserved.  Without this the
     # trainer defaults to cuda:0 even when the queue selected another card.
     if gpu is not None and "--device" not in args:
@@ -283,6 +300,10 @@ def continuation_resume(model: dict) -> tuple[str, int]:
     """Return (checkpoint, cosine offset updates) for a continuation stage."""
     ckpt_dir = Path(model["ckpt_dir"])
     last = ckpt_dir / "last.pt"
+    meta = last_meta(model)
+    if (meta and not bool(meta.get("epoch_done", True))
+            and int(meta.get("micro", 0)) > 0 and last.exists()):
+        return str(last), int(meta.get("sched_offset", 0))
     rows = history(model)
     partial = [r for r in rows if int(r.get("epoch", -1)) >= 2]
     if partial and last.exists():
@@ -304,8 +325,10 @@ def continuation_resume(model: dict) -> tuple[str, int]:
 def verify(model: dict, kind: str, ckpt: Path) -> dict:
     out = Path(model["run_root"]) / f"verify_{kind}.json"
     argv = [SCHEDULE["python"], "-I", str(HERE / "scripts/verify_checkpoint.py"),
-            "--ckpt", str(ckpt), "--model", model["_key"], "--kind", kind,
-            "--expected-params", str(model["params"]), "--out", str(out)]
+            "--ckpt", str(ckpt),
+            "--model", model.get("train_key", model["_key"]),
+            "--kind", kind, "--expected-params", str(model["params"]),
+            "--out", str(out)]
     rc = run(argv, dict(os.environ), Path(model["run_root"]) / f"verify_{kind}.log",
              REPO)
     if rc != 0:
@@ -510,20 +533,27 @@ def queue_worker(schedule: dict, gpu: int, keys: list[str], args,
 
 
 def main() -> int:
-    global SCHEDULE
+    global SCHEDULE, STATE
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--schedule", default=str(HERE / "configs/schedule.json"))
+    ap.add_argument("--state", default=str(STATE),
+                    help="scheduler state path (use a separate file for an auxiliary queue)")
     ap.add_argument("--gpu", type=int, choices=[0, 1, 2], default=None)
     ap.add_argument("--model", default="")
     ap.add_argument("--skip-eval", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--wait-gpu", type=int, default=0,
                     help="seconds to wait for enough free GPU memory (0=fail fast)")
+    ap.add_argument("--mid-epoch-every", type=int, default=0,
+                    help="pass --mid-epoch-every N to training stages "
+                         "(0 = epoch-end checkpoints only)")
     args = ap.parse_args()
+    global MID_EPOCH_EVERY
+    MID_EPOCH_EVERY = int(args.mid_epoch_every)
 
     SCHEDULE = json.loads(Path(args.schedule).read_text(encoding="utf-8"))
+    STATE = Path(args.state)
     if args.dry_run:
-        global STATE
         STATE = Path("/data/citynav_mec/runs/stage14/scheduler_state.dryrun.json")
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     state = load_json(STATE, {"models": {}})

@@ -82,6 +82,10 @@ SSH 断开不影响会话；服务器重启由用户级 `@reboot` crontab 调用
 - 不修改奖励函数、训练超参数、实验配置；不删除 checkpoint、数据和 Git 历史。
 - 启动/终止训练、覆盖 checkpoint、任何破坏性操作前先询问用户；
   Stage 14 使用 GPU 1 已获授权，其他任务占用 GPU 1 前仍需确认。
+- **停止训练必须等当前 epoch 完成**，确认 `last.pt` 与
+  `training_history.jsonl` 已落盘且 checkpoint 的 epoch 与最后一条 history
+  一致后再停；除 OOM/进程崩溃等不可控异常外，不得中途杀训练进程
+  （中途停止会丢失当前 epoch，无法从断点恢复）。
 - 已知阻塞：Stage 14 的 5 个 expert checkpoint（`*.pt`）不在本机，
   `pool17.load_pool("p4")` 会失败；旧队列脚本中的 `/home/jlu-mcns/...`、
   `/home/20261024_1/Workspace/DATA` 路径在本机不存在，不可直接运行。

@@ -28,8 +28,14 @@ if RUNTIME_SCHEDULE.exists():
     except Exception:
         pass
 STATE = Path("/data/citynav_mec/runs/stage14/scheduler_state.json")
+STATE_AUX = Path("/data/citynav_mec/runs/stage14/scheduler_state_aux.json")
+STATE_MEDIUM = Path("/data/citynav_mec/runs/stage14/scheduler_state_medium.json")
+STATE_LARGE = Path("/data/citynav_mec/runs/stage14/scheduler_state_large.json")
+PAUSE_MEDIUM = Path("/data/citynav_mec/runs/stage14/medium_PAUSED.json")
+PAUSE_LARGE = Path("/data/citynav_mec/runs/stage14/large_PAUSED.json")
 MON = Path("/data/citynav_mec/logs/monitor/state.json")
 LOGS = Path("/data/citynav_mec/logs")
+STAGE14_LOGS = LOGS / "stage14"
 FEAT_LOGS = LOGS / "features"
 SPLITS = Path("/data/citynav_mec/datasets/citynav_data/sbfnav-data/original_citynav")
 CANDS = REPO / "experiments/04_visual_goal_global_map_pipeline/cache_v2/candidates24"
@@ -74,6 +80,15 @@ def tail(path: Path, lines: int = 120) -> str:
     try:
         with path.open("r", encoding="utf-8", errors="replace") as f:
             return "".join(f.readlines()[-lines:])
+    except Exception:
+        return ""
+
+
+def last_launch_segment(path: Path) -> str:
+    """Text after the most recent '===== launch' marker (current attempt)."""
+    try:
+        return path.read_text(encoding="utf-8", errors="replace").rsplit(
+            "===== launch", 1)[-1]
     except Exception:
         return ""
 
@@ -220,7 +235,12 @@ def data_prep_line(now: datetime) -> tuple[str, datetime | None]:
 
 
 def scheduler_models() -> dict:
-    return (load_json(STATE, {}) or {}).get("models", {})
+    models = dict((load_json(STATE, {}) or {}).get("models", {}))
+    for path in (STATE_AUX, STATE_MEDIUM, STATE_LARGE):
+        extra = (load_json(path, {}) or {}).get("models", {})
+        if isinstance(extra, dict):
+            models.update(extra)
+    return models
 
 
 def model_status(key: str) -> str:
@@ -234,10 +254,24 @@ def effective_status(key: str) -> str:
     is later than failed_at) and the scheduler is currently running; the
     model is then queued for a retry, not failed in this run.
     """
+    if key == "medium" and PAUSE_MEDIUM.exists():
+        return "paused"
+    if key == "large_r4" and PAUSE_LARGE.exists():
+        return "paused"
     status = model_status(key)
     if status not in ("failed", "circuit_breaker"):
         return status
-    state = load_json(STATE, {}) or {}
+    aux = load_json(STATE_AUX, {}) or {}
+    medium = load_json(STATE_MEDIUM, {}) or {}
+    large = load_json(STATE_LARGE, {}) or {}
+    if key in large.get("models", {}):
+        state = large
+    elif key in medium.get("models", {}):
+        state = medium
+    elif key in aux.get("models", {}):
+        state = aux
+    else:
+        state = load_json(STATE, {}) or {}
     failed = state.get("models", {}).get(key, {}).get("failed_at")
     updated = state.get("updated_at")
     try:
@@ -290,6 +324,8 @@ def training_line() -> str:
                 parts.append(f"{model['display']} 已完成")
         elif st in ("failed", "circuit_breaker"):
             parts.append(f"{model['display']} 失败")
+        elif st == "paused":
+            parts.append(f"{model['display']} 已暂停")
         elif st == "evaluating":
             parts.append(f"{model['display']} 训练完成、评测中")
         elif st == "training":
@@ -335,6 +371,264 @@ def epoch_lines(new_epochs: dict[str, list[int]]) -> list[str]:
     if len(lines) > 5:
         return lines[:4] + [f"另有 {len(lines) - 4} 个新 epoch 已写入历史记录。"]
     return lines
+
+
+def gpu_detail_lines() -> list[str]:
+    out = sh(["nvidia-smi", "--query-gpu=index,memory.used,memory.free,"
+              "utilization.gpu", "--format=csv,noheader,nounits"])
+    lines = []
+    labels = {"training": "训练中", "evaluating": "评测中",
+              "pending": "排队", "done": "已完成", "failed": "失败"}
+    for line in out.splitlines():
+        try:
+            i, used, free, util = [x.strip() for x in line.split(",")]
+            gpu = int(i)
+            keys = SCHEDULE["queues"].get(str(gpu), [])
+            parts = []
+            for key in keys:
+                model = SCHEDULE["models"][key]
+                st = effective_status(key)
+                parts.append(f"{model['display']}（{labels.get(st, st)}）")
+            models = "、".join(parts) if parts else "无本任务模型"
+            lines.append(
+                f"GPU{gpu}：{models}；整卡已用 {float(used) / 1024:.1f}GB"
+                f" / 空闲 {float(free) / 1024:.1f}GB"
+                f" / 利用率 {float(util):.0f}%。")
+        except Exception:
+            continue
+    return lines or ["GPU 状态未知。"]
+
+
+def epoch_table_lines() -> dict[str, list[str]]:
+    """Epoch-to-epoch changes vs historical trend; only best is absolute."""
+    out: dict[str, list[str]] = {}
+    for key, model in SCHEDULE["models"].items():
+        name = model["display"]
+        out[name] = []
+        rows = history_rows(model)
+        if not rows:
+            st = effective_status(key)
+            label = {"pending": "排队", "training": "训练中（尚无 epoch）",
+                     "evaluating": "评测中"}.get(st, st)
+            out[name].append(f"{name} 趋势：暂无 epoch（{label}）。")
+            continue
+        by_ep = {}
+        for r in rows:
+            if isinstance(r.get("epoch"), int):
+                f1 = (r.get("dev") or {}).get("macro_f1")
+                if isinstance(f1, (int, float)):
+                    by_ep[int(r["epoch"])] = float(f1)
+        if not by_ep:
+            out[name].append(f"{name} 趋势：暂无有效 dev F1。")
+            continue
+        hist = er.historical_rows(model)
+        entries = []
+        matched = total = 0
+        eps = sorted(by_ep)
+        for prev, cur in zip(eps, eps[1:]):
+            cur_d = (by_ep[cur] - by_ep[prev]) * 100.0
+            hp = (hist.get(prev) or {}).get("dev_f1")
+            hc = (hist.get(cur) or {}).get("dev_f1")
+            s = f"ep{prev}→{cur} {cur_d:+.1f}pp"
+            if isinstance(hp, (int, float)) and isinstance(hc, (int, float)):
+                hist_d = (hc - hp) * 100.0
+                total += 1
+                same = (cur_d >= 0) == (hist_d >= 0)
+                if same:
+                    matched += 1
+                s += f"（历史 {hist_d:+.1f}pp，{'一致' if same else '不一致'}）"
+            else:
+                s += "（历史 N/A）"
+            entries.append(s)
+        if entries:
+            for i in range(0, len(entries), 4):
+                suffix = "（续）" if i else ""
+                out[name].append(f"{name}{suffix}："
+                                 + " | ".join(entries[i:i + 4]))
+            trend = (f"{name} 趋势：{matched}/{total} 个 epoch 间变化方向"
+                     f"与历史一致") if total else \
+                    f"{name} 趋势：暂无可对比的历史变化"
+        else:
+            trend = f"{name} 趋势：暂无 epoch 间变化（仅 ep{eps[0]}）"
+
+        best_f1, best_ep = model_best(rows)
+        if best_f1 is not None:
+            h_best = model.get("historical", {}).get("best_dev_f1")
+            h_best_ep = model.get("historical", {}).get("best_epoch")
+            trend += f"；best {best_f1:.4f}@{best_ep}"
+            if isinstance(h_best, (int, float)):
+                trend += (f" vs 历史 best {h_best:.4f}@{h_best_ep}"
+                          f"（{(best_f1 - h_best) * 100:+.1f}pp）")
+        out[name].append(trend + "。")
+    return out
+
+
+def epoch_time_stats(model: dict, rows: list[dict]) -> tuple[float, float | None]:
+    """Return (mean of last <=3 epoch seconds, latest epoch seconds)."""
+    secs = [float(r["seconds"]) for r in rows
+            if isinstance(r.get("seconds"), (int, float)) and r["seconds"] > 0]
+    if not secs:
+        return float(model["historical"]["mean_epoch_s"]), None
+    latest = secs[-1]
+    return sum(secs[-3:]) / len(secs[-3:]), latest
+
+
+def current_progress(key: str) -> dict | None:
+    """Latest in-epoch update line from the active training log."""
+    candidates = [
+        STAGE14_LOGS / f"{key}_continuation.log",
+        STAGE14_LOGS / f"{key}_train.log",
+        STAGE14_LOGS / f"{key}_stability.log",
+    ]
+    candidates = [p for p in candidates if p.exists()]
+    if not candidates:
+        return None
+    path = max(candidates, key=lambda p: p.stat().st_mtime)
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except Exception:
+        return None
+    # Ignore progress from an earlier launch after a pause/resume/restart.
+    marker = text.rfind("===== launch")
+    if marker >= 0:
+        text = text[marker:]
+    matches = re.findall(
+        r"epoch\s+(\d+)\s+update\s+(\d+)/(\d+)\s+[^\n]*?\s+(\d+)s",
+        text)
+    if not matches:
+        return None
+    epoch, update, total, elapsed = (int(x) for x in matches[-1])
+    return {"epoch": epoch, "update": update, "total": total,
+            "elapsed_s": elapsed, "log": str(path)}
+
+
+def model_completion_lines(now: datetime, prep_eta: datetime | None) -> dict[str, str]:
+    """Per-model epoch time + training/eval completion, keyed by display name."""
+    ready = READY.exists()
+    base = now if ready else (prep_eta or now)
+    info = {}
+    for gpu, keys in SCHEDULE["queues"].items():
+        cursor = base
+        for key in keys:
+            model = SCHEDULE["models"][key]
+            st = effective_status(key)
+            rows = history_rows(model)
+            max_ep = max((int(r["epoch"]) for r in rows
+                          if isinstance(r.get("epoch"), int)), default=-1)
+            done_ep = max_ep + 1
+            mean_s, latest_s = epoch_time_stats(model, rows)
+            prog = current_progress(key)
+            if st == "done" or is_done(key):
+                info[key] = {"status": "done", "mean_s": mean_s,
+                             "latest_s": latest_s, "progress": None}
+                continue
+            if st in ("failed", "circuit_breaker"):
+                info[key] = {"status": "failed", "mean_s": mean_s,
+                             "latest_s": latest_s, "progress": prog}
+                continue
+            if st == "paused":
+                info[key] = {"status": "paused", "mean_s": mean_s,
+                             "latest_s": latest_s, "progress": None}
+                continue
+            if st == "evaluating":
+                train_done = now
+                eval_done = now + timedelta(seconds=EVAL_SECONDS)
+            else:
+                start = now if st == "training" else cursor
+                remaining = max(0, int(model["max_epochs"]) - done_ep)
+                remaining_s = remaining * mean_s
+                if (st == "training" and prog and prog["total"]
+                        and prog["epoch"] == max_ep + 1):
+                    frac = min(1.0, prog["update"] / prog["total"])
+                    remaining_s = max(0.0, (remaining - frac) * mean_s)
+                train_done = start + timedelta(seconds=remaining_s)
+                eval_done = train_done + timedelta(seconds=EVAL_SECONDS)
+            info[key] = {"status": st, "mean_s": mean_s, "latest_s": latest_s,
+                         "progress": prog, "train_done": train_done,
+                         "eval_done": eval_done}
+            cursor = eval_done
+
+    out: dict[str, str] = {}
+    for key, model in SCHEDULE["models"].items():
+        item = info.get(key)
+        name = model["display"]
+        if item is None:
+            out[name] = "暂无排期。"
+            continue
+        st = item["status"]
+        if st == "done":
+            summ = eval_summary(key)
+            sr, osr, spl = summ.get("sr"), summ.get("osr"), summ.get("spl")
+            if not all(isinstance(x, (int, float)) for x in (sr, osr, spl)):
+                out[name] = "训练已完成，评测结果缺失。"
+                continue
+            hist = model.get("historical", {})
+            parts = []
+            best_f1, best_ep = model_best(history_rows(model))
+            if best_f1 is not None:
+                part = f"best F1 {best_f1:.4f}@{best_ep}"
+                h_best = hist.get("best_dev_f1")
+                h_best_ep = hist.get("best_epoch")
+                if isinstance(h_best, (int, float)):
+                    part += (f" vs 历史 best {h_best:.4f}@{h_best_ep}"
+                             f"（{(best_f1 - h_best) * 100:+.1f}pp）")
+                parts.append(part)
+            part = f"SR {sr * 100:.2f}%"
+            if isinstance(hist.get("val_seen_sr"), (int, float)):
+                part += (f" vs 历史 {hist['val_seen_sr'] * 100:.2f}%"
+                         f"（{(sr - hist['val_seen_sr']) * 100:+.1f}pp）")
+            parts.append(part)
+            part = f"OSR {osr * 100:.2f}%"
+            if isinstance(hist.get("val_seen_osr"), (int, float)):
+                part += (f" vs {hist['val_seen_osr'] * 100:.2f}%"
+                         f"（{(osr - hist['val_seen_osr']) * 100:+.1f}pp）")
+            parts.append(part)
+            part = f"SPL {spl * 100:.2f}%"
+            if isinstance(hist.get("val_seen_spl"), (int, float)):
+                part += (f" vs {hist['val_seen_spl'] * 100:.2f}%"
+                         f"（{(spl - hist['val_seen_spl']) * 100:+.1f}pp）")
+            parts.append(part)
+            out[name] = "已完成：" + "；".join(parts) + "。"
+            continue
+        if st == "paused":
+            part = f"{name} 已暂停"
+            best_f1, best_ep = model_best(history_rows(model))
+            if best_f1 is not None:
+                part += f"（best F1 {best_f1:.4f}@{best_ep}"
+                h_best = model.get("historical", {}).get("best_dev_f1")
+                h_best_ep = model.get("historical", {}).get("best_epoch")
+                if isinstance(h_best, (int, float)):
+                    part += (f" vs 历史 best {h_best:.4f}@{h_best_ep}"
+                             f"（{(best_f1 - h_best) * 100:+.1f}pp）")
+                part += "）"
+            out[name] = part + "；最后 checkpoint 已保留，等待资源恢复后续训。"
+            continue
+        if st == "failed":
+            out[name] = "失败。"
+            continue
+        mean_min = item["mean_s"] / 60.0
+        s = name
+        if st == "pending":
+            s += "（排队）"
+        s += f"：每 epoch 约 {mean_min:.0f} 分钟"
+        latest = item["latest_s"]
+        if latest and abs(latest - item["mean_s"]) / max(item["mean_s"], 1e-9) > 0.1:
+            s += f"（最近一次 {latest / 60.0:.0f} 分钟）"
+        prog = item.get("progress")
+        if st == "training" and prog and prog["total"]:
+            frac = min(1.0, prog["update"] / prog["total"])
+            remain_s = max(0.0, item["mean_s"] * (1.0 - frac))
+            s += (f"；ep{prog['epoch']} {prog['update']}/{prog['total']}"
+                  f"（已用 {prog['elapsed_s'] / 60.0:.0f} 分钟，"
+                  f"预计本 epoch 还需 {remain_s / 60.0:.0f} 分钟，"
+                  f"约 {fmt_dt(now + timedelta(seconds=remain_s), now)} 完成）")
+        if st == "evaluating":
+            s += f"；训练已完成，评测预计 {fmt_dt(item['eval_done'], now)}"
+        else:
+            s += (f"；训练完成 {fmt_dt(item['train_done'], now)}"
+                  f"，评测完成 {fmt_dt(item['eval_done'], now)}")
+        out[name] = s + "。"
+    return out
 
 
 def mean_epoch_s(model: dict, rows: list[dict]) -> float:
@@ -415,8 +709,8 @@ def incident_lines() -> list[str]:
             except Exception:
                 recent = False
             if recent:
-                text = tail(path, 80)
-                if "out of memory" in text.lower() or "CUDA error" in text:
+                text = last_launch_segment(path).lower()
+                if "out of memory" in text or "cuda error" in text:
                     lines.append(f"异常：{key} {name} 日志出现显存/CUDA 错误。")
                     break
     try:
@@ -444,14 +738,17 @@ def main() -> int:
         new_epochs = {}
 
     prep, prep_eta = data_prep_line(now_dt)
-    out = [f"[{now_dt.strftime('%m-%d %H:%M')}] Stage 14", "- " + prep]
-    if READY.exists():
-        out.append("- " + training_line())
-    else:
-        out.append("- 训练未开始（等待数据准备完成）。")
-    out.extend("- " + s for s in epoch_lines(new_epochs))
-    out.append("- " + gpu_line())
-    out.extend("- " + s for s in eta_lines(now_dt, prep_eta))
+    trends = epoch_table_lines()
+    completions = model_completion_lines(now_dt, prep_eta)
+    out = [f"[{now_dt.strftime('%m-%d %H:%M')}] Stage 14"]
+    if not READY.exists():
+        out.append("- " + prep)
+    for model in SCHEDULE["models"].values():
+        name = model["display"]
+        out.extend("- " + s for s in trends.get(name, []))
+        if name in completions:
+            out.append("- " + completions[name])
+    out.extend("- " + s for s in gpu_detail_lines())
     out.extend("- " + s for s in incident_lines())
     nxt = datetime.fromtimestamp(next_report_ts(args.report_ts))
     out.append(f"- 下次定时汇报 {hm(nxt)}；出现新 epoch 或异常时立即汇报。")

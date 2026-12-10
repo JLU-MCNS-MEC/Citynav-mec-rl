@@ -314,6 +314,12 @@ def main() -> int:
                          "original schedule at the resume point")
     ap.add_argument("--min-epochs", type=int, default=0,
                     help="do not early-stop before this epoch (0 = patience only)")
+    ap.add_argument("--resume-scheduler", action="store_true",
+                    help="restore scheduler.state_dict() when resuming; needed "
+                         "for exact OneCycle epoch-boundary extension")
+    ap.add_argument("--mid-epoch-every", type=int, default=0,
+                    help="save a resumable checkpoint every N optimizer updates "
+                         "inside an epoch (0 = only save at epoch end)")
     ap.add_argument("--grad-checkpoint", action="store_true",
                     help="per-layer gradient checkpointing (activation-memory "
                          "trade; does not alter architecture/params/batch/LR)")
@@ -400,6 +406,17 @@ def main() -> int:
     start_epoch, best, best_epoch, n_best_epochs, global_step = 0, -1.0, -1, 0, 0
     hist: list[dict] = []
     resume_info = None
+    ck = None
+    start_micro = 0
+    resume_mid = False
+    resume_epoch_elapsed = 0.0
+    resume_epoch_total = 0.0
+    resume_epoch_count = 0
+    resume_epoch_correct = 0
+    resume_epoch_updates = 0
+    resume_sched_offset = None
+    resume_scheduler_state = None
+    resume_counters = (0, 0, 0)  # total_skips, nan_losses, consec_skips
     if args.resume:
         rp = Path(args.resume)
         if not rp.exists():
@@ -410,7 +427,24 @@ def main() -> int:
             optimizer.load_state_dict(ck["optimizer"])
         best = float(ck.get("best", -1.0))
         global_step = int(ck.get("global_step", 0))
-        start_epoch = int(ck["epoch"]) + 1
+        epoch_done = bool(ck.get("epoch_done", True))
+        if epoch_done:
+            start_epoch = int(ck["epoch"]) + 1
+        else:
+            start_epoch = int(ck["epoch"])
+            start_micro = int(ck.get("micro", 0))
+            resume_mid = start_micro > 0
+            resume_epoch_elapsed = float(ck.get("epoch_elapsed", 0.0))
+            resume_epoch_total = float(ck.get("epoch_total", 0.0))
+            resume_epoch_count = int(ck.get("epoch_count", 0))
+            resume_epoch_correct = int(ck.get("epoch_correct", 0))
+            resume_epoch_updates = int(ck.get("epoch_updates", 0))
+            resume_counters = (int(ck.get("total_skips", 0)),
+                               int(ck.get("nan_losses", 0)),
+                               int(ck.get("consec_skips", 0)))
+        if "sched_offset" in ck:
+            resume_sched_offset = int(ck["sched_offset"])
+        resume_scheduler_state = ck.get("scheduler")
         if "rng" in ck:
             restore_rng(ck["rng"])
         hp = run_dir / "training_history.jsonl"
@@ -430,17 +464,30 @@ def main() -> int:
             best = max(best, float(f1s[best_idx]))
             n_best_epochs = len(f1s) - 1 - best_idx
         resume_info = {"path": str(rp), "ckpt_epoch": int(ck["epoch"]),
-                       "ckpt_global_step": global_step}
+                       "ckpt_global_step": global_step,
+                       "epoch_done": epoch_done,
+                       "start_micro": start_micro}
         print(f"[{name}] resumed from {rp} (epoch {ck['epoch']} -> "
-              f"start_epoch {start_epoch}, best={best:.4f}, "
-              f"global_step={global_step})", flush=True)
+              f"start_epoch {start_epoch}, start_micro {start_micro}, "
+              f"best={best:.4f}, global_step={global_step})", flush=True)
 
     remaining_epochs = max(1, args.epochs - start_epoch)
     total_updates = max(1, remaining_epochs * updates_per_epoch)
+    sched_offset = (resume_sched_offset if resume_sched_offset is not None
+                    else int(args.sched_offset_steps))
+    sched_done = sched_offset
     if args.scheduler == "onecycle":
         scheduler = torch.optim.lr_scheduler.OneCycleLR(
             optimizer, max_lr=args.lr, total_steps=total_updates,
             pct_start=args.warmup, anneal_strategy="cos", cycle_momentum=False)
+        if (resume_mid or args.resume_scheduler) and resume_scheduler_state is not None:
+            scheduler.load_state_dict(resume_scheduler_state)
+            for group, lr in zip(optimizer.param_groups,
+                                 scheduler.get_last_lr()):
+                group["lr"] = float(lr)
+            print(f"[{name}] restored OneCycle scheduler state at "
+                  f"epoch {start_epoch}, micro {start_micro}, "
+                  f"lr={scheduler.get_last_lr()[0]:.10e}", flush=True)
         print(f"[{name}] schedule: OneCycle {remaining_epochs} epochs x "
               f"{updates_per_epoch} updates, warmup "
               f"{int(args.warmup*total_updates)}", flush=True)
@@ -452,15 +499,15 @@ def main() -> int:
         total = args.sched_total_steps or total_updates
         scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
             optimizer, T_max=total, eta_min=args.lr_end)
-        if args.sched_offset_steps:
-            for _ in range(int(args.sched_offset_steps)):
+        if sched_offset:
+            for _ in range(int(sched_offset)):
                 scheduler.step()
         print(f"[{name}] schedule: cosine_cont {args.lr:.1e} -> "
               f"{args.lr_end:.1e} over {total} updates, offset "
-              f"{args.sched_offset_steps}, no warmup", flush=True)
+              f"{sched_offset}, no warmup", flush=True)
         print(f"[{name}] resumed scheduler LR = "
               f"{scheduler.get_last_lr()[0]:.10e} "
-              f"(offset {args.sched_offset_steps}/{total})", flush=True)
+              f"(offset {sched_offset}/{total})", flush=True)
     config["resume"] = resume_info
     config["remaining_epochs"] = remaining_epochs
     (run_dir / "config.json").write_text(json.dumps(config, indent=2) + "\n")
@@ -469,13 +516,17 @@ def main() -> int:
     attn_diag = (run_dir / "attention_diagnostics.jsonl").open("a", encoding="utf-8")
     tok_diag_path = run_dir / "token_scale_diagnostics.json"
 
-    consec_skips = 0
-    total_skips = 0
-    nan_losses = 0
+    if args.resume:
+        total_skips, nan_losses, consec_skips = resume_counters
+    else:
+        consec_skips = 0
+        total_skips = 0
+        nan_losses = 0
     t_start = time.time()
 
     for epoch in range(start_epoch, args.epochs):
-        t_epoch = time.time()
+        resume_this_epoch = resume_mid and epoch == start_epoch
+        t_epoch = time.time() - (resume_epoch_elapsed if resume_this_epoch else 0.0)
         rng = np.random.default_rng(args.seed * 1000 + epoch)
         order = rng.permutation(np.asarray(train_eps, dtype=np.int64))
         idx = np.concatenate([np.arange(ep[k][0], ep[k][1], dtype=np.int64)
@@ -483,10 +534,20 @@ def main() -> int:
         blank = build_blank_mask(args.seed, epoch, order, ep, args.blank_frac)
         if args.train_limit:
             idx, blank = idx[: args.train_limit], blank[: args.train_limit]
+        if resume_this_epoch:
+            skip = min(start_micro * batch, len(idx))
+            idx, blank = idx[skip:], blank[skip:]
+            print(f"[{name}] resuming epoch {epoch} at micro {start_micro} "
+                  f"(skip {skip} states)", flush=True)
         loader = make_train_loader(idx, blank, batch, args.workers)
         model.train()
         optimizer.zero_grad(set_to_none=True)
-        total, count, correct, updates, micro = 0.0, 0, 0, 0, 0
+        if resume_this_epoch:
+            total, count, correct = (resume_epoch_total, resume_epoch_count,
+                                     resume_epoch_correct)
+            updates, micro = resume_epoch_updates, start_micro
+        else:
+            total, count, correct, updates, micro = 0.0, 0, 0, 0, 0
         n_batches = len(loader)
 
         for bi, b in enumerate(loader):
@@ -540,6 +601,7 @@ def main() -> int:
                 nonfinite = sum(int((~torch.isfinite(g)).sum()) for g in grad_norms)
                 optimizer.step()
                 scheduler.step()
+                sched_done += 1
                 updates += 1
                 global_step += 1
                 w_after = weight_norm(model) if (micro // accum) % args.weight_norm_every == 0 else None
@@ -571,6 +633,28 @@ def main() -> int:
                     except Exception as e:  # noqa: BLE001
                         attn_diag.write(json.dumps({"step": global_step,
                                                     "error": str(e)}) + "\n")
+
+                if args.mid_epoch_every and updates % args.mid_epoch_every == 0:
+                    elapsed = time.time() - t_epoch
+                    ck_mid = {
+                        "model": model.state_dict(),
+                        "optimizer": optimizer.state_dict(),
+                        "scheduler": scheduler.state_dict(),
+                        "epoch": epoch, "epoch_done": False,
+                        "micro": micro, "epoch_total": total,
+                        "epoch_count": count, "epoch_correct": correct,
+                        "epoch_updates": updates, "epoch_elapsed": elapsed,
+                        "global_step": global_step,
+                        "sched_offset": sched_done, "best": best,
+                        "total_skips": total_skips, "nan_losses": nan_losses,
+                        "consec_skips": consec_skips, "config": config,
+                        "rng": rng_state(),
+                    }
+                    save_atomic(ck_mid, last_path)
+                    save_last_meta(last_path, ck_mid)
+                    print(f"  mid-checkpoint epoch {epoch} update {updates} "
+                          f"micro {micro} -> {last_path} "
+                          f"({elapsed / 60:.1f} min)", flush=True)
 
             if updates and updates % 200 == 0 and micro % accum == 0:
                 el = time.time() - t_epoch
@@ -613,11 +697,17 @@ def main() -> int:
                          "epoch": epoch, "dev": dev, "macro_f1": best}, best_path)
         else:
             n_best_epochs += 1
-        save_atomic({"model": model.state_dict(),
-                     "optimizer": optimizer.state_dict(),
-                     "scheduler": scheduler.state_dict(), "epoch": epoch,
-                     "epoch_done": True, "config": config, "best": best,
-                     "global_step": global_step, "rng": rng_state()}, last_path)
+        ck_last = {"model": model.state_dict(),
+                   "optimizer": optimizer.state_dict(),
+                   "scheduler": scheduler.state_dict(), "epoch": epoch,
+                   "epoch_done": True, "micro": micro,
+                   "epoch_elapsed": time.time() - t_epoch,
+                   "sched_offset": sched_done, "config": config, "best": best,
+                   "global_step": global_step, "rng": rng_state(),
+                   "total_skips": total_skips, "nan_losses": nan_losses,
+                   "consec_skips": 0}
+        save_atomic(ck_last, last_path)
+        save_last_meta(last_path, ck_last)
         (run_dir / "train_progress.json").write_text(json.dumps({
             "model": name, "key": key, "epoch": epoch, "epochs": args.epochs,
             "optimizer_step": global_step, "train_loss": train_loss,
@@ -655,6 +745,19 @@ def save_atomic(obj, path: Path) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     torch.save(obj, tmp)
     tmp.replace(path)
+
+
+def save_last_meta(path: Path, ck: dict) -> None:
+    """Tiny sidecar so the queue can detect an in-epoch checkpoint without
+    loading the multi-GB checkpoint file."""
+    meta = {k: ck.get(k) for k in
+            ("epoch", "epoch_done", "micro", "sched_offset", "global_step",
+             "best", "total_skips", "nan_losses", "consec_skips")}
+    meta["checkpoint"] = str(path)
+    meta["updated"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    tmp = path.parent / "last_meta.json.tmp"
+    tmp.write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
+    tmp.replace(path.parent / "last_meta.json")
 
 
 def gpu_snapshot() -> dict:

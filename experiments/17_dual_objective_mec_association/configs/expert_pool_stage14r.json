@@ -1,0 +1,75 @@
+{
+  "version": "stage14r",
+  "created": "2026-12-09T22:09:37+0800",
+  "frozen": true,
+  "note": "P9-G revised 2026-12: five Stage-14 retrained best checkpoints (not the historical P4 pool). Input normalisation: /data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+  "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+  "experts": {
+    "small": {
+      "loader": "stage11_small_mec4",
+      "checkpoint": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt",
+      "kwargs": {
+        "d_model": 256,
+        "dropout": 0.1
+      },
+      "gflops": 0.004473344,
+      "provenance": "Stage-14 2026-12 Small-R3 retrain (SmallMEC4)",
+      "ckpt_epoch": 15,
+      "dev_macro_f1": 0.6132454103678778,
+      "sha256": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+      "checkpoint_bytes": 8965209
+    },
+    "medium": {
+      "loader": "stage14_preset",
+      "checkpoint": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt",
+      "gflops": 14.978528,
+      "provenance": "Stage-14 2026-12 Medium retrain (MediumPreset)",
+      "ckpt_epoch": 13,
+      "dev_macro_f1": 0.5994739901581578,
+      "sha256": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+      "checkpoint_bytes": 664060153
+    },
+    "ts": {
+      "loader": "stage14_preset",
+      "checkpoint": "/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt",
+      "gflops": 39.671126,
+      "provenance": "Stage-14 2026-12 Transformer-S retrain + ep12-16 extension",
+      "ckpt_epoch": 16,
+      "dev_macro_f1": 0.6444042783219647,
+      "sha256": "a63328df18b0a8d983c1717bf8345283992fda9f4819642e74f865b0b931a4e1",
+      "checkpoint_bytes": 844774583
+    },
+    "tm": {
+      "loader": "stage14_preset",
+      "checkpoint": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt",
+      "gflops": 100.025418,
+      "provenance": "Stage-14 2026-12 Transformer-M-R3 retrain",
+      "ckpt_epoch": 8,
+      "dev_macro_f1": 0.6421292805855306,
+      "sha256": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+      "checkpoint_bytes": 1994326545
+    },
+    "large": {
+      "loader": "stage14_preset",
+      "checkpoint": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt",
+      "gflops": 199.723981,
+      "provenance": "Stage-14 2026-12 Large-R4 retrain",
+      "ckpt_epoch": 16,
+      "dev_macro_f1": 0.6394591636780703,
+      "sha256": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b",
+      "checkpoint_bytes": 4139578263
+    }
+  },
+  "deployment": {
+    "nodes": 10,
+    "per_model": 2,
+    "mec_tflops": 10.0,
+    "coverage_m": 500.0
+  },
+  "unchanged": {
+    "d_max_ms": 400.0,
+    "battery_j": 360000.0,
+    "gamma": 1.0,
+    "max_steps": 200
+  }
+}

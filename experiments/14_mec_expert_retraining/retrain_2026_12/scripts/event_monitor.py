@@ -124,7 +124,7 @@ def incident_scan(st: dict) -> list[tuple[str, str]]:
             except Exception:
                 recent = False
             if recent:
-                text = tail(path, 100).lower()
+                text = cs.last_launch_segment(path).lower()
                 if "out of memory" in text or "cuda error" in text:
                     incs.append((f"oom:{key}:{name}", f"{key} {name} 日志出现显存/CUDA 错误。"))
                     break

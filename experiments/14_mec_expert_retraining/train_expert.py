@@ -63,6 +63,12 @@ BATCH_CFG = {"small": (128, 1), "medium": (128, 1), "ts": (128, 1),
              "tm": (128, 1), "large": (64, 2)}
 
 
+def save_atomic(obj, path: Path) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    torch.save(obj, tmp)
+    tmp.replace(path)
+
+
 def load_ep_ranges() -> dict[int, tuple[int, int]]:
     ep = json.loads((DATA / "ep_ranges.json").read_text(encoding="utf-8"))
     ep = {int(k): (int(v[0]), int(v[1])) for k, v in ep.items()}
@@ -96,8 +102,11 @@ def evaluate_dev(model, encoder, dev_idx: np.ndarray, device: str,
                         num_workers=4, collate_fn=collate11)
     preds, labels, losses = [], [], []
     for batch in loader:
+        # FrozenEncoder forces half input for its BN backbone; run it outside
+        # autocast (as the training loop does), then autocast the model.
+        mb = to_model_batch11(batch, encoder, device)
         with torch.autocast("cuda", dtype=torch.bfloat16):
-            logits = model(to_model_batch11(batch, encoder, device))
+            logits = model(mb)
             loss = F.cross_entropy(logits, torch.from_numpy(batch["label"]).to(device))
         losses.append(float(loss.item()) * len(batch["label"]))
         preds.extend(logits.argmax(-1).cpu().numpy().tolist())
@@ -162,6 +171,9 @@ def main() -> int:
     ap.add_argument("--dev-frac", type=float, default=0.02)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--mid-epoch-every", type=int, default=0,
+                    help="save a resumable checkpoint every N optimizer updates "
+                         "inside an epoch (0 = only save at epoch end)")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--out-root", default=str(HERE),
                     help="engineering test root; formal runs use the default")
@@ -248,6 +260,15 @@ def main() -> int:
 
     start_epoch, best, global_step, n_best_epochs = 0, -1.0, 0, 0
     hist: list[dict] = []
+    start_micro = 0
+    resume_mid = False
+    resume_epoch_elapsed = 0.0
+    resume_epoch_total = 0.0
+    resume_epoch_count = 0
+    resume_epoch_correct = 0
+    resume_epoch_updates = 0
+    resume_epoch_gnorm = 0.0
+    resume_nan_updates = 0
     if args.resume:
         if not last_path.exists():
             raise SystemExit(f"--resume 但 {last_path} 不存在")
@@ -257,7 +278,20 @@ def main() -> int:
         scheduler.load_state_dict(ck["scheduler"])
         best = float(ck.get("best", -1.0))
         global_step = int(ck.get("global_step", 0))
-        start_epoch = int(ck["epoch"]) + 1
+        epoch_done = bool(ck.get("epoch_done", True))
+        if epoch_done:
+            start_epoch = int(ck["epoch"]) + 1
+        else:
+            start_epoch = int(ck["epoch"])
+            start_micro = int(ck.get("micro", 0))
+            resume_mid = start_micro > 0
+            resume_epoch_elapsed = float(ck.get("epoch_elapsed", 0.0))
+            resume_epoch_total = float(ck.get("epoch_total", 0.0))
+            resume_epoch_count = int(ck.get("epoch_count", 0))
+            resume_epoch_correct = int(ck.get("epoch_correct", 0))
+            resume_epoch_updates = int(ck.get("epoch_updates", 0))
+            resume_epoch_gnorm = float(ck.get("epoch_gnorm_sum", 0.0))
+        resume_nan_updates = int(ck.get("nan_updates", 0))
         restore_rng(ck["rng"])
         hpath = res_dir / "training_history.jsonl"
         if hpath.exists():
@@ -269,8 +303,8 @@ def main() -> int:
             f1s = [h["dev"]["macro_f1"] for h in hist]
             if f1s:
                 n_best_epochs = len(f1s) - 1 - int(np.argmax(f1s))
-        print(f"resumed epoch {start_epoch} best={best:.4f} "
-              f"n_best_epochs={n_best_epochs}", flush=True)
+        print(f"resumed epoch {start_epoch} micro {start_micro} "
+              f"best={best:.4f} n_best_epochs={n_best_epochs}", flush=True)
 
     print(f"[{name}] params={n_params:,} batch={batch}x{accum} "
           f"train_states={n_train:,} dev_states={len(dev_idx):,} "
@@ -279,14 +313,20 @@ def main() -> int:
     status_path = root / "status.json"
     torch.cuda.reset_peak_memory_stats()
 
-    nan_updates = 0
+    nan_updates = resume_nan_updates if args.resume else 0
     for epoch in range(start_epoch, args.epochs):
-        started = time.time()
+        resume_this_epoch = resume_mid and epoch == start_epoch
+        started = time.time() - (resume_epoch_elapsed if resume_this_epoch else 0.0)
         rng = np.random.default_rng(args.seed * 1000 + epoch)
         ep_order = rng.permutation(np.asarray(train_eps, dtype=np.int64))
         idx = np.concatenate([np.arange(ep[k][0], ep[k][1], dtype=np.int64)
                               for k in ep_order])
         blank = build_blank_mask(args.seed, epoch, ep_order, ep, args.blank_frac)
+        if resume_this_epoch:
+            skip = min(start_micro * batch, len(idx))
+            idx, blank = idx[skip:], blank[skip:]
+            print(f"resuming epoch {epoch} at micro {start_micro} "
+                  f"(skip {skip} states)", flush=True)
         ds = ChunkedMemmapDataset("train_seen", idx, blank_mask=blank)
         loader = DataLoader(ds, batch_size=batch, shuffle=False,
                             num_workers=args.workers, collate_fn=collate11,
@@ -294,8 +334,15 @@ def main() -> int:
                             prefetch_factor=4 if args.workers else None)
         model.train()
         optimizer.zero_grad(set_to_none=True)
-        total, count, correct, gnorm_sum, updates, micro = 0.0, 0, 0, 0.0, 0, 0
+        if resume_this_epoch:
+            total, count, correct = (resume_epoch_total, resume_epoch_count,
+                                     resume_epoch_correct)
+            gnorm_sum = resume_epoch_gnorm
+            updates, micro = resume_epoch_updates, start_micro
+        else:
+            total, count, correct, gnorm_sum, updates, micro = 0.0, 0, 0, 0.0, 0, 0
         window_ok = True
+        last_mid_saved = resume_epoch_updates if resume_this_epoch else -1
         for batch_data in loader:
             micro += 1
             label = torch.from_numpy(batch_data["label"]).to(device)
@@ -326,6 +373,29 @@ def main() -> int:
                     nan_updates += 1
                 optimizer.zero_grad(set_to_none=True)
                 window_ok = True
+                if (args.mid_epoch_every and updates
+                        and updates % args.mid_epoch_every == 0
+                        and updates != last_mid_saved):
+                    elapsed = time.time() - started
+                    ck_mid = {
+                        "model": model.state_dict(),
+                        "optimizer": optimizer.state_dict(),
+                        "scheduler": scheduler.state_dict(),
+                        "epoch": epoch, "epoch_done": False,
+                        "micro": micro, "epoch_total": total,
+                        "epoch_count": count, "epoch_correct": correct,
+                        "epoch_updates": updates,
+                        "epoch_gnorm_sum": gnorm_sum,
+                        "epoch_elapsed": elapsed,
+                        "global_step": global_step, "best": best,
+                        "nan_updates": nan_updates, "config": config,
+                        "rng": rng_state(),
+                    }
+                    save_atomic(ck_mid, last_path)
+                    last_mid_saved = updates
+                    print(f"  mid-checkpoint epoch {epoch} update {updates} "
+                          f"micro {micro} -> {last_path} "
+                          f"({elapsed / 60:.1f} min)", flush=True)
             if updates and updates % 1000 == 0 and micro % accum == 0:
                 el = time.time() - started
                 print(f"  epoch {epoch} update {updates}/{updates_per_epoch} "
@@ -363,11 +433,15 @@ def main() -> int:
                        best_path)
         else:
             n_best_epochs += 1
-        torch.save({"model": model.state_dict(),
-                    "optimizer": optimizer.state_dict(),
-                    "scheduler": scheduler.state_dict(), "epoch": epoch,
-                    "epoch_done": True, "config": config, "best": best,
-                    "global_step": global_step, "rng": rng_state()}, last_path)
+        ck_last = {"model": model.state_dict(),
+                   "optimizer": optimizer.state_dict(),
+                   "scheduler": scheduler.state_dict(), "epoch": epoch,
+                   "epoch_done": True, "micro": micro,
+                   "epoch_elapsed": time.time() - started,
+                   "config": config, "best": best,
+                   "nan_updates": nan_updates,
+                   "global_step": global_step, "rng": rng_state()}
+        save_atomic(ck_last, last_path)
         best_epoch_rec = {
             "best_epoch": int(np.argmax([h["dev"]["macro_f1"] for h in hist])),
             "best_dev_macro_f1": best,

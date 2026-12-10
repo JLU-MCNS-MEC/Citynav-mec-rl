@@ -34,6 +34,8 @@ KEYS = ["small", "medium", "ts", "tm", "large"]
 POOL_CONFIGS = {
     "v2": "configs/expert_pool_v2.json",
     "p4": "configs/expert_pool_p4.json",
+    # 2026-12-09 P9-G revised: five Stage-14 retrain (2026-12) experts.
+    "stage14r": "configs/expert_pool_stage14r.json",
 }
 
 

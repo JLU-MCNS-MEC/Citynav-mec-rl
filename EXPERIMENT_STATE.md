@@ -1,6 +1,6 @@
 # CityNav MEC-RL 服务器实验状态
 
-最后更新：2026-12-07 11:10（Asia/Shanghai）
+最后更新：2026-12-08 12:20（Asia/Shanghai）
 维护者：zhangty（Claude Code 辅助）
 规范：训练启动、正常完成、异常退出、断点恢复后，**必须**更新本文件。
 
@@ -17,20 +17,24 @@
 ## 1.1 Stage 14 五专家重训准备（2026-12-07）
 
 - 工作区：`experiments/14_mec_expert_retraining/retrain_2026_12/`
-- 状态：**正式训练已启动（2026-12-07 14:12）。**
+- 状态：**正式训练进行中（2026-12-08 12:20）。**
 - 数据：24/24 必需地图的 RGBD 已重建并通过 z 统计逐值校验；
   c6/c7 的 nodata 边界差约 1.6e-4（0.016% 像素），容差放宽至 5e-4；
   candidates24、11B 特征（18,521 eps / 1,279,882 states）、memmap、
   ep_ranges、Train-only 归一化全部完成并通过校验。
 - Checkpoint：本机未找到任何 Stage 14 专家权重，五模型均需重训
   （TS/TM-R3/Large-R4 需 2-epoch 稳定性初始化后再续训）。
-- 当前运行（14:22 起）：GPU 0 = Transformer-S，GPU 1 = Small-R3，
-  GPU 2 = Medium；TM 排在 GPU 0（TS 后），Large 排在 GPU 2（Medium 后）。
-- 运行时队列（按启动瞬间空闲显存分配，不改模型配置/超参数）：
-  GPU 0 = TS→TM-R3，GPU 1 = Small-R3，GPU 2 = Medium→Large-R4。
-- ETA（上限）：TS 训练 12-08 04:30、评测 07:00；Small 12-08 00:27/02:57；
-  Medium 12-07 23:49/12-08 02:19；TM 12-09 05:13/07:43；
-  Large 12-09 23:33/12-10 02:03；逐 epoch 与历史一致会提前停止。
+- 当前运行：GPU 0 = Transformer-M-R3（epoch 6）；GPU 1 = Large-R4
+  （21:48 起从 ep8 checkpoint 以 workers=3 续跑 ep9）；GPU 2 = Medium
+  （21:47 暂停，最后 checkpoint ep7；其余为 qiuyh 任务）。
+  Transformer-S 与 Small-R3 训练、2498 条闭环评测均已完成并退出 GPU。
+- 已完成结果：Small-R3 于 11:12 在 ep18 按早停规则正常结束，best F1
+  0.6132@15，闭环 SR 41.79%（历史 43.76%）；Transformer-S 于 ep11 早停，
+  best F1 0.6319@1，闭环 SR 46.88%（历史 63.01%）。
+- Medium：12:10 自动续训，断点 `medium/checkpoints/Medium/last.pt`（epoch 0，
+  best F1 0.5008，含 optimizer/scheduler/RNG），当前运行 epoch 1。
+- ETA（按最近完成 epoch 保守估计）：Medium 训练 12-10 03:09、评测 05:39；
+  TM 12-09 11:31 / 14:01；Large 12-09 19:40 / 22:10。
 - 报告：`STAGE14_RETRAIN_PREPARATION_REPORT.md` 等 7 份，见该目录 README。
   新汇报机制：`scripts/event_monitor.py` 每 2 分钟检查，仅在新 epoch、
   模型完成、异常或距上次报告满 30 分钟时生成简洁报告，
@@ -165,3 +169,316 @@
 - 2026-12-07：14:22 重新启动，三卡并行：TS→cuda:0、Small→cuda:1、
   Medium→cuda:2；TM 排 TS 后，Large 排 Medium 后。旧失败状态在调度器
   重启后按“重试排队”显示，不再误报为当前异常。
+- 2026-12-07 18:36：为把 GPU2 改回 Small→Medium 串行，停止了并行的
+  Medium；checkpoint 只在 epoch 末保存，epoch 1 未落盘，最后断点为
+  epoch 0（18:00，best 0.5008）。已确认 checkpoint 含 model/optimizer/
+  scheduler/RNG，aux 队列会在 Small 训练+闭环评测后自动 `--resume`，
+  从 epoch 1 重跑。新增硬规则：停止训练必须等 epoch 边界并核对
+  `last.pt`/`training_history.jsonl` 已落盘，除 OOM/崩溃外不得中途杀。
+- 2026-12-08 08:05：Transformer-S 在 ep11 早停（patience=10，best@1）；
+  09:39 完成 2498 条闭环评测，SR 46.88% / OSR 50.92% / SPL 41.66%。
+- 2026-12-08 09:39：TM-R3 在 GPU0 启动 2-epoch 稳定性训练；
+  12:16 完成 ep1，best F1 0.6216@1，随后交接 continuation。
+- 2026-12-08 11:12：Small-R3 在 ep18 按早停监控于 epoch 边界正常结束
+  （best 0.6132@15，历史 best 0.6107@16）；12:10 完成 2498 条闭环评测，
+  SR 41.79% / OSR 42.83% / SPL 39.42%，随后自动退出 GPU2。
+- 2026-12-08 11:53：Large-R4 完成 ep6（F1 0.6226，best 0.6315@4），继续训练。
+- 2026-12-08 12:10：Medium 在 GPU2 从 epoch 0 checkpoint 自动 `--resume`，
+  当前运行 epoch 1；Small 已完成，串行约束满足。
+- 2026-12-08 12:38：Large-R4 在 ep7 update 2600/9804 报
+  `torch.AcceleratorError: CUDA error: the launch timed out and was terminated`；
+  ep6 的 `last.pt`（11:53）与 history 均已落盘，queue 停止且未盲目重试。
+  GPU1 空闲后 smoke test 通过（20 次 4096² FP16 matmul 正常）。
+- 2026-12-08 12:41：Large-R4 在 tmux `citynav_stage14_large` 中从
+  `checkpoints/last.pt`（epoch 6，cosine offset 49015）重启，重跑 ep7。
+- 2026-12-08 13:11：Medium 完成续训后的 ep1，F1 0.5590（ep0→1 +5.8pp，
+  历史 +6.5pp，方向一致），best 0.5590@1 vs 历史 0.6025@15（-4.3pp）；
+  单 epoch 61 分钟，继续 ep2。
+- 2026-12-08 14:04：Medium 完成 ep2，F1 0.5474（ep1→2 -1.2pp，
+  历史 -1.9pp，方向一致），best 仍为 0.5590@1；单 epoch 51 分钟，
+  继续 ep3。期间因 mid-epoch checkpoint 小样本测试造成 /data I/O 竞争，
+  Medium 曾从 8000/9804 停滞约 9 分钟，测试结束后恢复，未丢数据。
+- 2026-12-08 14:56：TM-R3 完成 ep2，F1 0.6256（ep1→2 +0.4pp，
+  历史 +0.4pp，方向一致），best 0.6256@2 vs 历史 0.6407@15（-1.5pp）；
+  单 epoch 82 分钟，继续 ep3。
+- 2026-12-08 15:02：Medium 完成 ep3，F1 0.5602（ep2→3 +1.3pp，
+  历史 +2.0pp，方向一致），best 更新为 0.5602@3 vs 历史 0.6025@15
+  （-4.2pp）；单 epoch 58 分钟，继续 ep4。
+- 2026-12-08 15:27：Large-R4 完成 ep7，F1 0.6231（ep6→7 +0.1pp，
+  历史 +0.0pp，方向一致），best 仍为 0.6315@4 vs 历史 0.6305@16
+  （+0.1pp）；单 epoch 158 分钟，继续 ep8。
+- 2026-12-08 16:18：Medium 完成 ep4，F1 0.5574（ep3→4 -0.3pp，
+  历史 +0.9pp，方向不一致），best 仍为 0.5602@3 vs 历史 0.6025@15
+  （-4.2pp）；单 epoch 75 分钟，继续 ep5。
+- 2026-12-08 16:50：TM-R3 完成 ep3，F1 0.6224（ep2→3 -0.3pp，
+  历史 -0.1pp，方向一致），best 仍为 0.6256@2 vs 历史 0.6407@15
+  （-1.5pp）；单 epoch 109 分钟，继续 ep4。
+- 2026-12-08 18:08：Medium 完成 ep5，F1 0.5410（ep4→5 -1.6pp，
+  历史 -1.6pp，方向一致），best 仍为 0.5602@3 vs 历史 0.6025@15
+  （-4.2pp）；单 epoch 107 分钟，继续 ep6。
+- 2026-12-08 18:45：主机内存告急（94GB 用满、swap 7GB 满，系统停止
+  后台汇报等待器）。按用户决定，TM/Large 保持正常运行；Medium 在
+  ep6 边界 checkpoint 落盘后暂停，待 `MemAvailable>=20GB` 且
+  GPU2 空闲>=7GB 时自动以 workers=3 续训。守卫脚本：
+  `~/citynav_ops/bin/stage14_medium_guard.sh`，tmux
+  `citynav_stage14_medium_guard`，暂停标记
+  `/data/citynav_mec/runs/stage14/medium_PAUSED.json`。
+- 2026-12-08 19:39：Large-R4 完成 ep8，F1 0.6312（ep7→8 +0.8pp，
+  历史 +1.1pp，方向一致；累计 7/8 一致），best 仍为 0.6315@4 vs
+  历史 0.6305@16（+0.1pp）；进入 ep9。
+- 2026-12-08 20:05：TM-R3 完成 ep4，F1 0.6315（ep3→4 +0.9pp，
+  历史 +1.0pp，方向一致；累计 4/4 一致），best 更新为 0.6315@4 vs
+  历史 0.6407@15（-0.9pp）；进入 ep5。
+- 2026-12-08 20:07：主机仅约 8.8GB available、GPU1 仅 96MB 空闲；
+  按用户决定在 ep9 中途紧急暂停 Large-R4，丢失 ep9 已跑约 20 分钟，
+  从 ep8 `last.pt` 可无损续训。守卫脚本
+  `~/citynav_ops/bin/stage14_large_guard.sh`，tmux
+  `citynav_stage14_large_guard`，暂停标记
+  `/data/citynav_mec/runs/stage14/large_PAUSED.json`；待
+  `MemAvailable>=20GB` 且 GPU1 空闲>=29000MiB 后自动 workers=3 续训。
+- 2026-12-08 20:10：按用户指示取消 Medium 的暂停计划（Large 暂停已
+  释放内存，Medium 与 TM 继续并行训练）；已停止
+  `citynav_stage14_medium_guard`，Medium 未暂停、无进度丢失。
+- 2026-12-08 20:12：GPU1 上被杀 Large 进程的 PID 4156546 已从 OS 消失，
+  但 nvidia-smi 仍显示其占用 24580 MiB（驱动上下文未释放），GPU1 空闲
+  仅约 4.1GB；Large 守卫继续等待。GPU2 当前空闲约 12.6GB，即使暂停
+  Medium 也只有约 17.9GB，低于 Large 所需的 29027 MiB，因此暂不能把
+  Large 放到 GPU2。
+- 2026-12-08 20:15：查明 GPU1 残留上下文来自 Large 的 8 个孤儿
+  `pt_data_worker`（PPID=1，PID 271922-271933），不是其他用户任务；
+  已清理。GPU1 占用从 28.0GB 降到 3.4GB，空闲约 28.7GB；主机
+  available 回到约 44GB。
+- 2026-12-08 20:15：Medium 完成 ep6，F1 0.5701（ep5→6 +2.9pp，
+  历史 +3.5pp，方向一致；累计 4/6 一致），best 更新为 0.5701@6 vs
+  历史 0.6025@15（-3.2pp）；单 epoch 125 分钟，继续 ep7。
+- 2026-12-08 20:19：清理 Large 孤儿 worker 后 GPU1 空闲 28.7GB；按实测
+  占用 24.6GB 将调度器峰值门槛调为 26.5GB（仅内存准入，不改训练配置），
+  Large 在 tmux `citynav_stage14_large_resume` 中从 ep8 `last.pt`
+  （cosine offset 68621）以 workers=3 续跑 ep9。GPU2 仍不足以容纳
+  Large，未使用 GPU2。
+- 2026-12-08 21:33：Large ep9 约 2600/9804 时进程消失（日志无 traceback，
+  GPU1 显存立即释放，疑似主机 OOM），队列也随之退出；最后 durable
+  checkpoint 为 ep8，ep9 约 1 小时进度丢失；调度状态已标为 failed。
+- 2026-12-08 21:35：主机再次低内存，系统停止后台汇报等待器；未自动重启。
+- 2026-12-08 21:43：TM 完成 ep5，F1 0.6258（ep4→5 -0.6pp，历史
+  -1.7pp，方向一致；累计 5/5 一致），best 仍为 0.6315@4 vs 历史
+  0.6407@15（-0.9pp）；epoch6 进行中。
+- 2026-12-08 21:43：Medium 完成 ep7，F1 0.5740（ep6→7 +0.4pp，
+  历史 -1.6pp，方向不一致；累计 5/7 一致），best 更新为 0.5740@7 vs
+  历史 0.6025@15（-2.9pp）；epoch8 进行中。
+- 2026-12-08 21:47：按用户策略暂停 Medium，保留 ep7 `last.pt`
+  （21:37）；ep8 约 1000/9804 的进度（约 5 分钟）未落盘丢失。清理
+  Medium 的 8 个孤儿 worker 后，GPU2 释放约 5.3GB，主机 available
+  回到约 37GB。
+- 2026-12-08 21:48：Large 在 tmux `citynav_stage14_large_resume2` 中
+  从 ep8 checkpoint（cosine offset 68621）以 workers=3 重启，重跑 ep9；
+  使用实测峰值门槛 26.5GB。当前 GPU1 空闲约 27.8GB，主机 available
+  约 33GB；仍持续观察 OOM 风险。
+- 2026-12-08 22:05：恢复 30 分钟自动汇报（`report_wait.py`）。启动
+  `citynav_stage14_autopilot`：Large 正常时保持 TM+Large；Large 进程
+  消失或主机<4GB / GPU1<256MiB 连续 3 次时，暂停 Large、保留最后
+  checkpoint，并在 GPU2>=6.5GB、主机>=12GB 时自动以 workers=3 恢复
+  Medium（ep7 checkpoint）。自动托管持续到用户再次指令。
+- 2026-12-08 23:28：TM 完成 ep6，F1 0.6309（ep5→6 +0.5pp，历史
+  +1.0pp，方向一致；累计 6/6 一致），best 仍为 0.6315@4 vs 历史
+  0.6407@15（-0.9pp）；单 epoch 106 分钟，继续 ep7。
+- 2026-12-09 00:22：Large 完成 ep9，F1 0.6308（ep8→9 -0.0pp，历史
+  -0.6pp，方向一致；累计 8/9 一致），best 仍为 0.6315@4 vs 历史
+  0.6305@16（+0.1pp）；单 epoch 151 分钟，继续 ep10。
+- 2026-12-09 00:52：TM 完成 ep7，F1 0.6303（ep6→7 -0.6pp，历史
+  -0.5pp，方向一致；累计 7/7 一致），best 仍为 0.6315@4 vs 历史
+  0.6407@15（-0.9pp）；单 epoch 83 分钟，继续 ep8。
+- 2026-12-09 00:52：GPU2 的 qiuyh 任务已退出，GPU2 空闲约 31.3GB；
+  当前架构仍保持 TM+Large，Medium 暂停，未自动启用。
+- 2026-12-09 02:10：TM 完成 ep8，F1 0.6421（ep7→8 +1.7pp，历史
+  +1.6pp，方向一致；累计 8/8 一致），best 更新为 0.6421@8，**超过
+  历史 best 0.6407@15（+0.1pp）**；单 epoch 76 分钟，继续 ep9。
+- 2026-12-09 02:57：Large 完成 ep10，F1 0.6327（ep9→10 +0.2pp，历史
+  +0.2pp，方向一致；累计 9/10 一致），best 更新为 0.6327@10，**超过
+  历史 best 0.6305@16（+0.2pp）**；单 epoch 153 分钟，继续 ep11。
+- 2026-12-09 03:20：TM 完成 ep9，F1 0.6301（ep8→9 -1.2pp，历史
+  -0.3pp，方向一致；累计 9/9 一致），best 仍为 0.6421@8 vs 历史
+  0.6407@15（+0.1pp）；单 epoch 68 分钟，继续 ep10。
+- 2026-12-09 04:26：TM 完成 ep10，F1 0.6304（ep9→10 +0.3pp，历史
+  +0.1pp，方向一致；累计 10/10 一致），best 仍为 0.6421@8 vs 历史
+  0.6407@15（+0.1pp）；单 epoch 64 分钟，继续 ep11。
+- 2026-12-09 05:24：Large 完成 ep11，F1 0.6260（ep10→11 -0.7pp，
+  历史 +0.3pp，方向不一致；累计 9/11 一致），best 仍为 0.6327@10
+  vs 历史 0.6305@16（+0.2pp）；单 epoch 141 分钟，继续 ep12。
+- 2026-12-09 05:30：TM 完成 ep11，F1 0.6289（ep10→11 -0.4pp，
+  历史 +0.1pp，方向不一致；累计 10/11 一致），best 仍为 0.6421@8
+  vs 历史 0.6407@15（+0.1pp）；单 epoch 62 分钟，继续 ep12。
+- 2026-12-09 06:40：TM 完成 ep12，F1 0.6295（ep11→12 +0.8pp，历史
+  +0.2pp，方向一致；累计 11/12 一致），best 仍为 0.6421@8 vs 历史
+  0.6407@15（+0.1pp）；单 epoch 67 分钟，继续 ep13。
+- 2026-12-09 07:52：Large 完成 ep12，F1 0.6354（ep11→12 +0.9pp，
+  历史 -0.0pp，方向不一致；累计 9/12 一致），best 更新为 0.6354@12
+  vs 历史 0.6305@16（+0.5pp）；单 epoch 141 分钟，继续 ep13。
+- 2026-12-09 07:54：TM 完成 ep13，F1 0.6295（ep12→13 -0.0pp，历史
+  +0.5pp，方向不一致；累计 11/13 一致），best 仍为 0.6421@8 vs 历史
+  0.6407@15（+0.1pp）；单 epoch 70 分钟，继续 ep14。
+- 2026-12-09 09:06：TM 完成 ep14，F1 0.6286（ep13→14 -0.9pp，历史
+  -1.5pp，方向一致；累计 12/14 一致），best 仍为 0.6421@8 vs 历史
+  0.6407@15（+0.1pp）；单 epoch 68 分钟，继续 ep15。
+- 2026-12-09 10:18：TM 完成 ep15，F1 0.6298（ep14→15 +1.2pp，历史
+  +1.6pp，方向一致；累计 13/15 一致），best 仍为 0.6421@8 vs 历史
+  0.6407@15（+0.1pp）；单 epoch 71 分钟，custom early-stop 在 ep15
+  边界结束训练。
+- 2026-12-09 10:18：队列校验 best.pt 失败，原因是 `verify_checkpoint.py`
+  的 `--model` 误传 `tm_r3`（应为 `tm`），不是 checkpoint 损坏。
+- 2026-12-09 10:21：手动以 `--model tm` 校验 best.pt 通过（sha256
+  2adda2fd…，epoch 8）；修复 `queue_stage14.py` 使用 `train_key`，
+  重启 TM 队列跳过训练，10:21 开始 2498 条 Val-Seen 闭环评测。
+- 2026-12-09 10:21：Large 完成 ep13，F1 0.6353（ep12→13 -0.0pp，历史
+  +0.2pp，方向不一致；累计 9/13 一致），best 仍为 0.6354@12 vs 历史
+  0.6305@16（+0.5pp）；继续 ep14。
+- 2026-12-09 10:29：评估 TM 闭环分片：理论可把 2498 任务拆两份并在
+  GPU0/GPU2 并行，但当前已完成约 275/2498、剩余约 60 分钟；分片需停掉
+  当前评测、拆 task-file、维护两个 journal 并合并汇总，预计仅省
+  20-30 分钟且增加合并风险，故未分片。
+- 2026-12-09 10:29：按用户备选方案在 GPU0 启动 Medium 续训，
+  workers=3，从 ep7 checkpoint 开始重跑 ep8；TM 闭环评测继续在 GPU0
+  并行运行。Medium 队列 tmux `citynav_stage14_medium_gpu0`。
+- 2026-12-09 11:06：Medium 完成 ep8，F1 0.5831（ep7→8 +0.9pp，历史
+  +0.5pp，方向一致；累计 6/8 一致），best 更新为 0.5831@8 vs 历史
+  0.6025@15（-1.9pp）；单 epoch 36 分钟，继续 ep9。
+- 2026-12-09 11:06：TM 闭环评测 1225/2498，因与 Medium 共用 GPU0
+  降至约 0.46 ep/s，实际预计约 11:53 完成（报告固定估算为 13:36）。
+- 2026-12-09 11:32：Medium 完成 ep9，F1 0.5705（ep8→9 -1.3pp，历史
+  +0.2pp，方向不一致；累计 6/9 一致），best 仍为 0.5831@8 vs 历史
+  0.6025@15（-1.9pp）；单 epoch 26 分钟，继续 ep10。TM 评测因共用
+  GPU0 降至约 0.38 ep/s，1600/2498，实际预计约 12:11 完成。
+- 2026-12-09 12:02：Medium 完成 ep10，F1 0.5863（ep9→10 +1.6pp，
+  历史 -0.4pp，方向不一致；累计 6/10 一致），best 更新为 0.5863@10
+  vs 历史 0.6025@15（-1.6pp）；单 epoch 26 分钟，继续 ep11。
+- 2026-12-09 12:02：TM 评测 2050/2498，约 0.34 ep/s，实际预计
+  约 12:24 完成（报告固定估算 14:32）。
+- 2026-12-09 12:30：TM 闭环评测 2498/2498 完成：SR 56.12%
+  （历史 56.04%，+0.1pp）、OSR 58.05%（历史 56.85%，+1.2pp）、
+  SPL 49.76%（历史 49.14%，+0.6pp）、NE 85.10m、nDTW 0.4988、
+  stop precision 90.92%；success 1402，failure 1096。TM 状态 done。
+- 2026-12-09 12:32：Medium 完成 ep11，F1 0.5832（ep10→11 -0.3pp，
+  历史 +0.8pp，方向不一致；累计 6/11 一致），best 仍为 0.5863@10
+  vs 历史 0.6025@15（-1.6pp）；单 epoch 25 分钟，继续 ep12。
+- 2026-12-09 12:50：Large 完成 ep14，F1 0.6269（ep13→14 -0.8pp，
+  历史 -1.4pp，方向一致；累计 10/14 一致），best 仍为 0.6354@12
+  vs 历史 0.6305@16（+0.5pp）；单 epoch 148 分钟，继续 ep15。
+- 2026-12-09 13:04：Medium 完成 ep12，F1 0.5830（ep11→12 -0.0pp，
+  历史 -0.3pp，方向一致；累计 7/12 一致），best 仍为 0.5863@10 vs
+  历史 0.6025@15（-1.6pp）；单 epoch 29 分钟，继续 ep13。
+- 2026-12-09 13:28：Medium 完成 ep13，F1 0.5995（ep12→13 +1.6pp，
+  历史 +0.6pp，方向一致；累计 8/13 一致），best 更新为 0.5995@13
+  vs 历史 0.6025@15（-0.3pp）；单 epoch 23 分钟，继续 ep14。
+- 2026-12-09 13:34：Large 在 ep15 update 2600/9804 报
+  `CUDA error: the launch timed out and was terminated`；不是 OOM，
+  GPU1 随即空闲。最后 durable checkpoint 为 ep14（12:49），ep15
+  约 35 分钟进度丢失。按自动托管策略保持 Large 暂停，Medium 继续。
+- 2026-12-09 13:36：按用户指示在空闲 GPU1 重启 Large，从 ep14
+  checkpoint 以 workers=3 重跑 ep15（cosine offset 127439）；tmux
+  `citynav_stage14_large_resume3`。Medium 按用户要求保持在 GPU0
+  运行，不迁移到 GPU2。
+- 2026-12-09 14:02：Medium 完成 ep14，F1 0.5896（ep13→14 -1.0pp，
+  历史 -0.9pp，方向一致；累计 9/14 一致），best 仍为 0.5995@13 vs
+  历史 0.6025@15（-0.3pp）；单 epoch 33 分钟，继续 ep15。
+- 2026-12-09 14:02：Large 已于 13:36 重启并在 GPU1 正常训练，
+  ep15 进行中；清理了 13:34 自动暂停留下的过期 `large_PAUSED`
+  标记，避免报告误显示为暂停。
+- 2026-12-09 14:28：Medium 完成 ep15，F1 0.5935（ep14→15 +0.4pp，
+  历史 +2.1pp，方向一致但幅度明显偏小；累计 10/15 一致），best 仍为
+  0.5995@13 vs 历史 0.6025@15（-0.3pp）；单 epoch 24 分钟，继续 ep16。
+- 2026-12-09 14:50：Medium 完成 ep16，F1 0.5981（ep15→16 +0.5pp，
+  历史 -0.3pp，方向不一致；累计 10/16 一致），best 仍为 0.5995@13
+  vs 历史 0.6025@15（-0.3pp）；单 epoch 22 分钟，继续 ep17。
+- 2026-12-09 15:14：Medium 完成 ep17，F1 0.5982（ep16→17 +0.0pp，
+  历史无 ep17 对照），best 仍为 0.5995@13 vs 历史 0.6025@15
+  （-0.3pp）；单 epoch 23 分钟，继续 ep18。
+- 2026-12-09 15:20：TS 早停于 ep11（12 个 epoch），best 0.6319@1，
+  patience=10；历史 ep13=0.6454、ep16=0.6500。计划等 Medium 训练+
+  闭环评测完成后，备份 TS 结果，在独立 `ts_ext` 目录从 ep11 续跑
+  ep12–14（3 epochs）；若 best 超过 0.6319，再续 ep15–16，否则停止。
+  已给 `train_stable.py` 增加 `--resume-scheduler`，用于恢复 OneCycle
+  scheduler.state_dict，避免续训重置 LR；尚未启动 TS 扩展。
+- 2026-12-08 13:24：TM-R3 continuation 在 ep2 update 6400/9804 报与
+  Large 相同的 `CUDA error: the launch timed out and was terminated`；
+  ep1 的稳定性 checkpoint（12:17）与 history 已落盘，仅损失 ep2 进度。
+- 2026-12-08 13:31：TM-R3 在 tmux `citynav_stage14_tm` 中从稳定性
+  `last.pt`（epoch 1，cosine offset 0）重启，重跑 ep2。Large 从 ep6
+  重启后已越过上次失败的 ep7 update 2600-2800 区间，说明该次失败不是
+  固定数据批次可复现；暂按驱动/CUDA 瞬时超时处理并继续观察。
+- 2026-12-09 16:46：Medium 训练完成 20 个 epoch；ep19 F1 0.5988
+  （ep18→19 +0.3pp，历史无 ep19 对照），最终 best 0.5995@13 vs 历史
+  0.6025@15（-0.3pp）。Medium 闭环评测 16:45:39 启动（GPU0），
+  17:40 完成 2498 条：SR 35.43% vs 历史 31.95%（+3.5pp）、
+  OSR 37.47% vs 32.59%（+4.9pp）、SPL 35.19% vs 31.84%（+3.3pp），
+  尽管 F1 略低但闭环指标全面好于历史。
+- 2026-12-09 17:41：TS 扩展自动 watcher（`ts_ext_autostart.sh`）在
+  Medium 评测完成后按计划尝试启动，但 tmux 环境缺少 `CITYNAV_DATA`，
+  trainer 立即退出（未写任何 checkpoint）。17:42:49 手动在 tmux
+  `citynav_ts_ext` 中补上环境变量重启：`--resume` TS ep11 `last.pt`
+  （epoch 11 → start 12，best 0.6319，global_step 117648），
+  `--resume-scheduler` 恢复 OneCycle 状态，首个 lr=2.4515e-5 与 ep11
+  结束值一致；`--epochs 15` 即 ep12–14，workers=3，GPU0，输出到
+  `/data/citynav_mec/runs/stage14/ts_ext`。TS 原结果已备份到
+  `/data/citynav_mec/runs/stage14/ts_backup_20261209_1625/`。
+  后续判定：扩展 best > 0.6319 则继续 ep15–16，否则停止并保留原 TS。
+- 2026-12-09 18:38：TS 扩展 ep12 完成，F1 0.6226（ep11→12 -0.5pp，
+  历史同段 -0.3pp，方向一致；vs 历史 ep12 0.6275 低 0.5pp），best 仍为
+  0.6319，未超越；单 epoch 54.8 分钟（workers=3，GPU0 与 qiuyh 任务共享
+  时仍快于原 88 分钟），继续 ep13。历史 ep13=0.6454 为关键跳升点。
+- 2026-12-09 18:42：Large-R4 完成 ep16，F1 0.6395（ep15→16 +0.2pp），
+  刷新当前 best（0.6377@15 → 0.6395@16），vs 历史 best 0.6305@16
+  （+0.9pp）；继续 ep17，训练预计 23:36、2498 评测预计 12-10 02:06。
+- 2026-12-09 19:38：TS 扩展 ep13 完成，F1 0.6413（ep12→13 +1.9pp，
+  历史同段 +1.8pp，方向与幅度均一致；历史 ep13=0.6454，低 0.4pp），
+  超过当前 best 0.6319（+0.9pp），扩展 best 更新为 0.6413@13；单 epoch
+  62 分钟。按用户规则继续 ep14，并计划在 ep14 后从扩展 last.pt 续跑
+  ep15–16（历史 ep16=0.6500 为峰值），随后视结果做 2498 闭环评测。
+- 2026-12-09 20:33：TS 扩展 ep14 完成，F1 0.6239（ep13→14 -1.7pp，
+  历史同段 -1.6pp，方向一致），扩展 best 保持 0.6413@13；3 个试探
+  epoch（12–14）结束。因 0.6413 > 原 best 0.6319，按用户规则继续
+  ep15–16：20:35:51 从扩展 last.pt（epoch 14，best 0.6413，
+  global_step 147060，sched_last_epoch 127452）续跑，--epochs 17，
+  --resume-scheduler 恢复后 lr=1.0860e-5 与 ep14 结束值一致。
+- 2026-12-09 21:22：TS 扩展 ep15 完成，F1 0.64187（ep14→15 +1.8pp），
+  略高于 ep13 的 0.6413（+0.06pp），扩展 best 更新为 0.64187@15；
+  vs 历史 ep15 0.6412（+0.06pp）、vs 原重训 best 0.6319（+1.0pp）；
+  单 epoch 48.3 分钟。继续 ep16（历史 best@16=0.6500），ep16 结束后
+  视结果对扩展 best.pt 跑 2498 闭环评测。
+- 2026-12-09 22:10：P9-G 修订实验准备（新规格 a*S+b*(1-D/80000)、无截断、
+  gamma=1）已建立独立目录 `stage17d/p9_g_revised/`，原 P9-G 目录未改动：
+  新奖励 `rewards/reward_p9g_linear.py`（单元测试 7 项通过，含成功/失败/
+  满时延/越界/恒等式）；训练器 `scripts/train_p9g_revised.py`（改奖励、
+  专家池 stage14r、重训归一化、日志新增 delay/success 子奖励、500/1000
+  Episode 里程碑）；专家池清单 `configs/expert_pool_stage14r.json`（五个
+  2026-12 重训 best.pt，SHA256，FLOPs 同历史）；双卡动态队列
+  `queue_p9g_revised.py`（先 DQN+SAC、后 PPO，20 Episode smoke + 时延
+  记账校验）；30 分钟监控、MA100 绘图与 2498 闭环评测适配脚本。
+  待办：等 Large ep18+评测完成后重生成最终池清单（SHA 会变），在 GPU0/1
+  做新专家池加载与 smoke 验证，然后启动 G1-A/B 六组训练。
+- 2026-12-09 22:19：TS 扩展 ep16 完成，F1 0.64440（ep15→16 +0.25pp），
+  扩展 best 更新为 0.6444@16（ep12–16 全部完成）；vs 历史 best
+  0.6500@16（-0.56pp）、vs 原重训 best 0.6319（+1.25pp）。best.pt 已确认
+  epoch 16；trainer 正在做收尾 I/O，退出后自动启动 2498 条闭环评测。
+- 2026-12-09 23:24：P9-G 双进程并行 smoke 首次启动失败：TS 扩展 best.pt
+  在 ep16（22:19）更新后 SHA 变化，而专家池清单是 22:09 生成的（对应
+  ep15），load_pool 按设计拒绝加载（sha mismatch）。已将清单 ts 条目更新
+  为 ep16 的 SHA（a63328df…）与 F1 0.64440，生成器同步修正。另 qiuyh
+  在 GPU0 重新启动 17.25GB 训练，GPU0 仅剩约 12GB，只能容纳 1 个 P9-G
+  进程；并行 smoke 改到 Large 训练结束（约 23:45）后在 GPU1 执行。
+- 2026-12-09 23:47：TS 扩展 best（0.6444@16，SHA a63328df…）完成 2498 条
+  闭环评测：SR 56.73% vs 原重训 46.88%（+9.85pp）、vs 历史 63.01%
+  （-6.28pp）；OSR 57.53% vs 原 50.92%（+6.61pp）、vs 历史 63.97%；
+  SPL 50.48% vs 原 41.66%（+8.81pp）、vs 历史 54.50%；NE 73.98m、
+  nDTW 0.5253、stop precision 85.26%。扩展方案列入 TS 最终结果。
+- 2026-12-09 23:48：Large-R4 ep18 完成（ep17→18 -0.7pp），best 保持
+  0.6395@16；19 个 epoch 训练全部结束，best.pt/SHA 已稳定，queue 自动
+  转入 2498 条闭环评测（GPU1）。
+- 2026-12-10 07:45：修复 01:22 后监控等待器未重启导致的 6 小时静默；Large
+  评测实际 01:33 完成（SR 53.68% vs 历史 59.21%、OSR 57.89%、SPL 47.38%）。
+  07:45 启动 P9-G G1 队列：4 个 smoke 全部 20/20 通过（时延记账校验通过），
+  07:47 起 A-DQN/A-SAC（GPU1）与 B-DQN/B-SAC（GPU0）四个正式 4000
+  Episode 训练并行启动，PPO 待空槽接续。
+- 2026-12-10 07:54：按用户选择在 GPU2 启动 TM ep16–17 续训
+  （tm_ext，gradient checkpointing，workers=8）：从 ep15 last.pt 恢复，
+  start_epoch 16、best 0.6421、cosine offset 137256/176472，
+  恢复 LR 1.0264e-6 与 ep15 结束值一致；预计 2 个 epoch 约 3–3.5 小时。
