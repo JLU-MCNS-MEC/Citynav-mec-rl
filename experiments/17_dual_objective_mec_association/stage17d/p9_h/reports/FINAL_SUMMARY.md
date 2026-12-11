@@ -181,7 +181,8 @@ M0 对照继续使用 G1-E 结果。
   `reports/H1_PROGRESS.md`、`reports/H3_DEPLOYMENT_AUDIT.md`、
   `reports/H3_RESULTS.md`、本报告
 - 图：`plots/h1_dqn_compare.png`、`plots/h1_sac_compare.png`、
-  `plots/h1_summary_2x3.png`、`plots/h3_fixed_screen.png`、
+  `plots/h1_summary_2x3.png`、`plots/h1_cond_latency.png`、
+  `plots/h1_expert_share.png`、`plots/h3_fixed_screen.png`、
   `plots/h3_fixed_pareto.png`、`plots/h0_*.png`
 - 数据：`h0_diagnosis/*.json`、`h3_deployment/fixed_screen/*`、
   `runs/H1-A|H1-B/*/history.jsonl`

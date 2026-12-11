@@ -59,5 +59,8 @@ G1-C（λ=1）与 G1-E（λ=0）为历史对照。
 ## 5. 产物
 
 - 训练 history：`runs/H1-A/{dqn,sac}`、`runs/H1-B/{dqn,sac}`（四组各 4000 Episode，全部完成）
-- 图：`plots/h1_dqn_compare.png`、`h1_sac_compare.png`、`h1_summary_2x3.png`
+- 图：`plots/h1_dqn_compare.png`、`h1_sac_compare.png`、`h1_summary_2x3.png`、
+  `h1_cond_latency.png`（成功/失败条件平均累积时延）、
+  `h1_expert_share.png`（专家选择比例）
 - 逐 500 Episode 记录：`reports/H1_PROGRESS.md`
+- 训练 history：`runs/H1-A|H1-B/{dqn,sac}/history.jsonl`（已推送）
