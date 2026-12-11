@@ -548,3 +548,10 @@
   M0/M1/M2 × {min_latency, max_quality, weighted05}，各 300 条训练任务；
   日志 `/data/citynav_mec/logs/p9h/h3_screen_*.log`。结果决定是否启动
   M1/M2 的 DQN/SAC 4000 Episode 对照训练。
+- 2026-12-12 02:19：H3 固定策略筛选完成（9/9）。相对 M0：weighted05 的
+  g_eval M1 +0.0032、M2 −0.0082；max_quality 持平；min_latency 在 M1/M2
+  SR 下降 1.0/3.3pp。全部差异在 n=300 噪声内（SR SE≈2.9pp）。按任务书
+  7.5/7.8，M1/M2 不构成有意义的新部署，**不启动 DRL 训练**；H3 结论：
+  500m 半径下部署位置不是有效干预。报告 `p9_h/reports/H3_RESULTS.md`；
+  P9-H 综合报告 `p9_h/reports/FINAL_SUMMARY.md`（回答 11 个问题）。
+  H0/H1/H3 全部完成；H2/H4 未开展。

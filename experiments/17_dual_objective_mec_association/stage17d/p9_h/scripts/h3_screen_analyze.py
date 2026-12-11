@@ -111,6 +111,34 @@ def main():
         fig.savefig(PLOTS / "h3_fixed_screen.png", dpi=140)
         print("wrote", PLOTS / "h3_fixed_screen.png")
 
+        # SR-E2E scatter, non-dominated markers
+        fig, ax = plt.subplots(figsize=(8, 5.5))
+        style = {"M0": ("o", 120, "#4C72B0"), "M1": ("s", 100, "#55A868"),
+                 "M2": ("^", 110, "#C44E52")}
+        pts = [(r["sr"], r["d_sum_ms"], f"{r['policy']}-{r['deployment']}", r)
+               for r in rows]
+        for sr, e2e, lab, r in pts:
+            mk, sz, col = style[r["deployment"]]
+            ax.scatter(100 * sr, e2e, marker=mk, s=sz, color=col,
+                       edgecolor="k", linewidth=0.6, zorder=3)
+            ax.annotate(lab, (100 * sr, e2e), textcoords="offset points",
+                        xytext=(5, 5), fontsize=7.5)
+        for sr, e2e, lab, r in pts:
+            dominated = any((100 * o[0] >= 100 * sr and o[1] <= e2e
+                             and (100 * o[0] > 100 * sr or o[1] < e2e))
+                            for o in pts if o[2] != lab)
+            if not dominated:
+                ax.scatter(100 * sr, e2e, marker="o", s=260, facecolors="none",
+                           edgecolors="#222", linewidth=1.2, zorder=2)
+        ax.set_xlabel("SR (%)")
+        ax.set_ylabel("Cumulative E2E (ms)")
+        ax.grid(alpha=0.3)
+        ax.set_title("H3 fixed policies: SR vs cumulative E2E\n"
+                     "(circled = non-dominated; higher SR, lower E2E is better)")
+        fig.tight_layout()
+        fig.savefig(PLOTS / "h3_fixed_pareto.png", dpi=140)
+        print("wrote", PLOTS / "h3_fixed_pareto.png")
+
 
 if __name__ == "__main__":
     main()
