@@ -234,6 +234,9 @@ def main():
     assert len(orders) >= 1 and all(len(o) == round_size for o in orders)
     tasks_sha = hashlib.sha256(tasks_path.read_bytes()).hexdigest()
     orders_sha = hashlib.sha256(orders_path.read_bytes()).hexdigest()
+    dep_file = os.environ.get("MEC_POSITIONS_FILE", "")
+    dep_sha = (hashlib.sha256(Path(dep_file).read_bytes()).hexdigest()
+               if dep_file else "")
     env = base.EpisodeEnv17(base.build_deployment_by_map(), args.device,
                             pool.models, load_norm_file(args.norm_file), env_cfg,
                             flops_map=pool.flops, state_e2e_from_pool=True,
@@ -257,7 +260,9 @@ def main():
                   "state_dim": 129, "train_tasks": len(train_tasks),
                   "rounds": len(orders), "round_size": round_size,
                   "tasks_file": str(tasks_path), "orders_file": str(orders_path),
-                  "tasks_sha256": tasks_sha, "orders_sha256": orders_sha}
+                  "tasks_sha256": tasks_sha, "orders_sha256": orders_sha,
+                  "deployment_file": dep_file or None,
+                  "deployment_sha256": dep_sha or None}
     RewardCls = P9GReward if args.reward_mode == "linear" else P9GGatedReward
     reward = RewardCls(args.reward_a, args.reward_b, args.d_upper_ms, 100)
     if args.resume:
@@ -275,6 +280,9 @@ def main():
         for k, v in (("tasks_sha256", tasks_sha), ("orders_sha256", orders_sha)):
             if oldd.get(k) is not None and oldd[k] != v:
                 raise SystemExit(f"{k} mismatch: checkpoint {oldd[k]} vs {v}")
+        if oldd.get("deployment_sha256") and dep_sha and oldd["deployment_sha256"] != dep_sha:
+            raise SystemExit("deployment_sha256 mismatch: checkpoint "
+                             f"{oldd['deployment_sha256']} vs {dep_sha}")
         st = ck["state"]
         perm = np.asarray(st["perm"], np.int64); ptr = int(st["ptr"])
         rng.bit_generator.state = st["np_rng"]
@@ -308,6 +316,8 @@ def main():
          "round_size": round_size, "seed": args.seed,
          "tasks_file": str(tasks_path), "orders_file": str(orders_path),
          "tasks_sha256": tasks_sha, "orders_sha256": orders_sha,
+         "deployment_file": dep_file or None,
+         "deployment_sha256": dep_sha or None,
          "save_every": args.save_every, "config": cfg}, indent=2, default=str))
     hist = (out / "history.jsonl").open("a")
     for ep in range(start_ep + 1, args.episodes + 1):

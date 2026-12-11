@@ -316,9 +316,17 @@ class EpisodeEnv16:
 
 
 def build_deployment_by_map():
-    """10 nodes per map, five models repeated twice, homogeneous 10 TFLOPS."""
-    positions = json.loads((REPO / "experiments/mec_deployment_feasibility"
-                            "/results/mec_positions_k10.json").read_text())
+    """10 nodes per map, five models repeated twice, homogeneous 10 TFLOPS.
+
+    MEC_POSITIONS_FILE (optional) selects an alternative positions JSON with
+    the same {map: [[x, y] * 10]} format, used by the P9-H3 deployment
+    experiments.  Without it the historical k10 deployment is used unchanged.
+    """
+    import os
+    pos_file = os.environ.get("MEC_POSITIONS_FILE")
+    path = (Path(pos_file) if pos_file else
+            REPO / "experiments/mec_deployment_feasibility/results/mec_positions_k10.json")
+    positions = json.loads(path.read_text())
     out = {}
     for name, xy in positions.items():
         nodes = []
