@@ -7,6 +7,7 @@ Linearly weighted absolute success + positive delay budget with D_upper
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -199,6 +200,12 @@ def main():
     ap.add_argument("--sac-alpha-init", type=float, default=3e-4)
     ap.add_argument("--sac-alpha-max", type=float, default=1e-3)
     ap.add_argument("--d0-ms", type=float, default=1000.0)
+    ap.add_argument("--schedule", type=int, default=SCHEDULE,
+                    help="LR/epsilon decay horizon in episodes (default 4000)")
+    ap.add_argument("--tasks-file", default="",
+                    help="task list JSON (default: p9_g train1000_tasks.json)")
+    ap.add_argument("--orders-file", default="",
+                    help="round orders JSON (default: p9_g round_orders.json, 4x1000)")
     args = ap.parse_args()
     cfg = base.resolve_config({"episodes": args.episodes, "seed": args.seed,
                                "eval_every": args.eval_every},
@@ -218,10 +225,15 @@ def main():
                     "checkpoints": dict(pool.checkpoints)}
     env_cfg = base.load_config(str(REPO / "experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json"))
     ddir = REPO / "experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward"
-    train_tasks = json.load(open(ddir / "configs/train1000_tasks.json"))
-    orders = json.load(open(ddir / "configs/round_orders.json"))["orders"]
-    selmeta = json.load(open(ddir / "configs/selection_meta.json"))
-    assert len(train_tasks) == 1000 and len(orders) == 4 and all(len(o) == 1000 for o in orders)
+    tasks_path = Path(args.tasks_file) if args.tasks_file else ddir / "configs/train1000_tasks.json"
+    orders_path = Path(args.orders_file) if args.orders_file else ddir / "configs/round_orders.json"
+    train_tasks = json.load(open(tasks_path))
+    orders = json.load(open(orders_path))["orders"]
+    round_size = len(orders[0])
+    assert len(train_tasks) == round_size, (len(train_tasks), round_size)
+    assert len(orders) >= 1 and all(len(o) == round_size for o in orders)
+    tasks_sha = hashlib.sha256(tasks_path.read_bytes()).hexdigest()
+    orders_sha = hashlib.sha256(orders_path.read_bytes()).hexdigest()
     env = base.EpisodeEnv17(base.build_deployment_by_map(), args.device,
                             pool.models, load_norm_file(args.norm_file), env_cfg,
                             flops_map=pool.flops, state_e2e_from_pool=True,
@@ -233,18 +245,19 @@ def main():
     ppo_buf = PPOBuffer() if args.algorithm == "ppo" else None
     rng = np.random.default_rng(args.seed)
     perm_rng = np.random.default_rng(args.seed)
-    perm = np.zeros(1000, dtype=np.int64)
+    perm = np.zeros(round_size, dtype=np.int64)
     ptr = 0; global_step = 0; start_ep = 0; updates = 0; best = None
     cfg["p9g"] = {"reward_a": args.reward_a, "reward_b": args.reward_b,
                    "d_upper_ms": args.d_upper_ms,
-                   "reward_mode": args.reward_mode,
+                   "reward_mode": args.reward_mode, "schedule": args.schedule,
                    "formula": ("a*S + b*(1-D/D_upper)" if args.reward_mode == "linear"
                                else "S*[a + b*(1-D/D_upper)], failure=0")}
     cfg["p9d"] = {"reward_a": args.reward_a, "reward_b": args.reward_b,
                   "d_upper_ms": args.d_upper_ms, "d0_ms": args.d0_ms,
-                  "state_dim": 129, "train_tasks": 1000, "rounds": 4,
-                  "train1000_sha256": selmeta["train1000_sha256"],
-                  "orders_sha256": selmeta["orders_sha256"]}
+                  "state_dim": 129, "train_tasks": len(train_tasks),
+                  "rounds": len(orders), "round_size": round_size,
+                  "tasks_file": str(tasks_path), "orders_file": str(orders_path),
+                  "tasks_sha256": tasks_sha, "orders_sha256": orders_sha}
     RewardCls = P9GReward if args.reward_mode == "linear" else P9GGatedReward
     reward = RewardCls(args.reward_a, args.reward_b, args.d_upper_ms, 100)
     if args.resume:
@@ -256,6 +269,12 @@ def main():
                 raise SystemExit(f"{k} mismatch: checkpoint {old[k]} vs {v}")
         if old.get("reward_mode") is not None and old["reward_mode"] != args.reward_mode:
             raise SystemExit(f"reward_mode mismatch: checkpoint {old['reward_mode']} vs {args.reward_mode}")
+        if old.get("schedule") is not None and int(old["schedule"]) != args.schedule:
+            raise SystemExit(f"schedule mismatch: checkpoint {old['schedule']} vs {args.schedule}")
+        oldd = ck.get("config", {}).get("p9d", {})
+        for k, v in (("tasks_sha256", tasks_sha), ("orders_sha256", orders_sha)):
+            if oldd.get(k) is not None and oldd[k] != v:
+                raise SystemExit(f"{k} mismatch: checkpoint {oldd[k]} vs {v}")
         st = ck["state"]
         perm = np.asarray(st["perm"], np.int64); ptr = int(st["ptr"])
         rng.bit_generator.state = st["np_rng"]
@@ -284,23 +303,24 @@ def main():
          "state_dim": 129, "coverage_m": 500.0,
          "sac_alpha_init": args.sac_alpha_init, "sac_alpha_max": args.sac_alpha_max,
          "hist_sr_window": 100,
-         "episodes": args.episodes,
-         "train_tasks": 1000, "rounds": 4, "seed": args.seed,
-         "train1000_sha256": selmeta["train1000_sha256"],
-         "orders_sha256": selmeta["orders_sha256"],
+         "episodes": args.episodes, "schedule": args.schedule,
+         "train_tasks": len(train_tasks), "rounds": len(orders),
+         "round_size": round_size, "seed": args.seed,
+         "tasks_file": str(tasks_path), "orders_file": str(orders_path),
+         "tasks_sha256": tasks_sha, "orders_sha256": orders_sha,
          "save_every": args.save_every, "config": cfg}, indent=2, default=str))
     hist = (out / "history.jsonl").open("a")
     for ep in range(start_ep + 1, args.episodes + 1):
-        frac = min((ep - 1) / (SCHEDULE - 1), 1.0)  # hold final LR after 4000
+        frac = min((ep - 1) / (args.schedule - 1), 1.0)  # hold final LR after the schedule horizon
         lo = 1e-4 if args.algorithm == "dqn" else 3e-4
         hi = 3e-5 if args.algorithm == "dqn" else 1e-4
         for key, opt in ag.items():
             if key.startswith("opt") and key != "opt_alpha":
                 for g in opt.param_groups:
                     g["lr"] = lo + (hi - lo) * frac
-        round_cycle = (ep - 1) // 1000  # absolute round; repeats orders when extending past 4000
+        round_cycle = (ep - 1) // round_size  # absolute round; cycles orders when extending
         round_idx = round_cycle % len(orders)
-        round_pos = (ep - 1) % 1000
+        round_pos = (ep - 1) % round_size
         task = train_tasks[int(orders[round_idx][round_pos])]
         ptr = round_pos + 1
         env.start(task); sr_base = reward.begin_episode()
@@ -403,7 +423,7 @@ def main():
                "expert_selection": ex, "model_selection": node_list,
                "lr": float(next(v for k, v in ag.items()
                                 if k.startswith("opt") and k != "opt_alpha").param_groups[0]["lr"]),
-               "epsilon": epsilon(ep, SCHEDULE) if args.algorithm in ("dqn","ddpg","td3") else None,
+               "epsilon": epsilon(ep, args.schedule) if args.algorithm in ("dqn","ddpg","td3") else None,
                "effective_updates": updates,
                "target_updates": int(ag.get("critic_updates", 0)) // int(cfg["target_sync_steps"])
                if args.algorithm == "dqn" else None,

@@ -1,0 +1,4 @@
+{"note":"G2: gated reward a=0.01/b=0.99, 6000 episodes; G2-500 = 500 tasks x 12 rounds, G2-250 = 250 tasks x 24 rounds. qiuyh holds ~22GB on GPU0 and GPU1 (only ~10.0GB free each, below any run's 9.9-14.5GB need), so all runs are queued on GPU2 with two concurrent slots; GPU0/1 will be added when memory frees.",
+ "lanes":[
+  {"gpu":2,"runs":["G2-500/dqn","G2-250/dqn","G2-500/sac","G2-250/sac","G2-500/ppo","G2-250/ppo","G2-500/td3","G2-250/td3","G2-500/ddpg","G2-250/ddpg"]}
+ ]}

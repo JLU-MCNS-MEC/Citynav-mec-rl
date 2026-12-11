@@ -34,19 +34,69 @@ TRAIN = P9 / "scripts/train_p9g_revised.py"
 NORM = "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json"
 GROUPS = {"G1-A": P9 / "configs/g1_A.json", "G1-B": P9 / "configs/g1_B.json",
           "G1-C": P9 / "configs/g1_C.json", "G1-D": P9 / "configs/g1_D.json",
-          "G1-E": P9 / "configs/g1_E.json", "G1-F": P9 / "configs/g1_F.json"}
+          "G1-E": P9 / "configs/g1_E.json", "G1-F": P9 / "configs/g1_F.json",
+          "G2-500": P9 / "configs/g2_500.json", "G2-250": P9 / "configs/g2_250.json"}
 SMOKE_EPISODES = 20
 FORMAL_EPISODES = 4000
 EXTEND = False
 GPU_MIN_FREE_MIB = 10500
 EXPECTED_PROC_MIB = 10000
 # Peak per-process GPU memory observed after the 5 experts are loaded:
-# dqn ~9.7 GiB, td3 ~12.4 GiB, ppo ~13.7 GiB; sac/ddpg assumed td3-like.
-NEED_MIB = {"dqn": 10500, "sac": 13500, "ppo": 14500, "td3": 13000, "ddpg": 13000}
+# dqn ~13.7 GiB (G2 measurement), td3 ~12.4 GiB, ppo ~13.7 GiB; the old
+# 9.7 GiB DQN reading was taken mid-load just before an OOM.
+NEED_MIB = {"dqn": 14000, "sac": 14000, "ppo": 14500, "td3": 14000, "ddpg": 14000}
 _ACTIVE = {}
 _PENDING = {}
 _REQUEUE = {}
 _LAUNCH_LOCK = __import__("threading").Lock()
+# Optional global cap on concurrently running G2 trainers (including
+# orphans started by an earlier queue).  0 disables the cap.
+MAX_TOTAL = 0
+CAP_FILE = P9 / "runs/g2_max_total.txt"  # optional dynamic cap override
+_LOCAL_PIDS = set()
+_GATE = __import__("threading").Lock()
+
+
+def current_cap():
+    try:
+        return int(CAP_FILE.read_text().strip())
+    except Exception:
+        return MAX_TOTAL
+
+
+def count_g2_trainers():
+    """Number of live train_p9g_revised processes for G2 runs (ours + orphans)."""
+    n = len(_LOCAL_PIDS)
+    try:
+        out = subprocess.check_output(["pgrep", "-af", "train_p9g_revised.py"],
+                                      text=True)
+    except Exception:
+        return n
+    for line in out.splitlines():
+        try:
+            pid = int(line.split()[0])
+        except (ValueError, IndexError):
+            continue
+        if pid in _LOCAL_PIDS:
+            continue
+        if "/runs/G2-" in line:
+            n += 1
+    return n
+
+
+def launch_with_cap(cmd, out, tag):
+    """Wait for a global slot, then launch so the check+launch is atomic."""
+    while True:
+        cap = current_cap()
+        with _GATE:
+            if cap <= 0 or count_g2_trainers() < cap:
+                p, fh = launch(cmd, out, tag)
+                _LOCAL_PIDS.add(p.pid)
+                return p, fh
+        if cap > 0:
+            log(f"{tag}: global cap {cap} reached "
+                f"({count_g2_trainers()} running); waiting")
+        time.sleep(30)
 
 
 def reserve_gpu(gpu, need_mib=GPU_MIN_FREE_MIB, timeout=6 * 3600):
@@ -128,6 +178,11 @@ def train_cmd(group_cfg, algo, gpu, out, episodes, resume=""):
            "--d-upper-ms", str(group_cfg["d_upper_ms"])]
     if group_cfg.get("reward_mode"):
         cmd += ["--reward-mode", str(group_cfg["reward_mode"])]
+    for k in ("tasks_file", "orders_file"):
+        if group_cfg.get(k):
+            cmd += [f"--{k.replace('_', '-')}", str(P9 / group_cfg[k])]
+    if group_cfg.get("schedule"):
+        cmd += ["--schedule", str(group_cfg["schedule"])]
     cmd += [
            "--episodes", str(episodes), "--seed", str(group_cfg["seed"]),
            "--save-every", "100", "--pool-version", "stage14r",
@@ -226,8 +281,9 @@ def do_run(name, gpu, lane_log):
             lane_log(f"{name}: GPU{gpu} never freed for smoke")
             return False
         cmd = train_cmd(gcfg, algo, gpu, smoke, SMOKE_EPISODES)
-        p, fh = launch(cmd, smoke, f"{name} smoke")
+        p, fh = launch_with_cap(cmd, smoke, f"{name} smoke")
         rc = wait_proc(p)
+        _LOCAL_PIDS.discard(p.pid)
         fh.close()
         release_gpu(gpu)
         n = history_lines(smoke / "history.jsonl")
@@ -270,8 +326,9 @@ def do_run(name, gpu, lane_log):
             lane_log(f"{name}: GPU{gpu} never freed for formal")
             return False
         cmd = train_cmd(gcfg, algo, gpu, out, FORMAL_EPISODES, resume)
-        p, fh = launch(cmd, out, f"{name} formal attempt {attempt} resume={bool(resume)}")
+        p, fh = launch_with_cap(cmd, out, f"{name} formal attempt {attempt} resume={bool(resume)}")
         rc = wait_proc(p)
+        _LOCAL_PIDS.discard(p.pid)
         fh.close()
         release_gpu(gpu)
         n = history_lines(out / "history.jsonl")
@@ -346,11 +403,14 @@ def main():
                     help="override formal episode target (e.g. 6000)")
     ap.add_argument("--extend", action="store_true",
                     help="continue runs whose DONE episode is below the target")
+    ap.add_argument("--max-total", type=int, default=0,
+                    help="global cap on concurrently running G2 trainers (0 = no cap)")
     args = ap.parse_args()
-    global FORMAL_EPISODES, EXTEND
+    global FORMAL_EPISODES, EXTEND, MAX_TOTAL
     if args.episodes:
         FORMAL_EPISODES = int(args.episodes)
     EXTEND = bool(args.extend)
+    MAX_TOTAL = int(args.max_total)
     plan = json.loads(Path(args.plan).read_text())
     lanes = plan["lanes"]
     import threading

@@ -18,7 +18,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 P9 = HERE.parent
 P9_ROOT = P9 / "runs"
-GROUPS = ("G1-A", "G1-B", "G1-C", "G1-E", "G1-F")
+GROUPS = ("G1-A", "G1-B", "G1-C", "G1-E", "G1-F", "G2-500", "G2-250")
 ALGOS = ("dqn", "sac", "ppo", "td3", "ddpg")
 METRICS = ("reward", "success", "d_sum_ms", "latency_regret_mean", "g_ref")
 
@@ -182,7 +182,10 @@ def main():
     runs = Path(args.runs)
     logs = Path(args.logs); logs.mkdir(parents=True, exist_ok=True)
     state_path = Path(args.state)
-    state = json.loads(state_path.read_text()) if state_path.exists() else {}
+    try:
+        state = json.loads(state_path.read_text()) if state_path.exists() else {}
+    except Exception:
+        state = {}
     now = time.time()
     gmap = gpu_map()
     lines = [f"[{time.strftime('%m-%d %H:%M')}] P9-G revised"]
@@ -197,7 +200,7 @@ def main():
             n = len(rows)
             pid = run_proc_pid(out)
             gpu = gmap.get(pid, "?") if pid else "?"
-            target = 6000 if g in ("G1-E", "G1-F") else 4000
+            target = 6000 if g in ("G1-E", "G1-F", "G2-500", "G2-250") else 4000
             st = status_of(out, target)
             # throughput from previous snapshot
             prev = state.get("snapshot", {}).get(key)

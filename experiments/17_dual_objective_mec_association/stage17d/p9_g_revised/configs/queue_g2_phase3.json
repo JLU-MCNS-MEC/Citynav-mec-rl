@@ -1,0 +1,5 @@
+{"note":"G2 phase 3: qiuyh left GPU0 and GPU2, so both cards now host two G2 runs. Running as orphans (excluded to avoid duplicates): G2-500/dqn, G2-250/sac (GPU0), G2-250/dqn, G2-250/ddpg (GPU2). This plan distributes the six remaining runs evenly, three per card.",
+ "lanes":[
+  {"gpu":0,"runs":["G2-250/ppo","G2-500/td3","G2-500/sac"]},
+  {"gpu":2,"runs":["G2-500/ddpg","G2-500/ppo","G2-250/td3"]}
+ ]}
