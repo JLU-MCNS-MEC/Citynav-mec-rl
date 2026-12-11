@@ -99,7 +99,7 @@ def gpu_map():
 def run_proc_pid(out: Path):
     import subprocess
     try:
-        txt = subprocess.check_output(["pgrep", "-af", "train_p9g_revised.py"],
+        txt = subprocess.check_output(["pgrep", "-af", "train_h1.py"],
                                       text=True)
     except subprocess.CalledProcessError:
         return None
