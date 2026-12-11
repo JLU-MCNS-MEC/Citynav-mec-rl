@@ -505,3 +505,46 @@
   F-TD3 0.481/51%/8066ms（SR+9pp）、F-DDPG 0.473/52%/14539ms
   （末段回落）。报告 `p9_g_revised/reports/G1_EF_6000_RESULTS.md`，
   曲线 `reports/plots/g1_ef_6000/`（每组五算法 reward/SR/E2E MA100，0–6000）。
+- 2026-12-11 07:30：启动 G2 任务轮次实验（E 组门控奖励 a=0.01/b=0.99，
+  6000 Episode/算法，五算法）。任务池从 1000 任务改为固定分层子集：
+  G2-500 = 500 任务 × 12 轮，G2-250 = 250 任务 × 24 轮；子集按
+  (map, 距离四分位) 比例抽取，seed=20261211，文件与 SHA 在
+  `configs/g2/` 与 `selection_meta_g2.json`；每轮为子集重排。训练器新增
+  `--tasks-file/--orders-file`，轮长按 orders 长度计算（不再硬编码 1000）。
+  LR/epsilon 仍按 SCHEDULE=4000 衰减后保持，与 E/F 的 0–6000 轨迹一致。
+  显存约束：qiuyh 在 GPU0/1 各占约 22GB，仅剩约 10.0GB，低于 DQN 约
+  9.9GB 的峰值（GPU1 实测 OOM，expandable_segments 也无法容纳），因此
+  10 个运行先全部排在 GPU2，两个并发槽位；GPU0/1 释放后再扩展。
+  监控/watchdog/finalizer 已重启，每 30 分钟汇报。
+- 2026-12-11 20:07：G2 全部 10 个运行完成 6000 Episode（文件损坏恢复后
+  续训，history 截断到 checkpoint episode 并备份）。1000/500/250 三档对比
+  显示 500/250 任务轮次效果一般（用户确认后续实验统一用 1000 任务），
+  对比图与报告在 `p9_g_revised/reports/`。
+- 2026-12-11 22:12：G1-E 五个 1000 任务/6000 Episode DRL 代理在 2498 条
+  Val-Seen 上闭环评测完成；final checkpoint 由 Dev-300（300 条、与训练/评测
+  不相交）按 g_eval 选出（非 last.pt）：DQN ep5500、SAC ep4500、PPO ep4000、
+  TD3 ep4000、DDPG ep6000。结果：weighted05 SR 57.25%/E2E 8441ms/
+  g 0.5351、max_quality 58.33%/11114ms/0.5317 最优；DRL 中 DDPG/SAC
+  约 0.489、PPO 0.4776、DQN 0.4772、min_latency 0.4569、TD3 0.4396。
+  报告 `p9_g_revised/reports/P9G_VALSEEN_EVAL.md`。
+- 2026-12-11 22:39：P9-H0 关联策略诊断完成：五专家导航动作在 93.4% 状态
+  完全一致；DRL 跨策略节点一致率仅 4–17%；一致状态下 DRL 仍付 58–108ms
+  Regret（weighted05 16.7ms）；任务身份解释 60–65% 成功率方差（eta²），
+  重复相关 0.48–0.53。报告 `p9_h/reports/H0_DIAGNOSIS.md`。
+- 2026-12-11 22:42：P9-H1 部分成功门控奖励启动（G = aS +
+  b[λ+(1−λ)S](1−D/U)，a=0.01、b=0.99、U=80000；H1-A λ=0.95、H1-B λ=0.90；
+  DQN/SAC，1000 任务 ×4 轮=4000 Episode）。16 项奖励单测全部通过。
+- 2026-12-12 01:44：P9-H3 部署审计完成：500m 覆盖半径下 24 张地图的
+  可通行区域（300–500m）几乎被单节点全覆盖，M0/M1/M2/M3 的 all-10 覆盖
+  96.4–100%、最小可用数 9–10；部署只能改变候选时延排序（极差
+  145–185ms）。筛选 M2（混合）与 M1（均匀）进入固定策略筛选。
+  报告 `p9_h/reports/H3_DEPLOYMENT_AUDIT.md`。
+- 2026-12-12 01:47：P9-H1 四组全部完成 4000 Episode。第 4 轮门控 g：
+  H1-B/SAC 0.4498、H1-B/DQN 0.4155、H1-A/DQN 0.4049、H1-A/SAC 0.3991，
+  均未超过 G1-E（DQN 0.4560/SAC 0.4730）；部分门控只降低时延
+  （E2E 降 3.5–6s），SR 损失更多。按协议不续训 6000、不扩算法。
+  报告 `p9_h/reports/H1_RESULTS.md`。
+- 2026-12-12 01:43：H3 固定策略筛选启动（tmux p9h_h3_screen，3 卡并行）：
+  M0/M1/M2 × {min_latency, max_quality, weighted05}，各 300 条训练任务；
+  日志 `/data/citynav_mec/logs/p9h/h3_screen_*.log`。结果决定是否启动
+  M1/M2 的 DQN/SAC 4000 Episode 对照训练。
