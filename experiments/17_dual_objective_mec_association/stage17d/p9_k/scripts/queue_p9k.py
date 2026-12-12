@@ -18,6 +18,26 @@ ALGOS = ("dqn", "sac", "ppo", "td3", "ddpg")
 NEED = {"dqn": 12000, "sac": 12000, "ppo": 12000, "td3": 12000,
         "ddpg": 12000}
 GROUPS = (("k1", "base"), ("k2", "pred"))
+MAX_TOTAL = 4          # leave GPU headroom for the other user
+
+
+def trim_history(out):
+    """Drop history rows beyond the checkpoint episode before resume."""
+    hist, ck = out / "history.jsonl", out / "last.pt"
+    if not hist.exists() or not ck.exists():
+        return
+    try:
+        import torch
+        ep = int(torch.load(ck, map_location="cpu",
+                            weights_only=False)["episode"])
+        lines = hist.read_text().splitlines()
+        keep = [ln for ln in lines
+                if json.loads(ln).get("episode", 0) <= ep]
+    except Exception:
+        return
+    if len(keep) != len(lines):
+        (out / "history.jsonl.bak").write_text("\n".join(lines) + "\n")
+        hist.write_text("\n".join(keep) + "\n")
 
 
 def free_mib(gpu):
@@ -112,7 +132,10 @@ def main():
         for pid, (od, gpu) in rj.items():
             per_gpu[gpu] = per_gpu.get(gpu, 0) + 1
         placed_this_round = set()
+        n_active = len(rj)
         for key in pending:
+            if n_active >= MAX_TOTAL:
+                break
             s = state[key]
             need = NEED[s["algo"]] + (500 if s["group"] == "k2" else 0)
             placed = False
@@ -130,6 +153,7 @@ def main():
                         "--save-every", "100", "--device", f"cuda:{gpu}",
                         "--out", str(out)]
                 if (out / "last.pt").exists():
+                    trim_history(out)
                     args += ["--resume", str(out / "last.pt")]
                 env = dict(os.environ)
                 env["S17C_THREADS"] = "6"
@@ -141,6 +165,7 @@ def main():
                           "status": "running", "started": time.time(),
                           "attempts": s["attempts"] + 1, "log": str(log)})
                 per_gpu[gpu] += 1
+                n_active += 1
                 placed_this_round.add(gpu)
                 with open(LOGD / "queue.log", "a") as f:
                     f.write(f"[{time.strftime('%F %T')}] start {key} gpu={gpu} "
