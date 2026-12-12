@@ -1,0 +1,192 @@
+{
+ "n_tasks": 1000,
+ "seed": 20261212,
+ "frac": {
+  "train": 0.8,
+  "val": 0.1,
+  "test": 0.1
+ },
+ "policies": [
+  "max_quality",
+  "weighted05",
+  "min_latency"
+ ],
+ "split_counts": {
+  "train": 800,
+  "val": 100,
+  "test": 100
+ },
+ "by_map": {
+  "birmingham_block_1": {
+   "train": 94,
+   "val": 19,
+   "test": 18
+  },
+  "birmingham_block_10": {
+   "train": 12,
+   "val": 3,
+   "test": 1
+  },
+  "birmingham_block_11": {
+   "train": 1
+  },
+  "birmingham_block_12": {
+   "train": 33,
+   "test": 2,
+   "val": 2
+  },
+  "birmingham_block_13": {
+   "val": 1
+  },
+  "birmingham_block_3": {
+   "train": 55,
+   "val": 10,
+   "test": 7
+  },
+  "birmingham_block_4": {
+   "train": 30,
+   "test": 5,
+   "val": 4
+  },
+  "birmingham_block_7": {
+   "train": 12,
+   "test": 1,
+   "val": 2
+  },
+  "birmingham_block_9": {
+   "train": 34,
+   "val": 5,
+   "test": 5
+  },
+  "cambridge_block_12": {
+   "train": 55,
+   "val": 5,
+   "test": 5
+  },
+  "cambridge_block_13": {
+   "train": 63,
+   "val": 7,
+   "test": 6
+  },
+  "cambridge_block_17": {
+   "train": 18,
+   "test": 1,
+   "val": 2
+  },
+  "cambridge_block_18": {
+   "train": 24,
+   "test": 2,
+   "val": 1
+  },
+  "cambridge_block_19": {
+   "train": 15,
+   "test": 3
+  },
+  "cambridge_block_20": {
+   "train": 69,
+   "val": 7,
+   "test": 11
+  },
+  "cambridge_block_21": {
+   "train": 68,
+   "test": 3,
+   "val": 7
+  },
+  "cambridge_block_23": {
+   "train": 11,
+   "test": 1
+  },
+  "cambridge_block_25": {
+   "train": 6,
+   "val": 1
+  },
+  "cambridge_block_28": {
+   "train": 48,
+   "val": 9,
+   "test": 6
+  },
+  "cambridge_block_33": {
+   "train": 31,
+   "test": 4,
+   "val": 3
+  },
+  "cambridge_block_4": {
+   "train": 11,
+   "test": 2,
+   "val": 1
+  },
+  "cambridge_block_6": {
+   "train": 8,
+   "val": 3,
+   "test": 1
+  },
+  "cambridge_block_7": {
+   "train": 44,
+   "test": 9,
+   "val": 1
+  },
+  "cambridge_block_9": {
+   "test": 7,
+   "train": 58,
+   "val": 7
+  }
+ },
+ "expert_pool": "stage14r",
+ "pool_sha": {
+  "small": {
+   "loader": "stage11_small_mec4",
+   "checkpoint": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt",
+   "kwargs": {
+    "d_model": 256,
+    "dropout": 0.1
+   },
+   "gflops": 0.004473344,
+   "provenance": "Stage-14 2026-12 Small-R3 retrain (SmallMEC4)",
+   "ckpt_epoch": 15,
+   "dev_macro_f1": 0.6132454103678778,
+   "sha256": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+   "checkpoint_bytes": 8965209
+  },
+  "medium": {
+   "loader": "stage14_preset",
+   "checkpoint": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt",
+   "gflops": 14.978528,
+   "provenance": "Stage-14 2026-12 Medium retrain (MediumPreset)",
+   "ckpt_epoch": 13,
+   "dev_macro_f1": 0.5994739901581578,
+   "sha256": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+   "checkpoint_bytes": 664060153
+  },
+  "ts": {
+   "loader": "stage14_preset",
+   "checkpoint": "/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt",
+   "gflops": 39.671126,
+   "provenance": "Stage-14 2026-12 Transformer-S retrain + ep12-16 extension",
+   "ckpt_epoch": 19,
+   "dev_macro_f1": 0.6459113914100157,
+   "sha256": "92f7e9caf135ee8c2a5cc19b219b19ec3e619730abb3a764b85dde88eb37e938",
+   "checkpoint_bytes": 844774583
+  },
+  "tm": {
+   "loader": "stage14_preset",
+   "checkpoint": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt",
+   "gflops": 100.025418,
+   "provenance": "Stage-14 2026-12 Transformer-M-R3 retrain",
+   "ckpt_epoch": 8,
+   "dev_macro_f1": 0.6421292805855306,
+   "sha256": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+   "checkpoint_bytes": 1994326545
+  },
+  "large": {
+   "loader": "stage14_preset",
+   "checkpoint": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt",
+   "gflops": 199.723981,
+   "provenance": "Stage-14 2026-12 Large-R4 retrain",
+   "ckpt_epoch": 16,
+   "dev_macro_f1": 0.6394591636780703,
+   "sha256": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b",
+   "checkpoint_bytes": 4139578263
+  }
+ },
+ "source_tasks": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json"
+}

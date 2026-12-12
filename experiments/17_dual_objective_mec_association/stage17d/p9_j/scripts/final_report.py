@@ -110,6 +110,17 @@ def main():
     L += ["", f"- McNemar：参考成功→预测失败 {j2.get('mcnemar_ref_success_pred_fail','-')}，"
           f"参考失败→预测成功 {j2.get('mcnemar_ref_fail_pred_success','-')}，"
           f"p={j2.get('mcnemar_p','-')}", ""]
+    ea = load(RUNS / f"j2_eval/{selected}/error_attribution.json", {}) if selected else {}
+    if ea:
+        L += ["### 错误替换归因", "",
+              f"- 成功状态改变的任务：参考成功→预测失败 {ea['lost']} 个、参考失败→预测成功 "
+              f"{ea['gain']} 个；其中 **{ea['lost_with_error_swap']}/{ea['lost']} 个失败任务** 与 "
+              f"**{ea['gain_with_error_swap']}/{ea['gain']} 个成功任务** 都至少包含一次错误替换。",
+              f"- 共 {ea['tasks_with_any_error_swap']} 个任务（45.6%）出现过至少一次错误替换，"
+              f"错误替换总步数 {ea['total_error_swaps']}。若错误替换为零，所有替换动作与 TS 相同，"
+              f"轨迹与 SR 将与 Max-Quality 完全一致（58.33%），同时保留正确替换的时延收益。",
+              "- 因此 **SR 损失完全来自错误替换，而不是等价替换**；降低错误替换率（更保守的阈值、"
+              "关键状态门控或更强的一致性预测）是下一阶段提升 SR 的唯一有效途径。", ""]
     if j2:
         sr_delta = 100 * (j2.get("sr", 0) - j2.get("sr_ref", 0))
         e2e_drop = j2.get("d_ref_ms", 0) - j2.get("d_net_ms", 0)

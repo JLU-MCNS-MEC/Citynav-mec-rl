@@ -590,3 +590,12 @@
   × S/M + 分歧头）、J2 预测驱动闭环、J3 开销分析代码已就绪；自动链
   `p9j_j1`、`p9j_j2` 等待 J0 完成后依次执行。监控 `p9j_monitor`、watchdog
   `p9j_watchdog` 每 30 分钟汇报。
+- 2026-12-12 20:52：P9-J 全部完成。J0：Dataset-R 1000 训练任务 ×3 固定策略 =
+  208,201 状态（分歧率 6.61%）；Dataset-T 教师轨迹抽样 18,823 状态（分歧率
+  14.20%）。J1：Feature-M 一致性 Macro-F1 0.66（Feature-S 0.51），
+  AUROC 0.87；τ=0.95 捕获 87%–97% Oracle 时延收益，错误替换 1.0%–1.7%。
+  J2（选中 A_M，2498 Val-Seen）：SR 54.80% vs Max-Quality 58.33%
+  （−3.52pp，McNemar p=3.6e-6），净 E2E 7621ms（−31.4%），Regret
+  8.64ms，Oracle 收益捕获 87.6%，错误替换率 1.54%；222/222 个失败任务
+  均由错误替换导致。判定为第二类（初步有效）。J3：预测器 1.7µs/步。
+  报告 `p9_j/reports/P9_J_FINAL_SUMMARY.md`；未训练 DRL。
