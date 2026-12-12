@@ -1,0 +1,55 @@
+{
+ "created": "2026-12-12T07:56:55+0800",
+ "git_commit": "03ce2940b9b18ca82bb4d8c95d3ca73d108c4e69",
+ "pool": "stage14r",
+ "pool_sha": {
+  "small": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+  "medium": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+  "ts": "92f7e9caf135ee8c2a5cc19b219b19ec3e619730abb3a764b85dde88eb37e938",
+  "tm": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+  "large": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b"
+ },
+ "node_types": [
+  "small",
+  "medium",
+  "ts",
+  "tm",
+  "large",
+  "small",
+  "medium",
+  "ts",
+  "tm",
+  "large"
+ ],
+ "deployment_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json",
+ "deployment_sha": "19441011d609b4f2f4bca3f245fbc0ed280e36c80a3b3a13fe72c5fb95008ff2",
+ "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+ "norm_sha": "e69d30a88319a4b138629e9af945ec21c4fca613161eaa244f4ec3ae4b919932",
+ "val_manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/06_closed_loop_success_rate/results/seed42/manifest.json",
+ "val_manifest_sha": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+ "train1000_tasks": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+ "train1000_sha": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+ "env": {
+  "coverage_m": 500.0,
+  "d_max_ms": 400.0,
+  "step_cap": 200,
+  "success_radius_m": 20.0,
+  "state_dim": 129,
+  "mec_nodes": 10,
+  "uav_tflops": 1500000000000.0,
+  "mec_tflops": 10.0,
+  "energy_budget_j": 360000.0
+ },
+ "oracle": {
+  "definition": "argmin d_j over feasible j with f_j(s)=f_ref(s)",
+  "ref_policies": [
+   "weighted05",
+   "max_quality"
+  ],
+  "modes": [
+   "replay",
+   "closed"
+  ],
+  "expert_queries_per_step": "<=5 feasible types"
+ }
+}

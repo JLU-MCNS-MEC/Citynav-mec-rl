@@ -555,3 +555,10 @@
   500m 半径下部署位置不是有效干预。报告 `p9_h/reports/H3_RESULTS.md`；
   P9-H 综合报告 `p9_h/reports/FINAL_SUMMARY.md`（回答 11 个问题）。
   H0/H1/H3 全部完成；H2/H4 未开展。
+- 2026-12-12 07:49：启动 P9-I 动作一致性 Oracle 与优化空间验证。目录
+  `stage17d/p9_i/`；专家池 stage14r SHA 与 P9-G 2498 评估一致（5/5）。
+  Oracle 以 `OracleEnv17`（单次 perception + 全部可行专家前向 + step 缓存）
+  实现，含固定轨迹回放与真实闭环两种模式；单元/轻量测试 40 条训练任务。
+  I1 使用 2 分片、GPU0/1 两路（每进程约 13.7 GB，GPU2 空闲不足 14 GB
+  不启用），队列 tmux `p9i_oracle`；监控 `p9i_monitor`、watchdog
+  `p9i_watchdog`，每 30 分钟汇报。
