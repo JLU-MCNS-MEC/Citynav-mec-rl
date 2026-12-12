@@ -599,3 +599,18 @@
   8.64ms，Oracle 收益捕获 87.6%，错误替换率 1.54%；222/222 个失败任务
   均由错误替换导致。判定为第二类（初步有效）。J3：预测器 1.7µs/步。
   报告 `p9_j/reports/P9_J_FINAL_SUMMARY.md`；未训练 DRL。
+- 2026-12-12 22:30：启动 P9-K（预测增强状态空间 + SR≥50% 约束 DRL 训练）。
+  K1 原 129 维、K2 159 维（129+20 动作概率+4 一致概率+1 分歧+5 质量先验）；
+  基础奖励恢复 G1-C 0.01/0.99，新增 mu_sr 约束（初始 0、步长 0.05、
+  窗口/周期 100 Episode）；DQN/SAC/TD3/DDPG 的 Replay 保存基础奖励与成功
+  标签并在采样时用当前 mu 重算，PPO 每 rollout 固定 mu。预测器 J1A_M/
+  J1BC_M 冻结并计入 3.65µs/步开销。1000 任务 ×6 轮（第 5/6 轮复用 1/2），
+  与 Val-Seen 无重叠（0.1m 舍入）。K0 单元测试与恢复测试通过；五种算法
+  smoke 中。训练队列 tmux `p9k_k` 将按 2+1+2 启动 K1，完成后自动启动 K2；
+  监控 `p9k_monitor`、watchdog `p9k_watchdog`。
+- 2026-12-12 22:43：K0 全部通过（10/10 smoke rc=0，单元/恢复测试通过），
+  K1 正式训练启动。实测单进程峰值显存 11.94 GB，队列改为 need=12 GB +
+  2 GB 余量、每卡每轮最多启动 1 个；当前 GPU0=DQN+PPO、GPU1=SAC、
+  GPU2=TD3，DDPG 等待显存（qiuyh 占用 GPU1 约 14.1 GB、GPU2 约 19.0 GB）。
+  队列每 120s 重试，K1 全部 DONE 后才启动 K2；OOM 冷却 600s 后从
+  `last.pt` 恢复。状态文件 `/data/citynav_mec/logs/p9k/queue_status.json`。
