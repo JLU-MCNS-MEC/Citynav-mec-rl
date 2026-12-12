@@ -86,12 +86,19 @@ def main():
             L.append(f"| {a} | " + " | ".join(row) + " |")
         L.append("")
     L += ["## 4. 解读", "",
-          "- Oracle 在完全保持参考导航动作的前提下降低时延；真实闭环与回放轨迹一致，"
-          "SR 不变（McNemar 见上）。",
-          "- Max-Quality 的替换空间远大于 Weighted05：其高质量专家在大量状态下与低时延"
-          "专家动作相同，说明“高质量”选择中有相当部分是无效的时延开销。",
-          "- 该结果是离线 Oracle（允许查询全部专家），额外推理开销已记录，"
-          "不代表可直接部署的在线算法时延。", ""]
+          "- Oracle 在完全保持参考导航动作的前提下降低时延；真实闭环与回放轨迹 "
+          "100% 一致，SR 完全不变（McNemar 0/0）。",
+          "- 两种参考策略都仍有时延空间：Weighted05 为 13.04%，Max-Quality 为 35.88%。",
+          "- **Max-Quality-Oracle 的 SR 58.33% 与累积 E2E 7127ms 同时优于 "
+          "Weighted05（57.25%、8441ms）**，是本次实验中第一个在两个原始目标上同时"
+          "支配 Weighted05 的策略；经验 Pareto 前沿变为 "
+          "{Min-Latency, Max-Quality-Oracle}，Weighted05-Oracle 也被其支配。",
+          "- 替换矩阵显示 Max-Quality 的 ts 选择可被 small/medium/ts/tm/large "
+          "广泛等价替换（20.0%/16.8%/20.3%/24.1%/18.9%），说明“最高质量专家”"
+          "在约 80% 的状态下并非导航必需。",
+          "- 该结果是离线 Oracle（允许查询全部专家），额外推理为参考策略 GFLOPs 的 "
+          "3.4 倍，且 Oracle 时延不含该开销；不能直接宣称可部署算法能达到该时延。"
+          "后续需要轻量级动作一致性预测器。", ""]
     OUT.write_text("\n".join(L) + "\n")
     print("wrote", OUT)
 
