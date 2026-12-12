@@ -33,10 +33,13 @@ def load(name, task, mode, rel):
         hist = [json.loads(x) for x in (d / "history.jsonl").read_text().splitlines()]
     except Exception:
         return None
+    action_f1 = None
     if task == "action":
         ag = tm["derived_agreement"]
-        f1 = tm["action"]["mean_macro_f1"]
-        acc = tm["action"]["mean_acc"]
+        # headline metric = agreement derived from the five action heads
+        f1 = ag["mean_macro_f1"]
+        acc = ag["mean_acc"]
+        action_f1 = tm["action"]["mean_macro_f1"]
         dis = None
     else:
         ag = tm["agreement"]
@@ -49,6 +52,7 @@ def load(name, task, mode, rel):
         "params": tm["params"], "d_in": cfg["d_in"],
         "best_epoch": tm["best_epoch"], "best_val": tm["best_val_metric"],
         "agreement_macro_f1": f1, "agreement_acc": acc,
+        "action_macro_f1": action_f1,
         "agreement_auroc": ag.get("mean_auroc"),
         "disagreement_f1": dis["f1"] if dis else None,
         "disagreement_recall": dis["recall"] if dis else None,

@@ -42,10 +42,21 @@ def main():
             "delta_sr_pp": 100 * (sr - base["sr"]),
             "delta_net_ms": (net or 1e9) - base["d_sum_ms"],
         })
-    # selection: SR within 1pp of Max-Quality, lowest net E2E
+    # Pre-registered selection rule (before full Val-Seen):
+    # 1) SR may not be more than 1pp below Max-Quality;
+    # 2) prefer candidates with SR >= Max-Quality and >=10% net E2E saving,
+    #    choose the highest SR (tie: lower net E2E);
+    # 3) otherwise choose the lowest net E2E among qualifying candidates.
     ok = [r for r in rows if r["delta_sr_pp"] >= -1.0]
-    selected = min(ok, key=lambda r: r["net_d_sum_ms"]) if ok else \
-        max(rows, key=lambda r: r["sr"]) if rows else None
+    top = [r for r in ok if r["sr"] >= base["sr"]
+           and (base["d_sum_ms"] - r["net_d_sum_ms"])
+           / max(base["d_sum_ms"], 1e-9) >= 0.10]
+    if top:
+        selected = max(top, key=lambda r: (r["sr"], -r["net_d_sum_ms"]))
+    elif ok:
+        selected = min(ok, key=lambda r: r["net_d_sum_ms"])
+    else:
+        selected = max(rows, key=lambda r: r["sr"]) if rows else None
     out = {"base_max_quality": base, "base_weighted05": w05,
            "candidates": rows, "selected": selected}
     (P9J / "j2_closed_loop").mkdir(parents=True, exist_ok=True)

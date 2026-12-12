@@ -56,6 +56,7 @@ class LeanOracleEnv(EpisodeEnv17):
     perception is still done exactly once.
     """
 
+    _cache = None
     _percept_cache = None
 
     def clear_cache(self):

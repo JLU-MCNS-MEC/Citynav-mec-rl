@@ -1,0 +1,102 @@
+{
+ "n_states": 208201,
+ "n_episodes": 3000,
+ "policies": {
+  "max_quality": {
+   "episodes": 1000,
+   "states": 71435,
+   "success_rate": 0.57,
+   "disagree_rate": 0.06580807727304543,
+   "n_action_dist": {
+    "1": 66734,
+    "2": 4646,
+    "3": 55
+   },
+   "agreement_with_ts": [
+    0.9655910968012879,
+    0.9655910968012879,
+    0.9782319591236789,
+    0.9762721355078043
+   ],
+   "action_distribution": [
+    0.008575628193462588,
+    0.9213970742633163,
+    0.02743473087422132,
+    0.04259256666899979
+   ],
+   "n_saving_samples": 71435,
+   "oracle_saving_mean_ms": 53.00928204506333,
+   "oracle_saving_p90_ms": 116.13232269287109
+  },
+  "weighted05": {
+   "episodes": 1000,
+   "states": 73803,
+   "success_rate": 0.529,
+   "disagree_rate": 0.065620638727423,
+   "n_action_dist": {
+    "1": 68960,
+    "2": 4778,
+    "3": 65
+   },
+   "agreement_with_ts": [
+    0.964879476444047,
+    0.9658143977887078,
+    0.977317995203447,
+    0.9756649458694091
+   ],
+   "action_distribution": [
+    0.008590436703115049,
+    0.9225668333265585,
+    0.02686340663658659,
+    0.04197932333373982
+   ],
+   "n_saving_samples": 0,
+   "oracle_saving_mean_ms": null,
+   "oracle_saving_p90_ms": null
+  },
+  "min_latency": {
+   "episodes": 1000,
+   "states": 62963,
+   "success_rate": 0.444,
+   "disagree_rate": 0.06624525514984991,
+   "n_action_dist": {
+    "1": 58792,
+    "2": 4100,
+    "3": 71
+   },
+   "agreement_with_ts": [
+    0.96324825691279,
+    0.9643282562774963,
+    0.9771929545923796,
+    0.9760335435096803
+   ],
+   "action_distribution": [
+    0.008350936264155139,
+    0.9209376935660626,
+    0.0297730413099757,
+    0.040938328859806555
+   ],
+   "n_saving_samples": 0,
+   "oracle_saving_mean_ms": null,
+   "oracle_saving_p90_ms": null
+  }
+ },
+ "by_split": {
+  "max_quality|test": 7337,
+  "max_quality|train": 57723,
+  "max_quality|val": 6375,
+  "min_latency|test": 6759,
+  "min_latency|train": 49801,
+  "min_latency|val": 6403,
+  "weighted05|test": 7601,
+  "weighted05|train": 59352,
+  "weighted05|val": 6850
+ },
+ "split_tasks": {
+  "train": 800,
+  "val": 100,
+  "test": 100
+ },
+ "maps": 24,
+ "overall_disagree_rate": 0.06587384306511496
+}

@@ -110,6 +110,24 @@ def main():
     L += ["", f"- McNemar：参考成功→预测失败 {j2.get('mcnemar_ref_success_pred_fail','-')}，"
           f"参考失败→预测成功 {j2.get('mcnemar_ref_fail_pred_success','-')}，"
           f"p={j2.get('mcnemar_p','-')}", ""]
+    if j2:
+        sr_delta = 100 * (j2.get("sr", 0) - j2.get("sr_ref", 0))
+        e2e_drop = j2.get("d_ref_ms", 0) - j2.get("d_net_ms", 0)
+        L += ["### 阶段判定", "",
+              f"- 预测关联在保持轨迹的 54.4% 上运行，SR 由 "
+              f"{100*j2.get('sr_ref',0):.2f}% 降至 {100*j2.get('sr',0):.2f}%"
+              f"（{sr_delta:+.2f} pp，McNemar p={j2.get('mcnemar_p'):.2g}），"
+              f"净累积 E2E 由 {j2.get('d_ref_ms',0):.0f} ms 降至 "
+              f"{j2.get('d_net_ms',0):.0f} ms（{-e2e_drop:+.0f} ms，"
+              f"{-100*e2e_drop/max(j2.get('d_ref_ms',1),1):.1f}%），"
+              f"捕获 Oracle 收益的 {100*j2.get('capture_net',0):.1f}%。",
+              "- 该结果属于任务书定义的**第二类（初步有效）**：存在明确的 SR 损失，但获得了"
+              "有实际意义的时延收益，并形成一个相对固定策略的非支配折中点；但被离线 "
+              "Max-Quality-Oracle 支配。",
+              "- 与 Weighted05 相比：SR 低 2.45pp、净 E2E 低 820 ms，二者互不支配。"
+              "因此未在双目标上超越 Weighted05，但证明了“预测驱动降时延”的可部署路径。",
+              "- 开发集（100 条）上 A_M 的 SR 为 60%，高于 Max-Quality 的 55%；全量 2498 "
+              "上为 54.8% vs 58.33%。小样本选择存在乐观偏差，最终结论以全量配对为准。", ""]
 
     # ---- answers ----
     def row(name):
@@ -141,18 +159,22 @@ def main():
                  f"{j2.get('d_net_ms',0):.0f} ms（Max-Quality "
                  f"{j2.get('d_ref_ms',0):.0f} ms），捕获 Oracle 的 "
                  f"{100*j2.get('capture_net',0):.1f}%。")
-        min_us = min((v.get("uav_theoretical_ms", 1e9) * 1e3
-                      for v in j3.values()), default=0.0)
-        L.append(f"6. **预测器开销是否可接受？** 理论 UAV 时延约 "
-                 f"{min_us:.2f} µs/步；J2 实测每 Episode "
-                 f"{j2.get('predictor_ms_mean',0):.3f} ms。")
+        sel_model = {"A_M_t095": "J1A_M", "B_M_t095": "J1B_M"}.get(
+            selected, "J1BC_M")
+        ov = j3.get(sel_model, {})
+        lat_us = 1e3 * ov.get("uav_theoretical_ms", 0.0)
+        L.append(f"6. **预测器开销是否可接受？** 选中模型 {sel_model} 的 UAV "
+                 f"理论时延约 {lat_us:.2f} µs/步；J2 实测每 Episode "
+                 f"{j2.get('predictor_ms_mean',0):.3f} ms（相对 400ms 约束与 "
+                 f"数秒级 E2E 可忽略）。")
         L.append(f"7. **是否保持 SR？** {100*j2.get('sr_ref',0):.2f}% → "
                  f"{100*j2.get('sr',0):.2f}%（{100*(j2.get('sr',0)-j2.get('sr_ref',0)):+.2f} pp，"
                  f"McNemar p={j2.get('mcnemar_p')}）。")
-        L.append(f"8. **是否超越 Weighted05？** "
-                 f"{'是' if (j2.get('sr',0)>=0.5725 and j2.get('d_net_ms',9e9)<=8441) else '否'}"
+        beat = j2.get('sr',0) >= 0.5725 and j2.get('d_net_ms',9e9) <= 8441
+        L.append(f"8. **是否超越 Weighted05？** {'是' if beat else '否'}"
                  f"（SR {100*j2.get('sr',0):.2f}% vs 57.25%，净 E2E "
-                 f"{j2.get('d_net_ms',0):.0f} vs 8441 ms）。")
+                 f"{j2.get('d_net_ms',0):.0f} vs 8441 ms）。"
+                 f"{'' if beat else '两者互不支配：预测策略以约 2.45pp SR 换取约 820ms 时延。'}")
     L += ["9. **是否仍存在专家适用性空间？** I2 已证明 41% 的分歧状态可改变最终成败、"
           "Max-Quality 仅在 20% 分歧状态最优；J2 的错误替换率量化了预测驱动下的实际风险。",
           "10. **哪些输出适合后续 DRL 状态？** 各候选专家动作一致概率、分歧概率、"

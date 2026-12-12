@@ -63,7 +63,7 @@ def j0_block(lines):
         st = count_states(fs)
         total += st
         stat = "运行中" if running(f"gen_dataset_r.py.*--shard {shard} ") else (
-            "已完成" if len(fs) >= 3000 // 3 else "排队")
+            "已完成" if len(fs) >= 999 else "排队")
         lines.append(f"| Dataset-R shard{shard} | GPU{shard} | {len(fs)} episode / "
                      f"{st} 状态 | - | - | {stat} |")
     dis, tot = sample_disagree(files)
