@@ -97,19 +97,16 @@ def main():
             if not s["done"] and (out / "DONE").exists():
                 if s["pid"] is None:
                     s["status"] = "done"; s["done"] = True
-        # group gate
-        k1_done = all(state[f"k1/{a}"]["done"] for a in ALGOS)
+        # K1 jobs first, then K2 as soon as any GPU slot frees (parallel).
         pending = []
         for key, s in state.items():
             if s["done"] or s["pid"]:
-                continue
-            if s["group"] == "k2" and not k1_done:
-                s["status"] = "waiting_k1"
                 continue
             if time.time() < s.get("cooldown_until", 0):
                 s["status"] = "cooldown"
                 continue
             pending.append(key)
+        pending.sort(key=lambda k: 0 if state[k]["group"] == "k1" else 1)
         # place pending jobs
         per_gpu = {0: 0, 1: 0, 2: 0}
         for pid, (od, gpu) in rj.items():
@@ -117,7 +114,7 @@ def main():
         placed_this_round = set()
         for key in pending:
             s = state[key]
-            need = NEED[s["algo"]] + (1000 if s["group"] == "k2" else 0)
+            need = NEED[s["algo"]] + (500 if s["group"] == "k2" else 0)
             placed = False
             for gpu in (0, 1, 2):
                 if per_gpu[gpu] >= 2 or gpu in placed_this_round:

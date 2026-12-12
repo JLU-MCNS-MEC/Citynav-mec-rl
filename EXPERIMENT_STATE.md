@@ -614,3 +614,9 @@
   GPU2=TD3，DDPG 等待显存（qiuyh 占用 GPU1 约 14.1 GB、GPU2 约 19.0 GB）。
   队列每 120s 重试，K1 全部 DONE 后才启动 K2；OOM 冷却 600s 后从
   `last.pt` 恢复。状态文件 `/data/citynav_mec/logs/p9k/queue_status.json`。
+- 2026-12-12 22:50：用户调整协议——K2 不再等待 K1 全部结束：任一 GPU 槽位
+  释放即按 K1 优先、K2 随后的顺序逐个启动，保持并行训练；K3 全量评测暂停，
+  等用户检查 K1/K2 结果后再定。队列已去掉 k1_done 门控，K2 余量按 +0.5GB。
+  DDPG 于 22:47 在 GPU2 启动（qiuyh 释放 GPU2），K1 五算法现已全部并行
+  （GPU0 DQN+PPO、GPU1 SAC、GPU2 TD3+DDPG）。watchdog 增加队列/监控进程
+  自动重启（flock 防重复）；后续 K2 任务将随槽位释放自动接续。
