@@ -81,7 +81,8 @@ def main():
     idx = np.roll(idx, -args.shift)[:args.n]
     z = {k: np.load(MEM / f"{k}.npy", mmap_mode="r")
          for k in ("hist_vis", "hist_pose", "hist_act", "hist_mask", "belief",
-                   "match", "target_emb", "states", "landmarks")}
+                   "match", "target_emb", "states", "landmarks", "maps",
+                   "labels")}
     norm = jc.ev.load_norm_file(jc.NORM)
     pool = jc.lean_pool(args.device)
     from dataset_v2 import RasterStore

@@ -69,7 +69,8 @@ def predict(model, cfg, x, device):
             P = torch.softmax(model(xb), -1)[0].cpu().numpy()  # 5,4
             prob = np.asarray([np.sum(P[k] * P[2]) for k in AGREE_TYPES],
                               np.float32)
-            dis = 1.0 - float(np.prod(np.sum(P[k] * P[2]) for k in range(5)))
+            dis = 1.0 - float(np.prod([np.sum(P[k] * P[2])
+                                        for k in range(5)]))
             return prob, dis
         o, d = model(xb)
         prob = torch.sigmoid(o)[0].cpu().numpy()

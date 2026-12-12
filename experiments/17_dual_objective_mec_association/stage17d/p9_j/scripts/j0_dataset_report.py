@@ -138,6 +138,17 @@ def main():
                          f"{x['oracle_saving_p90_ms']:.1f} ms"
                          f"（n={x['n_saving_samples']}）")
             L.append("")
+    tmeta_p = jc.RUNS / "dataset_t/meta.json"
+    if tmeta_p.exists():
+        tm = json.loads(tmeta_p.read_text())
+        L += ["## 3. Dataset-T（教师轨迹抽样）", "",
+              f"- 状态数：{tm.get('n_states')}；五专家分歧率："
+              f"{100*tm.get('disagree_rate', 0):.2f}%；"
+              f"动作分布：{[round(v,3) for v in tm.get('action_distribution', [])]}；"
+              f"与 TS 一致率（small/medium/tm/large）："
+              f"{[round(100*v,1) for v in tm.get('agreement_with_ts', [])]}%。",
+              "- Dataset-T 无 129 维 P9 状态（教师 memmap 不含关联前节点/能量量），"
+              "只用于 Feature-M 的跨分布评估，不参与 Feature-S 训练。", ""]
     (jc.P9J / "reports/P9_J0_DATASET_REPORT.md").write_text("\n".join(L) + "\n")
 
     # ---- plots ----

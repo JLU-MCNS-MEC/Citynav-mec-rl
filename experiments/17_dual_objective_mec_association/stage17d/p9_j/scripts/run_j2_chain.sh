@@ -14,6 +14,10 @@ echo "[$(date '+%F %T')] j2 dev rc=$?" >> "$LOGD/j2_chain.log"
 $PY -I "$P9J/scripts/select_j2.py" >> "$LOGD/j2_select.log" 2>&1
 NAME=$($PY -I -c "import json;print(json.load(open('$P9J/j2_closed_loop/dev_selection.json'))['selected']['name'])")
 echo "[$(date '+%F %T')] selected $NAME" >> "$LOGD/j2_chain.log"
+if [ -z "$NAME" ] || [ "$NAME" = "None" ]; then
+  echo "[$(date '+%F %T')] SELECT_FAILED; abort full J2" >> "$LOGD/j2_chain.log"
+  exit 1
+fi
 case "$NAME" in
   BC_M_t095) MODEL="disagreement_detection/J1BC_M"; TAU=0.95; GATE=0 ;;
   BC_M_t099) MODEL="disagreement_detection/J1BC_M"; TAU=0.99; GATE=0 ;;
