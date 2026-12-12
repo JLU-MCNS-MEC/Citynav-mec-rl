@@ -565,3 +565,19 @@
 - 2026-12-12 10:50：用户明确：I2 采集/反事实实验**不要**额外利用 GPU1/GPU2
   的空闲显存，保持当前 4 个 Oracle 进程的使用方式；I2 只在 I1 队列完成后按
   现有并发规模启动，不增加并发进程。
+- 2026-12-12 13:39：P9-I1 全部 8 个 2498 任务作业完成（Weighted05、Max-Quality
+  各 replay+closed，2 分片，4 worker，三卡）。Weighted05-Oracle：SR 57.25%
+  不变，累积 E2E 8441→7340ms（−1101ms，95% CI 1047–1162，−13.04%），
+  Regret 13.3→0.5ms；Max-Quality-Oracle：SR 58.33% 不变，E2E 11114→7127ms
+  （−3988ms，95% CI 3811–4151，−35.88%），Regret 49.8→1.1ms；两组轨迹
+  一致率均 2498/2498。经验 Pareto 前沿变为 {Min-Latency, Max-Quality-Oracle}，
+  Max-Quality-Oracle 同时支配 Weighted05 的 SR 与 E2E。报告
+  `p9_i/reports/P9_I1_RESULTS.md`。
+- 2026-12-12 14:29：P9-I2 完成（GPU0 单进程，未额外占用 GPU1/2 空闲显存）：
+  148 条训练任务采集 1491 个专家分歧状态，分层选取 100 个做两层反事实。
+  41% 的分歧状态存在不同最终成功结果、84% 改变步数；参考失败→存在成功分支
+  29.6%，参考成功→存在失败分支 54.3%；最佳专家与 Max-Quality 一致率仅 20%；
+  低复杂度专家（small/medium）在约 44% 状态最优。判定为情况 C（常规状态
+  低时延 + 关键分歧状态专家选择均值得研究）。综合报告
+  `p9_i/reports/P9_I_FINAL_SUMMARY.md`；I2 报告 `p9_i/reports/P9_I2_RESULTS.md`。
+  P9-I 全部完成（I0/I1/I2），未训练任何 DRL。

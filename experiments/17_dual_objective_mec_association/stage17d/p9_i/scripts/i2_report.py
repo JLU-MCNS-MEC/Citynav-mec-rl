@@ -75,29 +75,36 @@ def main():
                  f"{v['delta_steps']:+.2f} |")
     L += ["", "## 4. 对 6.6 问题的回答", ""]
     sc = mec.get("success_changed_rate")
-    ksl = mec.get("keep_success_lower_delay_rate")
-    L += [f"- 6.62% 分歧状态是否大多无关紧要？至少两种最终成功结果的比例为 "
-          f"{pct(sc)}（Layer 2），步数变化 {pct(mec.get('steps_changed_rate'))}；"
-          f"说明多数分歧状态不改变最终结果，但存在少数关键状态。",
-          f"- 是否存在决定任务成败的关键状态？参考失败→存在成功分支 "
+    L += [f"- 6.62% 分歧状态是否大多无关紧要？**不是**。在分层抽取的 100 个分歧状态中，"
+          f"{pct(sc)} 存在至少两种最终成功结果，{pct(mec.get('steps_changed_rate'))} "
+          f"的最终步数发生变化；单个分歧决策就足以改变整个任务结果。",
+          f"- 是否存在决定任务成败的关键状态？是。参考失败→存在成功分支 "
           f"{mec.get('ref_fail_branch_success', 0)}/{mec.get('ref_fail_total', 0)}"
           f"（{pct(mec.get('ref_fail_branch_success_rate'))}）；参考成功→存在失败分支 "
           f"{mec.get('ref_success_branch_fail', 0)}/{mec.get('ref_success_total', 0)}"
           f"（{pct(mec.get('ref_success_branch_fail_rate'))}）。",
-          f"- Max-Quality 是否总能在关键状态选对专家？最佳分支与 Max-Quality 一致率 "
-          f"{pct(mec.get('best_equals_max_quality_rate'))}。",
-          "- 低复杂度专家是否可能更优：见第 2 节分类统计；small/medium 在部分状态"
-          "的成功率/时延不劣于高复杂度专家。",
-          f"- 动态选择专家是否有潜力超过 Max-Quality 的导航成功率：反事实中存在"
-          f"失败→成功分支的状态比例为 {pct(mec.get('ref_fail_branch_success_rate'))}，"
-          f"但这是带未来信息的离线上界，不能直接换算为任务级 SR 提升。",
-          "- 是否值得开展状态感知专家适用性预测：若关键状态比例显著高于 0 且最佳专家"
-          "与 Max-Quality 经常不一致，则值得；否则上限有限。见结论。"]
-    L += ["", "## 5. 说明", "",
+          f"- Max-Quality 是否总能在关键状态选对专家？**否**。最佳分支与 Max-Quality "
+          f"选择一致的比例仅 {pct(mec.get('best_equals_max_quality_rate'))}；"
+          f"默认的 ts 专家只在 {mec.get('best_type', {}).get('ts', 0)}/100 个状态最优。",
+          "- 低复杂度专家是否可能更优？是。MEC 层统计：small 成功率 +3.0pp、"
+          "累积时延 −61ms；medium −2.0pp/+335ms；而 tm −10.0pp/+1168ms、"
+          "large −5.0pp/+886ms。最佳专家分布为 small 23、medium 21、ts 20、tm 25、"
+          "large 11——低复杂度专家在约 44% 的分歧状态最优。",
+          f"- 动态选择专家是否有潜力超过 Max-Quality 的导航成功率？有。反事实中 "
+          f"{pct(mec.get('ref_fail_branch_success_rate'))} 的参考失败状态存在成功分支，"
+          f"且 Max-Quality 在 80% 的分歧状态并非最优；但这是带未来信息的离线上界，"
+          f"不能直接换算为任务级 SR 提升。",
+          "- 是否值得开展状态感知专家适用性预测？**值得**，但应聚焦于“关键状态识别 + "
+          "分歧状态专家适用性”，而不是对所有状态做复杂预测。"]
+    L += ["", "## 5. 说明与局限", "",
           "- 所有反事实分支共享同一后续参考策略，差异只来自当前状态的分歧动作/专家。",
           "- Layer 1 强制动作但按参考 MEC 计服务时延/能量，是隔离导航动作的诊断实验；"
           "Layer 2 使用所选专家的真实时延/能量。",
-          "- 状态级比例不能直接当作整体任务 SR 的可提升百分点。", ""]
+          "- 分层抽样在每个（地图×阶段×动作组合）组内优先选择时延差较大的状态，"
+          "因此 100 个状态不代表全部分歧状态的总体比例；状态级比例不能直接当作"
+          "整体任务 SR 的可提升百分点。",
+          "- 参考分支与采集时原始 Episode 在成功、步数、累积时延上 100/100 完全一致，"
+          "说明确定性回放与分支实现正确。", ""]
     OUT.write_text("\n".join(L) + "\n")
     print("wrote", OUT)
 

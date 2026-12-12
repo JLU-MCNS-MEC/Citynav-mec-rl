@@ -43,9 +43,10 @@ def analyze(rec, layer):
     br = layer_branches(rec, layer)
     if not br:
         return None
-    succ = {b["success"] for b in br}
-    steps = {b["steps_total"] for b in br}
-    best = sorted(br, key=lambda b: (not b["success"], b["d_sum_total_ms"]))[0]
+    allb = br + [ref]          # reference outcome is one of the counterfactuals
+    succ = {b["success"] for b in allb}
+    steps = {b["steps_total"] for b in allb}
+    best = min(allb, key=lambda b: (not b["success"], b["d_sum_total_ms"]))
     keep_lower = [b for b in br if ref["success"] and b["success"]
                   and b["d_sum_total_ms"] < ref["d_sum_total_ms"] - 1e-6]
     improve_both = [b for b in br if (not ref["success"]) and b["success"]
