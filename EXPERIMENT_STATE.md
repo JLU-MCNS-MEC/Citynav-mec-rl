@@ -581,3 +581,12 @@
   低时延 + 关键分歧状态专家选择均值得研究）。综合报告
   `p9_i/reports/P9_I_FINAL_SUMMARY.md`；I2 报告 `p9_i/reports/P9_I2_RESULTS.md`。
   P9-I 全部完成（I0/I1/I2），未训练任何 DRL。
+- 2026-12-12 16:41：启动 P9-J（轻量专家动作一致性预测与状态感知关联），目录
+  `stage17d/p9_j/`。J0 状态审计完成：129 维不含视觉/语言/belief，需对比
+  Feature-S 与 Feature-M。Dataset-R 生成中（3 GPU、1000 训练任务 ×
+  {max_quality, weighted05, min_latency}、五专家标签、任务级 80/10/10）；
+  已生成约 1 万状态、分歧率约 6.6%，与 H0 的 6.62% 一致。专家加载改为
+  CPU→GPU 逐个加载，峰值 7.3 GB，适配共享 GPU。J1 六个 MLP（动作/一致性
+  × S/M + 分歧头）、J2 预测驱动闭环、J3 开销分析代码已就绪；自动链
+  `p9j_j1`、`p9j_j2` 等待 J0 完成后依次执行。监控 `p9j_monitor`、watchdog
+  `p9j_watchdog` 每 30 分钟汇报。

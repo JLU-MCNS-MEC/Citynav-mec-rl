@@ -98,7 +98,9 @@ def main():
     model, cfg = load_model(Path(args.model_dir), args.device)
     norm = json.loads((jd.DATA / "norm_stats.json").read_text())
     if args.tasks_json:
-        tasks = jc.load_train_tasks()
+        tasks = json.loads(Path(args.tasks_json).read_text())
+        for t in tasks:
+            t.setdefault("episode_id", f"train:{t.get('index', -1)}")
         if args.split:
             splits = json.loads((jc.P9J / "configs/splits.json").read_text())
             tasks = [t for t in tasks
@@ -138,6 +140,9 @@ def main():
                     env.step(None)
                     steps.append({"step": int(env.step_idx), "n_feasible": 0})
                     break
+                min_d = float(min(table[i]["latency"]["d_coll_ms"] for i in feas))
+                pre_pos = (float(env.pos[0]), float(env.pos[1]))
+                pre_yaw = float(env.yaw)
                 percept = env.perceive()
                 s129, _ = ev.state129(env, cfg17, 0.5)
                 x = featurize(env, percept, s129, norm, cfg["mode"])
@@ -175,6 +180,7 @@ def main():
                     "episode_id": task["episode_id"], "step": int(env.step_idx) - 1,
                     "n_feasible": len(feas), "ref_node": int(ref_node),
                     "chosen_node": int(chosen), "chosen_type": ch_type,
+                    "min_d_ms": min_d,
                     "d_ref_ms": d_ref, "d_chosen_ms": d_ch,
                     "saved_ms": d_ref - d_ch,
                     "prob": [float(v) for v in prob],
@@ -185,10 +191,25 @@ def main():
                     "error_swap": int(ref_action is not None
                                       and info.get("nav_action") != ref_action),
                     "predictor_ms": pred_ms,
+                    "pre_x": pre_pos[0], "pre_y": pre_pos[1], "pre_yaw": pre_yaw,
+                    "nav_action": int(info.get("nav_action", -1)),
+                    "regret_ms": d_ch - min_d,
                 })
+            import hashlib
+            traj = [f"{s['step']}|{s.get('pre_x',0):.6f}|{s.get('pre_y',0):.6f}|"
+                    f"{s.get('pre_yaw',0):.6f}|{s.get('nav_action',-1)}"
+                    for s in steps]
+            traj_hash = hashlib.sha256(("\n".join(traj) + "\n").encode()).hexdigest()
+            act_hash = hashlib.sha256((",".join(
+                str(s.get("nav_action", -1)) for s in steps)).encode()).hexdigest()
+            regrets = [s["regret_ms"] for s in steps if "regret_ms" in s]
             rec = {
                 "episode_id": task["episode_id"], "map": task["map"],
                 "index": int(task.get("index", -1)),
+                "traj_hash": traj_hash, "action_seq_hash": act_hash,
+                "regret_mean": float(np.mean(regrets)) if regrets else None,
+                "final_pos": [float(env.pos[0]), float(env.pos[1])],
+                "n_steps_logged": len(steps),
                 "success": bool(env.success), "failure": env.failure,
                 "steps": int(env.step_idx),
                 "d_sum_ms": float(env.cumulative_coll_latency_ms),
@@ -207,10 +228,11 @@ def main():
                 "ne_m": float(np.linalg.norm(
                     np.asarray(env.pos) - np.asarray(
                         [task["target_x"], task["target_y"]]))),
-                "n_switch": int(sum(s["chosen_type"] != 2 for s in steps
-                                    if "chosen_type" in s)),
-                "swap_rate": float(np.mean([s["chosen_type"] != 2 for s in steps
-                                            if "chosen_type" in s]))
+                "n_switch": int(sum(s["chosen_node"] != s["ref_node"]
+                                    for s in steps if "chosen_node" in s)),
+                "swap_rate": float(np.mean([s["chosen_node"] != s["ref_node"]
+                                            for s in steps
+                                            if "chosen_node" in s]))
                 if steps else 0.0,
                 "n_error_swap": int(sum(s.get("error_swap", 0) for s in steps)),
                 "n_diagnosed_swaps": int(sum(1 for s in steps
@@ -269,6 +291,9 @@ def write_summary(out, rows, args):
         "net_d_sum_ms": float(np.mean(net)) if net else None,
         "mean_step_latency_ms": float(np.mean(
             [r["mean_step_latency_ms"] for r in rows])) if rows else None,
+        "latency_regret_mean": float(np.mean(
+            [r["regret_mean"] for r in rows
+             if r.get("regret_mean") is not None])) if rows else None,
         "predictor_ms_mean": float(np.mean(
             [r["predictor_ms_total"] / max(r["steps"], 1) for r in rows])) if rows else None,
         "swap_rate": swaps / max(steps, 1),

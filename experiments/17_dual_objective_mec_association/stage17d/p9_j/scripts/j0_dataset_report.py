@@ -94,8 +94,8 @@ def main():
             "disagree_rate": S["disagree"] / max(S["states"], 1),
             "n_action_dist": {str(k): v for k, v in sorted(comb.items())},
             "agreement_with_ts": (S["agree"] / max(S["states"], 1)).tolist(),
-            "action_distribution": (S["actions"] /
-                                    max(S["actions"].sum(), 1)).tolist(),
+            "action_distribution": (S["actions"][:4] /
+                                    max(S["actions"][:4].sum(), 1)).tolist(),
             "n_saving_samples": len(S["saving"]),
             "oracle_saving_mean_ms": float(np.mean(S["saving"])) if S["saving"] else None,
             "oracle_saving_p90_ms": float(np.percentile(S["saving"], 90)) if S["saving"] else None,
@@ -131,9 +131,13 @@ def main():
                   f"- 动作分布（Stop/Forward/TurnLeft/TurnRight）："
                   f"{[round(v,3) for v in x['action_distribution']]}",
                   f"- 五专家不同动作数分布：{x['n_action_dist']}",
-                  f"- Oracle 等价替换节约（参考 TS 节点 vs 同动作最低时延）："
-                  f"均值 {x['oracle_saving_mean_ms']:.1f} ms，p90 "
-                  f"{x['oracle_saving_p90_ms']:.1f} ms（n={x['n_saving_samples']}）", ""]
+                  ]
+            if x.get("oracle_saving_mean_ms") is not None:
+                L.append(f"- Oracle 等价替换节约（参考 TS 节点 vs 同动作最低时延）："
+                         f"均值 {x['oracle_saving_mean_ms']:.1f} ms，p90 "
+                         f"{x['oracle_saving_p90_ms']:.1f} ms"
+                         f"（n={x['n_saving_samples']}）")
+            L.append("")
     (jc.P9J / "reports/P9_J0_DATASET_REPORT.md").write_text("\n".join(L) + "\n")
 
     # ---- plots ----

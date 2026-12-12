@@ -41,7 +41,9 @@ NORM_FIELDS = ("state129", "cur_pool", "target", "hist_vis", "belief",
 
 
 def main():
-    files = sorted(jc.DATASET.glob("shard*/*/*.npz"))
+    import os
+    src = Path(os.environ.get("P9J_DATASET_SRC", str(jc.DATASET)))
+    files = sorted(src.glob("shard*/*/*.npz"))
     splits = {int(k): v for k, v in
               json.loads((jc.P9J / "configs/splits.json").read_text()).items()}
     split_code = {"train": 0, "val": 1, "test": 2}
@@ -55,7 +57,7 @@ def main():
         if m["map"] not in maps:
             maps[m["map"]] = len(maps)
         N += n
-    out = jc.RUNS / "j1_data"
+    out = Path(os.environ.get("P9J_J1_DATA", str(jc.RUNS / "j1_data")))
     out.mkdir(parents=True, exist_ok=True)
     arrs = {}
     for name, (dtype, shape) in FIELDS.items():

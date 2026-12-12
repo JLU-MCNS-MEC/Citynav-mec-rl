@@ -7,7 +7,9 @@ from pathlib import Path
 
 import numpy as np
 
-DATA = Path("/data/citynav_mec/runs/p9_j/j1_data")
+import os
+DATA = Path(os.environ.get("P9J_J1_DATA",
+                           "/data/citynav_mec/runs/p9_j/j1_data"))
 KEYS = ["small", "medium", "ts", "tm", "large"]
 AGREE_KEYS = ["small", "medium", "tm", "large"]
 M_FIELDS = [("state129", "state129"), ("cur_pool", "cur_pool"),

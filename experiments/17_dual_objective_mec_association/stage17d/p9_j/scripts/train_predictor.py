@@ -209,6 +209,13 @@ def main():
     yte = data.labels("test")
     if args.limit_train:
         ytr = {k: v[:args.limit_train] for k, v in ytr.items()}
+    if len(Xva) == 0:            # small-dataset robustness
+        nv = min(1024, len(Xtr))
+        Xva = Xtr[:nv]
+        yva = {k: v[:nv] for k, v in ytr.items()}
+    if len(Xte) == 0:
+        Xte = Xtr[:min(1024, len(Xtr))]
+        yte = {k: v[:len(Xte)] for k, v in ytr.items()}
     meta_te = {
         "d_coll": data.selected("d_coll", "test"),
         "feasible": data.selected("feasible", "test"),
