@@ -640,3 +640,11 @@
   同卡启动，K2 五算法现已全部并行：GPU0 = DQN + TD3、GPU1 = SAC（另
   qiuyh 14.2 GB）、GPU2 = PPO + DDPG。仍保留 GPU0 约 8 GB、GPU2 约 8 GB
   空闲；K2 完成后队列停止并置 `ALL_DONE`，K3 仍等用户检查后再执行。
+- 2026-12-13 13:34：K2 五算法（缓存修复后）全部完成 6000 Episode，
+  `ALL_DONE` 已置。最终训练 SR100：DQN 48%、SAC 45%、PPO 37%、TD3 41%、
+  DDPG 48%，五算法均低于 K1（44%–55%）；E2E_succ 普遍更低但成功率损失
+  更大；mu_sr 升至 0.096–0.318，约束仍未满足。SAC 在约 Episode 1300
+  出现奖励/时延震荡后恢复。结果表 `K1_RESULTS.md`、`K2_RESULTS.md`，
+  阶段报告 `P9_K_TRAINING_REPORT.md`；曲线为 5 张 K1 + 5 张 K2 + 1 张
+  六面板对比（`plots/`），所有指标纵轴统一。K3 未启动。K2 完成，
+  30 分钟例行 cron 已删除。
