@@ -648,3 +648,40 @@
   阶段报告 `P9_K_TRAINING_REPORT.md`；曲线为 5 张 K1 + 5 张 K2 + 1 张
   六面板对比（`plots/`），所有指标纵轴统一。K3 未启动。K2 完成，
   30 分钟例行 cron 已删除。
+- 2026-12-13 13:49：启动 P9-K4/K5。三张 5090 全部空闲（0%）。K2 五个
+  Episode 6000 Checkpoint 逐项校验（policy/target/optimizer/replay 50k/
+  mu/RNG/predictor_sha），SHA256 清单在
+  `/data/citynav_mec/runs/p9_k/k2_ep6000_protected/`；已完整备份到 NAS
+  `/mnt/mcns-nas/zhangty/p9_k/k2_ep6000_20261213/`（7.1GB，逐文件 SHA
+  复核一致）。J1A_M/J1BC_M 可加载且 SHA 与清单/K2 checkpoint 一致（各约
+  1.3M 参数）。教师池 18,521 episode（剩余 17,521 未用于 DRL），新建
+  300 任务独立开发集 `k4_predictor_enhancement/datasets/k4_dev_tasks.json`
+  （与 DRL 1000 任务、Val-Seen 均不重叠）。K4-A 已用 K2 五算法在 300
+  任务上采集闭环状态（GPU0 DQN+SAC、GPU1 PPO+TD3、GPU2 DDPG），数据写入
+  `/data/citynav_mec/runs/p9_k/k4/dataset_k/<algo>/shard0`。
+- 2026-12-13 13:50：用户修正 K5 方案——**取消基于 K2 的续训**。K5 在 K4
+  选出有效预测器后，五算法全部**随机初始化、从 Episode 1 重新训练
+  6000 Episode**；不加载 K2 权重/Replay/Optimizer/Scheduler/mu/SR 窗口，
+  不再做旧预测器续训控制组。K1/K2 作为历史对照（129/159 维，原预测器）。
+  K4 诊断、数据增强、架构改进、适用性预测与闭环验证要求不变。K5 未启动。
+  30 分钟汇报 cron `8334fab1`、watchdog `k45_watchdog` 已建立。
+- 2026-12-13 14:00：用户追加数据隔离约束——DRL 训练产生的现象/结果/数据
+  不得回流到预测器生成、状态空间修改或任何提升 DRL 的措施。K4-A 的 K2
+  状态标记为 `DIAGNOSTIC_ONLY`（目录内有隔离说明），只用于分布偏移诊断
+  报告，不进入任何训练或模型选择；K4-B 取消 Dataset-K 增强组（只保留
+  B0=R、B1=R+教师轨迹）；K4-D 反事实只用固定策略/教师轨迹，不用 K2 轨迹；
+  预测器选择只用独立监督验证集；K5 使用独立训练的预测器。政策文档：
+  `k4_predictor_enhancement/reports/DATA_ISOLATION_POLICY.md`。
+- 2026-12-13 18:30：K4 主体结果完成，**K5 未启动**。K4-A：原预测器在
+  K2 访问状态上明显退化（动作 Macro-F1 PPO 0.209、TD3 0.266、SAC 0.392、
+  DQN/DDPG 0.53；分歧 F1 0.13–0.27）；动作索引修正为 0=Stop、1=Fwd、
+  2=Left、3=Right，Stop-F1 实际约 0.07–0.10。K4-B：R2 96,197 状态，
+  B1 共同 R 测试动作 F1 0.5914 vs B0 0.5789。K4-C：M2 离线最优
+  （动作 0.767、Stop 0.491、一致性 0.687、分歧 F1 0.506/AUROC 0.924）。
+  K4-E 闭环（300 独立任务）：Max-Quality 62.7%、B0 61.7%、B1 60.0%、
+  M2 57.0%；M2 vs B0 McNemar 9/23，p=0.020，SR 显著下降，M2 不通过
+  闭环验证。SR 诊断：无探索 SR（39.0%–47.7%）与训练 SR 基本一致，
+  非探索导致；Replay/N-step/mu/PPO 审计未发现明确代码错误。报告：
+  `k4_predictor_enhancement/reports/K4_A_DISTRIBUTION_SHIFT.md`、
+  `K4_C_ARCH_RESULTS.md`、`K4_E_CLOSED_LOOP_RESULTS.md`、
+  `K4_SR_CONSTRAINT_DIAGNOSIS.md`。
