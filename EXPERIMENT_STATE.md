@@ -685,3 +685,11 @@
   `k4_predictor_enhancement/reports/K4_A_DISTRIBUTION_SHIFT.md`、
   `K4_C_ARCH_RESULTS.md`、`K4_E_CLOSED_LOOP_RESULTS.md`、
   `K4_SR_CONSTRAINT_DIAGNOSIS.md`。
+- 2026-12-14 00:45：K3 五算法完整 Val-Seen（2498）全部完成：DQN 47.00%、
+  SAC 40.39%、PPO 38.59%、TD3 36.63%、DDPG 44.84%，均未满足 SR≥50%；
+  Reward 0.8850–0.9185，SR 加权 E2E 14.70–21.12 s。报告
+  `p9_k/k3_closed_loop/P9_K3_VALSEEN_RESULTS.md`（含 CSV 与四指标图）。
+  K4-D：3,918 状态 / 6,380 反事实分支，20.1% 状态存在专家导致的成败
+  差异；条件化适用性模型 Macro-F1 0.581、最佳专家识别 0.614，但成对
+  排序 0.498（随机），未通过预注册标准 → 负结果，K5-B 不启动。K5-A
+  因 M2 分歧门控无效（SR 57.0% vs B0 61.0%）也不启动。K5 未启动。
