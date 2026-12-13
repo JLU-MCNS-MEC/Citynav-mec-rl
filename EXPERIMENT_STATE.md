@@ -624,3 +624,15 @@
   服务器其他用户预留显存。停在检查点的任务为 DDPG（GPU2，ep200 检查点后
   停止）；GPU2 留出约 20 GB 空闲。队列恢复时自动截断 checkpoint 之后的
   history 行，避免重复；DDPG 在任一槽位释放后按 K1 优先恢复。
+- 2026-12-13 10:10：K1/K2 首轮各 6000 Episode 跑完。**K1 有效**：最后 100
+  Episode SR 44%–55%，最终 mu_sr 0.006–0.282；但最后 1000 Episode 中多数
+  窗口 SR_est<50%，约束在 6000 Episode 内未稳定满足（详见
+  `p9_k/reports/K1_RESULTS.md`）。**K2 首轮无效**：K2Env 的单步 percept
+  缓存在 episode 结束后未清空，新 episode 首步复用了上一 episode 的
+  percept（状态特征与 env.step 同时受影响）。同动作随机策略诊断：K2 SR
+  0.100 vs K1 0.367；修复后在 episode 开始清空缓存，K2 与 K1 逐任务完全
+  一致（0.367/0.367，步数与累计时延相同）。已在 `K2Env.start()` 修复并
+  新增单元测试；旧 K2 结果归档到
+  `/data/citynav_mec/runs/p9_k/k2_INVALID_cache_leak_20261213`（带说明），
+  K2 五算法于 10:10 用修复后代码重新开跑（4 并发上限）。K3 仍等用户检查
+  K1/K2 结果后再执行。

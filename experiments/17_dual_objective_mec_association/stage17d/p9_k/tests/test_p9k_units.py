@@ -88,11 +88,27 @@ def test_mu_controller():
     assert m2.maybe_update(50, True) is None
 
 
+def test_k2env_start_clears_percept_cache():
+    """The one-step percept cache must not leak across episodes."""
+    env = kc.K2Env.__new__(kc.K2Env)
+    env._percept_cache = object()
+    orig = kc.base.EpisodeEnv17.start
+    calls = []
+    kc.base.EpisodeEnv17.start = lambda self, task: calls.append(task)
+    try:
+        env.start("task0")
+    finally:
+        kc.base.EpisodeEnv17.start = orig
+    assert env._percept_cache is None
+    assert calls == ["task0"]
+
+
 def main():
     test_base_reward_identity()
     test_mu_identity_and_replay_resampling()
     test_nstep_succ_once()
     test_mu_controller()
+    test_k2env_start_clears_percept_cache()
     print("P9-K unit tests passed")
 
 

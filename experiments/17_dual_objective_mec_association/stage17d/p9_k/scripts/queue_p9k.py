@@ -180,6 +180,7 @@ def main():
         STATE.write_text(blob)
         # exit when all done
         if all(s["done"] for s in state.values()):
+            (LOGD / "ALL_DONE").touch()
             with open(LOGD / "queue.log", "a") as f:
                 f.write(f"[{time.strftime('%F %T')}] K_ALL_DONE\n")
             print("K_ALL_DONE")

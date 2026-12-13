@@ -109,6 +109,13 @@ class K2Env(base.EpisodeEnv17):
     def clear_cache(self):
         self._percept_cache = None
 
+    def start(self, task):
+        # The cache must never leak across episodes: otherwise the first
+        # decision of a new episode reuses the previous episode's percept
+        # (stale belief/view) for both state features and env.step().
+        self._percept_cache = None
+        super().start(task)
+
     def prepare(self, percept):
         self._percept_cache = percept
 
