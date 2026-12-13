@@ -636,3 +636,7 @@
   `/data/citynav_mec/runs/p9_k/k2_INVALID_cache_leak_20261213`（带说明），
   K2 五算法于 10:10 用修复后代码重新开跑（4 并发上限）。K3 仍等用户检查
   K1/K2 结果后再执行。
+- 2026-12-13 10:14：用户把全局并行上限提高到 **5**。DDPG 在 GPU2 与 PPO
+  同卡启动，K2 五算法现已全部并行：GPU0 = DQN + TD3、GPU1 = SAC（另
+  qiuyh 14.2 GB）、GPU2 = PPO + DDPG。仍保留 GPU0 约 8 GB、GPU2 约 8 GB
+  空闲；K2 完成后队列停止并置 `ALL_DONE`，K3 仍等用户检查后再执行。

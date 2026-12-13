@@ -18,7 +18,7 @@ ALGOS = ("dqn", "sac", "ppo", "td3", "ddpg")
 NEED = {"dqn": 12000, "sac": 12000, "ppo": 12000, "td3": 12000,
         "ddpg": 12000}
 GROUPS = (("k1", "base"), ("k2", "pred"))
-MAX_TOTAL = 4          # leave GPU headroom for the other user
+MAX_TOTAL = 5          # user-approved 2026-12-13; leaves GPU2 headroom
 
 
 def trim_history(out):
