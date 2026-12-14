@@ -1,0 +1,14 @@
+{
+ "episodes": 5000,
+ "schedule": 4000,
+ "seed": 42,
+ "state_mode": "pred",
+ "runs": {
+  "A_dqn": {"group": "A", "algo": "dqn", "a": 0.01, "b": 0.99, "gpu": 0},
+  "A_sac": {"group": "A", "algo": "sac", "a": 0.01, "b": 0.99, "gpu": 0},
+  "B_dqn": {"group": "B", "algo": "dqn", "a": 0.10, "b": 0.90, "gpu": 1},
+  "B_sac": {"group": "B", "algo": "sac", "a": 0.10, "b": 0.90, "gpu": 1},
+  "C_dqn": {"group": "C", "algo": "dqn", "a": 0.20, "b": 0.80, "gpu": 2},
+  "C_sac": {"group": "C", "algo": "sac", "a": 0.20, "b": 0.80, "gpu": 2}
+ }
+}

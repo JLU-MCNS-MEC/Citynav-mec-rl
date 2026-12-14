@@ -703,3 +703,22 @@
   DQN 目录归档后从 Episode 1 重训；未使用 K2 权重/Replay。报告
   `p9_k/k5_fresh_training/reports/P9_K5_RESULTS.md` 与四面板图；
   最终检查点 SHA 清单 `k5_fresh_training/checkpoints_manifest.json`。
+- 2026-12-14 12:53：启动 P9-K6 奖励权重敏感性实验（159 维 K2 状态，无 SR
+  约束）。A/B/C 三组权重 0.01/0.99、0.10/0.90、0.20/0.80，每组 DQN+SAC，
+  共六个 Run，各 5000 Episode，随机初始化，不使用 K2/K5 权重或 Replay。
+  12:51–12:52 完成六 Run ×2 Episode Smoke Test：state_dim=159、奖励记账
+  恒等式 0 误差、mu=0、无 OOM，报告
+  `p9_k/k6_reward_weight_ablation/reports/K6_SMOKE_TEST_REPORT.md`。
+  首次启动发现队列放置 bug（A/B/C 被拆到不同 GPU），三个进程在产生任何
+  checkpoint/history 前停止并清理空目录，修正后 12:53:56 重新启动：
+  A→GPU0、B→GPU1、C→GPU2，每卡 DQN+SAC 两个 Run。监控 tmux
+  `k6_monitor`、watchdog `k6_watchdog`，30 分钟报告 cron 12de04d1。
+- 2026-12-14 15:46：P9-K6 六个 Run 全部完成 5000 Episode（ALL_DONE，进程
+  正常退出，无 OOM/NaN/Inf/重复）。最近 500 Episode：DQN SR A 40.2%、
+  B 44.0%、C 44.0%；SAC SR A 40.0%、B 37.2%、C 39.6%；公用参考 Reward
+  0.770–0.821。最近 100 Episode SR 降至 27%–39%，末段策略震荡明显，三组
+  权重均未达到 SR≥50%，组间差异在 n=500 的噪声范围内。共同区间
+  4501–5000 的公用参考 Reward 0.8955–0.9270，与 K5 相当。结果与推荐见
+  `p9_k/k6_reward_weight_ablation/reports/P9_K6_RESULTS.md`，九面板图
+  `plots/k6_ma100_9panel.png/pdf`，检查点 SHA `K6_CHECKPOINT_MANIFEST.json`。
+  未启动 K7，未覆盖 K1/K2/K5 检查点。
