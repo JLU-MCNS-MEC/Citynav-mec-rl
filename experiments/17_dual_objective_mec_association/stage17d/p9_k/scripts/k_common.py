@@ -41,6 +41,86 @@ PRED_DIR_B = P9J / "j1_predictors/disagreement_detection/J1BC_M"
 EXTRA_UAV_MS = 0.00365          # ~5.4 MFLOPs / 1.5 TFLOPS, incl. feature cost
 P_ENC_W = 15.0                  # UAV compute power proxy (config p_enc_w)
 EXTRA_ENERGY_J = P_ENC_W * EXTRA_UAV_MS / 1000.0
+SUIT_DIR = P9K / "k4_predictor_enhancement/architecture_ablation"
+SUIT_CKPT = Path("/data/citynav_mec/runs/p9_k/k4d/suit_model_cond/best.pt")
+
+
+class SRWeightedReward:
+    """G = a*S + b*(1 - D/(U*SR_est)); no Lagrangian constraint."""
+
+    def __init__(self, success_weight=0.01, delay_weight=0.99,
+                 d_upper_ms=80000.0, window=100):
+        from collections import deque
+        self.a = float(success_weight); self.b = float(delay_weight)
+        self.d_upper = float(d_upper_ms); self.window = int(window)
+        self.hist = deque(maxlen=self.window)
+        self.sr_base = 0.5; self.sr_est = 0.5; self.scale = self.d_upper * 0.5
+        self.d_prev = 0.0
+
+    def begin_episode(self):
+        prior = 20.0
+        self.sr_base = float((sum(self.hist) + 0.5 * prior)
+                             / (len(self.hist) + prior))
+        self.sr_est = float(np.clip(self.sr_base, 0.2, 1.0))
+        self.scale = self.d_upper * self.sr_est
+        self.d_prev = 0.0
+        return self.sr_base
+
+    def end_episode(self, success):
+        self.hist.append(1 if success else 0)
+
+    def F(self, d_ms):
+        return self.b * (1.0 - float(d_ms) / self.scale)
+
+    def step(self, d_new, done, success):
+        d = float(d_new)
+        f = self.b * (1.0 - d / self.scale)
+        fp = self.b * (1.0 - self.d_prev / self.scale)
+        r = f - fp
+        self.d_prev = d
+        term = (self.b + self.a * (1.0 if success else 0.0)) if done else 0.0
+        return r + term, r, self.a * (1.0 if success else 0.0), term
+
+
+class SuitCtx:
+    """M2 action/agreement + K4-D CondNet -> five suitability outputs."""
+
+    def __init__(self, device="cuda"):
+        self.device = device
+        import hashlib
+        sys.path.insert(0, str(P9K / "k4_predictor_enhancement"))
+        from architecture_ablation import k4_models as km
+        sys.path.insert(0, str(P9K / "k4_predictor_enhancement/expert_suitability"))
+        from train_suitability_cond import CondNet
+        self.ma = km.build("action", "M2", 4786, 256, False).to(device)
+        self.ma.load_state_dict(torch.load(SUIT_DIR / "M2_action/best.pt",
+                                           map_location=device,
+                                           weights_only=False)["model"])
+        self.mb = km.build("agreement", "M2", 4786, 256, True).to(device)
+        self.mb.load_state_dict(torch.load(SUIT_DIR / "M2_agree/best.pt",
+                                           map_location=device,
+                                           weights_only=False)["model"])
+        self.ms = CondNet().to(device)
+        self.ms.load_state_dict(torch.load(SUIT_CKPT, map_location=device,
+                                           weights_only=False)["model"])
+        for m in (self.ma, self.mb, self.ms):
+            m.eval()
+            for p in m.parameters():
+                p.requires_grad_(False)
+        self.sha = {}
+        for name, f in (("M2_action", SUIT_DIR / "M2_action/best.pt"),
+                        ("M2_agree", SUIT_DIR / "M2_agree/best.pt"),
+                        ("suit", SUIT_CKPT)):
+            self.sha[name] = hashlib.sha256(Path(f).read_bytes()).hexdigest()
+
+    @torch.no_grad()
+    def predict(self, x):
+        xb = torch.as_tensor(x[None], device=self.device)
+        p = torch.softmax(self.ma(xb), -1).flatten(1)
+        o, d = self.mb(xb)
+        z = torch.cat([p, torch.sigmoid(o), torch.sigmoid(d)[:, None]], 1)
+        return self.ms(torch.cat([xb, z], 1))[0].cpu().numpy().astype(np.float32)
+
 
 
 class PredictorCtx:
@@ -149,7 +229,7 @@ class K2Env(base.EpisodeEnv17):
         return out
 
 
-def build_state(env, cfg, reward, percept, ctx, mode):
+def build_state(env, cfg, reward, percept, ctx, mode, suit=None):
     v, meta = base.build_state17(env, cfg)
     s129 = np.concatenate([v, np.asarray(
         [env.cumulative_coll_latency_ms / 10000.0, reward.sr_base],
@@ -163,7 +243,11 @@ def build_state(env, cfg, reward, percept, ctx, mode):
                             agree.astype(np.float32),
                             np.asarray([dis], np.float32),
                             ctx.quality.astype(np.float32)])
-    return np.concatenate([s129, extra]).astype(np.float32), meta
+    s159 = np.concatenate([s129, extra]).astype(np.float32)
+    if mode == "suit164":
+        q = suit.predict(x)
+        return np.concatenate([s159, q]).astype(np.float32), meta
+    return s159, meta
 
 
 class ReplayK(base.Replay17):
