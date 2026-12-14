@@ -15,6 +15,8 @@ P9K = Path("/home/zhangty/workspaces/Citynav-mec-rl/experiments/"
 TRAINER = P9K / "k6_reward_weight_ablation/scripts/train_p9k6.py"
 PY = "/home/zhangty/envs/citynav-mec/bin/python"
 JOBS = LOGD / "eval_jobs.json"
+RES = LOGD / "sac_reserve.json"
+PREF_GPU = {"D": 0, "E": 1, "F": 2}
 
 
 def sh(cmd):
@@ -73,6 +75,10 @@ def main():
             (LOGD / "SAC_SKIPPED").write_text(sel.get("reason", "no selection"))
             logline("SAC_SKIPPED " + str(sel.get("reason")))
             return 0
+        pref = PREF_GPU.get(gsel, 0)
+        if not RES.exists():
+            RES.write_text(json.dumps({"gpu": pref, "selected": gsel}))
+            logline(f"reserve gpu={pref} for selected SAC {gsel}")
         a, b = sel["weights"][gsel]
         out = OUTROOT / f"{gsel}_sac"
         out.mkdir(parents=True, exist_ok=True)
@@ -83,6 +89,7 @@ def main():
         if (out / "DONE").exists():
             add_sac_eval_jobs(out)
             (LOGD / "SAC_DONE").write_text(gsel)
+            RES.unlink(missing_ok=True)
             logline("SAC_DONE")
             return 0
         tail = ""
@@ -94,12 +101,12 @@ def main():
             (out / "DONE").touch()
             add_sac_eval_jobs(out)
             (LOGD / "SAC_DONE").write_text(gsel)
+            RES.unlink(missing_ok=True)
             logline("SAC_DONE")
             return 0
-        # choose GPU with most free memory
-        order = sorted((0, 1, 2), key=lambda g: -free(g))
-        g = next((x for x in order if free(x) >= 15000), None)
-        if g is None:
+        # reserved GPU only; wait for it to become free
+        g = pref
+        if free(g) < 15000:
             time.sleep(60); continue
         args = [PY, "-I", str(TRAINER), "--algorithm", "sac",
                 "--state-mode", "pred", "--episodes", "5000",

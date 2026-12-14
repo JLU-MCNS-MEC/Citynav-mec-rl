@@ -52,7 +52,7 @@ def eval_progress():
         return "闭环评测：尚未启动。"
     for split in ("dev300", "val_seen"):
         done = 0
-        for f in EVAL_ROOT.glob(f"{split}/*/*.jsonl"):
+        for f in EVAL_ROOT.glob(f"{split}/*/*/*.jsonl"):
             try:
                 n = sum(1 for _ in f.open())
                 done += n
@@ -98,18 +98,28 @@ def main():
                 lines.append(f"{lab}（{w}）：尚未产生 Episode"
                              f"（{'运行' if r in alive else '启动中'}）。")
                 continue
-            prev = st.get(r)
-            delta = (s["ep"] - prev["ep"]) if prev else None
+            samples = (st.get(r) or {}).get("samples", [])
+            if not samples or samples[-1][0] != now:
+                samples.append([now, s["ep"]])
+            samples = [x for x in samples if now - x[0] <= 6 * 3600]
+            delta = None
             rate = None
-            if prev and delta is not None and now > prev.get("t", now) + 1:
-                rate = delta / (now - prev["t"])
-            elif prev and prev.get("rate"):
-                rate = prev["rate"]
+            for t0, e0 in samples[:-1]:
+                if t0 <= now - 1500:
+                    delta = s["ep"] - e0
+                    if now > t0:
+                        rate = delta / (now - t0)
+            # fallback average rate since first sample when no 25-min history yet
+            if rate is None and len(samples) >= 2 and samples[0][0] < now:
+                delta = s["ep"] - samples[0][1]
+                rate = delta / max(now - samples[0][0], 1)
+            if rate is not None and rate < 0:
+                rate = None
             eta = ((5000 - s["ep"]) / rate / 60
                    if rate and rate > 0 and not done else None)
             if eta is not None:
                 etas.append(eta)
-            st[r] = {"ep": s["ep"], "t": now, "rate": rate}
+            st[r] = {"samples": samples}
             dstr = f"，近30分钟新增 {delta}" if delta is not None and delta >= 0 else ""
             state = "已完成" if done else ("运行" if r in alive else "未运行")
             etastr = "已完成" if done else (

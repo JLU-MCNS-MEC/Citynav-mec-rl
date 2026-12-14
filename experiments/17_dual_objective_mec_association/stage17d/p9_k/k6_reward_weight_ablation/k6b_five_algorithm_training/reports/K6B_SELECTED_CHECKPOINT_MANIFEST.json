@@ -1,0 +1,81 @@
+{
+ "protocol": {
+  "split": "dev300",
+  "n_tasks": 300,
+  "sr_context": 0.5,
+  "reward": "K6-B 0.10/0.90 historical-SR denominator",
+  "selection_rule": "max K6-B reward; within 0.005 choose lower SR-weighted E2E, then higher SR"
+ },
+ "selected": {
+  "dqn": {
+   "episode": 4500,
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6/B_dqn/stage_4500.pt",
+   "sha256": "8f424a4bca2a7e4b64e2744f9a613f7e996b784ce55a8cbbcb2884b3e1e4f14a",
+   "metrics": {
+    "k6b_reward": 0.8021899463568287,
+    "fixed_ref_reward": 0.8761885689724952,
+    "sr": 0.48,
+    "e2e_ms": 6383.238313555977,
+    "e2e_success_ms": 4837.680219728063,
+    "sr_weighted_e2e_ms": 13298.413153241618,
+    "regret_mean": 44.31241807391269
+   }
+  },
+  "sac": {
+   "episode": 4500,
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6/B_sac/stage_4500.pt",
+   "sha256": "3afbbf5474665b9a0b36d29f5dca049128a65bd815039dc8650f5d5c3b4a2db5",
+   "metrics": {
+    "k6b_reward": 0.804716238991969,
+    "fixed_ref_reward": 0.883194571035774,
+    "sr": 0.4166666666666667,
+    "e2e_ms": 5197.5196116349025,
+    "e2e_success_ms": 3712.0220935836387,
+    "sr_weighted_e2e_ms": 12474.047067923766,
+    "regret_mean": 18.297981200265216
+   }
+  },
+  "td3": {
+   "episode": 1000,
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6_ext/B_td3/stage_1000.pt",
+   "sha256": "237bfbce24845fef5eb1d3ec88fd0648da321d31996dee96820e54c3f088af8c",
+   "metrics": {
+    "k6b_reward": 0.7933268455637377,
+    "fixed_ref_reward": 0.874681835249174,
+    "sr": 0.43333333333333335,
+    "e2e_ms": 6102.355385258596,
+    "e2e_success_ms": 4512.722680049462,
+    "sr_weighted_e2e_ms": 14082.35858136599,
+    "regret_mean": 41.03219887557047
+   }
+  },
+  "ddpg": {
+   "episode": 4500,
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6_ext/B_ddpg/stage_4500.pt",
+   "sha256": "cff2b241fc9c927ec1bf05135af7e499292b4247b692a9079481a9d981a86684",
+   "metrics": {
+    "k6b_reward": 0.7795062718986162,
+    "fixed_ref_reward": 0.8714484904336686,
+    "sr": 0.4033333333333333,
+    "e2e_ms": 6123.097146636897,
+    "e2e_success_ms": 4023.8053625306566,
+    "sr_weighted_e2e_ms": 15181.232594967514,
+    "regret_mean": 38.346847568287046
+   }
+  },
+  "ppo": {
+   "episode": 4500,
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6_ext/B_ppo/stage_4500.pt",
+   "sha256": "9a8847a1a3ae4c82cdc73d951467174929d8652e8d03dd203074fcc3da9c97c8",
+   "metrics": {
+    "k6b_reward": 0.723044356916229,
+    "fixed_ref_reward": 0.859158291286528,
+    "sr": 0.31666666666666665,
+    "e2e_ms": 6445.188922678983,
+    "e2e_success_ms": 3842.3358342467773,
+    "sr_weighted_e2e_ms": 20353.228176881,
+    "regret_mean": 48.76377967519222
+   }
+  }
+ }
+}

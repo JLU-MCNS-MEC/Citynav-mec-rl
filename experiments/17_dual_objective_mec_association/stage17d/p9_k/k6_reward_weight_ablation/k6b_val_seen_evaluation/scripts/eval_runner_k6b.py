@@ -20,6 +20,7 @@ EVAL = HERE / "k6b_eval.py"
 PY = "/home/zhangty/envs/citynav-mec/bin/python"
 LOGD = Path("/data/citynav_mec/logs/p9_k6ext")
 JOBS = LOGD / "eval_jobs.json"
+LAST = LOGD / "eval_last_launch.json"
 STATE = LOGD / "eval_state.json"
 OUTROOT = Path("/data/citynav_mec/runs/p9_k/k6b_eval")
 NEED_MIB = 14000
@@ -90,7 +91,24 @@ def main():
         except Exception:
             time.sleep(20); continue
         rj = running()
+        try:
+            last_launch = json.loads(LAST.read_text()) if LAST.exists() else {}
+        except Exception:
+            last_launch = {}
+        now_t = time.time()
         free = {g: free_mib(g) for g in (0, 1, 2)}
+        reserve_gpu = None
+        try:
+            sp = LOGD / "selected_weight.json"
+            if sp.exists() and not (LOGD / "SAC_DONE").exists() \
+                    and not (LOGD / "SAC_SKIPPED").exists():
+                sel = json.loads(sp.read_text())
+                if sel.get("selected"):
+                    rp = LOGD / "sac_reserve.json"
+                    if rp.exists():
+                        reserve_gpu = int(json.loads(rp.read_text())["gpu"])
+        except Exception:
+            reserve_gpu = None
         active = {0: 0, 1: 0, 2: 0}
         for key, (pid, g) in rj.items():
             active[g] += 1
@@ -115,9 +133,25 @@ def main():
                     continue
                 if job.get("ckpt") and not Path(job["ckpt"]).exists():
                     continue
+                ck_key = f"{split}|{method}|{sh}"
+                if ck_key in last_launch and now_t - last_launch[ck_key] < 600:
+                    continue
+                logp = LOGD / f"eval_{split}_{method}_s{sh}.log"
+                if logp.exists():
+                    try:
+                        if "out of memory" in "\n".join(
+                                logp.read_text().splitlines()[-200:]).lower():
+                            if last_launch.get(ck_key + "_oom") != logp.stat().st_mtime:
+                                logline(f"OOM_SEEN {ck_key}")
+                                last_launch[ck_key + "_oom"] = logp.stat().st_mtime
+                                LAST.write_text(json.dumps(last_launch, indent=1))
+                    except Exception:
+                        pass
                 # choose GPU with capacity
                 order = sorted((0, 1, 2), key=lambda g: (active[g], -free[g]))
                 for g in order:
+                    if g == reserve_gpu:
+                        continue
                     if active[g] >= MAX_PER_GPU:
                         continue
                     if free[g] - pending[g] < NEED_MIB:
@@ -142,6 +176,8 @@ def main():
                     p = subprocess.Popen(args, stdout=lf, stderr=lf, env=env,
                                          start_new_session=True)
                     active[g] += 1; pending[g] += NEED_MIB
+                    last_launch[ck_key] = time.time()
+                    LAST.write_text(json.dumps(last_launch, indent=1))
                     launched.append((key, g, p.pid))
                     logline(f"start {key} gpu={g} pid={p.pid} free={free[g]}")
                     break

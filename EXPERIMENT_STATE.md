@@ -767,3 +767,20 @@
   三种固定策略 min_latency/max_quality/weighted05）→ 八方法四指标汇总。
   专属 tmux 监控/看门狗/队列/评测/编排/追加 SAC 运行器已启动，cron
   30 分钟汇报已建立。
+- 2026-12-15 07:11：P9-K6 拓展阶段全部完成。六训练均5000（D/E/F-DQN 与
+  K6-B TD3/DDPG/PPO，随机初始化、159维、历史SR加权奖励、无SR约束）。
+  K6-D/E/F last500 SR 51.8%/51.2%/54.0%、E2E 8915/10219/11882 ms、Ref
+  0.852/0.836/0.820；K6-B-DQN 44.0%/7216 ms/0.863。权重筛选未选出满足
+  全部预注册条件的配置（D Dev-300 E2E 8186 ms 略超上限7979 ms；E/F 时延
+  超限），未启动追加 SAC（SAC_SKIPPED）。Dev-300 36 checkpoint ×300 完成
+  （10,800条），五算法选定 DQN ep4500、SAC ep4500、TD3 ep1000、DDPG
+  ep4500、PPO ep4500。Val-Seen 2498 条八方法（5 DRL+min_latency/
+  max_quality/weighted05）完成并校验 2498/2498 唯一：平均 K6-B Reward
+  min_latency 0.7902 最高、weighted05 0.7811、SAC 0.7507（DRL最高）、
+  TD3 0.7314、max_quality 0.7303、DDPG 0.7215、DQN 0.7129、PPO 0.6544；
+  SR max_quality 58.33% 最高、weighted05 57.25%、min_latency 48.24%、
+  DRL最高 DQN 41.39%；平均累积E2E最低 SAC 5929 ms；SR加权E2E最低
+  min_latency 13327 ms。报告位于 p9_k/k6_reward_weight_ablation/
+  {k6_def_extension,k6b_five_algorithm_training,k6b_val_seen_evaluation,
+  selected_sac_validation}/。K6 专属监控/watchdog/队列/评测/cron已停止，
+  未启动 K8；K1–K7 检查点未覆盖。
