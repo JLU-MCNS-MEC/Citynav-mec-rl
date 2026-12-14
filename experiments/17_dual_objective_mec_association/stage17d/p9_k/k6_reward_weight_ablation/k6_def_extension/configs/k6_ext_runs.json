@@ -1,0 +1,15 @@
+{
+ "episodes": 5000,
+ "schedule": 4000,
+ "seed": 42,
+ "state_mode": "pred",
+ "d_upper_ms": 80000.0,
+ "runs": {
+  "D_dqn": {"group": "K6-D", "a": 0.30, "b": 0.70, "algo": "dqn", "gpu": 0},
+  "E_dqn": {"group": "K6-E", "a": 0.40, "b": 0.60, "algo": "dqn", "gpu": 1},
+  "F_dqn": {"group": "K6-F", "a": 0.50, "b": 0.50, "algo": "dqn", "gpu": 2},
+  "B_td3": {"group": "K6-B", "a": 0.10, "b": 0.90, "algo": "td3", "gpu": 0},
+  "B_ddpg": {"group": "K6-B", "a": 0.10, "b": 0.90, "algo": "ddpg", "gpu": 1},
+  "B_ppo": {"group": "K6-B", "a": 0.10, "b": 0.90, "algo": "ppo", "gpu": 2}
+ }
+}

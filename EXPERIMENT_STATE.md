@@ -755,3 +755,15 @@
   报告 `p9_k/k7_reward_mechanism_ablation/reports/P9_K7_RESULTS.md`、
   图 `plots/`，checkpoint SHA `K7_CHECKPOINT_MANIFEST.json`。K7 专属
   监控/watchdog/cron 已停止；K1–K6 检查点未覆盖。
+- 2026-12-14 22:07：启动 P9-K6 拓展阶段。六个新训练随机初始化、159 维、
+  K6 历史 SR 加权奖励、5000 Episode、Seed=42、mu=0、无 SR 约束：
+  K6-D/E/F-DQN（0.30/0.70、0.40/0.60、0.50/0.50）与 K6-B-TD3/DDPG/PPO
+  （0.10/0.90），按 GPU0 D-DQN+TD3、GPU1 E-DQN+DDPG、GPU2 F-DQN+PPO
+  双进程并行（23.9 GB/卡）。奖励单元测试与六组 Smoke 通过；专家/预测器/
+  任务 SHA 与 K6 一致。Dev-300 评测任务列表（D/E/F 4500/5000 + K6-B 五
+  算法 1000–5000 各 checkpoint，共 36 个 checkpoint ×2 片）由动态评测队列
+  在显存允许时自动执行；D/E/F 完成后自动筛选权重并在合格时启动对应 SAC，
+  随后五算法 Dev-300 选 checkpoint → 2498 Val-Seen 双片区评测（五算法 +
+  三种固定策略 min_latency/max_quality/weighted05）→ 八方法四指标汇总。
+  专属 tmux 监控/看门狗/队列/评测/编排/追加 SAC 运行器已启动，cron
+  30 分钟汇报已建立。
