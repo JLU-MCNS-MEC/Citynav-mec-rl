@@ -693,3 +693,13 @@
   差异；条件化适用性模型 Macro-F1 0.581、最佳专家识别 0.614，但成对
   排序 0.498（随机），未通过预注册标准 → 负结果，K5-B 不启动。K5-A
   因 M2 分歧门控无效（SR 57.0% vs B0 61.0%）也不启动。K5 未启动。
+- 2026-12-14 08:21：用户要求启动新一轮 K5（与前述 K5-A/B 不同）：164 维
+  状态（K2 159 + 5 适用性）、奖励 `0.01S+0.99(1−D/(80000·SR_est))`、
+  无 SR≥50% 约束、mu=0，五算法随机初始化 6000 Episode。08:21 启动，
+  11:43 全部完成（DQN/SAC/PPO/TD3/DDPG 各 6000，history 唯一无重复）。
+  最终最近 100 Episode：SR 39%–45%（SAC 45% 最高），Reward 0.9095–0.9284，
+  累积 E2E 5292–6843 ms，SR 加权 E2E 12789–16292 ms。SR 仍全部低于 50%。
+  期间修复队列进程识别 bug（train_p9k5.py）与 DQN 重复启动问题，损坏的
+  DQN 目录归档后从 Episode 1 重训；未使用 K2 权重/Replay。报告
+  `p9_k/k5_fresh_training/reports/P9_K5_RESULTS.md` 与四面板图；
+  最终检查点 SHA 清单 `k5_fresh_training/checkpoints_manifest.json`。
