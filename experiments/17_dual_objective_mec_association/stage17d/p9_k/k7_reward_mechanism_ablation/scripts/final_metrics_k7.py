@@ -54,7 +54,7 @@ def main():
     out = []
     for algo in ALGOS:
         for n, label in WINDOWS:
-            m = metrics(rows(ROOT / "k6" / algo / "history.jsonl"), n)
+            m = metrics(rows(ROOT / "k6" / f"B_{algo}" / "history.jsonl"), n)
             if m:
                 out.append({"experiment": "K6-B", "algo": algo.upper(),
                             "state": 159, "mechanism": K6B["mechanism"],

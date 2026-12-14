@@ -744,3 +744,14 @@
   0.29–0.36。报告 `p9_k/k6_reward_weight_ablation/diagnostics/reports/`，
   提交 f2dba9fa4。K7 诊断释放显存后，17:15–17:19 队列补齐 A/B/C 的 SAC，
   六个训练进程并行（2/GPU，23.9 GB/卡）。
+- 2026-12-14 21:09：P9-K7 全部完成（六 Run 各 5000 Episode，20:27
+  ALL_DONE；Dev-300 冻结评测 12 checkpoint ×300 任务完成；按用户指示
+  **未开展 Val-Seen**）。训练最后 500 局 SR：K7-A DQN/SAC 48.6%/39.2%，
+  K7-B 56.4%/50.2%，K7-C 57.2%/50.0%（K6-B 44.0%/37.2%）；代价是
+  B/C 的 E2E 与 Regret 明显升高（训练 E2E +3.8~5.2 s）。Dev-300 ep5000
+  冻结 SR：A 46.3%/43.7%、B 53.0%/47.3%、C 55.0%/47.7%（K6-B 40.0%/
+  37.7%），K7-B/C 的 DQN step_cap 7.3%/9.3%、失败/成功步数均更长，非快速
+  失败。建议固定 K7-B 做多 Seed 复现后再扩展五算法；不自动启动 K8。
+  报告 `p9_k/k7_reward_mechanism_ablation/reports/P9_K7_RESULTS.md`、
+  图 `plots/`，checkpoint SHA `K7_CHECKPOINT_MANIFEST.json`。K7 专属
+  监控/watchdog/cron 已停止；K1–K6 检查点未覆盖。

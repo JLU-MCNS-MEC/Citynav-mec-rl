@@ -20,8 +20,7 @@ import numpy as np
 import torch
 
 HERE = Path(__file__).resolve().parent
-K7 = HERE.parents[1]
-P9K = K7.parent
+P9K = HERE.parents[1]
 for p in [P9K / "scripts", HERE]:
     sys.path.insert(0, str(p))
 

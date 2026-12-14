@@ -13,3 +13,9 @@
   checkpoint，预计 30–50 分钟后全部完成。
 - 16:24：从 A_dqn ep100 checkpoint 在 CPU 上完成断点恢复验证：只续写
   Episode 101，Replay/更新计数/RNG 正常，奖励恒等式通过；未改动正式目录。
+- 20:27：六个 K7 训练全部完成 5000 Episode（ALL_DONE，无重复/NaN/OOM）。
+- 20:50–21:09：6 个 Run × ep4500/5000 × Dev-300 冻结评测完成（12 个
+  checkpoint 各 300 条）。按用户指示未开展 Val-Seen。结果见
+  `K7_DEV300_EVAL.md`、`K7_CLOSED_LOOP_EVALUATION.md` 与 `P9_K7_RESULTS.md`。
+- 21:10：最终指标、趋势、九面板、K6-B/K7 十二面板、对比图、checkpoint
+  SHA 清单全部生成；监控与定时任务停止；未启动 K8。

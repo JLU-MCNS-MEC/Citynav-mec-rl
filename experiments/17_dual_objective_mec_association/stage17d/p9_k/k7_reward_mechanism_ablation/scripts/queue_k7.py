@@ -77,7 +77,7 @@ def main():
         for key, s in state.items():
             if s["pid"] and s["pid"] not in rj and not s["done"]:
                 s["pid"] = None
-                log = LOGD / f"k6_{key}.log"
+                log = LOGD / f"k7_{key}.log"
                 tail = ""
                 try:
                     tail = "\n".join(log.read_text().splitlines()[-80:])
@@ -112,7 +112,7 @@ def main():
                     continue
                 out = RUNS / key
                 out.mkdir(parents=True, exist_ok=True)
-                log = LOGD / f"k6_{key}.log"
+                log = LOGD / f"k7_{key}.log"
                 args = [os.environ.get("PYTHON", "/home/zhangty/envs/citynav-mec/bin/python"),
                         "-I", str(P9K / "k7_reward_mechanism_ablation/scripts/train_p9k7.py"),
                         "--algorithm", s["algo"], "--state-mode", "pred",
