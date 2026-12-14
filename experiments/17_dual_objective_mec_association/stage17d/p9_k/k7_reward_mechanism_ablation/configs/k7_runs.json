@@ -1,0 +1,59 @@
+{
+ "episodes": 5000,
+ "schedule": 4000,
+ "seed": 42,
+ "state_mode": "pred",
+ "reward_a": 0.1,
+ "reward_b": 0.9,
+ "d_upper_ms": 80000.0,
+ "runs": {
+  "A_dqn": {
+   "mechanism": "A",
+   "algo": "dqn",
+   "a": 0.1,
+   "b": 0.9,
+   "gpu": 0,
+   "group": "A"
+  },
+  "A_sac": {
+   "mechanism": "A",
+   "algo": "sac",
+   "a": 0.1,
+   "b": 0.9,
+   "gpu": 0,
+   "group": "A"
+  },
+  "B_dqn": {
+   "mechanism": "B",
+   "algo": "dqn",
+   "a": 0.1,
+   "b": 0.9,
+   "gpu": 1,
+   "group": "B"
+  },
+  "B_sac": {
+   "mechanism": "B",
+   "algo": "sac",
+   "a": 0.1,
+   "b": 0.9,
+   "gpu": 1,
+   "group": "B"
+  },
+  "C_dqn": {
+   "mechanism": "C",
+   "algo": "dqn",
+   "a": 0.1,
+   "b": 0.9,
+   "gpu": 2,
+   "group": "C"
+  },
+  "C_sac": {
+   "mechanism": "C",
+   "algo": "sac",
+   "a": 0.1,
+   "b": 0.9,
+   "gpu": 2,
+   "group": "C"
+  }
+ }
+}

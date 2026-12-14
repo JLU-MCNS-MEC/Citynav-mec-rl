@@ -722,3 +722,15 @@
   `p9_k/k6_reward_weight_ablation/reports/P9_K6_RESULTS.md`，九面板图
   `plots/k6_ma100_9panel.png/pdf`，检查点 SHA `K6_CHECKPOINT_MANIFEST.json`。
   未启动 K7，未覆盖 K1/K2/K5 检查点。
+- 2026-12-14 16:00：启动 P9-K7（三奖励机制）与 K6 checkpoint 补充诊断。
+  Dev-300 新构建：排除 train1000、Val-Seen、K4-A dev300、K4-B train500，
+  22 张地图、距离四分位 76/76/76/72，manifest SHA
+  `a1477d25…c1e239`。K6 诊断覆盖 A/B × DQN/SAC ×
+  ep1000/2000/3000/4000/4500/5000，冻结策略、同 300 任务、Seed=42。
+- 2026-12-14 16:12：K7-A/B/C 三个奖励类与单元测试完成；六组 2-Episode
+  Smoke 通过（159 维、奖励恒等式零误差、C 失败奖励为 0）。K6-B 保持为
+  历史 SR 加权对照，不重训。
+- 2026-12-14 16:19：K7 正式训练启动；每卡先一个 DQN（K6 诊断占显存），
+  诊断结束后队列自动补齐 A/B/C 的 SAC；全部随机初始化、5000 Episode、
+  mu=0、无 SR 约束。代码 `p9_k/k7_reward_mechanism_ablation/`，报告同步
+  写入其中；K7 结束前不启动 K8。
