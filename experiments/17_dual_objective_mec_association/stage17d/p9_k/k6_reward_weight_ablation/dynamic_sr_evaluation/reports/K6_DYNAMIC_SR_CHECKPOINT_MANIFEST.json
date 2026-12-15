@@ -1,0 +1,698 @@
+{
+ "protocol": "k6_dynamic_sr_v1",
+ "generated_at": "2026-12-16 06:37",
+ "branch": "exp/citynav-mec-fixed50m-topdown",
+ "manifests": {
+  "val_manifest": {
+   "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/06_closed_loop_success_rate/results/seed42/manifest.json",
+   "sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446"
+  },
+  "dev300_manifest": {
+   "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k6_reward_weight_ablation/diagnostics/configs/dev300_manifest.json",
+   "sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239"
+  },
+  "deploy_official": {
+   "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json",
+   "sha256": "19441011d609b4f2f4bca3f245fbc0ed280e36c80a3b3a13fe72c5fb95008ff2"
+  },
+  "deploy_all_tasks": {
+   "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10_all_tasks.json",
+   "sha256": "6f4593beff1c1b56c6f7480e10e6dcbe0a774c9094d588b4e4c99c2860525c42"
+  }
+ },
+ "selected_k6b": {
+  "dqn": {
+   "episode": 4500,
+   "method": "k6b_dqn_ep4500",
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6/B_dqn/stage_4500.pt",
+   "checkpoint_sha256": "8f424a4bca2a7e4b64e2744f9a613f7e996b784ce55a8cbbcb2884b3e1e4f14a",
+   "metrics": {
+    "average_reward": 0.7926728064613928,
+    "k6b_reward": 0.7926728064613928,
+    "k6d_reward": 0.7172640346551572,
+    "reference_b": 0.7926728064613928,
+    "reference_d": 0.7172640346551572,
+    "fixed_ref_reward": 0.8731859111394051,
+    "sr": 0.4533333333333333,
+    "e2e_ms": 6413.104195015832,
+    "e2e_success_ms": 4932.605739328907,
+    "sr_weighted_e2e_ms": 14146.553371358454,
+    "regret_mean": 44.581790584973234,
+    "steps_mean": 48.47,
+    "max_online_offline_diff": 6.661338147750939e-16
+   },
+   "close_candidates_within_0.005": [
+    4500
+   ]
+  },
+  "sac": {
+   "episode": 4500,
+   "method": "k6b_sac_ep4500",
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6/B_sac/stage_4500.pt",
+   "checkpoint_sha256": "3afbbf5474665b9a0b36d29f5dca049128a65bd815039dc8650f5d5c3b4a2db5",
+   "metrics": {
+    "average_reward": 0.8022312054512578,
+    "k6b_reward": 0.8022312054512578,
+    "k6d_reward": 0.7106242709065339,
+    "reference_b": 0.8022312054512578,
+    "reference_d": 0.7106242709065339,
+    "fixed_ref_reward": 0.8815443702222044,
+    "sr": 0.39,
+    "e2e_ms": 5107.167091359596,
+    "e2e_success_ms": 3381.8564462376194,
+    "sr_weighted_e2e_ms": 13095.300234255375,
+    "regret_mean": 20.331065366171234,
+    "steps_mean": 46.406666666666666,
+    "max_online_offline_diff": 5.551115123125783e-17
+   },
+   "close_candidates_within_0.005": [
+    4500
+   ]
+  },
+  "td3": {
+   "episode": 5000,
+   "method": "k6b_td3_ep5000",
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6_ext/B_td3/stage_5000.pt",
+   "checkpoint_sha256": "6ebf32bd2ddc0edf08074d9677d90fc09484391510e4a50ae66e0ab8a8eb54c4",
+   "metrics": {
+    "average_reward": 0.790061276563353,
+    "k6b_reward": 0.790061276563353,
+    "k6d_reward": 0.7063439558455707,
+    "reference_b": 0.790061276563353,
+    "reference_d": 0.7063439558455707,
+    "fixed_ref_reward": 0.8754814850579692,
+    "sr": 0.41333333333333333,
+    "e2e_ms": 5853.497624476809,
+    "e2e_success_ms": 4219.803841540643,
+    "sr_weighted_e2e_ms": 14161.68780115357,
+    "regret_mean": 36.563888703511125,
+    "steps_mean": 46.87,
+    "max_online_offline_diff": 5.551115123125783e-17
+   },
+   "close_candidates_within_0.005": [
+    5000
+   ]
+  },
+  "ddpg": {
+   "episode": 4500,
+   "method": "k6b_ddpg_ep4500",
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6_ext/B_ddpg/stage_4500.pt",
+   "checkpoint_sha256": "cff2b241fc9c927ec1bf05135af7e499292b4247b692a9079481a9d981a86684",
+   "metrics": {
+    "average_reward": 0.7790417575521106,
+    "k6b_reward": 0.7790417575521106,
+    "k6d_reward": 0.6985139595775675,
+    "reference_b": 0.7790417575521106,
+    "reference_d": 0.6985139595775675,
+    "fixed_ref_reward": 0.8720564038069826,
+    "sr": 0.4166666666666667,
+    "e2e_ms": 6187.578920860811,
+    "e2e_success_ms": 3971.940126030985,
+    "sr_weighted_e2e_ms": 14850.189410065947,
+    "regret_mean": 39.21866497455445,
+    "steps_mean": 48.306666666666665,
+    "max_online_offline_diff": 5.551115123125783e-17
+   },
+   "close_candidates_within_0.005": [
+    4500,
+    5000
+   ]
+  },
+  "ppo": {
+   "episode": 4000,
+   "method": "k6b_ppo_ep4000",
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6_ext/B_ppo/stage_4000.pt",
+   "checkpoint_sha256": "54eee835ce1b24f3f310fe5cba29591f889791fa009e17fdbff750eb7ef9878b",
+   "metrics": {
+    "average_reward": 0.7180925558778117,
+    "k6b_reward": 0.7180925558778117,
+    "k6d_reward": 0.6288868027197795,
+    "reference_b": 0.7180925558778117,
+    "reference_d": 0.6288868027197795,
+    "fixed_ref_reward": 0.8576118029560779,
+    "sr": 0.31666666666666665,
+    "e2e_ms": 6582.654552052336,
+    "e2e_success_ms": 3950.602276260665,
+    "sr_weighted_e2e_ms": 20787.3301643758,
+    "regret_mean": 52.120432638990536,
+    "steps_mean": 46.12,
+    "max_online_offline_diff": 1.6653345369377348e-16
+   },
+   "close_candidates_within_0.005": [
+    4000,
+    3000,
+    4500,
+    5000
+   ]
+  }
+ },
+ "selected_k6d": {
+  "dqn": {
+   "episode": 4000,
+   "method": "k6d_dqn_ep4000",
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6_ext/D_dqn/stage_4000.pt",
+   "checkpoint_sha256": "f38594f6ff94d2c1cea6871b2efbadd7d59837670c7b2ba4420b187a6fcb493e",
+   "metrics": {
+    "average_reward": 0.7308183654733014,
+    "k6b_reward": 0.7786712317990064,
+    "k6d_reward": 0.7308183654733013,
+    "reference_b": 0.7786712317990064,
+    "reference_d": 0.7308183654733013,
+    "fixed_ref_reward": 0.8555330048148194,
+    "sr": 0.5633333333333334,
+    "e2e_ms": 8960.029201645671,
+    "e2e_success_ms": 6398.540835439104,
+    "sr_weighted_e2e_ms": 15905.377281027819,
+    "regret_mean": 57.850426813032634,
+    "steps_mean": 59.60333333333333,
+    "max_online_offline_diff": 2.220446049250313e-16
+   },
+   "close_candidates_within_0.005": [
+    4000
+   ]
+  },
+  "sac": {
+   "episode": 2000,
+   "method": "k6d_sac_ep2000",
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6d_ext/D_sac/stage_2000.pt",
+   "checkpoint_sha256": "8bdf4019ac721f31d876423933b16848b0403bf6db737452d25078903e4124b9",
+   "metrics": {
+    "average_reward": 0.7330154263662756,
+    "k6b_reward": 0.8014960243756877,
+    "k6d_reward": 0.7330154263662756,
+    "reference_b": 0.8014960243756877,
+    "reference_d": 0.7330154263662756,
+    "fixed_ref_reward": 0.8764445464869006,
+    "sr": 0.49333333333333335,
+    "e2e_ms": 6479.0032752384695,
+    "e2e_success_ms": 4527.632258562329,
+    "sr_weighted_e2e_ms": 13133.114747105006,
+    "regret_mean": 30.49670658031633,
+    "steps_mean": 53.13,
+    "max_online_offline_diff": 1.1102230246251565e-16
+   },
+   "close_candidates_within_0.005": [
+    2000
+   ]
+  },
+  "td3": {
+   "episode": 5000,
+   "method": "k6d_td3_ep5000",
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6d_ext/D_td3/stage_5000.pt",
+   "checkpoint_sha256": "1207620a48cf7ae63eced514616b55a8a5409365d01a38587d50df765682f8d3",
+   "metrics": {
+    "average_reward": 0.6909556773648956,
+    "k6b_reward": 0.7807525375643898,
+    "k6d_reward": 0.6909556773648956,
+    "reference_b": 0.7807525375643898,
+    "reference_d": 0.6909556773648956,
+    "fixed_ref_reward": 0.8741094762305708,
+    "sr": 0.37666666666666665,
+    "e2e_ms": 5649.528038764084,
+    "e2e_success_ms": 3980.036365275395,
+    "sr_weighted_e2e_ms": 14998.747005568366,
+    "regret_mean": 39.56128073888724,
+    "steps_mean": 44.54,
+    "max_online_offline_diff": 1.1102230246251565e-16
+   },
+   "close_candidates_within_0.005": [
+    5000,
+    4500
+   ]
+  },
+  "ddpg": {
+   "episode": 1000,
+   "method": "k6d_ddpg_ep1000",
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ddpg/stage_1000.pt",
+   "checkpoint_sha256": "6b5126b49b875eaf30c0b8be4bd19e73554b17d688ff82838fbdca920088cdc6",
+   "metrics": {
+    "average_reward": 0.720429553540549,
+    "k6b_reward": 0.7929332355045156,
+    "k6d_reward": 0.7204295535405489,
+    "reference_b": 0.7929332355045156,
+    "reference_d": 0.7204295535405489,
+    "fixed_ref_reward": 0.8745592888644245,
+    "sr": 0.4666666666666667,
+    "e2e_ms": 6409.544693532646,
+    "e2e_success_ms": 4689.536895316024,
+    "sr_weighted_e2e_ms": 13734.738628998528,
+    "regret_mean": 35.43650479708165,
+    "steps_mean": 51.95,
+    "max_online_offline_diff": 1.3877787807814457e-16
+   },
+   "close_candidates_within_0.005": [
+    1000,
+    5000,
+    4500
+   ]
+  },
+  "ppo": {
+   "episode": 5000,
+   "method": "k6d_ppo_ep5000",
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ppo/stage_5000.pt",
+   "checkpoint_sha256": "d8f6b5460c6022498541b431e30cac0c7496d201adc2d0c50db537d696656ca0",
+   "metrics": {
+    "average_reward": 0.6938689810805274,
+    "k6b_reward": 0.7483077375797257,
+    "k6d_reward": 0.6938689810805274,
+    "reference_b": 0.7483077375797257,
+    "reference_d": 0.6938689810805274,
+    "fixed_ref_reward": 0.847256984442384,
+    "sr": 0.5033333333333333,
+    "e2e_ms": 9162.342123639952,
+    "e2e_success_ms": 6286.078468002331,
+    "sr_weighted_e2e_ms": 18203.32872246348,
+    "regret_mean": 75.4020817294377,
+    "steps_mean": 55.75666666666667,
+    "max_online_offline_diff": 3.95516952522712e-16
+   },
+   "close_candidates_within_0.005": [
+    5000
+   ]
+  }
+ },
+ "k6d_training_stage_checkpoints": {
+  "dqn": {
+   "500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/D_dqn/stage_500.pt",
+    "sha256": "c4eabf60b31931ad747c90e4c21d0bfd03ee3ce4692a57dcb5283f97017e8504"
+   },
+   "1000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/D_dqn/stage_1000.pt",
+    "sha256": "4f9bec4786de53c7c68f151342209e945e5b9c98d0832f06ea16d7ff6afe6e62"
+   },
+   "1500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/D_dqn/stage_1500.pt",
+    "sha256": "1789587f0d0f45cfae0c850bba5adf7ce8ed33c4f6de14abb7d34901c10eb663"
+   },
+   "2000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/D_dqn/stage_2000.pt",
+    "sha256": "9a6b798d924bff199412768e9de7b8022a29b9cba71c83ecbea5f351973d2232"
+   },
+   "2500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/D_dqn/stage_2500.pt",
+    "sha256": "0fd9a6971402641095f0391c7e74968f53479c18218bbf166ff6334a2c5a0b68"
+   },
+   "3000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/D_dqn/stage_3000.pt",
+    "sha256": "6d830883d7f51ad3e1b5977fb1662f331b54fced5e2ae679305ba76f9ddcc136"
+   },
+   "3500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/D_dqn/stage_3500.pt",
+    "sha256": "bd067edf5d252fd297d3375ee16b6b3e937a8a6672f56e696db083710f389216"
+   },
+   "4000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/D_dqn/stage_4000.pt",
+    "sha256": "f38594f6ff94d2c1cea6871b2efbadd7d59837670c7b2ba4420b187a6fcb493e"
+   },
+   "4500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/D_dqn/stage_4500.pt",
+    "sha256": "c650b77fb6697472ed6fc1ea3e703edf0c11e415de5fb461e8d445a4272a9ff7"
+   },
+   "5000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/D_dqn/stage_5000.pt",
+    "sha256": "e7504c67d8ae7ee15ee3ce92fdbf5eb81f8c641cb026ce1432adfbba0cc0f86d"
+   }
+  },
+  "sac": {
+   "500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_sac/stage_500.pt",
+    "sha256": "c817338d663969157c178c4de46882bf669a35ac3953f76f4aa84a9a353ef132"
+   },
+   "1000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_sac/stage_1000.pt",
+    "sha256": "20baa07075f2a70483a9c709cf295943be7a12a60afb793deed9c5ccb377c911"
+   },
+   "1500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_sac/stage_1500.pt",
+    "sha256": "5a2c3ed6b1248f208df91b2588dfc6f1854476edaecbcd19d2c3a3e7eb0317eb"
+   },
+   "2000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_sac/stage_2000.pt",
+    "sha256": "8bdf4019ac721f31d876423933b16848b0403bf6db737452d25078903e4124b9"
+   },
+   "2500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_sac/stage_2500.pt",
+    "sha256": "3862de5ffd8bbf9f286da3b955c4a6c2894792fb5568514bba4100aa9564f1ea"
+   },
+   "3000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_sac/stage_3000.pt",
+    "sha256": "5e5c95c625e608c6e97907a0c61fd833eb82e6ca46621f3a7f1bd985d20fa26a"
+   },
+   "3500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_sac/stage_3500.pt",
+    "sha256": "967f3a4bfd34e4770cfe0b7fed8b70d5320cae0dd3fcc5aee447dd510c6b6573"
+   },
+   "4000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_sac/stage_4000.pt",
+    "sha256": "9c1703d18334cefc23f82831f3685d2d89a88c890e9939d35374d1620b6309d1"
+   },
+   "4500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_sac/stage_4500.pt",
+    "sha256": "9be2e9b456c6895496cefdba735ee4e688fd38ec5d2a3402bd25d4f8e571f083"
+   },
+   "5000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_sac/stage_5000.pt",
+    "sha256": "a1234f0405ee4d1f9e23530568c8d24c5838e80ba589ba8e13300eab84e37623"
+   }
+  },
+  "td3": {
+   "500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_td3/stage_500.pt",
+    "sha256": "d7ebf81a2ccc476af0b207f18d2a35be40cb8803713d72933c3546bf952b7cd1"
+   },
+   "1000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_td3/stage_1000.pt",
+    "sha256": "fff475728dfdd4aa213f96f7bf180c66bd536ae299f76f9bccc875e6b584d38e"
+   },
+   "1500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_td3/stage_1500.pt",
+    "sha256": "74aad4486cb3dd13bf3bef99aa02afdcb9185faa4931a869e2773e89e22ff751"
+   },
+   "2000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_td3/stage_2000.pt",
+    "sha256": "168dbd1eb431814d1105b6c7327c34ba5e258d25befe3c59e226e8f2491afe22"
+   },
+   "2500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_td3/stage_2500.pt",
+    "sha256": "2e6e3c57eb1c1c9759005e18c66cd53d412393f2d0d7cb29473e26b6bff474ec"
+   },
+   "3000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_td3/stage_3000.pt",
+    "sha256": "6f27b96562af8ec4b71370d843e8edf4c136591273a18df4fe526a59efa1fcc9"
+   },
+   "3500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_td3/stage_3500.pt",
+    "sha256": "13ac4e6093a21b28892a6c326b93f6f106962c28eca36440c79ce5c35a916c4b"
+   },
+   "4000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_td3/stage_4000.pt",
+    "sha256": "d8a8bc2980e114a77d7c210cc765d223e88c01f3c52441388e0b3557656779c0"
+   },
+   "4500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_td3/stage_4500.pt",
+    "sha256": "8c5f732086e061d21cbc5257e2924bc4936c6d063f44efbbf1184c120f4b4990"
+   },
+   "5000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_td3/stage_5000.pt",
+    "sha256": "1207620a48cf7ae63eced514616b55a8a5409365d01a38587d50df765682f8d3"
+   }
+  },
+  "ddpg": {
+   "500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ddpg/stage_500.pt",
+    "sha256": "56226f91967a37c6f0b39441b5bd9d5e231d0bb5a45e4591e584677ae57327ee"
+   },
+   "1000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ddpg/stage_1000.pt",
+    "sha256": "6b5126b49b875eaf30c0b8be4bd19e73554b17d688ff82838fbdca920088cdc6"
+   },
+   "1500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ddpg/stage_1500.pt",
+    "sha256": "c93b1672a70bcfbbf838dd04e138cfc8076a6104f27bbb112c2436547b6f322e"
+   },
+   "2000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ddpg/stage_2000.pt",
+    "sha256": "b11663c32fe3206e10dc071a3dbb71adadff0da028caadfe7d36b7e48912e86f"
+   },
+   "2500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ddpg/stage_2500.pt",
+    "sha256": "3871d9e68fcb2420212581f20f8e50f129c19157d3d328b7ca386461b2321a2c"
+   },
+   "3000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ddpg/stage_3000.pt",
+    "sha256": "e4735e29c6e2cbab3916414020f003bc98b8644dfdc4332775e66fde25133531"
+   },
+   "3500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ddpg/stage_3500.pt",
+    "sha256": "e43cb68c4bdd8509089af434f0972f18ff5e5d94f57dbe0fcc4b5cb7c3f50c46"
+   },
+   "4000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ddpg/stage_4000.pt",
+    "sha256": "91b10d98e5f0f418474d92bd4766adefcecd43056d70d5b68328a04978f5d05c"
+   },
+   "4500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ddpg/stage_4500.pt",
+    "sha256": "7fbeb0fd7067c9c33efcf642b4a159a89e0256d57d0a249fd8548433c05db067"
+   },
+   "5000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ddpg/stage_5000.pt",
+    "sha256": "62b6a3ace69db0aed9c08fb74339a56b3b883da8db844ca02bb4ff66d265a8ad"
+   }
+  },
+  "ppo": {
+   "500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ppo/stage_500.pt",
+    "sha256": "842c4e0c516a5751da39ee96fe93a86c37a706e2d34ad1ac8fb939ca4af13a36"
+   },
+   "1000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ppo/stage_1000.pt",
+    "sha256": "01ef4c2cd6b389e88da13f02bfcaad640020af3a4b87e4e4c5debd4d1f0fa064"
+   },
+   "1500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ppo/stage_1500.pt",
+    "sha256": "d68fc9a37a5b51b441e721607584200ea62d03691a210b8a2e18d897da74437b"
+   },
+   "2000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ppo/stage_2000.pt",
+    "sha256": "c1d01bd9dbc943838cc1a556aa6deab24391892afb7b6d1637f332cd628c062e"
+   },
+   "2500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ppo/stage_2500.pt",
+    "sha256": "93a1b8fa839f786c68db0ceeec4eef05867b60e663fd64372eecc2f8a4be6209"
+   },
+   "3000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ppo/stage_3000.pt",
+    "sha256": "97af99c77e4bfabaa08cc9269f94cd801d0f705a16b8a36049bae4ca15345d35"
+   },
+   "3500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ppo/stage_3500.pt",
+    "sha256": "e0f77b55646be6d7d1ec5a87582d4f4360fa82c064b8b1d9bb98e76e436161ba"
+   },
+   "4000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ppo/stage_4000.pt",
+    "sha256": "da3776e18d9098577186522e35b01ed830ac600871944d8cecfd22aa95ef8ec7"
+   },
+   "4500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ppo/stage_4500.pt",
+    "sha256": "8c6414881e71bcc3f2d7c6071496127609dde4bef70d38164aacc35a702be53b"
+   },
+   "5000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6d_ext/D_ppo/stage_5000.pt",
+    "sha256": "d8f6b5460c6022498541b431e30cac0c7496d201adc2d0c50db537d696656ca0"
+   }
+  }
+ },
+ "k6b_training_stage_checkpoints": {
+  "dqn": {
+   "500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_dqn/stage_500.pt",
+    "sha256": "e54e4ebdae46e454dd305d8ea88891e419f0971ebdd5829e651f5f73fbe638a5"
+   },
+   "1000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_dqn/stage_1000.pt",
+    "sha256": "270722331d04dac5b5f8e8d81021741ac88529e87555eb5e77ca7c75c834ac0a"
+   },
+   "1500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_dqn/stage_1500.pt",
+    "sha256": "9c1cb3f76690d32b21bf86fd65f819c49519dacc636eefd96b9088aa092b7aed"
+   },
+   "2000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_dqn/stage_2000.pt",
+    "sha256": "2e192b9c9319ca392719673fc5ffd9509862234a9f7430b6d497f9db5fb3e89a"
+   },
+   "2500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_dqn/stage_2500.pt",
+    "sha256": "3cd93b67b76924ec4ca08062ee5ba9d47ed1a9771ce6df07bc70e79e25bdd143"
+   },
+   "3000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_dqn/stage_3000.pt",
+    "sha256": "68f57cb6e9d59875278436f2ef698f2be1beb711fe498c2d3067fc2f8d555fad"
+   },
+   "3500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_dqn/stage_3500.pt",
+    "sha256": "bc5b029f0ef498672f85a4fdaaf2d89011fe3a8bd86fb953358fa2d48c904b0b"
+   },
+   "4000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_dqn/stage_4000.pt",
+    "sha256": "2dc10e20554dde3cbc816254fc9313c67d29ddc96aaa1ec8e5e53cf62cd10308"
+   },
+   "4500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_dqn/stage_4500.pt",
+    "sha256": "8f424a4bca2a7e4b64e2744f9a613f7e996b784ce55a8cbbcb2884b3e1e4f14a"
+   },
+   "5000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_dqn/stage_5000.pt",
+    "sha256": "cf1b433174e187d1963a7ced97f28ac009c0b3292e48566a16931c257ca2b945"
+   }
+  },
+  "sac": {
+   "500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_sac/stage_500.pt",
+    "sha256": "595c8c502844c0a241623d426d45f10e5deb14a9d5512369323bbdda7b252c6e"
+   },
+   "1000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_sac/stage_1000.pt",
+    "sha256": "53e6b100a9c0827a28b940220eca3e91b8d94c4767b2aa07e5eb59ae5a4f870a"
+   },
+   "1500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_sac/stage_1500.pt",
+    "sha256": "901b7cf75fc57c0fff83bfbec342e8b5c2dd4710c8c82dda664f24f7ed33caf7"
+   },
+   "2000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_sac/stage_2000.pt",
+    "sha256": "5c4602e33cfeee84644f2edb673bc2f9f01e26e7372ce87298d4f5fae26999bf"
+   },
+   "2500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_sac/stage_2500.pt",
+    "sha256": "19787f5be0852b2513ff8269caeb61b9229331263e51002871ec4a5a467faecc"
+   },
+   "3000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_sac/stage_3000.pt",
+    "sha256": "cf9f6a6b07bc454a9cae00dd5a66a3b2f08e94099e9984a7739ee5fcab202e3a"
+   },
+   "3500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_sac/stage_3500.pt",
+    "sha256": "e314ae2be0c853317ebe5717265793c07e1c1647dcb51d627b70ee2cba68ed0f"
+   },
+   "4000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_sac/stage_4000.pt",
+    "sha256": "c3d2c923c07fa5ec8b841bd2c889113e8c290f23a9a735126ae9000029263df2"
+   },
+   "4500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_sac/stage_4500.pt",
+    "sha256": "3afbbf5474665b9a0b36d29f5dca049128a65bd815039dc8650f5d5c3b4a2db5"
+   },
+   "5000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6/B_sac/stage_5000.pt",
+    "sha256": "a4e3c9c203f9a6b517968062e1fc1fdf1a4eb92a679fda2ecb820c57e3939cac"
+   }
+  },
+  "td3": {
+   "500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_td3/stage_500.pt",
+    "sha256": "8ddc69ef979e277fa366fbd8ce8d2f44e28be72446d2291df28af7e65804f110"
+   },
+   "1000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_td3/stage_1000.pt",
+    "sha256": "237bfbce24845fef5eb1d3ec88fd0648da321d31996dee96820e54c3f088af8c"
+   },
+   "1500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_td3/stage_1500.pt",
+    "sha256": "0796f49ac7c474e0747071031c8070d8a17cfa1f63014e98257d78039329a311"
+   },
+   "2000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_td3/stage_2000.pt",
+    "sha256": "39f210db64b46998764fee0593b2217228c4286e7ba2203f94ee85cecc370786"
+   },
+   "2500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_td3/stage_2500.pt",
+    "sha256": "cdd21dc1977136893ce248cf8172edbc1a3a2a5f789825510aed0619ad40357e"
+   },
+   "3000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_td3/stage_3000.pt",
+    "sha256": "e053b7f52fe5471a74e2a9e41c723b216fca1e4368056535c7d8e22e5c5fbf89"
+   },
+   "3500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_td3/stage_3500.pt",
+    "sha256": "127272efbbb356a24141020d075d225071c7172071d59a3aac84fe5e99be78c3"
+   },
+   "4000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_td3/stage_4000.pt",
+    "sha256": "41d80eb9dbbf9e2985f99e75e9d8a9dc4fb4b1edc1494a9b33f6fe683cd3be02"
+   },
+   "4500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_td3/stage_4500.pt",
+    "sha256": "d9ca3cd645a31d14c9b6491278dc6cf22b65e2f995e8e2cf8e92bfb6bf3a5b8f"
+   },
+   "5000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_td3/stage_5000.pt",
+    "sha256": "6ebf32bd2ddc0edf08074d9677d90fc09484391510e4a50ae66e0ab8a8eb54c4"
+   }
+  },
+  "ddpg": {
+   "500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ddpg/stage_500.pt",
+    "sha256": "48456d689ccfcb90003950505c940ffccadd6fb487bbe2b1e4d23412a515057d"
+   },
+   "1000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ddpg/stage_1000.pt",
+    "sha256": "f4ed9cd71abd18c053320ff4ad832874b427521676070a5f9861f742a2df22bb"
+   },
+   "1500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ddpg/stage_1500.pt",
+    "sha256": "d812db488978ff52dbb9a39e74f2ae392cd6533a70823970757a245829cfd818"
+   },
+   "2000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ddpg/stage_2000.pt",
+    "sha256": "bf234cc877ac6f2dcc038f5e24e54f12e587d9dac2fbda6d96b208e97148885a"
+   },
+   "2500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ddpg/stage_2500.pt",
+    "sha256": "b9490ac5b00de13e27aa9b8e241128b40815c0c4173a1c5a29126ada37d84814"
+   },
+   "3000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ddpg/stage_3000.pt",
+    "sha256": "69b8d23297d07f2b9c403481732e79932b4edf31b2d1dbe6d6acb7b1bba22827"
+   },
+   "3500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ddpg/stage_3500.pt",
+    "sha256": "13ac601872aa221dfd69746a917ffc7d0314633b6b8c988106e13053bfda28d0"
+   },
+   "4000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ddpg/stage_4000.pt",
+    "sha256": "ab8def6889b3319b7b6cd9fdf6fe2b5e7a42836d16d196ceebd4acee50c40593"
+   },
+   "4500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ddpg/stage_4500.pt",
+    "sha256": "cff2b241fc9c927ec1bf05135af7e499292b4247b692a9079481a9d981a86684"
+   },
+   "5000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ddpg/stage_5000.pt",
+    "sha256": "054584ca1f7a380a438389d2a70cff7f29d87344625e203fcc0c4dd8663a6055"
+   }
+  },
+  "ppo": {
+   "500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ppo/stage_500.pt",
+    "sha256": "0d4ebed782f5d184b18b8c78b634425604f99c2ae177879e5d554a3ed1e74cf0"
+   },
+   "1000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ppo/stage_1000.pt",
+    "sha256": "63dfc3f832eab15eb7cf76f13de17a488920fefeae66299a3845a07b047dbcf7"
+   },
+   "1500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ppo/stage_1500.pt",
+    "sha256": "5e99117ae2e965e6cf930118e736b1e374142479508f0cc138b4780f0d25bb3b"
+   },
+   "2000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ppo/stage_2000.pt",
+    "sha256": "74b9b14c19a21211f406765fdff567f69e238cf4be1192606bfbf6452c610fb5"
+   },
+   "2500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ppo/stage_2500.pt",
+    "sha256": "44d6221ea8b11754cf5386ce154c176fae8e90195d78372179b726392a016522"
+   },
+   "3000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ppo/stage_3000.pt",
+    "sha256": "0baf29e6e39d3d68906a4159ba8c9bec122067e65f64324486a2fb60d61bd6bc"
+   },
+   "3500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ppo/stage_3500.pt",
+    "sha256": "4885f9dafd1c188f065305807c133a39b72ff2e1b1073e7e1dc8a115d415752e"
+   },
+   "4000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ppo/stage_4000.pt",
+    "sha256": "54eee835ce1b24f3f310fe5cba29591f889791fa009e17fdbff750eb7ef9878b"
+   },
+   "4500": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ppo/stage_4500.pt",
+    "sha256": "9a8847a1a3ae4c82cdc73d951467174929d8652e8d03dd203074fcc3da9c97c8"
+   },
+   "5000": {
+    "path": "/data/citynav_mec/runs/p9_k/k6_ext/B_ppo/stage_5000.pt",
+    "sha256": "e4bdc4077f4dc88e5c65f32cc2d44a8e1cc9a2576e88697ed73e53c103e4d500"
+   }
+  }
+ }
+}

@@ -182,18 +182,18 @@ def eval_log_rate(fam, split, method):
 
 def eval_job_rate(j, n, now, samples):
     key = f"eval_count:{j['id']}"
-    old_s = None
-    for s in samples:
-        if s["t"] <= now - 1200 and key in s:
-            old_s = s
-            break
+    st = j.get("started") or 0.0
+    # newest sample at least 20 min old that lies inside this job's run window
+    eligible = [s for s in samples
+                if s.get("t", 0) <= now - 1200 and s.get("t", 0) >= st
+                and key in s]
+    old_s = eligible[-1] if eligible else None
     rate = None
-    if old_s and n > old_s.get(key, 0):
+    if old_s is not None and n > old_s.get(key, 0):
         dt = max(now - old_s["t"], 1)
         if dt >= 120:
             rate = (n - old_s[key]) / dt * 60.0
     if rate is None or rate < 3.0:
-        st = j.get("started")
         if st and now - st > 60:
             rate = n / max(now - st, 1) * 60.0
         else:
@@ -421,11 +421,11 @@ def compose_report(state):
     if rem_tasks <= work_during_train:
         t_total = rem_tasks / (rate_w * w_now) if rem_tasks > 0 else 0.0
     else:
-        t_total = t_train + (rem_tasks - work_during_train) / (rate_w * 5.0)
+        t_total = t_train + (rem_tasks - work_during_train) / (rate_w * 6.0)
     done_at = datetime.fromtimestamp(now + t_total * 60).strftime("%m-%d %H:%M")
     lines.append(f"整体判断：训练{'正常推进' if train_etas or all_train_done else '等待/检查'}；"
                  f"评测队列完成 {sum(1 for j in jobs if j.get('done'))}/{len(jobs)}，"
-                 f"剩余约{rem_tasks}个任务；当前单worker约{rate_w:.1f}任务/min，训练结束后按最多5并行估算。")
+                 f"剩余约{rem_tasks}个任务；当前单worker约{rate_w:.1f}任务/min，训练结束后按6个并行worker估算。")
     lines.append(f"全部任务预计完成时间：{done_at}（动态估计）。")
     gi = git_info()
     lines.append(f"GitHub：本地HEAD {gi.get('head')}，{gi.get('ahead','')}；"
