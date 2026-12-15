@@ -14,7 +14,12 @@
 
 | 任务集:策略 | 复跑任务数 | 不一致项 | 完全一致 |
 |---|---:|---:|---|
-| 尚未复跑（将运行 12任务/任务集/策略跨分片样本） | – | – | – |
+| val_seen:min_latency | 12 | 0 | 是 |
+| val_seen:max_quality | 12 | 0 | 是 |
+| val_seen:weighted05 | 12 | 0 | 是 |
+| val_unseen:min_latency | 12 | 0 | 是 |
+| val_unseen:max_quality | 12 | 0 | 是 |
+| val_unseen:weighted05 | 12 | 0 | 是 |
 
 ## 3. 复用方式与重算
 
