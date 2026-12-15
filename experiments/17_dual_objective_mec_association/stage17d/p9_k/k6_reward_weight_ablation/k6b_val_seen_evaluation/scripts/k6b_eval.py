@@ -69,8 +69,8 @@ def choose_fixed(rows, feas, pool, policy):
 
 def load_tasks(split, manifest, shard, num_shards, limit):
     raw = json.loads(Path(manifest).read_text())
-    if split == "val_seen":
-        tasks = [t for t in raw["tasks"] if t.get("split") == "val_seen"]
+    if split in ("val_seen", "val_unseen"):
+        tasks = [t for t in raw["tasks"] if t.get("split") == split]
     else:
         tasks = raw["tasks"]
     # keep deterministic original order, then interleaved shards (historical
@@ -94,7 +94,7 @@ def build_agent(algo, ck, device):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=["dev300", "val_seen"], required=True)
+    ap.add_argument("--split", choices=["dev300", "val_seen", "val_unseen"], required=True)
     ap.add_argument("--algorithm", default="",
                     choices=["", "dqn", "sac", "ppo", "td3", "ddpg"])
     ap.add_argument("--policy", default="",
@@ -113,7 +113,7 @@ def main():
         raise SystemExit("need --policy or --algorithm+--ckpt")
     torch.set_num_threads(int(os.environ.get("S17C_THREADS", "6")))
     manifest = args.manifest or str(
-        VAL_MANIFEST if args.split == "val_seen" else DEV_MANIFEST)
+        VAL_MANIFEST if args.split in ("val_seen", "val_unseen") else DEV_MANIFEST)
     method = args.method or (f"fixed_{args.policy}" if args.policy
                              else f"{args.algorithm}_ep{args.episode}")
     out = Path(args.out_root) / args.split / method / f"shard{args.shard}"
@@ -129,6 +129,11 @@ def main():
             except Exception:
                 pass
     todo = [t for t in tasks if t["episode_id"] not in done]
+    if args.split == "val_unseen":
+        os.environ.setdefault(
+            "MEC_POSITIONS_FILE",
+            "/home/zhangty/workspaces/Citynav-mec-rl/experiments/"
+            "mec_deployment_feasibility/results/mec_positions_k10_all_tasks.json")
     pool = load_pool("stage14r", args.device)
     env_cfg = base.load_config(str(
         kc.REPO / "experiments/17_dual_objective_mec_association/stage17d/"
@@ -247,6 +252,7 @@ def main():
                                             and ne <= STOP_RADIUS),
                 "sr_base_state": SR_CONTEXT,
                 "predictor_sha": (ck.get("predictor_sha") if ck else None),
+                "deployment_file": os.environ.get("MEC_POSITIONS_FILE", "mec_positions_k10.json"),
             }
             jf.write(json.dumps(rec) + "\n")
             jf.flush()

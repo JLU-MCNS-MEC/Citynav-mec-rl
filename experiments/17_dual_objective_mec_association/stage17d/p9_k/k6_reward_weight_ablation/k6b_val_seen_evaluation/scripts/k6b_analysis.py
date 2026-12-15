@@ -17,10 +17,10 @@ DEV_MANIFEST = (P9K / "k6_reward_weight_ablation/diagnostics/configs/"
 
 
 def task_order(split):
-    if split == "val_seen":
+    if split in ("val_seen", "val_unseen"):
         raw = json.loads(VAL_MANIFEST.read_text())
         return [t["episode_id"] for t in raw["tasks"]
-                if t.get("split") == "val_seen"]
+                if t.get("split") == split]
     raw = json.loads(DEV_MANIFEST.read_text())
     return [t["episode_id"] for t in raw["tasks"]]
 

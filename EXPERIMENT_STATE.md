@@ -784,3 +784,20 @@
   {k6_def_extension,k6b_five_algorithm_training,k6b_val_seen_evaluation,
   selected_sac_validation}/。K6 专属监控/watchdog/队列/评测/cron已停止，
   未启动 K8；K1–K7 检查点未覆盖。
+- 2026-12-15 10:13：K6-B Val-Unseen 扩展闭环评测完成（8方法×2826=22,608条，
+  16/16 shard，合并校验每方法 2826/2826 唯一、0重复0缺失）。使用与 Val-Seen
+  相同 checkpoint（DQN ep4500、SAC ep4500、TD3 ep1000、DDPG ep4500、
+  PPO ep4500）与三种固定策略；因 4 张 Val-Unseen 地图不在 official 部署中，
+  使用同源 mec_positions_k10_all_tasks.json（24张共享地图位置与 official 完全
+  一致，4张新图按同一均匀规则）。四指标：平均 K6-B Reward 最高 min_latency
+  0.7718、weighted05 0.7290、SAC 0.6942（DRL最高）、max_quality 0.6876、
+  TD3 0.6837、DDPG 0.6561、PPO 0.6437、DQN 0.6362；SR 最高 max_quality
+  51.59%、weighted05 50.28%、min_latency 41.37%，DRL最高 TD3 38.54%；
+  平均累积E2E最低 min_latency 6076 ms（SAC 6946 为DRL最低）；SR加权E2E
+  最低 min_latency 14689 ms、weighted05 19261 ms、SAC 19908 ms。与 Val-Seen
+  相比所有方法奖励与SR均下降（SR -2.3~-6.9pp），排序基本一致，固定策略仍
+  优于全部DRL。报告/图位于 p9_k/k6_reward_weight_ablation/
+  k6b_val_seen_evaluation/{reports,plots}（K6B_VAL_UNSEEN_*、
+  K6B_VAL_SEEN_VS_UNSEEN_COMPARISON.md、k6b_val_unseen_8methods_4metrics.png/pdf、
+  k6b_val_seen_vs_unseen_4metrics.png/pdf）。本轮专属监控/watchdog/评测/cron
+  已停止；未启动其他新实验。

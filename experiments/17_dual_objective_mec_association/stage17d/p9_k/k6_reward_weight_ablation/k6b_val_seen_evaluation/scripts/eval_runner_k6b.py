@@ -25,7 +25,7 @@ STATE = LOGD / "eval_state.json"
 OUTROOT = Path("/data/citynav_mec/runs/p9_k/k6b_eval")
 NEED_MIB = 14000
 MAX_PER_GPU = 2
-EXPECTED = {"dev300": 150, "val_seen": 1249}
+EXPECTED = {"dev300": 150, "val_seen": 1249, "val_unseen": 1413}
 
 
 def sh(cmd):
