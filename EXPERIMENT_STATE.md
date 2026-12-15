@@ -817,3 +817,22 @@
   报告目录：k6_reward_weight_ablation/{k6d_five_algorithm_training,
   history_sr_diagnostics,dynamic_sr_evaluation}/。未启动K8；历史固定0.5结果
   全部保留不覆盖。
+- 2026-12-16 06:40：Stage 17D-P9-K6 新阶段全部完成（K6-D五算法补全 + 历史SR诊断 +
+  动态历史SR完整非分片闭环评测）。K6-D新增SAC/TD3/DDPG/PPO均5000 Episodes随机初始化
+  完成（DONE：TD3 00:10:46、SAC 00:16:47、PPO 00:28:47、DDPG 00:48:18）；K6-D训练
+  最终报告/MA100三面板已推送（f86e8bdda）。历史SR诊断完成：8446个真实状态，索引
+  128=reward.sr_base；DQN显著敏感（0.3/0.6相对0.5动作改变率16.6%/9.7%，原始动态相对
+  0.5为5.0%），其余四算法<1%；Dev-300动态SR减固定0.5的ΔReward：DQN -0.0095、
+  SAC -0.0025、TD3 -0.0400、DDPG -0.0005、PPO -0.0065；固定策略等价性6/6任务集×策略
+  跨分片复跑完全一致，双奖励重算审计通过。动态协议下选中checkpoint：K6-B DQN ep4500/
+  SAC ep4500/TD3 ep5000/PPO ep4000/DDPG ep4500；K6-D DQN ep4000/SAC ep2000/TD3 ep5000/
+  DDPG ep1000/PPO ep5000。Val-Seen/Val-Unseen动态SR结果全部完成（K6-B与K6-D各5算法×
+  2任务集，共20个完整非分片Run，2498/2826条全部校验唯一0重复0缺失，在线/离线奖励一致）。
+  K6-B Val-Seen DRL平均奖励/加权SR最高SAC 0.7395/固定最高min_latency 0.7902；Val-Unseen
+  DRL最高SAC 0.6882/固定最高min_latency 0.7718。K6-D Val-Seen实际奖励最高weighted05
+  0.7347（DRL最高DDPG 0.6679）；Val-Unseen固定最高min_latency 0.6922（DRL最高SAC 0.6128）。
+  全部四张8方法四指标图、新旧协议/K6B-K6D/Seen-Unseen对比、固定策略审计、最终报告
+  （dynamic_sr_evaluation/reports/K6_DYNAMIC_SR_FINAL_REPORT.md）、建议与两个Manifest已
+  生成并推送；最终流水线提交73ef0d7f9（06:38:16远程核对成功），随后修复完成清单路径
+  校验并再次提交推送。本次专属监控/watchdog/调度器/30分钟cron已按要求停止；未启动K8，
+  历史固定0.5结果全部保留。

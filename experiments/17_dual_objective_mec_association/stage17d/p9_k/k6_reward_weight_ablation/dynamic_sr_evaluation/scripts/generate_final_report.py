@@ -482,13 +482,13 @@ def main():
         tag = fam.upper()
         for split in ("val_seen", "val_unseen"):
             required_files += [
-                f"dynamic_sr_evaluation/{fam}/reports/K6{tag}_DYNAMIC_SR_{split.upper()}_RESULTS.md",
+                f"dynamic_sr_evaluation/{fam}/reports/{tag}_DYNAMIC_SR_{split.upper()}_RESULTS.md",
                 f"dynamic_sr_evaluation/{fam}/reports/{fam}_dynamic_sr_{split}_8methods_metrics.csv",
                 f"dynamic_sr_evaluation/{fam}/plots/{fam}_{split}_dynamic_sr_8methods_4metrics.png",
                 f"dynamic_sr_evaluation/{fam}/plots/{fam}_{split}_dynamic_sr_8methods_4metrics.pdf",
             ]
         required_files += [
-            f"dynamic_sr_evaluation/{fam}/reports/K6{tag}_DYNAMIC_SR_SEEN_VS_UNSEEN.md",
+            f"dynamic_sr_evaluation/{fam}/reports/{tag}_DYNAMIC_SR_SEEN_VS_UNSEEN.md",
             f"dynamic_sr_evaluation/{fam}/plots/{fam}_dynamic_sr_seen_vs_unseen.png",
         ]
     for f in ("k6b_seen_old_vs_dynamic_sr.png", "k6b_unseen_old_vs_dynamic_sr.png",

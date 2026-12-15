@@ -1,6 +1,6 @@
 # K6 动态历史SR阶段下一步研究建议
 
-生成时间：2026-12-16 06:37。
+生成时间：2026-12-16 06:41。
 
 1. 闭环最优结果概览：K6-B Val-Seen {'reward': 'min_latency', 'sr': 'max_quality', 'e2e': 'SAC', 'sr_e2e': 'min_latency'}；K6-B Val-Unseen {'reward': 'min_latency', 'sr': 'max_quality', 'e2e': 'min_latency', 'sr_e2e': 'min_latency'}；K6-D Val-Seen {'reward': 'weighted05', 'sr': 'max_quality', 'e2e': 'min_latency', 'sr_e2e': 'min_latency'}；K6-D Val-Unseen {'reward': 'min_latency', 'sr': 'max_quality', 'e2e': 'min_latency', 'sr_e2e': 'min_latency'}。固定策略仍在多数指标占优，DRL尚未在全部四指标上稳定超越简单固定关联。
 2. 奖励函数方向：K6-B/K6-D权重差异与动态历史SR协议带来的变化小于策略/算法差异；建议暂不继续扩展新奖励机制或更多权重扫描，优先分析终止/停止行为与信用分配。

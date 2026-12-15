@@ -1,6 +1,6 @@
 # K6 动态历史SR闭环评测与K6-D五算法补全最终报告
 
-生成时间：2026-12-16 06:37。阶段：Stage 17D-P9-K6（不新建K8）。分支：`exp/citynav-mec-fixed50m-topdown`。
+生成时间：2026-12-16 06:41。阶段：Stage 17D-P9-K6（不新建K8）。分支：`exp/citynav-mec-fixed50m-topdown`。
 
 ## 1. 研究范围与完成情况
 
