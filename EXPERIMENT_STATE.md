@@ -801,3 +801,19 @@
   K6B_VAL_SEEN_VS_UNSEEN_COMPARISON.md、k6b_val_unseen_8methods_4metrics.png/pdf、
   k6b_val_seen_vs_unseen_4metrics.png/pdf）。本轮专属监控/watchdog/评测/cron
   已停止；未启动其他新实验。
+- 2026-12-15 21:45：启动 Stage 17D-P9-K6 新阶段：K6-D五算法补全（新增SAC/TD3/
+  DDPG/PPO从0训练5000）、历史SR状态敏感性诊断、动态历史SR非分片闭环评测协议、
+  K6-B/K6-D动态Dev-300选择与Val-Seen/Val-Unseen完整评测。已修正K6-D四新训练在
+  GPU1/2双卡并行（GPU0他人占用约10.6GB不叠加训练）；K6-D-SAC/PPO在GPU1，
+  TD3/DDPG在GPU2，均从空目录随机初始化、159维、Seed=42、0.30/0.70、mu=0。
+  新评测器动态历史SR：空窗口初始0.5、逐任务更新、状态索引128=reward.sr_base、
+  奖励分母=clip(sr_est,0.2,1.0)、单进程非分片、逐任务journal含任务后历史窗口、
+  断点恢复重建窗口、在线/离线奖励一致、评测前后参数校验和不变；单元测试与
+  smoke（固定策略等价、旧协议首任务一致、第二任务动态SR改变动作轨迹、半条
+  journal截断恢复）通过。动态评测编排器在GPU0单worker运行K6-B动态Dev-300
+  候选（优先旧选中5个ckpt），K6-D各算法训练完成后自动解锁其Dev-300评测，
+  Dev-300完成后自动选择checkpoint并加入Val作业；monitor/watchdog/30分钟
+  cron已建立，状态与日志在 /data/citynav_mec/logs/p9_k6d 与 p9_k6dyn。
+  报告目录：k6_reward_weight_ablation/{k6d_five_algorithm_training,
+  history_sr_diagnostics,dynamic_sr_evaluation}/。未启动K8；历史固定0.5结果
+  全部保留不覆盖。
