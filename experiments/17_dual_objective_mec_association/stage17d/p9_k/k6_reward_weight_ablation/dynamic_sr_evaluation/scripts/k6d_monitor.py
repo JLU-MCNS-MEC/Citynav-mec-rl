@@ -180,6 +180,31 @@ def eval_log_rate(fam, split, method):
     return None
 
 
+def eval_job_rate(j, n, now, samples):
+    key = f"eval_count:{j['id']}"
+    old_s = None
+    for s in samples:
+        if s["t"] <= now - 1200 and key in s:
+            old_s = s
+            break
+    rate = None
+    if old_s and n > old_s.get(key, 0):
+        dt = max(now - old_s["t"], 1)
+        if dt >= 120:
+            rate = (n - old_s[key]) / dt * 60.0
+    if rate is None or rate < 3.0:
+        st = j.get("started")
+        if st and now - st > 60:
+            rate = n / max(now - st, 1) * 60.0
+        else:
+            lr = eval_log_rate(j["family"], j["split"], j["method"])
+            if lr and lr >= 3.0:
+                rate = lr
+    if rate is None or rate <= 0:
+        rate = 30.0
+    return max(rate, 1.0)
+
+
 def journal_lines(path):
     p = Path(path)
     if not p.exists():
@@ -207,7 +232,7 @@ def eval_jobs_progress():
                     "episode": j["episode"], "expected": expected, "n": n,
                     "status": j.get("status"), "done": j.get("done", False),
                     "pid": j.get("pid"), "gpu": j.get("gpu"),
-                    "priority": j.get("priority")})
+                    "priority": j.get("priority"), "started": j.get("started")})
     return out, q.get("stages", {})
 
 
@@ -350,10 +375,7 @@ def compose_report(state):
             for s in samples:
                 if s["t"] <= now - 1200 and key in s:
                     old_s = s; break
-            if old_s and n > old_s.get(key, 0):
-                rate = (n - old_s[key]) / max(now - old_s["t"], 1) * 60.0
-            else:
-                rate = eval_log_rate(j["family"], j["split"], j["method"]) or (30.0 if n == 0 else 0.0)
+            rate = eval_job_rate(j, n, now, samples)
             eta = (j["expected"] - n) / rate if rate > 0 else float("inf")
             etas = f"{eta:.0f}分钟" if eta < 1e7 else "计算中"
             lines.append(f"- 运行中 {j['family'].upper()} {j['split']} {j['method']}：{n}/{j['expected']}"
@@ -388,16 +410,7 @@ def compose_report(state):
     # estimate per-worker rate from currently active
     rates = []
     for j in active:
-        key = f"eval_count:{j['id']}"
-        old_s = None
-        for s in samples:
-            if s["t"] <= now - 1200 and key in s:
-                old_s = s; break
-        if old_s and j["n"] > old_s.get(key, 0):
-            rates.append((j["n"] - old_s[key]) / max(now - old_s["t"], 1) * 60.0)
-        else:
-            rl = eval_log_rate(j["family"], j["split"], j["method"])
-            if rl: rates.append(rl)
+        rates.append(eval_job_rate(j, j["n"], now, samples))
     rate_w = (sum(rates) / len(rates)) if rates else 30.0
     # include planned val jobs not yet enqueued (5*(2498+2826) per family)
     for fam in ("k6b", "k6d"):

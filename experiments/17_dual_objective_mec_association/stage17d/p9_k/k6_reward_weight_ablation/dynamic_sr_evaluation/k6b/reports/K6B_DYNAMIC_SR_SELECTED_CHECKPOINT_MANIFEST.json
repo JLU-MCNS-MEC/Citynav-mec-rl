@@ -1,0 +1,146 @@
+{
+ "protocol": "k6_dynamic_sr_v1",
+ "family": "k6b",
+ "split": "dev300",
+ "n_tasks": 300,
+ "manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k6_reward_weight_ablation/diagnostics/configs/dev300_manifest.json",
+ "manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+ "reward_family": "k6b",
+ "reward_a": 0.1,
+ "reward_b": 0.9,
+ "candidates": [
+  1000,
+  2000,
+  3000,
+  4000,
+  4500,
+  5000
+ ],
+ "selection_rule": "max average dynamic-SR reward; candidates within 0.005 of best: lower SR-weighted E2E, higher SR, smaller episode",
+ "selected": {
+  "dqn": {
+   "episode": 4500,
+   "method": "k6b_dqn_ep4500",
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6/B_dqn/stage_4500.pt",
+   "checkpoint_sha256": "8f424a4bca2a7e4b64e2744f9a613f7e996b784ce55a8cbbcb2884b3e1e4f14a",
+   "metrics": {
+    "average_reward": 0.7926728064613928,
+    "k6b_reward": 0.7926728064613928,
+    "k6d_reward": 0.7172640346551572,
+    "reference_b": 0.7926728064613928,
+    "reference_d": 0.7172640346551572,
+    "fixed_ref_reward": 0.8731859111394051,
+    "sr": 0.4533333333333333,
+    "e2e_ms": 6413.104195015832,
+    "e2e_success_ms": 4932.605739328907,
+    "sr_weighted_e2e_ms": 14146.553371358454,
+    "regret_mean": 44.581790584973234,
+    "steps_mean": 48.47,
+    "max_online_offline_diff": 6.661338147750939e-16
+   },
+   "close_candidates_within_0.005": [
+    4500
+   ]
+  },
+  "sac": {
+   "episode": 4500,
+   "method": "k6b_sac_ep4500",
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6/B_sac/stage_4500.pt",
+   "checkpoint_sha256": "3afbbf5474665b9a0b36d29f5dca049128a65bd815039dc8650f5d5c3b4a2db5",
+   "metrics": {
+    "average_reward": 0.8022312054512578,
+    "k6b_reward": 0.8022312054512578,
+    "k6d_reward": 0.7106242709065339,
+    "reference_b": 0.8022312054512578,
+    "reference_d": 0.7106242709065339,
+    "fixed_ref_reward": 0.8815443702222044,
+    "sr": 0.39,
+    "e2e_ms": 5107.167091359596,
+    "e2e_success_ms": 3381.8564462376194,
+    "sr_weighted_e2e_ms": 13095.300234255375,
+    "regret_mean": 20.331065366171234,
+    "steps_mean": 46.406666666666666,
+    "max_online_offline_diff": 5.551115123125783e-17
+   },
+   "close_candidates_within_0.005": [
+    4500
+   ]
+  },
+  "td3": {
+   "episode": 5000,
+   "method": "k6b_td3_ep5000",
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6_ext/B_td3/stage_5000.pt",
+   "checkpoint_sha256": "6ebf32bd2ddc0edf08074d9677d90fc09484391510e4a50ae66e0ab8a8eb54c4",
+   "metrics": {
+    "average_reward": 0.790061276563353,
+    "k6b_reward": 0.790061276563353,
+    "k6d_reward": 0.7063439558455707,
+    "reference_b": 0.790061276563353,
+    "reference_d": 0.7063439558455707,
+    "fixed_ref_reward": 0.8754814850579692,
+    "sr": 0.41333333333333333,
+    "e2e_ms": 5853.497624476809,
+    "e2e_success_ms": 4219.803841540643,
+    "sr_weighted_e2e_ms": 14161.68780115357,
+    "regret_mean": 36.563888703511125,
+    "steps_mean": 46.87,
+    "max_online_offline_diff": 5.551115123125783e-17
+   },
+   "close_candidates_within_0.005": [
+    5000
+   ]
+  },
+  "ddpg": {
+   "episode": 4500,
+   "method": "k6b_ddpg_ep4500",
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6_ext/B_ddpg/stage_4500.pt",
+   "checkpoint_sha256": "cff2b241fc9c927ec1bf05135af7e499292b4247b692a9079481a9d981a86684",
+   "metrics": {
+    "average_reward": 0.7790417575521106,
+    "k6b_reward": 0.7790417575521106,
+    "k6d_reward": 0.6985139595775675,
+    "reference_b": 0.7790417575521106,
+    "reference_d": 0.6985139595775675,
+    "fixed_ref_reward": 0.8720564038069826,
+    "sr": 0.4166666666666667,
+    "e2e_ms": 6187.578920860811,
+    "e2e_success_ms": 3971.940126030985,
+    "sr_weighted_e2e_ms": 14850.189410065947,
+    "regret_mean": 39.21866497455445,
+    "steps_mean": 48.306666666666665,
+    "max_online_offline_diff": 5.551115123125783e-17
+   },
+   "close_candidates_within_0.005": [
+    4500,
+    5000
+   ]
+  },
+  "ppo": {
+   "episode": 4000,
+   "method": "k6b_ppo_ep4000",
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6_ext/B_ppo/stage_4000.pt",
+   "checkpoint_sha256": "54eee835ce1b24f3f310fe5cba29591f889791fa009e17fdbff750eb7ef9878b",
+   "metrics": {
+    "average_reward": 0.7180925558778117,
+    "k6b_reward": 0.7180925558778117,
+    "k6d_reward": 0.6288868027197795,
+    "reference_b": 0.7180925558778117,
+    "reference_d": 0.6288868027197795,
+    "fixed_ref_reward": 0.8576118029560779,
+    "sr": 0.31666666666666665,
+    "e2e_ms": 6582.654552052336,
+    "e2e_success_ms": 3950.602276260665,
+    "sr_weighted_e2e_ms": 20787.3301643758,
+    "regret_mean": 52.120432638990536,
+    "steps_mean": 46.12,
+    "max_online_offline_diff": 1.6653345369377348e-16
+   },
+   "close_candidates_within_0.005": [
+    4000,
+    3000,
+    4500,
+    5000
+   ]
+  }
+ }
+}

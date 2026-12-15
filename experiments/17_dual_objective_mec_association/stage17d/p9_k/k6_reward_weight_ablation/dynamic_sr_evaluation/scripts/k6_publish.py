@@ -41,8 +41,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--message", default="")
     ap.add_argument("--paths", nargs="*", default=None)
-    ap.add_argument("--retries", type=int, default=6)
-    ap.add_argument("--sleep", type=int, default=30)
+    ap.add_argument("--retries", type=int, default=2)
+    ap.add_argument("--sleep", type=int, default=10)
     ap.add_argument("--push-only", action="store_true")
     args = ap.parse_args()
     LOGD.mkdir(parents=True, exist_ok=True)
@@ -86,10 +86,23 @@ def main():
     ok = False; last_err = ""
     remote_sha = None
     for i in range(args.retries):
-        p = run(["git", "-c", "http.version=HTTP/1.1", "push", "origin",
-                 f"HEAD:{BRANCH}"], timeout=180)
+        try:
+            p = run(["git", "-c", "http.version=HTTP/1.1",
+                     "-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=12",
+                     "push", "origin", f"HEAD:{BRANCH}"], timeout=45)
+        except subprocess.TimeoutExpired:
+            last_err = "push timeout 45s"
+            time.sleep(args.sleep)
+            continue
         if p.returncode == 0:
-            ls = run(["git", "ls-remote", "origin", f"refs/heads/{BRANCH}"], timeout=120)
+            try:
+                ls = run(["git", "ls-remote", "origin", f"refs/heads/{BRANCH}"], timeout=30)
+            except subprocess.TimeoutExpired:
+                ls = None
+                last_err = "ls-remote timeout"
+            if ls is None:
+                time.sleep(args.sleep)
+                continue
             if ls.returncode == 0:
                 remote_sha = ls.stdout.split()[0] if ls.stdout.strip() else None
                 ok = (remote_sha == head)

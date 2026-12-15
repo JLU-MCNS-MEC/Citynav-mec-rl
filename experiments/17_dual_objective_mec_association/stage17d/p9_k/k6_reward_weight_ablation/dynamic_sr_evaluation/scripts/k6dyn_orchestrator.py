@@ -107,6 +107,52 @@ def make_initial_jobs():
     return jobs
 
 
+def foreign_mem_by_gpu():
+    """Memory used on each GPU by processes that are not our K6 training/eval."""
+    uuid_idx = {}
+    try:
+        o = subprocess.run(["nvidia-smi", "--query-gpu=index,uuid",
+                            "--format=csv,noheader"], capture_output=True,
+                           text=True, timeout=20).stdout
+        for ln in o.strip().splitlines():
+            parts = [x.strip() for x in ln.split(",")]
+            if len(parts) == 2:
+                uuid_idx[parts[1]] = int(parts[0])
+    except Exception:
+        pass
+    own = set()
+    try:
+        ps = subprocess.run(["ps", "-eo", "pid,args"], capture_output=True,
+                            text=True, timeout=20).stdout
+        for ln in ps.splitlines():
+            if ("train_p9k6.py" in ln or "k6dyn_eval.py" in ln):
+                try:
+                    own.add(int(ln.split()[0]))
+                except Exception:
+                    pass
+    except Exception:
+        pass
+    out = {0: 0, 1: 0, 2: 0}
+    try:
+        o = subprocess.run(["nvidia-smi",
+                            "--query-compute-apps=pid,gpu_uuid,used_memory",
+                            "--format=csv,noheader"], capture_output=True,
+                           text=True, timeout=20).stdout
+        for ln in o.strip().splitlines():
+            parts = [x.strip() for x in ln.split(",")]
+            if len(parts) >= 3:
+                try:
+                    pid = int(parts[0]); g = uuid_idx.get(parts[1], -1)
+                    mem = int(parts[2].split()[0])
+                    if g in out and pid not in own:
+                        out[g] += mem
+                except Exception:
+                    pass
+    except Exception:
+        pass
+    return out
+
+
 def running_procs():
     out = {}
     try:
@@ -266,6 +312,7 @@ def main():
             time.sleep(30)
             continue
         free = gpu_free()
+        foreign = foreign_mem_by_gpu()
         active_count = {g: 0 for g in range(3)}
         for pid, g in rj.values():
             if g in active_count:
@@ -286,10 +333,13 @@ def main():
             order = sorted((0, 1, 2), key=lambda g: -(free.get(g, 0) - pending_mib[g]))
             placed = False
             for g in order:
-                if active_count[g] >= MAX_PER_GPU:
+                fg = foreign.get(g, 0) > 1000
+                gmax = 1 if fg else MAX_PER_GPU
+                if active_count[g] >= gmax:
                     continue
                 avail = free.get(g, 0) - pending_mib[g]
-                if avail - NEED < BUFFER:
+                buffer = 8000 if fg else BUFFER
+                if avail - NEED < buffer:
                     continue
                 out_dir = RUNROOT / j["family"] / j["split"] / j["method"]
                 out_dir.mkdir(parents=True, exist_ok=True)

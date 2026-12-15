@@ -174,11 +174,12 @@ def report_table5(entries, n_expected):
     return lines
 
 
-def build_family(fam):
+def build_family(fam, splits=("val_seen", "val_unseen")):
     repdir = DYN[fam] / "reports"; plotdir = DYN[fam] / "plots"
     repdir.mkdir(parents=True, exist_ok=True); plotdir.mkdir(parents=True, exist_ok=True)
-    summaries = {}
-    for split in ("val_seen", "val_unseen"):
+    sump = repdir / "dynamic_summary.json"
+    summaries = json.loads(sump.read_text()) if sump.exists() else {}
+    for split in splits:
         entries, err = load_family_entries(fam, split)
         if err:
             print("WAIT", err); return False
@@ -231,7 +232,7 @@ def build_family(fam):
             "best": best,
             "entries": [{k: v for k, v in e.items() if k != "info"} for e in entries],
         }
-    (repdir / "dynamic_summary.json").write_text(json.dumps(summaries, indent=1) + "\n")
+    sump.write_text(json.dumps(summaries, indent=1) + "\n")
     # seen vs unseen report/plot
     if "val_seen" in summaries and "val_unseen" in summaries:
         se = {e["method"]: e for e in summaries["val_seen"]["entries"]}
@@ -538,17 +539,21 @@ def k6b_k6d_comparison():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["k6b", "k6d", "comparison", "all"], required=True)
+    ap.add_argument("--stage", choices=["k6b", "k6d", "comparison", "old_vs_dynamic", "k6b_k6d", "all"], required=True)
+    ap.add_argument("--split", choices=["val_seen", "val_unseen", "all"], default="all")
     args = ap.parse_args()
+    splits = ("val_seen", "val_unseen") if args.split == "all" else (args.split,)
     if args.stage in ("k6b", "all"):
-        if not build_family("k6b"):
+        if not build_family("k6b", splits):
             return 2
     if args.stage in ("k6d", "all"):
-        if not build_family("k6d"):
+        if not build_family("k6d", splits):
             return 2
-    if args.stage in ("comparison", "all"):
-        if not old_vs_dynamic():
-            return 2
+    if args.stage in ("comparison", "old_vs_dynamic", "all"):
+        if args.stage != "k6b_k6d":
+            if not old_vs_dynamic():
+                return 2
+    if args.stage in ("comparison", "k6b_k6d", "all"):
         if not k6b_k6d_comparison():
             return 2
     return 0

@@ -229,7 +229,7 @@ def main():
                       f"{'N/A' if tot is None else f'{tot:+.4f}'} |")
         cl += ["", "拆分规则：协议效应 = 动态SR@旧checkpoint − 旧协议@旧checkpoint；"
                "选择效应 = 动态SR@新checkpoint − 动态SR@旧checkpoint；总变化 = 协议效应+选择效应。",
-               "", "| 算法 | 旧协议 SR(旧ckpt) | 动态 SM SR(旧ckpt) | 动态 SR(新ckpt) | 旧协议 SR(新ckpt) |",
+               "", "| 算法 | 旧协议 SR(旧ckpt) | 动态SR(旧ckpt) | 动态 SR(新ckpt) | 旧协议 SR(新ckpt) |",
                "|---|---:|---:|---:|---:|"]
         for algo in A.ALGOS:
             c = comp[algo]
