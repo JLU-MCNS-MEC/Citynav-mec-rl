@@ -1,0 +1,127 @@
+{
+ "n_states": 8446,
+ "per_checkpoint": {
+  "dqn": 1706,
+  "sac": 1686,
+  "td3": 1789,
+  "ddpg": 1626,
+  "ppo": 1639
+ },
+ "representative_tasks": 30,
+ "maps_covered": [
+  "birmingham_block_1",
+  "birmingham_block_10",
+  "birmingham_block_12",
+  "birmingham_block_3",
+  "birmingham_block_4",
+  "birmingham_block_7",
+  "birmingham_block_9",
+  "cambridge_block_12",
+  "cambridge_block_13",
+  "cambridge_block_17",
+  "cambridge_block_18",
+  "cambridge_block_19",
+  "cambridge_block_20",
+  "cambridge_block_21",
+  "cambridge_block_23",
+  "cambridge_block_25",
+  "cambridge_block_28",
+  "cambridge_block_33",
+  "cambridge_block_4",
+  "cambridge_block_6",
+  "cambridge_block_7",
+  "cambridge_block_9"
+ ],
+ "n_maps": 22,
+ "checkpoints": {
+  "dqn": {
+   "episode": 4500,
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6/B_dqn/stage_4500.pt",
+   "sha256": "8f424a4bca2a7e4b64e2744f9a613f7e996b784ce55a8cbbcb2884b3e1e4f14a"
+  },
+  "sac": {
+   "episode": 4500,
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6/B_sac/stage_4500.pt",
+   "sha256": "3afbbf5474665b9a0b36d29f5dca049128a65bd815039dc8650f5d5c3b4a2db5"
+  },
+  "td3": {
+   "episode": 1000,
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6_ext/B_td3/stage_1000.pt",
+   "sha256": "237bfbce24845fef5eb1d3ec88fd0648da321d31996dee96820e54c3f088af8c"
+  },
+  "ddpg": {
+   "episode": 4500,
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6_ext/B_ddpg/stage_4500.pt",
+   "sha256": "cff2b241fc9c927ec1bf05135af7e499292b4247b692a9079481a9d981a86684"
+  },
+  "ppo": {
+   "episode": 4500,
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k6_ext/B_ppo/stage_4500.pt",
+   "sha256": "9a8847a1a3ae4c82cdc73d951467174929d8652e8d03dd203074fcc3da9c97c8"
+  }
+ },
+ "state_layout": {
+  "state17": [
+   0,
+   127
+  ],
+  "cum_latency_norm": 127,
+  "sr_base_channel": 128,
+  "predictor_extra": [
+   129,
+   159
+  ]
+ },
+ "state_dim": 159,
+ "sr_channel_check": "all collected states satisfy s[128]==reward.sr_base",
+ "step_stage_quantiles": [
+  0.0,
+  14.0,
+  29.0,
+  47.0,
+  168.0
+ ],
+ "feasible_count_counts": {
+  "10": 8193,
+  "9": 253
+ },
+ "expert_original_counts": {
+  "small": 2003,
+  "ts": 1352,
+  "large": 738,
+  "tm": 1049,
+  "medium": 3304
+ },
+ "latency_quantiles_ms": [
+  63.166259765625,
+  92.61016845703125,
+  131.61041259765625,
+  170.28095626831055,
+  361.46844482421875
+ ],
+ "predictor_agree_quantiles": [
+  0.015108855441212654,
+  0.9850221127271652,
+  0.9958644211292267,
+  0.9987063705921173,
+  0.9999865293502808
+ ],
+ "predictor_disagreement_quantiles": [
+  4.018422483653694e-09,
+  4.124286647311237e-06,
+  2.5068318791454658e-05,
+  0.0002746100799413398,
+  0.9999780654907227
+ ],
+ "coverage_count_counts": {
+  "10": 8193,
+  "9": 253
+ },
+ "original_sr_base_quantiles": [
+  0.27102803738317754,
+  0.39344262295081966,
+  0.43333333333333335,
+  0.4583333333333333,
+  0.5714285714285714
+ ]
+}
