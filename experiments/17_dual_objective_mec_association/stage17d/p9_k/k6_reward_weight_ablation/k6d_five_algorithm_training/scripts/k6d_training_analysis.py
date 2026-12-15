@@ -376,7 +376,8 @@ def effective_config_report():
                      f"{'通过（仅奖励权重不同）' if set(diffs) <= allowed and set(diffs) == allowed else '请核查'}。"
                      f"实际 K6-D a={kd.get('reward_a')} b={kd.get('reward_b')}。")
     lines += ["", "未加载任何 K6-B/K5/K7 权重：新 Run 目录初始为空，未使用 `--resume`。",
-              "所有 Run 训练任务为 `train1000`、5轮、Seed=42、159维 `pred` 状态。", ""]
+              "所有 Run 训练任务为 `train1000`、Seed=42、159维 `pred` 状态；5000 episodes = 1000固定任务重复5轮"
+              "（round_orders 含4组预生成顺序并循环使用，与 K6-B 实际实现一致）。", ""]
     (REP / "K6D_FIVE_ALGORITHMS_EFFECTIVE_CONFIG.md").write_text("\n".join(lines) + "\n")
 
 
