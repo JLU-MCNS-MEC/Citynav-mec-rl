@@ -22,3 +22,15 @@
 
 五算法均完成 5000 Episode、history 唯一、无 NaN/OOM；训练末期均出现
 SR 下降与 E2E 下降并存的低SR／低时延形态（尤其 PPO/TD3/DDPG），与 K6/K7 的末段波动一致。
+
+## MA100 汇总曲线
+
+三种指标（Actual Reward、SR、累积 E2E）的五算法 MA100 汇总图：
+
+![K6-B five algorithms MA100](../plots/k6b_five_algorithms_ma100_3panel.png)
+
+- 合并三面板：`../plots/k6b_five_algorithms_ma100_3panel.png` / `.pdf`
+- 单独指标图：`../plots/k6b_five_algorithms_reward_ma100.png`、`k6b_five_algorithms_sr_ma100.png`、`k6b_five_algorithms_e2e_ma100.png`
+- 附加：`../plots/k6b_five_algorithms_regret_ma100.png`、`k6b_five_algorithms_ref_ma100.png`
+
+配色沿用历史统一配色：DQN 蓝、SAC 橙、PPO 绿、TD3 紫、DDPG 棕；MA 窗口=100，X 轴 0–5000 Episodes，无额外平滑。
