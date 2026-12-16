@@ -1,0 +1,381 @@
+{
+ "generated_at": "2026-12-16 14:21:00",
+ "k7d_previous_stage_status": {
+  "training": {
+   "dqn": {
+    "episodes": 5000,
+    "done_marker": true,
+    "last_pt": true,
+    "stage_5000": true,
+    "history_sha256": "4008187989fd0e32c08fcfc13e7a58bf725e18d0b7b6eb2edff4985596ae24f8"
+   },
+   "sac": {
+    "episodes": 5000,
+    "done_marker": true,
+    "last_pt": true,
+    "stage_5000": true,
+    "history_sha256": "f7308702c6ed66eb7e587c9c73865dc5123f51c22ba913185734b555344fcf88"
+   },
+   "td3": {
+    "episodes": 5000,
+    "done_marker": true,
+    "last_pt": true,
+    "stage_5000": true,
+    "history_sha256": "c7a381bd1d9d313881c11cd72bffa8fafaed38d22c3a6bff4a658e3935e0d1fb"
+   },
+   "ddpg": {
+    "episodes": 5000,
+    "done_marker": true,
+    "last_pt": true,
+    "stage_5000": true,
+    "history_sha256": "7047a14659e377875e564a6255d5b2d9b774d64c1eef832014462c360ed10bca"
+   },
+   "ppo": {
+    "episodes": 5000,
+    "done_marker": true,
+    "last_pt": true,
+    "stage_5000": true,
+    "history_sha256": "abcf29a1a438c4fd5edcc96651dae3fc73b7463786b7ff328f9f22ede557385d"
+   }
+  },
+  "selected": {
+   "ddpg": {
+    "episode": 1000,
+    "method": "k7d_ddpg_ep1000",
+    "checkpoint": "/data/citynav_mec/runs/p9_k/k7d/D_ddpg/stage_1000.pt",
+    "checkpoint_sha256": "d957b803658e308b04548167886ad4a946e07b119ada9a27af4f5b1d0011244d",
+    "metrics": {
+     "average_reward": 0.7778626781789669,
+     "linear_identity_diff": 1.1102230246251565e-16,
+     "max_online_vs_offline_diff": 2.220446049250313e-16,
+     "sr": 0.44666666666666666,
+     "e2e_ms": 6415.6939224037815,
+     "sr_weighted_e2e_ms": 14363.493856127869,
+     "regret_mean": 28.3051062966691,
+     "steps_mean": 53.69
+    },
+    "close_candidates_within_0.005": [
+     1000,
+     2000,
+     4500
+    ],
+    "selected_at": "2026-12-16 13:07:19"
+   },
+   "dqn": {
+    "episode": 2000,
+    "method": "k7d_dqn_ep2000",
+    "checkpoint": "/data/citynav_mec/runs/p9_k/k7d/D_dqn/stage_2000.pt",
+    "checkpoint_sha256": "f406a83581b6f2e16238784b9a4602ebb7a9433e66647ef159fa332d5530bc75",
+    "metrics": {
+     "average_reward": 0.7757366417624341,
+     "linear_identity_diff": 0.0,
+     "max_online_vs_offline_diff": 2.220446049250313e-16,
+     "sr": 0.5433333333333333,
+     "e2e_ms": 9972.955227150398,
+     "sr_weighted_e2e_ms": 18355.13231990871,
+     "regret_mean": 61.03656084701344,
+     "steps_mean": 62.91
+    },
+    "close_candidates_within_0.005": [
+     2000
+    ],
+    "selected_at": "2026-12-16 13:07:17"
+   },
+   "sac": {
+    "episode": 5000,
+    "method": "k7d_sac_ep5000",
+    "checkpoint": "/data/citynav_mec/runs/p9_k/k7d/D_sac/stage_5000.pt",
+    "checkpoint_sha256": "3a27263f29cc5b9b714668839f2fcdd42b77abf54c621f6ccfd20862d401b2f0",
+    "metrics": {
+     "average_reward": 0.7811634744626296,
+     "linear_identity_diff": 0.0,
+     "max_online_vs_offline_diff": 2.220446049250313e-16,
+     "sr": 0.44,
+     "e2e_ms": 5809.8886328423305,
+     "sr_weighted_e2e_ms": 13204.292347368933,
+     "regret_mean": 35.02637502727079,
+     "steps_mean": 46.47666666666667
+    },
+    "close_candidates_within_0.005": [
+     5000
+    ],
+    "selected_at": "2026-12-16 13:07:17"
+   },
+   "ppo": {
+    "episode": 3000,
+    "method": "k7d_ppo_ep3000",
+    "checkpoint": "/data/citynav_mec/runs/p9_k/k7d/D_ppo/stage_3000.pt",
+    "checkpoint_sha256": "fd89414afbcd4b75c1f8e16c9fb365d5a65f662dc66614f192cf4501485e5290",
+    "metrics": {
+     "average_reward": 0.7668259652797064,
+     "linear_identity_diff": 0.0,
+     "max_online_vs_offline_diff": 3.885780586188048e-16,
+     "sr": 0.49666666666666665,
+     "e2e_ms": 9391.31825374784,
+     "sr_weighted_e2e_ms": 18908.694470633236,
+     "regret_mean": 62.240290762774066,
+     "steps_mean": 60.94
+    },
+    "close_candidates_within_0.005": [
+     3000,
+     4500
+    ],
+    "selected_at": "2026-12-16 13:07:19"
+   },
+   "td3": {
+    "episode": 4500,
+    "method": "k7d_td3_ep4500",
+    "checkpoint": "/data/citynav_mec/runs/p9_k/k7d/D_td3/stage_4500.pt",
+    "checkpoint_sha256": "fcaa21e55cb756d9cc4b9f7e2418f86d9ba0e15a81d8ab5cc8e0a975dab644df",
+    "metrics": {
+     "average_reward": 0.7754395062305041,
+     "linear_identity_diff": 1.1102230246251565e-16,
+     "max_online_vs_offline_diff": 2.220446049250313e-16,
+     "sr": 0.41333333333333333,
+     "e2e_ms": 5549.770716513813,
+     "sr_weighted_e2e_ms": 13426.864636726967,
+     "regret_mean": 29.650277099279815,
+     "steps_mean": 46.55
+    },
+    "close_candidates_within_0.005": [
+     4500,
+     3000
+    ],
+    "selected_at": "2026-12-16 13:07:18"
+   }
+  },
+  "formal_val_progress": {
+   "val_seen/k7d_dqn_ep2000": {
+    "n": 2198,
+    "expected": 2498,
+    "complete": false
+   },
+   "val_seen/k7d_sac_ep5000": {
+    "n": 2498,
+    "expected": 2498,
+    "complete": true
+   },
+   "val_seen/k7d_td3_ep4500": {
+    "n": 2498,
+    "expected": 2498,
+    "complete": true
+   },
+   "val_seen/k7d_ddpg_ep1000": {
+    "n": 2498,
+    "expected": 2498,
+    "complete": true
+   },
+   "val_seen/k7d_ppo_ep3000": {
+    "n": 2099,
+    "expected": 2498,
+    "complete": false
+   },
+   "val_seen/fixed_max_quality_pure": {
+    "n": 2498,
+    "expected": 2498,
+    "complete": true
+   },
+   "val_unseen/k7d_dqn_ep2000": {
+    "n": 203,
+    "expected": 2826,
+    "complete": false
+   },
+   "val_unseen/k7d_sac_ep5000": {
+    "n": 48,
+    "expected": 2826,
+    "complete": false
+   },
+   "val_unseen/k7d_td3_ep4500": {
+    "n": 0,
+    "expected": 2826,
+    "complete": false
+   },
+   "val_unseen/k7d_ddpg_ep1000": {
+    "n": 2235,
+    "expected": 2826,
+    "complete": false
+   },
+   "val_unseen/k7d_ppo_ep3000": {
+    "n": 139,
+    "expected": 2826,
+    "complete": false
+   },
+   "val_unseen/fixed_max_quality_pure": {
+    "n": 2826,
+    "expected": 2826,
+    "complete": true
+   }
+  },
+  "checks": {
+   "five_training_5000": true,
+   "dev300_selection_all5": true,
+   "max_quality_f1_val_complete": true,
+   "formal_val_drl_complete": false,
+   "fixed_reuse_audit_files": true,
+   "final_report_exists": false,
+   "all_previous_k7d_complete": false
+  },
+  "note": "Phase 0 executed while prior K7-D formal Val/finalization may still be completing; all Phase 0 checks will be re-verified before any K7-D-SR claim of K7-D completion."
+ },
+ "config_hashes": {
+  "pool_config_sha256": "13b7055dd03142ae872f9f2e7eba1d2d2287d652023d7039cdcd1a4faac417f7",
+  "norm_file_sha256": "e69d30a88319a4b138629e9af945ec21c4fca613161eaa244f4ec3ae4b919932",
+  "dev300_manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+  "val_manifest_sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+  "deploy_official_sha256": "19441011d609b4f2f4bca3f245fbc0ed280e36c80a3b3a13fe72c5fb95008ff2",
+  "deploy_all_tasks_sha256": "6f4593beff1c1b56c6f7480e10e6dcbe0a774c9094d588b4e4c99c2860525c42",
+  "train1000_tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af"
+ },
+ "experts": {
+  "small": {
+   "checkpoint": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt",
+   "exists": true,
+   "bytes": 8965209,
+   "sha256_config": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+   "sha256_actual": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+   "sha_match": true,
+   "dev_macro_f1": 0.6132454103678778,
+   "loader": "stage11_small_mec4",
+   "gflops": 0.004473344,
+   "ckpt_epoch": 15,
+   "provenance": "Stage-14 2026-12 Small-R3 retrain (SmallMEC4)"
+  },
+  "medium": {
+   "checkpoint": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt",
+   "exists": true,
+   "bytes": 664060153,
+   "sha256_config": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+   "sha256_actual": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+   "sha_match": true,
+   "dev_macro_f1": 0.5994739901581578,
+   "loader": "stage14_preset",
+   "gflops": 14.978528,
+   "ckpt_epoch": 13,
+   "provenance": "Stage-14 2026-12 Medium retrain (MediumPreset)"
+  },
+  "ts": {
+   "checkpoint": "/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt",
+   "exists": true,
+   "bytes": 844774583,
+   "sha256_config": "92f7e9caf135ee8c2a5cc19b219b19ec3e619730abb3a764b85dde88eb37e938",
+   "sha256_actual": "92f7e9caf135ee8c2a5cc19b219b19ec3e619730abb3a764b85dde88eb37e938",
+   "sha_match": true,
+   "dev_macro_f1": 0.6459113914100157,
+   "loader": "stage14_preset",
+   "gflops": 39.671126,
+   "ckpt_epoch": 19,
+   "provenance": "Stage-14 2026-12 Transformer-S retrain + ep12-16 extension"
+  },
+  "tm": {
+   "checkpoint": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt",
+   "exists": true,
+   "bytes": 1994326545,
+   "sha256_config": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+   "sha256_actual": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+   "sha_match": true,
+   "dev_macro_f1": 0.6421292805855306,
+   "loader": "stage14_preset",
+   "gflops": 100.025418,
+   "ckpt_epoch": 8,
+   "provenance": "Stage-14 2026-12 Transformer-M-R3 retrain"
+  },
+  "large": {
+   "checkpoint": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt",
+   "exists": true,
+   "bytes": 4139578263,
+   "sha256_config": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b",
+   "sha256_actual": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b",
+   "sha_match": true,
+   "dev_macro_f1": 0.6394591636780703,
+   "loader": "stage14_preset",
+   "gflops": 199.723981,
+   "ckpt_epoch": 16,
+   "provenance": "Stage-14 2026-12 Large-R4 retrain"
+  }
+ },
+ "historical_expert_val_seen_closed_loop": {
+  "small": {
+   "manifest_recorded_ckpt": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt",
+   "manifest_recorded_sha256": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+   "current_val_seen_sr_recorded": 0.41793434747798236,
+   "current_val_seen_n_recorded": 2498,
+   "sha_matches_current_pool": true,
+   "usable_as_prior": false,
+   "reason": "Val-Seen is forbidden as quality prior; moreover historical manifest checkpoint/sha may not match the exact current stage14r ext checkpoints; no historical Dev-300 expert closed-loop results found."
+  },
+  "medium": {
+   "manifest_recorded_ckpt": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt",
+   "manifest_recorded_sha256": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+   "current_val_seen_sr_recorded": 0.3542834267413931,
+   "current_val_seen_n_recorded": 2498,
+   "sha_matches_current_pool": true,
+   "usable_as_prior": false,
+   "reason": "Val-Seen is forbidden as quality prior; moreover historical manifest checkpoint/sha may not match the exact current stage14r ext checkpoints; no historical Dev-300 expert closed-loop results found."
+  },
+  "ts": {
+   "manifest_recorded_ckpt": "/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt",
+   "manifest_recorded_sha256": "3db3b23abd63f5cff3331b8660247e246d0c20ee4ba951fba618af23c91021ed",
+   "current_val_seen_sr_recorded": 0.588070456365092,
+   "current_val_seen_n_recorded": 2498,
+   "sha_matches_current_pool": false,
+   "usable_as_prior": false,
+   "reason": "Val-Seen is forbidden as quality prior; moreover historical manifest checkpoint/sha may not match the exact current stage14r ext checkpoints; no historical Dev-300 expert closed-loop results found."
+  },
+  "tm": {
+   "manifest_recorded_ckpt": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt",
+   "manifest_recorded_sha256": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+   "current_val_seen_sr_recorded": 0.5612489991993594,
+   "current_val_seen_n_recorded": 2498,
+   "sha_matches_current_pool": true,
+   "usable_as_prior": false,
+   "reason": "Val-Seen is forbidden as quality prior; moreover historical manifest checkpoint/sha may not match the exact current stage14r ext checkpoints; no historical Dev-300 expert closed-loop results found."
+  },
+  "large": {
+   "manifest_recorded_ckpt": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt",
+   "manifest_recorded_sha256": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b",
+   "current_val_seen_sr_recorded": 0.5368294635708567,
+   "current_val_seen_n_recorded": 2498,
+   "sha_matches_current_pool": true,
+   "usable_as_prior": false,
+   "reason": "Val-Seen is forbidden as quality prior; moreover historical manifest checkpoint/sha may not match the exact current stage14r ext checkpoints; no historical Dev-300 expert closed-loop results found."
+  }
+ },
+ "historical_dev300_expert_closed_loop_found": false,
+ "overlap": {
+  "exp_dev_n": 370,
+  "exp_train_n": 18151,
+  "mem_n": 18521,
+  "train_seen_n": 22002,
+  "leftover_n": 3481,
+  "dev300_in_memmap": 300,
+  "dev300_in_exp_train": 294,
+  "dev300_in_exp_dev": 6,
+  "dev300_in_train1000": 0,
+  "dev300_in_k4a": 0,
+  "dev300_in_k4b": 0,
+  "val_identity": {
+   "dev300_unique_ids": 300,
+   "dev300_vs_val_seen_id_overlap": 0,
+   "dev300_vs_val_unseen_id_overlap": 0,
+   "dev300_vs_val_seen_map_start_target_overlap": 0,
+   "dev300_vs_val_unseen_map_start_target_overlap": 0,
+   "dev300_vs_train1000_id_overlap": 0,
+   "note": "Val-Seen/Val-Unseen indices refer to separate official split files; comparison uses episode_id and (map,start,target) identity."
+  }
+ },
+ "calibration_decision": {
+  "task_set": "fixed Dev-300 (300 tasks)",
+  "manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k6_reward_weight_ablation/diagnostics/configs/dev300_manifest.json",
+  "manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+  "decision": "Use fixed Dev-300 as training-side expert quality calibration set because all existing 300-task pools show heavy overlap with expert training (294/300 for Dev-300, 293/300 for K4-A) and no suitable existing truly independent fixed 300-task validation set was found; Stage14 internal dev370 is not a fixed 300-task independent test (used for checkpoint selection; overlaps DRL/predictor training). Clear limitation: results are training-side quality calibration, NOT independent expert generalization; all five experts share identical calibration tasks; Val-Seen/Val-Unseen truth never used for prior.",
+  "alternatives_checked": {
+   "K4A_300_overlap_exp_train": 293,
+   "K4B_500_overlap_exp_train": 491,
+   "Stage14_dev370_overlap_train1000": 20,
+   "Stage14_dev370_overlap_k4a": 7,
+   "Stage14_dev370_overlap_k4b": 9,
+   "leftover3481_not_in_expert_pool_n": 3481,
+   "leftover_note": "excluded from Stage14 teacher-quality pool; not an existing fixed validation set; constructing a new 300-task set from leftovers would change calibration distribution and is not required because directive allows training-side Dev-300 calibration with limitation disclosure"
+  }
+ }
+}

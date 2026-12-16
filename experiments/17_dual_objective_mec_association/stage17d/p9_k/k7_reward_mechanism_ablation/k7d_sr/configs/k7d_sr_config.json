@@ -1,0 +1,88 @@
+{
+ "experiment": "K7-D-SR",
+ "name_zh": "MEC专家闭环导航质量先验消融实验",
+ "branch": "exp/citynav-mec-fixed50m-topdown",
+ "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
+ "expert_pool": "stage14r",
+ "pool_config": "experiments/17_dual_objective_mec_association/configs/expert_pool_stage14r.json",
+ "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+ "calibration": {
+  "task_set": "fixed Dev-300 (K6/K7-D)",
+  "manifest_path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k6_reward_weight_ablation/diagnostics/configs/dev300_manifest.json",
+  "manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+  "n_tasks": 300,
+  "independence_status": "training-side calibration with overlap; NOT a fully independent expert generalization test",
+  "note": "Dev-300 overlaps expert Stage14 gradient training subset 294/300 and expert internal dev holdout 6/300; 0 overlap with DRL train1000, deployed predictor training tasks, Val-Seen, Val-Unseen; no existing suitable fixed 300-task independent expert validation set found; see K7D_SR_TASK_OVERLAP_AUDIT.csv and K7D_SR_HISTORY_CONFIG_AUDIT.md"
+ },
+ "val": {
+  "manifest_path": "experiments/06_closed_loop_success_rate/results/seed42/manifest.json",
+  "manifest_sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+  "val_seen_n": 2498,
+  "val_unseen_n": 2826,
+  "deploy_official": "experiments/mec_deployment_feasibility/results/mec_positions_k10.json",
+  "deploy_official_sha256": "19441011d609b4f2f4bca3f245fbc0ed280e36c80a3b3a13fe72c5fb95008ff2",
+  "deploy_all_tasks": "experiments/mec_deployment_feasibility/results/mec_positions_k10_all_tasks.json",
+  "deploy_all_tasks_sha256": "6f4593beff1c1b56c6f7480e10e6dcbe0a774c9094d588b4e4c99c2860525c42"
+ },
+ "reward": {
+  "formula": "G=0.3*S+0.7*(1-D/80000)",
+  "reward_a": 0.3,
+  "reward_b": 0.7,
+  "d_upper_ms": 80000.0,
+  "gamma": 1.0,
+  "historical_sr_denominator": false,
+  "step_reward": "-0.7*d_t/80000",
+  "terminal_reward": "0.7+0.3*S"
+ },
+ "policies": [
+  "min_latency",
+  "max_quality_f1",
+  "max_quality_sr",
+  "weighted05_f1",
+  "weighted05_sr"
+ ],
+ "seed": 42,
+ "expert_eval": {
+  "script": "k7d_sr/scripts/expert_only_eval.py",
+  "n_tasks": 300,
+  "experts": [
+   "small",
+   "medium",
+   "ts",
+   "tm",
+   "large"
+  ],
+  "step_cap": 200,
+  "output_root": "/data/citynav_mec/runs/p9_k/k7d_sr/expert_eval/dev300"
+ },
+ "prior_json": "reports/K7D_EXPERT_SR_PRIOR.json",
+ "prior_manifest": "reports/K7D_EXPERT_SR_MANIFEST.json",
+ "new_policy_eval": {
+  "script": "k7d_sr/scripts/k7d_sr_eval.py",
+  "runs": [
+   {
+    "split": "val_seen",
+    "policy": "max_quality_sr",
+    "method": "fixed_max_quality_sr"
+   },
+   {
+    "split": "val_seen",
+    "policy": "weighted05_sr",
+    "method": "fixed_weighted05_sr"
+   },
+   {
+    "split": "val_unseen",
+    "policy": "max_quality_sr",
+    "method": "fixed_max_quality_sr"
+   },
+   {
+    "split": "val_unseen",
+    "policy": "weighted05_sr",
+    "method": "fixed_weighted05_sr"
+   }
+  ],
+  "output_root": "/data/citynav_mec/runs/p9_k/k7d_sr/eval"
+ },
+ "pool_config_sha256": "13b7055dd03142ae872f9f2e7eba1d2d2287d652023d7039cdcd1a4faac417f7",
+ "norm_file_sha256": "e69d30a88319a4b138629e9af945ec21c4fca613161eaa244f4ec3ae4b919932"
+}
