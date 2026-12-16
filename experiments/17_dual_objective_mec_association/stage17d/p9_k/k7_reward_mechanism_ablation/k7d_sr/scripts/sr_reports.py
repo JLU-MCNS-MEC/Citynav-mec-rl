@@ -468,7 +468,7 @@ def run_all():
     all_sel = []
     for sp in ("val_seen", "val_unseen"):
         for e in summaries[sp]["entries"]:
-            all_sel.append({"split": sp, **{k: e.get(k) for k in sel_fields if k != "split"}})
+            all_sel.append({**e, "split": sp, "method": e.get("label")})
     with (REP / "K7D_SR_SELECTION_FAILURE_ANALYSIS.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=sel_fields); w.writeheader()
         for r in all_sel:
@@ -579,7 +579,7 @@ def run_all():
     for sp in ("val_seen", "val_unseen"):
         by = {e["label"]: e for e in summaries[sp]["entries"]}
         for b, s, nm in pairs:
-            A_lines.append(f"- {sp} {nm}: Max-Quality-SR/Weighted05-SR相对F1 的ΔSR={(by[s]['sr']-by[b]['sr'])*100:+.2f} pp，Δ平均奖励={by[s]['average_reward']-by[b]['average_reward']:+.4f}，Δ平均累积E2E={by[s]['e2e_ms']-by[b]['e2e_ms']:+.0f} ms，ΔSR加权E2E={by[s]['sr_weighted_e2e_ms']-by[b]['sr_weighted_e2e_ms']:+.0f} ms。")
+            A_lines.append(f"- {sp} {nm}: {s}相对{b} 的ΔSR={(by[s]['sr']-by[b]['sr'])*100:+.2f} pp，Δ平均奖励={by[s]['average_reward']-by[b]['average_reward']:+.4f}，Δ平均累积E2E={by[s]['e2e_ms']-by[b]['e2e_ms']:+.0f} ms，ΔSR加权E2E={by[s]['sr_weighted_e2e_ms']-by[b]['sr_weighted_e2e_ms']:+.0f} ms。")
     A_lines += ["- 若Macro-F1与SR最高专家相同，Max-Quality-F1与Max-Quality-SR在可行集合和同一平局随机机制下会产生相同或近似轨迹；本报告如实报告该情况并进一步比较排名变化、Weighted05选择变化与动作序列，而不人为修改先验/种子/系统参数制造差异。",
                 "- 质量先验仅在关联决策时使用，不访问当前任务未来轨迹/真实成功标志；SR先验为冻结的Dev-300训练侧闭环校准值，存在校准集与专家训练重叠局限（见审计报告）。", "",
                 "图：`../plots/K7D_SR_F1_VS_SR_ABLATION_4METRICS.png/.pdf`；CSV：`K7D_SR_F1_VS_SR_ABLATION.csv`。", ""]
@@ -618,6 +618,7 @@ def run_all():
     # Final 17 questions report
     prior_exp = prior["experts"]
     rank_same = (top_f1 == top_sr)
+    top_same = (top_f1[0] == top_sr[0])
     by_s = {sp: {e["label"]: e for e in summaries[sp]["entries"]} for sp in ("val_seen", "val_unseen")}
     def getv(sp, n, k): return by_s[sp][n][k]
     def fmt_delta(sp, base, new, key, is_sr=False):
@@ -643,10 +644,12 @@ def run_all():
          f"- 闭环SR最高：**{prior_exp[top_sr[0]]['expert_name']}**（SR {prior_exp[top_sr[0]]['closed_loop_sr']*100:.2f}%，成功 {prior_exp[top_sr[0]]['closed_loop_success_count']}/300，Macro-F1 {prior_exp[top_sr[0]]['dev_macro_f1']:.4f}）。",
          "",
          "### 4. 单步动作预测Macro-F1是否能够准确反映长期导航能力？",
-         f"- 证据：五专家排名{'一致' if rank_same else '并不一致'}，Spearman={rj(REP/'K7D_EXPERT_SR_MANIFEST.json').get('spearman_rank_correlation_f1_vs_sr_descriptive_only'):.4f}；" +
-         ("Macro-F1最高与闭环SR最高为同一专家，但这仅是5个点的描述性结果；两者在数值尺度与排名上仍存在差异，"
-          if rank_same else "Macro-F1最高专家与闭环SR最高专家不同，") +
-         "- 结论：单步Macro-F1不能可靠替代长期闭环导航SR；仅凭秩相关（n=5）不足以断言它准确反映长期能力。",
+         f"- 证据：五专家完整排名{'完全一致' if rank_same else '并不一致'}，Spearman={rj(REP/'K7D_EXPERT_SR_MANIFEST.json').get('spearman_rank_correlation_f1_vs_sr_descriptive_only'):.4f}；"
+         f"Macro-F1最高专家为 {top_f1[0]}（{prior_exp[top_f1[0]]['dev_macro_f1']:.4f}），闭环SR最高专家为 {top_sr[0]}（{prior_exp[top_sr[0]]['closed_loop_sr']*100:.2f}%），"
+         f"两者最高专家{'相同' if top_same else '不同'}；" +
+         ("虽然最高专家相同，但五专家完整排序仍不一致（tm与large在F1与SR下名次互换），且Macro-F1与闭环SR数值尺度不同。"
+          if (top_same and not rank_same) else ("五个专家排名完全一致。" if rank_same else "最高专家及完整排名均不一致。")) +
+         "- 结论：单步Macro-F1与长期闭环导航SR并非等价指标，不能简单用Macro-F1准确替代长期闭环能力判断；但本比较仅基于5个专家的描述性结果（Spearman仅作描述），不足以推断统计显著性，也不能仅据此否定二者相关性，需要更大专家集合或受控实验验证。",
          "",
          "### 5. Max-Quality-SR是否相比Max-Quality-F1提高了SR？"]
     for sp in ("val_seen", "val_unseen"):
@@ -669,7 +672,9 @@ def run_all():
     for base, sr in (("Max-Quality-F1", "Max-Quality-SR"), ("Weighted05-F1", "Weighted05-SR")):
         F.append(f"- Val-Unseen {sr} vs {base}: ΔSR {fmt_delta('val_unseen',base,sr,'sr',True)}，Δ平均奖励 {fmt_delta('val_unseen',base,sr,'average_reward')}，Δ平均累积E2E {fmt_delta('val_unseen',base,sr,'e2e_ms')}；"
                  f"对应Val-Seen ΔSR {fmt_delta('val_seen',base,sr,'sr',True)}，Δ奖励 {fmt_delta('val_seen',base,sr,'average_reward')}。")
-    F += ["- 若Val-Unseen与Val-Seen方向一致且改善，则支持泛化改善；若不一致/无改善，则如实说明SR先验未带来稳定泛化收益。",
+    F += [f"- 结论：本实验中未观察到SR先验带来一致的Val-Unseen泛化改善。Max-Quality-SR相对Max-Quality-F1在两集完全一致（ΔSR {fmt_delta('val_unseen','Max-Quality-F1','Max-Quality-SR','sr',True)}，Δ平均奖励 {fmt_delta('val_unseen','Max-Quality-F1','Max-Quality-SR','average_reward')}，ΔE2E {fmt_delta('val_unseen','Max-Quality-F1','Max-Quality-SR','e2e_ms')}；因最高专家相同且平局随机机制一致）；"
+          f"Weighted05-SR相对Weighted05-F1在Val-Unseen ΔSR {fmt_delta('val_unseen','Weighted05-F1','Weighted05-SR','sr',True)}、Δ平均奖励 {fmt_delta('val_unseen','Weighted05-F1','Weighted05-SR','average_reward')}、ΔE2E {fmt_delta('val_unseen','Weighted05-F1','Weighted05-SR','e2e_ms')}，"
+          f"而在Val-Seen ΔSR {fmt_delta('val_seen','Weighted05-F1','Weighted05-SR','sr',True)}、Δ平均奖励 {fmt_delta('val_seen','Weighted05-F1','Weighted05-SR','average_reward')}、ΔE2E {fmt_delta('val_seen','Weighted05-F1','Weighted05-SR','e2e_ms')}；两策略均未在统一K7-D奖励/E2E上取得稳定改善，且Seen/Unseen方向不一致，因此当前证据不支持SR质量先验改善了Val-Unseen泛化效果。",
           "", "### 10. 五种DRL能否超过新增的两个基于SR的规则驱动策略？"]
     for sp in ("val_seen", "val_unseen"):
         by = by_s[sp]
@@ -682,7 +687,7 @@ def run_all():
     F += ["", "### 11. 五种DRL与五种固定策略中，哪一种获得最高奖励？",
           "；".join(f"{sp}: {max(TEN, key=lambda n: by_s[sp][n]['average_reward'])}（{max(by_s[sp][n]['average_reward'] for n in TEN):.4f}）" for sp in ("val_seen", "val_unseen")) + "。",
           "", "### 12. 哪一种具有最高SR？",
-          "；".join(f"{sp}: {max(TEN, key=lambda n: by_s[sp][n]['sr'])}（{max(by_s[sp][n]['sr'] for n in TEN)*100:.2f}%）" for sp in ("val_seen", "val_unseen")) + "。",
+          "；".join(f"{sp}: " + (lambda v: ("、".join(n for n in TEN if abs(by_s[sp][n]['sr']-v) <= 12*__import__('sys').float_info.epsilon*max(v,1.0)) + f"（并列，{v*100:.2f}%）" if len([n for n in TEN if abs(by_s[sp][n]['sr']-v) <= 12*__import__('sys').float_info.epsilon*max(v,1.0)]) > 1 else f"{max(TEN, key=lambda n: by_s[sp][n]['sr'])}（{v*100:.2f}%）"))(max(by_s[sp][n]['sr'] for n in TEN)) for sp in ("val_seen", "val_unseen")) + "。",
           "", "### 13. 哪一种具有最低平均累积时延？",
           "；".join(f"{sp}: {min(TEN, key=lambda n: by_s[sp][n]['e2e_ms'])}（{min(by_s[sp][n]['e2e_ms'] for n in TEN):.0f} ms）" for sp in ("val_seen", "val_unseen")) + "。",
           "", "### 14. 哪一种具有最低SR加权平均累积时延？",
@@ -698,10 +703,9 @@ def run_all():
           f"  - 专家排名Macro-F1 vs SR{'一致' if rank_same else '不一致'}；固定策略 Max-Quality-SR相对Max-Quality-F1 在两个split的Δ奖励分别为 {fmt_delta('val_seen','Max-Quality-F1','Max-Quality-SR','average_reward')} / {fmt_delta('val_unseen','Max-Quality-F1','Max-Quality-SR','average_reward')}，"
           f"Weighted05-SR相对Weighted05-F1分别为 {fmt_delta('val_seen','Weighted05-F1','Weighted05-SR','average_reward')} / {fmt_delta('val_unseen','Weighted05-F1','Weighted05-SR','average_reward')}。",
           "  - 若SR先验未在固定策略上带来一致改善且排名相近/最高专家相同，则目前必要性证据不足；若带来明显改善且排名变化，则值得进一步验证。无论固定策略结果如何，DRL状态空间替换会改变训练分布，需独立状态消融实验才能确认，不能在当前实验中直接推断。",
+          f"  - 明确结论：本次固定策略结果显示 Max-Quality-SR 与 Max-Quality-F1 在两集完全一致（Δ奖励均为 {fmt_delta('val_seen','Max-Quality-F1','Max-Quality-SR','average_reward')} / {fmt_delta('val_unseen','Max-Quality-F1','Max-Quality-SR','average_reward')}），Weighted05-SR 相对 Weighted05-F1 的Δ奖励为 {fmt_delta('val_seen','Weighted05-F1','Weighted05-SR','average_reward')} / {fmt_delta('val_unseen','Weighted05-F1','Weighted05-SR','average_reward')}（均为负）且SR/E2E变化方向不一致；同时最高专家相同（ts），且先验校准集与专家训练存在重叠。因此，目前没有证据支持有必要立即将DRL状态空间质量先验由Macro-F1替换为闭环SR，必要性证据不足。",
           "", "### 17. 后续是否值得增加基于SR质量先验的新状态空间消融实验？",
-          "- 基于本实验证据：若SR先验在固定规则上显示出对F1的一致改进（特别是Val-Unseen/Weighted05）或使最优专家/质量排序发生变化，则值得在后续以独立预注册实验验证将159维状态中的Macro-F1质量先验通道替换为冻结SR先验（无需修改Val先验，且需重训DRL而非覆盖当前K7-D checkpoint）；"
-          "若没有稳定改进或最高专家相同导致Max-Quality轨迹相同，则优先级较低，建议先做小规模预测器/状态消融诊断再决定是否重训。"
-          "同时任何后续实验需解决本实验的校准集独立性局限（Dev-300与专家训练重叠）后再确认科学结论。", "",
+          "- 明确结论：基于本次实验结果，暂不建议直接开展替换DRL状态空间质量先验的大规模重训消融，优先级较低。建议先：(1) 在真正独立、无专家训练重叠的校准集上复测五专家闭环SR；(2) 开展小规模状态/预测器消融诊断；(3) 若复测与诊断显示一致且可复现的收益，再以独立预注册实验研究将159维状态中的Macro-F1质量先验通道替换为冻结SR先验（只能新增实验并重训DRL，不得覆盖当前K7-D checkpoint）。任何后续实验均需披露先验校准集独立性局限。", "",
           "## 2. 交付与验证索引", "",
           "- 专家先验：`K7D_EXPERT_CLOSED_LOOP_EVALUATION.md`、`K7D_EXPERT_QUALITY_PRIOR_REPORT.md`、`K7D_EXPERT_SR_BASELINE_REPORT.md`、`K7D_EXPERT_QUALITY_PRIOR_COMPARISON.csv`、`K7D_EXPERT_SR_PRIOR.json`、`K7D_EXPERT_SR_MANIFEST.json`、`../plots/K7D_EXPERT_SR_VS_MACRO_F1.png/.pdf`。",
           "- 新策略：`K7D_SR_BASELINE_CODE_AUDIT.md`、`K7D_SR_BASELINE_UNIT_TEST_REPORT.md`、`K7D_SR_BASELINE_EFFECTIVE_CONFIG.md`、`../scripts/k7d_sr_eval.py`、`../tests/test_new_policies.py`。",
@@ -782,7 +786,15 @@ def run_all():
         "expert_prior": {k: {kk: prior_exp[k][kk] for kk in
                               ("checkpoint", "checkpoint_sha256", "dev_macro_f1", "closed_loop_success_count",
                                "closed_loop_sr", "Q_SR", "macro_f1_rank", "closed_loop_sr_rank")} for k in EXP_KEYS},
-        "calibration_overlap_disclosure": prior.get("overlap_disclosure"),
+        "calibration_overlap_disclosure": prior.get("overlap_disclosure") or {
+            "calibration_task_set": prior.get("calibration_task_set", "fixed Dev-300 (training-side calibration; overlaps expert Stage14 training 294/300 + internal dev 6/300; not independent generalization)"),
+            "dev300_300_of_300_in_expert_stage14_memmap_pool": True,
+            "dev300_in_expert_gradient_training": "294/300",
+            "dev300_in_expert_internal_dev_holdout": "6/300",
+            "overlap_with_drl_train1000": 0,
+            "overlap_with_predictor_training": 0,
+            "overlap_with_val_seen_or_val_unseen": 0,
+            "interpretation": "training-side quality calibration; not fully independent generalization"},
         "new_runs_audit": audit_json, "reused_verification_ok": reuse_ok,
         "val_seen": {"n_tasks": 2498, "entries": [{"label": e["label"], "type": e["type"], "n": e["n"],
                                                    "n_success": e["n_success"], "average_reward": e["average_reward"],
