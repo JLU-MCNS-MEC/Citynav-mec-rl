@@ -685,7 +685,8 @@ def build_final_report(train_scan, val, audit_stats, correctness_rows):
         for sp in ("val_seen", "val_unseen"):
             es = by_split[sp][ALGO_UP[a]]
             q16.append((ALGO_UP[a], sp, es["premature_stop"], es["step_cap"], es["out_of_bounds"], es["collision"],
-                        tr_ff.get("premature_stop") if tr_ff else None,
+                        (tr_ff.get("premature_stop", {}).get("share_all")
+                         if tr_ff and "premature_stop" in tr_ff else None),
                         tr_ff.get("last500_premature_stop") if tr_ff else None,
                         tr_ff.get("premature_stop", {}).get("mean_offline_reward") if tr_ff and "premature_stop" in tr_ff else None,
                         tr_ff.get("premature_stop", {}).get("mean_d_ms") if tr_ff and "premature_stop" in tr_ff else None,
