@@ -1,6 +1,6 @@
 # K7-D-SR 部分新增闭环测评进度
 
-时间：2026-12-16 17:36:02
+时间：2026-12-16 17:37:41
 
 ## 冻结先验
 
@@ -12,9 +12,9 @@
 
 - val_seen Max-Quality-SR: 2498/2498 (100.0%) complete=True
   - 当前journal：SR=58.33%，平均累积E2E=13814 ms，平均Reward=0.7541
-- val_seen Weighted05-SR: 2470/2498 (98.9%) complete=False
-  - 当前journal：SR=55.79%，平均累积E2E=8551 ms，平均Reward=0.7925
-- val_unseen Max-Quality-SR: 2135/2826 (75.5%) complete=False
-  - 当前journal：SR=52.69%，平均累积E2E=15630 ms，平均Reward=0.7213
-- val_unseen Weighted05-SR: 2180/2826 (77.1%) complete=False
-  - 当前journal：SR=51.88%，平均累积E2E=9423 ms，平均Reward=0.7732
+- val_seen Weighted05-SR: 2498/2498 (100.0%) complete=True
+  - 当前journal：SR=55.76%，平均累积E2E=8587 ms，平均Reward=0.7922
+- val_unseen Max-Quality-SR: 2167/2826 (76.7%) complete=False
+  - 当前journal：SR=52.75%，平均累积E2E=15689 ms，平均Reward=0.7210
+- val_unseen Weighted05-SR: 2218/2826 (78.5%) complete=False
+  - 当前journal：SR=51.89%，平均累积E2E=9467 ms，平均Reward=0.7728
