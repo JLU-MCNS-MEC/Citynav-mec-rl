@@ -191,7 +191,7 @@ def compose_report(state):
     # in progress & pending
     inprog = []
     for od, info in ps["train"].items():
-        key = Path(od).name.replace("D_", "").upper()
+        key = Path(od).name.split("_", 1)[1].upper()
         inprog.append(f"K7-D-{key}训练(GPU{info['gpu']},pid={info['pid']})")
     for (sp, method), info in ps["eval"].items():
         inprog.append(f"DRL评测 {sp}/{method}(GPU{info['gpu']},pid={info['pid']})")
@@ -258,7 +258,7 @@ def compose_report(state):
         gs = gpus.get(g, {})
         tasks = []
         for od, info in ps["train"].items():
-            if info["gpu"] == g: tasks.append("K7-D-" + Path(od).name.replace("D_", "").upper())
+            if info["gpu"] == g: tasks.append("K7-D-" + Path(od).name.split("_", 1)[1].upper())
         for (sp, method), info in ps["eval"].items():
             if info["gpu"] == g: tasks.append(f"{sp}/{method}")
         for (sp, method), info in ps["maxq"].items():

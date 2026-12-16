@@ -17,6 +17,7 @@ CMDS = {
     "k7d_orch": (f"bash -c 'while true; do flock -n {EVAL_LOGD/'orch.lock'} {PY} -I {HERE/'k7d_orchestrator.py'} >> {EVAL_LOGD/'orchestrator_stdout.log'} 2>&1; sleep 5; done'", "k7d_orchestrator.py"),
     "k7d_maxq": (f"bash -c 'while true; do {PY} -I {HERE/'run_fixed_maxq_pure.py'} >> {LOGD/'fixed_maxq_stdout.log'} 2>&1; sleep 5; done'", "run_fixed_maxq_pure.py"),
     "k7_push_loop": (f"bash -c 'while true; do {PY} -I {HERE/'k7_push_loop.py'} >> {LOGD/'push_loop_stdout.log'} 2>&1; sleep 5; done'", "k7_push_loop.py"),
+    "k7d_stage": (f"bash -c 'while true; do {PY} -I {HERE/'k7d_stage_daemon.py'} >> {LOGD/'stage_daemon_stdout.log'} 2>&1; sleep 5; done'", "k7d_stage_daemon.py"),
 }
 
 
@@ -72,6 +73,8 @@ def main():
             actions += ensure_session("k7d_orch", CMDS["k7d_orch"][0], "k7d_orchestrator.py", ps,
                                       done_check=lambda: (EVAL_LOGD / "ALL_EVAL_DONE").exists())
             actions += ensure_session("k7_push_loop", CMDS["k7_push_loop"][0], "k7_push_loop.py", ps)
+            actions += ensure_session("k7d_stage", CMDS["k7d_stage"][0], "k7d_stage_daemon.py", ps,
+                                      done_check=lambda: (LOGD / "FINAL_PUBLISHED").exists())
             # freshness checks
             for a in ("dqn", "sac", "td3", "ddpg", "ppo"):
                 hp = Path("/data/citynav_mec/runs/p9_k/k7d") / f"D_{a}/history.jsonl"

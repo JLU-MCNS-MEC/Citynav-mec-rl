@@ -222,20 +222,20 @@ def ablation():
     abl["K7-D"] = k7d
     # 2x2 DQN/SAC: reward actual, SR, E2E, unified reference K7-D
     for algo in ("DQN", "SAC"):
-        fig, axes = plt.subplots(1, 4, figsize=(22, 4.5))
-        for ax, key, title, scale in zip(axes,
+        fig, axes = plt.subplots(2, 2, figsize=(13.5, 8.4))
+        for ax, key, title, scale in zip(axes.flat,
             ("rew", "ref_k7d", "sr", "e2e"),
-            ("Actual Training Reward M100", "Unified Reference Reward K7-D M100",
-             "Success Rate M100 (%)", "Cumulative E2E M100 (ms)"),
+            ("(a) Actual Training Reward M100", "(b) Unified Reference Reward K7-D M100\n0.3S+0.7(1-D/80000)",
+             "(c) Success Rate M100 (%)", "(d) Cumulative E2E M100 (ms)"),
             (1.0, 1.0, 100.0, 1.0)):
             for cfg in ("K6-B", "K6-D", "K7-A", "K7-D"):
                 v = abl.get(cfg, {}).get(algo)
                 if v is None: continue
                 ax.plot(v["ep"], m100(v[key]) * scale, color=CFG_COL[cfg], lw=1.2, label=cfg)
             if key == "sr": ax.set_ylim(0, 100)
-            ax.set_xlim(0, 5000); ax.set_title(title, fontsize=9); ax.set_xlabel("Episode")
+            ax.set_xlim(0, 5000); ax.set_title(title, fontsize=10); ax.set_xlabel("Episode")
             ax.grid(axis="y", color="#e1e0d9", lw=0.7); ax.spines[["top", "right"]].set_visible(False)
-        axes[0].legend(frameon=False, fontsize=7, ncol=2)
+        axes[0, 0].legend(frameon=False, fontsize=8, ncol=2)
         fig.suptitle(f"{algo}: K6-B (SR-denom 0.1/0.9) vs K6-D (SR-denom 0.3/0.7) vs "
                      f"K7-A (fixed 0.1/0.9) vs K7-D (fixed 0.3/0.7)", fontsize=11)
         fig.tight_layout(rect=[0, 0, 1, 0.94])
@@ -327,6 +327,13 @@ def ablation():
     lines += ["", "图：`k7d_ablation_dqn_2x2_reward_sr_e2e.png`、`k7d_ablation_sac_2x2_reward_sr_e2e.png`、"
               "`k7d_ablation_{td3,ddpg,ppo}_k6b_k6d_k7d.png`、`k7d_ablation_first_last500_stats.png`；"
               "CSV：`k7d_ablation_first_last500_stats.csv`。", ""]
+    comp = REP / "K6B_K6D_K7D_VAL_COMPARISON.md"
+    if comp.exists():
+        lines += ["", "## 正式闭环对照（K6-B / K6-D / K7-D）", "",
+                  "以下内容引用正式Val-Seen/Val-Unseen闭环统一Reference对比（K7-A无正式Val结果，不填充）："
+                  "`K6B_K6D_K7D_VAL_COMPARISON.md`；另见 `k6b_k6d_k7d_val_seen_comparison.png/pdf` 与 "
+                  "`k6b_k6d_k7d_val_unseen_comparison.png/pdf`。", ""]
+        lines += comp.read_text().splitlines()[4:]
     (REP / "K6B_K6D_K7A_K7D_ABLATION_REPORT.md").write_text("\n".join(lines) + "\n")
     return stats_rows
 
