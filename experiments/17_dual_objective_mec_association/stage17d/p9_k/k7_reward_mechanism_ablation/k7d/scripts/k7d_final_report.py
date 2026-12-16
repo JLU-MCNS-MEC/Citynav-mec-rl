@@ -1025,7 +1025,7 @@ def completion_manifest(audit_stats):
         "deliverables": {"reports_and_data": rep_entries, "plots": plot_entries},
         "server_full_journals": {
             split: {e["key"]: (str(A.RUNROOT / split / e["key"] / "journal.jsonl") if (A.RUNROOT / split / e["key"] / "journal.jsonl").exists()
-                               else ("reused:" + str(A.OLD_ROOT / split / ("fixed_" + str(e["policy"])))))
+                               else ("reused:" + str(A.OLD_ROOT / split / ("fixed_" + str(e.get("policy", "unknown"))))))
                     for e in val.get(split, {}).get("entries", [])}
             for split in ("val_seen", "val_unseen")},
         "git": {
