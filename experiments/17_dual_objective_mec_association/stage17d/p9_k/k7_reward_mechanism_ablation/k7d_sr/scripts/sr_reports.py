@@ -372,7 +372,8 @@ def run_all():
             if lab in ("Max-Quality-SR", "Weighted05-SR"):
                 ents.append(new_entries[(sp, lab)])
             else:
-                src_label = "Max-Quality-Pure" if lab == "Max-Quality-F1" else lab
+                src_label = {"Max-Quality-F1": "Max-Quality-Pure",
+                             "Weighted05-F1": "Weighted05"}.get(lab, lab)
                 e = load_reused_entry(sp, src_label)
                 if e is None:
                     print("WAIT reused missing", sp, lab); return 2

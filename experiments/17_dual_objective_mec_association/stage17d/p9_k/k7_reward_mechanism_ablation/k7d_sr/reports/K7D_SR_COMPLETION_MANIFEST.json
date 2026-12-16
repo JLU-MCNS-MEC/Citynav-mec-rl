@@ -1,0 +1,714 @@
+{
+ "experiment": "K7-D-SR",
+ "generated_at": "2026-12-16 18:27:45",
+ "branch": "exp/citynav-mec-fixed50m-topdown",
+ "all_tasks_complete": true,
+ "completion_checks": {
+  "five_expert_eval_complete": true,
+  "prior_frozen": true,
+  "f1_sr_comparison_done": true,
+  "new_policy_code_and_tests_done": true,
+  "max_quality_sr_val_seen_complete": true,
+  "max_quality_sr_val_unseen_complete": true,
+  "weighted05_sr_val_seen_complete": true,
+  "weighted05_sr_val_unseen_complete": true,
+  "all_new_metrics_verified": true,
+  "reuse_verified": true,
+  "ten_method_comparison_complete": true,
+  "val_seen_ten_method_chart_done": true,
+  "val_unseen_ten_method_chart_done": true,
+  "f1_sr_ablation_done": true,
+  "expert_selection_failure_analysis_done": true,
+  "final_report_done": true,
+  "all_required_reports_exist": true,
+  "all_required_plots_exist": true,
+  "all_png_dpi_ge_300": true
+ },
+ "expert_prior": {
+  "small": {
+   "checkpoint": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt",
+   "checkpoint_sha256": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+   "dev_macro_f1": 0.6132454103678778,
+   "closed_loop_success_count": 139,
+   "closed_loop_sr": 0.4633333333333333,
+   "Q_SR": 0.4633333333333333,
+   "macro_f1_rank": 4,
+   "closed_loop_sr_rank": 4
+  },
+  "medium": {
+   "checkpoint": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt",
+   "checkpoint_sha256": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+   "dev_macro_f1": 0.5994739901581578,
+   "closed_loop_success_count": 95,
+   "closed_loop_sr": 0.31666666666666665,
+   "Q_SR": 0.31666666666666665,
+   "macro_f1_rank": 5,
+   "closed_loop_sr_rank": 5
+  },
+  "ts": {
+   "checkpoint": "/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt",
+   "checkpoint_sha256": "92f7e9caf135ee8c2a5cc19b219b19ec3e619730abb3a764b85dde88eb37e938",
+   "dev_macro_f1": 0.6459113914100157,
+   "closed_loop_success_count": 181,
+   "closed_loop_sr": 0.6033333333333334,
+   "Q_SR": 0.6033333333333334,
+   "macro_f1_rank": 1,
+   "closed_loop_sr_rank": 1
+  },
+  "tm": {
+   "checkpoint": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt",
+   "checkpoint_sha256": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+   "dev_macro_f1": 0.6421292805855306,
+   "closed_loop_success_count": 150,
+   "closed_loop_sr": 0.5,
+   "Q_SR": 0.5,
+   "macro_f1_rank": 2,
+   "closed_loop_sr_rank": 3
+  },
+  "large": {
+   "checkpoint": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt",
+   "checkpoint_sha256": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b",
+   "dev_macro_f1": 0.6394591636780703,
+   "closed_loop_success_count": 166,
+   "closed_loop_sr": 0.5533333333333333,
+   "Q_SR": 0.5533333333333333,
+   "macro_f1_rank": 3,
+   "closed_loop_sr_rank": 2
+  }
+ },
+ "calibration_overlap_disclosure": null,
+ "new_runs_audit": {
+  "generated_at": "2026-12-16 18:27:43",
+  "formula": "G=0.3*S+0.7*(1-D/80000)",
+  "new_runs": [
+   {
+    "split": "val_seen",
+    "method": "Max-Quality-SR",
+    "key": "fixed_max_quality_sr",
+    "policy": "max_quality_sr",
+    "source": "new_k7d_sr_eval",
+    "checkpoint": null,
+    "n": 2498,
+    "n_success": 1457,
+    "average_reward": 0.7541108181289602,
+    "linear_identity_diff": 1.1102230246251565e-16,
+    "max_online_vs_offline_diff": 3.885780586188048e-16,
+    "sr": 0.5832666132906325,
+    "e2e_ms": 13813.618955226239,
+    "sr_weighted_e2e_ms": 23683.19845583744,
+    "steps_mean": 77.0484387510008,
+    "regret_mean": 83.41512159358263,
+    "max_online_vs_formula": 3.885780586188048e-16,
+    "step_latency_sum_max_abs_diff": 3.637978807091713e-12,
+    "all_pass": true
+   },
+   {
+    "split": "val_seen",
+    "method": "Weighted05-SR",
+    "key": "fixed_weighted05_sr",
+    "policy": "weighted05_sr",
+    "source": "new_k7d_sr_eval",
+    "checkpoint": null,
+    "n": 2498,
+    "n_success": 1393,
+    "average_reward": 0.7921583993497439,
+    "linear_identity_diff": 0.0,
+    "max_online_vs_offline_diff": 2.7755575615628914e-16,
+    "sr": 0.5576461168935148,
+    "e2e_ms": 8586.906939235485,
+    "sr_weighted_e2e_ms": 15398.487820682154,
+    "steps_mean": 77.44515612489992,
+    "regret_mean": 18.223838020773414,
+    "max_online_vs_formula": 2.7755575615628914e-16,
+    "step_latency_sum_max_abs_diff": 3.637978807091713e-12,
+    "all_pass": true
+   },
+   {
+    "split": "val_unseen",
+    "method": "Max-Quality-SR",
+    "key": "fixed_max_quality_sr",
+    "policy": "max_quality_sr",
+    "source": "new_k7d_sr_eval",
+    "checkpoint": null,
+    "n": 2826,
+    "n_success": 1458,
+    "average_reward": 0.7094719382694514,
+    "linear_identity_diff": 1.1102230246251565e-16,
+    "max_online_vs_offline_diff": 4.440892098500626e-16,
+    "sr": 0.5159235668789809,
+    "e2e_ms": 16606.3007764849,
+    "sr_weighted_e2e_ms": 32187.521258125053,
+    "steps_mean": 89.81104033970276,
+    "regret_mean": 94.62861481476487,
+    "max_online_vs_formula": 4.440892098500626e-16,
+    "step_latency_sum_max_abs_diff": 3.637978807091713e-12,
+    "all_pass": true
+   },
+   {
+    "split": "val_unseen",
+    "method": "Weighted05-SR",
+    "key": "fixed_weighted05_sr",
+    "policy": "weighted05_sr",
+    "source": "new_k7d_sr_eval",
+    "checkpoint": null,
+    "n": 2826,
+    "n_success": 1434,
+    "average_reward": 0.7640179140392646,
+    "linear_identity_diff": 2.220446049250313e-16,
+    "max_online_vs_offline_diff": 3.3306690738754696e-16,
+    "sr": 0.5074309978768577,
+    "e2e_ms": 10081.301179862041,
+    "sr_weighted_e2e_ms": 19867.33412433063,
+    "steps_mean": 87.75194621372965,
+    "regret_mean": 24.38786400355709,
+    "max_online_vs_formula": 3.3306690738754696e-16,
+    "step_latency_sum_max_abs_diff": 3.637978807091713e-12,
+    "all_pass": true
+   }
+  ],
+  "max_linear_identity_diff_new": 2.220446049250313e-16,
+  "max_online_vs_formula_new": 4.440892098500626e-16,
+  "max_online_vs_offline_new": 4.440892098500626e-16,
+  "max_linear_identity_diff_all_ten": 2.220446049250313e-16,
+  "new_runs_all_pass": true,
+  "reused_all_pass": true,
+  "prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914"
+ },
+ "reused_verification_ok": true,
+ "val_seen": {
+  "n_tasks": 2498,
+  "entries": [
+   {
+    "label": "DQN",
+    "type": "DRL",
+    "n": 2498,
+    "n_success": 1309,
+    "average_reward": 0.7508827187556906,
+    "sr": 0.5240192153722978,
+    "e2e_ms": 12151.20524068558,
+    "sr_weighted_e2e_ms": 23188.472644180736,
+    "linear_identity_diff": 1.1102230246251565e-16,
+    "all_checks_pass": true
+   },
+   {
+    "label": "SAC",
+    "type": "DRL",
+    "n": 2498,
+    "n_success": 1000,
+    "average_reward": 0.7609094855453948,
+    "sr": 0.400320256204964,
+    "e2e_ms": 6764.181864696512,
+    "sr_weighted_e2e_ms": 16896.926298011887,
+    "linear_identity_diff": 2.220446049250313e-16,
+    "all_checks_pass": true
+   },
+   {
+    "label": "TD3",
+    "type": "DRL",
+    "n": 2498,
+    "n_success": 930,
+    "average_reward": 0.7563506871593894,
+    "sr": 0.37229783827061647,
+    "e2e_ms": 6324.418779633782,
+    "sr_weighted_e2e_ms": 16987.524851102353,
+    "linear_identity_diff": 0.0,
+    "all_checks_pass": true
+   },
+   {
+    "label": "DDPG",
+    "type": "DRL",
+    "n": 2498,
+    "n_success": 1076,
+    "average_reward": 0.7618264539982929,
+    "sr": 0.4307445956765412,
+    "e2e_ms": 7702.505680533651,
+    "sr_weighted_e2e_ms": 17881.839395885745,
+    "linear_identity_diff": 0.0,
+    "all_checks_pass": true
+   },
+   {
+    "label": "PPO",
+    "type": "DRL",
+    "n": 2498,
+    "n_success": 1251,
+    "average_reward": 0.7511813615247784,
+    "sr": 0.5008006405124099,
+    "e2e_ms": 11321.009214736512,
+    "sr_weighted_e2e_ms": 22605.820158602564,
+    "linear_identity_diff": 0.0,
+    "all_checks_pass": true
+   },
+   {
+    "label": "Min-Latency",
+    "type": "Fixed",
+    "n": 2498,
+    "n_success": 1205,
+    "average_reward": 0.7884629791932349,
+    "sr": 0.48238590872698156,
+    "e2e_ms": 6428.890677126796,
+    "sr_weighted_e2e_ms": 13327.277104948329,
+    "linear_identity_diff": 0.0,
+    "all_checks_pass": true
+   },
+   {
+    "label": "Max-Quality-F1",
+    "type": "Fixed",
+    "n": 2498,
+    "n_success": 1457,
+    "average_reward": 0.7541108181289602,
+    "sr": 0.5832666132906325,
+    "e2e_ms": 13813.618955226239,
+    "sr_weighted_e2e_ms": 23683.19845583744,
+    "linear_identity_diff": 1.1102230246251565e-16,
+    "all_checks_pass": true
+   },
+   {
+    "label": "Max-Quality-SR",
+    "type": "Fixed",
+    "n": 2498,
+    "n_success": 1457,
+    "average_reward": 0.7541108181289602,
+    "sr": 0.5832666132906325,
+    "e2e_ms": 13813.618955226239,
+    "sr_weighted_e2e_ms": 23683.19845583744,
+    "linear_identity_diff": 1.1102230246251565e-16,
+    "all_checks_pass": true
+   },
+   {
+    "label": "Weighted05-F1",
+    "type": "Fixed",
+    "n": 2498,
+    "n_success": 1430,
+    "average_reward": 0.7978748721082831,
+    "sr": 0.5724579663730984,
+    "e2e_ms": 8441.430606131014,
+    "sr_weighted_e2e_ms": 14745.939618262431,
+    "linear_identity_diff": 0.0,
+    "all_checks_pass": true
+   },
+   {
+    "label": "Weighted05-SR",
+    "type": "Fixed",
+    "n": 2498,
+    "n_success": 1393,
+    "average_reward": 0.7921583993497439,
+    "sr": 0.5576461168935148,
+    "e2e_ms": 8586.906939235485,
+    "sr_weighted_e2e_ms": 15398.487820682154,
+    "linear_identity_diff": 0.0,
+    "all_checks_pass": true
+   }
+  ]
+ },
+ "val_unseen": {
+  "n_tasks": 2826,
+  "entries": [
+   {
+    "label": "DQN",
+    "type": "DRL",
+    "n": 2826,
+    "n_success": 1321,
+    "average_reward": 0.7260393057010072,
+    "sr": 0.46744515215852794,
+    "e2e_ms": 13050.770279605838,
+    "sr_weighted_e2e_ms": 27919.361703380848,
+    "linear_identity_diff": 1.1102230246251565e-16,
+    "all_checks_pass": true
+   },
+   {
+    "label": "SAC",
+    "type": "DRL",
+    "n": 2826,
+    "n_success": 976,
+    "average_reward": 0.735378497802778,
+    "sr": 0.3453644727530078,
+    "e2e_ms": 7797.810745499916,
+    "sr_weighted_e2e_ms": 22578.497097113486,
+    "linear_identity_diff": 0.0,
+    "all_checks_pass": true
+   },
+   {
+    "label": "TD3",
+    "type": "DRL",
+    "n": 2826,
+    "n_success": 1027,
+    "average_reward": 0.7440201878160094,
+    "sr": 0.3634111818825195,
+    "e2e_ms": 7428.933342713878,
+    "sr_weighted_e2e_ms": 20442.225537010145,
+    "linear_identity_diff": 0.0,
+    "all_checks_pass": true
+   },
+   {
+    "label": "DDPG",
+    "type": "DRL",
+    "n": 2826,
+    "n_success": 1167,
+    "average_reward": 0.744065254911658,
+    "sr": 0.4129511677282378,
+    "e2e_ms": 9122.296617921524,
+    "sr_weighted_e2e_ms": 22090.49720843721,
+    "linear_identity_diff": 0.0,
+    "all_checks_pass": true
+   },
+   {
+    "label": "PPO",
+    "type": "DRL",
+    "n": 2826,
+    "n_success": 1167,
+    "average_reward": 0.7153326508394067,
+    "sr": 0.4129511677282378,
+    "e2e_ms": 12406.022797607384,
+    "sr_weighted_e2e_ms": 30042.34826567135,
+    "linear_identity_diff": 1.1102230246251565e-16,
+    "all_checks_pass": true
+   },
+   {
+    "label": "Min-Latency",
+    "type": "Fixed",
+    "n": 2826,
+    "n_success": 1169,
+    "average_reward": 0.7709300433897183,
+    "sr": 0.41365888181174804,
+    "e2e_ms": 6076.299560434991,
+    "sr_weighted_e2e_ms": 14689.15531034156,
+    "linear_identity_diff": 0.0,
+    "all_checks_pass": true
+   },
+   {
+    "label": "Max-Quality-F1",
+    "type": "Fixed",
+    "n": 2826,
+    "n_success": 1458,
+    "average_reward": 0.7094719382694514,
+    "sr": 0.5159235668789809,
+    "e2e_ms": 16606.3007764849,
+    "sr_weighted_e2e_ms": 32187.521258125053,
+    "linear_identity_diff": 1.1102230246251565e-16,
+    "all_checks_pass": true
+   },
+   {
+    "label": "Max-Quality-SR",
+    "type": "Fixed",
+    "n": 2826,
+    "n_success": 1458,
+    "average_reward": 0.7094719382694514,
+    "sr": 0.5159235668789809,
+    "e2e_ms": 16606.3007764849,
+    "sr_weighted_e2e_ms": 32187.521258125053,
+    "linear_identity_diff": 1.1102230246251565e-16,
+    "all_checks_pass": true
+   },
+   {
+    "label": "Weighted05-F1",
+    "type": "Fixed",
+    "n": 2826,
+    "n_success": 1421,
+    "average_reward": 0.7661037222208664,
+    "sr": 0.502830856334041,
+    "e2e_ms": 9685.203963353802,
+    "sr_weighted_e2e_ms": 19261.355665332758,
+    "linear_identity_diff": 1.1102230246251565e-16,
+    "all_checks_pass": true
+   },
+   {
+    "label": "Weighted05-SR",
+    "type": "Fixed",
+    "n": 2826,
+    "n_success": 1434,
+    "average_reward": 0.7640179140392646,
+    "sr": 0.5074309978768577,
+    "e2e_ms": 10081.301179862041,
+    "sr_weighted_e2e_ms": 19867.33412433063,
+    "linear_identity_diff": 2.220446049250313e-16,
+    "all_checks_pass": true
+   }
+  ]
+ },
+ "deliverables": {
+  "reports_and_data": [
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_HISTORY_CONFIG_AUDIT.md",
+    "exists": true,
+    "bytes": 9707,
+    "sha256": "bed211791bd5245b05ddfe2a0f122327fa7cd107e47fb90db5af3a35138f63f0"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_TASK_OVERLAP_AUDIT.csv",
+    "exists": true,
+    "bytes": 3980,
+    "sha256": "95a3718dcbff5c6e9d95e6e2703df78d2227a306ca14838c0a6b4249e4bd3819"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_EXPERIMENT_PLAN.md",
+    "exists": true,
+    "bytes": 3170,
+    "sha256": "972014a763643c0345f8de100dd6577fde72a012d6f16555be577a8b0e9d13a0"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_CLOSED_LOOP_EVALUATION.md",
+    "exists": true,
+    "bytes": 4064,
+    "sha256": "1f2c5dc41979a31a48f016b06705dd9d6c4113fe29465999fd7930269c95d7f4"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_QUALITY_PRIOR_REPORT.md",
+    "exists": true,
+    "bytes": 4201,
+    "sha256": "9e6db0c3297ebb75b988c2b75e52f15ed98f14acc928a0fb3a5637ec8a7ed314"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_BASELINE_REPORT.md",
+    "exists": true,
+    "bytes": 3903,
+    "sha256": "ccec2b4b878245eca2d4e87b38501a469430be14d5c6f796302acb0c6658a5a5"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_QUALITY_PRIOR_COMPARISON.csv",
+    "exists": true,
+    "bytes": 2055,
+    "sha256": "a983b83973302d07c005e8d9a2209c241b4cba0828a0758181d0c20874a4b6aa"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+    "exists": true,
+    "bytes": 10580,
+    "sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_MANIFEST.json",
+    "exists": true,
+    "bytes": 4524,
+    "sha256": "8e7f8cab33aa3a71986a037731b58ec59d8c8d9a6b5846f549e0c80bc712e94f"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_BASELINE_CODE_AUDIT.md",
+    "exists": true,
+    "bytes": 3241,
+    "sha256": "e09341810bf8c832137491266993f35134f40e137666735256fa20104da36348"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_BASELINE_UNIT_TEST_REPORT.md",
+    "exists": true,
+    "bytes": 1781,
+    "sha256": "b6c4c3df1f7752a7bcd361de42ba639bb2d483bb55081c34443d5ab6fbf87930"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_BASELINE_EFFECTIVE_CONFIG.md",
+    "exists": true,
+    "bytes": 3887,
+    "sha256": "460511ae75f8a162590fbfc554c3987a147da2e5fa51c7ba10a7d2de0f399954"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_VAL_SEEN_RESULTS.md",
+    "exists": true,
+    "bytes": 4523,
+    "sha256": "d3cf7fce389301cbd87f7bce3c196f5f0ac5186ee47aa106cb4958a9b069df51"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_VAL_UNSEEN_RESULTS.md",
+    "exists": true,
+    "bytes": 4548,
+    "sha256": "a22557a180a1f8d7b2c257f2849971a76a876d8d07db8220867f277eeac020be"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_F1_VS_SR_ABLATION_REPORT.md",
+    "exists": true,
+    "bytes": 2970,
+    "sha256": "59b5a5f2a48c31963b68162a6fab088e8e8dbb7106d991447a8988c6930b0d43"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_TEN_METHODS_COMPARISON_REPORT.md",
+    "exists": true,
+    "bytes": 4316,
+    "sha256": "ebf76414ebd74edb38ccf16d7b8965f99a8c3d6bf53a97ff198aa7c5be276990"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_FINAL_REPORT.md",
+    "exists": true,
+    "bytes": 8565,
+    "sha256": "d68f24fcdebcafbc23afef010101999ec16bd2d090f00d1b2930df4b42ca9c84"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_REWARD_CORRECTNESS_AUDIT.md",
+    "exists": true,
+    "bytes": 2142,
+    "sha256": "1aeebb1dd2fdc01636ad1c9c8d42dcf7b0beaa4e7631e4245a1d7d57713455f2"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_REUSE_VERIFICATION.md",
+    "exists": true,
+    "bytes": 1084,
+    "sha256": "fc77150569cbc06dec4266d8645928243d533ac73f048e89430b9a4c600304df"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_SELECTION_FAILURE_ANALYSIS.csv",
+    "exists": true,
+    "bytes": 8772,
+    "sha256": "8b62d672016875b0f2476166d918aa7988d58a515ecfaca0ea009d0a50169b15"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_TEN_METHODS_ALL_METRICS.csv",
+    "exists": true,
+    "bytes": 8492,
+    "sha256": "f556584860f757fb50d94bab104c2074963ebe478c64f7296879d450ed448b8b"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_VAL_SEEN_TEN_METHODS_METRICS.csv",
+    "exists": true,
+    "bytes": 6795,
+    "sha256": "e0f28f585af01b7c225b6c750903d1a2d390d94ee8ef82421de6996f1a33d918"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_VAL_UNSEEN_TEN_METHODS_METRICS.csv",
+    "exists": true,
+    "bytes": 6821,
+    "sha256": "fb699ea4f596c6d8f247034f8d5bc79dd4cfd60a099b10d85696f032b00869ef"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_val_seen_per_task_compact.csv",
+    "exists": true,
+    "bytes": 7875644,
+    "sha256": "c6d9ff67efeb974c00208ebb325e0f752fa1b23bfe59eb4044d2a6ddc7061259"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_val_unseen_per_task_compact.csv",
+    "exists": true,
+    "bytes": 9042033,
+    "sha256": "f68c551e0b55bd3339ce9313118181d342d7ab109b73e2810a1500f9f6dec75e"
+   }
+  ],
+  "plots": [
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_EXPERT_SR_VS_MACRO_F1.png",
+    "exists": true,
+    "bytes": 170651,
+    "sha256": "90bc660272a226da2106189ea12a6985f91ec15dae1edf03e906e9855204a4be"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_EXPERT_SR_VS_MACRO_F1.pdf",
+    "exists": true,
+    "bytes": 20047,
+    "sha256": "9b323184098ffa6be72e7b75ea53856ca2f399fba5acc2cc996dbd3c40221c0b"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_F1_VS_SR_ABLATION_4METRICS.png",
+    "exists": true,
+    "bytes": 875725,
+    "sha256": "0cfdd8ea7d9a07254bc89e2e3c85052dddc9fedcfff682150ca2596407840e7b"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_F1_VS_SR_ABLATION_4METRICS.pdf",
+    "exists": true,
+    "bytes": 63843,
+    "sha256": "07d85b7298f8106525d1c045eebdc1fcaa786ced44ca6d4a093ffc3115a94b60"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_seen_TEN_METHODS_4METRICS.png",
+    "exists": true,
+    "bytes": 716776,
+    "sha256": "06d143dbdd488d5c0eac3cea5bb600dcc3b6383d1fc902178f1b8657a462240f"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_seen_TEN_METHODS_4METRICS.pdf",
+    "exists": true,
+    "bytes": 63757,
+    "sha256": "15321cb3ee4eef8196e400b55b9aa06ab2384e50290c7ec750739a21e7740127"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_seen_EXPERT_SELECTION_10METHODS.png",
+    "exists": true,
+    "bytes": 211816,
+    "sha256": "87fe71832ddc76e66f6df314925cc0e98192ac2de58bff5121489f81d4bd669d"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_seen_EXPERT_SELECTION_10METHODS.pdf",
+    "exists": true,
+    "bytes": 21227,
+    "sha256": "4a79513100a19ddd1a5b975535e9385db6efdbdebfaa2d3f9f896391f972718c"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_seen_NODE_SELECTION_10METHODS.png",
+    "exists": true,
+    "bytes": 221813,
+    "sha256": "5b8fb3c0f164c5c6415b1fa93fb0aa1603e193cfcc681889ad919cd6569d2a6a"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_seen_NODE_SELECTION_10METHODS.pdf",
+    "exists": true,
+    "bytes": 25706,
+    "sha256": "1d39f2fb42279b08059c77da5234f00a4c3c200f3cea6eff2a4316411a20ee70"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_seen_FAILURE_DISTRIBUTION_10METHODS.png",
+    "exists": true,
+    "bytes": 196881,
+    "sha256": "bb5fcdbfb57bf1f7bd863d98de0e19fa96016636254d16505cffaabcf784d283"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_seen_FAILURE_DISTRIBUTION_10METHODS.pdf",
+    "exists": true,
+    "bytes": 21619,
+    "sha256": "9920a7eb86000134008cd150ffc9712903cf7ef4769322f63271c21d9a270cba"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_unseen_TEN_METHODS_4METRICS.png",
+    "exists": true,
+    "bytes": 714304,
+    "sha256": "d9d66a86c3f5cd5baa6f7c2904fc36cd9273b3e50196987b9736a13419c63779"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_unseen_TEN_METHODS_4METRICS.pdf",
+    "exists": true,
+    "bytes": 64032,
+    "sha256": "97904b14ab4ead6d563e5c4c4c54f00f2b13f9a7a532610e6852ebecbbcbded9"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_unseen_EXPERT_SELECTION_10METHODS.png",
+    "exists": true,
+    "bytes": 205850,
+    "sha256": "884b38b01f5127bd49c7a7dd3c87dedf49d77ab2adaa255b787e04c2972a0ced"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_unseen_EXPERT_SELECTION_10METHODS.pdf",
+    "exists": true,
+    "bytes": 21199,
+    "sha256": "3191d16d8ffa0a2981c8f9b01f4c8ef28b2474e80f312d1a2858c19f512d62e7"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_unseen_NODE_SELECTION_10METHODS.png",
+    "exists": true,
+    "bytes": 223278,
+    "sha256": "b1060694e0e695246c926beedf8c544640908fb4037f1eac99263d7ce7fadf13"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_unseen_NODE_SELECTION_10METHODS.pdf",
+    "exists": true,
+    "bytes": 25392,
+    "sha256": "67bf75b31f58a85f550eae45ccbf7e734209746f5c06be96466776a87e41d556"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_unseen_FAILURE_DISTRIBUTION_10METHODS.png",
+    "exists": true,
+    "bytes": 196425,
+    "sha256": "38fc641a8e93d2ab2c9657ae42bd96a58b20172b49392a559148dd744582ea84"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_unseen_FAILURE_DISTRIBUTION_10METHODS.pdf",
+    "exists": true,
+    "bytes": 21604,
+    "sha256": "cdd330afae60da4f949d2ff4d242b12f4f5c2515757ae6d6bd901eb57e0ae14a"
+   }
+  ]
+ },
+ "server_data": {
+  "expert_eval_root": "/data/citynav_mec/runs/p9_k/k7d_sr/expert_eval/dev300",
+  "new_eval_root": "/data/citynav_mec/runs/p9_k/k7d_sr/eval",
+  "k7d_eval_root": "/data/citynav_mec/runs/p9_k/k7d_eval"
+ },
+ "git": {
+  "head_local": "d5eb714bae3a1ca27c95403b697cb102cd4ae511",
+  "remote_verified": false,
+  "note": "Manifest generated before final K7-D-SR commit/push; remote verification recorded after push."
+ }
+}
