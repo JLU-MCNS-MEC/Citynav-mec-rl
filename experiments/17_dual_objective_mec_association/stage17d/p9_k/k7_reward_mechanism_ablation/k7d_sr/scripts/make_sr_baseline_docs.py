@@ -28,7 +28,8 @@ def main():
     r = subprocess.run([PY, "-I", str(SR / "tests/test_new_policies.py")], capture_output=True, text=True)
     test_out = (r.stdout or "").strip()
     test_ok = (r.returncode == 0 and "ALL_K7D_SR_NEW_POLICY_TESTS_PASSED" in test_out)
-    now = time.strftime("%Y-%m-%d %H:%M:%S")
+    # deterministic timestamp: reuse frozen prior's generated_at so retries do not create timestamp-only commits
+    now = (prior.get("generated_at") if prior and prior.get("generated_at") else "2026-12-16 00:00:00")
     A = ["# K7-D-SR 新增策略代码审计（Phase 4）", "",
          f"日期：{now}。代码：`k7d_sr/scripts/k7d_sr_eval.py`（基于K7-D `k7d_eval.py`的K7-D动态历史SR状态协议与固定分母奖励，新增SR质量先验策略）；"
          "K7-D历史代码与结果未修改。", "",

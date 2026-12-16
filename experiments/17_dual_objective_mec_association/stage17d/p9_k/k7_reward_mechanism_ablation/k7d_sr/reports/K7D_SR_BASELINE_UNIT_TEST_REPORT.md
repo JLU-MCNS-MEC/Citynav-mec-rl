@@ -1,6 +1,6 @@
 # K7-D-SR 新增策略单元测试报告（Phase 4）
 
-日期：2026-12-16 15:58:59。测试命令：`python -I k7d_sr/tests/test_new_policies.py`。
+日期：2026-12-16 15:58:57。测试命令：`python -I k7d_sr/tests/test_new_policies.py`。
 
 - 执行返回码：0；输出：`ALL_K7D_SR_NEW_POLICY_TESTS_PASSED`；通过：**True**。
 
