@@ -852,3 +852,5 @@
   monitor、watchdog、push重试循环、30分钟汇报cron已启动；状态持久化于
   /data/citynav_mec/logs/p9_k7d 与 p9_k7d_eval。目录：k7_reward_mechanism_ablation/k7d/。
   未覆盖K6-B/K6-D/K7-A/B/C任何历史结果。
+
+- 2026-12-16：Stage 17D-P9-K7-D 全阶段完成（K7-D固定分母奖励0.3/0.70，无历史SR分母；五算法DQN/SAC/TD3/DDPG/PPO各5000 Episodes从0随机初始化；动态SR状态159维保留；K7-D动态协议k7d_dynamic_sr_v1）。Phase0历史审计（21 runs/110000 episodes no_feasible_mec=0）与no-feasible-MEC缓冲区修复/单元测试/smoke通过；Max-Quality-Pure（最高质量可行MEC内均匀随机平局）修正并完成Val-Seen 2498/Val-Unseen 2826完整闭环；Min-Latency/Weighted05旧完整日志复用并按K7-D奖励重算；Dev-300 6候选×5算法选择完成（DQN=ep2000, SAC=ep5000, TD3=ep4500, DDPG=ep1000, PPO=ep3000）；五DRL+三固定策略正式Val-Seen/Val-Unseen完整非分片评测与逐任务奖励独立重算/线性恒等式审计全部通过。 val_seen最优DRL DDPG 0.7618 / 最优固定 Weighted05 0.7979；val_unseen最优DRL DDPG 0.7441 / 最优固定 Min-Latency 0.7709。 报告：k7_reward_mechanism_ablation/k7d/reports/P9_K7D_FINAL_REPORT.md、K7D_FINAL_COMPLETION_MANIFEST.json及同目录全部K7-D报告/图/CSV；最终结果与验证已推送至GitHub；本次专属K7-D监控/队列/评测/推送/watchdog/cron已按停止条件停止。未修改/覆盖K6-B/K6-D/K7-A/B/C历史结果。
