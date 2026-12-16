@@ -1,0 +1,42 @@
+{
+ "protocol": "k7d_dynamic_sr_v1",
+ "experiment": "K7-D",
+ "reward_family": "K7-D",
+ "reward_a": 0.3,
+ "reward_b": 0.7,
+ "dev300_manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k6_reward_weight_ablation/diagnostics/configs/dev300_manifest.json",
+ "dev300_manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+ "candidates": [
+  1000,
+  2000,
+  3000,
+  4000,
+  4500,
+  5000
+ ],
+ "selection_rule": "max average K7-D reward; within 0.005: lower SR-weighted E2E, higher SR, smaller episode",
+ "selected": {
+  "ddpg": {
+   "episode": 1000,
+   "method": "k7d_ddpg_ep1000",
+   "checkpoint": "/data/citynav_mec/runs/p9_k/k7d/D_ddpg/stage_1000.pt",
+   "checkpoint_sha256": "d957b803658e308b04548167886ad4a946e07b119ada9a27af4f5b1d0011244d",
+   "metrics": {
+    "average_reward": 0.7778626781789669,
+    "linear_identity_diff": 1.1102230246251565e-16,
+    "max_online_vs_offline_diff": 2.220446049250313e-16,
+    "sr": 0.44666666666666666,
+    "e2e_ms": 6415.6939224037815,
+    "sr_weighted_e2e_ms": 14363.493856127869,
+    "regret_mean": 28.3051062966691,
+    "steps_mean": 53.69
+   },
+   "close_candidates_within_0.005": [
+    1000,
+    2000,
+    4500
+   ],
+   "selected_at": "2026-12-16 12:52:02"
+  }
+ }
+}
