@@ -1,0 +1,25 @@
+{
+ "experiment": "K7-D",
+ "reward_family": "K7-D",
+ "mechanism": "D",
+ "reward_formula": "G = 0.3*S + 0.7*(1 - D/80000); fixed denominator (no historical SR denominator)",
+ "state_mode": "pred",
+ "state_dim": 159,
+ "episodes": 5000,
+ "schedule": 4000,
+ "seed": 42,
+ "reward_a": 0.3,
+ "reward_b": 0.7,
+ "d_upper_ms": 80000.0,
+ "mu_init": 0.0,
+ "mu_eta": 0.0,
+ "mu_window": 100,
+ "save_every": 100,
+ "runs": {
+  "D_dqn":  {"algo": "dqn",  "pref_gpu": 0, "out": "/data/citynav_mec/runs/p9_k/k7d/D_dqn"},
+  "D_sac":  {"algo": "sac",  "pref_gpu": 0, "out": "/data/citynav_mec/runs/p9_k/k7d/D_sac"},
+  "D_td3":  {"algo": "td3",  "pref_gpu": 1, "out": "/data/citynav_mec/runs/p9_k/k7d/D_td3"},
+  "D_ddpg": {"algo": "ddpg", "pref_gpu": 1, "out": "/data/citynav_mec/runs/p9_k/k7d/D_ddpg"},
+  "D_ppo":  {"algo": "ppo",  "pref_gpu": 2, "out": "/data/citynav_mec/runs/p9_k/k7d/D_ppo"}
+ }
+}

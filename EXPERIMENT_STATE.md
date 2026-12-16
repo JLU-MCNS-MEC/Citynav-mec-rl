@@ -836,3 +836,19 @@
   生成并推送；最终流水线提交73ef0d7f9（06:38:16远程核对成功），随后修复完成清单路径
   校验并再次提交推送。本次专属监控/watchdog/调度器/30分钟cron已按要求停止；未启动K8，
   历史固定0.5结果全部保留。
+- 2026-12-16 09:19：启动 Stage 17D-P9-K7-D（K7-D = K7-A固定分母奖励机制，权重0.3/0.70，
+  无历史SR分母；159维状态保留动态历史SR通道）。已完成Phase0历史审计（K5/K6-B/K6-D/
+  K7-A/B/C共21 Run、110000 Episode：no_feasible_mec=0、invalid_mec_action=0、
+  energy_budget_exhausted=0，遗漏终止奖励总量0；代码层面无可行MEC分支未入缓冲区缺陷
+  已确认并修复）；新增 `k7d/scripts/k7d_utils.py`、`train_p9k7d.py`、`k7d_eval.py`
+  （K7-D固定分母奖励+动态历史SR状态、逐任务在线/离线奖励一致、断点恢复），单元测试
+  8类场景及五算法1-Episode集成smoke通过（reward_identity_diff≤1.1e-16,
+  buffer_reward_matches_log=True）。K7-D五算法（DQN/SAC/TD3/DDPG/PPO）从空目录随机
+  初始化5000 Episode训练已启动：GPU0 DQN+SAC，GPU1 TD3+DDPG，GPU2 PPO；输出
+  /data/citynav_mec/runs/p9_k/k7d/D_{algo}，日志/data/citynav_mec/logs/p9_k7d。
+  Max-Quality-Pure（最高质量可行MEC内按 sha256(seed|task_id|decision_step) 均匀随机平局）
+  Val-Seen/Val-Unseen完整非分片评测已启动（GPU2剩余显存）；Min-Latency/Weighted05
+  旧Val逐任务日志已核验完整（2498/2826唯一无缺失）并按K7-D奖励重算。K7-D评测编排器、
+  monitor、watchdog、push重试循环、30分钟汇报cron已启动；状态持久化于
+  /data/citynav_mec/logs/p9_k7d 与 p9_k7d_eval。目录：k7_reward_mechanism_ablation/k7d/。
+  未覆盖K6-B/K6-D/K7-A/B/C任何历史结果。
