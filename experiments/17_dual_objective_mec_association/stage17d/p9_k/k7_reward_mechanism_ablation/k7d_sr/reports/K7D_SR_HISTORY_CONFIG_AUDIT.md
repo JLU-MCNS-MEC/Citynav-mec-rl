@@ -1,10 +1,10 @@
 # K7-D-SR Phase 0 历史结果与实验配置检查
 
-生成时间：2026-12-16 14:21:00（北京时间）。仓库：`/home/zhangty/workspaces/Citynav-mec-rl`，分支 `exp/citynav-mec-fixed50m-topdown`。
+生成时间：2026-12-16 16:13:28（北京时间）。仓库：`/home/zhangty/workspaces/Citynav-mec-rl`，分支 `exp/citynav-mec-fixed50m-topdown`。
 
 ## 1. K7-D 上一阶段完成状态检查
 
-- 五算法5000 Episode训练/DONE：True；Dev-300 checkpoint选择（5/5）：True；Max-Quality-F1(pure) Val-Seen/Val-Unseen完成：True；正式Val五DRL完成：False；Min-Latency/Weighted05复用审计与等价smoke文件：True；最终报告存在：False。
+- 五算法5000 Episode训练/DONE：True；Dev-300 checkpoint选择（5/5）：True；Max-Quality-F1(pure) Val-Seen/Val-Unseen完成：True；正式Val五DRL完成：True；Min-Latency/Weighted05复用审计与等价smoke文件：True；最终报告存在：True。
 - 截至本报告生成时，上一阶段K7-D若有正式Val/最终报告尚在收尾，本脚本将在K7-D全部完成后再次运行并更新状态；K7-D-SR仅在K7-D全部完成并验证后开始占用GPU。
 
 K7-D选中checkpoint：
