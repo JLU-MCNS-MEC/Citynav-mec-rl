@@ -64,7 +64,7 @@ Actual Reward为各自训练实际奖励；Reference Reward为统一K7-D公式�
 - 后期波动：末500 Reward std 0.1637，SR std 0.4877，E2E std 3642 ms。
 
 ## K7-D-DDPG
-当前已记录 4774/5000 Episodes。
+当前已记录 5000/5000 Episodes。
 
 | 区间 | 平均Actual Reward | 统一Reference Reward | SR | 平均累积E2E ms | Regret ms |
 |---|---:|---:|---:|---:|---:|
@@ -77,11 +77,11 @@ Actual Reward为各自训练实际奖励；Reference Reward为统一K7-D公式�
 | 3001–3500 | 0.7532 | 0.7532 | 51.8% | 11686 | 62.3 |
 | 3501–4000 | 0.7687 | 0.7687 | 53.8% | 10598 | 66.5 |
 | 4001–4500 | 0.7520 | 0.7520 | 50.2% | 11263 | 62.8 |
-| 4501–4774 | 0.7796 | 0.7796 | 59.1% | 11178 | 64.3 |
+| 4501–5000 | 0.7672 | 0.7672 | 55.6% | 11389 | 62.7 |
 
-- 末500相对首500：Actual +0.0463，Reference +0.0463，SR +12.1 pp，E2E -1136 ms，Regret -22.7 ms。
-- 末500相对前500：Actual +0.0275，SR +8.9 pp，E2E -85 ms。
-- 后期波动：末500 Reward std 0.2071，SR std 0.4916，E2E std 9834 ms。
+- 末500相对首500：Actual +0.0339，Reference +0.0339，SR +8.6 pp，E2E -925 ms，Regret -24.4 ms。
+- 末500相对前500：Actual +0.0151，SR +5.4 pp，E2E +125 ms。
+- 后期波动：末500 Reward std 0.2075，SR std 0.4969，E2E std 10096 ms。
 
 ## K7-D-PPO
 当前已记录 5000/5000 Episodes。
