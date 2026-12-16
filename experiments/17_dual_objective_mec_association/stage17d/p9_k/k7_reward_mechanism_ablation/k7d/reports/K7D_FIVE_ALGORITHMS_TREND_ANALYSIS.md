@@ -4,7 +4,7 @@
 Actual Reward为各自训练实际奖励；Reference Reward为统一K7-D公式从成功/累积时延离线重算，可跨配置比较。
 
 ## K7-D-DQN
-当前已记录 4793/5000 Episodes。
+当前已记录 5000/5000 Episodes。
 
 | 区间 | 平均Actual Reward | 统一Reference Reward | SR | 平均累积E2E ms | Regret ms |
 |---|---:|---:|---:|---:|---:|
@@ -17,11 +17,11 @@ Actual Reward为各自训练实际奖励；Reference Reward为统一K7-D公式�
 | 3001–3500 | 0.7492 | 0.7492 | 50.6% | 11725 | 77.7 |
 | 3501–4000 | 0.7548 | 0.7548 | 52.8% | 11836 | 75.3 |
 | 4001–4500 | 0.7405 | 0.7405 | 47.8% | 11764 | 69.8 |
-| 4501–4793 | 0.7888 | 0.7888 | 59.0% | 10094 | 70.1 |
+| 4501–5000 | 0.7734 | 0.7734 | 55.2% | 10534 | 69.8 |
 
-- 末500相对首500：Actual +0.0473，Reference +0.0473，SR +9.8 pp，E2E -2035 ms，Regret -16.9 ms。
-- 末500相对前500：Actual +0.0483，SR +11.2 pp，E2E -1670 ms。
-- 后期波动：末500 Reward std 0.1897，SR std 0.4918，E2E std 8332 ms。
+- 末500相对首500：Actual +0.0320，Reference +0.0320，SR +6.0 pp，E2E -1595 ms，Regret -17.3 ms。
+- 末500相对前500：Actual +0.0330，SR +7.4 pp，E2E -1230 ms。
+- 后期波动：末500 Reward std 0.1953，SR std 0.4973，E2E std 8885 ms。
 
 ## K7-D-SAC
 当前已记录 5000/5000 Episodes。
@@ -64,7 +64,7 @@ Actual Reward为各自训练实际奖励；Reference Reward为统一K7-D公式�
 - 后期波动：末500 Reward std 0.1637，SR std 0.4877，E2E std 3642 ms。
 
 ## K7-D-DDPG
-当前已记录 4572/5000 Episodes。
+当前已记录 4774/5000 Episodes。
 
 | 区间 | 平均Actual Reward | 统一Reference Reward | SR | 平均累积E2E ms | Regret ms |
 |---|---:|---:|---:|---:|---:|
@@ -77,11 +77,11 @@ Actual Reward为各自训练实际奖励；Reference Reward为统一K7-D公式�
 | 3001–3500 | 0.7532 | 0.7532 | 51.8% | 11686 | 62.3 |
 | 3501–4000 | 0.7687 | 0.7687 | 53.8% | 10598 | 66.5 |
 | 4001–4500 | 0.7520 | 0.7520 | 50.2% | 11263 | 62.8 |
-| 4501–4572 | 0.8147 | 0.8147 | 66.7% | 9748 | 60.6 |
+| 4501–4774 | 0.7796 | 0.7796 | 59.1% | 11178 | 64.3 |
 
-- 末500相对首500：Actual +0.0815，Reference +0.0815，SR +19.7 pp，E2E -2566 ms，Regret -26.5 ms。
-- 末500相对前500：Actual +0.0627，SR +16.5 pp，E2E -1515 ms。
-- 后期波动：末500 Reward std 0.1968，SR std 0.4714，E2E std 9001 ms。
+- 末500相对首500：Actual +0.0463，Reference +0.0463，SR +12.1 pp，E2E -1136 ms，Regret -22.7 ms。
+- 末500相对前500：Actual +0.0275，SR +8.9 pp，E2E -85 ms。
+- 后期波动：末500 Reward std 0.2071，SR std 0.4916，E2E std 9834 ms。
 
 ## K7-D-PPO
 当前已记录 5000/5000 Episodes。
