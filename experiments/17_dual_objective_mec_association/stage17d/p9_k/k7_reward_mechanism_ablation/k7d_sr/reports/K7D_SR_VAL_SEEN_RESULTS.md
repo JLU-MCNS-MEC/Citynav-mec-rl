@@ -1,6 +1,6 @@
 # K7-D-SR Val-Seen 结果（十策略）
 
-日期：2026-12-16 18:27:43。任务集：Val-Seen 2498 条，manifest SHA `2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446`；部署：official mec_positions_k10.json；K7-D奖励 `G=0.3*S+0.7*(1-D/80000)`，无历史SR分母；动态历史SR状态（空窗口、任务内固定、任务后更新）；单进程连续全量非分片；新增SR策略使用冻结专家闭环SR先验（`K7D_EXPERT_SR_PRIOR.json`），禁止Val-Seen/Val-Unseen真实SR作先验。
+日期：2026-12-16 18:34:24。任务集：Val-Seen 2498 条，manifest SHA `2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446`；部署：official mec_positions_k10.json；K7-D奖励 `G=0.3*S+0.7*(1-D/80000)`，无历史SR分母；动态历史SR状态（空窗口、任务内固定、任务后更新）；单进程连续全量非分片；新增SR策略使用冻结专家闭环SR先验（`K7D_EXPERT_SR_PRIOR.json`），禁止Val-Seen/Val-Unseen真实SR作先验。
 
 ## 1. 十策略四指标总表
 

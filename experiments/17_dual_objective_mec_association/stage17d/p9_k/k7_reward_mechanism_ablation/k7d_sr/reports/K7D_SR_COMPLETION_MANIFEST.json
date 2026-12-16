@@ -1,6 +1,6 @@
 {
  "experiment": "K7-D-SR",
- "generated_at": "2026-12-16 18:27:45",
+ "generated_at": "2026-12-16 18:34:26",
  "branch": "exp/citynav-mec-fixed50m-topdown",
  "all_tasks_complete": true,
  "completion_checks": {
@@ -76,9 +76,18 @@
    "closed_loop_sr_rank": 2
   }
  },
- "calibration_overlap_disclosure": null,
+ "calibration_overlap_disclosure": {
+  "calibration_task_set": "fixed Dev-300 (300 tasks; training-side calibration, overlap with expert Stage14 training 294/300 + internal dev 6/300; not independent generalization)",
+  "dev300_300_of_300_in_expert_stage14_memmap_pool": true,
+  "dev300_in_expert_gradient_training": "294/300",
+  "dev300_in_expert_internal_dev_holdout": "6/300",
+  "overlap_with_drl_train1000": 0,
+  "overlap_with_predictor_training": 0,
+  "overlap_with_val_seen_or_val_unseen": 0,
+  "interpretation": "training-side quality calibration; not fully independent generalization"
+ },
  "new_runs_audit": {
-  "generated_at": "2026-12-16 18:27:43",
+  "generated_at": "2026-12-16 18:34:24",
   "formula": "G=0.3*S+0.7*(1-D/80000)",
   "new_runs": [
    {
@@ -503,49 +512,49 @@
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_VAL_SEEN_RESULTS.md",
     "exists": true,
     "bytes": 4523,
-    "sha256": "d3cf7fce389301cbd87f7bce3c196f5f0ac5186ee47aa106cb4958a9b069df51"
+    "sha256": "055958904b478002fcea143e14c19fef15f47feee9fbc57ebf33aabec59c7065"
    },
    {
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_VAL_UNSEEN_RESULTS.md",
     "exists": true,
     "bytes": 4548,
-    "sha256": "a22557a180a1f8d7b2c257f2849971a76a876d8d07db8220867f277eeac020be"
+    "sha256": "7531c1fc23baa2902bedfa4bd6955dea5821675e448d48a61b9f9d72da2bdb98"
    },
    {
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_F1_VS_SR_ABLATION_REPORT.md",
     "exists": true,
-    "bytes": 2970,
-    "sha256": "59b5a5f2a48c31963b68162a6fab088e8e8dbb7106d991447a8988c6930b0d43"
+    "bytes": 2958,
+    "sha256": "26c1a24818191839affe526e5d5e79f6c1a03226d09af2c4015dba4fff630e8d"
    },
    {
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_TEN_METHODS_COMPARISON_REPORT.md",
     "exists": true,
     "bytes": 4316,
-    "sha256": "ebf76414ebd74edb38ccf16d7b8965f99a8c3d6bf53a97ff198aa7c5be276990"
+    "sha256": "d23dd37cfdb33af6d7f711e20c5ada0dda7a6cdb7d0c4eff96235c92c882bcc4"
    },
    {
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_FINAL_REPORT.md",
     "exists": true,
-    "bytes": 8565,
-    "sha256": "d68f24fcdebcafbc23afef010101999ec16bd2d090f00d1b2930df4b42ca9c84"
+    "bytes": 9872,
+    "sha256": "ed11e1d53cbad049ecff90d526d9a8d0eac0912668823e2378aeb4d8e6bfdf71"
    },
    {
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_REWARD_CORRECTNESS_AUDIT.md",
     "exists": true,
     "bytes": 2142,
-    "sha256": "1aeebb1dd2fdc01636ad1c9c8d42dcf7b0beaa4e7631e4245a1d7d57713455f2"
+    "sha256": "77ced1bd93d86f3ccf9e0d759a8521a9945a1cd128515bb2685d7c3b9e5b5484"
    },
    {
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_REUSE_VERIFICATION.md",
     "exists": true,
     "bytes": 1084,
-    "sha256": "fc77150569cbc06dec4266d8645928243d533ac73f048e89430b9a4c600304df"
+    "sha256": "3d0a49ba70526672504834ed7b98b160692cbc4dd2c8f1740066e55de28513c9"
    },
    {
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_SELECTION_FAILURE_ANALYSIS.csv",
     "exists": true,
-    "bytes": 8772,
-    "sha256": "8b62d672016875b0f2476166d918aa7988d58a515ecfaca0ea009d0a50169b15"
+    "bytes": 8934,
+    "sha256": "74f808f89a813617d1d66b65c697769225787e5426e18a0c7fc76bc8e3460412"
    },
    {
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_TEN_METHODS_ALL_METRICS.csv",
@@ -601,7 +610,7 @@
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_F1_VS_SR_ABLATION_4METRICS.pdf",
     "exists": true,
     "bytes": 63843,
-    "sha256": "07d85b7298f8106525d1c045eebdc1fcaa786ced44ca6d4a093ffc3115a94b60"
+    "sha256": "6efbf896780590bba376ecde756f2ece10d554912f8621d289083d22432c0861"
    },
    {
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_seen_TEN_METHODS_4METRICS.png",
@@ -613,7 +622,7 @@
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_seen_TEN_METHODS_4METRICS.pdf",
     "exists": true,
     "bytes": 63757,
-    "sha256": "15321cb3ee4eef8196e400b55b9aa06ab2384e50290c7ec750739a21e7740127"
+    "sha256": "25a0948cb9a83cd0514e5d2b6fad911abc989eec1373470137c9e71d0cc127c3"
    },
    {
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_seen_EXPERT_SELECTION_10METHODS.png",
@@ -625,7 +634,7 @@
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_seen_EXPERT_SELECTION_10METHODS.pdf",
     "exists": true,
     "bytes": 21227,
-    "sha256": "4a79513100a19ddd1a5b975535e9385db6efdbdebfaa2d3f9f896391f972718c"
+    "sha256": "74cca879886fae2e29e3f9446e929d46bf359a038bd10ab4ac6a9173c43c4793"
    },
    {
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_seen_NODE_SELECTION_10METHODS.png",
@@ -637,7 +646,7 @@
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_seen_NODE_SELECTION_10METHODS.pdf",
     "exists": true,
     "bytes": 25706,
-    "sha256": "1d39f2fb42279b08059c77da5234f00a4c3c200f3cea6eff2a4316411a20ee70"
+    "sha256": "76ca511e991b0639f51e1dd56921525ce79c81a70d62196c1602e0eed0fc3d0c"
    },
    {
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_seen_FAILURE_DISTRIBUTION_10METHODS.png",
@@ -649,7 +658,7 @@
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_seen_FAILURE_DISTRIBUTION_10METHODS.pdf",
     "exists": true,
     "bytes": 21619,
-    "sha256": "9920a7eb86000134008cd150ffc9712903cf7ef4769322f63271c21d9a270cba"
+    "sha256": "9f4a9709bf4333eeb7deb58d93abd56062ae24c59948e975b654e262094a2aa2"
    },
    {
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_unseen_TEN_METHODS_4METRICS.png",
@@ -661,7 +670,7 @@
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_unseen_TEN_METHODS_4METRICS.pdf",
     "exists": true,
     "bytes": 64032,
-    "sha256": "97904b14ab4ead6d563e5c4c4c54f00f2b13f9a7a532610e6852ebecbbcbded9"
+    "sha256": "a66a9eaf8e0108425c48628891758cbceed873fbba2f6e14878d81a241e4a975"
    },
    {
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_unseen_EXPERT_SELECTION_10METHODS.png",
@@ -673,7 +682,7 @@
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_unseen_EXPERT_SELECTION_10METHODS.pdf",
     "exists": true,
     "bytes": 21199,
-    "sha256": "3191d16d8ffa0a2981c8f9b01f4c8ef28b2474e80f312d1a2858c19f512d62e7"
+    "sha256": "dbb6da617a81b828c0301ff0bdd4e2d32c8cd8605d06ab895f5c74dace9e7639"
    },
    {
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_unseen_NODE_SELECTION_10METHODS.png",
@@ -685,7 +694,7 @@
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_unseen_NODE_SELECTION_10METHODS.pdf",
     "exists": true,
     "bytes": 25392,
-    "sha256": "67bf75b31f58a85f550eae45ccbf7e734209746f5c06be96466776a87e41d556"
+    "sha256": "d15e94664113bdf47018e43ee072a50fa6525c28f5f9315da2b656303cb6b0bd"
    },
    {
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_unseen_FAILURE_DISTRIBUTION_10METHODS.png",
@@ -697,7 +706,7 @@
     "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/plots/K7D_SR_val_unseen_FAILURE_DISTRIBUTION_10METHODS.pdf",
     "exists": true,
     "bytes": 21604,
-    "sha256": "cdd330afae60da4f949d2ff4d242b12f4f5c2515757ae6d6bd901eb57e0ae14a"
+    "sha256": "ff5e4df4cca0389071d7cf41c36bbf9d7eab6901e6f405ef4beec27adc8d08fa"
    }
   ]
  },
@@ -707,26 +716,8 @@
   "k7d_eval_root": "/data/citynav_mec/runs/p9_k/k7d_eval"
  },
  "git": {
-  "head_local": "d5eb714bae3a1ca27c95403b697cb102cd4ae511",
-  "remote_verified": true,
-  "note": "Manifest generated before final K7-D-SR commit/push; remote verification recorded after push.",
-  "content_commit": "beb0e97c0e7d8dd530808bcb4f028d3936403643",
-  "remote_commit_verified": "beb0e97c0e7d8dd530808bcb4f028d3936403643",
-  "remote_verified_at": "2026-12-16 18:33:59",
-  "remote_files_verified": {
-   "reports/K7D_SR_FINAL_REPORT.md": true,
-   "reports/K7D_SR_COMPLETION_MANIFEST.json": true,
-   "reports/K7D_TEN_METHODS_COMPARISON_REPORT.md": true,
-   "reports/K7D_F1_VS_SR_ABLATION_REPORT.md": true,
-   "reports/K7D_SR_VAL_SEEN_RESULTS.md": true,
-   "reports/K7D_SR_VAL_UNSEEN_RESULTS.md": true,
-   "reports/K7D_EXPERT_SR_PRIOR.json": true,
-   "reports/K7D_EXPERT_CLOSED_LOOP_EVALUATION.md": true,
-   "plots/K7D_EXPERT_SR_VS_MACRO_F1.png": true,
-   "plots/K7D_SR_val_seen_TEN_METHODS_4METRICS.png": true,
-   "plots/K7D_SR_val_unseen_TEN_METHODS_4METRICS.png": true,
-   "plots/K7D_SR_F1_VS_SR_ABLATION_4METRICS.png": true
-  },
-  "verification_note": "Content commit verified via git ls-remote and git ls-tree; final manifest-update commit verified after second push and recorded in server FINAL_SR_REMOTE_VERIFIED.json."
+  "head_local": "6d4299dc785c2309169d14c76cb1b6e73c498400",
+  "remote_verified": false,
+  "note": "Manifest generated before final K7-D-SR commit/push; remote verification recorded after push."
  }
 }

@@ -1,6 +1,6 @@
 # K7-D-SR 历史结果复用核验
 
-日期：2026-12-16 18:27:43。复用K7-D正式闭环结果：5 DRL + Min-Latency + Max-Quality-F1（K7-D标签Max-Quality-Pure，修正纯质量版）+ Weighted05-F1。
+日期：2026-12-16 18:34:24。复用K7-D正式闭环结果：5 DRL + Min-Latency + Max-Quality-F1（K7-D标签Max-Quality-Pure，修正纯质量版）+ Weighted05-F1。
 
 - 逐方法重新从原始journal读取并按K7-D公式重算，与K7-D summary逐项比较（奖励/SR/E2E/SR加权E2E/任务数/成功数）一致：**True**（明细 `K7D_SR_REUSE_VERIFICATION.csv`）。
 - K7-D最终完成清单 `all_tasks_complete=True`（文件存在=True）；K7-D奖励正确性审计全部通过=True。

@@ -1,6 +1,6 @@
 # K7-D 十策略综合对比报告（5 DRL + 5 固定策略）
 
-日期：2026-12-16 18:27:45。五种DRL：DQN/SAC/TD3/DDPG/PPO；五种规则策略：Min-Latency、Max-Quality-F1、Max-Quality-SR、Weighted05-F1、Weighted05-SR。所有方法使用相同任务、部署、专家池、环境、K7-D奖励公式（0.3S+0.7(1-D/80000)；无历史SR分母）与动态历史SR状态协议。
+日期：2026-12-16 18:34:26。五种DRL：DQN/SAC/TD3/DDPG/PPO；五种规则策略：Min-Latency、Max-Quality-F1、Max-Quality-SR、Weighted05-F1、Weighted05-SR。所有方法使用相同任务、部署、专家池、环境、K7-D奖励公式（0.3S+0.7(1-D/80000)；无历史SR分母）与动态历史SR状态协议。
 
 ## val_seen
 

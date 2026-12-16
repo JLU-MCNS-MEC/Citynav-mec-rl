@@ -1,6 +1,6 @@
 # Stage 17D-P9-K7-D-SR 最终报告
 
-生成时间：2026-12-16 18:27:45（北京时间 UTC+8）。实验：K7-D-SR（MEC专家闭环导航质量先验消融），在K7-D全部完成后开展；仓库 `JLU-MCNS-MEC/Citynav-mec-rl`，分支 `exp/citynav-mec-fixed50m-topdown`。
+生成时间：2026-12-16 18:34:26（北京时间 UTC+8）。实验：K7-D-SR（MEC专家闭环导航质量先验消融），在K7-D全部完成后开展；仓库 `JLU-MCNS-MEC/Citynav-mec-rl`，分支 `exp/citynav-mec-fixed50m-topdown`。
 
 ## 0. 执行概要与合规
 
@@ -20,7 +20,7 @@
 - 闭环SR最高：**Transformer-S**（SR 60.33%，成功 181/300，Macro-F1 0.6459）。
 
 ### 4. 单步动作预测Macro-F1是否能够准确反映长期导航能力？
-- 证据：五专家排名并不一致，Spearman=0.9000；Macro-F1最高专家与闭环SR最高专家不同，- 结论：单步Macro-F1不能可靠替代长期闭环导航SR；仅凭秩相关（n=5）不足以断言它准确反映长期能力。
+- 证据：五专家完整排名并不一致，Spearman=0.9000；Macro-F1最高专家为 ts（0.6459），闭环SR最高专家为 ts（60.33%），两者最高专家相同；虽然最高专家相同，但五专家完整排序仍不一致（tm与large在F1与SR下名次互换），且Macro-F1与闭环SR数值尺度不同。- 结论：单步Macro-F1与长期闭环导航SR并非等价指标，不能简单用Macro-F1准确替代长期闭环能力判断；但本比较仅基于5个专家的描述性结果（Spearman仅作描述），不足以推断统计显著性，也不能仅据此否定二者相关性，需要更大专家集合或受控实验验证。
 
 ### 5. Max-Quality-SR是否相比Max-Quality-F1提高了SR？
 - val_seen: SR 58.33% → 58.33%（Δ +0.00pp）。
@@ -43,7 +43,7 @@
 ### 9. 基于SR的质量先验是否改善了Val-Unseen上的泛化效果？
 - Val-Unseen Max-Quality-SR vs Max-Quality-F1: ΔSR +0.00pp，Δ平均奖励 +0.0000，Δ平均累积E2E +0 ms；对应Val-Seen ΔSR +0.00pp，Δ奖励 +0.0000。
 - Val-Unseen Weighted05-SR vs Weighted05-F1: ΔSR +0.46pp，Δ平均奖励 -0.0021，Δ平均累积E2E +396 ms；对应Val-Seen ΔSR -1.48pp，Δ奖励 -0.0057。
-- 若Val-Unseen与Val-Seen方向一致且改善，则支持泛化改善；若不一致/无改善，则如实说明SR先验未带来稳定泛化收益。
+- 结论：本实验中未观察到SR先验带来一致的Val-Unseen泛化改善。Max-Quality-SR相对Max-Quality-F1在两集完全一致（ΔSR +0.00pp，Δ平均奖励 +0.0000，ΔE2E +0 ms；因最高专家相同且平局随机机制一致）；Weighted05-SR相对Weighted05-F1在Val-Unseen ΔSR +0.46pp、Δ平均奖励 -0.0021、ΔE2E +396 ms，而在Val-Seen ΔSR -1.48pp、Δ平均奖励 -0.0057、ΔE2E +145 ms；两策略均未在统一K7-D奖励/E2E上取得稳定改善，且Seen/Unseen方向不一致，因此当前证据不支持SR质量先验改善了Val-Unseen泛化效果。
 
 ### 10. 五种DRL能否超过新增的两个基于SR的规则驱动策略？
 - val_seen: 最优DRL DDPG 平均奖励 0.7618、SR 43.07%、E2E 7703 ms；Max-Quality-SR 0.7541/58.33%/13814 ms；Weighted05-SR 0.7922/55.76%/8587 ms。 DRL中超过Max-Quality-SR奖励的数量 3/5，超过Weighted05-SR奖励的数量 0/5。
@@ -53,7 +53,7 @@
 val_seen: Weighted05-F1（0.7979）；val_unseen: Min-Latency（0.7709）。
 
 ### 12. 哪一种具有最高SR？
-val_seen: Max-Quality-F1（58.33%）；val_unseen: Max-Quality-F1（51.59%）。
+val_seen: Max-Quality-F1、Max-Quality-SR（并列，58.33%）；val_unseen: Max-Quality-F1、Max-Quality-SR（并列，51.59%）。
 
 ### 13. 哪一种具有最低平均累积时延？
 val_seen: TD3（6324 ms）；val_unseen: Min-Latency（6076 ms）。
@@ -69,9 +69,10 @@ val_seen: Min-Latency（13327 ms）；val_unseen: Min-Latency（14689 ms）。
 - 本实验仅研究固定规则的质量先验替换，未重训DRL，因此不能直接声称替换DRL状态空间质量先验会改善DRL。证据：
   - 专家排名Macro-F1 vs SR不一致；固定策略 Max-Quality-SR相对Max-Quality-F1 在两个split的Δ奖励分别为 +0.0000 / +0.0000，Weighted05-SR相对Weighted05-F1分别为 -0.0057 / -0.0021。
   - 若SR先验未在固定策略上带来一致改善且排名相近/最高专家相同，则目前必要性证据不足；若带来明显改善且排名变化，则值得进一步验证。无论固定策略结果如何，DRL状态空间替换会改变训练分布，需独立状态消融实验才能确认，不能在当前实验中直接推断。
+  - 明确结论：本次固定策略结果显示 Max-Quality-SR 与 Max-Quality-F1 在两集完全一致（Δ奖励均为 +0.0000 / +0.0000），Weighted05-SR 相对 Weighted05-F1 的Δ奖励为 -0.0057 / -0.0021（均为负）且SR/E2E变化方向不一致；同时最高专家相同（ts），且先验校准集与专家训练存在重叠。因此，目前没有证据支持有必要立即将DRL状态空间质量先验由Macro-F1替换为闭环SR，必要性证据不足。
 
 ### 17. 后续是否值得增加基于SR质量先验的新状态空间消融实验？
-- 基于本实验证据：若SR先验在固定规则上显示出对F1的一致改进（特别是Val-Unseen/Weighted05）或使最优专家/质量排序发生变化，则值得在后续以独立预注册实验验证将159维状态中的Macro-F1质量先验通道替换为冻结SR先验（无需修改Val先验，且需重训DRL而非覆盖当前K7-D checkpoint）；若没有稳定改进或最高专家相同导致Max-Quality轨迹相同，则优先级较低，建议先做小规模预测器/状态消融诊断再决定是否重训。同时任何后续实验需解决本实验的校准集独立性局限（Dev-300与专家训练重叠）后再确认科学结论。
+- 明确结论：基于本次实验结果，暂不建议直接开展替换DRL状态空间质量先验的大规模重训消融，优先级较低。建议先：(1) 在真正独立、无专家训练重叠的校准集上复测五专家闭环SR；(2) 开展小规模状态/预测器消融诊断；(3) 若复测与诊断显示一致且可复现的收益，再以独立预注册实验研究将159维状态中的Macro-F1质量先验通道替换为冻结SR先验（只能新增实验并重训DRL，不得覆盖当前K7-D checkpoint）。任何后续实验均需披露先验校准集独立性局限。
 
 ## 2. 交付与验证索引
 
