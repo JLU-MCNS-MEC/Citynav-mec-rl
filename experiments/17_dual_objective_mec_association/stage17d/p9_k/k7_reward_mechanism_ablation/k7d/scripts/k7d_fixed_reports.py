@@ -143,6 +143,12 @@ def main():
                      f"{r['expert_ts']*100:.1f}% | {r['expert_tm']*100:.1f}% | {r['expert_large']*100:.1f}% | "
                      f"{r['premature_stop']*100:.1f}% | {r['step_cap']*100:.1f}% | "
                      f"{r['out_of_bounds']*100:.1f}% | {r['collision']*100:.2f}% |")
+    lines += ["", "节点选择比例（model_selection 归一化，%）：", "",
+              "| 任务集 | 版本 | n0 | n1 | n2 | n3 | n4 | n5 | n6 | n7 | n8 | n9 |",
+              "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for r in old_rows + new_rows:
+        ns = json.loads(r["node_selection_share"])
+        lines.append(f"| {r['split']} | {r['label']} | " + " | ".join(f"{float(x)*100:.1f}" for x in ns) + " |")
     lines += ["", "分析：取消旧的时延次级平局后，当最高质量专家由多个MEC节点承载时改在这些节点中随机选择，"
               "不再偏向距离最近/时延最低节点；因此单步时延与累积E2E的变化、SR变化如实见上表。"
               "两版本使用完全相同的部署、专家池、可行性约束、任务顺序与K7-D奖励公式，差异仅来自平局选择规则。", ""]

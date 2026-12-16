@@ -395,7 +395,7 @@ def report_split(split, entries):
                      f"{e['out_of_bounds']*100:.2f}% | {e['collision']*100:.2f}% |")
     lines += ["", "## 产出", "",
               f"- CSV：`k7d_{split}_8methods_metrics.csv`；逐任务compact：`k7d_{split}_per_task_compact.csv`（manifest `k7d_{split}_per_task_manifest.json`）；"
-              f"汇总JSON：`val_{split}_summary.json`。",
+              f"汇总JSON：`{split}_summary.json`。",
               f"- 图：`../plots/k7d_{split}_8methods_4metrics.png/.pdf`、`k7d_{split}_five_algorithms_4metrics.png/.pdf`、"
               f"`k7d_{split}_expert_selection_5drl_vs_3fixed.png/.pdf`、`k7d_{split}_failure_type_distribution_8methods.png/.pdf`。", ""]
     name = "K7D_VAL_SEEN_RESULTS.md" if split == "val_seen" else "K7D_VAL_UNSEEN_RESULTS.md"
@@ -452,7 +452,7 @@ def stage_split(split):
             row["node_selection_share"] = json.dumps(e["node_selection_share"])
             row["all_checks_pass"] = e["checks"]["all_pass"]
             w.writerow(row)
-    (REP / f"val_{split}_summary.json").write_text(json.dumps(
+    (REP / f"{split}_summary.json").write_text(json.dumps(
         {"split": split, "protocol": "k7d_dynamic_sr_v1", "reward_family": "K7-D",
          "manifest_sha256": A.sha256_file(A.VAL_MANIFEST),
          "n_tasks": A.N_TASKS[split], "selected_manifest": str(manp),
@@ -469,7 +469,7 @@ def stage_split(split):
 def stage_compare():
     summ = {}
     for sp in ("val_seen", "val_unseen"):
-        p = REP / f"val_{sp}_summary.json"
+        p = REP / f"{sp}_summary.json"
         if not p.exists():
             print("WAIT summary missing", sp); return 2
         summ[sp] = json.loads(p.read_text())
@@ -554,11 +554,11 @@ def stage_compare():
     # closed-loop K6-B / K6-D / K7-D unified reference comparison (DRL, common algorithms)
     k6base = A.K6ROOT / "dynamic_sr_evaluation"
     k6 = {}
-    for cfg in ("k6b", "k6d"):
-        p = k6base / cfg / "reports/dynamic_summary.json"
+    for fk, cfg in (("k6b", "K6-B"), ("k6d", "K6-D")):
+        p = k6base / fk / "reports/dynamic_summary.json"
         if not p.exists():
             print("WAIT k6 summary missing", p); return 2
-        k6[cfg.upper()] = json.loads(p.read_text())
+        k6[cfg] = json.loads(p.read_text())
     comp_rows = []
     for sp in ("val_seen", "val_unseen"):
         for algo in ALGOS:

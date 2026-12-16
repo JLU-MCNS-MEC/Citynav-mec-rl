@@ -246,12 +246,17 @@ def compose_report(state):
         if j.get("pid"):
             lines.append(f"- 运行中 {j['split']} {j['method']}：{j['n']}/{j['expected']}（GPU{j.get('gpu')}，ETA约{eta:.0f}分钟）")
     lines.append(f"- Dev-300候选：{dev_done}/{len(dev_jobs)}完成；Val作业：入队{len(val_jobs)}，完成{val_done}。")
+    maxq_n_total = 0
     for sp in ("val_seen", "val_unseen"):
         jp = EVALR / sp / "fixed_max_quality_pure/journal.jsonl"
         n = journal_lines(jp)
+        maxq_n_total += n
         comp = maxq_done[sp]
         lines.append(f"- Max-Quality-Pure {sp}：{n}/{'2498' if sp=='val_seen' else '2826'}条"
                      + ("（已完成）" if comp else ""))
+    closed_done = sum(j["n"] for j in jobs) + maxq_n_total
+    closed_total_planned = 30 * 300 + 5 * 2498 + 5 * 2826 + 2498 + 2826  # new runs; reused fixed logs excluded
+    lines.append(f"- 闭环评测总任务进度（新执行）：{closed_done}/{closed_total_planned}条（Dev-300候选9000 + Val正式26620 + Max-Quality-Pure 5324；复用旧固定日志不计入新执行）。")
     # GPU
     lines.append("")
     for g in (0, 1, 2):
@@ -296,7 +301,7 @@ def compose_report(state):
         n = journal_lines(EVALR / sp / method / "journal.jsonl")
         rates.append(job_rate(n, None, now, LOGD / f"k7d_eval_{method}_{sp}.log"))
     rate_w = (sum(rates) / len(rates)) if rates else 35.0
-    max_workers = 6 if all_train else max(workers, 1)
+    max_workers = 6 if (all_train or ps["train"]) else max(workers, 1)
     work_during = rate_w * workers * t_train
     if rem_tasks <= work_during:
         t_total = rem_tasks / max(rate_w * workers, 1e-9) if rem_tasks > 0 else 0.0

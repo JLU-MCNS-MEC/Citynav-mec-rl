@@ -20,6 +20,7 @@ PUBLISH = HERE / "k7_publish.py"
 TRAIN_ANALYSIS = HERE / "k7d_training_analysis.py"
 VAL_REPORTS = HERE / "k7d_val_reports.py"
 FIXED_REPORTS = HERE / "k7d_fixed_reports.py"
+EQUIV_SMOKE = HERE / "k7d_fixed_equiv_smoke.py"
 FINAL_REPORT = HERE / "k7d_final_report.py"
 ALGOS = ["dqn", "sac", "td3", "ddpg", "ppo"]
 ALGO_UP = {"dqn": "DQN", "sac": "SAC", "td3": "TD3", "ddpg": "DDPG", "ppo": "PPO"}
@@ -133,7 +134,7 @@ def append_final_state(selected):
         return
     parts = {}
     for sp in ("val_seen", "val_unseen"):
-        sm = load(REP / f"val_{sp}_summary.json", {}) or {}
+        sm = load(REP / f"{sp}_summary.json", {}) or {}
         drl = [e for e in sm.get("entries", []) if e["label"] in ("DQN", "SAC", "TD3", "DDPG", "PPO")]
         fixed = [e for e in sm.get("entries", []) if e["label"] not in ("DQN", "SAC", "TD3", "DDPG", "PPO")]
         if drl and fixed:
@@ -180,6 +181,32 @@ def main():
                                            "K7-D Min-Latency/Weighted05 reward recompute and fixed-log reuse audit",
                                            retries=3, sleep=15):
                         S["fixed_reuse"] = {"done": True, "at": nowstr()}; save_json(STAGES, st)
+            # 1b fixed-strategy equivalence smoke once maxq val_seen/val_unseen done and GPU2 has room
+            if not S.get("equiv_smoke", {}).get("done"):
+                okm0 = all((A.RUNROOT / sp / "fixed_max_quality_pure/complete.json").exists()
+                           for sp in ("val_seen", "val_unseen"))
+                if okm0 and (REP / "K7D_FIXED_REUSE_AUDIT.md").exists():
+                    try:
+                        out = subprocess.run(["nvidia-smi", "--query-gpu=index,memory.free",
+                                              "--format=csv,noheader,nounits"],
+                                             capture_output=True, text=True, timeout=20).stdout
+                        gpus = []
+                        for ln in out.strip().splitlines():
+                            x = [z.strip() for z in ln.split(",")]
+                            if len(x) == 2:
+                                gpus.append((int(x[0]), int(x[1])))
+                        gpus.sort(key=lambda z: -z[1])
+                        if gpus and gpus[0][1] >= 14500:
+                            g = gpus[0][0]
+                            rc, out2, err2 = run([PY, "-I", str(EQUIV_SMOKE), "--gpu", str(g)], timeout=1800)
+                            log(f"equiv smoke gpu={g} rc={rc} {out2[-250:]} {err2[-200:]}")
+                            if rc == 0:
+                                if publish(st, "equiv_smoke",
+                                           "K7-D Min-Latency/Weighted05 reused-journal equivalence smoke passed",
+                                           retries=3, sleep=15):
+                                    S["equiv_smoke"] = {"done": True, "gpu": g, "at": nowstr()}; save_json(STAGES, st)
+                    except Exception as e:
+                        log(f"equiv smoke wait/error {e}")
             # 2 maxq pure complete
             if not S.get("fixed_maxq", {}).get("done"):
                 okm = all((A.RUNROOT / sp / "fixed_max_quality_pure/complete.json").exists()

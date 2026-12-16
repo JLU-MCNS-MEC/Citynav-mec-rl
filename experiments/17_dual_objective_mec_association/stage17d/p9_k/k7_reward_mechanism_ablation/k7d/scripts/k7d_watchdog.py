@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent K7-D watchdog: 45-min no-report diagnosis and safe recovery."""
 from __future__ import annotations
-import json, os, subprocess, time
+import json, math, os, subprocess, time
 from datetime import datetime
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -82,6 +82,32 @@ def main():
                 if not done:
                     if not hp.exists(): issues.append(f"train_{a}_no_history")
                     elif t - hp.stat().st_mtime > 900: issues.append(f"train_{a}_stale_{(t-hp.stat().st_mtime)/60:.0f}min")
+                    try:
+                        tailb = hp.read_bytes()[-8192:].decode("utf-8", errors="ignore").splitlines()
+                        if tailb:
+                            rec = json.loads(tailb[-1])
+                            import math
+                            bad = [k for k in ("reward", "actual_reward", "d_sum_ms", "buffer_reward_matches_log", "reward_identity_diff")
+                                   if isinstance(rec.get(k), (int, float)) and not math.isfinite(float(rec[k]))]
+                            if bad: issues.append(f"train_{a}_nan_{bad}")
+                    except Exception:
+                        pass
+            # maxq eval freshness / nan
+            for sp in ("val_seen", "val_unseen"):
+                jp = Path("/data/citynav_mec/runs/p9_k/k7d_eval") / sp / "fixed_max_quality_pure/journal.jsonl"
+                cj = Path("/data/citynav_mec/runs/p9_k/k7d_eval") / sp / "fixed_max_quality_pure/complete.json"
+                if not cj.exists() and jp.exists() and t - jp.stat().st_mtime > 1200:
+                    issues.append(f"maxq_{sp}_stale_{(t-jp.stat().st_mtime)/60:.0f}min")
+                if jp.exists():
+                    try:
+                        with jp.open("rb") as f:
+                            f.seek(max(0, jp.stat().st_size - 4096)); lastb = f.read().splitlines()
+                        if lastb:
+                            rec = json.loads(lastb[-1])
+                            if not math.isfinite(float(rec.get("reward_online", 0.0))):
+                                issues.append(f"maxq_{sp}_nan_reward")
+                    except Exception:
+                        pass
             st = read_json(EVAL_LOGD / "eval_state.json", {}) or {}
             for jid, j in st.get("jobs", {}).items():
                 if j.get("done") or not j.get("pid"): continue

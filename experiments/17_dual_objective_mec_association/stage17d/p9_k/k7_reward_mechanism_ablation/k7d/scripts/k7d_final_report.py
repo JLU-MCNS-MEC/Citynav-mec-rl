@@ -192,7 +192,7 @@ def fast_failure_stats(rows):
 def formal_audit():
     rows_out = []
     for split in ("val_seen", "val_unseen"):
-        summ = read_json(REP / f"val_{split}_summary.json")
+        summ = read_json(REP / f"{split}_summary.json")
         if not summ:
             raise SystemExit(f"missing val summary {split}")
         msha = A.sha256_file(A.VAL_MANIFEST)
@@ -453,7 +453,7 @@ def write_correctness_report(audit_rows, train_scan):
 def load_val_summaries():
     out = {}
     for sp in ("val_seen", "val_unseen"):
-        s = read_json(REP / f"val_{sp}_summary.json")
+        s = read_json(REP / f"{sp}_summary.json")
         if not s:
             return None
         out[sp] = s
@@ -691,6 +691,41 @@ def build_final_report(train_scan, val, audit_stats, correctness_rows):
                         tr_ff.get("premature_stop", {}).get("mean_offline_reward") if tr_ff and "premature_stop" in tr_ff else None,
                         tr_ff.get("premature_stop", {}).get("mean_d_ms") if tr_ff and "premature_stop" in tr_ff else None,
                         tr_ff.get("out_of_bounds", {}).get("mean_offline_reward") if tr_ff and "out_of_bounds" in tr_ff else None))
+    # formal Val failure reward statistics for Q16 and expert-share evidence for Q17
+    sel_map = sel.get("selected", {})
+    q16_val = []
+    for a in ALGOS:
+        if a not in sel_map:
+            continue
+        ep = int(sel_map[a]["episode"])
+        key = A.method_name(a, ep)
+        for sp in ("val_seen", "val_unseen"):
+            rows_j, info_j = A.load_dynamic_journal(sp, key)
+            if not rows_j:
+                continue
+            failed = [r for r in rows_j if not r["success"]]
+            fr = [0.7 * (1.0 - float(r["d_sum_ms"]) / 80000.0) for r in failed]
+            prem = [r for r in failed if r.get("failure") == "premature_stop"]
+            pr = [0.7 * (1.0 - float(r["d_sum_ms"]) / 80000.0) for r in prem]
+            pd = [float(r["d_sum_ms"]) for r in prem]
+            q16_val.append({"algo": ALGO_UP[a], "split": sp,
+                            "n_failed": len(failed),
+                            "failed_mean_reward": float(np.mean(fr)) if fr else None,
+                            "failed_max_reward": float(np.max(fr)) if fr else None,
+                            "failed_n_reward_gt_0.5": int(sum(1 for x in fr if x > 0.5)),
+                            "premature_n": len(prem),
+                            "premature_mean_reward": float(np.mean(pr)) if pr else None,
+                            "premature_mean_d_ms": float(np.mean(pd)) if pd else None,
+                            "premature_max_reward": float(np.max(pr)) if pr else None})
+    q17_evidence = []
+    for sp in ("val_seen", "val_unseen"):
+        by = by_split[sp]
+        drl = ["DQN", "SAC", "TD3", "DDPG", "PPO"]
+        fixed = ["Min-Latency", "Max-Quality-Pure", "Weighted05"]
+        for ek in ("expert_small", "expert_medium", "expert_ts", "expert_tm", "expert_large"):
+            d_avg = float(np.mean([by[x][ek] for x in drl]))
+            f_avg = float(np.mean([by[x][ek] for x in fixed]))
+            q17_evidence.append((sp, ek, d_avg, f_avg, d_avg - f_avg))
     # write final report
     lines = ["# Stage 17D-P9-K7-D 最终报告", "",
              f"生成时间：{now()}（北京时间 UTC+8）。仓库分支：`exp/citynav-mec-fixed50m-topdown`。",
@@ -809,6 +844,14 @@ def build_final_report(train_scan, val, audit_stats, correctness_rows):
         f"reward={train_scan[a]['fast_failure'].get('premature_stop',{}).get('mean_offline_reward',float('nan')):.3f} "
         f"D={train_scan[a]['fast_failure'].get('premature_stop',{}).get('mean_d_ms',float('nan')):.0f}ms"
         for a in ALGOS) + "。")
+    if q16_val:
+        lines.append("  - 正式Val失败任务离线奖励（K7-D公式，仅S=0的时延项）与premature_stop证据：")
+        for x in q16_val:
+            lines.append(f"    - {x['algo']} {x['split']}: 失败数{x['n_failed']}，失败平均奖励 {x['failed_mean_reward']:.3f}、最大 {x['failed_max_reward']:.3f}，"
+                         f"奖励>0.5的失败任务 {x['failed_n_reward_gt_0.5']}；premature_stop n={x['premature_n']}，"
+                         f"平均D {x['premature_mean_d_ms'] if x['premature_mean_d_ms'] is not None else float('nan'):.0f} ms，"
+                         f"平均奖励 {x['premature_mean_reward'] if x['premature_mean_reward'] is not None else float('nan'):.3f}，"
+                         f"最大奖励 {x['premature_max_reward'] if x['premature_max_reward'] is not None else float('nan'):.3f}。")
     lines.append("  - 判断：若快速失败率与末500 premature_stop 没有系统性升高，且失败任务平均D/奖励未显示出比其它失败类型更高的奖励，则不能认定发生了明显奖励利用；"
                  "若某些算法末500 premature_stop 上升且其失败D较低/奖励较高，则存在该风险信号。以上表实际数值为准，推断与事实分开："
                  "“失败仍可获正奖励”是公式事实；“DRL策略主动利用快速失败”需要上述行为变化证据支持，不能仅凭公式断言。")
@@ -816,7 +859,10 @@ def build_final_report(train_scan, val, audit_stats, correctness_rows):
               "### 17. DRL表现不佳的原因（区分证据与推测）？",
               "- 证据1（性能差距）：在统一K7-D奖励/同一任务与部署/同一动态SR协议下，比较 `K7D_VAL_SEEN_RESULTS.md`/`K7D_VAL_UNSEEN_RESULTS.md` 中DRL最优与固定策略最优的奖励/SR/E2E差距（见第12问数值及8方法图）。",
               "- 证据2（失败模式）：各方法失败类型分布与成功/失败E2E/步数见 `k7d_val_*_failure_type_distribution_8methods.png/pdf` 及结果表；DRL失败以哪些类型为主可与固定策略对照。",
-              "- 证据3（专家选择）：DRL与固定策略的专家选择比例及节点选择见 `k7d_val_*_expert_selection_5drl_vs_3fixed.png/pdf`；若DRL明显偏向/缺失某些专家或未充分利用专家适配性，这是可观测证据。",
+              "- 证据3（专家选择）：DRL与固定策略的专家选择比例及节点选择见 `k7d_val_*_expert_selection_5drl_vs_3fixed.png/pdf`；若DRL明显偏向/缺失某些专家或未充分利用专家适配性，这是可观测证据。"
+              + (" 数值（5 DRL均值 vs 3固定均值，Δ）：" + "；".join(
+                  f"{sp} {ek.replace('expert_','')} {d*100:.1f}% vs {f*100:.1f}%（{dd*100:+.1f}pp）"
+                  for sp, ek, d, f, dd in q17_evidence) + "。") if q17_evidence else "",
               "- 证据4（奖励/训练）：K7-D训练曲线显示奖励提升幅度与波动、E2E与SR取舍（第4/5问）；K7-D消除历史SR分母后与K6-D闭环/训练对照（第7/8/15问）检验奖励机制因素。",
               "- 证据5（状态/专家/学习策略）：159维状态与预测器在所有方法间一致（固定策略不读状态而DRL读159维）；若固定策略在相同专家池与部署下优于DRL，说明限制至少部分来自策略学习/泛化或状态-动作映射，"
               "而非环境/专家池不可用；DRL之间差异（第13问）说明算法学习策略影响。",

@@ -37,15 +37,15 @@ def main():
                     try:
                         p = run(["git", "-c", "http.version=HTTP/1.1",
                                  "-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=20",
-                                 "push", "origin", f"HEAD:{BRANCH}"], timeout=60)
+                                 "push", "origin", f"HEAD:{BRANCH}"], timeout=180)
                         ok = p.returncode == 0
                         err = (p.stderr or p.stdout)[-400:] if not ok else None
                     except subprocess.TimeoutExpired:
-                        ok = False; err = "push timeout 60s"
+                        ok = False; err = "push timeout 180s"
                     remote = None
                     if ok:
                         try:
-                            ls = run(["git", "ls-remote", "origin", f"refs/heads/{BRANCH}"], timeout=30)
+                            ls = run(["git", "ls-remote", "origin", f"refs/heads/{BRANCH}"], timeout=60)
                             if ls.returncode == 0 and ls.stdout.strip():
                                 remote = ls.stdout.split()[0]
                                 ok = (remote == head)

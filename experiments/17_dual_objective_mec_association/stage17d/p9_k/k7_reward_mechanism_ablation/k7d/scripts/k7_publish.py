@@ -35,7 +35,11 @@ def main():
         fcntl.flock(lockf, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
         print("another publish in progress"); return 3
-    status = {"last_attempt_time": nowstr(), "branch": BRANCH}
+    try:
+        status = json.loads(STATUS.read_text())
+    except Exception:
+        status = {}
+    status.update({"last_attempt_time": nowstr(), "branch": BRANCH})
     if not args.push_only:
         st = run(["git", "diff", "--cached", "--name-only"]).stdout.strip()
         if st:
@@ -63,12 +67,12 @@ def main():
     for i in range(args.retries):
         try:
             p = run(["git", "-c", "http.version=HTTP/1.1", "-c", "http.lowSpeedLimit=1000",
-                     "-c", "http.lowSpeedTime=12", "push", "origin", f"HEAD:{BRANCH}"], timeout=45)
+                     "-c", "http.lowSpeedTime=12", "push", "origin", f"HEAD:{BRANCH}"], timeout=180)
         except subprocess.TimeoutExpired:
-            last_err = "push timeout 45s"; time.sleep(args.sleep); continue
+            last_err = "push timeout 180s"; time.sleep(args.sleep); continue
         if p.returncode == 0:
             try:
-                ls = run(["git", "ls-remote", "origin", f"refs/heads/{BRANCH}"], timeout=30)
+                ls = run(["git", "ls-remote", "origin", f"refs/heads/{BRANCH}"], timeout=60)
             except subprocess.TimeoutExpired:
                 last_err = "ls-remote timeout"; time.sleep(args.sleep); continue
             if ls.returncode == 0 and ls.stdout.strip():
@@ -81,9 +85,12 @@ def main():
         else:
             last_err = (p.stderr or p.stdout)[-400:]
         time.sleep(args.sleep)
-    status.update({"last_success": ok, "last_success_time": nowstr() if ok else status.get("last_success_time"),
-                   "last_success_commit": head if ok else None, "attempted_commit": head,
-                   "remote_commit": remote_sha if ok else None, "last_error": None if ok else last_err})
+    status.update({"last_success": ok,
+                   "last_success_time": nowstr() if ok else status.get("last_success_time"),
+                   "last_success_commit": head if ok else status.get("last_success_commit"),
+                   "attempted_commit": head,
+                   "remote_commit": remote_sha if ok else status.get("remote_commit"),
+                   "last_error": None if ok else last_err})
     STATUS.write_text(json.dumps(status, indent=1))
     print("PUSH", "OK" if ok else "FAILED", head, remote_sha, last_err[:200])
     return 0 if ok else 8
