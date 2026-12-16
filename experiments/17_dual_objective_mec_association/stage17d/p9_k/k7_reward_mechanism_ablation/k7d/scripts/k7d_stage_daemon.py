@@ -242,13 +242,17 @@ def main():
             for split in ("val_seen", "val_unseen"):
                 skey = f"val_{split}"
                 if not S.get(skey, {}).get("done"):
-                    ok, why = split_complete(split, selected)
-                    if ok:
-                        rc, out, err = run([PY, "-I", str(VAL_REPORTS), "--stage", "split", "--split", split], timeout=900)
-                        log(f"val reports {split} rc={rc} {out[-200:]} {err[-200:]}")
-                        if rc == 0 and publish(st, skey,
-                                               f"K7-D {split} formal results (5 DRL + 3 fixed), per-task compact data, plots and validation",
-                                               retries=4, sleep=20):
+                    if not S.get(skey, {}).get("ready"):
+                        ok, why = split_complete(split, selected)
+                        if ok:
+                            rc, out, err = run([PY, "-I", str(VAL_REPORTS), "--stage", "split", "--split", split], timeout=900)
+                            log(f"val reports {split} rc={rc} {out[-200:]} {err[-200:]}")
+                            if rc == 0:
+                                S[skey] = {"ready": True, "at": nowstr()}; save_json(STAGES, st)
+                    if S.get(skey, {}).get("ready"):
+                        if publish(st, skey,
+                                   f"K7-D {split} formal results (5 DRL + 3 fixed), per-task compact data, plots and validation",
+                                   retries=4, sleep=20):
                             S[skey] = {"done": True, "at": nowstr()}; save_json(STAGES, st)
             # 6 compare
             if not S.get("compare", {}).get("done"):
@@ -277,9 +281,13 @@ def main():
                          and len(selected) == 5
                          and all((A.TRAINROOT / f"D_{a}/DONE").exists() for a in ALGOS))
                 if ready:
-                    rc, out, err = run([PY, "-I", str(FINAL_REPORT), "--stage", "all"], timeout=1200)
-                    log(f"final report stage rc={rc} out={out[-400:]} err={err[-300:]}")
-                    if rc == 0 and (REP / "K7D_FINAL_COMPLETION_MANIFEST.json").exists():
+                    if not S.get("final_ready", {}).get("done"):
+                        rc, out, err = run([PY, "-I", str(FINAL_REPORT), "--stage", "all"], timeout=1200)
+                        log(f"final report stage rc={rc} out={out[-400:]} err={err[-300:]}")
+                        if rc == 0 and (REP / "K7D_FINAL_COMPLETION_MANIFEST.json").exists():
+                            S["final_ready"] = {"done": True, "at": nowstr()}; save_json(STAGES, st)
+                    rc = 0
+                    if S.get("final_ready", {}).get("done"):
                         man = load(REP / "K7D_FINAL_COMPLETION_MANIFEST.json", {})
                         if man.get("all_tasks_complete"):
                             append_final_state(selected)
