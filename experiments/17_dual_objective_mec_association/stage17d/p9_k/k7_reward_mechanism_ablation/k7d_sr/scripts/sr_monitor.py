@@ -75,7 +75,7 @@ def nvidia_procs():
 
 
 def ps_procs():
-    out = {"exp": {}, "ev": {}}
+    out = {"exp": {}, "ev": {}, "k7d": {}}
     try:
         ps = subprocess.run(["ps", "-eo", "pid,args"], capture_output=True, text=True, timeout=20).stdout
     except Exception:
@@ -94,6 +94,12 @@ def ps_procs():
                 pol = ln.split("--policy ")[1].split()[0]; g = int(ln.split("--device cuda:")[1].split()[0])
                 out["ev"][f"{sp}|{m}|{pol}"] = {"pid": pid, "gpu": g}
             except Exception: pass
+        elif "k7d_eval.py" in ln and "--method " in ln:
+            try:
+                m = ln.split("--method ")[1].split()[0]; sp = ln.split("--split ")[1].split()[0]
+                g = int(ln.split("--device cuda:")[1].split()[0])
+                out["k7d"][f"{sp}|{m}"] = {"pid": pid, "gpu": g}
+            except Exception: pass
     return out
 
 
@@ -108,7 +114,7 @@ def recent_rate(rows, now, key="timestamp", window=120):
 def compose(state):
     now = time.time()
     ps = ps_procs(); gpus = gpu_stats(); nv = nvidia_procs()
-    ourpids = {v["pid"] for v in ps["exp"].values()} | {v["pid"] for v in ps["ev"].values()}
+    ourpids = {v["pid"] for v in ps["exp"].values()} | {v["pid"] for v in ps["ev"].values()} | {v["pid"] for v in ps["k7d"].values()}
     # expert summaries
     exp_done = []; exp_pending = []; exp_prog = []
     for e in EXPERTS:
@@ -175,7 +181,8 @@ def compose(state):
     for g in (0, 1, 2):
         gs = next((x for x in gpus if x["gpu"] == g), {})
         tasks = [f"专家{e}" for e, v in ps["exp"].items() if v["gpu"] == g] + \
-                [jid for jid, v in ps["ev"].items() if v["gpu"] == g]
+                [jid for jid, v in ps["ev"].items() if v["gpu"] == g] + \
+                [f"K7D并行:{jid}" for jid, v in ps["k7d"].items() if v["gpu"] == g]
         foreign = [p for p in nv if p["pid"] not in ourpids and p["gpu"] == g and p["mem"] > 500]
         extra = f"；其他用户/系统进程约{sum(p['mem'] for p in foreign)}MiB（未触碰）" if foreign else "；无其他用户GPU任务"
         lines.append(f"GPU {g}：{'、'.join(tasks) if tasks else '空闲'}；显存已用{gs.get('used','?')}MiB/可用{gs.get('free','?')}MiB，利用率{gs.get('util','?')}%{extra}。")

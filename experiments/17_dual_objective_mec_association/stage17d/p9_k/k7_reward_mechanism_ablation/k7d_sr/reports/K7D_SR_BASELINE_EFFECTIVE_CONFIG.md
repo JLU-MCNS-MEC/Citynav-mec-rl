@@ -1,10 +1,18 @@
 # K7-D-SR 有效配置（Phase 2/3/4）
 
-日期：2026-12-16 14:25:21。实验：K7-D-SR；不重训K7-D五DRL；不修改专家权重/159维状态/预测器/部署/通信/UAV/成功判定。
+日期：2026-12-16 15:58:59。实验：K7-D-SR；不重训K7-D五DRL；不修改专家权重/159维状态/预测器/部署/通信/UAV/成功判定。
 
 ## 1. 质量先验
 
-- 质量先验JSON尚未生成（等待Phase 1专家闭环评测完成）；Max-Quality-SR/Weighted05-SR正式评测必须等待先验冻结后启动。
+- 冻结文件：`/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json` SHA256 `a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914`；生成时间 2026-12-16 15:58:57；校准任务集 fixed Dev-300 (300 tasks; training-side calibration, overlap with expert Stage14 training 294/300 + internal dev 6/300; not independent generalization)；任务清单SHA256 `a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239`。
+
+| 专家 | Checkpoint | SHA256 | Dev Macro-F1 | Dev闭环SR(Q_SR) |
+|---|---|---|---:|---:|
+| small | `/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt` | `7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b` | 0.613245 | 0.463333 |
+| medium | `/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt` | `ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9` | 0.599474 | 0.316667 |
+| ts | `/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt` | `92f7e9caf135ee8c2a5cc19b219b19ec3e619730abb3a764b85dde88eb37e938` | 0.645911 | 0.603333 |
+| tm | `/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt` | `2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9` | 0.642129 | 0.500000 |
+| large | `/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt` | `3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b` | 0.639459 | 0.553333 |
 
 ## 2. 新增策略配置
 
