@@ -1,6 +1,6 @@
 # K8-B 最终实验报告（Success-Gated Latency Reward Optimization）
 
-生成时间：2026-12-17 21:50:24（北京时间 UTC+8）。实验目录：`/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k8b_success_gated_latency_reward`；仓库分支 `exp/citynav-mec-fixed50m-topdown`。
+生成时间：2026-12-17 21:50:38（北京时间 UTC+8）。实验目录：`/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k8b_success_gated_latency_reward`；仓库分支 `exp/citynav-mec-fixed50m-topdown`。
 
 ## 0. 范围与奖励
 - 仅训练 K8-B-DQN / K8-B-SAC / K8-B-TD3 各 5000 Episodes，从随机初始化（seed=42）；未加载 K6/K7/K8-A 权重/优化器/Replay Buffer；未开展 Dev-300、Val-Seen/Val-Unseen、DDPG/PPO、奖励尺度/预测器/状态消融。
@@ -9,7 +9,7 @@
 
 ## 1. 实际耗时与 GPU 使用
 
-- 训练启动 `2026-12-17 18:56:12`；全部训练完成 `2026-12-17 21:49:39`；最终报告验证时间 `2026-12-17 21:50:24`。
+- 训练启动 `2026-12-17 18:56:12`；全部训练完成 `2026-12-17 21:49:39`；最终报告验证时间 `2026-12-17 21:50:38`。
 - GPU0 DQN、GPU1 SAC、GPU2 TD3；其他用户 AirVLN 进程/系统桌面 506MiB 未触碰；无 OOM/进程异常。
 - 单算法 episode_time 累计（小时）：DQN 2.69；SAC 2.83；TD3 2.31；详细采样见 `K8B_GPU_RESOURCE_REPORT.md`。
 
@@ -46,9 +46,9 @@
 
 ## 6. GitHub 交付与固定链接
 
-- 内容提交：`见推送后更新`；远端验证：待验证。
-- 目录树链接：推送后生成。
-- 固定提交文件链接模板：（推送后生成）
+- 内容提交：`193b2f8eaeb8019091498f1fca47922f9ea70f11`；远端验证：已通过（提交 `193b2f8eaeb8019091498f1fca47922f9ea70f11`）。
+- 目录树（pinned）：https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/193b2f8eaeb8019091498f1fca47922f9ea70f11/experiments/17_dual_objective_mec_association/stage17d/p9_k/k8b_success_gated_latency_reward
+- 固定提交文件链接模板：https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/193b2f8eaeb8019091498f1fca47922f9ea70f11/experiments/17_dual_objective_mec_association/stage17d/p9_k/k8b_success_gated_latency_reward/
 
 ## 13 个必答问题
 ### 问题 1：K8-B 是否实现有效奖励学习和相对稳定收敛趋势？
