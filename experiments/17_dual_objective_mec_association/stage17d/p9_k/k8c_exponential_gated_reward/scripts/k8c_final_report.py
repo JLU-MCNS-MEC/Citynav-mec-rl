@@ -57,10 +57,10 @@ def png_dpi(path):
     try:
         data = open(path, "rb").read(300000)
         idx = data.find(b"pHYs")
-        if idx >= 0 and idx + 17 <= len(data):
+        if idx >= 0 and idx + 13 <= len(data):
             xppm = int.from_bytes(data[idx+4:idx+8], "big")
             yppm = int.from_bytes(data[idx+8:idx+12], "big")
-            unit = data[idx+16]
+            unit = data[idx+12]
             if unit == 1:
                 return round(min(xppm, yppm) * 0.0254, 2)
         return None
@@ -167,7 +167,7 @@ def main():
         lines += ["", "## 6. 相关文件", "",
                   f"- 统计表：`reports/K8C_TRAINING_STATISTICS.csv`；M100 源数据：`data/K8C_M100_SOURCE_DATA.csv`；失败类型：`reports/K8C_FAILURE_TYPE_ANALYSIS.csv`；时延分解：`reports/K8C_LATENCY_DECOMPOSITION.csv`。",
                   f"- 审计：`reports/K8C_REWARD_CORRECTNESS_AUDIT.md`；权重比较：`reports/K8C_WEIGHT_ABLATION_REPORT.md`。"]
-        (REP / f"K8C{ctag}_FIVE_ALGORITHMS_RESULTS.md").write_text("\n".join(lines) + "\n")
+        (REP / f"K8C{ctag[1]}_FIVE_ALGORITHMS_RESULTS.md").write_text("\n".join(lines) + "\n")
 
     # ---------------- weight ablation report ----------------
     abl = summary.get("weight_ablation", [])

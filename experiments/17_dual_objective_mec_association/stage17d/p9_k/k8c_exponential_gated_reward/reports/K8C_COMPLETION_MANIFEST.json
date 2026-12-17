@@ -1,0 +1,842 @@
+{
+  "experiment": "Stage 17D-P9-K8-C",
+  "name": "K8-C Exponential Gated Reward: SR + cumulative service latency dual-objective joint optimization (K8-C1 0.3/0.7 vs K8-C2 0.2/0.8)",
+  "scope": "two_weight_configs x five_DRL_algorithms (DQN/SAC/TD3/DDPG/PPO) x 5000 episodes each; training-only statistics + core 2x3 M100 figure + six standalone figures + analysis reports",
+  "scope_notes": "No Dev-300, Val-Seen, Val-Unseen, fixed-strategy re-eval, other weights/Dref/reward functions/state or predictor ablations; no historical K6/K7/K8-A/K8-B DRL weights used.",
+  "generated_at": "2026-12-18 04:46:37",
+  "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "git_content_commit": null,
+  "remote_verified": false,
+  "remote_commit": null,
+  "all_tasks_complete": true,
+  "checks": {
+    "all_10_runs_done": true,
+    "all_10_runs_5000_episodes": true,
+    "total_50000_episodes": true,
+    "reward_identity_audit_pass": true,
+    "failure_total_reward_zero": true,
+    "terminal_compensation_exactly_once": true,
+    "buffer_consistency": true,
+    "checkpoint_replay_ppo_audit_pass": true,
+    "all_audit_pass": true,
+    "required_episode_fields_complete": true,
+    "required_reports_present": true,
+    "required_figures_present": true,
+    "png_dpi_ge_300": true,
+    "source_data_present": true,
+    "per500_statistics_complete": true,
+    "unit_test_report_present": true,
+    "smoke_10_of_10_pass": true,
+    "resume_isolation_pass": true,
+    "scope_no_dev_val_or_other_ablations": true,
+    "remote_verified": false
+  },
+  "training_checks": {
+    "K8-C1-dqn": {
+      "config_name": "K8-C1",
+      "alpha": 0.3,
+      "beta": 0.7,
+      "d_ref_ms": 10000.0,
+      "algorithm": "dqn",
+      "episodes": 5000,
+      "done": true,
+      "started": "2026-12-17 22:31:29",
+      "done_at": "2026-12-18 01:35:52",
+      "duration_hours": 3.0732621600230536,
+      "gpu": 0,
+      "audit_pass": true,
+      "max_abs_reward_identity_err": 1.1102230246251565e-15,
+      "max_abs_step_sum_identity_err": 1.1102230246251565e-16,
+      "failure_reward_max_abs": 1.1102230246251565e-15,
+      "failure_reward_nonzero_count": 0,
+      "terminal_comp_exactly_once": true,
+      "buffer_all_consistent": true,
+      "fields_complete": true,
+      "avg_reward_correct_formula_minus_actual": -5.551115123125783e-17,
+      "final_buffer_audit": {
+        "size": 50000,
+        "max_abs_reward_identity_diff": 0.0,
+        "nonterminal_comp_nonzero": 0,
+        "nonterminal_success_nonzero": 0,
+        "bad_done_values": 0,
+        "bad_success_values": 0,
+        "bad_failure_comp_vs_exp": 0,
+        "bad_success_comp": 0,
+        "positive_r_latency": 0,
+        "finite": true,
+        "pass": true
+      },
+      "last_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C1/D_dqn/last.pt",
+      "last_pt_sha256": "27524aad706738d6a3d2788f3d8107d93ed7ebda6f33c20d29e947706a8e00cf",
+      "last_pt_bytes": 95186941,
+      "last_pt_config": {
+        "config_name": "K8-C1",
+        "alpha": 0.3,
+        "beta": 0.7,
+        "d_ref_ms": 10000.0,
+        "algorithm": "dqn"
+      },
+      "stage_5000_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C1/D_dqn/stage_5000.pt",
+      "stage_5000_pt_sha256": "27524aad706738d6a3d2788f3d8107d93ed7ebda6f33c20d29e947706a8e00cf",
+      "stage_5000_pt_bytes": 95186941
+    },
+    "K8-C1-sac": {
+      "config_name": "K8-C1",
+      "alpha": 0.3,
+      "beta": 0.7,
+      "d_ref_ms": 10000.0,
+      "algorithm": "sac",
+      "episodes": 5000,
+      "done": true,
+      "started": "2026-12-17 22:31:29",
+      "done_at": "2026-12-18 01:28:33",
+      "duration_hours": 2.951142361892594,
+      "gpu": 1,
+      "audit_pass": true,
+      "max_abs_reward_identity_err": 8.881784197001252e-16,
+      "max_abs_step_sum_identity_err": 1.1102230246251565e-16,
+      "failure_reward_max_abs": 8.881784197001252e-16,
+      "failure_reward_nonzero_count": 0,
+      "terminal_comp_exactly_once": true,
+      "buffer_all_consistent": true,
+      "fields_complete": true,
+      "avg_reward_correct_formula_minus_actual": -5.551115123125783e-17,
+      "final_buffer_audit": {
+        "size": 50000,
+        "max_abs_reward_identity_diff": 0.0,
+        "nonterminal_comp_nonzero": 0,
+        "nonterminal_success_nonzero": 0,
+        "bad_done_values": 0,
+        "bad_success_values": 0,
+        "bad_failure_comp_vs_exp": 0,
+        "bad_success_comp": 0,
+        "positive_r_latency": 0,
+        "finite": true,
+        "pass": true
+      },
+      "last_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C1/D_sac/last.pt",
+      "last_pt_sha256": "295c3bfe4e90bbde27e278b2e1f469c4d4ff8a8cc4a752a1e10a7f4a54113f0e",
+      "last_pt_bytes": 99022281,
+      "last_pt_config": {
+        "config_name": "K8-C1",
+        "alpha": 0.3,
+        "beta": 0.7,
+        "d_ref_ms": 10000.0,
+        "algorithm": "sac"
+      },
+      "stage_5000_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C1/D_sac/stage_5000.pt",
+      "stage_5000_pt_sha256": "295c3bfe4e90bbde27e278b2e1f469c4d4ff8a8cc4a752a1e10a7f4a54113f0e",
+      "stage_5000_pt_bytes": 99022281
+    },
+    "K8-C1-td3": {
+      "config_name": "K8-C1",
+      "alpha": 0.3,
+      "beta": 0.7,
+      "d_ref_ms": 10000.0,
+      "algorithm": "td3",
+      "episodes": 5000,
+      "done": true,
+      "started": "2026-12-17 22:31:29",
+      "done_at": "2026-12-18 01:12:38",
+      "duration_hours": 2.68586524632242,
+      "gpu": 2,
+      "audit_pass": true,
+      "max_abs_reward_identity_err": 1.2212453270876722e-15,
+      "max_abs_step_sum_identity_err": 1.1102230246251565e-16,
+      "failure_reward_max_abs": 1.2212453270876722e-15,
+      "failure_reward_nonzero_count": 0,
+      "terminal_comp_exactly_once": true,
+      "buffer_all_consistent": true,
+      "fields_complete": true,
+      "avg_reward_correct_formula_minus_actual": 5.551115123125783e-17,
+      "final_buffer_audit": {
+        "size": 50000,
+        "max_abs_reward_identity_diff": 0.0,
+        "nonterminal_comp_nonzero": 0,
+        "nonterminal_success_nonzero": 0,
+        "bad_done_values": 0,
+        "bad_success_values": 0,
+        "bad_failure_comp_vs_exp": 0,
+        "bad_success_comp": 0,
+        "positive_r_latency": 0,
+        "finite": true,
+        "pass": true
+      },
+      "last_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C1/D_td3/last.pt",
+      "last_pt_sha256": "0c34c81ea99c6a28e107bf77198fdaa0388dead2670313ed0b3292653bc27710",
+      "last_pt_bytes": 99456253,
+      "last_pt_config": {
+        "config_name": "K8-C1",
+        "alpha": 0.3,
+        "beta": 0.7,
+        "d_ref_ms": 10000.0,
+        "algorithm": "td3"
+      },
+      "stage_5000_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C1/D_td3/stage_5000.pt",
+      "stage_5000_pt_sha256": "0c34c81ea99c6a28e107bf77198fdaa0388dead2670313ed0b3292653bc27710",
+      "stage_5000_pt_bytes": 99456253
+    },
+    "K8-C1-ddpg": {
+      "config_name": "K8-C1",
+      "alpha": 0.3,
+      "beta": 0.7,
+      "d_ref_ms": 10000.0,
+      "algorithm": "ddpg",
+      "episodes": 5000,
+      "done": true,
+      "started": "2026-12-18 01:07:50",
+      "done_at": "2026-12-18 04:22:19",
+      "duration_hours": 3.241624244583978,
+      "gpu": 2,
+      "audit_pass": true,
+      "max_abs_reward_identity_err": 1.4432899320127035e-15,
+      "max_abs_step_sum_identity_err": 1.1102230246251565e-16,
+      "failure_reward_max_abs": 1.4432899320127035e-15,
+      "failure_reward_nonzero_count": 0,
+      "terminal_comp_exactly_once": true,
+      "buffer_all_consistent": true,
+      "fields_complete": true,
+      "avg_reward_correct_formula_minus_actual": 0.0,
+      "final_buffer_audit": {
+        "size": 50000,
+        "max_abs_reward_identity_diff": 0.0,
+        "nonterminal_comp_nonzero": 0,
+        "nonterminal_success_nonzero": 0,
+        "bad_done_values": 0,
+        "bad_success_values": 0,
+        "bad_failure_comp_vs_exp": 0,
+        "bad_success_comp": 0,
+        "positive_r_latency": 0,
+        "finite": true,
+        "pass": true
+      },
+      "last_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C1/D_ddpg/last.pt",
+      "last_pt_sha256": "3e584b649ea49adabeedafdb38be50c8b0f060f1bbcd1be28cfc40a210dcbb66",
+      "last_pt_bytes": 97695127,
+      "last_pt_config": {
+        "config_name": "K8-C1",
+        "alpha": 0.3,
+        "beta": 0.7,
+        "d_ref_ms": 10000.0,
+        "algorithm": "ddpg"
+      },
+      "stage_5000_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C1/D_ddpg/stage_5000.pt",
+      "stage_5000_pt_sha256": "3e584b649ea49adabeedafdb38be50c8b0f060f1bbcd1be28cfc40a210dcbb66",
+      "stage_5000_pt_bytes": 97695127
+    },
+    "K8-C1-ppo": {
+      "config_name": "K8-C1",
+      "alpha": 0.3,
+      "beta": 0.7,
+      "d_ref_ms": 10000.0,
+      "algorithm": "ppo",
+      "episodes": 5000,
+      "done": true,
+      "started": "2026-12-18 01:20:12",
+      "done_at": "2026-12-18 04:28:55",
+      "duration_hours": 3.1450597357087666,
+      "gpu": 1,
+      "audit_pass": true,
+      "max_abs_reward_identity_err": 1.1102230246251565e-15,
+      "max_abs_step_sum_identity_err": 1.1102230246251565e-16,
+      "failure_reward_max_abs": 1.1102230246251565e-15,
+      "failure_reward_nonzero_count": 0,
+      "terminal_comp_exactly_once": true,
+      "buffer_all_consistent": true,
+      "fields_complete": true,
+      "avg_reward_correct_formula_minus_actual": 0.0,
+      "final_buffer_audit": {
+        "n": 0,
+        "pass": true,
+        "max_abs_reward_identity_diff": 0.0,
+        "bad_failure_comp_vs_exp": 0,
+        "nonterminal_comp_nonzero": 0,
+        "positive_r_latency": 0,
+        "finite": true
+      },
+      "last_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C1/D_ppo/last.pt",
+      "last_pt_sha256": "3dcb5359b1ef32ed9550ef58ccf9ba2a52cebbcb08afaebde0926f23a3b45840",
+      "last_pt_bytes": 1347383,
+      "last_pt_config": {
+        "config_name": "K8-C1",
+        "alpha": 0.3,
+        "beta": 0.7,
+        "d_ref_ms": 10000.0,
+        "algorithm": "ppo"
+      },
+      "stage_5000_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C1/D_ppo/stage_5000.pt",
+      "stage_5000_pt_sha256": "3dcb5359b1ef32ed9550ef58ccf9ba2a52cebbcb08afaebde0926f23a3b45840",
+      "stage_5000_pt_bytes": 1347383
+    },
+    "K8-C2-dqn": {
+      "config_name": "K8-C2",
+      "alpha": 0.2,
+      "beta": 0.8,
+      "d_ref_ms": 10000.0,
+      "algorithm": "dqn",
+      "episodes": 5000,
+      "done": true,
+      "started": "2026-12-17 22:31:29",
+      "done_at": "2026-12-18 01:39:25",
+      "duration_hours": 3.1322465154859755,
+      "gpu": 0,
+      "audit_pass": true,
+      "max_abs_reward_identity_err": 1.3322676295501878e-15,
+      "max_abs_step_sum_identity_err": 1.1102230246251565e-16,
+      "failure_reward_max_abs": 1.3322676295501878e-15,
+      "failure_reward_nonzero_count": 0,
+      "terminal_comp_exactly_once": true,
+      "buffer_all_consistent": true,
+      "fields_complete": true,
+      "avg_reward_correct_formula_minus_actual": 0.0,
+      "final_buffer_audit": {
+        "size": 50000,
+        "max_abs_reward_identity_diff": 0.0,
+        "nonterminal_comp_nonzero": 0,
+        "nonterminal_success_nonzero": 0,
+        "bad_done_values": 0,
+        "bad_success_values": 0,
+        "bad_failure_comp_vs_exp": 0,
+        "bad_success_comp": 0,
+        "positive_r_latency": 0,
+        "finite": true,
+        "pass": true
+      },
+      "last_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C2/D_dqn/last.pt",
+      "last_pt_sha256": "440a1de551e363cf9cfc3a39cdba3d999a81c361be041c81ac2452bfbe9a6ea4",
+      "last_pt_bytes": 95214269,
+      "last_pt_config": {
+        "config_name": "K8-C2",
+        "alpha": 0.2,
+        "beta": 0.8,
+        "d_ref_ms": 10000.0,
+        "algorithm": "dqn"
+      },
+      "stage_5000_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C2/D_dqn/stage_5000.pt",
+      "stage_5000_pt_sha256": "440a1de551e363cf9cfc3a39cdba3d999a81c361be041c81ac2452bfbe9a6ea4",
+      "stage_5000_pt_bytes": 95214269
+    },
+    "K8-C2-sac": {
+      "config_name": "K8-C2",
+      "alpha": 0.2,
+      "beta": 0.8,
+      "d_ref_ms": 10000.0,
+      "algorithm": "sac",
+      "episodes": 5000,
+      "done": true,
+      "started": "2026-12-17 22:31:29",
+      "done_at": "2026-12-18 01:20:12",
+      "duration_hours": 2.8121845111582013,
+      "gpu": 1,
+      "audit_pass": true,
+      "max_abs_reward_identity_err": 1.1102230246251565e-15,
+      "max_abs_step_sum_identity_err": 1.1102230246251565e-16,
+      "failure_reward_max_abs": 1.1102230246251565e-15,
+      "failure_reward_nonzero_count": 0,
+      "terminal_comp_exactly_once": true,
+      "buffer_all_consistent": true,
+      "fields_complete": true,
+      "avg_reward_correct_formula_minus_actual": 0.0,
+      "final_buffer_audit": {
+        "size": 50000,
+        "max_abs_reward_identity_diff": 0.0,
+        "nonterminal_comp_nonzero": 0,
+        "nonterminal_success_nonzero": 0,
+        "bad_done_values": 0,
+        "bad_success_values": 0,
+        "bad_failure_comp_vs_exp": 0,
+        "bad_success_comp": 0,
+        "positive_r_latency": 0,
+        "finite": true,
+        "pass": true
+      },
+      "last_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C2/D_sac/last.pt",
+      "last_pt_sha256": "24e203304be7afe0744eaccbfc8ab66e05bd8e918755f1a7b17c98d01aa6c5c2",
+      "last_pt_bytes": 99028873,
+      "last_pt_config": {
+        "config_name": "K8-C2",
+        "alpha": 0.2,
+        "beta": 0.8,
+        "d_ref_ms": 10000.0,
+        "algorithm": "sac"
+      },
+      "stage_5000_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C2/D_sac/stage_5000.pt",
+      "stage_5000_pt_sha256": "24e203304be7afe0744eaccbfc8ab66e05bd8e918755f1a7b17c98d01aa6c5c2",
+      "stage_5000_pt_bytes": 99028873
+    },
+    "K8-C2-td3": {
+      "config_name": "K8-C2",
+      "alpha": 0.2,
+      "beta": 0.8,
+      "d_ref_ms": 10000.0,
+      "algorithm": "td3",
+      "episodes": 5000,
+      "done": true,
+      "started": "2026-12-17 22:31:29",
+      "done_at": "2026-12-18 01:07:50",
+      "duration_hours": 2.6058382526371213,
+      "gpu": 2,
+      "audit_pass": true,
+      "max_abs_reward_identity_err": 1.2212453270876722e-15,
+      "max_abs_step_sum_identity_err": 1.1102230246251565e-16,
+      "failure_reward_max_abs": 1.2212453270876722e-15,
+      "failure_reward_nonzero_count": 0,
+      "terminal_comp_exactly_once": true,
+      "buffer_all_consistent": true,
+      "fields_complete": true,
+      "avg_reward_correct_formula_minus_actual": -5.551115123125783e-17,
+      "final_buffer_audit": {
+        "size": 50000,
+        "max_abs_reward_identity_diff": 0.0,
+        "nonterminal_comp_nonzero": 0,
+        "nonterminal_success_nonzero": 0,
+        "bad_done_values": 0,
+        "bad_success_values": 0,
+        "bad_failure_comp_vs_exp": 0,
+        "bad_success_comp": 0,
+        "positive_r_latency": 0,
+        "finite": true,
+        "pass": true
+      },
+      "last_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C2/D_td3/last.pt",
+      "last_pt_sha256": "46d80d8c3544945148a9719f516ad6bcbd0292f1d545eee2b4519cd964837872",
+      "last_pt_bytes": 99443709,
+      "last_pt_config": {
+        "config_name": "K8-C2",
+        "alpha": 0.2,
+        "beta": 0.8,
+        "d_ref_ms": 10000.0,
+        "algorithm": "td3"
+      },
+      "stage_5000_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C2/D_td3/stage_5000.pt",
+      "stage_5000_pt_sha256": "46d80d8c3544945148a9719f516ad6bcbd0292f1d545eee2b4519cd964837872",
+      "stage_5000_pt_bytes": 99443709
+    },
+    "K8-C2-ddpg": {
+      "config_name": "K8-C2",
+      "alpha": 0.2,
+      "beta": 0.8,
+      "d_ref_ms": 10000.0,
+      "algorithm": "ddpg",
+      "episodes": 5000,
+      "done": true,
+      "started": "2026-12-18 01:12:38",
+      "done_at": "2026-12-18 04:24:36",
+      "duration_hours": 3.1996174962653052,
+      "gpu": 2,
+      "audit_pass": true,
+      "max_abs_reward_identity_err": 1.3322676295501878e-15,
+      "max_abs_step_sum_identity_err": 1.1102230246251565e-16,
+      "failure_reward_max_abs": 1.3322676295501878e-15,
+      "failure_reward_nonzero_count": 0,
+      "terminal_comp_exactly_once": true,
+      "buffer_all_consistent": true,
+      "fields_complete": true,
+      "avg_reward_correct_formula_minus_actual": 1.1102230246251565e-16,
+      "final_buffer_audit": {
+        "size": 50000,
+        "max_abs_reward_identity_diff": 0.0,
+        "nonterminal_comp_nonzero": 0,
+        "nonterminal_success_nonzero": 0,
+        "bad_done_values": 0,
+        "bad_success_values": 0,
+        "bad_failure_comp_vs_exp": 0,
+        "bad_success_comp": 0,
+        "positive_r_latency": 0,
+        "finite": true,
+        "pass": true
+      },
+      "last_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C2/D_ddpg/last.pt",
+      "last_pt_sha256": "d4f9addbc9df42c6fd2a4137367be937703cf4f3d55d21b6ba5feb3040eba0bb",
+      "last_pt_bytes": 97662359,
+      "last_pt_config": {
+        "config_name": "K8-C2",
+        "alpha": 0.2,
+        "beta": 0.8,
+        "d_ref_ms": 10000.0,
+        "algorithm": "ddpg"
+      },
+      "stage_5000_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C2/D_ddpg/stage_5000.pt",
+      "stage_5000_pt_sha256": "d4f9addbc9df42c6fd2a4137367be937703cf4f3d55d21b6ba5feb3040eba0bb",
+      "stage_5000_pt_bytes": 97662359
+    },
+    "K8-C2-ppo": {
+      "config_name": "K8-C2",
+      "alpha": 0.2,
+      "beta": 0.8,
+      "d_ref_ms": 10000.0,
+      "algorithm": "ppo",
+      "episodes": 5000,
+      "done": true,
+      "started": "2026-12-18 01:28:33",
+      "done_at": "2026-12-18 04:30:56",
+      "duration_hours": 3.0399537734852897,
+      "gpu": 1,
+      "audit_pass": true,
+      "max_abs_reward_identity_err": 1.2212453270876722e-15,
+      "max_abs_step_sum_identity_err": 1.1102230246251565e-16,
+      "failure_reward_max_abs": 1.2212453270876722e-15,
+      "failure_reward_nonzero_count": 0,
+      "terminal_comp_exactly_once": true,
+      "buffer_all_consistent": true,
+      "fields_complete": true,
+      "avg_reward_correct_formula_minus_actual": -5.551115123125783e-17,
+      "final_buffer_audit": {
+        "n": 0,
+        "pass": true,
+        "max_abs_reward_identity_diff": 0.0,
+        "bad_failure_comp_vs_exp": 0,
+        "nonterminal_comp_nonzero": 0,
+        "positive_r_latency": 0,
+        "finite": true
+      },
+      "last_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C2/D_ppo/last.pt",
+      "last_pt_sha256": "c19f60acc5274042e686f18e214215d622e3968307de6b6505e9d4a30bf315ce",
+      "last_pt_bytes": 1347383,
+      "last_pt_config": {
+        "config_name": "K8-C2",
+        "alpha": 0.2,
+        "beta": 0.8,
+        "d_ref_ms": 10000.0,
+        "algorithm": "ppo"
+      },
+      "stage_5000_pt_path": "/data/citynav_mec/runs/p9_k/k8c/K8-C2/D_ppo/stage_5000.pt",
+      "stage_5000_pt_sha256": "c19f60acc5274042e686f18e214215d622e3968307de6b6505e9d4a30bf315ce",
+      "stage_5000_pt_bytes": 1347383
+    }
+  },
+  "plot_checks": {
+    "K8C_TWO_CONFIGS_FIVE_ALGORITHMS_M100_6PANELS": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 2265867,
+      "pdf_bytes": 715678,
+      "png_dpi": 300.0,
+      "pass": true
+    },
+    "K8C_C1_REWARD_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 727353,
+      "pdf_bytes": 188484,
+      "png_dpi": 300.0,
+      "pass": true
+    },
+    "K8C_C1_SR_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 585469,
+      "pdf_bytes": 115051,
+      "png_dpi": 300.0,
+      "pass": true
+    },
+    "K8C_C1_SUCCESS_CUMULATIVE_LATENCY_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 713487,
+      "pdf_bytes": 196993,
+      "png_dpi": 300.0,
+      "pass": true
+    },
+    "K8C_C2_REWARD_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 722160,
+      "pdf_bytes": 186407,
+      "png_dpi": 300.0,
+      "pass": true
+    },
+    "K8C_C2_SR_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 582630,
+      "pdf_bytes": 115567,
+      "png_dpi": 300.0,
+      "pass": true
+    },
+    "K8C_C2_SUCCESS_CUMULATIVE_LATENCY_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 670655,
+      "pdf_bytes": 194183,
+      "png_dpi": 300.0,
+      "pass": true
+    }
+  },
+  "data_checks": {
+    "K8C_TRAINING_STATISTICS.csv_rows": 100,
+    "K8C_M100_SOURCE_DATA.csv_rows": 49010,
+    "K8C_M100_ALL_TASK_AVG_D.csv_exists": true,
+    "failure_type_csv_exists": true,
+    "latency_decomposition_csv_exists": true,
+    "plot_script_exists": true
+  },
+  "unit_test_checks": {
+    "unit_tests": "ALL_K8C_REWARD_REPLAY_TESTS_PASSED",
+    "smoke": {
+      "n_runs": 10,
+      "n_pass": 10,
+      "all_pass": true,
+      "root": "/data/citynav_mec/runs/p9_k/k8c/smoke_20261217_222717"
+    },
+    "resume_e2e": {
+      "created_at": "20261217_222901",
+      "results": [
+        {
+          "config": "K8-C1",
+          "algo": "sac",
+          "rc_train": 0,
+          "rc_resume": 0,
+          "rc_cross_expect_fail": 1,
+          "n_rows": 4,
+          "episodes": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "contiguous_1_4": true,
+          "max_id_err": 6.661338147750939e-16,
+          "all_buffer_ok": true,
+          "done": true,
+          "last_ep_ckpt": 4,
+          "out": "/data/citynav_mec/runs/p9_k/k8c/resume_e2e_20261217_222901/K8-C1/D_sac",
+          "log": "/data/citynav_mec/runs/p9_k/k8c/resume_e2e_20261217_222901/logs/K8-C1_sac.log"
+        },
+        {
+          "config": "K8-C2",
+          "algo": "ppo",
+          "rc_train": 0,
+          "rc_resume": 0,
+          "rc_cross_expect_fail": 1,
+          "n_rows": 4,
+          "episodes": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "contiguous_1_4": true,
+          "max_id_err": 5.551115123125783e-16,
+          "all_buffer_ok": true,
+          "done": true,
+          "last_ep_ckpt": 4,
+          "out": "/data/citynav_mec/runs/p9_k/k8c/resume_e2e_20261217_222901/K8-C2/D_ppo",
+          "log": "/data/citynav_mec/runs/p9_k/k8c/resume_e2e_20261217_222901/logs/K8-C2_ppo.log"
+        }
+      ],
+      "all_pass": true
+    }
+  },
+  "deliverables": {
+    "K8C_EXPERIMENT_PLAN.md": {
+      "path": "reports/K8C_EXPERIMENT_PLAN.md",
+      "exists": true
+    },
+    "K8C_REWARD_SPEC.md": {
+      "path": "reports/K8C_REWARD_SPEC.md",
+      "exists": true
+    },
+    "K8C_EFFECTIVE_CONFIG_MATRIX.md": {
+      "path": "reports/K8C_EFFECTIVE_CONFIG_MATRIX.md",
+      "exists": true
+    },
+    "K8C_UNIT_TEST_REPORT.md": {
+      "path": "reports/K8C_UNIT_TEST_REPORT.md",
+      "exists": true
+    },
+    "K8C_REWARD_CORRECTNESS_AUDIT.md": {
+      "path": "reports/K8C_REWARD_CORRECTNESS_AUDIT.md",
+      "exists": true
+    },
+    "K8C_TRAINING_PROGRESS_REPORT.md": {
+      "path": "reports/K8C_TRAINING_PROGRESS_REPORT.md",
+      "exists": true
+    },
+    "K8C_TRAINING_STATISTICS.csv": {
+      "path": "reports/K8C_TRAINING_STATISTICS.csv",
+      "exists": true
+    },
+    "K8C1_FIVE_ALGORITHMS_RESULTS.md": {
+      "path": "reports/K8C1_FIVE_ALGORITHMS_RESULTS.md",
+      "exists": true
+    },
+    "K8C2_FIVE_ALGORITHMS_RESULTS.md": {
+      "path": "reports/K8C2_FIVE_ALGORITHMS_RESULTS.md",
+      "exists": true
+    },
+    "K8C_WEIGHT_ABLATION_REPORT.md": {
+      "path": "reports/K8C_WEIGHT_ABLATION_REPORT.md",
+      "exists": true
+    },
+    "K8C_FAST_FAILURE_ANALYSIS_REPORT.md": {
+      "path": "reports/K8C_FAST_FAILURE_ANALYSIS_REPORT.md",
+      "exists": true
+    },
+    "K8C_CONVERGENCE_ANALYSIS_REPORT.md": {
+      "path": "reports/K8C_CONVERGENCE_ANALYSIS_REPORT.md",
+      "exists": true
+    },
+    "K8C_GPU_RESOURCE_REPORT.md": {
+      "path": "reports/K8C_GPU_RESOURCE_REPORT.md",
+      "exists": true
+    },
+    "K8C_FINAL_REPORT.md": {
+      "path": "reports/K8C_FINAL_REPORT.md",
+      "exists": true
+    },
+    "K8C_COMPLETION_MANIFEST.json": {
+      "path": "reports/K8C_COMPLETION_MANIFEST.json",
+      "exists": true
+    },
+    "scripts/k8c_common.py": {
+      "exists": true
+    },
+    "scripts/train_p9k8c.py": {
+      "exists": true
+    }
+  },
+  "large_checkpoints_on_server": {
+    "K8-C1-dqn": {
+      "path": "/data/citynav_mec/runs/p9_k/k8c/K8-C1/D_dqn/last.pt",
+      "config": {
+        "config_name": "K8-C1",
+        "alpha": 0.3,
+        "beta": 0.7,
+        "d_ref_ms": 10000.0,
+        "algorithm": "dqn",
+        "episodes": 5000
+      },
+      "sha256": "27524aad706738d6a3d2788f3d8107d93ed7ebda6f33c20d29e947706a8e00cf",
+      "bytes": 95186941
+    },
+    "K8-C1-sac": {
+      "path": "/data/citynav_mec/runs/p9_k/k8c/K8-C1/D_sac/last.pt",
+      "config": {
+        "config_name": "K8-C1",
+        "alpha": 0.3,
+        "beta": 0.7,
+        "d_ref_ms": 10000.0,
+        "algorithm": "sac",
+        "episodes": 5000
+      },
+      "sha256": "295c3bfe4e90bbde27e278b2e1f469c4d4ff8a8cc4a752a1e10a7f4a54113f0e",
+      "bytes": 99022281
+    },
+    "K8-C1-td3": {
+      "path": "/data/citynav_mec/runs/p9_k/k8c/K8-C1/D_td3/last.pt",
+      "config": {
+        "config_name": "K8-C1",
+        "alpha": 0.3,
+        "beta": 0.7,
+        "d_ref_ms": 10000.0,
+        "algorithm": "td3",
+        "episodes": 5000
+      },
+      "sha256": "0c34c81ea99c6a28e107bf77198fdaa0388dead2670313ed0b3292653bc27710",
+      "bytes": 99456253
+    },
+    "K8-C1-ddpg": {
+      "path": "/data/citynav_mec/runs/p9_k/k8c/K8-C1/D_ddpg/last.pt",
+      "config": {
+        "config_name": "K8-C1",
+        "alpha": 0.3,
+        "beta": 0.7,
+        "d_ref_ms": 10000.0,
+        "algorithm": "ddpg",
+        "episodes": 5000
+      },
+      "sha256": "3e584b649ea49adabeedafdb38be50c8b0f060f1bbcd1be28cfc40a210dcbb66",
+      "bytes": 97695127
+    },
+    "K8-C1-ppo": {
+      "path": "/data/citynav_mec/runs/p9_k/k8c/K8-C1/D_ppo/last.pt",
+      "config": {
+        "config_name": "K8-C1",
+        "alpha": 0.3,
+        "beta": 0.7,
+        "d_ref_ms": 10000.0,
+        "algorithm": "ppo",
+        "episodes": 5000
+      },
+      "sha256": "3dcb5359b1ef32ed9550ef58ccf9ba2a52cebbcb08afaebde0926f23a3b45840",
+      "bytes": 1347383
+    },
+    "K8-C2-dqn": {
+      "path": "/data/citynav_mec/runs/p9_k/k8c/K8-C2/D_dqn/last.pt",
+      "config": {
+        "config_name": "K8-C2",
+        "alpha": 0.2,
+        "beta": 0.8,
+        "d_ref_ms": 10000.0,
+        "algorithm": "dqn",
+        "episodes": 5000
+      },
+      "sha256": "440a1de551e363cf9cfc3a39cdba3d999a81c361be041c81ac2452bfbe9a6ea4",
+      "bytes": 95214269
+    },
+    "K8-C2-sac": {
+      "path": "/data/citynav_mec/runs/p9_k/k8c/K8-C2/D_sac/last.pt",
+      "config": {
+        "config_name": "K8-C2",
+        "alpha": 0.2,
+        "beta": 0.8,
+        "d_ref_ms": 10000.0,
+        "algorithm": "sac",
+        "episodes": 5000
+      },
+      "sha256": "24e203304be7afe0744eaccbfc8ab66e05bd8e918755f1a7b17c98d01aa6c5c2",
+      "bytes": 99028873
+    },
+    "K8-C2-td3": {
+      "path": "/data/citynav_mec/runs/p9_k/k8c/K8-C2/D_td3/last.pt",
+      "config": {
+        "config_name": "K8-C2",
+        "alpha": 0.2,
+        "beta": 0.8,
+        "d_ref_ms": 10000.0,
+        "algorithm": "td3",
+        "episodes": 5000
+      },
+      "sha256": "46d80d8c3544945148a9719f516ad6bcbd0292f1d545eee2b4519cd964837872",
+      "bytes": 99443709
+    },
+    "K8-C2-ddpg": {
+      "path": "/data/citynav_mec/runs/p9_k/k8c/K8-C2/D_ddpg/last.pt",
+      "config": {
+        "config_name": "K8-C2",
+        "alpha": 0.2,
+        "beta": 0.8,
+        "d_ref_ms": 10000.0,
+        "algorithm": "ddpg",
+        "episodes": 5000
+      },
+      "sha256": "d4f9addbc9df42c6fd2a4137367be937703cf4f3d55d21b6ba5feb3040eba0bb",
+      "bytes": 97662359
+    },
+    "K8-C2-ppo": {
+      "path": "/data/citynav_mec/runs/p9_k/k8c/K8-C2/D_ppo/last.pt",
+      "config": {
+        "config_name": "K8-C2",
+        "alpha": 0.2,
+        "beta": 0.8,
+        "d_ref_ms": 10000.0,
+        "algorithm": "ppo",
+        "episodes": 5000
+      },
+      "sha256": "c19f60acc5274042e686f18e214215d622e3968307de6b6505e9d4a30bf315ce",
+      "bytes": 1347383
+    }
+  },
+  "figures_pinned_links": {
+    "K8C_TWO_CONFIGS_FIVE_ALGORITHMS_M100_6PANELS": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k8c_exponential_gated_reward/figures/K8C_TWO_CONFIGS_FIVE_ALGORITHMS_M100_6PANELS.png",
+    "K8C_C1_REWARD_M100": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k8c_exponential_gated_reward/figures/K8C_C1_REWARD_M100.png",
+    "K8C_C1_SR_M100": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k8c_exponential_gated_reward/figures/K8C_C1_SR_M100.png",
+    "K8C_C1_SUCCESS_CUMULATIVE_LATENCY_M100": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k8c_exponential_gated_reward/figures/K8C_C1_SUCCESS_CUMULATIVE_LATENCY_M100.png",
+    "K8C_C2_REWARD_M100": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k8c_exponential_gated_reward/figures/K8C_C2_REWARD_M100.png",
+    "K8C_C2_SR_M100": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k8c_exponential_gated_reward/figures/K8C_C2_SR_M100.png",
+    "K8C_C2_SUCCESS_CUMULATIVE_LATENCY_M100": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k8c_exponential_gated_reward/figures/K8C_C2_SUCCESS_CUMULATIVE_LATENCY_M100.png"
+  },
+  "final_report_pinned_link": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k8c_exponential_gated_reward/reports/K8C_FINAL_REPORT.md"
+}
