@@ -345,7 +345,13 @@ def main():
                      f"{numf((vm(sp, f'K8-A {au}', 'sr_weighted_e2e_ms') or 0)-(vm(sp, f'K7-D {au}', 'sr_weighted_e2e_ms') or 0),0)} |")
             q3_parts.append(f"{au}/{sp} ΔSR={pct(ds)}")
     Q.append("")
-    Q.append("- **结论**：在训练后500与 Val-Seen/Val-Unseen 正式评测共 9 个对应算法比较中，有 " + f"{sr_pos}/{sr_tot} 个 SR 高于 K7-D；" + "；".join(q3_parts) + "。SR 变化方向随算法/数据集不一致，不能一概而论“SR 提高”；以表中正负号为准。")
+    if sr_pos == sr_tot:
+        q3_ans = f"是：全部 {sr_tot}/{sr_tot} 个比较 SR 均高于 K7-D"
+    elif sr_pos == 0:
+        q3_ans = f"否：{sr_tot} 个比较中没有一个 SR 高于 K7-D"
+    else:
+        q3_ans = f"部分提高：{sr_pos}/{sr_tot} 个比较 SR 高于 K7-D，其余未提高或下降（方向不一致）"
+    Q.append("- **结论**：" + q3_ans + "。明细：" + "；".join(q3_parts) + "。")
     Q.append("")
     # Q4
     Q += ["### 问题 4：是否有算法在正式 Val-Seen/Val-Unseen 达到 50% SR？", ""]
@@ -399,7 +405,18 @@ def main():
         ff_obs.append(f"{au}：失败步数 {numf(f.get('failure_steps_mean'),1)}→{numf(l.get('failure_steps_mean'),1)}（{numf((l.get('failure_steps_mean')-f.get('failure_steps_mean')),1)}），"
                       f"q10 {numf(l.get('failure_steps_q10'),1)}，OOB 占失败 {fc.get('out_of_bounds',0)/nf*100:.1f}%，"
                       f"K7-D 对照失败步数 {numf(kl.get('failure_steps_mean'),1)}（Δ {numf((l.get('failure_steps_mean')-kl.get('failure_steps_mean')),1)}）")
-    Q.append("- **结论（数据化）**：" + "；".join(ff_obs) + "。若失败步数仍明显下降或失败仍以早期 out_of_bounds 为主，则快速失败/早 OOB 仍存在；反之则缓解。完整分失败类型步数分布见 `K8A_FAILURE_TYPE_ANALYSIS.csv`，正式评测快速失败指标见 `K8A_VAL_SEEN_RESULTS.md`/`K8A_VAL_UNSEEN_RESULTS.md`。")
+    ff_still = {}
+    for a in ("sac", "td3"):
+        f, l = k8_first[a], k8_last[a]
+        fc = l.get("failure_counts", {}); nf = max(l.get("n", 500) - int(round(l.get("sr", 0) * l.get("n", 500))), 1)
+        oob_sh = fc.get("out_of_bounds", 0) / nf
+        prem_sh = fc.get("premature_stop", 0) / nf
+        fs_dec = (l.get("failure_steps_mean") is not None and f.get("failure_steps_mean") is not None
+                  and l["failure_steps_mean"] <= 0.95 * f["failure_steps_mean"])
+        ff_still[ALG_UP[a]] = bool(fs_dec and (oob_sh >= 0.35 or prem_sh >= 0.15) and (l.get("failure_steps_q10") or 99) <= 60)
+    n_still = sum(1 for v in ff_still.values() if v)
+    q5_ans = ("是，仍存在明显的快速失败/早 OOB：" if n_still > 0 else "否/明显缓解：") +              "；".join(f"{k}={'仍存在(失败步数下降≥5%且OOB或早终止占主导且q10较低)' if v else '未满足明显快速失败判据'}" for k, v in ff_still.items())
+    Q.append("- **结论**：" + "；".join(ff_obs) + "。判定：" + q5_ans + "。完整分失败类型步数分布见 `K8A_FAILURE_TYPE_ANALYSIS.csv`，正式评测快速失败指标见 `K8A_VAL_SEEN_RESULTS.md`/`K8A_VAL_UNSEEN_RESULTS.md`。")
     Q.append("")
     # Q6
     Q += ["### 问题 6：SAC/TD3 失败服务次数减少对总时延下降的贡献是否低于 K7-D？", ""]
@@ -447,10 +464,14 @@ def main():
                  f"{numf(v(r,'contrib5_success_per_service_latency_ms'),1)} | {numf(v(r,'contrib5_failure_per_service_latency_ms'),1)} |")
     Q.append("")
     dqn_sr_delta = k8_last["dqn"].get("sr", 0) - k8_first["dqn"].get("sr", 0)
-    Q.append(f"- **结论（数据化）**：DQN 训练后500 SR={pct(k8_last['dqn'].get('sr'))}（首500 {pct(k8_first['dqn'].get('sr'))}，Δ {pct(dqn_sr_delta)}），"
+    dq_sr = k8_last['dqn'].get('sr', 0); other_sr = max(k8_last['sac'].get('sr', 0), k8_last['td3'].get('sr', 0))
+    dq_ss_dec = (k8_last['dqn'].get('success_single_step_ratio_ms') or 1e18) < (k8_first['dqn'].get('success_single_step_ratio_ms') or 1e18)
+    dq_fs_chg = (k8_last['dqn'].get('failure_steps_mean') or 0) - (k8_first['dqn'].get('failure_steps_mean') or 0)
+    q7_ok = bool(dq_sr >= other_sr and dq_ss_dec)
+    Q.append(f"- **结论（数据化）**：DQN 训练后500 SR={pct(dq_sr)}（首500 {pct(k8_first['dqn'].get('sr'))}，Δ {pct(dqn_sr_delta)}），"
              f"成功单步 {numf(k8_first['dqn'].get('success_single_step_ratio_ms'),1)}→{numf(k8_last['dqn'].get('success_single_step_ratio_ms'),1)} ms，"
-             f"失败步数 {numf(k8_first['dqn'].get('failure_steps_mean'),1)}→{numf(k8_last['dqn'].get('failure_steps_mean'),1)}；"
-             f"与 SAC/TD3 比较见上表。若 DQN 保持较高 SR 且成功/失败时延均有下降，则仍相对均衡；若 SR 亦明显下降或失败时延主导，则均衡性减弱——以表中三项方向与分解贡献综合判定。")
+             f"失败步数 {numf(k8_first['dqn'].get('failure_steps_mean'),1)}→{numf(k8_last['dqn'].get('failure_steps_mean'),1)}（Δ {numf(dq_fs_chg,1)}）；与 SAC/TD3 对照见上表。"
+             f"按“末500 SR 三算法最高且成功单步时延下降”的均衡判据：**{'是，DQN 仍相对均衡' if q7_ok else '否/减弱（未同时满足 SR 最高与成功单步下降）'}**；仍需结合失败时延贡献（失败单步贡献 {numf(v(dec.get(('K8-A','DQN'),{}),'contrib5_failure_per_service_latency_ms'),1)} ms）解读。")
     Q.append("")
     # Q8
     Q += ["### 问题 8：三种算法是否真正降低成功任务单步服务时延？", ""]
@@ -489,7 +510,13 @@ def main():
             q9_win_step += int(dss is not None and dss < 0)
             Q.append(f"| {sp} | {au} | {r.get('n_tasks')} | {numf(float(r.get('task_share_of_split',0))*100,1)}% | {numf(dD,1)} | {numf(v(r,'median_paired_diff_D_ms'),1)} | {numf(dss,1)} | {numf(dsm,1)} | {numf(v(r,'delta_mean_k8a_fixed_ref_reward'),4)} |")
     Q.append("")
-    Q.append(f"- **结论**：在 {q9_n} 个（split×算法）both_success 配对中，K8-A 累积 E2E 更低的 {q9_win_cum}/{q9_n} 个，单步时延更低的 {q9_win_step}/{q9_n} 个。是否“优于 K7-D”以逐项正负号为准（上表）；即使两者都更低，也仅限两策略均成功的同一任务子集。")
+    if q9_n and q9_win_cum == q9_n and q9_win_step == q9_n:
+        q9_ans = "是：全部配对中 K8-A 的累积 E2E 与单步时延均更低"
+    elif q9_win_cum == 0 and q9_win_step == 0:
+        q9_ans = "否：没有配对在两项上均更低/未优于 K7-D"
+    else:
+        q9_ans = f"部分优于：累积E2E更低 {q9_win_cum}/{q9_n}，单步更低 {q9_win_step}/{q9_n}"
+    Q.append(f"- **结论**：{q9_ans}；判定仅限两策略均成功的同一任务子集（both_success），明细见上表。")
     Q.append("")
     # Q10
     Q += ["### 问题 10：K8-A 是否击败 Min-Latency 或 Weighted05-F1？", ""]
@@ -570,7 +597,17 @@ def main():
                          f"失败固定K7-D参考奖励 {numf(f.get('failure_reward_k7d_ref'),4)}→{numf(l.get('failure_reward_k7d_ref'),4)}，"
                          f"失败服务次数贡献 {numf(cNf,1)} ms（占ΔD {numf(share,1)}%）")
     Q.append("")
-    Q.append("- **结论**：" + "；".join(q12_parts) + "。失败任务的固定参考奖励仍低于成功任务；若失败步数/失败E2E仍在下降，且失败服务次数/单步时延在五因子分解中贡献明显，说明分式奖励在提高整体目标的同时仍可能存在通过更快失败降低时延惩罚的通路（是否为主因以 Shapley 份额为准，不能仅凭离线数据断言有意利用）。")
+    ff_shift = []
+    for a in ALGOS:
+        au = ALG_UP[a]; f, l = k8_first[a], k8_last[a]
+        dec_flag = (l.get('failure_steps_mean') is not None and f.get('failure_steps_mean') is not None
+                    and l['failure_steps_mean'] <= 0.95 * f['failure_steps_mean'])
+        rew_up = ((l.get('failure_reward_k7d_ref') or -1) > (f.get('failure_reward_k7d_ref') or 0) + 1e-4)
+        ff_shift.append(f"{au}: 失败步数是否缩短≥5%={'是' if dec_flag else '否'}，失败固定K7-D参考奖励是否升高={'是' if rew_up else '否'}")
+    still_any = any(("='是'" in x.split('，')[0]) or ('=是' in x.split('，')[0]) for x in ff_shift)
+    Q.append("- **结论**：" + "；".join(q12_parts) + "。判定：" + "；".join(ff_shift) + "。" +
+             ("快速失败通路未被消除：失败步数仍缩短且失败固定参考奖励提高，失败服务次数/单步时延贡献仍影响总ΔD，说明分式奖励仍可能通过更快失败降低时延惩罚获得相对更高回报（不能仅凭离线数据断言有意利用）。"
+              if still_any else "失败步数未见继续缩短且失败固定参考奖励未普遍提高，快速失败未见强化；但失败服务次数/单步时延在五因子分解中的贡献仍按上表解读。"))
     Q.append("")
     # Q13
     Q += ["### 问题 13：是否为 K8-B 建议引入 50% SR 约束乘子？", ""]
@@ -828,6 +865,8 @@ def main():
                        and c["buffer_mismatch_rows"] == 0 and c["terminal_bonus_count_mismatch_rows"] == 0
                        and c["eta_updates"] == 10 for c in train_checks.values())
     plots_ok = all(p["png_exists"] and p["pdf_exists"] and p["dpi_ok"] for p in plot_metrics.values())
+    overall_completion = bool(all_deliv_exist and all_eval_ok and all_train_ok and plots_ok and audit_pass
+                             and paired_checks["max_abs_identity_diff_ms_all_checks"] <= 1e-6)
     manifest = {
         "experiment": "Stage 17D-P9-K8-A", "name": "K8-A Fractional SR-Weighted Latency Optimization",
         "generated_at": nowstr(),
@@ -835,7 +874,8 @@ def main():
         "git_content_commit": args.git_content_commit or None,
         "git_manifest_commit": args.git_manifest_commit or None,
         "remote_verified": bool(args.remote_verified), "remote_commit": args.remote_commit or None,
-        "overall_completion": bool(all_deliv_exist and all_eval_ok and all_train_ok and plots_ok and audit_pass and paired_checks["max_abs_identity_diff_ms_all_checks"] <= 1e-6),
+        "overall_completion": overall_completion,
+        "all_tasks_complete": overall_completion,
         "checks": {
             "all_required_deliverables_exist": all_deliv_exist,
             "training_3x5000_from_random_init_own_resume_only": all_train_ok,
