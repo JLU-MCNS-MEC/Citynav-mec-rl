@@ -1,0 +1,776 @@
+{
+ "generated_at": "2026-12-17 14:33:09",
+ "dataset": "K7-D-Failure-Analysis",
+ "inputs": [
+  {
+   "path": "/data/citynav_mec/runs/p9_k/k7d/D_dqn/history.jsonl",
+   "role": "training history DQN",
+   "n_records": 5000,
+   "sha256": "4008187989fd0e32c08fcfc13e7a58bf725e18d0b7b6eb2edff4985596ae24f8",
+   "bytes": 9904913
+  },
+  {
+   "path": "/data/citynav_mec/runs/p9_k/k7d/D_sac/history.jsonl",
+   "role": "training history SAC",
+   "n_records": 5000,
+   "sha256": "f7308702c6ed66eb7e587c9c73865dc5123f51c22ba913185734b555344fcf88",
+   "bytes": 11636321
+  },
+  {
+   "path": "/data/citynav_mec/runs/p9_k/k7d/D_td3/history.jsonl",
+   "role": "training history TD3",
+   "n_records": 5000,
+   "sha256": "c7a381bd1d9d313881c11cd72bffa8fafaed38d22c3a6bff4a658e3935e0d1fb",
+   "bytes": 9504898
+  },
+  {
+   "path": "/data/citynav_mec/runs/p9_k/k7d/D_ddpg/history.jsonl",
+   "role": "training history DDPG",
+   "n_records": 5000,
+   "sha256": "7047a14659e377875e564a6255d5b2d9b774d64c1eef832014462c360ed10bca",
+   "bytes": 10458837
+  },
+  {
+   "path": "/data/citynav_mec/runs/p9_k/k7d/D_ppo/history.jsonl",
+   "role": "training history PPO",
+   "n_records": 5000,
+   "sha256": "abcf29a1a438c4fd5edcc96651dae3fc73b7463786b7ff328f9f22ede557385d",
+   "bytes": 8628549
+  },
+  {
+   "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d/reports/K7D_SELECTED_CHECKPOINT_MANIFEST.json",
+   "role": "selected checkpoint manifest",
+   "sha256": "793ba7f3654ed4dff1ed454dd87b5ef4e9584759b425cef483cedf960176e878"
+  },
+  {
+   "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_val_seen_per_task_compact.csv",
+   "role": "val val_seen per-task compact CSV",
+   "n_records": 24980,
+   "sha256": "c6d9ff67efeb974c00208ebb325e0f752fa1b23bfe59eb4044d2a6ddc7061259",
+   "bytes": 7875644
+  },
+  {
+   "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_val_unseen_per_task_compact.csv",
+   "role": "val val_unseen per-task compact CSV",
+   "n_records": 28260,
+   "sha256": "f68c551e0b55bd3339ce9313118181d342d7ab109b73e2810a1500f9f6dec75e",
+   "bytes": 9042033
+  },
+  {
+   "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d/reports/K7D_FINAL_COMPLETION_MANIFEST.json",
+   "role": "K7D_FINAL_MANIFEST",
+   "sha256": "57c17efd7cd97e4b5c500d7bc3d976c31305e34d1bc352edd8b9b31910206ba3"
+  },
+  {
+   "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_COMPLETION_MANIFEST.json",
+   "role": "K7DSR_FINAL_MANIFEST",
+   "sha256": "5f759851d77a08b11cf29fac98567403732b3da6269e386f55b75daf17193354"
+  },
+  {
+   "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+   "role": "K7D_SR_PRIOR",
+   "sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914"
+  }
+ ],
+ "checks": {
+  "train_DQN": {
+   "n_rows": 5000,
+   "episode_min": 1,
+   "episode_max": 5000,
+   "episodes_contiguous_1_5000": true,
+   "required_fields_present": true,
+   "success_failure_flag_consistent": true,
+   "steps_eq_service_count": true,
+   "zero_service_count_rows": 0,
+   "max_abs_reward_formula_diff": 4.996003610813204e-16,
+   "max_abs_mean_step_latency_diff": 0.0,
+   "failure_types": {
+    "out_of_bounds": 1693,
+    "premature_stop": 381,
+    "step_cap": 356
+   },
+   "n_success": 2570,
+   "n_failure": 2430,
+   "sha256": "4008187989fd0e32c08fcfc13e7a58bf725e18d0b7b6eb2edff4985596ae24f8",
+   "bytes": 9904913,
+   "unknown_failure_types": []
+  },
+  "train_SAC": {
+   "n_rows": 5000,
+   "episode_min": 1,
+   "episode_max": 5000,
+   "episodes_contiguous_1_5000": true,
+   "required_fields_present": true,
+   "success_failure_flag_consistent": true,
+   "steps_eq_service_count": true,
+   "zero_service_count_rows": 0,
+   "max_abs_reward_formula_diff": 3.3306690738754696e-16,
+   "max_abs_mean_step_latency_diff": 0.0,
+   "failure_types": {
+    "out_of_bounds": 2460,
+    "premature_stop": 357,
+    "collision": 1,
+    "step_cap": 72
+   },
+   "n_success": 2110,
+   "n_failure": 2890,
+   "sha256": "f7308702c6ed66eb7e587c9c73865dc5123f51c22ba913185734b555344fcf88",
+   "bytes": 11636321,
+   "unknown_failure_types": []
+  },
+  "train_TD3": {
+   "n_rows": 5000,
+   "episode_min": 1,
+   "episode_max": 5000,
+   "episodes_contiguous_1_5000": true,
+   "required_fields_present": true,
+   "success_failure_flag_consistent": true,
+   "steps_eq_service_count": true,
+   "zero_service_count_rows": 0,
+   "max_abs_reward_formula_diff": 4.996003610813204e-16,
+   "max_abs_mean_step_latency_diff": 0.0,
+   "failure_types": {
+    "out_of_bounds": 2372,
+    "premature_stop": 318,
+    "step_cap": 125
+   },
+   "n_success": 2185,
+   "n_failure": 2815,
+   "sha256": "c7a381bd1d9d313881c11cd72bffa8fafaed38d22c3a6bff4a658e3935e0d1fb",
+   "bytes": 9504898,
+   "unknown_failure_types": []
+  },
+  "train_DDPG": {
+   "n_rows": 5000,
+   "episode_min": 1,
+   "episode_max": 5000,
+   "episodes_contiguous_1_5000": true,
+   "required_fields_present": true,
+   "success_failure_flag_consistent": true,
+   "steps_eq_service_count": true,
+   "zero_service_count_rows": 0,
+   "max_abs_reward_formula_diff": 3.885780586188048e-16,
+   "max_abs_mean_step_latency_diff": 0.0,
+   "failure_types": {
+    "out_of_bounds": 1581,
+    "premature_stop": 371,
+    "step_cap": 462
+   },
+   "n_success": 2586,
+   "n_failure": 2414,
+   "sha256": "7047a14659e377875e564a6255d5b2d9b774d64c1eef832014462c360ed10bca",
+   "bytes": 10458837,
+   "unknown_failure_types": []
+  },
+  "train_PPO": {
+   "n_rows": 5000,
+   "episode_min": 1,
+   "episode_max": 5000,
+   "episodes_contiguous_1_5000": true,
+   "required_fields_present": true,
+   "success_failure_flag_consistent": true,
+   "steps_eq_service_count": true,
+   "zero_service_count_rows": 0,
+   "max_abs_reward_formula_diff": 4.440892098500626e-16,
+   "max_abs_mean_step_latency_diff": 0.0,
+   "failure_types": {
+    "out_of_bounds": 1639,
+    "premature_stop": 421,
+    "step_cap": 390,
+    "collision": 1
+   },
+   "n_success": 2549,
+   "n_failure": 2451,
+   "sha256": "abcf29a1a438c4fd5edcc96651dae3fc73b7463786b7ff328f9f22ede557385d",
+   "bytes": 8628549,
+   "unknown_failure_types": []
+  },
+  "selected_checkpoints": {
+   "DQN": {
+    "episode": 2000,
+    "method": "k7d_dqn_ep2000",
+    "checkpoint": "/data/citynav_mec/runs/p9_k/k7d/D_dqn/stage_2000.pt",
+    "exists": true,
+    "expected_sha256": "f406a83581b6f2e16238784b9a4602ebb7a9433e66647ef159fa332d5530bc75",
+    "actual_sha256": "f406a83581b6f2e16238784b9a4602ebb7a9433e66647ef159fa332d5530bc75",
+    "sha256_match": true
+   },
+   "SAC": {
+    "episode": 5000,
+    "method": "k7d_sac_ep5000",
+    "checkpoint": "/data/citynav_mec/runs/p9_k/k7d/D_sac/stage_5000.pt",
+    "exists": true,
+    "expected_sha256": "3a27263f29cc5b9b714668839f2fcdd42b77abf54c621f6ccfd20862d401b2f0",
+    "actual_sha256": "3a27263f29cc5b9b714668839f2fcdd42b77abf54c621f6ccfd20862d401b2f0",
+    "sha256_match": true
+   },
+   "TD3": {
+    "episode": 4500,
+    "method": "k7d_td3_ep4500",
+    "checkpoint": "/data/citynav_mec/runs/p9_k/k7d/D_td3/stage_4500.pt",
+    "exists": true,
+    "expected_sha256": "fcaa21e55cb756d9cc4b9f7e2418f86d9ba0e15a81d8ab5cc8e0a975dab644df",
+    "actual_sha256": "fcaa21e55cb756d9cc4b9f7e2418f86d9ba0e15a81d8ab5cc8e0a975dab644df",
+    "sha256_match": true
+   },
+   "DDPG": {
+    "episode": 1000,
+    "method": "k7d_ddpg_ep1000",
+    "checkpoint": "/data/citynav_mec/runs/p9_k/k7d/D_ddpg/stage_1000.pt",
+    "exists": true,
+    "expected_sha256": "d957b803658e308b04548167886ad4a946e07b119ada9a27af4f5b1d0011244d",
+    "actual_sha256": "d957b803658e308b04548167886ad4a946e07b119ada9a27af4f5b1d0011244d",
+    "sha256_match": true
+   },
+   "PPO": {
+    "episode": 3000,
+    "method": "k7d_ppo_ep3000",
+    "checkpoint": "/data/citynav_mec/runs/p9_k/k7d/D_ppo/stage_3000.pt",
+    "exists": true,
+    "expected_sha256": "fd89414afbcd4b75c1f8e16c9fb365d5a65f662dc66614f192cf4501485e5290",
+    "actual_sha256": "fd89414afbcd4b75c1f8e16c9fb365d5a65f662dc66614f192cf4501485e5290",
+    "sha256_match": true
+   }
+  },
+  "selected_checkpoint_manifest_sha256": "793ba7f3654ed4dff1ed454dd87b5ef4e9584759b425cef483cedf960176e878",
+  "val_val_seen": {
+   "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_val_seen_per_task_compact.csv",
+   "sha256": "c6d9ff67efeb974c00208ebb325e0f752fa1b23bfe59eb4044d2a6ddc7061259",
+   "bytes": 7875644,
+   "n_methods": 10,
+   "methods": [
+    "DDPG",
+    "DQN",
+    "Max-Quality-F1",
+    "Max-Quality-SR",
+    "Min-Latency",
+    "PPO",
+    "SAC",
+    "TD3",
+    "Weighted05-F1",
+    "Weighted05-SR"
+   ],
+   "all_ten_methods_present": true,
+   "n_rows_expected": 24980,
+   "n_rows_actual": 24980,
+   "each_method_expected_n": true,
+   "unique_task_ids": true,
+   "same_task_order_across_methods": false,
+   "same_task_sets_across_methods": true,
+   "order_idx_contiguous": true,
+   "per_method": {
+    "DQN": {
+     "n": 2498,
+     "unique_task_ids": 2498,
+     "n_success": 1309,
+     "n_failure": 1189,
+     "failure_types": {
+      "out_of_bounds": 792,
+      "premature_stop": 210,
+      "step_cap": 187
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 2498,
+     "missing_reward_stored": 0,
+     "max_abs_reward_formula_diff_where_stored": 5.037499306581594e-10,
+     "max_abs_mean_step_latency_diff": 5.000000271593308e-07,
+     "checkpoint_episode_values": [
+      2000
+     ],
+     "checkpoint_sha256_values": [
+      "f406a83581b6f2e16238784b9a4602ebb7a9433e66647ef159fa332d5530bc75"
+     ],
+     "unknown_failure_types": []
+    },
+    "SAC": {
+     "n": 2498,
+     "unique_task_ids": 2498,
+     "n_success": 1000,
+     "n_failure": 1498,
+     "failure_types": {
+      "premature_stop": 141,
+      "out_of_bounds": 1356,
+      "step_cap": 1
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 2498,
+     "missing_reward_stored": 0,
+     "max_abs_reward_formula_diff_where_stored": 5.025000415770364e-10,
+     "max_abs_mean_step_latency_diff": 5.000000271593308e-07,
+     "checkpoint_episode_values": [
+      5000
+     ],
+     "checkpoint_sha256_values": [
+      "3a27263f29cc5b9b714668839f2fcdd42b77abf54c621f6ccfd20862d401b2f0"
+     ],
+     "unknown_failure_types": []
+    },
+    "TD3": {
+     "n": 2498,
+     "unique_task_ids": 2498,
+     "n_success": 930,
+     "n_failure": 1568,
+     "failure_types": {
+      "premature_stop": 125,
+      "out_of_bounds": 1442,
+      "step_cap": 1
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 2498,
+     "missing_reward_stored": 0,
+     "max_abs_reward_formula_diff_where_stored": 5.025000415770364e-10,
+     "max_abs_mean_step_latency_diff": 5.000000271593308e-07,
+     "checkpoint_episode_values": [
+      4500
+     ],
+     "checkpoint_sha256_values": [
+      "fcaa21e55cb756d9cc4b9f7e2418f86d9ba0e15a81d8ab5cc8e0a975dab644df"
+     ],
+     "unknown_failure_types": []
+    },
+    "DDPG": {
+     "n": 2498,
+     "unique_task_ids": 2498,
+     "n_success": 1076,
+     "n_failure": 1422,
+     "failure_types": {
+      "premature_stop": 100,
+      "out_of_bounds": 1264,
+      "step_cap": 58
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 2498,
+     "missing_reward_stored": 0,
+     "max_abs_reward_formula_diff_where_stored": 5.037500416804619e-10,
+     "max_abs_mean_step_latency_diff": 5.000000271593308e-07,
+     "checkpoint_episode_values": [
+      1000
+     ],
+     "checkpoint_sha256_values": [
+      "d957b803658e308b04548167886ad4a946e07b119ada9a27af4f5b1d0011244d"
+     ],
+     "unknown_failure_types": []
+    },
+    "PPO": {
+     "n": 2498,
+     "unique_task_ids": 2498,
+     "n_success": 1251,
+     "n_failure": 1247,
+     "failure_types": {
+      "step_cap": 154,
+      "premature_stop": 188,
+      "out_of_bounds": 905
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 2498,
+     "missing_reward_stored": 0,
+     "max_abs_reward_formula_diff_where_stored": 5.025000415770364e-10,
+     "max_abs_mean_step_latency_diff": 5.000000271593308e-07,
+     "checkpoint_episode_values": [
+      3000
+     ],
+     "checkpoint_sha256_values": [
+      "fd89414afbcd4b75c1f8e16c9fb365d5a65f662dc66614f192cf4501485e5290"
+     ],
+     "unknown_failure_types": []
+    },
+    "Min-Latency": {
+     "n": 2498,
+     "unique_task_ids": 2498,
+     "n_success": 1205,
+     "n_failure": 1293,
+     "failure_types": {
+      "out_of_bounds": 979,
+      "step_cap": 147,
+      "premature_stop": 166,
+      "collision": 1
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 0,
+     "missing_reward_stored": 2498,
+     "max_abs_reward_formula_diff_where_stored": 0.0,
+     "max_abs_mean_step_latency_diff": 5.000000129484761e-07,
+     "checkpoint_episode_values": [],
+     "checkpoint_sha256_values": [],
+     "unknown_failure_types": []
+    },
+    "Max-Quality-F1": {
+     "n": 2498,
+     "unique_task_ids": 2498,
+     "n_success": 1457,
+     "n_failure": 1041,
+     "failure_types": {
+      "premature_stop": 223,
+      "out_of_bounds": 527,
+      "step_cap": 291
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 2498,
+     "missing_reward_stored": 0,
+     "max_abs_reward_formula_diff_where_stored": 5.024998195324315e-10,
+     "max_abs_mean_step_latency_diff": 5.000000271593308e-07,
+     "checkpoint_episode_values": [],
+     "checkpoint_sha256_values": [],
+     "unknown_failure_types": []
+    },
+    "Max-Quality-SR": {
+     "n": 2498,
+     "unique_task_ids": 2498,
+     "n_success": 1457,
+     "n_failure": 1041,
+     "failure_types": {
+      "premature_stop": 223,
+      "out_of_bounds": 527,
+      "step_cap": 291
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 2498,
+     "missing_reward_stored": 0,
+     "max_abs_reward_formula_diff_where_stored": 5.024998195324315e-10,
+     "max_abs_mean_step_latency_diff": 5.000000271593308e-07,
+     "checkpoint_episode_values": [],
+     "checkpoint_sha256_values": [],
+     "unknown_failure_types": []
+    },
+    "Weighted05-F1": {
+     "n": 2498,
+     "unique_task_ids": 2498,
+     "n_success": 1430,
+     "n_failure": 1068,
+     "failure_types": {
+      "out_of_bounds": 534,
+      "step_cap": 324,
+      "premature_stop": 210
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 0,
+     "missing_reward_stored": 2498,
+     "max_abs_reward_formula_diff_where_stored": 0.0,
+     "max_abs_mean_step_latency_diff": 5.000000129484761e-07,
+     "checkpoint_episode_values": [],
+     "checkpoint_sha256_values": [],
+     "unknown_failure_types": []
+    },
+    "Weighted05-SR": {
+     "n": 2498,
+     "unique_task_ids": 2498,
+     "n_success": 1393,
+     "n_failure": 1105,
+     "failure_types": {
+      "premature_stop": 230,
+      "out_of_bounds": 578,
+      "step_cap": 297
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 2498,
+     "missing_reward_stored": 0,
+     "max_abs_reward_formula_diff_where_stored": 5.025000415770364e-10,
+     "max_abs_mean_step_latency_diff": 5.000000129484761e-07,
+     "checkpoint_episode_values": [],
+     "checkpoint_sha256_values": [],
+     "unknown_failure_types": []
+    }
+   },
+   "drl_checkpoint_sha_matches_selected_manifest": {
+    "DQN": true,
+    "SAC": true,
+    "TD3": true,
+    "DDPG": true,
+    "PPO": true
+   }
+  },
+  "val_val_unseen": {
+   "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_val_unseen_per_task_compact.csv",
+   "sha256": "f68c551e0b55bd3339ce9313118181d342d7ab109b73e2810a1500f9f6dec75e",
+   "bytes": 9042033,
+   "n_methods": 10,
+   "methods": [
+    "DDPG",
+    "DQN",
+    "Max-Quality-F1",
+    "Max-Quality-SR",
+    "Min-Latency",
+    "PPO",
+    "SAC",
+    "TD3",
+    "Weighted05-F1",
+    "Weighted05-SR"
+   ],
+   "all_ten_methods_present": true,
+   "n_rows_expected": 28260,
+   "n_rows_actual": 28260,
+   "each_method_expected_n": true,
+   "unique_task_ids": true,
+   "same_task_order_across_methods": false,
+   "same_task_sets_across_methods": true,
+   "order_idx_contiguous": true,
+   "per_method": {
+    "DQN": {
+     "n": 2826,
+     "unique_task_ids": 2826,
+     "n_success": 1321,
+     "n_failure": 1505,
+     "failure_types": {
+      "out_of_bounds": 1088,
+      "step_cap": 217,
+      "premature_stop": 200
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 2826,
+     "missing_reward_stored": 0,
+     "max_abs_reward_formula_diff_where_stored": 5.025000415770364e-10,
+     "max_abs_mean_step_latency_diff": 5.000000271593308e-07,
+     "checkpoint_episode_values": [
+      2000
+     ],
+     "checkpoint_sha256_values": [
+      "f406a83581b6f2e16238784b9a4602ebb7a9433e66647ef159fa332d5530bc75"
+     ],
+     "unknown_failure_types": []
+    },
+    "SAC": {
+     "n": 2826,
+     "unique_task_ids": 2826,
+     "n_success": 976,
+     "n_failure": 1850,
+     "failure_types": {
+      "premature_stop": 124,
+      "out_of_bounds": 1725,
+      "collision": 1
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 2826,
+     "missing_reward_stored": 0,
+     "max_abs_reward_formula_diff_where_stored": 5.02499930554734e-10,
+     "max_abs_mean_step_latency_diff": 5.000000271593308e-07,
+     "checkpoint_episode_values": [
+      5000
+     ],
+     "checkpoint_sha256_values": [
+      "3a27263f29cc5b9b714668839f2fcdd42b77abf54c621f6ccfd20862d401b2f0"
+     ],
+     "unknown_failure_types": []
+    },
+    "TD3": {
+     "n": 2826,
+     "unique_task_ids": 2826,
+     "n_success": 1027,
+     "n_failure": 1799,
+     "failure_types": {
+      "out_of_bounds": 1689,
+      "premature_stop": 108,
+      "step_cap": 2
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 2826,
+     "missing_reward_stored": 0,
+     "max_abs_reward_formula_diff_where_stored": 5.037500416804619e-10,
+     "max_abs_mean_step_latency_diff": 5.000000271593308e-07,
+     "checkpoint_episode_values": [
+      4500
+     ],
+     "checkpoint_sha256_values": [
+      "fcaa21e55cb756d9cc4b9f7e2418f86d9ba0e15a81d8ab5cc8e0a975dab644df"
+     ],
+     "unknown_failure_types": []
+    },
+    "DDPG": {
+     "n": 2826,
+     "unique_task_ids": 2826,
+     "n_success": 1167,
+     "n_failure": 1659,
+     "failure_types": {
+      "premature_stop": 91,
+      "step_cap": 75,
+      "out_of_bounds": 1493
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 2826,
+     "missing_reward_stored": 0,
+     "max_abs_reward_formula_diff_where_stored": 5.025000415770364e-10,
+     "max_abs_mean_step_latency_diff": 5.000000271593308e-07,
+     "checkpoint_episode_values": [
+      1000
+     ],
+     "checkpoint_sha256_values": [
+      "d957b803658e308b04548167886ad4a946e07b119ada9a27af4f5b1d0011244d"
+     ],
+     "unknown_failure_types": []
+    },
+    "PPO": {
+     "n": 2826,
+     "unique_task_ids": 2826,
+     "n_success": 1167,
+     "n_failure": 1659,
+     "failure_types": {
+      "out_of_bounds": 1345,
+      "premature_stop": 158,
+      "step_cap": 156
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 2826,
+     "missing_reward_stored": 0,
+     "max_abs_reward_formula_diff_where_stored": 5.02499930554734e-10,
+     "max_abs_mean_step_latency_diff": 5.000000271593308e-07,
+     "checkpoint_episode_values": [
+      3000
+     ],
+     "checkpoint_sha256_values": [
+      "fd89414afbcd4b75c1f8e16c9fb365d5a65f662dc66614f192cf4501485e5290"
+     ],
+     "unknown_failure_types": []
+    },
+    "Min-Latency": {
+     "n": 2826,
+     "unique_task_ids": 2826,
+     "n_success": 1169,
+     "n_failure": 1657,
+     "failure_types": {
+      "out_of_bounds": 1400,
+      "premature_stop": 162,
+      "step_cap": 94,
+      "collision": 1
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 0,
+     "missing_reward_stored": 2826,
+     "max_abs_reward_formula_diff_where_stored": 0.0,
+     "max_abs_mean_step_latency_diff": 5.000000129484761e-07,
+     "checkpoint_episode_values": [],
+     "checkpoint_sha256_values": [],
+     "unknown_failure_types": []
+    },
+    "Max-Quality-F1": {
+     "n": 2826,
+     "unique_task_ids": 2826,
+     "n_success": 1458,
+     "n_failure": 1368,
+     "failure_types": {
+      "out_of_bounds": 695,
+      "premature_stop": 205,
+      "step_cap": 468
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 2826,
+     "missing_reward_stored": 0,
+     "max_abs_reward_formula_diff_where_stored": 5.037500416804619e-10,
+     "max_abs_mean_step_latency_diff": 5.000000271593308e-07,
+     "checkpoint_episode_values": [],
+     "checkpoint_sha256_values": [],
+     "unknown_failure_types": []
+    },
+    "Max-Quality-SR": {
+     "n": 2826,
+     "unique_task_ids": 2826,
+     "n_success": 1458,
+     "n_failure": 1368,
+     "failure_types": {
+      "out_of_bounds": 695,
+      "premature_stop": 205,
+      "step_cap": 468
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 2826,
+     "missing_reward_stored": 0,
+     "max_abs_reward_formula_diff_where_stored": 5.037500416804619e-10,
+     "max_abs_mean_step_latency_diff": 5.000000271593308e-07,
+     "checkpoint_episode_values": [],
+     "checkpoint_sha256_values": [],
+     "unknown_failure_types": []
+    },
+    "Weighted05-F1": {
+     "n": 2826,
+     "unique_task_ids": 2826,
+     "n_success": 1421,
+     "n_failure": 1405,
+     "failure_types": {
+      "out_of_bounds": 729,
+      "premature_stop": 201,
+      "step_cap": 475
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 0,
+     "missing_reward_stored": 2826,
+     "max_abs_reward_formula_diff_where_stored": 0.0,
+     "max_abs_mean_step_latency_diff": 5.000000129484761e-07,
+     "checkpoint_episode_values": [],
+     "checkpoint_sha256_values": [],
+     "unknown_failure_types": []
+    },
+    "Weighted05-SR": {
+     "n": 2826,
+     "unique_task_ids": 2826,
+     "n_success": 1434,
+     "n_failure": 1392,
+     "failure_types": {
+      "out_of_bounds": 754,
+      "step_cap": 433,
+      "premature_stop": 205
+     },
+     "steps_eq_service_count": true,
+     "zero_service_count_rows": 0,
+     "n_reward_stored": 2826,
+     "missing_reward_stored": 0,
+     "max_abs_reward_formula_diff_where_stored": 5.037499306581594e-10,
+     "max_abs_mean_step_latency_diff": 5.000000271593308e-07,
+     "checkpoint_episode_values": [],
+     "checkpoint_sha256_values": [],
+     "unknown_failure_types": []
+    }
+   },
+   "drl_checkpoint_sha_matches_selected_manifest": {
+    "DQN": true,
+    "SAC": true,
+    "TD3": true,
+    "DDPG": true,
+    "PPO": true
+   }
+  },
+  "K7D_FINAL_MANIFEST": {
+   "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d/reports/K7D_FINAL_COMPLETION_MANIFEST.json",
+   "sha256": "57c17efd7cd97e4b5c500d7bc3d976c31305e34d1bc352edd8b9b31910206ba3",
+   "all_tasks_complete": true,
+   "frozen": null
+  },
+  "K7DSR_FINAL_MANIFEST": {
+   "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_COMPLETION_MANIFEST.json",
+   "sha256": "5f759851d77a08b11cf29fac98567403732b3da6269e386f55b75daf17193354",
+   "all_tasks_complete": true,
+   "frozen": null
+  },
+  "K7D_SR_PRIOR": {
+   "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+   "sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914",
+   "all_tasks_complete": null,
+   "frozen": true
+  }
+ },
+ "gpu_snapshot_at_start": [
+  "0, 12 MiB, 32100 MiB, 0 %",
+  "1, 8 MiB, 32103 MiB, 0 %",
+  "2, 642 MiB, 31470 MiB, 0 %"
+ ],
+ "supplement_eval_needed": false,
+ "supplement_eval_reason": "All required training per-episode fields (success, failure type, steps, d_sum_ms, service_count, mean_step_latency_ms, reward) exist for 5x5000 episodes; all required per-task closed-loop fields exist for all 10 methods on Val-Seen(2498) and Val-Unseen(2826); selected checkpoint manifest and SHA256 verified. No rollout needed.",
+ "analysis_mode": "CPU offline analysis only; no GPU jobs launched; no retraining.",
+ "integrity_all_pass": true
+}
