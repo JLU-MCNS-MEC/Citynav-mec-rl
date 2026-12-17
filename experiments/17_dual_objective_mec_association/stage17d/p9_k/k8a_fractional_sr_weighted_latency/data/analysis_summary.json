@@ -1,0 +1,106 @@
+{
+ "generated_at": "2026-12-17 18:22:19",
+ "complete": {
+  "dqn": true,
+  "sac": true,
+  "td3": true,
+  "ddpg": true,
+  "ppo": true
+ },
+ "audit_pass": true,
+ "n_history": {
+  "dqn": 5000,
+  "sac": 5000,
+  "td3": 5000,
+  "ddpg": 5000,
+  "ppo": 5000
+ },
+ "eta_updates": 50,
+ "dec_rows": 10,
+ "stat_rows": 55,
+ "ckpt_replay_audit": {
+  "DQN": {
+   "n": 50000,
+   "max_abs_recompute_at_collected_eta": 5.551115123125783e-17,
+   "nonterminal_succ_term_nonzero": 0,
+   "bad_succ_values": 0,
+   "bad_delay": 0,
+   "finite_all": true,
+   "eta_collected_last": 19659.761643998725,
+   "eta_current": 19964.848337697695,
+   "max_abs_success_reward_resample_shift": 0.02312948891514411,
+   "pass": true
+  },
+  "SAC": {
+   "n": 50000,
+   "max_abs_recompute_at_collected_eta": 0.0,
+   "nonterminal_succ_term_nonzero": 0,
+   "bad_succ_values": 0,
+   "bad_delay": 0,
+   "finite_all": true,
+   "eta_collected_last": 17756.573829760226,
+   "eta_current": 15674.946614077677,
+   "max_abs_success_reward_resample_shift": 0.033302520886112484,
+   "pass": true
+  },
+  "TD3": {
+   "n": 50000,
+   "max_abs_recompute_at_collected_eta": 0.0,
+   "nonterminal_succ_term_nonzero": 0,
+   "bad_succ_values": 0,
+   "bad_delay": 0,
+   "finite_all": true,
+   "eta_collected_last": 19261.67322397397,
+   "eta_current": 17260.612375981542,
+   "max_abs_success_reward_resample_shift": 0.025013260599905333,
+   "pass": true
+  },
+  "DDPG": {
+   "n": 50000,
+   "max_abs_recompute_at_collected_eta": 0.0,
+   "nonterminal_succ_term_nonzero": 0,
+   "bad_succ_values": 0,
+   "bad_delay": 0,
+   "finite_all": true,
+   "eta_collected_last": 17965.449596589464,
+   "eta_current": 17061.374668559474,
+   "max_abs_success_reward_resample_shift": 0.03572881734294178,
+   "pass": true
+  },
+  "PPO": {
+   "n": 0,
+   "max_abs_recompute_at_collected_eta": 0.0,
+   "nonterminal_succ_term_nonzero": 0,
+   "bad_succ_values": 0,
+   "bad_delay": 0,
+   "finite_all": true,
+   "eta_collected_last": 21335.281494065974,
+   "eta_current": 21335.281494065974,
+   "max_abs_success_reward_resample_shift": 0.0,
+   "pass": true,
+   "note": "empty after final residual update; verified per-episode history + residual file"
+  }
+ },
+ "log_field_audit": {
+  "DQN": {
+   "rows": 5000,
+   "missing_core_fields": 0
+  },
+  "SAC": {
+   "rows": 5000,
+   "missing_core_fields": 0
+  },
+  "TD3": {
+   "rows": 5000,
+   "missing_core_fields": 0
+  },
+  "DDPG": {
+   "rows": 5000,
+   "missing_core_fields": 0
+  },
+  "PPO": {
+   "rows": 5000,
+   "missing_core_fields": 0
+  }
+ }
+}

@@ -1,0 +1,455 @@
+{
+ "experiment": "Stage 17D-P9-K8-A",
+ "name": "K8-A Fractional SR-Weighted Latency Optimization",
+ "scope": "five_algorithm_training_only_plus_three_M100_figures",
+ "scope_update": "2026-12-17 user instruction: train 5 DRL algorithms (DQN/SAC/TD3/DDPG/PPO) 5000 episodes each under K8-A config; skip Dev-300 checkpoint tests and formal Val-Seen/Val-Unseen closed-loop eval; plot three M100 summary figures (reward, SR, cumulative latency).",
+ "evaluation_skipped_by_user_instruction": true,
+ "algorithms": [
+  "DQN",
+  "SAC",
+  "TD3",
+  "DDPG",
+  "PPO"
+ ],
+ "generated_at": "2026-12-17 18:22:26",
+ "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
+ "branch": "exp/citynav-mec-fixed50m-topdown",
+ "git_content_commit": null,
+ "remote_verified": false,
+ "remote_commit": null,
+ "all_tasks_complete": true,
+ "checks": {
+  "five_algorithms_5000_from_random_init": true,
+  "reward_replay_eta_audit_pass": true,
+  "eta_updates_every_500_blocks_10_each_including_ep5000": true,
+  "three_m100_figures_png_300dpi_and_pdf": true,
+  "dev300_skipped_by_user_instruction": true,
+  "formal_val_seen_unseen_skipped_by_user_instruction": true
+ },
+ "training_checks": {
+  "dqn": {
+   "algorithm": "DQN",
+   "done": true,
+   "n_episodes": 5000,
+   "n_5000": true,
+   "episode_contiguous": true,
+   "max_abs_reward_identity_diff": 5.551115123125783e-16,
+   "buffer_mismatch_rows": 0,
+   "terminal_bonus_count_mismatch_rows": 0,
+   "eta_updates": 10,
+   "eta_updates_expected": 10,
+   "eta_warnings": 0,
+   "final_eta": 19964.848337697695,
+   "checkpoint_last": "/data/citynav_mec/runs/p9_k/k8a/D_dqn/last.pt",
+   "checkpoint_stage5000": "/data/citynav_mec/runs/p9_k/k8a/D_dqn/stage_5000.pt",
+   "checkpoint_sha256": "da098f1262f39e5720520de8d096c3ba9ae6332522801cb92e2efa5952e78f45"
+  },
+  "sac": {
+   "algorithm": "SAC",
+   "done": true,
+   "n_episodes": 5000,
+   "n_5000": true,
+   "episode_contiguous": true,
+   "max_abs_reward_identity_diff": 5.551115123125783e-16,
+   "buffer_mismatch_rows": 0,
+   "terminal_bonus_count_mismatch_rows": 0,
+   "eta_updates": 10,
+   "eta_updates_expected": 10,
+   "eta_warnings": 0,
+   "final_eta": 15674.946614077677,
+   "checkpoint_last": "/data/citynav_mec/runs/p9_k/k8a/D_sac/last.pt",
+   "checkpoint_stage5000": "/data/citynav_mec/runs/p9_k/k8a/D_sac/stage_5000.pt",
+   "checkpoint_sha256": "6b1b6425ec075018f41b8a5b587ef7a08214ee4db0f7b8f7134445749120b50f"
+  },
+  "td3": {
+   "algorithm": "TD3",
+   "done": true,
+   "n_episodes": 5000,
+   "n_5000": true,
+   "episode_contiguous": true,
+   "max_abs_reward_identity_diff": 3.885780586188048e-16,
+   "buffer_mismatch_rows": 0,
+   "terminal_bonus_count_mismatch_rows": 0,
+   "eta_updates": 10,
+   "eta_updates_expected": 10,
+   "eta_warnings": 0,
+   "final_eta": 17260.612375981542,
+   "checkpoint_last": "/data/citynav_mec/runs/p9_k/k8a/D_td3/last.pt",
+   "checkpoint_stage5000": "/data/citynav_mec/runs/p9_k/k8a/D_td3/stage_5000.pt",
+   "checkpoint_sha256": "4f6ab983879efebd6b3556ce3e90a4a9145a2fcad0f3d45a51c37699bef535f2"
+  },
+  "ddpg": {
+   "algorithm": "DDPG",
+   "done": true,
+   "n_episodes": 5000,
+   "n_5000": true,
+   "episode_contiguous": true,
+   "max_abs_reward_identity_diff": 4.440892098500626e-16,
+   "buffer_mismatch_rows": 0,
+   "terminal_bonus_count_mismatch_rows": 0,
+   "eta_updates": 10,
+   "eta_updates_expected": 10,
+   "eta_warnings": 0,
+   "final_eta": 17061.374668559474,
+   "checkpoint_last": "/data/citynav_mec/runs/p9_k/k8a/D_ddpg/last.pt",
+   "checkpoint_stage5000": "/data/citynav_mec/runs/p9_k/k8a/D_ddpg/stage_5000.pt",
+   "checkpoint_sha256": "48a53a020403bf99af65f87c114288e1f97dba9e75be315c40c6cc2117afbe3d"
+  },
+  "ppo": {
+   "algorithm": "PPO",
+   "done": true,
+   "n_episodes": 5000,
+   "n_5000": true,
+   "episode_contiguous": true,
+   "max_abs_reward_identity_diff": 5.551115123125783e-16,
+   "buffer_mismatch_rows": 0,
+   "terminal_bonus_count_mismatch_rows": 0,
+   "eta_updates": 10,
+   "eta_updates_expected": 10,
+   "eta_warnings": 0,
+   "final_eta": 21335.281494065974,
+   "checkpoint_last": "/data/citynav_mec/runs/p9_k/k8a/D_ppo/last.pt",
+   "checkpoint_stage5000": "/data/citynav_mec/runs/p9_k/k8a/D_ppo/stage_5000.pt",
+   "checkpoint_sha256": "85706cc498b8a60fd0c2e892ae409fff3cdb8eba86e703496fa91495af7667ce"
+  }
+ },
+ "plot_checks": {
+  "K8A_FIVE_M100_REWARD": {
+   "png_exists": true,
+   "pdf_exists": true,
+   "dpi": [
+    299.9994,
+    299.9994
+   ],
+   "dpi_ok": true,
+   "png_sha256": "7cb34602100334fd919b2ec5766999343872fdfa76ff8a67825f969d7d0d0269",
+   "pdf_sha256": "870d7fa62d60cd3858d65884d345977fd10da2ea9fda7b94a37c711c66c9d8b4"
+  },
+  "K8A_FIVE_M100_SR": {
+   "png_exists": true,
+   "pdf_exists": true,
+   "dpi": [
+    299.9994,
+    299.9994
+   ],
+   "dpi_ok": true,
+   "png_sha256": "bf959aebb6a4cb248c021c731bf0384417c183b35939500dd7735aba1ba34eb4",
+   "pdf_sha256": "9c8c6bcd2772dd65c06a45c558cc902447ba234f91e81380d3b50c8b71f97827"
+  },
+  "K8A_FIVE_M100_CUMULATIVE_LATENCY": {
+   "png_exists": true,
+   "pdf_exists": true,
+   "dpi": [
+    299.9994,
+    299.9994
+   ],
+   "dpi_ok": true,
+   "png_sha256": "adf33565d3950c1f7b8457c2d0d6270bde922434e1a13277a77795e5973fb88a",
+   "pdf_sha256": "9e230bcaf1694a5b7d3853975084e6f38c12ff35ded2d235bbe270d59b022e33"
+  },
+  "K8A_FIVE_M100_THREE_PANELS": {
+   "png_exists": true,
+   "pdf_exists": true,
+   "dpi": [
+    299.9994,
+    299.9994
+   ],
+   "dpi_ok": true,
+   "png_sha256": "35fac4cd83e1128a3d3ec914580dba4ea93547d9cca8f86933568f34f0493878",
+   "pdf_sha256": "6f4618d84e0ce2479b0310ae73ea5515a4b4f65b30996346565d6dcac43dab0c"
+  }
+ },
+ "deliverables": {
+  "K8A_EXPERIMENT_PLAN.md": {
+   "exists": true,
+   "path": "reports/K8A_EXPERIMENT_PLAN.md",
+   "sha256": "2d7029b9365ed2260d989b3b0b71238faacb2ed9c766bf0dd3d31e4307887d90",
+   "bytes": 5242
+  },
+  "K8A_REWARD_SPEC.md": {
+   "exists": true,
+   "path": "reports/K8A_REWARD_SPEC.md",
+   "sha256": "667474774e64dc85ee89a3fd4fb48250fecf697fc954db5ddef03d486c8d2ab8",
+   "bytes": 3321
+  },
+  "K8A_REPLAY_BUFFER_REWARD_AUDIT.md": {
+   "exists": true,
+   "path": "reports/K8A_REPLAY_BUFFER_REWARD_AUDIT.md",
+   "sha256": "ff9dbf6d35a229357d5cc34ca8f8803bc7508cad7480aa81d11b38ba0516b534",
+   "bytes": 3223
+  },
+  "K8A_EFFECTIVE_CONFIG_MATRIX.md": {
+   "exists": true,
+   "path": "reports/K8A_EFFECTIVE_CONFIG_MATRIX.md",
+   "sha256": "723283b227b71bbfdedea261d8e6331e09fb99d871870e58c4ac5caee8886289",
+   "bytes": 3537
+  },
+  "K8A_UNIT_TEST_REPORT.md": {
+   "exists": true,
+   "path": "reports/K8A_UNIT_TEST_REPORT.md",
+   "sha256": "13a0e8f4bcc43df6a85f99ccaf13c301922421ee38decb09e859d537b4055c97",
+   "bytes": 2511
+  },
+  "K8A_ETA_UPDATE_HISTORY.csv": {
+   "exists": true,
+   "path": "reports/K8A_ETA_UPDATE_HISTORY.csv",
+   "sha256": "44b7c5f51fa49a627746e8f49d8e2aeaba34c81ca80a4129280e7020ca587a77",
+   "bytes": 10190
+  },
+  "K8A_TRAINING_PROGRESS_REPORT.md": {
+   "exists": true,
+   "path": "reports/K8A_TRAINING_PROGRESS_REPORT.md",
+   "sha256": "0a5c49e316399e1fa29ac9384da716d27bc71d7e54c6189ef2fe9568e52666e4",
+   "bytes": 12685
+  },
+  "K8A_TRAINING_STATISTICS.csv": {
+   "exists": true,
+   "path": "reports/K8A_TRAINING_STATISTICS.csv",
+   "sha256": "08ba82ac1a45faca15e022f08c6346c365d9f9f62f67bf874d8818dbecb0486a",
+   "bytes": 23902
+  },
+  "K8A_REWARD_CORRECTNESS_AUDIT.md": {
+   "exists": true,
+   "path": "reports/K8A_REWARD_CORRECTNESS_AUDIT.md",
+   "sha256": "eadba0a577e72aa4386fa2b33f35ff6ebd0ec1da0012c2c0c16ef863db45233c",
+   "bytes": 4518
+  },
+  "K8A_FAST_FAILURE_ANALYSIS_REPORT.md": {
+   "exists": true,
+   "path": "reports/K8A_FAST_FAILURE_ANALYSIS_REPORT.md",
+   "sha256": "2488a83989d90db1874f4bf639750828714d8c47bb0e3f616b6f249178eacaef",
+   "bytes": 7879
+  },
+  "K8A_LATENCY_DECOMPOSITION.csv": {
+   "exists": true,
+   "path": "reports/K8A_LATENCY_DECOMPOSITION.csv",
+   "sha256": "40ed31c8dc1659617708021afaff1081403c5061230ae45dde379f22085fcd73",
+   "bytes": 6078
+  },
+  "K8A_K7D_COMPARISON_REPORT.md": {
+   "exists": true,
+   "path": "reports/K8A_K7D_COMPARISON_REPORT.md",
+   "sha256": "b630a73ed0502293f24a3b958b8ffe7d0eb85f041da846dceeb79fae7111edb9",
+   "bytes": 3153
+  },
+  "K8A_FAILURE_TYPE_ANALYSIS.csv": {
+   "exists": true,
+   "path": "reports/K8A_FAILURE_TYPE_ANALYSIS.csv",
+   "sha256": "1ced14d5267a72c7ab8c3783fb03951f96273befed8817f6b80ac89291a9e7fb",
+   "bytes": 20135
+  },
+  "K8A_MILESTONE_500.md": {
+   "exists": true,
+   "path": "reports/K8A_MILESTONE_500.md",
+   "sha256": "3ef81c919e69db9de4355912c59c7e59d60bddb4ff0cf895170e24fc53916569",
+   "bytes": 1732
+  },
+  "K8A_FIVE_ALGORITHM_EXTENSION.md": {
+   "exists": true,
+   "path": "reports/K8A_FIVE_ALGORITHM_EXTENSION.md",
+   "sha256": "17c28cf83dfb8845b65eaaa49f413541ff743cafe5d8aa6262c36c0afbc01fab",
+   "bytes": 3743
+  },
+  "K8A_FIVE_ALGORITHMS_TRAINING_REPORT.md": {
+   "exists": true,
+   "path": "reports/K8A_FIVE_ALGORITHMS_TRAINING_REPORT.md",
+   "sha256": "dc7f333476ad0c8d14b5f4ce67188bf85017733380df205663b8e09c9d1e1f93",
+   "bytes": 8203
+  },
+  "figures": {
+   "K8A_FIVE_M100_REWARD": {
+    "png": {
+     "exists": true,
+     "path": "figures/K8A_FIVE_M100_REWARD.png",
+     "sha256": "7cb34602100334fd919b2ec5766999343872fdfa76ff8a67825f969d7d0d0269",
+     "bytes": 641034
+    },
+    "pdf": {
+     "exists": true,
+     "path": "figures/K8A_FIVE_M100_REWARD.pdf",
+     "sha256": "870d7fa62d60cd3858d65884d345977fd10da2ea9fda7b94a37c711c66c9d8b4",
+     "bytes": 211743
+    }
+   },
+   "K8A_FIVE_M100_SR": {
+    "png": {
+     "exists": true,
+     "path": "figures/K8A_FIVE_M100_SR.png",
+     "sha256": "bf959aebb6a4cb248c021c731bf0384417c183b35939500dd7735aba1ba34eb4",
+     "bytes": 582657
+    },
+    "pdf": {
+     "exists": true,
+     "path": "figures/K8A_FIVE_M100_SR.pdf",
+     "sha256": "9c8c6bcd2772dd65c06a45c558cc902447ba234f91e81380d3b50c8b71f97827",
+     "bytes": 116812
+    }
+   },
+   "K8A_FIVE_M100_CUMULATIVE_LATENCY": {
+    "png": {
+     "exists": true,
+     "path": "figures/K8A_FIVE_M100_CUMULATIVE_LATENCY.png",
+     "sha256": "adf33565d3950c1f7b8457c2d0d6270bde922434e1a13277a77795e5973fb88a",
+     "bytes": 636430
+    },
+    "pdf": {
+     "exists": true,
+     "path": "figures/K8A_FIVE_M100_CUMULATIVE_LATENCY.pdf",
+     "sha256": "9e230bcaf1694a5b7d3853975084e6f38c12ff35ded2d235bbe270d59b022e33",
+     "bytes": 209705
+    }
+   },
+   "K8A_FIVE_M100_THREE_PANELS": {
+    "png": {
+     "exists": true,
+     "path": "figures/K8A_FIVE_M100_THREE_PANELS.png",
+     "sha256": "35fac4cd83e1128a3d3ec914580dba4ea93547d9cca8f86933568f34f0493878",
+     "bytes": 946895
+    },
+    "pdf": {
+     "exists": true,
+     "path": "figures/K8A_FIVE_M100_THREE_PANELS.pdf",
+     "sha256": "6f4618d84e0ce2479b0310ae73ea5515a4b4f65b30996346565d6dcac43dab0c",
+     "bytes": 398725
+    }
+   }
+  },
+  "source_data": {
+   "exists": true,
+   "path": "data/K8A_M100_FIVE_ALGOS_SOURCE_DATA.csv",
+   "sha256": "33bc9a59bf1c7271262bc311a1ac3e402356b9a3462c63e3923ddb2b1d7b5cdf",
+   "bytes": 3615566
+  },
+  "scripts": [
+   {
+    "exists": true,
+    "path": "scripts/k8a_analysis.py",
+    "sha256": "54f3d5083bba7954e286b47feb7a947a43732d3c8d75e092a1471da2a96cf612",
+    "bytes": 47697
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8a_common.py",
+    "sha256": "f4e838e640d62728fa0acf7e6f231812ca577a35c3f647c5f2196df39b8d372f",
+    "bytes": 29888
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8a_docs.py",
+    "sha256": "15d106ef18cdf8225d2206dc7e1bf2c93053111447af522a351028a958f98e27",
+    "bytes": 23449
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8a_eval.py",
+    "sha256": "d1b85c223687a88b94cda13780b342e30329add03146d3130b67e664f3dffca7",
+    "bytes": 18253
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8a_final_report.py",
+    "sha256": "fa0b7ca15efffdbfece358f0ab60ad8688b7acdc8a26736e856e92a5f2f152d1",
+    "bytes": 69899
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8a_gpu_sampler.py",
+    "sha256": "b4c6bb8305e35fbd8b4b33386a2415625b5e8fd038749ddca1fe4cf1dbf64167",
+    "bytes": 1773
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8a_m100_five_plots.py",
+    "sha256": "ac2c1b76a5ee40d671e43aa2537959fd2289c3c3cbcd4820d7855b0e05e11be0",
+    "bytes": 9325
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8a_monitor.py",
+    "sha256": "d5a023ce47619ef3edc5e67c09d3dbc7a5a68eb07504232d0452eb1f9997b833",
+    "bytes": 12017
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8a_plots.py",
+    "sha256": "f399421d9f0dd757e9d7231f89992fe3eab8f4787351b8a3cfaf1ca0aaa9b68c",
+    "bytes": 13441
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8a_publish.py",
+    "sha256": "a935c92e75c14f94073ee66a0db2ec4d77629075dee7272efeb317a3899fa954",
+    "bytes": 5138
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8a_queue.py",
+    "sha256": "d7c9dd4d871c5cbab4145064531bb97c5becc52bc86dcad96d10c38730413d4d",
+    "bytes": 22019
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8a_stage_daemon.py",
+    "sha256": "edada69f438aa56e58116dd2e91b8da3ffb402798288e7d6923e172673d9c7dc",
+    "bytes": 16540
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8a_train5_daemon.py",
+    "sha256": "f60cd598f59c4b2a89fc337bb33589d30d846bb3f33cbe87a8d144024469428c",
+    "bytes": 11964
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8a_train5_report.py",
+    "sha256": "63ce93887e56018b918fffe4810fc6698330fecd802a2e1b2518740f5de30f56",
+    "bytes": 16745
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8a_train5_watchdog.py",
+    "sha256": "e5aeb837a9492ce90e1c5203083f05417b1b9c617144afafd282256f954058d2",
+    "bytes": 5801
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8a_val_reports.py",
+    "sha256": "669f1ca5e1c1bf9a80a35d1e3b9b6d19aa46681dd2853a8f3bd89e369b5be152",
+    "bytes": 43516
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8a_watchdog.py",
+    "sha256": "f23ba94cafb3341a607303697aa804bf15f31e5032b8a12651928e532c2ff8b3",
+    "bytes": 5312
+   },
+   {
+    "exists": true,
+    "path": "scripts/select_k8a.py",
+    "sha256": "d84f978e1983c5e32871d38af8d8c84cee3538e6da5b7e9be3b9a1d582d6e456",
+    "bytes": 15994
+   },
+   {
+    "exists": true,
+    "path": "scripts/train_p9k8a.py",
+    "sha256": "17ee75ea825468a3cbbeae262ba893a7d33d22e6e89aa8aa39bb16c971d84b70",
+    "bytes": 29162
+   }
+  ],
+  "tests": [
+   {
+    "exists": true,
+    "path": "tests/test_k8a_five_algos.py",
+    "sha256": "c5909ccb902f6368720caf2f94ee59c20cda49559c2fa3f2a3a10c9a47e43570",
+    "bytes": 2394
+   },
+   {
+    "exists": true,
+    "path": "tests/test_k8a_reward_replay_eta.py",
+    "sha256": "b2c2e8510503875f566c951ac4302327c1bf32255ecf541b13baca32f4e35f45",
+    "bytes": 16536
+   }
+  ]
+ },
+ "note": "K8-A reward/eta/replay rules unchanged for all five algorithms; DDPG uses K8AReplay recompute; PPO uses K8APpoBuffer raw-delay/succ_term recompute at update time; eta update per 500 episodes independently per algorithm; approximate staged Dinkelbach nonstationarity at phase boundaries; no forced 50% SR constraint."
+}
