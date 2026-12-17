@@ -1,0 +1,89 @@
+{
+  "experiment": "Stage 17D-P9-K8-B",
+  "name": "K8-B Success-Gated Latency Reward Optimization",
+  "created": "2026-12-17 18:55:32",
+  "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k8b_success_gated_latency_reward",
+  "algorithms": [
+    "dqn",
+    "sac",
+    "td3"
+  ],
+  "episodes": 5000,
+  "seed": 42,
+  "d_upper_ms": 80000.0,
+  "reward": "G_i = S_i*(1 - D_i/80000); r_t=-d_t/80000; terminal success +1 once; terminal failure +D_i/80000 once",
+  "gpu": {
+    "dqn": 0,
+    "sac": 1,
+    "td3": 2
+  },
+  "runs": {
+    "dqn": "/data/citynav_mec/runs/p9_k/k8b/D_dqn",
+    "sac": "/data/citynav_mec/runs/p9_k/k8b/D_sac",
+    "td3": "/data/citynav_mec/runs/p9_k/k8b/D_td3"
+  },
+  "smoke_runs": {
+    "dqn": "/data/citynav_mec/runs/p9_k/k8b/smoke/dqn",
+    "sac": "/data/citynav_mec/runs/p9_k/k8b/smoke/sac",
+    "td3": "/data/citynav_mec/runs/p9_k/k8b/smoke/td3"
+  },
+  "logs": "/data/citynav_mec/logs/p9_k8b",
+  "evaluation_scope": "training-only; Dev-300/Val-Seen/Val-Unseen/DDPG/PPO not performed",
+  "unit_tests_passed": true,
+  "smoke": {
+    "dqn": {
+      "n_rows": 3,
+      "max_abs_reward_identity_diff": 1.1102230246251565e-16,
+      "buffer_all_match": true,
+      "terminal_events_all_one": true,
+      "failure_rewards": [
+        1.1102230246251565e-16,
+        8.326672684688674e-17,
+        -5.551115123125783e-17
+      ],
+      "success_rewards": [],
+      "effective_updates": [
+        24,
+        47,
+        72
+      ]
+    },
+    "sac": {
+      "n_rows": 2,
+      "max_abs_reward_identity_diff": 1.6653345369377348e-16,
+      "buffer_all_match": true,
+      "terminal_events_all_one": true,
+      "failure_rewards": [
+        1.6653345369377348e-16,
+        -1.1102230246251565e-16
+      ],
+      "success_rewards": [],
+      "effective_updates": [
+        36,
+        58
+      ]
+    },
+    "td3": {
+      "n_rows": 2,
+      "max_abs_reward_identity_diff": 1.1102230246251565e-16,
+      "buffer_all_match": true,
+      "terminal_events_all_one": true,
+      "failure_rewards": [
+        1.1102230246251565e-16,
+        8.326672684688674e-17
+      ],
+      "success_rewards": [],
+      "effective_updates": [
+        25,
+        48
+      ]
+    }
+  },
+  "file_sha256": {
+    "scripts/k8b_common.py": "58e01369de94243237f4cd69348f875026d9dcea13340bf5df029b9be7544f0a",
+    "scripts/train_p9k8b.py": "6d3f86af9597887cd92dd7ba3921b962cb74e0e5ce76a2483768fbaf258ccde8",
+    "tests/test_k8b_reward_replay.py": "9d35b8b8e195a8919742d831e0769a04d8e7981b935d41ca132ffbd35e1dda7e"
+  }
+}
