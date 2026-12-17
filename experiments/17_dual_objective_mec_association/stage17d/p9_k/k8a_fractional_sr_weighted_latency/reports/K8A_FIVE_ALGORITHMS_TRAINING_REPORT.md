@@ -1,6 +1,6 @@
 # K8-A 五算法训练汇总报告（训练-only 范围）
 
-生成时间：2026-12-17 18:22:26（北京时间 UTC+8）。
+生成时间：2026-12-17 18:26:54（北京时间 UTC+8）。
 
 ## 范围说明（2026-12-17 用户更新指令）
 - 完成五种 DRL 算法在 K8-A 配置下的 5000 Episodes 训练：DQN、SAC、TD3、DDPG、PPO（全部从随机初始化开始，无历史权重 warm-start；K8-A 奖励/η/Replay 规则保持一致）。
@@ -97,6 +97,6 @@
 
 ## GitHub 提交与远端验证
 
-- 内容提交：`见推送后更新`；远端验证：待验证。
+- 内容提交：`4250807b0432081b43948e5eff1dd4dc3aa4061e`；远端验证：待验证。
 - 复现入口：`scripts/train_p9k8a.py`（支持 dqn/sac/td3/ddpg/ppo）；`scripts/k8a_analysis.py`；`scripts/k8a_m100_five_plots.py`；`scripts/k8a_train5_daemon.py`。
 
