@@ -326,35 +326,38 @@ def check_eta_history(algo, rows, hist_rows):
     out = []
     expected_updates = len(hist_rows) // ETA_EVERY
     for u in ups:
+        eb = u.get("eta_before"); en = u.get("eta_next")
         out.append({
             "experiment": "K8-A", "algo": ALG_UP[algo],
             "phase_index": u.get("phase_index"), "phase_start_ep": u.get("phase_start_ep"),
             "phase_end_ep": u.get("episode"), "update_every": u.get("update_every"),
-            "eta_before": fmt(u.get("eta_before")), "D_avg_k_ms": fmt(u.get("D_avg_k_ms")),
-            "SR_k": fmt(u.get("SR_k")), "eta_next": fmt(u.get("eta_next")),
-            "block_episodes": u.get("block_episodes"), "block_d_sum_ms": fmt(u.get("block_d_sum_ms")),
-            "success_count": fmt(u.get("success_count")),
-            "relative_change_pct": fmt(((u.get("eta_next", 0) / u.get("eta_before", 1)) - 1.0) * 100.0 if u.get("eta_before") else None),
+            "eta_before": float(eb) if eb is not None else None,
+            "D_avg_k_ms": float(u.get("D_avg_k_ms")) if u.get("D_avg_k_ms") is not None else None,
+            "SR_k": float(u.get("SR_k")) if u.get("SR_k") is not None else None,
+            "eta_next": float(en) if en is not None else None,
+            "block_episodes": u.get("block_episodes"),
+            "block_d_sum_ms": float(u.get("block_d_sum_ms")) if u.get("block_d_sum_ms") is not None else None,
+            "success_count": float(u.get("success_count")) if u.get("success_count") is not None else None,
+            "relative_change_pct": (((float(en) / float(eb)) - 1.0) * 100.0 if (eb and en is not None) else None),
             "warning": u.get("warning") or "",
             "formula_recompute_diff": None,
         })
-    # independent verification from history rows
+    # independent verification from history rows (keep full float precision for audit)
     for idx, u in enumerate(out):
         end = int(u["phase_end_ep"])
         sub = [r for r in hist_rows if end - ETA_EVERY + 1 <= int(r["episode"]) <= end]
         if len(sub) == ETA_EVERY:
             d_avg = float(np.mean([r["d_sum_ms"] for r in sub]))
             sr_k = float(np.mean([1.0 if r["success"] else 0.0 for r in sub]))
-            u["history_recomputed_D_avg_ms"] = fmt(d_avg)
-            u["history_recomputed_SR_k"] = fmt(sr_k)
-            expected_next = u["eta_before"] if sr_k <= 0 else d_avg / sr_k
-            # tolerate exact formula; compare to eta_next unless warning
+            u["history_recomputed_D_avg_ms"] = d_avg
+            u["history_recomputed_SR_k"] = sr_k
+            expected_next = float(u["eta_before"]) if sr_k <= 0 else d_avg / sr_k
             if u["warning"]:
-                u["formula_recompute_diff"] = fmt(abs(float(u["eta_next"]) - u["eta_before"]))
-                u["formula_expected_eta_next"] = fmt(u["eta_before"])
+                u["formula_recompute_diff"] = abs(float(u["eta_next"]) - float(u["eta_before"]))
+                u["formula_expected_eta_next"] = float(u["eta_before"])
             else:
-                u["formula_recompute_diff"] = fmt(abs(float(u["eta_next"]) - expected_next), 12)
-                u["formula_expected_eta_next"] = fmt(expected_next)
+                u["formula_recompute_diff"] = abs(float(u["eta_next"]) - expected_next)
+                u["formula_expected_eta_next"] = expected_next
     return out
 
 
@@ -527,6 +530,77 @@ def main():
         audit_pass = audit_pass and ok
         aud.append(f"| {ALG_UP[a]} | {len(rows)} | {max_id:.3e} | {buf_bad} | {term_bad} | {nonfin} | "
                    f"{len(eta_chk)} | {eta_err:.3e} | {max_ref:.3e} | {complete[a]} |")
+    ckpt_audit = {}
+    if all(complete.values()):
+        try:
+            import torch
+            aud += ["", "## 最终 checkpoint Replay 原始数组审计（stage_5000.pt）", "",
+                    "| 算法 | replay size | 最大采集时重算误差 | 非终止 succ_term 非零数 | succ_term取值异常 | delay<0/非有限 | η采集/当前值(ms) | 当前η成功终端重采样最大变化 | 校验 |",
+                    "|---|---:|---:|---:|---:|---:|---|---:|---|"]
+            for a in ALGOS:
+                ck = torch.load(RUNROOT / f"D_{a}/stage_5000.pt", map_location="cpu", weights_only=False)
+                rp = ck["replay"]; n = int(rp["size"])
+                delay = np.asarray(rp["delay_ms"][:n], np.float64)
+                succ = np.asarray(rp["succ_term"][:n], np.float64)
+                eta_col = np.asarray(rp["eta_collected"][:n], np.float64)
+                rc = np.asarray(rp["r_collected"][:n], np.float64)
+                done = np.asarray(rp["d"][:n], np.float64)
+                eta_cur = float(rp.get("eta_current", 0.0))
+                rec = -delay / D_UPPER + eta_col * succ / D_UPPER
+                max_col = float(np.max(np.abs(rec - rc))) if n else 0.0
+                nonterm_succ = int(np.sum((done == 0) & (succ != 0)))
+                bad_succ = int(np.sum(~np.isin(succ, [0.0, 1.0])))
+                bad_delay = int(np.sum(~np.isfinite(delay) | (delay < 0)))
+                finite_all = bool(np.all(np.isfinite(delay)) and np.all(np.isfinite(succ)) and np.all(np.isfinite(eta_col))
+                                  and np.all(np.isfinite(rc)) and np.all(np.isfinite(done)))
+                max_resamp_change = float(np.max(np.abs(eta_cur - eta_col) * succ / D_UPPER)) if n else 0.0
+                okc = bool(ck.get("k8a") and int(ck.get("episode", -1)) == 5000 and n > 0 and max_col <= 1e-6
+                           and nonterm_succ == 0 and bad_succ == 0 and bad_delay == 0 and finite_all
+                           and np.all(eta_col > 0) and eta_cur > 0)
+                ckpt_audit[ALG_UP[a]] = {"n": n, "max_abs_recompute_at_collected_eta": max_col,
+                                         "nonterminal_succ_term_nonzero": nonterm_succ,
+                                         "bad_succ_values": bad_succ, "bad_delay": bad_delay,
+                                         "finite_all": finite_all, "eta_collected_last": float(eta_col[-1]) if n else None,
+                                         "eta_current": eta_cur, "max_abs_success_reward_resample_shift": max_resamp_change,
+                                         "pass": okc}
+                audit_pass = audit_pass and okc
+                aud.append(f"| {ALG_UP[a]} | {n} | {max_col:.3e} | {nonterm_succ} | {bad_succ} | {bad_delay} | "
+                           f"{eta_col[-1] if n else 0:.1f} / {eta_cur:.1f} | {max_resamp_change:.6f} | {okc} |")
+            aud += ["", "- Replay 中仅保存原始逐时延与 `succ_term`/采集时 η 及采集时实际奖励；采样时按当前 η 重算 `r_train = -delay_ms/80000 + eta_current*succ_term/80000`；非终止 transition 的 succ_term 全为 0，成功终端奖励仅在成功终止 transition 生效一次。"]
+        except Exception as e:
+            audit_pass = False
+            ckpt_audit = {"error": f"{type(e).__name__}: {e}"}
+            aud += ["", f"- 最终 checkpoint Replay 审计异常：{ckpt_audit['error']}"]
+    else:
+        ckpt_audit = {}
+    # per-episode training log field completeness audit
+    core_fields = ["episode", "task_id", "success", "d_sum_ms", "steps", "service_count",
+                   "mean_step_latency_ms", "eta_used", "reward", "reward_fractional",
+                   "success_terminal_reward", "delay_penalty_sum", "cumulative_latency_penalty",
+                   "reward_identity_diff", "failure", "sr_base", "sr_hist_base", "sr_est_start",
+                   "sr_window", "expert_selection", "model_selection", "latency_regret_mean",
+                   "latency_min_mean", "lr", "effective_updates", "critic_updates"]
+    log_field_audit = {}
+    aud += ["", "## 每 Episode 训练日志字段完整性审计", "",
+            "| 算法 | 行数 | 核心字段缺失/空值数(行×字段) | 学习率/探索率/优化器状态说明 |",
+            "|---|---:|---:|---|"]
+    for a in ALGOS:
+        rows = k8[a]
+        miss = 0
+        for r in rows:
+            for k in core_fields:
+                if k not in r or r[k] is None:
+                    miss += 1
+            # exploration: DQN/TD3 epsilon; SAC alpha; optimizer state proxy fields
+            if a in ("dqn", "td3"):
+                if r.get("epsilon") is None:
+                    miss += 1
+            if a == "sac":
+                if r.get("alpha") is None:
+                    miss += 1
+        log_field_audit[ALG_UP[a]] = {"rows": len(rows), "missing_core_fields": miss}
+        audit_pass = audit_pass and (miss == 0 and len(rows) == 5000)
+        aud.append(f"| {ALG_UP[a]} | {len(rows)} | {miss} | lr/epsilon(或alpha)/effective_updates/critic_updates/loss/grad 等字段逐局记录（DQN: epsilon+loss_q/grad_q；SAC: alpha+loss_q/loss_pi/grad_q/grad_pi；TD3: epsilon+loss_q/grad_q/actor_updates） |")
     aud += ["",
             "- 奖励恒等式：每 Episode `reward_actual == (eta_used*S_i - D_i)/80000`；逐步奖励 `r_t=-d_t/80000`，成功终止仅一次 `+eta/80000`，失败无成功终端奖励。",
             "- Buffer 一致性：有 transition 的 Episode 中 buffer reward sum 等于 Episode 奖励；无可行 MEC 初始状态的 Episode 不伪造动作/transition，奖励仍满足恒等式。",
@@ -603,10 +677,16 @@ def main():
         for ft in ("premature_stop", "out_of_bounds", "step_cap", "collision"):
             r = next((x for x in ft_rows if x["experiment"] == "K8-A" and x["algo"] == au
                       and x["period"] == "last_500" and x["failure_type"] == ft), None)
-            if r and int(r["n_type"]) > 0:
-                FF.append(f"  - 后500 {ft}: n={r['n_type']}（占失败 {float(r['share_of_failures'])*100:.1f}%），平均步数 {float(r['mean_steps']):.1f}，"
-                          f"中位数 {float(r['median_steps']):.1f}，q25/q75 {float(r['q25_steps']):.0f}/{float(r['q75_steps']):.0f}，q90 {float(r['q90_steps']):.0f}，平均E2E {float(r['mean_D_ms']):.0f} ms，"
-                          f"K7-D参考奖励 {float(r['mean_reward_k7d_ref']):.4f}；前500 n={next((x['n_type'] for x in ft_rows if x['experiment']=='K8-A' and x['algo']==au and x['period']=='first_500' and x['failure_type']==ft), '?')}。")
+            rf = next((x for x in ft_rows if x["experiment"] == "K8-A" and x["algo"] == au
+                       and x["period"] == "first_500" and x["failure_type"] == ft), None)
+            if (r and int(r["n_type"]) > 0) or (rf and int(rf["n_type"]) > 0):
+                def sline(x, tag):
+                    if not x or int(x["n_type"]) == 0:
+                        return f"{tag} n=0"
+                    return (f"{tag} n={x['n_type']}（占失败 {float(x['share_of_failures'])*100:.1f}%）均值步数 {float(x['mean_steps']):.1f} "
+                            f"中位 {float(x['median_steps']):.1f} q25/q75/q90 {float(x['q25_steps']):.0f}/{float(x['q75_steps']):.0f}/{float(x['q90_steps']):.0f} "
+                            f"平均E2E {float(x['mean_D_ms']):.0f}ms K7-D参考奖 {float(x['mean_reward_k7d_ref']):.4f} K8-A固定参考奖 {float(x['mean_reward_k8a_ref']):.4f}")
+                FF.append(f"  - {ft}: {sline(rf, '前500')} → {sline(r, '后500')}。")
         FF.append("")
     FF += ["完整失败类型×阶段统计见 `K8A_FAILURE_TYPE_ANALYSIS.csv`。", ""]
     (REP / "K8A_FAST_FAILURE_ANALYSIS_REPORT.md").write_text("\n".join(FF) + "\n")
@@ -645,6 +725,8 @@ def main():
         "eta_updates": len(eta_rows),
         "dec_rows": len(dec_rows),
         "stat_rows": len(stat_rows),
+        "ckpt_replay_audit": ckpt_audit,
+        "log_field_audit": log_field_audit,
     }
     (DATA / "analysis_summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     print("ANALYSIS_DONE", summary, flush=True)

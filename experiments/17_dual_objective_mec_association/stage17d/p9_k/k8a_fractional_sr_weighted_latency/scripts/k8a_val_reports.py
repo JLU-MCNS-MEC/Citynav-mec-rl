@@ -84,7 +84,8 @@ def fnum(v, nd=6):
 
 
 def norm_row(r, method_label, source):
-    s = bool(r["success"])
+    raw = r["success"]
+    s = raw if isinstance(raw, bool) else str(raw).strip().lower() in ("true", "1")
     d = float(r["d_sum_ms"])
     sc = int(r.get("service_count", r.get("steps", 0)))
     steps = int(r["steps"])
