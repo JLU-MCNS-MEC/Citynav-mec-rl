@@ -1,0 +1,62 @@
+{
+ "experiment": "K8-A",
+ "name": "Fractional SR-Weighted Latency Optimization",
+ "reward_family": "K8-A",
+ "protocol_train": "k8a_fractional_eta_v1",
+ "protocol_eval": "k8a_dynamic_sr_v1",
+ "algorithms": [
+  "dqn",
+  "sac",
+  "td3"
+ ],
+ "episodes": 5000,
+ "seed": 42,
+ "state_mode": "pred",
+ "state_dim": 159,
+ "d_upper_ms": 80000.0,
+ "eta_init_ms": 25000.0,
+ "eta_update_every": 500,
+ "fixed_reference_eta_ms": 25000.0,
+ "k7d_reference_formula": "0.3*S + 0.7*(1 - D/80000)",
+ "k8a_reference_formula": "(25000*S - D)/80000",
+ "dev300_manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k6_reward_weight_ablation/diagnostics/configs/dev300_manifest.json",
+ "dev300_manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+ "val_manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/06_closed_loop_success_rate/results/seed42/manifest.json",
+ "candidates": [
+  1000,
+  2000,
+  3000,
+  4000,
+  4500,
+  5000
+ ],
+ "runs": {
+  "DQN": {
+   "algorithm": "dqn",
+   "out": "/data/citynav_mec/runs/p9_k/k8a/D_dqn",
+   "device": "cuda:0",
+   "log": "/data/citynav_mec/logs/p9_k8a/train_dqn.log"
+  },
+  "SAC": {
+   "algorithm": "sac",
+   "out": "/data/citynav_mec/runs/p9_k/k8a/D_sac",
+   "device": "cuda:1",
+   "log": "/data/citynav_mec/logs/p9_k8a/train_sac.log"
+  },
+  "TD3": {
+   "algorithm": "td3",
+   "out": "/data/citynav_mec/runs/p9_k/k8a/D_td3",
+   "device": "cuda:2",
+   "log": "/data/citynav_mec/logs/p9_k8a/train_td3.log"
+  }
+ },
+ "eval_root": "/data/citynav_mec/runs/p9_k/k8a_eval",
+ "logs_dir": "/data/citynav_mec/logs/p9_k8a",
+ "selected_k7d_checkpoints_reference": {
+  "ddpg": 1000,
+  "dqn": 2000,
+  "sac": 5000,
+  "ppo": 3000,
+  "td3": 4500
+ }
+}
