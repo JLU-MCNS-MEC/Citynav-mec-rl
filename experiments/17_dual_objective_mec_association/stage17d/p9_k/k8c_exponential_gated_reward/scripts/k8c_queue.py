@@ -259,6 +259,9 @@ def main():
     st = load_state(); save_state(st)
     log(f"K8C_QUEUE_START pid={os.getpid()} tasks={len(st['train'])} max_per_gpu={MAX_PER_GPU} global_max={GLOBAL_MAX}")
     while True:
+        if (LOGD / "FINAL_K8C_PUBLISHED").exists():
+            log("FINAL_K8C_PUBLISHED exists; queue exiting")
+            return 0
         try:
             ps = ps_lines(); procs = parse_train_procs(ps); snap = gpu_snap()
             procs_by_id = {}

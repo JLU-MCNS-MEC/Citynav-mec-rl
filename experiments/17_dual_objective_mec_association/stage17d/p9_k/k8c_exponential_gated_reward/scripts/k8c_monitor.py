@@ -79,6 +79,9 @@ def gpu_snap():
 
 def main():
     while True:
+        if FINAL.exists():
+            print(f"[{nowstr()}] FINAL_K8C_PUBLISHED exists; monitor exiting", flush=True)
+            return 0
         try:
             qst = {}
             try: qst = json.loads((LOGD / "queue_state.json").read_text())
@@ -135,7 +138,7 @@ def main():
             if not FINAL.exists():
                 # rough aggregate ETA: currently non-done tasks share GPU slots sequentially
                 # estimate with measured average throughput per process and 6-slot concurrency
-                pending_rem = sum(max(5000 - summary[f"{c}-{au}"]["n"], 0) for c, _, _ in CONFIGS for au, _ in ALGOS if summary[f"{c}-{au}"]["status"] != "done")
+                pending_rem = sum(max(5000 - summary[f"{c}-{au.upper()}"]["n"], 0) for c, _, _ in CONFIGS for au, _ in ALGOS if summary[f"{c}-{au.upper()}"]["status"] != "done")
                 active_rates = [v["ep_per_min"] for v in summary.values() if v["ep_per_min"]]
                 if active_rates:
                     # conservative: sum remaining / (6 * mean observed single-process rate) while 6 concurrent
