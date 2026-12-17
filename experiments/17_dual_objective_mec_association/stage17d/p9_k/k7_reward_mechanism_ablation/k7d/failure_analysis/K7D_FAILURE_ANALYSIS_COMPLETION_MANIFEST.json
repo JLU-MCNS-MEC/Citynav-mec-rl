@@ -1,0 +1,390 @@
+{
+ "experiment": "K7-D-Failure-Analysis",
+ "generated_at": "2026-12-17 14:34:00",
+ "branch": "exp/citynav-mec-fixed50m-topdown",
+ "all_tasks_complete": true,
+ "analysis_mode": "CPU offline analysis; no GPU jobs; no retraining; no supplemental rollout needed",
+ "completion_checks": {
+  "integrity_all_pass": true,
+  "no_supplement_eval_needed": true,
+  "train_history_5x5000": true,
+  "val_seen_10methods_x2498": true,
+  "val_unseen_10methods_x2826": true,
+  "decomposition_3factor_identity_ok": true,
+  "decomposition_within_success_identity_ok": true,
+  "decomposition_within_failure_identity_ok": true,
+  "max_abs_identity_diff_3f_ms": 4e-12,
+  "max_abs_identity_diff_within_success_ms": 0.0,
+  "max_abs_identity_diff_within_failure_ms": 2e-12,
+  "all_required_reports_exist": true,
+  "all_required_scripts_exist": true,
+  "all_plots_png_pdf_exist": true,
+  "all_png_dpi_ge_300": true,
+  "paired_task_id_matching_verified": true,
+  "nine_questions_answered": true,
+  "data_integrity_audit_present": true
+ },
+ "input_audit": {
+  "integrity_all_pass": true,
+  "supplement_eval_needed": false,
+  "input_files": [
+   {
+    "path": "/data/citynav_mec/runs/p9_k/k7d/D_dqn/history.jsonl",
+    "role": "training history DQN",
+    "n_records": 5000,
+    "sha256": "4008187989fd0e32c08fcfc13e7a58bf725e18d0b7b6eb2edff4985596ae24f8",
+    "bytes": 9904913
+   },
+   {
+    "path": "/data/citynav_mec/runs/p9_k/k7d/D_sac/history.jsonl",
+    "role": "training history SAC",
+    "n_records": 5000,
+    "sha256": "f7308702c6ed66eb7e587c9c73865dc5123f51c22ba913185734b555344fcf88",
+    "bytes": 11636321
+   },
+   {
+    "path": "/data/citynav_mec/runs/p9_k/k7d/D_td3/history.jsonl",
+    "role": "training history TD3",
+    "n_records": 5000,
+    "sha256": "c7a381bd1d9d313881c11cd72bffa8fafaed38d22c3a6bff4a658e3935e0d1fb",
+    "bytes": 9504898
+   },
+   {
+    "path": "/data/citynav_mec/runs/p9_k/k7d/D_ddpg/history.jsonl",
+    "role": "training history DDPG",
+    "n_records": 5000,
+    "sha256": "7047a14659e377875e564a6255d5b2d9b774d64c1eef832014462c360ed10bca",
+    "bytes": 10458837
+   },
+   {
+    "path": "/data/citynav_mec/runs/p9_k/k7d/D_ppo/history.jsonl",
+    "role": "training history PPO",
+    "n_records": 5000,
+    "sha256": "abcf29a1a438c4fd5edcc96651dae3fc73b7463786b7ff328f9f22ede557385d",
+    "bytes": 8628549
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d/reports/K7D_SELECTED_CHECKPOINT_MANIFEST.json",
+    "role": "selected checkpoint manifest",
+    "sha256": "793ba7f3654ed4dff1ed454dd87b5ef4e9584759b425cef483cedf960176e878"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_val_seen_per_task_compact.csv",
+    "role": "val val_seen per-task compact CSV",
+    "n_records": 24980,
+    "sha256": "c6d9ff67efeb974c00208ebb325e0f752fa1b23bfe59eb4044d2a6ddc7061259",
+    "bytes": 7875644
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_val_unseen_per_task_compact.csv",
+    "role": "val val_unseen per-task compact CSV",
+    "n_records": 28260,
+    "sha256": "f68c551e0b55bd3339ce9313118181d342d7ab109b73e2810a1500f9f6dec75e",
+    "bytes": 9042033
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d/reports/K7D_FINAL_COMPLETION_MANIFEST.json",
+    "role": "K7D_FINAL_MANIFEST",
+    "sha256": "57c17efd7cd97e4b5c500d7bc3d976c31305e34d1bc352edd8b9b31910206ba3"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_COMPLETION_MANIFEST.json",
+    "role": "K7DSR_FINAL_MANIFEST",
+    "sha256": "5f759851d77a08b11cf29fac98567403732b3da6269e386f55b75daf17193354"
+   },
+   {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+    "role": "K7D_SR_PRIOR",
+    "sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914"
+   }
+  ],
+  "selected_checkpoints": {
+   "DQN": {
+    "episode": 2000,
+    "method": "k7d_dqn_ep2000",
+    "checkpoint": "/data/citynav_mec/runs/p9_k/k7d/D_dqn/stage_2000.pt",
+    "exists": true,
+    "expected_sha256": "f406a83581b6f2e16238784b9a4602ebb7a9433e66647ef159fa332d5530bc75",
+    "actual_sha256": "f406a83581b6f2e16238784b9a4602ebb7a9433e66647ef159fa332d5530bc75",
+    "sha256_match": true
+   },
+   "SAC": {
+    "episode": 5000,
+    "method": "k7d_sac_ep5000",
+    "checkpoint": "/data/citynav_mec/runs/p9_k/k7d/D_sac/stage_5000.pt",
+    "exists": true,
+    "expected_sha256": "3a27263f29cc5b9b714668839f2fcdd42b77abf54c621f6ccfd20862d401b2f0",
+    "actual_sha256": "3a27263f29cc5b9b714668839f2fcdd42b77abf54c621f6ccfd20862d401b2f0",
+    "sha256_match": true
+   },
+   "TD3": {
+    "episode": 4500,
+    "method": "k7d_td3_ep4500",
+    "checkpoint": "/data/citynav_mec/runs/p9_k/k7d/D_td3/stage_4500.pt",
+    "exists": true,
+    "expected_sha256": "fcaa21e55cb756d9cc4b9f7e2418f86d9ba0e15a81d8ab5cc8e0a975dab644df",
+    "actual_sha256": "fcaa21e55cb756d9cc4b9f7e2418f86d9ba0e15a81d8ab5cc8e0a975dab644df",
+    "sha256_match": true
+   },
+   "DDPG": {
+    "episode": 1000,
+    "method": "k7d_ddpg_ep1000",
+    "checkpoint": "/data/citynav_mec/runs/p9_k/k7d/D_ddpg/stage_1000.pt",
+    "exists": true,
+    "expected_sha256": "d957b803658e308b04548167886ad4a946e07b119ada9a27af4f5b1d0011244d",
+    "actual_sha256": "d957b803658e308b04548167886ad4a946e07b119ada9a27af4f5b1d0011244d",
+    "sha256_match": true
+   },
+   "PPO": {
+    "episode": 3000,
+    "method": "k7d_ppo_ep3000",
+    "checkpoint": "/data/citynav_mec/runs/p9_k/k7d/D_ppo/stage_3000.pt",
+    "exists": true,
+    "expected_sha256": "fd89414afbcd4b75c1f8e16c9fb365d5a65f662dc66614f192cf4501485e5290",
+    "actual_sha256": "fd89414afbcd4b75c1f8e16c9fb365d5a65f662dc66614f192cf4501485e5290",
+    "sha256_match": true
+   }
+  }
+ },
+ "decomposition": {
+  "method": "symmetric Shapley 3-factor for D_all=SR*D_s+(1-SR)*D_f; symmetric 2-factor product decomposition within success/failure using N_service*L_per_service",
+  "max_abs_identity_diff_3f_ms": 4e-12,
+  "max_abs_identity_diff_within_success_ms": 0.0,
+  "max_abs_identity_diff_within_failure_ms": 2e-12
+ },
+ "deliverables": {
+  "reports_and_data": [
+   {
+    "path": "K7D_FAILURE_ANALYSIS_FINAL_REPORT.md",
+    "exists": true,
+    "bytes": 36963,
+    "sha256": "36f56dbee5b848afa502c3920cf0de2014ab871c8fa984e4231c05b026ee0a66"
+   },
+   {
+    "path": "K7D_TRAIN_SUCCESS_FAILURE_STATISTICS.csv",
+    "exists": true,
+    "bytes": 16931,
+    "sha256": "7525686d4b0e6aad074473344de62892b8d6f56f8f3407fcf88b02c7de8c28a8"
+   },
+   {
+    "path": "K7D_LATENCY_DECOMPOSITION.csv",
+    "exists": true,
+    "bytes": 4356,
+    "sha256": "38d1dfeaaa3fbf1b0c7e065b436222185806546770bb6b7e3018e8808c808d77"
+   },
+   {
+    "path": "K7D_VAL_SEEN_SUCCESS_FAILURE.csv",
+    "exists": true,
+    "bytes": 4341,
+    "sha256": "e625ee44a1b1d85dc862686f6db11d703a606fb20c75d1825168ad7e9e0d56ba"
+   },
+   {
+    "path": "K7D_VAL_UNSEEN_SUCCESS_FAILURE.csv",
+    "exists": true,
+    "bytes": 4358,
+    "sha256": "5790088da229f2d1292a77c714759c8b09b80f589cefa999a2582afbbefa1442"
+   },
+   {
+    "path": "K7D_PAIRED_TASK_COMPARISON.csv",
+    "exists": true,
+    "bytes": 40655,
+    "sha256": "5fb6d3a1ce29a3fa2ee3d27815aebba30e09ec9b6dd2735bb7104136bc748ffc"
+   },
+   {
+    "path": "K7D_FAILURE_TYPE_ANALYSIS.csv",
+    "exists": true,
+    "bytes": 21707,
+    "sha256": "5d6d4a0c07a208daa33863296be84e5bb32e1c8b593bf5a7d8a3e698abb7164f"
+   },
+   {
+    "path": "K7D_DATA_INTEGRITY_AUDIT.md",
+    "exists": true,
+    "bytes": 5296,
+    "sha256": "a31b69823eb872d738b4492c636794adec85b2b7ed87cf1b63e5fdd0e787008a"
+   }
+  ],
+  "scripts": [
+   {
+    "path": "scripts/fa_common.py",
+    "exists": true,
+    "bytes": 12881,
+    "sha256": "f308aea078537c8843530028b1e881c4e01fcad57dfecb47f1b2d171a1237e88"
+   },
+   {
+    "path": "scripts/fa_analysis.py",
+    "exists": true,
+    "bytes": 45569,
+    "sha256": "ea724cf742d2457cffb21d50161b04fd91bf9f1ed74468803bbbcd1ecb20b997"
+   },
+   {
+    "path": "scripts/fa_plots.py",
+    "exists": true,
+    "bytes": 17601,
+    "sha256": "b162272bb536ea5c9f8c830bb8514babc7d8e5f7988f44b83d0a3872ce763316"
+   },
+   {
+    "path": "scripts/fa_report.py",
+    "exists": true,
+    "bytes": 44274,
+    "sha256": "8f807ab1a550d0bcc050acc5af235298d381b84b59f8e42f4dff47de6727ed21"
+   },
+   {
+    "path": "scripts/fa_publish.py",
+    "exists": true,
+    "bytes": 5409,
+    "sha256": "de0058089ebe20315e36a9f8c8bc59c24a946a92e461819f279a2afa172d8e24"
+   }
+  ],
+  "plots": [
+   {
+    "path": "plots/K7D_FAILURE_FIG1_TRAIN_SUCCESS_FAILURE_M100.png",
+    "exists": true,
+    "bytes": 2198191,
+    "sha256": "d5a8e3275a4d6442f94ae836a9e77328015634ea349f60d7d075236f64895c19",
+    "dpi": 300.0
+   },
+   {
+    "path": "plots/K7D_FAILURE_FIG1_TRAIN_SUCCESS_FAILURE_M100.pdf",
+    "exists": true,
+    "bytes": 848096,
+    "sha256": "90e54db280a1c2e35ef69308d2c40db26c64b0e03e986f56f48a386de9981d67"
+   },
+   {
+    "path": "plots/K7D_FAILURE_FIG2_LATENCY_DECOMPOSITION.png",
+    "exists": true,
+    "bytes": 362918,
+    "sha256": "6f6fee7358112f0d8eead4bfcc661747abba3ff0155055a50a98a9af9ad36c63",
+    "dpi": 300.0
+   },
+   {
+    "path": "plots/K7D_FAILURE_FIG2_LATENCY_DECOMPOSITION.pdf",
+    "exists": true,
+    "bytes": 32619,
+    "sha256": "5265d977655f7e9d86ef50e206ba933095cfc095bbccf27de3ca066c0b8fffc9"
+   },
+   {
+    "path": "plots/K7D_FAILURE_FIG3_VAL_SEEN_SUCCESS_FAILURE.png",
+    "exists": true,
+    "bytes": 826705,
+    "sha256": "5c4c304dde8a34ab052f86e41f0ddb6c18668f05657bf6fcf1c1f5ce19d34aff",
+    "dpi": 300.0
+   },
+   {
+    "path": "plots/K7D_FAILURE_FIG3_VAL_SEEN_SUCCESS_FAILURE.pdf",
+    "exists": true,
+    "bytes": 68132,
+    "sha256": "7e0322e3cf782f40bd308f209bb0401b0f7382fdd070e8dc4b20b7c10e3d8401"
+   },
+   {
+    "path": "plots/K7D_FAILURE_FIG4_VAL_UNSEEN_SUCCESS_FAILURE.png",
+    "exists": true,
+    "bytes": 831973,
+    "sha256": "5dd86f58e2776ffecbba952900b27ac6e3dc9919941e151059c82db03875d21d",
+    "dpi": 300.0
+   },
+   {
+    "path": "plots/K7D_FAILURE_FIG4_VAL_UNSEEN_SUCCESS_FAILURE.pdf",
+    "exists": true,
+    "bytes": 68505,
+    "sha256": "0eb5129e67148c85adbd46f754f73aa9edb2b674220cb01dded67a7bc9da0c9f"
+   },
+   {
+    "path": "plots/K7D_FAILURE_FIG5_PAIRED_SUCCESS_LATENCY.png",
+    "exists": true,
+    "bytes": 814744,
+    "sha256": "b909e8849dbdf9a52e4dbd00b79e559042347aca2d7b0d3bbe9d1f6fc5f14f1d",
+    "dpi": 300.0
+   },
+   {
+    "path": "plots/K7D_FAILURE_FIG5_PAIRED_SUCCESS_LATENCY.pdf",
+    "exists": true,
+    "bytes": 55921,
+    "sha256": "6b1cb6cd609b001f4ce405e5a051a2f4ced4cd855e238a26d8752145f5fce967"
+   },
+   {
+    "path": "plots/K7D_FAILURE_FIG6_FAILURE_TYPE_TERMINATION.png",
+    "exists": true,
+    "bytes": 616304,
+    "sha256": "965ee1bf7d77402f1f205c0e3046dd0509798255c283ab0c70422127aa009a60",
+    "dpi": 300.0
+   },
+   {
+    "path": "plots/K7D_FAILURE_FIG6_FAILURE_TYPE_TERMINATION.pdf",
+    "exists": true,
+    "bytes": 35725,
+    "sha256": "99edcfb0ba1276f6dce87d17e941a77b1826934dedcd2803d8a976d79501a80e"
+   }
+  ],
+  "plot_source_data": [
+   {
+    "path": "data/K7D_TRAIN_M100_SAMPLE_COUNTS.csv",
+    "exists": true,
+    "bytes": 607552,
+    "sha256": "48121038187d009c6c022a6ce6975e59cae6f0021290d147cd1f7427f1ae9035"
+   },
+   {
+    "path": "data/fig1_m100_source_data.csv",
+    "exists": true,
+    "bytes": 3166970,
+    "sha256": "d481668ac93117e6babd25612e85c9870fb7a96d08ed2389c4640e2c8db49fae"
+   },
+   {
+    "path": "data/fig2_source_data.csv",
+    "exists": true,
+    "bytes": 3271,
+    "sha256": "349d7c35de2bc251af22114a3c4d5c335ce3d14366d8908270a5b169b857bc32"
+   },
+   {
+    "path": "data/fig3_val_seen_source_data.csv",
+    "exists": true,
+    "bytes": 4341,
+    "sha256": "e625ee44a1b1d85dc862686f6db11d703a606fb20c75d1825168ad7e9e0d56ba"
+   },
+   {
+    "path": "data/fig4_val_unseen_source_data.csv",
+    "exists": true,
+    "bytes": 4358,
+    "sha256": "5790088da229f2d1292a77c714759c8b09b80f589cefa999a2582afbbefa1442"
+   },
+   {
+    "path": "data/fig5_source_data.csv",
+    "exists": true,
+    "bytes": 6990,
+    "sha256": "0f7819eed531754f4491f7ab0ff6bf1bdabc45208477140dae6918823dcbc68e"
+   },
+   {
+    "path": "data/fig6_failure_task_rows.csv",
+    "exists": true,
+    "bytes": 3072709,
+    "sha256": "7cfb3df2f657f34efcfd116aa9882052174a0afbdcce9384196852ce4bbb0180"
+   },
+   {
+    "path": "data/fig6_failure_type_aggregated.csv",
+    "exists": true,
+    "bytes": 21707,
+    "sha256": "5d6d4a0c07a208daa33863296be84e5bb32e1c8b593bf5a7d8a3e698abb7164f"
+   },
+   {
+    "path": "data/integrity_audit.json",
+    "exists": true,
+    "bytes": 25249,
+    "sha256": "7afd869db39f7db93cbdf2b342fec2177a10aa9002b9c7cfe305f1121a3ec9ac"
+   }
+  ]
+ },
+ "key_results": {
+  "train_windows": "see K7D_TRAIN_SUCCESS_FAILURE_STATISTICS.csv",
+  "decomposition_csv": "K7D_LATENCY_DECOMPOSITION.csv",
+  "val_tables": [
+   "K7D_VAL_SEEN_SUCCESS_FAILURE.csv",
+   "K7D_VAL_UNSEEN_SUCCESS_FAILURE.csv"
+  ],
+  "paired": "K7D_PAIRED_TASK_COMPARISON.csv",
+  "failure_types": "K7D_FAILURE_TYPE_ANALYSIS.csv"
+ },
+ "git": {
+  "head_local": "9f71cb41b0f9d2ad69e8bf6ec5f7a35ec94b6598",
+  "remote_verified": false,
+  "note": "Manifest generated before final commit/push; remote verification recorded after push."
+ }
+}
