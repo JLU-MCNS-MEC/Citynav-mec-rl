@@ -41,11 +41,27 @@ def pid_alive(pid):
         return False
 
 
+def _pipeline_pids():
+    out = []
+    try:
+        ps = subprocess.run(["ps", "-eo", "pid,args"], capture_output=True, text=True, timeout=15).stdout
+        for ln in ps.splitlines():
+            if "fa_pipeline.py" in ln and "python" in ln:
+                try:
+                    out.append(int(ln.strip().split()[0]))
+                except Exception:
+                    pass
+    except Exception:
+        pass
+    return out
+
+
 def main():
-    st = {"restarts": 0, "last_restart": 0.0, "events": []}
+    st = {"restarts": 0, "last_restart": time.time(), "events": []}
     if WSTATE.exists():
         try:
-            st = json.loads(WSTATE.read_text())
+            old = json.loads(WSTATE.read_text())
+            st.update({k: old[k] for k in ("restarts", "events") if k in old})
         except Exception:
             pass
     while True:
@@ -60,17 +76,19 @@ def main():
                 issues.append(f"monitor heartbeat age {age/60:.1f} min > 45 min")
         except Exception as e:
             issues.append(f"monitor state unavailable: {e}")
-        try:
-            pid = int(PIDF.read_text().strip())
-            alive = pid_alive(pid)
-        except Exception:
-            pid, alive = None, False
-        if not alive:
-            issues.append(f"pipeline pid not alive ({pid}) before final")
-            if time.time() - float(st.get("last_restart", 0)) > 60 and st.get("restarts", 0) < 3:
+        pids = _pipeline_pids()
+        if pids:
+            try:
+                PIDF.write_text(str(pids[0]) + "\n")
+            except Exception:
+                pass
+        else:
+            issues.append("pipeline process not running before final")
+            if time.time() - float(st.get("last_restart", 0)) > 120 and st.get("restarts", 0) < 3:
                 logp = open(LOGD / "pipeline.log", "a")
                 p = subprocess.Popen([PY, "-I", str(PIPE)], stdout=logp, stderr=logp,
-                                     start_new_session=True)
+                                     start_new_session=True,
+                                     env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
                 st["restarts"] = st.get("restarts", 0) + 1
                 st["last_restart"] = time.time()
                 PIDF.write_text(str(p.pid) + "\n")
