@@ -1,0 +1,442 @@
+{
+ "experiment": "Stage 17D-P9-K8-B",
+ "name": "K8-B Success-Gated Latency Reward Optimization",
+ "scope": "three_algorithm_training_only_plus_four_figures_and_analysis",
+ "scope_notes": [
+  "DQN/SAC/TD3 each 5000 episodes from random init",
+  "no Dev-300/Val-Seen/Val-Unseen/DDPG/PPO/other ablations"
+ ],
+ "generated_at": "2026-12-17 21:50:25",
+ "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
+ "branch": "exp/citynav-mec-fixed50m-topdown",
+ "git_content_commit": null,
+ "remote_verified": false,
+ "remote_commit": null,
+ "all_tasks_complete": true,
+ "checks": {
+  "three_algorithms_5000_from_random_init": true,
+  "reward_terminal_comp_replay_audit_pass": true,
+  "decomposition_identities_exact": true,
+  "figures_png_300dpi_and_pdf": true,
+  "required_deliverables_exist": true,
+  "dev300_val_ddpg_ppo_not_run_by_scope": true
+ },
+ "training_checks": {
+  "dqn": {
+   "done": true,
+   "n": 5000,
+   "n_5000": true,
+   "contiguous": true,
+   "max_abs_reward_identity_diff": 6.661338147750939e-16,
+   "buffer_mismatch_rows": 0,
+   "failure_reward_nonzero_rows": 0,
+   "terminal_events_bad_rows": 0,
+   "last_sha256": "17ac1b56d67306bcc9d1987aed333b7821958d8dee3b8e7cfdd7061b26f1089b",
+   "stage_5000_sha256": "17ac1b56d67306bcc9d1987aed333b7821958d8dee3b8e7cfdd7061b26f1089b"
+  },
+  "sac": {
+   "done": true,
+   "n": 5000,
+   "n_5000": true,
+   "contiguous": true,
+   "max_abs_reward_identity_diff": 7.771561172376096e-16,
+   "buffer_mismatch_rows": 0,
+   "failure_reward_nonzero_rows": 0,
+   "terminal_events_bad_rows": 0,
+   "last_sha256": "e7e918606d4e635f5b035bf0cac5f7b94dab1b788c2e0f367f5f048df1e65a86",
+   "stage_5000_sha256": "e7e918606d4e635f5b035bf0cac5f7b94dab1b788c2e0f367f5f048df1e65a86"
+  },
+  "td3": {
+   "done": true,
+   "n": 5000,
+   "n_5000": true,
+   "contiguous": true,
+   "max_abs_reward_identity_diff": 4.440892098500626e-16,
+   "buffer_mismatch_rows": 0,
+   "failure_reward_nonzero_rows": 0,
+   "terminal_events_bad_rows": 0,
+   "last_sha256": "a2f5303a64d1fe6a6a5159f71731058e364f60ed950a15108c99eb472a0f7c2a",
+   "stage_5000_sha256": "a2f5303a64d1fe6a6a5159f71731058e364f60ed950a15108c99eb472a0f7c2a"
+  }
+ },
+ "plot_checks": {
+  "K8B_FIG1_CORE_TRAINING_RESULTS": {
+   "png_exists": true,
+   "pdf_exists": true,
+   "dpi": [
+    299.9994,
+    299.9994
+   ],
+   "dpi_ok": true
+  },
+  "K8B_FIG2_FOUR_STAGE_REWARD_COMPARISON": {
+   "png_exists": true,
+   "pdf_exists": true,
+   "dpi": [
+    299.9994,
+    299.9994
+   ],
+   "dpi_ok": true
+  },
+  "K8B_FIG3_FAST_FAILURE_DIAGNOSTICS": {
+   "png_exists": true,
+   "pdf_exists": true,
+   "dpi": [
+    299.9994,
+    299.9994
+   ],
+   "dpi_ok": true
+  },
+  "K8B_FIG3B_FAST_FAILURE_CONTROLS_K7D_K8A": {
+   "png_exists": true,
+   "pdf_exists": true,
+   "dpi": [
+    299.9994,
+    299.9994
+   ],
+   "dpi_ok": true
+  },
+  "K8B_FIG4_FAST_FAILURE_CONTRIBUTION_ANALYSIS": {
+   "png_exists": true,
+   "pdf_exists": true,
+   "dpi": [
+    299.9994,
+    299.9994
+   ],
+   "dpi_ok": true
+  }
+ },
+ "deliverables": {
+  "K8B_EXPERIMENT_PLAN.md": {
+   "exists": true,
+   "path": "reports/K8B_EXPERIMENT_PLAN.md",
+   "sha256": "27bf33c35ae4fbdf7b1553014f26730171b6221e44820aa163b54752a80b37d4",
+   "bytes": 2943
+  },
+  "K8B_REWARD_SPEC.md": {
+   "exists": true,
+   "path": "reports/K8B_REWARD_SPEC.md",
+   "sha256": "b3928a6623451c7f63e220e9fb9116da6bffed954ca98072020d799a257e54ff",
+   "bytes": 2621
+  },
+  "K8B_REWARD_CORRECTNESS_AUDIT.md": {
+   "exists": true,
+   "path": "reports/K8B_REWARD_CORRECTNESS_AUDIT.md",
+   "sha256": "2b26eeb0b701a743cd53504c3c252f68b0ffa76ff3d0ba6cce4a22bb422c5fb3",
+   "bytes": 2165
+  },
+  "K8B_UNIT_TEST_REPORT.md": {
+   "exists": true,
+   "path": "reports/K8B_UNIT_TEST_REPORT.md",
+   "sha256": "b52ffd8407e06ec8a52b97d72b48a16aa095e214ad643fa47f1afc6ce7d6a7fc",
+   "bytes": 2017
+  },
+  "K8B_EFFECTIVE_CONFIG_MATRIX.md": {
+   "exists": true,
+   "path": "reports/K8B_EFFECTIVE_CONFIG_MATRIX.md",
+   "sha256": "a795edea816237e9f66fee698c182a5a3c1f58a1dd6a7d208ba89c35dbcb9b60",
+   "bytes": 1933
+  },
+  "K8B_TRAINING_PROGRESS_REPORT.md": {
+   "exists": true,
+   "path": "reports/K8B_TRAINING_PROGRESS_REPORT.md",
+   "sha256": "deb7e96e2dc80014e04befc46518f819d0e9ba8c2e539f846665b707ad7fbdfc",
+   "bytes": 6619
+  },
+  "K8B_TRAINING_STATISTICS.csv": {
+   "exists": true,
+   "path": "reports/K8B_TRAINING_STATISTICS.csv",
+   "sha256": "418b9a17e72b9c5a028d35b86107fe2a1401868299fc595f26b50df72756eb30",
+   "bytes": 17228
+  },
+  "K8B_FAST_FAILURE_ANALYSIS_REPORT.md": {
+   "exists": true,
+   "path": "reports/K8B_FAST_FAILURE_ANALYSIS_REPORT.md",
+   "sha256": "9e702b7c5233464040b6f4f363138b173069cc4b83849a0d8178de0221b6533d",
+   "bytes": 5633
+  },
+  "K8B_FAILURE_TYPE_ANALYSIS.csv": {
+   "exists": true,
+   "path": "reports/K8B_FAILURE_TYPE_ANALYSIS.csv",
+   "sha256": "7ac39e32cb836f45f749d57e0b86d04464d9823f35e1e95941f41ecca93925f0",
+   "bytes": 23354
+  },
+  "K8B_LATENCY_DECOMPOSITION.csv": {
+   "exists": true,
+   "path": "reports/K8B_LATENCY_DECOMPOSITION.csv",
+   "sha256": "b22f993df5cb572f9590142f58200615841be0778d16a73a2b968591340d64d3",
+   "bytes": 6700
+  },
+  "K8B_K6B_K7D_K8A_COMPARISON_REPORT.md": {
+   "exists": true,
+   "path": "reports/K8B_K6B_K7D_K8A_COMPARISON_REPORT.md",
+   "sha256": "28ed16e9dec32375d6ea67f386888c8101c4aff207704ce0d17d196139379a91",
+   "bytes": 5558
+  },
+  "K8B_GPU_RESOURCE_REPORT.md": {
+   "exists": true,
+   "path": "reports/K8B_GPU_RESOURCE_REPORT.md",
+   "sha256": "a60b59aed4554125470a182abe8b531c041f39d44f0f3b80f7f2b1b792cce9c1",
+   "bytes": 1771
+  },
+  "K8B_FINAL_REPORT.md": {
+   "exists": true,
+   "path": "reports/K8B_FINAL_REPORT.md",
+   "sha256": "68edb67def1ba94089f7c0d033637262e1da6926dd77c0da6ac10e4ac8ef91d8",
+   "bytes": 13056
+  },
+  "K8B_COMPLETION_MANIFEST.json": {
+   "exists": true,
+   "path": "reports/K8B_COMPLETION_MANIFEST.json",
+   "note": "self-contract; SHA in next commit/external"
+  },
+  "K8B_MILESTONE_500.md": {
+   "exists": true,
+   "path": "reports/K8B_MILESTONE_500.md",
+   "sha256": "767d5d3d0517f774cb968c91ca949c75446d7b7cae7282823c8495f4ed4b9690",
+   "bytes": 2049
+  },
+  "K8B_MILESTONE_1500.md": {
+   "exists": true,
+   "path": "reports/K8B_MILESTONE_1500.md",
+   "sha256": "cc5992292ce7e5993062248bd94600b7928d0a42bbe4d48f88908a9ba6ec2afb",
+   "bytes": 2270
+  },
+  "K8B_MILESTONE_2500.md": {
+   "exists": true,
+   "path": "reports/K8B_MILESTONE_2500.md",
+   "sha256": "0b31c90b3fd8d24b641184751119466c241c9f951d0f945e3e4181ffab2a796e",
+   "bytes": 2052
+  },
+  "K8B_MILESTONE_3500.md": {
+   "exists": false,
+   "path": "reports/K8B_MILESTONE_3500.md"
+  },
+  "K8B_MILESTONE_4500.md": {
+   "exists": false,
+   "path": "reports/K8B_MILESTONE_4500.md"
+  },
+  "figures": {
+   "K8B_FIG1_CORE_TRAINING_RESULTS": {
+    "png": {
+     "exists": true,
+     "path": "figures/K8B_FIG1_CORE_TRAINING_RESULTS.png",
+     "sha256": "c760262ff7db1181f472f2d8d7ad003f64900d6fef7fddeea41cf385634c7769",
+     "bytes": 1223398
+    },
+    "pdf": {
+     "exists": true,
+     "path": "figures/K8B_FIG1_CORE_TRAINING_RESULTS.pdf",
+     "sha256": "aba3145de037034eb2953b763e4950196211f40608c5c41a6b63555b551fcc18",
+     "bytes": 453100
+    }
+   },
+   "K8B_FIG2_FOUR_STAGE_REWARD_COMPARISON": {
+    "png": {
+     "exists": true,
+     "path": "figures/K8B_FIG2_FOUR_STAGE_REWARD_COMPARISON.png",
+     "sha256": "47b33da12cce0ec995e7b2bd124fad3d89f847fcea1c72eef39ca9a57f4cc08a",
+     "bytes": 1798463
+    },
+    "pdf": {
+     "exists": true,
+     "path": "figures/K8B_FIG2_FOUR_STAGE_REWARD_COMPARISON.pdf",
+     "sha256": "f1c66a352a24b18cb5ad0bed76393339237ffc38a65971a5849814ade4bbba56",
+     "bytes": 790043
+    }
+   },
+   "K8B_FIG3_FAST_FAILURE_DIAGNOSTICS": {
+    "png": {
+     "exists": true,
+     "path": "figures/K8B_FIG3_FAST_FAILURE_DIAGNOSTICS.png",
+     "sha256": "0593c7de9e472d624690cea2514d03e540cabe140e874c6776352a5d6df16918",
+     "bytes": 1290271
+    },
+    "pdf": {
+     "exists": true,
+     "path": "figures/K8B_FIG3_FAST_FAILURE_DIAGNOSTICS.pdf",
+     "sha256": "19e3e4d39420583ee534005423a6d2e472cec8e363b504e5ef40e3a5fa750696",
+     "bytes": 514877
+    }
+   },
+   "K8B_FIG3B_FAST_FAILURE_CONTROLS_K7D_K8A": {
+    "png": {
+     "exists": true,
+     "path": "figures/K8B_FIG3B_FAST_FAILURE_CONTROLS_K7D_K8A.png",
+     "sha256": "bfde4d147fdd4181453c840ff1adb60cde7b13891657c4cfb0fda56c86b5f867",
+     "bytes": 1297375
+    },
+    "pdf": {
+     "exists": true,
+     "path": "figures/K8B_FIG3B_FAST_FAILURE_CONTROLS_K7D_K8A.pdf",
+     "sha256": "5e2ffebfed07fb774869a020698349fb2eec87976fdf48849c1a2238e97df45f",
+     "bytes": 715200
+    }
+   },
+   "K8B_FIG4_FAST_FAILURE_CONTRIBUTION_ANALYSIS": {
+    "png": {
+     "exists": true,
+     "path": "figures/K8B_FIG4_FAST_FAILURE_CONTRIBUTION_ANALYSIS.png",
+     "sha256": "7338d367755e9f8c66e0aca8b67a8e6d167e85617b10f403bab70393732c8634",
+     "bytes": 928910
+    },
+    "pdf": {
+     "exists": true,
+     "path": "figures/K8B_FIG4_FAST_FAILURE_CONTRIBUTION_ANALYSIS.pdf",
+     "sha256": "2a2e0a096a6c2a350356ae8aa8e558d1e8fa35af5f6bcae73494950c8da0a688",
+     "bytes": 35552
+    }
+   }
+  },
+  "scripts": [
+   {
+    "exists": true,
+    "path": "scripts/k8b_analysis.py",
+    "sha256": "a2375912a9c496beaac75e07433564e95b462af4f58ad143ea420756ac88dd24",
+    "bytes": 47791
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8b_common.py",
+    "sha256": "58e01369de94243237f4cd69348f875026d9dcea13340bf5df029b9be7544f0a",
+    "bytes": 22756
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8b_docs.py",
+    "sha256": "5209aec33233692767d551c2b19c982bbf3737963ed665529d4d3ef011ee4641",
+    "bytes": 15385
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8b_final_report.py",
+    "sha256": "ed05f099a7522072fa3716f5dcaaf8c48c5759045c205eb06017f35908766f8d",
+    "bytes": 32563
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8b_gpu_sampler.py",
+    "sha256": "19e5d3ab8d01e4698fd665a34658fc670e49a05e73e1ccdca722fe2faf88ddb2",
+    "bytes": 1626
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8b_monitor.py",
+    "sha256": "a7b2d93ad4afde92778afc170f887ca97e1702bbc99a2ca6168a1f2fe85445d1",
+    "bytes": 7783
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8b_plots.py",
+    "sha256": "3b634a8eb30ef537f1c67007e5b81e177a2db56afc70dde74e21349eae17fe44",
+    "bytes": 13531
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8b_publish.py",
+    "sha256": "d46a4b2dc771d3a6c348c1d2f944cecc50489bd8591d7dc2a8deec5bb01ff72f",
+    "bytes": 4856
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8b_queue.py",
+    "sha256": "0408091220531b4c9f4452759124f85004db2c0a2adac482090dae74f7b6d180",
+    "bytes": 7031
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8b_stage_daemon.py",
+    "sha256": "994dbadde255cd53dc8137edcdb4ad377662adb45322a52cc34ca0596af23113",
+    "bytes": 9818
+   },
+   {
+    "exists": true,
+    "path": "scripts/k8b_watchdog.py",
+    "sha256": "7a82be9fa970c72c4a4d1546561913dfa7932599431d28276d98801ba56e0772",
+    "bytes": 4330
+   },
+   {
+    "exists": true,
+    "path": "scripts/train_p9k8b.py",
+    "sha256": "6d3f86af9597887cd92dd7ba3921b962cb74e0e5ce76a2483768fbaf258ccde8",
+    "bytes": 24244
+   }
+  ],
+  "tests": [
+   {
+    "exists": true,
+    "path": "tests/test_k8b_reward_replay.py",
+    "sha256": "9d35b8b8e195a8919742d831e0769a04d8e7981b935d41ca132ffbd35e1dda7e",
+    "bytes": 14408
+   }
+  ],
+  "data": [
+   {
+    "exists": true,
+    "path": "data/K8B_FIG1_SOURCE_DATA.csv",
+    "sha256": "5301960e1ad2d8afc3bc346b241d2fe83983d924f29047a88a420bb0bb54b77a",
+    "bytes": 3777569
+   },
+   {
+    "exists": true,
+    "path": "data/K8B_FIG2_SOURCE_DATA.csv",
+    "sha256": "10d42e5cf8616f750a19545ac721efa4c7ea5507e0f506be551b9bb37f01aaf6",
+    "bytes": 6915437
+   },
+   {
+    "exists": true,
+    "path": "data/K8B_FIG3_SOURCE_DATA.csv",
+    "sha256": "ef4977a7ea07b3bb39e0e9100f7d47f7cc16fae0ecacd6a78c29f54d2138c3e6",
+    "bytes": 6384142
+   },
+   {
+    "exists": true,
+    "path": "data/K8B_FIG4_SOURCE_DATA.csv",
+    "sha256": "f9dda8e7f1853971ecde9dea02accf262a72bb273dd01a781a29f0ea2571359e",
+    "bytes": 2339
+   },
+   {
+    "exists": true,
+    "path": "data/K8B_K6B_K7D_K8A_COMPARISON.csv",
+    "sha256": "1a98b40054d3185a786b72cea9033b850c778d186e44be537ed46dc59721e674",
+    "bytes": 63458
+   },
+   {
+    "exists": true,
+    "path": "data/K8B_M100_SOURCE_DATA.csv",
+    "sha256": "ba0701b710ae033969a252d5fc3c4c6cde95434060531d367e630bb73ba2abc8",
+    "bytes": 16182832
+   },
+   {
+    "exists": true,
+    "path": "data/K8B_TRAINING_PAIRED_DIAGNOSTICS.csv",
+    "sha256": "836b5afaf19d0473d6f20f03fc71611f4ddf035a2bad4e3b0ee6079010d8ade5",
+    "bytes": 37839
+   },
+   {
+    "exists": true,
+    "path": "data/analysis_summary.json",
+    "sha256": "6bc503306425825cab94cf7894bb60a94f1a5d8faacde6d7cb83acac4677e589",
+    "bytes": 3092
+   }
+  ]
+ },
+ "large_checkpoints_on_server": {
+  "dqn": {
+   "dir": "/data/citynav_mec/runs/p9_k/k8b/D_dqn",
+   "last": "/data/citynav_mec/runs/p9_k/k8b/D_dqn/last.pt",
+   "stage_5000": "/data/citynav_mec/runs/p9_k/k8b/D_dqn/stage_5000.pt"
+  },
+  "sac": {
+   "dir": "/data/citynav_mec/runs/p9_k/k8b/D_sac",
+   "last": "/data/citynav_mec/runs/p9_k/k8b/D_sac/last.pt",
+   "stage_5000": "/data/citynav_mec/runs/p9_k/k8b/D_sac/stage_5000.pt"
+  },
+  "td3": {
+   "dir": "/data/citynav_mec/runs/p9_k/k8b/D_td3",
+   "last": "/data/citynav_mec/runs/p9_k/k8b/D_td3/last.pt",
+   "stage_5000": "/data/citynav_mec/runs/p9_k/k8b/D_td3/stage_5000.pt"
+  }
+ },
+ "paired_training_diagnostics_note": "Exploratory training-time matching by episode/task order; not frozen-policy closed-loop evaluation."
+}
