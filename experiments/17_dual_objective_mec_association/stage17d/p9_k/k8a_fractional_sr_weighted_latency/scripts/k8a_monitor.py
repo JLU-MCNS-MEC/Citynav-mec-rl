@@ -191,9 +191,9 @@ def main():
                 ps = subprocess.run(["ps", "-eo", "pid,etimes,pcpu,rss,args"],
                                     capture_output=True, text=True, timeout=15).stdout
                 ours = [ln.strip() for ln in ps.splitlines()
-                        if ("train_p9k8a.py" in ln or "k8a_eval.py" in ln
-                            or "k8a_queue.py" in ln or "k8a_monitor.py" in ln
-                            or "k8a_watchdog.py" in ln) and "python" in ln]
+                        if ("train_p9k8a.py" in ln or "k8a_monitor.py" in ln
+                            or "k8a_train5_watchdog.py" in ln or "k8a_train5_daemon.py" in ln
+                            or "k8a_gpu_sampler.py" in ln) and "python" in ln]
                 lines.append("五、正在运行的 K8-A 进程：")
                 for ln in ours[:12]:
                     lines.append("- " + " ".join(ln.split()[:5]))
@@ -216,9 +216,11 @@ def main():
                     anomalies.append(f"{a}: training BLOCKED")
                 if not (RUNROOT / f"D_{a}/DONE").exists() and not rows:
                     anomalies.append(f"{a}: no history yet")
-            jobs = {}
-            if bad_jobs:
-                anomalies.append("blocked eval jobs: " + ",".join(bad_jobs))
+            # per-algo anomaly rows read for clarity
+            for a in ALGOS:
+                rows = read_hist(a)
+                if not (RUNROOT / f"D_{a}/DONE").exists() and not rows:
+                    anomalies.append(f"{a}: no history yet")
             lines.append("六、异常：" + ("；".join(anomalies) if anomalies else "无"))
             pstat = load_json(LOGD / "git_push_status.json", {}) or {}
             lines.append(f"GitHub：本地/最近成功提交 {pstat.get('last_success_commit','无')}（{pstat.get('last_success_time','—')}）；last_success={pstat.get('last_success')}。")
