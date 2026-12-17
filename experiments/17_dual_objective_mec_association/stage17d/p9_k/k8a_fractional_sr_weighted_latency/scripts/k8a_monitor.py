@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 LOGD = Path("/data/citynav_mec/logs/p9_k8a")
-ALGOS = ["dqn", "sac", "td3"]
+ALGOS = ["dqn", "sac", "td3", "ddpg", "ppo"]
 RUNROOT = Path("/data/citynav_mec/runs/p9_k/k8a")
 EVALROOT = Path("/data/citynav_mec/runs/p9_k/k8a_eval")
 QUEUE_STATE = LOGD / "queue_state.json"
@@ -120,7 +120,7 @@ def main():
             st = load_json(QUEUE_STATE, {}) or {}
             lines = [f"【K8-A 自动进展汇报｜{nowstr()}】", ""]
             lines.append("当前阶段：" + ("全部完成并已远程验证（FINAL_K8A_PUBLISHED）。" if FINAL.exists()
-                                      else "训练/评测自动流水线运行中。"))
+                                      else "五算法训练中（按用户指示取消 Dev-300/正式 Val 评测，仅训练 + 三张 M100 汇总图）。"))
             # training status
             lines.append("一、训练进度与 M100（最近100局）")
             lines.append("| 算法 | 状态 | Episode/5000 | 当前η | 阶段 | M100实际奖励 | M100 K7-D参考 | M100 K8-A参考 | M100 SR | M100 累积E2E ms | M100 SR加权E2E ms | 当前阶段成功单步ms | 当前阶段失败步数 | ETA |")
@@ -137,7 +137,9 @@ def main():
                 b = block_stats(rows)
                 rate = None
                 eta_sec = "—"
-                status = t.get("status", "unknown")
+                status = t.get("status", "running" if (rows and not (RUNROOT / f"D_{a}/DONE").exists()) else ("done" if (RUNROOT / f"D_{a}/DONE").exists() else "unknown"))
+                if (RUNROOT / f"D_{a}/DONE").exists():
+                    status = "done"
                 if status == "done":
                     eta_sec = "已完成"
                 elif rows:
@@ -164,13 +166,7 @@ def main():
             # eval summary
             lines.append("")
             lines.append("二、评测/选择进度")
-            jobs = (st.get("eval_jobs") or {})
-            dev = [j for j in jobs.values() if j.get("phase") == "dev300"]
-            formal = [j for j in jobs.values() if j.get("phase") == "formal"]
-            lines.append(f"- Dev-300 jobs：总{len(dev)}，done {sum(1 for j in dev if j.get('status')=='done')}，running {sum(1 for j in dev if j.get('status')=='running')}，pending/waiting {sum(1 for j in dev if j.get('status') in ('pending','waiting_gpu'))}，blocked {sum(1 for j in dev if j.get('status')=='blocked')}。")
-            lines.append(f"- Formal Val jobs：总{len(formal)}，done {sum(1 for j in formal if j.get('status')=='done')}，running {sum(1 for j in formal if j.get('status')=='running')}，pending/waiting {sum(1 for j in formal if j.get('status') in ('pending','waiting_gpu'))}，blocked {sum(1 for j in formal if j.get('status')=='blocked')}。")
-            sel = st.get("selection") or {}
-            lines.append("- 选点：" + "；".join(f"{a}: {sel.get(a,{}).get('status')} ep={sel.get(a,{}).get('selected_episode')}" for a in ALGOS))
+            lines.append("- 按用户 2026-12-17 指示：取消 Dev-300 checkpoint 测试与正式 Val-Seen/Val-Unseen 闭环评测；仅进行五算法 5000 Episodes 训练与三张 M100 汇总图。")
             # eta updates current
             lines.append("")
             lines.append("三、η 更新记录（最近）")
@@ -218,7 +214,9 @@ def main():
                 t = (st.get("train") or {}).get(a, {})
                 if t.get("status") == "blocked":
                     anomalies.append(f"{a}: training BLOCKED")
-            bad_jobs = [j["id"] for j in jobs.values() if j.get("status") == "blocked"]
+                if not (RUNROOT / f"D_{a}/DONE").exists() and not rows:
+                    anomalies.append(f"{a}: no history yet")
+            jobs = {}
             if bad_jobs:
                 anomalies.append("blocked eval jobs: " + ",".join(bad_jobs))
             lines.append("六、异常：" + ("；".join(anomalies) if anomalies else "无"))

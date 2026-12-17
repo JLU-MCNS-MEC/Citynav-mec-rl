@@ -398,6 +398,102 @@ class K8AReplay:
         self.rng.bit_generator.state = rp["rng"]
 
 
+class K8APpoBuffer:
+    """On-policy PPO rollout buffer with K8-A raw reward components.
+
+    Stores raw delay_ms, terminal-success flag, eta_collected, r_collected,
+    logp/value/state/mask/action/next-state (same accounting as K8AReplay).
+    The `rows` property returns tuple rows in the format expected by
+    updates_p9.ppo_update_p9: (s, m, a, r, terminal, trunc, logp, value, s2, m2)
+    with reward recomputed under the current eta:
+        r = -delay_ms/D_upper + eta_current * succ_term / D_upper.
+    Terminal success bonus is therefore applied exactly once on the success
+    terminal transition; nonterminal rows always have succ_term = 0.
+    """
+
+    def __init__(self, d_upper=D_UPPER_MS):
+        self.d_upper = float(d_upper)
+        self.eta_current = float(ETA_INIT_MS)
+        self.rows_raw = []
+
+    def __len__(self):
+        return len(self.rows_raw)
+
+    def clear(self):
+        self.rows_raw = []
+
+    def set_eta(self, eta):
+        e = float(eta)
+        if not math.isfinite(e) or e <= 0.0:
+            raise ValueError(f"invalid eta for PPO buffer: {eta}")
+        self.eta_current = e
+
+    def add(self, s, m, a, delay_ms, succ_term, done, logp, val, s2, m2,
+            eta_collected, r_collected):
+        if logp is None or val is None:
+            raise ValueError("K8APpoBuffer requires logp and value for PPO rows")
+        st = 1.0 if succ_term else 0.0
+        if (not bool(done)) and st != 0.0:
+            raise ValueError("nonterminal PPO transition cannot have succ_term")
+        if st not in (0.0, 1.0):
+            raise ValueError("succ_term must be 0/1")
+        dm = float(delay_ms); ec = float(eta_collected); rc = float(r_collected)
+        if not math.isfinite(dm) or dm < 0.0:
+            raise ValueError("bad delay_ms")
+        if not math.isfinite(ec) or ec <= 0.0 or not math.isfinite(rc):
+            raise ValueError("bad eta_collected/r_collected")
+        self.rows_raw.append({
+            "s": np.asarray(s, np.float32).copy(),
+            "m": np.asarray(m, np.float32).copy(),
+            "a": int(a),
+            "delay_ms": dm, "succ_term": st, "done": bool(done),
+            "logp": float(logp), "val": float(val),
+            "s2": np.asarray(s2, np.float32).copy(),
+            "m2": np.asarray(m2, np.float32).copy(),
+            "eta_collected": ec, "r_collected": rc,
+        })
+
+    @property
+    def rows(self):
+        e = float(self.eta_current); U = self.d_upper
+        out = []
+        for d in self.rows_raw:
+            r = -float(d["delay_ms"]) / U + e * float(d["succ_term"]) / U
+            out.append((d["s"], d["m"], d["a"], float(r), bool(d["done"]), False,
+                        float(d["logp"]), float(d["val"]), d["s2"], d["m2"]))
+        return out
+
+    def state_dict(self):
+        return {"eta_current": float(self.eta_current), "d_upper": float(self.d_upper),
+                "rows_raw": [{k: (v.copy() if isinstance(v, np.ndarray) else v)
+                              for k, v in d.items()} for d in self.rows_raw]}
+
+    def load_state_dict(self, sd):
+        self.eta_current = float(sd.get("eta_current", self.eta_current))
+        self.d_upper = float(sd.get("d_upper", self.d_upper))
+        self.rows_raw = []
+        for d in sd.get("rows_raw", []):
+            q = {k: (np.asarray(v, np.float32).copy() if k in ("s", "m", "s2", "m2") else v)
+                 for k, v in d.items()}
+            self.rows_raw.append(q)
+
+    def audit(self):
+        if not self.rows_raw:
+            return {"n": 0, "max_abs_recompute_at_collected_eta": 0.0,
+                    "nonterminal_succ_term_nonzero": 0}
+        delay = np.asarray([d["delay_ms"] for d in self.rows_raw], np.float64)
+        succ = np.asarray([d["succ_term"] for d in self.rows_raw], np.float64)
+        ec = np.asarray([d["eta_collected"] for d in self.rows_raw], np.float64)
+        rc = np.asarray([d["r_collected"] for d in self.rows_raw], np.float64)
+        done = np.asarray([1.0 if d["done"] else 0.0 for d in self.rows_raw], np.float64)
+        rec = -delay / self.d_upper + ec * succ / self.d_upper
+        return {"n": len(self.rows_raw),
+                "max_abs_recompute_at_collected_eta": float(np.max(np.abs(rec - rc))),
+                "nonterminal_succ_term_nonzero": int(np.sum((done == 0) & (succ != 0))),
+                "finite": bool(np.all(np.isfinite(delay)) and np.all(np.isfinite(succ))
+                               and np.all(np.isfinite(ec)) and np.all(np.isfinite(rc)))}
+
+
 class K8ANStep:
     """N-step replay front-end (DQN) preserving raw delay and terminal success."""
 
@@ -447,7 +543,8 @@ def next_state_has_feasible(meta) -> bool:
 
 
 def buffer_add_transition(algo, s, m, a, d_step, r_step, terminal, success,
-                          s2, m2, eta_collected, nstep=None, replay=None):
+                          s2, m2, eta_collected, nstep=None, replay=None,
+                          ppo_buf=None, logp=None, val=None):
     if algo == "dqn":
         nstep.add(s, m, a, d_step, r_step, bool(terminal), bool(success),
                   s2, m2, eta_collected)
@@ -456,12 +553,20 @@ def buffer_add_transition(algo, s, m, a, d_step, r_step, terminal, success,
             s, m, a, s2, m2, bool(terminal),
             float(d_step), 1.0 if (terminal and success) else 0.0,
             float(eta_collected), float(r_step))
+    elif algo == "ppo":
+        if ppo_buf is None:
+            raise ValueError("PPO transition requires ppo_buf")
+        ppo_buf.add(s, m, a, float(d_step),
+                    1.0 if (terminal and success) else 0.0,
+                    bool(terminal), logp, val, s2, m2,
+                    float(eta_collected), float(r_step))
     else:
-        raise ValueError(f"K8-A replay supports off-policy algs; got {algo}")
+        raise ValueError(f"K8-A unsupported algorithm for buffering: {algo}")
 
 
 def run_episode_k8a(env, reward, algo, s, meta, percept, agent_fn,
-                    next_state_fn, on_transition=None, nstep=None, replay=None):
+                    next_state_fn, on_transition=None, nstep=None, replay=None,
+                    ppo_buf=None):
     """One episode with K8-A step reward and raw-delay buffer accounting.
 
     Mirrors K7-D's fixed no-feasible-MEC termination/buffering semantics:
@@ -527,7 +632,8 @@ def run_episode_k8a(env, reward, algo, s, meta, percept, agent_fn,
             success = bool(env.success)
             buffer_add_transition(algo, s, meta["feasible_mec_mask"], a,
                                   d_step, r, True, success, s2, m2,
-                                  reward.eta, nstep=nstep, replay=replay)
+                                  reward.eta, nstep=nstep, replay=replay,
+                                  ppo_buf=ppo_buf, logp=logp, val=val)
             buf_reward_sum += r
             n_transitions += 1
             n_buffer_terminal += 1
@@ -557,7 +663,8 @@ def run_episode_k8a(env, reward, algo, s, meta, percept, agent_fn,
             buffer_add_transition(algo, s, meta["feasible_mec_mask"], a,
                                   delay_sum, r_trans, True, success,
                                   s2_t, m2_t, reward.eta, nstep=nstep,
-                                  replay=replay)
+                                  replay=replay, ppo_buf=ppo_buf,
+                                  logp=logp, val=val)
             buf_reward_sum += r_trans
             n_transitions += 1
             n_buffer_terminal += 1
@@ -568,7 +675,8 @@ def run_episode_k8a(env, reward, algo, s, meta, percept, agent_fn,
         buffer_add_transition(algo, s, meta["feasible_mec_mask"], a,
                               d_step, r, False, False, s2,
                               meta2["feasible_mec_mask"],
-                              reward.eta, nstep=nstep, replay=replay)
+                              reward.eta, nstep=nstep, replay=replay,
+                              ppo_buf=ppo_buf, logp=logp, val=val)
         buf_reward_sum += r
         n_transitions += 1
         if on_transition is not None:

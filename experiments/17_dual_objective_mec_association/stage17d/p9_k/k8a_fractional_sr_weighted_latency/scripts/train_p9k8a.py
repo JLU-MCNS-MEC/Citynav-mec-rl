@@ -38,9 +38,9 @@ import train17c as base                               # noqa: E402
 from pool17 import load_pool                          # noqa: E402
 from train_p6 import epsilon                          # noqa: E402
 from updates_p9 import (act_p9, make_agents_p9, dqn_update_p9,  # noqa: E402
-                        sac_update_p9)
+                        sac_update_p9, ppo_update_p9)
 from k8a_common import (                                              # noqa: E402
-    K8AReward, EtaUpdater, K8AReplay, K8ANStep, run_episode_k8a,
+    K8AReward, EtaUpdater, K8AReplay, K8ANStep, K8APpoBuffer, run_episode_k8a,
     buffer_add_transition, ref_k7d, ref_k8a_fixed,
     D_UPPER_MS, ETA_INIT_MS, ETA_UPDATE_EVERY, FIXED_REF_ETA_MS,
 )
@@ -48,7 +48,7 @@ from k8a_common import (                                              # noqa: E4
 SCHEDULE = 4000
 TYPES = kc.TYPES
 UPDATE_EVERY = 4
-ALGOS = ["dqn", "sac", "td3"]
+ALGOS = ["dqn", "sac", "td3", "ddpg", "ppo"]
 
 
 def load_norm_file(path):
@@ -67,7 +67,7 @@ def shares(env):
 
 def save_ckpt(path, algo, ag, cfg, ep, global_step, updates, perm, ptr, rng,
               perm_rng, replay, updater, hist_sr, state_mode, state_dim,
-              pred_sha, d_upper, eta_init, eta_update_every):
+              pred_sha, d_upper, eta_init, eta_update_every, ppo_buf=None):
     d = {"p9": True, "p9k": True, "p9k7": False, "k8a": True,
          "reward_family": "K8-A", "reward_mechanism": "K8-A-fractional-eta",
          "algorithm": algo, "episode": ep, "global_step": global_step,
@@ -87,7 +87,8 @@ def save_ckpt(path, algo, ag, cfg, ep, global_step, updates, perm, ptr, rng,
          "d_upper_ms": float(d_upper),
          "state_mode": state_mode, "state_dim": int(state_dim),
          "predictor_sha": pred_sha,
-         "replay": replay.state_dict()}
+         "replay": replay.state_dict(),
+         "ppo_buf": (ppo_buf.state_dict() if ppo_buf is not None else None)}
     tmp = path.with_name(path.name + ".tmp")
     torch.save(d, tmp)
     os.replace(tmp, path)
@@ -163,6 +164,7 @@ def main():
     ap.add_argument("--sac-alpha-init", type=float, default=3e-4)
     ap.add_argument("--sac-alpha-max", type=float, default=1e-3)
     ap.add_argument("--schedule", type=int, default=SCHEDULE)
+    ap.add_argument("--ppo-rollout", type=int, default=2048)
     ap.add_argument("--tasks-file", default="")
     ap.add_argument("--orders-file", default="")
     ap.add_argument("--warmup", type=int, default=0, help="smoke override only")
@@ -214,6 +216,7 @@ def main():
     replay = K8AReplay(state_dim, base.N_ACT, int(cfg["replay_cap"]), args.seed,
                        d_upper=args.d_upper_ms)
     nstep = K8ANStep(5, replay) if args.algorithm == "dqn" else None
+    ppo_buf = K8APpoBuffer(args.d_upper_ms) if args.algorithm == "ppo" else None
     rng = np.random.default_rng(args.seed)
     perm_rng = np.random.default_rng(args.seed)
     perm = np.zeros(round_size, dtype=np.int64)
@@ -276,6 +279,10 @@ def main():
         reward.set_eta(updater.eta)
         replay.load_state_dict(ck["replay"])
         replay.set_eta(updater.eta)
+        if ppo_buf is not None:
+            if ck.get("ppo_buf") is not None:
+                ppo_buf.load_state_dict(ck["ppo_buf"])
+            ppo_buf.set_eta(updater.eta)
         exp_block = start_ep % args.eta_update_every
         if updater.block_episodes != exp_block:
             raise SystemExit(f"eta block mismatch on resume: block_episodes={updater.block_episodes} expected {exp_block}")
@@ -301,6 +308,8 @@ def main():
     # rebuild eta update log from checkpoint history on resume (no duplicate lines)
     if args.resume:
         eta_log.write_text("".join(json.dumps(r) + "\n" for r in updater.history))
+    if ppo_buf is not None:
+        ppo_buf.set_eta(updater.eta)
     hist = hist_p.open("a")
     max_identity_err = 0.0
     for ep in range(start_ep + 1, args.episodes + 1):
@@ -319,6 +328,8 @@ def main():
         eta_used = float(updater.eta)
         reward.set_eta(eta_used)
         replay.set_eta(eta_used)
+        if ppo_buf is not None:
+            ppo_buf.set_eta(eta_used)
         env.start(task)
         sr_base = reward.begin_episode()
         sr_est_start = float(reward.sr_est)
@@ -341,7 +352,7 @@ def main():
         def _on_transition():
             nonlocal global_step, updates, last
             global_step += 1
-            if args.algorithm in ("dqn", "sac", "td3") and \
+            if args.algorithm in ("dqn", "sac", "td3", "ddpg") and \
                     replay.size >= int(cfg["warmup"]) and global_step % UPDATE_EVERY == 0:
                 replay.set_eta(eta_used)
                 if args.algorithm == "dqn":
@@ -349,8 +360,14 @@ def main():
                 elif args.algorithm == "sac":
                     last = sac_update_p9(ag, replay, args.device, 1.0, cfg)
                 else:
-                    last = base.update_offpolicy("td3", ag, replay, args.device,
+                    last = base.update_offpolicy(args.algorithm, ag, replay, args.device,
                                                  1.0, global_step, cfg)
+                updates += 1
+            elif args.algorithm == "ppo" and ppo_buf is not None and \
+                    len(ppo_buf) >= args.ppo_rollout:
+                ppo_buf.set_eta(eta_used)
+                last = ppo_update_p9(ag, ppo_buf, args.device, cfg, 1.0,
+                                     float(cfg.get("ppo_gae_lambda", 0.99)))
                 updates += 1
             if last and any(isinstance(v, (int, float)) and not math.isfinite(float(v))
                             for v in last.values()):
@@ -360,7 +377,7 @@ def main():
 
         stats = run_episode_k8a(env, reward, args.algorithm, s, meta, percept,
                                 _agent_fn, _next_state, on_transition=_on_transition,
-                                nstep=nstep, replay=replay)
+                                nstep=nstep, replay=replay, ppo_buf=ppo_buf)
         ep_elapsed = time.time() - ep_t0
         ep_r = stats["ep_r"]
         r_lat_sum = stats["r_lat_sum"]
@@ -390,6 +407,8 @@ def main():
         if eta_event is not None:
             reward.set_eta(updater.eta)
             replay.set_eta(updater.eta)
+            if ppo_buf is not None:
+                ppo_buf.set_eta(updater.eta)
             with eta_log.open("a") as ef:
                 ef.write(json.dumps(eta_event) + "\n")
             if eta_event.get("warning"):
@@ -454,7 +473,7 @@ def main():
             "expert_selection": ex, "model_selection": node_list,
             "lr": float(next(v for k, v in ag.items()
                              if k.startswith("opt") and k != "opt_alpha").param_groups[0]["lr"]),
-            "epsilon": float(epsilon(ep, args.schedule)) if args.algorithm in ("dqn", "td3") else None,
+            "epsilon": float(epsilon(ep, args.schedule)) if args.algorithm in ("dqn", "td3", "ddpg") else None,
             "alpha": float(ag["log_alpha"].detach().exp()) if args.algorithm == "sac" else None,
             "effective_updates": int(updates), "global_step": int(global_step),
             "critic_updates": int(ag.get("critic_updates", 0)),
@@ -468,7 +487,8 @@ def main():
             save_ckpt(out / "last.pt", args.algorithm, ag, cfg, ep, global_step,
                       updates, perm, ptr, rng, perm_rng, replay, updater,
                       reward.hist, args.state_mode, state_dim, pred_sha,
-                      args.d_upper_ms, args.eta_init, args.eta_update_every)
+                      args.d_upper_ms, args.eta_init, args.eta_update_every,
+                      ppo_buf=ppo_buf)
             (out / "training_state.json").write_text(json.dumps({
                 "episode": ep, "global_step": global_step, "updates": updates,
                 "critic_updates": int(ag.get("critic_updates", 0)),
@@ -488,6 +508,20 @@ def main():
                 mdir = out / "checkpoints"
                 mdir.mkdir(exist_ok=True)
                 shutil.copy2(out / "last.pt", mdir / f"milestone_{ep}.pt")
+    if args.algorithm == "ppo" and ppo_buf is not None and len(ppo_buf) > 0:
+        ppo_buf.set_eta(updater.eta)
+        last = ppo_update_p9(ag, ppo_buf, args.device, cfg, 1.0,
+                             float(cfg.get("ppo_gae_lambda", 0.99)))
+        updates += 1
+        (out / "final_residual_update.json").write_text(
+            json.dumps({"episode": args.episodes, **last}, indent=2, default=str))
+        save_ckpt(out / "last.pt", args.algorithm, ag, cfg, args.episodes, global_step,
+                  updates, perm, ptr, rng, perm_rng, replay, updater,
+                  reward.hist, args.state_mode, state_dim, pred_sha,
+                  args.d_upper_ms, args.eta_init, args.eta_update_every,
+                  ppo_buf=ppo_buf)
+        if (out / f"stage_{args.episodes}.pt").exists():
+            shutil.copy2(out / "last.pt", out / f"stage_{args.episodes}.pt")
     hist.close()
     (out / "DONE").write_text("ok\n")
     (out / "training_summary.json").write_text(json.dumps({

@@ -24,8 +24,8 @@ DATA = K8A / "data"; DATA.mkdir(parents=True, exist_ok=True)
 LOGD = Path("/data/citynav_mec/logs/p9_k8a"); LOGD.mkdir(parents=True, exist_ok=True)
 RUNROOT = Path("/data/citynav_mec/runs/p9_k/k8a")
 K7DROOT = Path("/data/citynav_mec/runs/p9_k/k7d")
-ALGOS = ["dqn", "sac", "td3"]
-ALG_UP = {"dqn": "DQN", "sac": "SAC", "td3": "TD3"}
+ALGOS = ["dqn", "sac", "td3", "ddpg", "ppo"]
+ALG_UP = {"dqn": "DQN", "sac": "SAC", "td3": "TD3", "ddpg": "DDPG", "ppo": "PPO"}
 D_UPPER = 80000.0
 ETA_INIT = 25000.0
 ETA_EVERY = 500
@@ -496,7 +496,7 @@ def main():
 
     # ---------- reward correctness audit (complete or partial) ----------
     aud = ["# K8-A 奖励/Buffer/η 正确性审计", "",
-           f"生成时间：{nowstr()}（北京时间 UTC+8）。数据：`/data/citynav_mec/runs/p9_k/k8a/D_dqn/D_sac/D_td3/history.jsonl` 与 `eta_updates.jsonl`。", ""]
+           f"生成时间：{nowstr()}（北京时间 UTC+8）。数据：`/data/citynav_mec/runs/p9_k/k8a/D_<algo>/history.jsonl` 与 `eta_updates.jsonl`（DQN/SAC/TD3/DDPG/PPO）。", ""]
     audit_pass = True
     aud.append("| 算法 | Episodes | 最大|奖励恒等式误差| | Buffer奖励不一致行 | 成功终端奖励次数错误 | 非有限字段 | η更新次数(期望10) | 最大η公式重算误差 | 最大奖励参考公式误差 | 完成 |")
     aud.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---|")
@@ -539,6 +539,47 @@ def main():
                     "|---|---:|---:|---:|---:|---:|---|---:|---|"]
             for a in ALGOS:
                 ck = torch.load(RUNROOT / f"D_{a}/stage_5000.pt", map_location="cpu", weights_only=False)
+                if a == "ppo":
+                    raw = (ck.get("ppo_buf") or {}).get("rows_raw", []) or []
+                    n = len(raw)
+                    if n > 0:
+                        delay = np.asarray([d["delay_ms"] for d in raw], np.float64)
+                        succ = np.asarray([d["succ_term"] for d in raw], np.float64)
+                        eta_col = np.asarray([d["eta_collected"] for d in raw], np.float64)
+                        rc = np.asarray([d["r_collected"] for d in raw], np.float64)
+                        done = np.asarray([1.0 if d["done"] else 0.0 for d in raw], np.float64)
+                        eta_cur = float((ck.get("ppo_buf") or {}).get("eta_current", ck.get("eta_state", {}).get("eta", 0.0)))
+                        rec = -delay / D_UPPER + eta_col * succ / D_UPPER
+                        max_col = float(np.max(np.abs(rec - rc)))
+                        nonterm_succ = int(np.sum((done == 0) & (succ != 0)))
+                        bad_succ = int(np.sum(~np.isin(succ, [0.0, 1.0])))
+                        bad_delay = int(np.sum(~np.isfinite(delay) | (delay < 0)))
+                        finite_all = bool(np.all(np.isfinite(delay)) and np.all(np.isfinite(succ)) and np.all(np.isfinite(eta_col))
+                                          and np.all(np.isfinite(rc)) and np.all(np.isfinite(done)))
+                        max_resamp_change = float(np.max(np.abs(eta_cur - eta_col) * succ / D_UPPER))
+                        okc = bool(ck.get("k8a") and int(ck.get("episode", -1)) == 5000 and max_col <= 1e-6
+                                   and nonterm_succ == 0 and bad_succ == 0 and bad_delay == 0 and finite_all
+                                   and np.all(eta_col > 0) and eta_cur > 0)
+                        eta_col_last = float(eta_col[-1])
+                        note = "PPO buffer raw rows"
+                    else:
+                        # Final residual PPO update consumes and clears the rollout buffer; history per-episode identity/buffer checks cover training.
+                        has_res = (RUNROOT / f"D_{a}/final_residual_update.json").exists()
+                        max_col = 0.0; nonterm_succ = 0; bad_succ = 0; bad_delay = 0; finite_all = True
+                        max_resamp_change = 0.0; eta_cur = float(ck.get("eta_state", {}).get("eta", 0.0))
+                        eta_col_last = eta_cur
+                        okc = bool(ck.get("k8a") and int(ck.get("episode", -1)) == 5000 and eta_cur > 0 and has_res)
+                        note = "empty after final residual update; verified per-episode history + residual file"
+                    ckpt_audit[ALG_UP[a]] = {"n": n, "max_abs_recompute_at_collected_eta": max_col,
+                                             "nonterminal_succ_term_nonzero": nonterm_succ,
+                                             "bad_succ_values": bad_succ, "bad_delay": bad_delay,
+                                             "finite_all": finite_all, "eta_collected_last": eta_col_last,
+                                             "eta_current": eta_cur, "max_abs_success_reward_resample_shift": max_resamp_change,
+                                             "pass": okc, "note": note}
+                    audit_pass = audit_pass and okc
+                    aud.append(f"| {ALG_UP[a]} ({note}) | {n} | {max_col:.3e} | {nonterm_succ} | {bad_succ} | {bad_delay} | "
+                               f"{eta_col_last:.1f} / {eta_cur:.1f} | {max_resamp_change:.6f} | {okc} |")
+                    continue
                 rp = ck["replay"]; n = int(rp["size"])
                 delay = np.asarray(rp["delay_ms"][:n], np.float64)
                 succ = np.asarray(rp["succ_term"][:n], np.float64)
@@ -592,7 +633,7 @@ def main():
                 if k not in r or r[k] is None:
                     miss += 1
             # exploration: DQN/TD3 epsilon; SAC alpha; optimizer state proxy fields
-            if a in ("dqn", "td3"):
+            if a in ("dqn", "td3", "ddpg"):
                 if r.get("epsilon") is None:
                     miss += 1
             if a == "sac":
@@ -600,13 +641,13 @@ def main():
                     miss += 1
         log_field_audit[ALG_UP[a]] = {"rows": len(rows), "missing_core_fields": miss}
         audit_pass = audit_pass and (miss == 0 and len(rows) == 5000)
-        aud.append(f"| {ALG_UP[a]} | {len(rows)} | {miss} | lr/epsilon(或alpha)/effective_updates/critic_updates/loss/grad 等字段逐局记录（DQN: epsilon+loss_q/grad_q；SAC: alpha+loss_q/loss_pi/grad_q/grad_pi；TD3: epsilon+loss_q/grad_q/actor_updates） |")
+        aud.append(f"| {ALG_UP[a]} | {len(rows)} | {miss} | lr/epsilon(或alpha)/effective_updates/critic_updates/loss/grad 等字段逐局记录（DQN: epsilon+loss_q/grad_q；SAC: alpha+loss_q/loss_pi/grad_q/grad_pi；TD3: epsilon+loss_q/grad_q/actor_updates；DDPG: epsilon+loss_q/loss_pi/grad_q/grad_pi；PPO: loss_pi/loss_v/grad_pi/approx_kl/policy_entropy） |")
     aud += ["",
             "- 奖励恒等式：每 Episode `reward_actual == (eta_used*S_i - D_i)/80000`；逐步奖励 `r_t=-d_t/80000`，成功终止仅一次 `+eta/80000`，失败无成功终端奖励。",
             "- Buffer 一致性：有 transition 的 Episode 中 buffer reward sum 等于 Episode 奖励；无可行 MEC 初始状态的 Episode 不伪造动作/transition，奖励仍满足恒等式。",
             "- η 更新：每 500 完整 Episode 用本算法已结束 Episode 统计；独立从 history 重算 D_avg/SR 与 eta_updates 记录一致；无截断/平滑；SR=0 保护（如有）日志记录 warning。",
             "- 参考奖励：`K7D_ref=0.3S+0.7(1-D/80000)`；`K8A_ref=(25000S-D)/80000`。",
-            f"- 审计结论：**{'PASS' if audit_pass else 'INCOMPLETE/FAIL'}**（PASS要求三算法均5000 Episodes且全部校验通过）。", ""]
+            f"- 审计结论：**{'PASS' if audit_pass else 'INCOMPLETE/FAIL'}**（PASS要求五算法均5000 Episodes且全部校验通过）。", ""]
     (REP / "K8A_REWARD_CORRECTNESS_AUDIT.md").write_text("\n".join(aud) + "\n")
 
     # helper lookups
