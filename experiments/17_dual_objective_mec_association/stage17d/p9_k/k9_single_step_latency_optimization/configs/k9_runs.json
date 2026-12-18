@@ -1,0 +1,89 @@
+{
+  "experiment": "Stage 17D-P9-K9",
+  "name": "Single-step service latency optimization (K9-A no SR constraint vs K9-B overall SR>=0.5 constraint)",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "gpu_policy": {
+    "num_gpus": 3,
+    "max_processes_per_gpu": 2,
+    "global_max_concurrent": 6,
+    "initial_placement": "first available GPU: K9-A-DQN + K9-B-DQN; second available GPU: K9-A-DDPG + K9-B-DDPG; third available GPU: K9-A-SAC + K9-B-SAC; actual GPU IDs determined dynamically from nvidia-smi",
+    "launch": "all six processes start as simultaneously as possible; pull next queued task immediately when one finishes"
+  },
+  "queue_order": [
+    "K9-A-DQN",
+    "K9-B-DQN",
+    "K9-A-DDPG",
+    "K9-B-DDPG",
+    "K9-A-SAC",
+    "K9-B-SAC"
+  ],
+  "runs": [
+    {
+      "run_id": "K9-A-DQN",
+      "config_name": "K9-A",
+      "algorithm": "dqn",
+      "out_dir": "/data/citynav_mec/runs/p9_k/k9/K9-A/D_dqn",
+      "episodes": 5000,
+      "seed": 42,
+      "config_file": "K9-A/configs/k9a_config.json"
+    },
+    {
+      "run_id": "K9-A-DDPG",
+      "config_name": "K9-A",
+      "algorithm": "ddpg",
+      "out_dir": "/data/citynav_mec/runs/p9_k/k9/K9-A/D_ddpg",
+      "episodes": 5000,
+      "seed": 42,
+      "config_file": "K9-A/configs/k9a_config.json"
+    },
+    {
+      "run_id": "K9-A-SAC",
+      "config_name": "K9-A",
+      "algorithm": "sac",
+      "out_dir": "/data/citynav_mec/runs/p9_k/k9/K9-A/D_sac",
+      "episodes": 5000,
+      "seed": 42,
+      "config_file": "K9-A/configs/k9a_config.json"
+    },
+    {
+      "run_id": "K9-B-DQN",
+      "config_name": "K9-B",
+      "algorithm": "dqn",
+      "out_dir": "/data/citynav_mec/runs/p9_k/k9/K9-B/D_dqn",
+      "episodes": 5000,
+      "seed": 42,
+      "config_file": "K9-B/configs/k9b_config.json"
+    },
+    {
+      "run_id": "K9-B-DDPG",
+      "config_name": "K9-B",
+      "algorithm": "ddpg",
+      "out_dir": "/data/citynav_mec/runs/p9_k/k9/K9-B/D_ddpg",
+      "episodes": 5000,
+      "seed": 42,
+      "config_file": "K9-B/configs/k9b_config.json"
+    },
+    {
+      "run_id": "K9-B-SAC",
+      "config_name": "K9-B",
+      "algorithm": "sac",
+      "out_dir": "/data/citynav_mec/runs/p9_k/k9/K9-B/D_sac",
+      "episodes": 5000,
+      "seed": 42,
+      "config_file": "K9-B/configs/k9b_config.json"
+    }
+  ],
+  "excluded": [
+    "Dev-300",
+    "Val-Seen",
+    "Val-Unseen",
+    "fixed-strategy re-eval",
+    "TD3 training",
+    "PPO training",
+    "other reward weights",
+    "task difficulty classification constraints",
+    "new predictor training",
+    "state-space ablation",
+    "other unauthorized stages"
+  ]
+}

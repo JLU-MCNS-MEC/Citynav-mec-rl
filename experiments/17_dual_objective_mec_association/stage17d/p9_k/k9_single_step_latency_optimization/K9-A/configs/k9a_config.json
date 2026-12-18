@@ -1,0 +1,30 @@
+{
+  "experiment": "Stage 17D-P9-K9",
+  "config_name": "K9-A",
+  "description": "No SR constraint: linear success-gated average single-step service latency reward",
+  "reward_family": "K9",
+  "alpha": 0.3,
+  "beta": 0.7,
+  "d_ref_ms": 400.0,
+  "definitions": {
+    "S_i": "success flag (1/0)",
+    "T_i": "effective MEC service count = env.completed_inference_count",
+    "D_i": "cumulative end-edge service latency ms",
+    "L_i": "D_i / T_i (per-task average single-step service latency ms)",
+    "c_i": "L_i / D_ref = D_i / (T_i * 400), T_i=0 -> c_i=0 (no division)"
+  },
+  "task_reward_formula": "R_i = S_i * [0.3 + 0.7 * (1 - c_i)] = S_i * (1 - 0.7 * c_i); failure R_i = 0",
+  "step_latency_reward": "r_latency,t = -0.7 * (c_t - c_{t-1}), c_t = C_t/(t*D_ref), c_0=0",
+  "success_terminal_reward": 1.0,
+  "failure_terminal_compensation": "0.7 * c_T exactly once (failure total strictly 0)",
+  "gamma": 1.0,
+  "sr_constraint": "none; 50% horizontal line is evaluation reference only, not a training constraint",
+  "unified_evaluation_reference": "R_ref = S_i * (1 - 0.7 * c_i)",
+  "uses_historical_sr_denominator": false,
+  "uses_dynamic_lambda": false,
+  "uses_cumulative_latency_as_direct_target": false,
+  "algorithms": ["dqn", "ddpg", "sac"],
+  "episodes_per_algorithm": 5000,
+  "seed": 42,
+  "out_pattern": "/data/citynav_mec/runs/p9_k/k9/K9-A/D_{algo}"
+}
