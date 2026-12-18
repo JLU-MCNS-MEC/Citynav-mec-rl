@@ -1,8 +1,8 @@
 # K10 奖励正确性审计（最终）
 
-生成时间：2026-12-19 06:22:13。
+生成时间：2026-12-19 07:37:26。
 
-总体：50000/30000 Episode；all_tasks_complete=True；audit_pass=True。
+总体：50000/50000 Episode（10 Runs × 5000；基础 6 Run 30,000 + 扩展 TD3/PPO 4 Run 20,000）；all_tasks_complete=True；audit_pass=True。
 
 ## 1. 逐局审计
 

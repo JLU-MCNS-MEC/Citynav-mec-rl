@@ -373,7 +373,20 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
     commit = content_commit if (stage == "final" and content_commit and content_commit != "PENDING") else "PENDING_CONTENT_COMMIT"
     link_final = blk_url(remote_commit if (stage == "final" and remote_commit and remote_commit != "PENDING") else commit, "reports/K10_FINAL_REPORT.md")
     link_plots = tree_url(commit, "plots"); link_data = tree_url(commit, "data"); link_man = tree_url(commit, "manifests")
-    audit = summary.get("run_audit", {})
+    audit_raw = summary.get("run_audit", {})
+    # Normalize audit lookup keys: analysis writes lowercase "{config}-{algo}" (e.g. K10-A-dqn),
+    # while report tables use uppercase algorithm labels ("K10-A-DQN"). Map both to the same real record.
+    audit = {}
+    for k, v in audit_raw.items():
+        audit[k] = v
+        if "-" in str(k):
+            cfg_part, algo_part = str(k).rsplit("-", 1)
+            if algo_part.lower() in ALG_UP:
+                audit[f"{cfg_part}-{ALG_UP[algo_part.lower()]}"] = v
+    for cfg0 in CONFIG_NAMES:
+        for au0 in UPS:
+            if f"{cfg0}-{au0}" not in audit:
+                raise RuntimeError(f"audit key normalization failed: missing {cfg0}-{au0} (raw keys={list(audit_raw)[:12]})")
     audit_pass = summary.get("audit_pass", False); complete = summary.get("all_tasks_complete", False)
     analysis_elapsed = summary.get("analysis_elapsed_sec", None)
     N_RUNS = len(CONFIG_NAMES) * len(ALGOS); N_ALG = len(ALGOS); N_EXT_ALG = 2; TOTAL_EPS = N_RUNS * 5000
@@ -399,6 +412,7 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
         c = {"K10-A": "alpha=0.1, beta=0.9, lambda_hist=0, D_ref=400ms, gamma=1", "K10-B": "alpha=0.1, beta=0.9, lambda_hist=0.5, D_ref=400ms, gamma=1, H_i=clip(H_raw,0.2,1.0), B_i=200(1+H_i)"}[cfg]
         for a in ALGOS:
             au = ALG_UP[a]; s = timeline.get(f"{cfg}-{au}", {}); ra = audit.get(f"{cfg}-{au}", {})
+            if not ra: raise RuntimeError(f"missing real run_audit entry for {cfg}-{au} in K10_TRAINING_SUMMARY")
             l = cm.get((cfg, au, "last500"), {})
             rows_cfg.append([cfg, au, 42, s.get("episodes", 5000), s.get("final_episode", "—"), s.get("alpha", 0.1), s.get("beta", 0.9), s.get("lambda_hist"), s.get("n_updates"), s.get("max_reward_identity_diff"), "PASS" if ra.get("pass") else "FAIL", pp(l.get("sr")), f4(l.get("actual_reward_mean"))])
     ts_md = ["# K10 训练总结与十 Run 实际配置（5 DRL × 2 配置）", "", f"生成时间：{nowstr()}；阶段：Stage 17D-P9-K10（奖励函数改进：K10-A/K10-B，基础 DQN/DDPG/SAC 6 Run + 扩展 TD3/PPO 4 Run，五算法各 5000 Episode 从 Episode 0 随机初始化，总计 50,000 Episode）。", "",
@@ -642,7 +656,11 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
     fl_table = [[r["config_name"], r["algorithm"], f4(r.get("first500_actual_reward")), f4(r.get("last500_actual_reward")), sgn(r.get("delta_actual_reward")),
                  pp(r.get("first500_sr")), pp(r.get("last500_sr")), f2(r.get("delta_sr_pp")), f1(r.get("first500_success_single_step_ms")), f1(r.get("last500_success_single_step_ms")),
                  sgn(r.get("delta_success_single_step_ms"), 2)] for r in A["fl_rows"]]
-    ten_rows = [[cfg, au, "基础" if au in HIST_UPS else "扩展", "5000", "PASS" if audit.get(f"{cfg}-{au}", {}).get("pass") else "FAIL", pp(cm.get((cfg, au, "last500"), {}).get("sr")),
+    for cfg0 in CONFIG_NAMES:
+        for au0 in UPS:
+            if f"{cfg0}-{au0}" not in audit:
+                raise RuntimeError(f"missing real run_audit entry for {cfg0}-{au0}; refusing to default to FAIL/PASS")
+    ten_rows = [[cfg, au, "基础" if au in HIST_UPS else "扩展", "5000", "PASS" if audit[f"{cfg}-{au}"].get("pass") else "FAIL", pp(cm.get((cfg, au, "last500"), {}).get("sr")),
                  f4(cm.get((cfg, au, "last500"), {}).get("r_ref_9A_mean")), f1(cm.get((cfg, au, "last500"), {}).get("success_single_step_avg_ms")),
                  f4(stab_all[cfg]["actual_reward_mean"][au]["mean"]), f4(stab_all[cfg]["actual_reward_mean"][au]["std"])] for cfg in CONFIG_NAMES for au in UPS]
     qa = [

@@ -753,8 +753,10 @@ def main():
     write_csv(DATA / "K9_K10_COMMON_REFERENCE_METRICS.csv", common_rows, common_fields)
     write_csv(DATA / "K9_K10_M100_SOURCE_DATA.csv", common_m100, list(common_m100[0].keys()) if common_m100 else [])
     # audit report
+    expected_total_eps = len(run_audit) * 5000
+    actual_total_eps = sum(v['n'] for v in run_audit.values())
     lines = ["# K10 奖励正确性审计（最终）", "", f"生成时间：{nowstr()}。", "",
-             f"总体：{sum(v['n'] for v in run_audit.values())}/30000 Episode；all_tasks_complete={all_complete}；audit_pass={audit_pass}。", "",
+             f"总体：{actual_total_eps}/{expected_total_eps} Episode（{len(run_audit)} Runs × 5000；基础 6 Run 30,000 + 扩展 TD3/PPO 4 Run 20,000）；all_tasks_complete={all_complete}；audit_pass={audit_pass}。", "",
              "## 1. 逐局审计", "",
              "| 配置 | 算法 | 局数 | 连续 | 字段完整 | 最大奖励恒等误差 | 最大步和误差 | R_ref_A误差 | R_ref_9A误差 | R_ref_9C误差 | 历史SR无泄漏/窗口 | bad terminal/alpha/den/H/zero | 失败奖励最大绝对值 | Buffer不一致 | 审计 |",
              "|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|---|---:|---:|---|"]
