@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-18 15:54:21",
+  "unit_test_command": "python -I tests/test_k9c_reward_replay.py",
+  "unit_test_outputs": [
+    "PASS formulas/telescoping/reference-C-A/failure-zero/T=0/positive-step-feedback",
+    "PASS scenarios/algos combos=24",
+    "PASS replay stored actual rewards, rejection, DQN n-step includes terminal",
+    "PASS offline K9-A/K9-C reference formulas",
+    "ALL_K9C_REWARD_REPLAY_TESTS_PASSED"
+  ],
+  "all_pass": true,
+  "isolation_test_command": "python -I tests/test_k9c_checkpoint_isolation.py",
+  "isolation_test_outputs": [
+    "PASS isolation K9-C dqn/ddpg/sac",
+    "PASS reject historical K9-A/K9-B",
+    "PASS resume own K9-C checkpoint episodes 106 contiguous 1..106 no duplicates identity ok",
+    "ALL_K9C_CHECKPOINT_ISOLATION_TESTS_PASSED"
+  ],
+  "isolation_pass": true
+}

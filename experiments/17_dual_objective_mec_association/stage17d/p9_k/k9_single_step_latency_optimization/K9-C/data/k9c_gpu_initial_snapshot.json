@@ -1,0 +1,27 @@
+{
+  "captured_at": "2026-12-18 15:54:35",
+  "nvidia_smi_gpu_csv": [
+    "0, GPU-0b98f1bf-f036-f0ae-f100-c2a7c6cdd55d, 10976 MiB, 32607 MiB, 21136 MiB, 32 %, 3 %, 37, 171.32 W",
+    "1, GPU-4c6f16c8-9ac9-6f41-8b62-6a8824068cba, 8 MiB, 32607 MiB, 32103 MiB, 0 %, 0 %, 31, 25.99 W",
+    "2, GPU-0fc51669-72c9-7486-2236-b2f5b48514cb, 658 MiB, 32607 MiB, 31454 MiB, 0 %, 0 %, 31, 31.25 W"
+  ],
+  "nvidia_smi_compute_apps": [
+    "GPU-0b98f1bf-f036-f0ae-f100-c2a7c6cdd55d, 2605247, /home/qiuyh/miniconda3/envs/openflyv2-eval/bin/python, 9298 MiB",
+    "GPU-0b98f1bf-f036-f0ae-f100-c2a7c6cdd55d, 2661234, /home/qiuyh/workplace/AIC-VLN/assets/openfly/env_airsim_18/LinuxNoEditor/AirVLN/Binaries/Linux/AirVLN-Linux-Shipping, 1423 MiB",
+    "GPU-0fc51669-72c9-7486-2236-b2f5b48514cb, 3514599, /usr/libexec/gnome-remote-desktop-daemon, 506 MiB"
+  ],
+  "relevant_processes": [
+    "root        2187  0.0  0.0 21-20:32:48 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal",
+    "dinghf      7428  0.0  0.0  1-23:22:37 tmux new-session -d -s lightnav-view python3 lightnav-view/view.py",
+    "dinghf      7430  0.0  0.0  1-23:22:37 python3 lightnav-view/view.py",
+    "lius     1961525  0.0  0.0 20-19:52:57 python3 -m http.server 8000 --bind 0.0.0.0 --directory /home/lius/openfly_web",
+    "qiuyh    2396692  0.0  0.0 13-20:51:21 /home/qiuyh/miniconda3/envs/aes-dem-vln-r01/bin/python -B annotation/R0.3-p0.1/serve.py --queue /home/qiuyh/workplace/AES-DEM-VLN/outputs/R0.3-p0.1/dataset/annotation_queue.json --capture /home/qiuyh/workplace/AES-DEM-VLN/outputs/R0.3-p0.1/capture_controlled --port 18766",
+    "qiuyh    2413458  0.0  0.0 13-19:53:06 /home/qiuyh/miniconda3/envs/aes-dem-vln-r01/bin/python -B /home/qiuyh/workplace/AES-DEM-VLN/outputs/R0.3-p0.1/source/annotation/R0.3-p0.1/serve.py --queue /home/qiuyh/workplace/AES-DEM-VLN/outputs/R0.3-p0.1/model_review/assessment_blind_queue.json --capture /home/qiuyh/workplace/AES-DEM-VLN/outputs/R0.3-p0.1/capture_controlled --port 18767",
+    "qiuyh    2417698  0.0  0.0 13-19:41:25 /home/qiuyh/miniconda3/envs/aes-dem-vln-r01/bin/python -B /home/qiuyh/workplace/AES-DEM-VLN/outputs/R0.3-p0.1/source/annotation/R0.3-p0.1/serve.py --queue /home/qiuyh/workplace/AES-DEM-VLN/outputs/R0.3-p0.1/supplemental_dev_pilot/dataset/annotation_queue.json --capture /home/qiuyh/workplace/AES-DEM-VLN/outputs/R0.3-p0.1/supplemental_dev_pilot/capture --port 18768",
+    "qiuyh    2605247  126  6.1    02:01:55 /home/qiuyh/miniconda3/envs/openflyv2-eval/bin/python -u /home/qiuyh/workplace/AES-DEM-on-openflyv2-r116/scripts/r116/resume_rollout.py run --sealed /data/openflyv2/runs/R1.1.6/serial-continuation/20261218-r116-main --out /data/openflyv2/runs/R1.1.6/resume/20261218-r116-main --directive /data/openflyv2/runs/R1.1.6/resume-directive-20261218/AES-DEM_R1.1.6_Resume.md",
+    "qiuyh    2661234  230  1.2       00:33 /home/qiuyh/workplace/AIC-VLN/assets/openfly/env_airsim_18/LinuxNoEditor/AirVLN/Binaries/Linux/AirVLN-Linux-Shipping -windowed AirVLN -RenderOffscreen",
+    "zhangty  2661706  9.5  0.0       00:00 /home/zhangty/envs/citynav-mec/bin/python -I -",
+    "qiuyh    2994708  0.0  0.0 11-16:33:04 /usr/bin/python3 /tmp/aic_git_proxy.py"
+  ],
+  "note": "read-only initial snapshot before K9-C formal launch; other users processes not touched"
+}

@@ -1,0 +1,54 @@
+{
+  "experiment": "Stage 17D-P9-K9-C",
+  "run_group": "K9-C",
+  "name": "Direct success-gated single-step service latency optimization",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "gpu_policy": {
+    "num_gpus": 3,
+    "max_processes_per_gpu": 1,
+    "global_max_concurrent": 3,
+    "placement": "one training process per GPU; actual GPU IDs selected dynamically from nvidia-smi available GPUs (sorted by free memory descending, minimum free threshold enforced), first available GPU -> DQN, second -> DDPG, third -> SAC; launch all three simultaneously",
+    "min_free_mib": 15000
+  },
+  "queue_order": ["K9-C-DQN", "K9-C-DDPG", "K9-C-SAC"],
+  "runs": [
+    {
+      "run_id": "K9-C-DQN",
+      "config_name": "K9-C",
+      "algorithm": "dqn",
+      "out_dir": "/data/citynav_mec/runs/p9_k/k9c/D_dqn",
+      "episodes": 5000,
+      "seed": 42,
+      "config_file": "K9-C/configs/k9c_config.json"
+    },
+    {
+      "run_id": "K9-C-DDPG",
+      "config_name": "K9-C",
+      "algorithm": "ddpg",
+      "out_dir": "/data/citynav_mec/runs/p9_k/k9c/D_ddpg",
+      "episodes": 5000,
+      "seed": 42,
+      "config_file": "K9-C/configs/k9c_config.json"
+    },
+    {
+      "run_id": "K9-C-SAC",
+      "config_name": "K9-C",
+      "algorithm": "sac",
+      "out_dir": "/data/citynav_mec/runs/p9_k/k9c/D_sac",
+      "episodes": 5000,
+      "seed": 42,
+      "config_file": "K9-C/configs/k9c_config.json"
+    }
+  ],
+  "exclusions": [
+    "no K9-B/dynamic Lagrange extension",
+    "no TD3/PPO",
+    "no extra weight ablation",
+    "no Dev-300",
+    "no Val-Seen/Val-Unseen closed-loop evaluation",
+    "no fixed-strategy re-evaluation",
+    "no predictor retraining",
+    "no state-space modification",
+    "no new unauthorized reward designs"
+  ]
+}
