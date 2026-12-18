@@ -151,6 +151,7 @@ def audit_done(out, t):
     eps = [int(r["episode"]) for r in rows]
     if eps != list(range(1, 5001)): return False, f"episode seq invalid n={len(eps)}"
     upd_n = 0; neg_succ = 0; max_id = 0.0; max_step = 0.0; last_rho = None; last_lam = None
+    last_rho_after = None; last_lam_after = None
     for r in rows:
         if r.get("config_name") != t["config_name"] or r.get("algorithm") != t["algo"]:
             return False, f"config/algo mismatch ep={r.get('episode')}"
@@ -172,6 +173,8 @@ def audit_done(out, t):
             import math as _m
             if not _m.isfinite(float(rho)) or not _m.isfinite(float(lam)) or float(lam) < 0: return False, f"K9-B bad rho/lambda ep={r.get('episode')}"
             last_rho = float(rho); last_lam = float(lam)
+            last_rho_after = float(r.get("rho_after_update", rho))
+            last_lam_after = float(r.get("lambda_after_update", lam))
             if r.get("param_update_this_episode"):
                 upd_n += 1
                 if int(r.get("episode")) % 100 != 0: return False, f"param update at non-100 ep={r.get('episode')}"
@@ -185,7 +188,10 @@ def audit_done(out, t):
         if not fba.get("pass"): return False, "final buffer audit not pass"
         summ = json.loads((out / "training_summary.json").read_text())
         if t["config_name"] == "K9-B":
-            if abs(float(summ.get("final_rho", -99)) - (last_rho if last_rho is not None else -1)) > 1e-6: return False, "final rho mismatch"
+            exp_rho = last_rho_after if last_rho_after is not None else last_rho
+            exp_lam = last_lam_after if last_lam_after is not None else last_lam
+            if abs(float(summ.get("final_rho", -99)) - (exp_rho if exp_rho is not None else -1)) > 1e-6: return False, "final rho mismatch"
+            if abs(float(summ.get("final_lambda", -99)) - (exp_lam if exp_lam is not None else -1)) > 1e-6: return False, "final lambda mismatch"
     except Exception as e: return False, f"audit json parse {e}"
     return True, f"ok n=5000 max_id={max_id:.3e} max_step={max_step:.3e}" + (f" K9-B neg_success={neg_succ}" if t["config_name"] == "K9-B" else "")
 
