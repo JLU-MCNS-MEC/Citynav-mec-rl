@@ -56,7 +56,7 @@ while True:
         except Exception: st={}
         summary={}; total=0
         for rid in QUEUE:
-            cfg,algo=rid.split('-')[1],rid.split('-')[2].lower()
+            cfg='K10-'+rid.split('-')[1]; algo=rid.split('-')[2].lower()
             out=RUNROOT/cfg/f'D_{algo}'; hp=out/'history.jsonl'
             n=count_lines(hp); total+=n
             rows=tail_rows(hp) if hp.exists() else []

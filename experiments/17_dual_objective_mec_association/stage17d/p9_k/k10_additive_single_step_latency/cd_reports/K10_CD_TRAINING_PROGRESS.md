@@ -13,3 +13,7 @@
 - 初始 ETA（启动阶段粗略，待30min按实测校准）：当前单Run约 2.8–3.2s/ep；若其他用户持续占卡，先完成3个C Run再启动3个D Run，总训练预计约 7–9 小时；若显存释放可双进程并行则约 4–5 小时；最终化约15–30分钟，动态更新。
 - 监控：cd_monitor_state.json 每60s心跳；watchdog 每180s检查/自动重启编排器；gpu_history.csv 每30s只读采样；report daemon 每1800s生成本地报告；30分钟持久cron ea0a7382 负责汇报/进展推送/异常修复（若未全部完成绝不停止/删除）。
 
+
+## 2026-12-19 07:59 自动化检查快照
+- 已运行 24.5 分钟；总进度 1669/30000；3 Run 运行中（K10-C-DQN 575、K10-C-PPO 571、K10-C-DDPG 523），3 Run 排队（K10-D-*）；monitor 已修复配置路径并确认读取真实日志（total_episodes=1669）；orchestrator/monitor/watchdog/gpu_sampler/report 全部存活；无 OOM/NaN/Inf/异常退出；K10-C/D 单元测试 80 PASS、smoke 6/6 PASS+resume等价、静态文档已提交 cd4c0548f；K10-A/B历史报告修正已提交并推送 79e73fdf5 / 4fac31fed。
+- 初始 ETA 校准：当前约 2.4–2.7s/Episode（C-DQN/PPO），C-DDPG ~2.8s/ep；若其他用户持续占卡，C 三Run约11:10–11:30完成，D三Run随后约14:40–15:10完成；若他人释放显存可双进程并行则全部约11:40前后完成；最终化+15–30分钟；动态更新。
