@@ -33,6 +33,9 @@ REQ_FIELDS = ["experiment","config_name","algorithm","seed","episode","task_id",
  "r_ref_A","r_ref_9A","r_ref_9C","zero_service_task","buffer_reward_matches_log","terminal_events"]
 
 def nowstr(): return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+def dsub(a, b):
+    return (a - b) if (a is not None and b is not None) else None
+
 def F(v, d=6):
     if v is None: return ""
     if isinstance(v, (float, np.floating)):
@@ -103,8 +106,28 @@ def collect_expert(rows):
     shares = {k: (counts[k] / total if total > 0 else None) for k in EXPERTS}
     return counts, shares
 
+def _empty_metric(source):
+    out = {"n": 0, "n_success": 0, "n_failure": 0, "sr": None, "SR": None,
+           "actual_reward_mean": None, "r_ref_A_mean": None, "r_ref_9A_mean": None, "r_ref_9C_mean": None,
+           "d_all_avg_ms": None, "steps_all_mean": None, "T_all_mean": None,
+           "all_task_single_step_avg_ms": None, "success_single_step_avg_ms": None, "success_single_step_pooled_ms": None,
+           "failure_single_step_avg_ms": None, "success_D_avg_ms": None, "failure_D_avg_ms": None,
+           "success_steps_mean": None, "failure_steps_mean": None, "success_reward_mean": None, "failure_reward_mean": None,
+           "success_T_mean": None, "failure_T_mean": None, "failure_steps_median": None, "failure_steps_q10": None,
+           "failure_steps_q90": None, "history_sr_raw_mean": None, "history_sr_clipped_mean": None,
+           "history_sr_effective_mean": None, "denominator_mean": None,
+           "zero_service_count": 0, "zero_service_ratio": None, "zero_service_reasons": {},
+           "early_failure_count": 0, "early_failure_ratio_all": None, "early_failure_ratio_of_failures": None,
+           "negative_reward_task_count": 0, "failure_reward_max_abs": 0.0, "expert_counts": {k: 0 for k in EXPERTS},
+           "expert_shares": {k: None for k in EXPERTS}}
+    for ft in FAILURE_TYPES:
+        out[f"failure_{ft}_count"] = 0; out[f"failure_{ft}_share_of_failures"] = None; out[f"failure_{ft}_share_of_tasks"] = None
+    for k in EXPERTS:
+        out[f"expert_{k}_count"] = 0; out[f"expert_{k}_share"] = None
+    return out
+
 def metrics(rows, source):
-    if not rows: return {"n": 0}
+    if not rows: return _empty_metric(source)
     n = len(rows); succ = [r for r in rows if r["_S"]]; fail = [r for r in rows if not r["_S"]]
     valid = [r for r in rows if r["_T"] > 0]
     ns, nf = len(succ), len(fail); sr = ns / n
@@ -441,7 +464,7 @@ def main():
     # periods and metrics
     periods = [("first500", 1, 500), ("501_1000", 501, 1000), ("1001_2000", 1001, 2000),
                ("2001_3000", 2001, 3000), ("3001_4000", 3001, 4000), ("4001_5000", 4001, 5000),
-               ("last500", 4501, 5000), ("last100", 4901, 5000), ("all5000", 1, 5000)]
+               ("last1000", 4001, 5000), ("last500", 4501, 5000), ("last100", 4901, 5000), ("all5000", 1, 5000)]
     def sub(rows, lo, hi): return [r for r in rows if lo <= r["_ep"] <= hi]
     # episode metrics CSV
     ep_fields = ["experiment","config_name","algorithm","seed","episode","task_id","task_index","task_order","round","order_round","round_pos",
@@ -478,11 +501,11 @@ def main():
             first_last_rows.append({
                 "config_name": cfg, "algorithm": au,
                 "first500_actual_reward": f["actual_reward_mean"], "last500_actual_reward": l["actual_reward_mean"],
-                "delta_actual_reward": l["actual_reward_mean"] - f["actual_reward_mean"],
-                "first500_r_ref_A": f["r_ref_A_mean"], "last500_r_ref_A": l["r_ref_A_mean"], "delta_r_ref_A": l["r_ref_A_mean"] - f["r_ref_A_mean"],
-                "first500_r_ref_9A": f["r_ref_9A_mean"], "last500_r_ref_9A": l["r_ref_9A_mean"], "delta_r_ref_9A": l["r_ref_9A_mean"] - f["r_ref_9A_mean"],
-                "first500_r_ref_9C": f["r_ref_9C_mean"], "last500_r_ref_9C": l["r_ref_9C_mean"], "delta_r_ref_9C": l["r_ref_9C_mean"] - f["r_ref_9C_mean"],
-                "first500_sr": f["sr"], "last500_sr": l["sr"], "delta_sr": l["sr"] - f["sr"], "delta_sr_pp": (l["sr"] - f["sr"]) * 100,
+                "delta_actual_reward": dsub(l["actual_reward_mean"], f["actual_reward_mean"]),
+                "first500_r_ref_A": f["r_ref_A_mean"], "last500_r_ref_A": l["r_ref_A_mean"], "delta_r_ref_A": dsub(l["r_ref_A_mean"], f["r_ref_A_mean"]),
+                "first500_r_ref_9A": f["r_ref_9A_mean"], "last500_r_ref_9A": l["r_ref_9A_mean"], "delta_r_ref_9A": dsub(l["r_ref_9A_mean"], f["r_ref_9A_mean"]),
+                "first500_r_ref_9C": f["r_ref_9C_mean"], "last500_r_ref_9C": l["r_ref_9C_mean"], "delta_r_ref_9C": dsub(l["r_ref_9C_mean"], f["r_ref_9C_mean"]),
+                "first500_sr": f["sr"], "last500_sr": l["sr"], "delta_sr": dsub(l["sr"], f["sr"]), "delta_sr_pp": (dsub(l["sr"], f["sr"]) * 100 if dsub(l["sr"], f["sr"]) is not None else None),
                 "first500_success_single_step_ms": f["success_single_step_avg_ms"], "last500_success_single_step_ms": l["success_single_step_avg_ms"],
                 "delta_success_single_step_ms": (l["success_single_step_avg_ms"] - f["success_single_step_avg_ms"]) if (f["success_single_step_avg_ms"] is not None and l["success_single_step_avg_ms"] is not None) else None,
                 "delta_L_drop_ms": (f["success_single_step_avg_ms"] - l["success_single_step_avg_ms"]) if (f["success_single_step_avg_ms"] is not None and l["success_single_step_avg_ms"] is not None) else None,
@@ -496,7 +519,7 @@ def main():
                 "first500_zero_service_ratio": f["zero_service_ratio"], "last500_zero_service_ratio": l["zero_service_ratio"],
                 "delta_failure_reward": (l["failure_reward_mean"] - f["failure_reward_mean"]) if (f["failure_reward_mean"] is not None and l["failure_reward_mean"] is not None) else None,
             })
-            for pn in ["first500", "501_1000", "1001_2000", "2001_3000", "3001_4000", "4001_5000", "last500", "last100", "all5000"]:
+            for pn in ["first500", "501_1000", "1001_2000", "2001_3000", "3001_4000", "4001_5000", "last1000", "last500", "last100", "all5000"]:
                 m = pm[pn]
                 sfrow = {"config_name": cfg, "algorithm": au, "period": pn, "lo": dict((x[0], x[1]) for x in periods)[pn], "hi": dict((x[0], x[2]) for x in periods)[pn],
                          **{k: v for k, v in m.items() if not k.startswith("_") and k != "expert_counts"}}
