@@ -14,8 +14,8 @@ from matplotlib.ticker import MaxNLocator
 HERE = Path(__file__).resolve().parent; K10_ROOT = HERE.parent; P9K = K10_ROOT.parent
 DATA = K10_ROOT / "data"; PLOTS = K10_ROOT / "plots"; REP = K10_ROOT / "reports"
 PLOTS.mkdir(exist_ok=True)
-COLORS = {"DQN": "#1f77b4", "DDPG": "#2ca02c", "SAC": "#ff7f0e"}
-ALGOS = ["DQN", "DDPG", "SAC"]
+COLORS = {"DQN": "#1f77b4", "DDPG": "#2ca02c", "SAC": "#ff7f0e", "TD3": "#9467bd", "PPO": "#17becf"}
+ALGOS = ["DQN", "DDPG", "SAC", "TD3", "PPO"]
 EXPS = ["K9-A", "K9-C", "K10-A", "K10-B"]
 DPI = 300
 plt.rcParams.update({"font.size": 8.5, "axes.titlesize": 9.5, "axes.labelsize": 8.5, "legend.fontsize": 7.5,
@@ -60,6 +60,7 @@ def series_map(rows, key_alg="algorithm"):
 def plot_series(ax, rows, key, label_prefix=""):
     for au in ALGOS:
         sub = [r for r in rows if r["algorithm"] == au]
+        if not sub: continue
         x = [r["window_end"] for r in sub]; y = [r[key] for r in sub]
         ax.plot(x, y, color=COLORS[au], label=f"{label_prefix}{au}", linewidth=1.4)
 
@@ -110,7 +111,7 @@ def main():
             elif ci == 1: ax.set_ylabel("SR")
             else: ax.set_ylabel("Latency (ms)")
             ax.legend(loc="best", frameon=False, ncol=2 if ci == 1 else 1)
-    fig.suptitle("K10-A / K10-B: M100 actual reward, success rate, and success single-step latency (DQN/DDPG/SAC)", y=1.00, fontsize=11)
+    fig.suptitle("K10-A / K10-B: M100 actual reward, success rate, and success single-step latency (DQN/DDPG/SAC/TD3/PPO)", y=1.00, fontsize=11)
     add_note(fig, "M100 = real trailing 100 episodes by ending episode (no smoothing); x = ending episode 0-5000. Actual training reward per K10-A/K10-B formulas. "
                   + ("NOTE: values outside [0,1] exist; main reward panels use [0,1] and a FULL-range version is provided." if out_of_range else "Reward panel y-range [0,1] per specification."))
     fig.tight_layout(rect=[0, 0.025, 1, 0.97]); save(fig, "K10_AB_M100_2x3")
@@ -219,7 +220,7 @@ def main():
             elif ci == 1: ax.set_ylabel("SR")
             else: ax.set_ylabel("Latency (ms)")
             if ri == 3: ax.set_xlabel("Episode")
-    fig.suptitle("K9-A / K9-C / K10-A / K10-B comparison (M100): actual reward, SR, success single-step latency", y=1.00, fontsize=12)
+    fig.suptitle("K9-A / K9-C / K10-A / K10-B comparison (M100): actual reward, SR, success single-step latency (K9: 3 algos; K10: 5 algos)", y=1.00, fontsize=12)
     add_note(fig, "Reward functions differ across experiments: K9-A S*(0.3+0.7*(1-L/400)); K9-C S*(1-L/400); K10-A 0.1S+0.9*(1-L/400); K10-B 0.1S+0.9*(1-L/B_i). "
                   "Actual training reward shown (not directly comparable across formulas); see K9_K10_COMMON_REFERENCE_REWARD_M100 for unified formulas. K9-A/K9-C are real historical runs (recomputed from raw per-task logs).")
     fig.tight_layout(rect=[0, 0.02, 1, 0.975]); save(fig, "K9_K10_COMPARISON_M100")
@@ -310,7 +311,7 @@ def main():
         ("actual_reward_std", "Within-last500 actual reward std", "Reward std"),
     ]
     fig, axes = plt.subplots(2, 3, figsize=(14.2, 7.6))
-    x = np.arange(len(EXPS)); width = 0.25
+    x = np.arange(len(EXPS)); width = 0.8 / len(ALGOS)
     bar_rows = []
     for pi, (key, title, ylabel) in enumerate(panels8):
         ax = axes[pi // 3, pi % 3]
@@ -323,16 +324,16 @@ def main():
                 else:
                     v = by.get((exp, au, "last500"), {}).get(key, np.nan)
                 vals.append(np.nan if v is None else v)
-            bars = ax.bar(x + (ai - 1) * width, vals, width=width, color=COLORS[au], label=au, edgecolor="white", linewidth=0.4)
+            bars = ax.bar(x + (ai - (len(ALGOS) - 1) / 2) * width, vals, width=width, color=COLORS[au], label=au, edgecolor="white", linewidth=0.4)
             for xi, v, b in zip(x, vals, bars):
                 if v is None or (isinstance(v, float) and not np.isfinite(v)): continue
                 ax.text(b.get_x() + b.get_width() / 2, v + (0.01 * (abs(v) + 1e-9)), f"{v:.3g}" if abs(v) >= 100 else f"{v:.3f}",
                         ha="center", va="bottom", fontsize=5.8, rotation=90)
             bar_rows.append({"metric": key, "algorithm": au, "values_json": json.dumps({e: (None if v is None or not np.isfinite(v) else v) for e, v in zip(EXPS, vals)})})
         ax.set_xticks(x); ax.set_xticklabels(EXPS); ax.set_title(title); ax.set_ylabel(ylabel)
-        ax.legend(loc="best", frameon=False, ncol=3, fontsize=6.8); ax.grid(axis="y", alpha=0.25)
-    fig.suptitle("K9-A / K9-C / K10-A / K10-B last-500 comparison by algorithm (bars annotated with values)", y=1.00, fontsize=11.5)
-    add_note(fig, "Actual training rewards differ by reward function; reward-improvement magnitudes and std are per-run actual rewards (not directly comparable across formulas); R_ref_9A is unified offline reference (T=0 ->0; success-gated). K9-A/K9-C recomputed from raw historical per-task logs. Last 500 episodes = 4501-5000.")
+        ax.legend(loc="best", frameon=False, ncol=3, fontsize=6.4); ax.grid(axis="y", alpha=0.25)
+    fig.suptitle("K9-A / K9-C / K10-A / K10-B last-500 comparison by algorithm (K9: 3 algos; K10: 5 algos; bars annotated with values)", y=1.00, fontsize=11.5)
+    add_note(fig, "Actual training rewards differ by reward function; reward-improvement magnitudes and std are per-run actual rewards (not directly comparable across formulas); R_ref_9A is unified offline reference (T=0 ->0; success-gated). K9-A/K9-C have historical 3 algorithms (DQN/DDPG/SAC); K10-A/K10-B have 5 algorithms (DQN/DDPG/SAC/TD3/PPO). K9-A/K9-C recomputed from raw historical per-task logs. Last 500 episodes = 4501-5000.")
     fig.tight_layout(rect=[0, 0.03, 1, 0.97]); save(fig, "K9_K10_LAST500_COMPARISON")
     write_source("K9_K10_LAST500_COMPARISON_source.csv",
                  [{"experiment": exp, "algorithm": au,

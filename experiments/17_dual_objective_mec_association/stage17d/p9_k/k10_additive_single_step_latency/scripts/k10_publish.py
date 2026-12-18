@@ -17,6 +17,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--message", default=""); ap.add_argument("--paths", nargs="*", default=None)
     ap.add_argument("--retries", type=int, default=4); ap.add_argument("--sleep", type=int, default=15)
+    ap.add_argument("--push-timeout", type=int, default=120)
     ap.add_argument("--push-only", action="store_true"); args = ap.parse_args()
     lockf = open(LOCK, "w")
     try: fcntl.flock(lockf, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -50,9 +51,9 @@ def main():
         for i in range(args.retries):
             try:
                 p = run(["git", "-c", "http.version=HTTP/1.1", "-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=20",
-                         "push", "origin", f"HEAD:{BRANCH}"], timeout=120)
+                         "push", "origin", f"HEAD:{BRANCH}"], timeout=int(args.push_timeout))
             except subprocess.TimeoutExpired:
-                last_err = "push timeout 120s"; time.sleep(args.sleep); continue
+                last_err = f"push timeout {args.push_timeout}s"; time.sleep(args.sleep); continue
             if p.returncode == 0:
                 try: ls = run(["git", "ls-remote", "origin", f"refs/heads/{BRANCH}"], timeout=30)
                 except subprocess.TimeoutExpired: last_err = "ls-remote timeout"; time.sleep(args.sleep); continue

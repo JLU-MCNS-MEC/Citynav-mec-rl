@@ -14,12 +14,14 @@ HERE = Path(__file__).resolve().parent; K10_ROOT = HERE.parent; P9K = K10_ROOT.p
 for p in [HERE, P9K / "scripts", REPO / "experiments/17_dual_objective_mec_association/stage17d/p9_k/scripts"]:
     if str(p) not in sys.path: sys.path.insert(0, str(p))
 from k10_common import K10Replay, D_REF_MS, CONFIGS, sr_estimate
+from k10_ext_common import K10PpoBuffer
 RUNROOT = Path("/data/citynav_mec/runs/p9_k/k10")
 K9RUN = Path("/data/citynav_mec/runs/p9_k/k9"); K9CRUN = Path("/data/citynav_mec/runs/p9_k/k9c")
 LOGD = Path("/data/citynav_mec/logs/p9_k10")
 REP = K10_ROOT / "reports"; DATA = K10_ROOT / "data"; PLOTS = K10_ROOT / "plots"; MAN = K10_ROOT / "manifests"
 for x in [REP, DATA, PLOTS, MAN]: x.mkdir(exist_ok=True)
-CONFIG_NAMES = ["K10-A", "K10-B"]; ALGOS = ["dqn", "ddpg", "sac"]; ALG_UP = {"dqn": "DQN", "ddpg": "DDPG", "sac": "SAC"}; UPS = ["DQN", "DDPG", "SAC"]
+CONFIG_NAMES = ["K10-A", "K10-B"]; ALGOS = ["dqn", "ddpg", "sac", "td3", "ppo"]; ALG_UP = {"dqn": "DQN", "ddpg": "DDPG", "sac": "SAC", "td3": "TD3", "ppo": "PPO"}; UPS = ["DQN", "DDPG", "SAC", "TD3", "PPO"]
+HIST_ALGOS = ["dqn", "ddpg", "sac"]; HIST_UPS = ["DQN", "DDPG", "SAC"]
 HIST_EXPS = ["K9-A", "K9-C", "K10-A", "K10-B"]
 FAILURE_TYPES = ["out_of_bounds", "premature_stop", "step_cap", "collision", "energy_budget_exhausted", "no_feasible_mec", "invalid_mec_action"]
 EXPERTS = ["small", "medium", "ts", "tm", "large"]
@@ -226,38 +228,39 @@ def convergence_stats(series, key):
             "min": float(vals.min()), "max": float(vals.max()),
             "linear_slope_per_ep": float(np.polyfit(x, vals, 1)[0]) if len(vals) >= 2 else None}
 
-def separation_by_algo(series_by_algo, key):
+def separation_by_algo(series_by_algo, key, algo_list=None):
+    if algo_list is None: algo_list = [a for a in UPS if a in series_by_algo]
     by = {}
-    for au in UPS:
+    for au in algo_list:
         ser = series_by_algo[au]; vals = np.asarray([float(r[key]) for r in ser if r.get(key) is not None], float)
         by[au] = {"mean": float(vals.mean()) if len(vals) else None, "std": float(vals.std(ddof=0)) if len(vals) else None,
                   "min": float(vals.min()) if len(vals) else None, "max": float(vals.max()) if len(vals) else None, "n": int(len(vals))}
-    means = [by[au]["mean"] for au in UPS if by[au]["mean"] is not None]
-    stds = [by[au]["std"] for au in UPS if by[au]["std"] is not None and by[au]["mean"] is not None]
+    means = [by[au]["mean"] for au in algo_list if by[au]["mean"] is not None]
+    stds = [by[au]["std"] for au in algo_list if by[au]["std"] is not None and by[au]["mean"] is not None]
     rng = float(max(means) - min(means)) if len(means) >= 2 else None
     mw = float(np.mean(stds)) if stds else None
     pooled = float(np.sqrt(np.mean(np.asarray(stds) ** 2))) if stds else None
     sep = (rng / mw) if (rng is not None and mw and mw > 0) else None
     sep_pool = (rng / pooled) if (rng is not None and pooled and pooled > 0) else None
     pairs = []; pair_abs = []; corrs = []
-    for i in range(len(UPS)):
-        for j in range(i + 1, len(UPS)):
-            a = by[UPS[i]]; b = by[UPS[j]]
+    for i in range(len(algo_list)):
+        for j in range(i + 1, len(algo_list)):
+            a = by[algo_list[i]]; b = by[algo_list[j]]
             if a["mean"] is not None and b["mean"] is not None:
                 pair_abs.append(abs(a["mean"] - b["mean"]))
             if a["std"] is not None and b["std"] is not None and a["mean"] is not None and b["mean"] is not None:
                 sd = math.sqrt(0.5 * (a["std"] ** 2 + b["std"] ** 2))
                 pairs.append(abs(a["mean"] - b["mean"]) / (sd if sd > 0 else 1e-12))
             # aligned series correlation
-            da = {int(r["window_end"]): r.get(key) for r in series_by_algo[UPS[i]]}
-            db = {int(r["window_end"]): r.get(key) for r in series_by_algo[UPS[j]]}
+            da = {int(r["window_end"]): r.get(key) for r in series_by_algo[algo_list[i]]}
+            db = {int(r["window_end"]): r.get(key) for r in series_by_algo[algo_list[j]]}
             common = sorted(set(da) & set(db))
             xa = np.asarray([float(da[t]) for t in common if da[t] is not None and db[t] is not None], float)
             xb = np.asarray([float(db[t]) for t in common if da[t] is not None and db[t] is not None], float)
             if len(xa) >= 2 and xa.std() > 0 and xb.std() > 0:
-                corrs.append({"pair": f"{UPS[i]}-{UPS[j]}", "corr": float(np.corrcoef(xa, xb)[0, 1])})
+                corrs.append({"pair": f"{algo_list[i]}-{algo_list[j]}", "corr": float(np.corrcoef(xa, xb)[0, 1])})
     # rank preservation: ordering by last1000 mean, fraction of windows matching pairwise rank
-    ordered = sorted([au for au in UPS if by[au]["mean"] is not None], key=lambda au: by[au]["mean"], reverse=True)
+    ordered = sorted([au for au in algo_list if by[au]["mean"] is not None], key=lambda au: by[au]["mean"], reverse=True)
     rank_ok = 0; rank_total = 0
     for t in range(1001):
         we = 4000 + 1 + t
@@ -411,10 +414,19 @@ def audit_k10_run(cfg, algo, rows):
                    "weights_match": abs(float(d.get("alpha", -1)) - 0.1) < 1e-12 and abs(float(d.get("beta", -1)) - 0.9) < 1e-12 and abs(float(d.get("lambda_hist", -1)) - cmeta["lambda_hist"]) < 1e-12})
         hist_exp = [1 if x["_S"] else 0 for x in rows[-100:]]
         ck["hist_sr_window_match"] = (list(d.get("hist_sr", [])) == hist_exp)
-        rp = d.get("replay", {}); ck["buffer_rows"] = int(rp.get("size", 0))
-        cap = max(int(d.get("config", {}).get("replay_cap", 50000)), int(rp.get("size", 0)) + 1)
-        rr = K10Replay(159, 10, cap, 0, alpha=0.1, beta=0.9, d_ref=400.0, lambda_hist=cmeta["lambda_hist"])
-        rr.load_state_dict(rp); ck["buffer_audit"] = rr.audit()
+        if algo == "ppo":
+            pb = d.get("ppo_buf")
+            if pb is None:
+                ck["buffer_audit"] = {"pass": False, "error": "missing ppo_buf in PPO checkpoint"}
+                ck["buffer_rows"] = 0
+            else:
+                pbuf = K10PpoBuffer(cfg, alpha=0.1, beta=0.9, lambda_hist=cmeta["lambda_hist"], d_ref=400.0)
+                pbuf.load_state_dict(pb); ck["buffer_rows"] = int(len(pbuf)); ck["buffer_audit"] = pbuf.audit()
+        else:
+            rp = d.get("replay", {}); ck["buffer_rows"] = int(rp.get("size", 0))
+            cap = max(int(d.get("config", {}).get("replay_cap", 50000)), int(rp.get("size", 0)) + 1)
+            rr = K10Replay(159, 10, cap, 0, alpha=0.1, beta=0.9, d_ref=400.0, lambda_hist=cmeta["lambda_hist"])
+            rr.load_state_dict(rp); ck["buffer_audit"] = rr.audit()
         ck["pass"] = bool(ck["exists"] and ck.get("k10") and ck.get("config_match") and ck.get("algorithm_match")
                           and ck.get("weights_match") and ck.get("episode") == 5000 and ck.get("hist_sr_window_match")
                           and ck["buffer_audit"].get("pass"))
@@ -458,7 +470,7 @@ def main():
     # historical K9-A/K9-C recomputed
     hist_rows = {}
     for exp in ["K9-A", "K9-C"]:
-        for a in ALGOS:
+        for a in HIST_ALGOS:
             p = (K9RUN / "K9-A" / f"D_{a}/history.jsonl") if exp == "K9-A" else (K9CRUN / f"D_{a}/history.jsonl")
             hist_rows[(exp, a)] = parse_rows(p, exp, strict=False)
     # periods and metrics
@@ -477,7 +489,8 @@ def main():
                  "r_ref_A","r_ref_9A","r_ref_9C","zero_service_task","zero_service_reason",
                  "learning_rate","epsilon","exploration_rate","sac_alpha","temperature","critic_loss","actor_loss","entropy",
                  "replay_size","update_count","elapsed_time","gpu","expert_selection","expert_selection_ratio","model_selection",
-                 "buffer_reward_matches_log","terminal_events","energy_j"]
+                 "buffer_reward_matches_log","terminal_events","energy_j","extension","rollout_buffer_size",
+                 "ppo_clip","ppo_entropy","ppo_target_kl","ppo_gae_lambda","policy_delay","tau","exploration_params"]
     ep_rows = []
     for cfg in CONFIG_NAMES:
         for a in ALGOS:
@@ -489,7 +502,7 @@ def main():
         for a in ALGOS:
             ser = m100_rows(histories[(cfg, a)], cfg); series_k10[(cfg, a)] = ser; m100_k10.extend(ser)
     for exp in ["K9-A", "K9-C"]:
-        for a in ALGOS:
+        for a in HIST_ALGOS:
             ser = m100_rows(hist_rows[(exp, a)], exp); series_k9[(exp, a)] = ser; m100_k9.extend(ser)
     # first500 / last500 comparison & success/failure metrics & stability
     first_last_rows = []; sf_rows = []; stability_rows = []; stab_summary = {}
@@ -570,17 +583,22 @@ def main():
             "avg_m100_success_single_step_last1000_std": avgst("success_single_step_avg_ms", "std"),
             "avg_m100_success_D_last1000_std": avgst("success_D_avg_ms", "std"),
         }
-    # algorithm separation for K10-A/K10-B/K9-A/K9-C
-    sep_rows = []; sep_summary = {}
+    # algorithm separation for K10-A/K10-B (5 algos) and K9-A/K9-C (3 historical algos)
+    sep_rows = []; sep_summary = {}; sep_summary_m3 = {}
     for exp in HIST_EXPS:
-        series_map = {au: ([r for r in series_k10[(exp, a)] if r["window_end"] > 4000] if exp in CONFIG_NAMES else [r for r in series_k9[(exp, a)] if r["window_end"] > 4000]) for a, au in ALG_UP.items()}
-        sep_summary[exp] = {}
+        alg_list = UPS if exp in CONFIG_NAMES else HIST_UPS
+        series_map = {au: ([r for r in series_k10[(exp, a)] if r["window_end"] > 4000] if exp in CONFIG_NAMES else [r for r in series_k9[(exp, a)] if r["window_end"] > 4000]) for a, au in ALG_UP.items() if a in (ALGOS if exp in CONFIG_NAMES else HIST_ALGOS)}
+        sep_summary[exp] = {}; sep_summary_m3[exp] = {}
         for key in ["actual_reward_mean", "r_ref_A_mean", "r_ref_9A_mean", "r_ref_9C_mean", "sr", "success_single_step_avg_ms", "all_task_single_step_avg_ms", "success_D_avg_ms"]:
-            d = separation_by_algo(series_map, key); sep_summary[exp][key] = d
-            sep_rows.append({"experiment": exp, "metric": key,
-                             "mean_DQN": d["by_algo"]["DQN"]["mean"], "std_DQN": d["by_algo"]["DQN"]["std"],
-                             "mean_DDPG": d["by_algo"]["DDPG"]["mean"], "std_DDPG": d["by_algo"]["DDPG"]["std"],
-                             "mean_SAC": d["by_algo"]["SAC"]["mean"], "std_SAC": d["by_algo"]["SAC"]["std"],
+            d = separation_by_algo(series_map, key, alg_list); sep_summary[exp][key] = d
+            d3 = separation_by_algo(series_map, key, HIST_UPS); sep_summary_m3[exp][key] = d3
+            bym = d["by_algo"]
+            sep_rows.append({"experiment": exp, "metric": key, "algorithms": "-".join(alg_list),
+                             "mean_DQN": bym.get("DQN",{}).get("mean"), "std_DQN": bym.get("DQN",{}).get("std"),
+                             "mean_DDPG": bym.get("DDPG",{}).get("mean"), "std_DDPG": bym.get("DDPG",{}).get("std"),
+                             "mean_SAC": bym.get("SAC",{}).get("mean"), "std_SAC": bym.get("SAC",{}).get("std"),
+                             "mean_TD3": bym.get("TD3",{}).get("mean"), "std_TD3": bym.get("TD3",{}).get("std"),
+                             "mean_PPO": bym.get("PPO",{}).get("mean"), "std_PPO": bym.get("PPO",{}).get("std"),
                              "range_of_algo_means": d["range_of_algo_means"],
                              "mean_within_algo_std": d["mean_within_algo_std"],
                              "pooled_within_std": d["pooled_within_std"],
@@ -591,7 +609,12 @@ def main():
                              "pairwise_min_abs_sep": d["pairwise_min_abs_sep"],
                              "pairwise_correlations_json": json.dumps(d["pairwise_correlations"]),
                              "rank_order": "-".join(d["rank_order_last1000_means"]),
-                             "rank_preservation_fraction": d["rank_preservation_fraction"]})
+                             "rank_preservation_fraction": d["rank_preservation_fraction"],
+                             "separation_range_over_within_3algo": d3["separation_range_over_within"],
+                             "pairwise_mean_abs_diff_3algo": d3["pairwise_mean_abs_diff"],
+                             "pairwise_mean_abs_sep_3algo": d3["pairwise_mean_abs_sep"],
+                             "rank_order_3algo": "-".join(d3["rank_order_last1000_means"]),
+                             "rank_preservation_fraction_3algo": d3["rank_preservation_fraction"]})
     # history-SR analysis K10-B and decomposition K10-B vs K10-A
     k10b_sr_rows = []; k10b_sr_summary = {}
     for a in ALGOS:
@@ -649,7 +672,7 @@ def main():
     # K9-K10 unified reference metrics & M100 source data
     common_rows = []; common_m100 = []
     for exp in HIST_EXPS:
-        for a in ALGOS:
+        for a in (ALGOS if exp in CONFIG_NAMES else HIST_ALGOS):
             au = ALG_UP[a]
             if exp in CONFIG_NAMES:
                 rows_src = histories[(exp, a)]; ser = series_k10[(exp, a)]
@@ -686,10 +709,11 @@ def main():
     summary = {
         "generated_at": nowstr(), "all_tasks_complete": all_complete, "audit_pass": audit_pass,
         "run_audit": run_audit, "stability_last1000": stab_summary, "stability_means": stability_means,
-        "algorithm_separation": sep_summary, "first500_last500": first_last_rows,
+        "algorithm_separation": sep_summary, "matched_3algo_separation": sep_summary_m3, "first500_last500": first_last_rows,
+        "algorithms": ALGOS, "extension_algorithms": ["td3","ppo"], "historical_algorithms": HIST_ALGOS, "total_episode_target": 50000,
         "success_failure_metrics": sf_rows, "task_repeat_analysis": repeat_map,
         "k10b_history_sr": k10b_sr_summary, "k10_ab_decomposition": k10_ab_decomp,
-        "k9a_k9c_recomputed_rows": {f"{e}-{a}": len(hist_rows[(e, a)]) for e in ["K9-A", "K9-C"] for a in ALGOS},
+        "k9a_k9c_recomputed_rows": {f"{e}-{a}": len(hist_rows[(e, a)]) for e in ["K9-A", "K9-C"] for a in HIST_ALGOS},
         "periods_defined": {p: [lo, hi] for p, lo, hi in periods},
         "definitions": {
             "K10-A": "G=0.1*S+0.9*(1-L/400), T>0; T=0 failure 0; step r_lat=-0.9*Δc; terminal(T>0)=+0.9+0.1S",
@@ -754,7 +778,7 @@ def main():
     lines += ["", "## 3. 口径检查",
               "- 环境 `env500.json d_max_ms=400.0 ms`；D_ref=400ms；D_i=env.cumulative_coll_latency_ms（有效服务 d_coll_ms 之和）；T_i=env.completed_inference_count=valid_service_count；L_i=D_i/T_i；c_i=D_i/(T_i*B_i)；未裁剪奖励/时延。",
               "- 历史 SR 窗口：每 run 独立，最多最近100个已完成任务；H_raw=(sum(prev)+10)/(n+20)；H_i=clip(H_raw,0.2,1.0)；K10-A lambda=0 B=400；K10-B lambda=0.5 B=200*(1+H_i)；每 Episode 开始确定并固定，终止结算后才更新；状态特征 reward.sr_base=H_raw 未截断。",
-              "- 逐步奖励恒等式：T>0 `Σr=-0.9*c_T + (0.9+0.1*S)`，失败无退款/无抵消；T=0 失败 `Σr=0` 不发放0.9；终止补偿仅一次；Replay 存实际训练奖励；DQN n-step 含真实终态；DDPG/SAC 使用实际奖励。",
+              "- 逐步奖励恒等式：T>0 `Σr=-0.9*c_T + (0.9+0.1*S)`，失败无退款/无抵消；T=0 失败 `Σr=0` 不发放0.9；终止补偿仅一次；Replay/PPO rollout 存实际训练奖励；DQN n-step 含真实终态；DDPG/SAC/TD3 使用实际奖励；PPO 通过 GAE 使用实际逐步奖励；TD3/PPO 扩展 run 与基础 3 算法同奖励、同状态、同环境、同超参。",
               "- 统一参考 R_ref_A/9A/9C 仅离线计算并记录日志，不参与训练/不进 Replay；K9-A/K9-C 历史逐任务日志已离线重算统一口径。", "",
               f"- 结论：奖励/步和/零服务/历史SR无泄漏/Replay/checkpoint 审计 {'PASS' if audit_pass else 'FAIL'}。"]
     (REP / "K10_REWARD_CORRECTNESS_AUDIT.md").write_text("\n".join(lines) + "\n")

@@ -19,7 +19,8 @@ for p in [REP, DATA, PLOTS, MAN]: p.mkdir(exist_ok=True)
 REL = "experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency"
 BRANCH = "exp/citynav-mec-fixed50m-topdown"
 REPO_URL = "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl"
-CONFIGS = ["K10-A", "K10-B"]; CONFIG_NAMES = CONFIGS; ALGOS = ["dqn", "ddpg", "sac"]; UPS = ["DQN", "DDPG", "SAC"]; ALG_UP = {"dqn": "DQN", "ddpg": "DDPG", "sac": "SAC"}
+CONFIGS = ["K10-A", "K10-B"]; CONFIG_NAMES = CONFIGS; ALGOS = ["dqn", "ddpg", "sac", "td3", "ppo"]; UPS = ["DQN", "DDPG", "SAC", "TD3", "PPO"]; ALG_UP = {"dqn": "DQN", "ddpg": "DDPG", "sac": "SAC", "td3": "TD3", "ppo": "PPO"}
+HIST_ALGOS = ["dqn", "ddpg", "sac"]; HIST_UPS = ["DQN", "DDPG", "SAC"]
 EXPS = ["K9-A", "K9-C", "K10-A", "K10-B"]
 REQ_REPORTS = ["K10_FINAL_REPORT.md", "K10_REWARD_SPEC.md", "K10_TRAINING_SUMMARY.md", "K10_REWARD_CONVERGENCE_ANALYSIS.md",
                "K10_SUCCESS_FAILURE_ANALYSIS.md", "K10_HISTORY_SR_ANALYSIS.md", "K9_K10_COMPARISON_REPORT.md", "K10_NEXT_STAGE_RECOMMENDATION.md"]
@@ -95,13 +96,16 @@ def m100_stats(rows, exp, au, key, lo=4001, hi=5000):
 def analyze():
     summary, fl, sf, cm, sep, stab, common_rows, m100_rows, k10b_rows, fl_rows, stab_rows, sep_rows, sf_rows = build()
     # helper aggregates for Q answers
+    def algos_for(exp): return UPS if exp in CONFIG_NAMES else HIST_UPS
+    def algos_lower_for(exp): return ALGOS if exp in CONFIG_NAMES else HIST_ALGOS
     def cmv(exp, au, period, key): return cm.get((exp, au, period), {}).get(key)
-    def exp_mean(exp, period, key, algos=UPS):
+    def exp_mean(exp, period, key, algos=None):
+        if algos is None: algos = algos_for(exp)
         vs = [cmv(exp, au, period, key) for au in algos if cmv(exp, au, period, key) is not None]
         return float(np.mean(vs)) if vs else None
     def exp_stab_mean(exp, key, field="std", algo_metric_key=None):
         f = []
-        for au in UPS:
+        for au in algos_for(exp):
             if exp in CONFIG_NAMES:
                 r = stab.get((exp, au, algo_metric_key or key)); v = r.get(field) if r else None
             else:
@@ -119,10 +123,11 @@ def analyze():
     stab_all = {}
     for exp in EXPS:
         stab_all[exp] = {}
+        _al = algos_for(exp)
         for k in ["actual_reward_mean", "r_ref_A_mean", "r_ref_9A_mean", "r_ref_9C_mean", "sr", "success_single_step_avg_ms", "all_task_single_step_avg_ms", "success_D_avg_ms"]:
-            stab_all[exp][k] = {au: m100_stats(m100_rows, exp, au, k) for au in UPS}
-            means = [stab_all[exp][k][au]["mean"] for au in UPS if stab_all[exp][k][au]["mean"] is not None]
-            stds = [stab_all[exp][k][au]["std"] for au in UPS if stab_all[exp][k][au]["std"] is not None]
+            stab_all[exp][k] = {au: m100_stats(m100_rows, exp, au, k) for au in _al}
+            means = [stab_all[exp][k][au]["mean"] for au in _al if stab_all[exp][k][au]["mean"] is not None]
+            stds = [stab_all[exp][k][au]["std"] for au in _al if stab_all[exp][k][au]["std"] is not None]
             stab_all[exp][k]["avg_mean"] = float(np.mean(means)) if means else None
             stab_all[exp][k]["avg_std"] = float(np.mean(stds)) if stds else None
     # SR/decomposition
@@ -133,7 +138,7 @@ def analyze():
     q1_lines = []
     for exp in ["K9-A", "K10-A", "K10-B"]:
         a = stab_all[exp]["actual_reward_mean"]; r = stab_all[exp]["r_ref_A_mean"]
-        q1_lines.append(f"- {exp}: last1000 M100 actual reward avg std={f4(a['avg_std'])}, avg CV={f4(np.mean([a[au]['cv'] for au in UPS if a[au]['cv'] is not None]))}; 统一口径 R_ref_A avg std={f4(r['avg_std'])}")
+        q1_lines.append(f"- {exp}: last1000 M100 actual reward avg std={f4(a['avg_std'])}, avg CV={f4(np.mean([a[au]['cv'] for au in algos_for(exp) if a[au]['cv'] is not None]))}; 统一口径 R_ref_A avg std={f4(r['avg_std'])}")
     k9a_std = stab_all["K9-A"]["actual_reward_mean"]["avg_std"]; k10a_std = stab_all["K10-A"]["actual_reward_mean"]["avg_std"]
     k9a_ref_std = stab_all["K9-A"]["r_ref_A_mean"]["avg_std"]; k10a_ref_std = stab_all["K10-A"]["r_ref_A_mean"]["avg_std"]
     q1_improved = (k10a_std is not None and k9a_std is not None and k10a_std < k9a_std) or (k10a_ref_std is not None and k9a_ref_std is not None and k10a_ref_std < k9a_ref_std)
@@ -143,7 +148,7 @@ def analyze():
     # Q2
     q2_rows = []
     for exp in ["K9-A", "K10-A"]:
-        for au in UPS:
+        for au in algos_for(exp):
             f = cm.get((exp, au, "first500"), {}); l = cm.get((exp, au, "last500"), {})
             q2_rows.append((exp, au, f.get("actual_reward_mean"), l.get("actual_reward_mean"),
                             (l.get("actual_reward_mean") - f.get("actual_reward_mean")) if (f.get("actual_reward_mean") is not None and l.get("actual_reward_mean") is not None) else None,
@@ -153,8 +158,8 @@ def analyze():
     q2_k10_actual_improved = sum(1 for r in q2_rows if r[0] == "K10-A" and r[4] is not None and r[4] > 0)
     q2_k10_refA_improved = sum(1 for r in q2_rows if r[0] == "K10-A" and r[5] is not None and r[5] > 0)
     q2_k9a_refA_improved = sum(1 for r in q2_rows if r[0] == "K9-A" and r[5] is not None and r[5] > 0)
-    q2_ans = (f"K10-A 三个算法中实际奖励 first500→last500 改善 {q2_k10_actual_improved}/3、统一 R_ref_A 改善 {q2_k10_refA_improved}/3；同口径 K9-A R_ref_A 改善 {q2_k9a_refA_improved}/3。"
-              + ("去成功门控后奖励改善更清晰（至少按统一口径改善算法数更多或幅度更大）。" if q2_k10_refA_improved >= q2_k9a_refA_improved else "去成功门控后奖励改善清晰度未超过 K9-A（见逐算法值）。"))
+    q2_ans = (f"K10-A 的 5 个算法中实际奖励 first500→last500 改善 {q2_k10_actual_improved}/5、统一 R_ref_A 改善 {q2_k10_refA_improved}/5；K9-A 历史 3 个算法中 R_ref_A 改善 {q2_k9a_refA_improved}/3。"
+              + ("去成功门控后奖励改善更清晰（至少按统一口径改善算法数比例或幅度不低于 K9-A；注意 K10 可用 5 算法、K9-A 仅 3 算法，比较需同时参考匹配 3 算法子集）。" if q2_k10_refA_improved >= q2_k9a_refA_improved else "去成功门控后奖励改善清晰度未超过 K9-A（见逐算法值；注意算法集合不同，需参考匹配 3 算法子集）。"))
     # Q3
     cmp_ab = {}
     for au in UPS:
@@ -168,8 +173,8 @@ def analyze():
     n_b_better_ref = sum(1 for au in UPS if cmp_ab[au]["B_minus_A_refA"] is not None and cmp_ab[au]["B_minus_A_refA"] > 0)
     n_b_better_sr = sum(1 for au in UPS if cmp_ab[au]["B_minus_A_sr"] is not None and cmp_ab[au]["B_minus_A_sr"] > 0)
     n_b_lower_L = sum(1 for au in UPS if cmp_ab[au]["B_minus_A_L"] is not None and cmp_ab[au]["B_minus_A_L"] < 0)
-    q3_ans = (f"K10-B 相对 K10-A（last500）：统一 R_ref_A 更高 {n_b_better_ref}/3 个算法，SR 更高 {n_b_better_sr}/3，成功单步时延更低 {n_b_lower_L}/3；"
-              + ("因此 50% 历史SR调节带来进一步改善（按统一口径/SR/时延综合）。" if (n_b_better_ref >= 2 or (n_b_better_sr >= 2 and n_b_lower_L >= 2)) else "整体未显示明确进一步改善，结果依赖算法。"))
+    q3_ans = (f"K10-B 相对 K10-A（last500）：统一 R_ref_A 更高 {n_b_better_ref}/5 个算法，SR 更高 {n_b_better_sr}/5，成功单步时延更低 {n_b_lower_L}/5；"
+              + ("因此 50% 历史SR调节带来进一步改善（按统一口径/SR/时延综合）。" if (n_b_better_ref >= 3 or (n_b_better_sr >= 3 and n_b_lower_L >= 3)) else "整体未显示明确进一步改善，结果依赖算法。"))
     # Q4
     q4_rows = []
     for au in UPS:
@@ -189,22 +194,25 @@ def analyze():
     q5_rows = []
     for exp in EXPS:
         r = sep.get((exp, "actual_reward_mean"), {})
-        q5_rows.append((exp, r.get("range_of_algo_means"), r.get("pairwise_mean_abs_diff"), r.get("separation_range_over_within"), r.get("pairwise_mean_abs_sep"), r.get("rank_order"), r.get("rank_preservation_fraction")))
+        q5_rows.append((exp, r.get("range_of_algo_means"), r.get("pairwise_mean_abs_diff"), r.get("separation_range_over_within"), r.get("pairwise_mean_abs_sep"), r.get("rank_order"), r.get("rank_preservation_fraction"), r.get("separation_range_over_within_3algo"), r.get("pairwise_mean_abs_sep_3algo")))
     sep_actual = {exp: sep.get((exp, "actual_reward_mean"), {}).get("separation_range_over_within") for exp in EXPS}
-    wider_actual = any(sep_actual[e] is not None and sep_actual["K10-A"] is not None and sep_actual[e] > sep_actual["K9-A"] for e in ["K10-A", "K10-B"])
-    q5_ans = (f"last1000 M100 实际奖励算法分离度（range/within-std）：K9-A={f4(sep_actual.get('K9-A'))}, K9-C={f4(sep_actual.get('K9-C'))}, K10-A={f4(sep_actual.get('K10-A'))}, K10-B={f4(sep_actual.get('K10-B'))}。"
-              + ("相对 K9-A 有所扩大（至少一个 K10 配置），但需结合统一口径判断，因为实际奖励公式 scale不同。" if wider_actual else "相对 K9-A 未扩大。"))
+    sep_actual_3 = {exp: sep.get((exp, "actual_reward_mean"), {}).get("separation_range_over_within_3algo") for exp in EXPS}
+    wider_actual = any(sep_actual_3.get(e) is not None and sep_actual_3.get("K10-A") is not None and sep_actual_3[e] > sep_actual_3["K9-A"] for e in ["K10-A", "K10-B"])
+    q5_ans = (f"last1000 M100 实际奖励算法分离度（range/within-std）：5算法 K10-A={f4(sep_actual.get('K10-A'))}, K10-B={f4(sep_actual.get('K10-B'))}；K9-A={f4(sep_actual.get('K9-A'))}, K9-C={f4(sep_actual.get('K9-C'))}（K9 仅 3 算法）。"
+              f"公平匹配 3 算法子集（DQN/DDPG/SAC）分离度：K9-A={f4(sep_actual_3.get('K9-A'))}, K9-C={f4(sep_actual_3.get('K9-C'))}, K10-A={f4(sep_actual_3.get('K10-A'))}, K10-B={f4(sep_actual_3.get('K10-B'))}。"
+              + ("相对 K9-A 在匹配 3 算法子集下有所扩大（至少一个 K10 配置）；5 算法整体值受新增 TD3/PPO 影响，不能直接与 3 算法 K9 比较。" if wider_actual else "在匹配 3 算法子集下相对 K9-A 未扩大；5 算法整体值仅作描述。"))
     # Q6
     q6_rows = []
     for exp in EXPS:
         for mk in ["r_ref_A_mean", "r_ref_9A_mean", "r_ref_9C_mean"]:
             r = sep.get((exp, mk), {})
-            q6_rows.append((exp, mk, r.get("range_of_algo_means"), r.get("separation_range_over_within"), r.get("pairwise_mean_abs_sep"), r.get("pairwise_mean_abs_diff"), r.get("rank_preservation_fraction")))
+            q6_rows.append((exp, mk, r.get("range_of_algo_means"), r.get("separation_range_over_within"), r.get("pairwise_mean_abs_sep"), r.get("pairwise_mean_abs_diff"), r.get("rank_preservation_fraction"), r.get("separation_range_over_within_3algo"), r.get("pairwise_mean_abs_sep_3algo")))
     def sepv(exp, mk): return sep.get((exp, mk), {}).get("separation_range_over_within")
-    wider_ref = any((sepv("K10-A", mk) or 0) > (sepv("K9-A", mk) or 0) or (sepv("K10-B", mk) or 0) > (sepv("K9-A", mk) or 0) for mk in ["r_ref_A_mean", "r_ref_9A_mean", "r_ref_9C_mean"])
+    def sepv3(exp, mk): return sep.get((exp, mk), {}).get("separation_range_over_within_3algo")
+    wider_ref = any((sepv3("K10-A", mk) or 0) > (sepv3("K9-A", mk) or 0) or (sepv3("K10-B", mk) or 0) > (sepv3("K9-A", mk) or 0) for mk in ["r_ref_A_mean", "r_ref_9A_mean", "r_ref_9C_mean"])
     q6_ans = ("统一口径 R_ref_A/9A/9C 的 last1000 算法分离度见 K10_ALGORITHM_SEPARATION.csv 与报告表；" +
-              ("至少一个统一口径/配置相对 K9-A 扩大。" if wider_ref else "未普遍扩大（按各自统一口径看）。") +
-              " 注意各口径数值范围不同，应优先同口径比较 K10-A vs K10-B 及 K9-A/K9-C。")
+              ("在匹配 3 算法子集下至少一个统一口径/配置相对 K9-A 扩大。" if wider_ref else "在匹配 3 算法子集下未普遍扩大。") +
+              " K10 5 算法整体分离度与 K9 3 算法不可直接比较；同时给出匹配 3 算法子集结果。各口径数值范围不同，应优先同口径比较 K10-A vs K10-B 及 K9-A/K9-C。")
     # Q7
     q7_rows = []
     for cfg in CONFIG_NAMES:
@@ -212,14 +220,14 @@ def analyze():
             au = ALG_UP[a]; r = fl.get((cfg, au), {})
             q7_rows.append((cfg, au, r.get("first500_success_single_step_ms"), r.get("last500_success_single_step_ms"), r.get("delta_L_drop_ms")))
     n_L_drop = sum(1 for r in q7_rows if r[4] is not None and r[4] > 0)
-    q7_ans = (f"六个 K10 Run 中 first500→last500 成功任务单步时延下降（Delta_L>0）= {n_L_drop}/6；"
-              + ("共 3/6 或更多下降，表明时延总体下降" if n_L_drop >= 3 else "多数未下降") +
+    q7_ans = (f"10 个 K10 Run（5 算法×2 配置）中 first500→last500 成功任务单步时延下降（Delta_L>0）= {n_L_drop}/10；"
+              + ("共 5/10 或更多下降，表明时延总体下降" if n_L_drop >= 5 else "多数未下降") +
               f"。last500 成功单步时延：K10-A 均值 {f2(agg['K10-A']['last500']['success_single_step_avg_ms'])} ms，K10-B 均值 {f2(agg['K10-B']['last500']['success_single_step_avg_ms'])} ms；K9-A 均值 {f2(agg['K9-A']['last500']['success_single_step_avg_ms'])} ms，K9-C 均值 {f2(agg['K9-C']['last500']['success_single_step_avg_ms'])} ms。")
     # Q8
     sr_last500 = {f"{cfg}-{au}": cm.get((cfg, au, "last500"), {}).get("sr") for cfg in CONFIG_NAMES for au in UPS}
     sr_pass = [k for k, v in sr_last500.items() if v is not None and v >= 0.5]
-    q8_ans = (f"last500 SR≥50% 的 K10 Run：{len(sr_pass)}/6（{', '.join(f'{k}={pp(v)}' for k, v in sr_last500.items())}）。"
-              + ("三个算法在两个配置下均保持 SR≥50%。" if len(sr_pass) == 6 else "并非所有 Run 均保持 SR≥50%，需关注未达标 Run；单 seed 不能作统计显著性结论。"))
+    q8_ans = (f"last500 SR≥50% 的 K10 Run：{len(sr_pass)}/10（{', '.join(f'{k}={pp(v)}' for k, v in sr_last500.items())}）。"
+              + ("五种算法在两个配置下均保持 SR≥50%。" if len(sr_pass) == 10 else "并非所有 Run 均保持 SR≥50%，需关注未达标 Run（含新增 TD3/PPO）；单 seed 不能作统计显著性结论。"))
     # Q9/Q10 diagnostics
     q9_rows = []
     for cfg in CONFIG_NAMES:
@@ -230,28 +238,38 @@ def analyze():
                             l.get("success_reward_mean"), l.get("failure_reward_mean"), l.get("failure_steps_mean"), l.get("early_failure_ratio_all"), l.get("zero_service_ratio")))
     fail_gt_succ = sum(1 for r in q9_rows if r[6] is not None and r[7] is not None and r[7] > r[6])
     any_sr_drop = any((r[2] is not None and r[3] is not None and r[3] < r[2] - 1e-9) for r in q9_rows)
-    q9_ans = (f"检查 last500：失败平均奖励高于成功平均奖励的 Run 数={fail_gt_succ}/6；失败平均步数、early-failure 与零服务比例见表。"
-              + ("未发现通过系统性降低 SR/增加失败来换取更高奖励的明确证据（失败奖励未普遍高于成功、SR/失败结构无一致恶化）；但需结合单 seed 与任务重复分析谨慎解读。" if fail_gt_succ < 3 else "存在失败奖励接近/高于成功奖励的迹象，需警惕为追求低时延而接受失败的风险。"))
+    q9_ans = (f"检查 last500：失败平均奖励高于成功平均奖励的 Run 数={fail_gt_succ}/10；失败平均步数、early-failure 与零服务比例见表。"
+              + ("未发现通过系统性降低 SR/增加失败来换取更高奖励的明确证据（失败奖励未普遍高于成功、SR/失败结构无一致恶化）；但需结合单 seed 与任务重复分析谨慎解读。" if fail_gt_succ < 5 else "存在失败奖励接近/高于成功奖励的迹象，需警惕为追求低时延而接受失败的风险。"))
     q10_rows = []
     for cfg in CONFIG_NAMES:
         for au in UPS:
             l = cm.get((cfg, au, "last500"), {}); sf_l = sf.get((cfg, au, "last500"), {})
             q10_rows.append((cfg, au, l.get("success_single_step_avg_ms"), l.get("failure_single_step_avg_ms"), l.get("success_steps_mean"), l.get("failure_steps_mean"), l.get("early_failure_ratio_all"), l.get("failure_single_step_avg_ms") is not None and l.get("success_single_step_avg_ms") is not None and l.get("failure_single_step_avg_ms") < l.get("success_single_step_avg_ms")))
     lower_fail_L = sum(1 for r in q10_rows if r[7])
-    q10_ans = (f"last500 失败任务单步时延低于成功任务的 Run 数={lower_fail_L}/6；失败平均步数/early-failure比例见 K10_SUCCESS_FAILURE_METRICS.csv。"
+    q10_ans = (f"last500 失败任务单步时延低于成功任务的 Run 数={lower_fail_L}/10；失败平均步数/early-failure比例见 K10_SUCCESS_FAILURE_METRICS.csv。"
                "注意：失败任务因提前终止（步数少、服务次数少）天然可能单步时延较低，不能仅凭低失败时延推断策略有意快速失败；需结合early-failure、失败奖励、SR以及任务重复结果（H）综合判断，未发现明确故意快速失败证据。")
     # Q11 composite recommendation
     score = {}
     for exp in EXPS:
-        l = agg[exp]["last500"]
+        l = agg[exp]["last500"]; _al = algos_for(exp)
         reason_score = (l["r_ref_9A_mean"] or 0.0) + (l["r_ref_9C_mean"] or 0.0) + 0.5 * (l["sr"] or 0.0) - (l["success_single_step_avg_ms"] or 400.0) / 4000.0
-        sr_ok = sum(1 for au in UPS if (cm.get((exp, au, "last500"), {}).get("sr") or 0) >= 0.5)
-        score[exp] = {"score": reason_score, "sr_algos_ge_50_last500": sr_ok, "last500": l}
+        sr_ok = sum(1 for au in _al if (cm.get((exp, au, "last500"), {}).get("sr") or 0) >= 0.5)
+        # matched 3-algorithm score for fair cross-experiment ranking (DQN/DDPG/SAC)
+        m3 = {"r_ref_9A_mean": exp_mean(exp, "last500", "r_ref_9A_mean", HIST_UPS),
+              "r_ref_9C_mean": exp_mean(exp, "last500", "r_ref_9C_mean", HIST_UPS),
+              "sr": exp_mean(exp, "last500", "sr", HIST_UPS),
+              "success_single_step_avg_ms": exp_mean(exp, "last500", "success_single_step_avg_ms", HIST_UPS)}
+        m3_score = (m3["r_ref_9A_mean"] or 0.0) + (m3["r_ref_9C_mean"] or 0.0) + 0.5 * (m3["sr"] or 0.0) - (m3["success_single_step_avg_ms"] or 400.0) / 4000.0
+        sr_ok_m3 = sum(1 for au in HIST_UPS if (cm.get((exp, au, "last500"), {}).get("sr") or 0) >= 0.5)
+        score[exp] = {"score": reason_score, "sr_algos_ge_50_last500": sr_ok, "n_algos": len(_al), "last500": l,
+                      "score_3algo": m3_score, "matched3": m3, "sr_algos_ge_50_last500_3algo": sr_ok_m3}
     ranked = sorted(EXPS, key=lambda e: score[e]["score"], reverse=True)
+    ranked3 = sorted(EXPS, key=lambda e: score[e]["score_3algo"], reverse=True)
     rec = ranked[0]
-    q11_ans = (f"按 last500 统一口径 R_ref_9A + R_ref_9C + 0.5*SR - 成功单步时延/4000 的描述性综合分排序："
-               + ", ".join(f"{e}={score[e]['score']:.4f}(SR≥50%算法数 {score[e]['sr_algos_ge_50_last500']}/3)" for e in ranked)
-               + f"。在 K10-A/K10-B/K9-A/K9-C 中最建议继续深化：**{rec}**（理由见 K10_NEXT_STAGE_RECOMMENDATION.md；单 seed 描述性结论，非因果/显著性证明）。")
+    q11_ans = (f"按 last500 统一口径 R_ref_9A + R_ref_9C + 0.5*SR - 成功单步时延/4000 的描述性综合分排序（K10 5 算法、K9 3 算法）："
+               + ", ".join(f"{e}={score[e]['score']:.4f}(SR≥50%算法数 {score[e]['sr_algos_ge_50_last500']}/{score[e]['n_algos']})" for e in ranked)
+               + f"；匹配 3 算法（DQN/DDPG/SAC）子集排序：" + ", ".join(f"{e}={score[e]['score_3algo']:.4f}" for e in ranked3)
+               + f"。在 K10-A/K10-B/K9-A/K9-C 中最建议继续深化：**{rec}**（匹配3算法子集首位：{ranked3[0]}；理由见 K10_NEXT_STAGE_RECOMMENDATION.md；单 seed 描述性结论，非因果/显著性证明）。")
     # Q12
     _em_a_l = exp_mean("K10-A", "last500", "r_ref_A_mean"); _em_a_f = exp_mean("K10-A", "first500", "r_ref_A_mean")
     _em_b_l = exp_mean("K10-B", "last500", "r_ref_A_mean"); _em_b_f = exp_mean("K10-B", "first500", "r_ref_A_mean")
@@ -318,7 +336,11 @@ def build_checkpoint_manifest(summary):
                          "repo_compact_files": repo_files,
                          "note": "Checkpoints/replay large files remain on server only; manifest records paths and SHA256; no large checkpoint/replay committed to Git."}
     man = {"schema": "k10_checkpoint_manifest_v1", "generated_at": nowstr(), "experiment": "Stage17D-P9-K10",
-           "content_commit_placeholder": "filled in final stage if available", "six_runs": runs, "all_six_done": all(v["done_marker"] for v in runs.values())}
+           "content_commit_placeholder": "filled in final stage if available",
+           "runs": runs, "n_runs": len(runs), "algorithms": UPS,
+           "six_runs": {k: v for k, v in runs.items() if k.split("-")[1] in HIST_UPS},
+           "extension_four_runs": {k: v for k, v in runs.items() if k.split("-")[1] in ("TD3", "PPO")},
+           "all_runs_done": all(v["done_marker"] for v in runs.values()), "all_six_done": all(v["done_marker"] for k, v in runs.items() if k.split("-")[1] in HIST_UPS)}
     (MAN / "K10_CHECKPOINT_MANIFEST.json").write_text(json.dumps(man, indent=2) + "\n")
     return man
 
@@ -354,6 +376,14 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
     audit = summary.get("run_audit", {})
     audit_pass = summary.get("audit_pass", False); complete = summary.get("all_tasks_complete", False)
     analysis_elapsed = summary.get("analysis_elapsed_sec", None)
+    N_RUNS = len(CONFIG_NAMES) * len(ALGOS); N_ALG = len(ALGOS); N_EXT_ALG = 2; TOTAL_EPS = N_RUNS * 5000
+    def _done_dt(cfg, a):
+        p = RUNROOT / cfg / f"D_{a}/DONE"
+        return datetime.fromtimestamp(p.stat().st_mtime) if p.exists() else None
+    base_done = [d for d in (_done_dt(c, a) for c in CONFIG_NAMES for a in HIST_ALGOS) if d is not None]
+    ext_done = [d for d in (_done_dt(c, a) for c in CONFIG_NAMES for a in ["td3", "ppo"]) if d is not None]
+    base_times = (min(base_done).strftime("%Y-%m-%d %H:%M:%S"), max(base_done).strftime("%Y-%m-%d %H:%M:%S")) if base_done else ("—", "—")
+    ext_times = (min(ext_done).strftime("%Y-%m-%d %H:%M:%S"), max(ext_done).strftime("%Y-%m-%d %H:%M:%S")) if ext_done else ("—", "—")
     # timeline from summaries
     timeline = {}
     for cfg in CONFIG_NAMES:
@@ -371,17 +401,18 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
             au = ALG_UP[a]; s = timeline.get(f"{cfg}-{au}", {}); ra = audit.get(f"{cfg}-{au}", {})
             l = cm.get((cfg, au, "last500"), {})
             rows_cfg.append([cfg, au, 42, s.get("episodes", 5000), s.get("final_episode", "—"), s.get("alpha", 0.1), s.get("beta", 0.9), s.get("lambda_hist"), s.get("n_updates"), s.get("max_reward_identity_diff"), "PASS" if ra.get("pass") else "FAIL", pp(l.get("sr")), f4(l.get("actual_reward_mean"))])
-    ts_md = ["# K10 训练总结与六 Run 实际配置", "", f"生成时间：{nowstr()}；阶段：Stage 17D-P9-K10（奖励函数改进：K10-A/K10-B，DQN/DDPG/SAC，各5000 Episode，从 Episode 0 随机初始化，总计 30,000 Episode）。", "",
-             f"- 完成状态：all_tasks_complete={complete}；六 run 全部 DONE={all(str(timeline.get(f'{c}-{ALG_UP[a]}', {}).get('episodes', 0)) == '5000' for c in CONFIG_NAMES for a in ALGOS)}；总 Episode=30000。",
+    ts_md = ["# K10 训练总结与十 Run 实际配置（5 DRL × 2 配置）", "", f"生成时间：{nowstr()}；阶段：Stage 17D-P9-K10（奖励函数改进：K10-A/K10-B，基础 DQN/DDPG/SAC 6 Run + 扩展 TD3/PPO 4 Run，五算法各 5000 Episode 从 Episode 0 随机初始化，总计 50,000 Episode）。", "",
+             f"- 完成状态：all_tasks_complete={complete}；十 run（5算法×2配置）全部 DONE={all(str(timeline.get(f'{c}-{au0}', {}).get('episodes', 0)) == '5000' for c in CONFIG_NAMES for au0 in UPS)}；总 Episode={TOTAL_EPS}。",
+             f"- 阶段时间：基础 6 Run（DQN/DDPG/SAC）完成时间 {base_times[0]} → {base_times[1]}；扩展 4 Run（TD3/PPO，基础 6 Run 完成后自动启动）完成时间 {ext_times[0]} → {ext_times[1]}。",
              f"- 奖励与 Replay 审计：audit_pass={audit_pass}；详见 reports/K10_REWARD_CORRECTNESS_AUDIT.md。",
              "- 历史隔离：未加载任何 K9/K8/K7 历史权重、优化器、Replay、探索状态或历史 SR 窗口；每个 run 从空目录随机初始化；未覆盖历史结果。", "",
-             "## 1. 六 Run 实际配置与审计", "",
+             "## 1. 十 Run 实际配置与审计（含 TD3/PPO 扩展）", "",
              table(["配置", "算法", "Seed", "目标/已完成Episode", "末Episode", "alpha", "beta", "lambda_hist", "更新数", "最大奖励恒等误差", "审计", "last500 SR", "last500 实际奖励"], rows_cfg), "",
              "K10-A: `G_i=0.1*S_i+0.9*(1-L_i/400)` (T_i>0; T=0→0)；K10-B: `G_i=0.1*S_i+0.9*(1-L_i/B_i)`, `B_i=200*(1+H_i)`；逐步奖励 `r_lat=-0.9*Δc`；终止奖励 `+0.9+0.1S`（T>0 一次）；失败无抵消/退款；无裁剪 [0,1]。", "",
-             "环境/状态/超参数：159维状态（含 reward.sr_base=H_raw 未截断）；10 MEC 节点；冻结预测器与五专家；env500.json d_max_ms=400.0、max_steps=200、UAV能量360000J；seed=42 同一任务集与轮次顺序；DQN/DDPG/SAC 网络/Replay/batch/lr schedule/探索/warmup/target/更新频率/SAC alpha/DDPG noise 与已验证 K9-A 配置一致（详见 configs/k10_configs.json、reports/K10_EFFECTIVE_CONFIG_MATRIX.md 与 /data 下 each run effective_config.json）。", "",
+             "环境/状态/超参数：159维状态（含 reward.sr_base=H_raw 未截断）；10 MEC 节点；冻结预测器与五专家；env500.json d_max_ms=400.0、max_steps=200、UAV能量360000J；seed=42 同一任务集与轮次顺序；DQN/DDPG/SAC 网络/Replay/batch/lr schedule/探索/warmup/target/更新频率/SAC alpha/DDPG noise 与已验证 K9-A 配置一致；扩展 TD3/PPO 复用 K8-C/K9 已验证网络/更新/PPO rollout 设置（PPO rollout=2048, minibatch=128, epochs=4, clip=0.2, entropy=0.001, target_kl=0.02, gae_lambda=0.99；TD3 policy_delay=2, tau=0.005, target_sync_steps=200；两者 lr 3e-4→1e-4）且奖励/状态/环境/任务/seed 与基础 3 算法完全一致（详见 each run effective_config.json）。", "",
              "## 2. 训练吞吐与产物", "",
-             "- 正式启动：2026-12-18 20:48:21 北京时间；调度：GPU0 K10-A/B-DQN、GPU1 K10-A/B-DDPG、GPU2 K10-A/B-SAC（每卡2进程，全局6）。",
-             f"- 分析审计：{summary.get('analysis_elapsed_sec', 0):.1f} s；逐局 CSV {30000} 行；M100 源数据 K10 6×4901 + K9 6×4901 行；完整原始逐局日志保留于 `/data/citynav_mec/runs/p9_k/k10/{{K10-A,K10-B}}/D_{{dqn,ddpg,sac}}/history.jsonl`，并压缩副本 `K10-A/{{dqn,ddpg,sac}}/history.jsonl.gz`、`K10-B/{{dqn,ddpg,sac}}/history.jsonl.gz`；checkpoint 保留服务器并记录 SHA256 于 manifests/K10_CHECKPOINT_MANIFEST.json。",
+             "- 基础阶段 2026-12-18 20:48:21 北京时间启动：GPU0 K10-A/B-DQN、GPU1 K10-A/B-DDPG、GPU2 K10-A/B-SAC（每卡2进程，全局6）；基础 6 Run 全部完成后按用户指令自动启动扩展 TD3/PPO 4 Run（三卡并行：GPU0 K10-A-TD3 + K10-B-TD3，GPU1 K10-A-PPO，GPU2 K10-B-PPO；每 run 5000 Episode 从零随机初始化，不加载基础阶段权重/Replay/优化器）。",
+             f"- 分析审计：{summary.get('analysis_elapsed_sec', 0):.1f} s；逐局 CSV {TOTAL_EPS} 行；M100 源数据 K10 10×4901 + K9 6×4901 行；完整原始逐局日志保留于 `/data/citynav_mec/runs/p9_k/k10/{{K10-A,K10-B}}/D_{{dqn,ddpg,sac,td3,ppo}}/history.jsonl`，并压缩副本 `K10-A/{{dqn,ddpg,sac,td3,ppo}}/history.jsonl.gz`、`K10-B/{{dqn,ddpg,sac,td3,ppo}}/history.jsonl.gz`；checkpoint 保留服务器并记录 SHA256 于 manifests/K10_CHECKPOINT_MANIFEST.json。",
              "- 每个 run 保留 last.pt、prev.pt、stage_500..5000.pt、checkpoints/milestone_1000..5000.pt、stage_stats_ep1000..5000.json、final_buffer_audit.json、training_summary.json、effective_config.json、training_state.json、DONE。",
              "", "## 3. 关键结果（全部明细见 CSV/报告）", "",
              table(["实验", "算法", "last500 SR", "last500 实际奖励", "last500 成功单步时延 ms", "last500 成功累积D ms", "last500 R_ref_9A", "last500 R_ref_9C"], [
@@ -395,7 +426,7 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
     # ---------------- K10_REWARD_CONVERGENCE_ANALYSIS.md ----------------
     periods = ["first500", "501_1000", "1001_2000", "2001_3000", "3001_4000", "4001_5000", "last500", "last100"]
     conv = ["# K10 奖励收敛分析（周期、稳定性、区分度）", "", f"生成时间：{nowstr()}。单 seed 探索性分析；M100 为真实尾随100局（窗口结束 100..5000，共4901个窗口/run），无平滑/无异常删除。", "",
-            "## 1. 六 Run 周期指标（actual / 统一 R_ref_A/9A/9C、SR、成功单步时延、全任务单步时延、成功累积 D、步数）", "",
+            "## 1. 十 Run 周期指标（5 算法×2 配置；actual / 统一 R_ref_A/9A/9C、SR、成功单步时延、全任务单步时延、成功累积 D、步数）", "",
             table(["配置", "算法", "Period", "Actual", "R_ref_A", "R_ref_9A", "R_ref_9C", "SR", "成功单步ms", "全任务单步ms", "成功累积D ms", "成功步数"], [
                 [cfg, au, p, f4(s.get("actual_reward_mean")), f4(s.get("r_ref_A_mean")), f4(s.get("r_ref_9A_mean")), f4(s.get("r_ref_9C_mean")), pp(s.get("sr")),
                  f1(s.get("success_single_step_avg_ms")), f1(s.get("all_task_single_step_avg_ms")), f1(s.get("success_D_avg_ms")), f2(s.get("success_steps_mean"))]
@@ -414,12 +445,14 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
             "稳定性说明：CV=std/|mean|；当 mean≈0 时 CV 不稳定，务必结合 std/趋势判断（CSV 中已标注 cv_note）。单 seed、无跨 seed 显著性检验。", "",
             "## 4. Last1000 算法区分度（M100 曲线）", "",
             "分离度 = 算法均值极差 / 平均算法内std（range_over_within）；pairwise standardized separation = |Δmean|/sqrt(0.5(sd_i²+sd_j²))；相关为两两 M100 曲线 Pearson；rank preservation 为按 last1000 均值排序后逐窗口保持该排序的比例。", "",
-            table(["实验", "指标", "DQN mean/std", "DDPG mean/std", "SAC mean/std", "Range", "WithinStd", "Sep(", "Pairwise mean|Δ|", "Pairwise mean sep", "Rank order", "Rank preserve"], [
-                [r["experiment"], r["metric"], f"{f4(r.get('mean_DQN'))}/{f4(r.get('std_DQN'))}", f"{f4(r.get('mean_DDPG'))}/{f4(r.get('std_DDPG'))}",
-                 f"{f4(r.get('mean_SAC'))}/{f4(r.get('std_SAC'))}", f4(r.get("range_of_algo_means")), f4(r.get("mean_within_algo_std")),
+            table(["实验", "指标", "算法集", "DQN mean/std", "DDPG mean/std", "SAC mean/std", "TD3 mean/std", "PPO mean/std", "Range", "WithinStd", "Sep(range/within)", "Pairwise mean|Δ|", "Pairwise mean sep", "Rank order", "Rank preserve", "Sep3(matched)", "PairSep3(matched)"], [
+                [r["experiment"], r["metric"], r.get("algorithms"), f"{f4(r.get('mean_DQN'))}/{f4(r.get('std_DQN'))}", f"{f4(r.get('mean_DDPG'))}/{f4(r.get('std_DDPG'))}",
+                 f"{f4(r.get('mean_SAC'))}/{f4(r.get('std_SAC'))}", f"{f4(r.get('mean_TD3'))}/{f4(r.get('std_TD3'))}", f"{f4(r.get('mean_PPO'))}/{f4(r.get('std_PPO'))}",
+                 f4(r.get("range_of_algo_means")), f4(r.get("mean_within_algo_std")),
                  f4(r.get("separation_range_over_within")), f4(r.get("pairwise_mean_abs_diff")), f4(r.get("pairwise_mean_abs_sep")),
-                 r.get("rank_order"), f4(r.get("rank_preservation_fraction"))]
+                 r.get("rank_order"), f4(r.get("rank_preservation_fraction")), f4(r.get("separation_range_over_within_3algo")), f4(r.get("pairwise_mean_abs_sep_3algo"))]
                 for r in A["sep_rows"] if r["metric"] in ["actual_reward_mean", "r_ref_A_mean", "r_ref_9A_mean", "r_ref_9C_mean", "sr", "success_single_step_avg_ms"]]), "",
+            "注：K10-A/K10-B 有 5 算法（DQN/DDPG/SAC/TD3/PPO）；K9-A/K9-C 历史仅 3 算法（DQN/DDPG/SAC）。Sep3/PairSep3 为所有实验统一匹配 DQN/DDPG/SAC 三算法子集的公平对比字段。", "",
             "两两相关与完整字段见 data/K10_ALGORITHM_SEPARATION.csv。", "",
             "## 5. 图", "",
             "- plots/K10_AB_M100_2x3.png/.pdf（+ FULL 版本若 actual M100 超出[0,1]）", "- plots/K10_AB_REWARD_ZOOM_M100.png/.pdf", "- plots/K10_AB_LATENCY_DIAGNOSTICS_M100.png/.pdf", "- plots/K9_K10_COMPARISON_M100.png/.pdf", "- plots/K9_K10_COMMON_REFERENCE_REWARD_M100.png/.pdf", ""]
@@ -465,7 +498,7 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
             f = cm.get((cfg, au, "first500"), {}); l = cm.get((cfg, au, "last500"), {})
             if f.get("sr") is not None and l.get("sr") is not None: sr_changes.append(l["sr"] - f["sr"])
             if f.get("actual_reward_mean") is not None and l.get("actual_reward_mean") is not None: rew_changes.append(l["actual_reward_mean"] - f["actual_reward_mean"])
-    A_lines.append(f"**A. SR 下降与平均奖励变化的关系**：6 Run 的 last500−first500 SR 变化={[f'{x:+.4f}' for x in sr_changes]}，实际奖励变化={[f'{x:+.4f}' for x in rew_changes]}；SR 下降的 Run 中实际奖励仍可能因失败也获时延奖励而上升（见下表），因此需联合统一口径与失败奖励一起判断，不能仅看总奖励。")
+    A_lines.append(f"**A. SR 下降与平均奖励变化的关系**：10 Run 的 last500−first500 SR 变化={[f'{x:+.4f}' for x in sr_changes]}，实际奖励变化={[f'{x:+.4f}' for x in rew_changes]}；SR 下降的 Run 中实际奖励仍可能因失败也获时延奖励而上升（见下表），因此需联合统一口径与失败奖励一起判断，不能仅看总奖励。")
     # B: sync all-task vs success single-step
     sync_vals = []
     for cfg in CONFIG_NAMES:
@@ -539,7 +572,7 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
     # ---------------- K9_K10_COMPARISON_REPORT.md ----------------
     comp_rows = []
     for exp in EXPS:
-        for au in UPS:
+        for au in (UPS if exp in CONFIG_NAMES else HIST_UPS):
             l = cm.get((exp, au, "last500"), {}); a = cm.get((exp, au, "all5000"), {})
             f = cm.get((exp, au, "first500"), {})
             comp_rows.append([exp, au, pp(l.get("sr")), f4(l.get("actual_reward_mean")), f4(l.get("r_ref_A_mean")), f4(l.get("r_ref_9A_mean")), f4(l.get("r_ref_9C_mean")),
@@ -548,12 +581,12 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
                               sgn((l.get("r_ref_9A_mean") - f.get("r_ref_9A_mean")) if (l.get("r_ref_9A_mean") is not None and f.get("r_ref_9A_mean") is not None) else None)])
     comp_md = ["# K9-A / K9-C / K10-A / K10-B 对比报告", "", f"生成时间：{nowstr()}。", "",
                "## 1. 口径与公平性", "",
-               "- 四实验均 3 算法（DQN/DDPG/SAC），各 5000 Episode，seed=42，同任务集/顺序/159维状态/环境/网络/超参（仅奖励函数与是否符合本阶段授权不同）。",
+               "- K9-A/K9-C 历史为 3 算法（DQN/DDPG/SAC）；K10-A/K10-B 本次为 5 算法（DQN/DDPG/SAC + 按用户追加指令训练的 TD3/PPO 扩展 4 Run），每个 Run 5000 Episode，seed=42，同任务集/顺序/159维状态/环境/网络/超参（奖励公式不同；K10 内部五算法同奖励同超参）。",
                "- 实际训练奖励公式不同，不能直接比较奖励绝对值大小；本报告同时给出统一离线参考奖励：`R_ref_A=0.1S+0.9(1-L/400)`（T>0，不论成功失败；T=0→0）、`R_ref_9A=S*(0.3+0.7*(1-L/400))`（T>0成功）、`R_ref_9C=S*(1-L/400)`（T>0成功）；T=0 三口径均 0。统一参考仅离线计算，绝不进入训练/Replay。",
                "- K9-A/K9-C 历史逐任务日志已按统一口径离线重算（每 run 5000 局完整），M100 源 CSV 合并输出 data/K9_K10_M100_SOURCE_DATA.csv；K10-A/K10-B 为本次训练日志记录值并经逐行审计。", "",
                "## 2. Last500 对比（实际训练奖励 + 统一参考 + SR + 成功时延 + 波动）", "",
                table(["实验", "算法", "last500 SR", "last500 Actual", "R_ref_A", "R_ref_9A", "R_ref_9C", "成功单步ms", "成功累积D ms", "Actual std", "ΔActual(first→last)", "ΔR_ref_9A(first→last)"], comp_rows), "",
-               "## 3. 三算法组均值（last500 / all5000）", "",
+               "## 3. 各实验可用算法组均值（K9 3算法；K10 5算法；last500 / all5000）", "",
                table(["实验", "Period", "实际奖励均值", "R_ref_A", "R_ref_9A", "R_ref_9C", "SR", "成功单步ms", "成功D ms"], [
                    [exp, p, f4(agg[exp][p]["actual_reward_mean"]), f4(agg[exp][p]["r_ref_A_mean"]), f4(agg[exp][p]["r_ref_9A_mean"]), f4(agg[exp][p]["r_ref_9C_mean"]),
                     pp(agg[exp][p]["sr"]), f1(agg[exp][p]["success_single_step_avg_ms"]), f1(agg[exp][p]["success_D_avg_ms"])]
@@ -565,15 +598,16 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
                    for r in A["sep_rows"] if r["metric"] in ["r_ref_A_mean", "r_ref_9A_mean", "r_ref_9C_mean"]]), "",
                "## 5. 主要结论", "",
                f"- {A['q11_ans']}",
-               f"- 统一口径 last500 三算法均值：K9-A R_ref_9A={f4(agg['K9-A']['last500']['r_ref_9A_mean'])}, R_ref_9C={f4(agg['K9-A']['last500']['r_ref_9C_mean'])}; K9-C R_ref_9A={f4(agg['K9-C']['last500']['r_ref_9A_mean'])}, R_ref_9C={f4(agg['K9-C']['last500']['r_ref_9C_mean'])}; K10-A R_ref_9A={f4(agg['K10-A']['last500']['r_ref_9A_mean'])}, R_ref_9C={f4(agg['K10-A']['last500']['r_ref_9C_mean'])}; K10-B R_ref_9A={f4(agg['K10-B']['last500']['r_ref_9A_mean'])}, R_ref_9C={f4(agg['K10-B']['last500']['r_ref_9C_mean'])}。",
-               f"- 成功任务单步时延 last500 三算法均值：K9-A={f1(agg['K9-A']['last500']['success_single_step_avg_ms'])} ms, K9-C={f1(agg['K9-C']['last500']['success_single_step_avg_ms'])} ms, K10-A={f1(agg['K10-A']['last500']['success_single_step_avg_ms'])} ms, K10-B={f1(agg['K10-B']['last500']['success_single_step_avg_ms'])} ms。",
+               f"- 统一口径 last500 各实验可用算法均值（K9 3算法；K10 5算法）：K9-A R_ref_9A={f4(agg['K9-A']['last500']['r_ref_9A_mean'])}, R_ref_9C={f4(agg['K9-A']['last500']['r_ref_9C_mean'])}; K9-C R_ref_9A={f4(agg['K9-C']['last500']['r_ref_9A_mean'])}, R_ref_9C={f4(agg['K9-C']['last500']['r_ref_9C_mean'])}; K10-A R_ref_9A={f4(agg['K10-A']['last500']['r_ref_9A_mean'])}, R_ref_9C={f4(agg['K10-A']['last500']['r_ref_9C_mean'])}; K10-B R_ref_9A={f4(agg['K10-B']['last500']['r_ref_9A_mean'])}, R_ref_9C={f4(agg['K10-B']['last500']['r_ref_9C_mean'])}。",
+               f"- 成功任务单步时延 last500 各实验可用算法均值（K9 3算法；K10 5算法）：K9-A={f1(agg['K9-A']['last500']['success_single_step_avg_ms'])} ms, K9-C={f1(agg['K9-C']['last500']['success_single_step_avg_ms'])} ms, K10-A={f1(agg['K10-A']['last500']['success_single_step_avg_ms'])} ms, K10-B={f1(agg['K10-B']['last500']['success_single_step_avg_ms'])} ms。",
                "- 图：plots/K9_K10_COMPARISON_M100.png/.pdf、plots/K9_K10_COMMON_REFERENCE_REWARD_M100.png/.pdf、plots/K9_K10_LAST500_COMPARISON.png/.pdf；数据：data/K9_K10_COMMON_REFERENCE_METRICS.csv、data/K9_K10_M100_SOURCE_DATA.csv。", ""]
     (REP / "K9_K10_COMPARISON_REPORT.md").write_text("\n".join(comp_md) + "\n")
     # ---------------- K10_NEXT_STAGE_RECOMMENDATION.md ----------------
     score_str = ", ".join("{}={:.4f}".format(e, A["score"][e]["score"]) for e in A["ranked"])
-    ns = ["# K10 下一阶段建议", "", f"生成时间：{nowstr()}。**本文件仅为建议，未启动任何新实验；未开展 K10-C、0.2/0.8 实测、Dev-300、Val-Seen/Val-Unseen、固定策略复评、TD3/PPO、预测器/专家重训或超参搜索。**", "",
+    score_str3 = ", ".join("{}={:.4f}".format(e, A["score"][e]["score_3algo"]) for e in sorted(A["score"], key=lambda e: A["score"][e]["score_3algo"], reverse=True))
+    ns = ["# K10 下一阶段建议", "", f"生成时间：{nowstr()}。**本文件仅为建议，未启动任何新实验；TD3/PPO 扩展训练已按用户追加指令完成并纳入本报告；未开展 K10-C、0.2/0.8 实测、Dev-300、Val-Seen/Val-Unseen、固定策略复评、预测器/专家重训或超参搜索。**", "",
           "## 1. 推荐配置（基于本实验数据）", "",
-          f"- 描述性综合评分排序：{score_str}（评分=last500 三算法均值 R_ref_9A+R_ref_9C+0.5*SR−成功单步ms/4000；仅描述性、单seed）。",
+          f"- 描述性综合评分排序：{score_str}（评分=last500 各实验可用算法均值 R_ref_9A+R_ref_9C+0.5*SR−成功单步ms/4000；K9 3算法、K10 5算法；另给匹配3算法排序：{score_str3}；仅描述性、单seed）。",
           f"- 最建议继续深化：**{A['rec']}**。", "",
           "## 2. 综合证据摘要", "",
           table(["实验", "last500 SR", "last500 R_ref_9A", "last500 R_ref_9C", "成功单步ms", "Actual std(last1000 M100 avg)"], [
@@ -608,7 +642,7 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
     fl_table = [[r["config_name"], r["algorithm"], f4(r.get("first500_actual_reward")), f4(r.get("last500_actual_reward")), sgn(r.get("delta_actual_reward")),
                  pp(r.get("first500_sr")), pp(r.get("last500_sr")), f2(r.get("delta_sr_pp")), f1(r.get("first500_success_single_step_ms")), f1(r.get("last500_success_single_step_ms")),
                  sgn(r.get("delta_success_single_step_ms"), 2)] for r in A["fl_rows"]]
-    six_rows = [[cfg, au, "5000", "PASS" if audit.get(f"{cfg}-{au}", {}).get("pass") else "FAIL", pp(cm.get((cfg, au, "last500"), {}).get("sr")),
+    ten_rows = [[cfg, au, "基础" if au in HIST_UPS else "扩展", "5000", "PASS" if audit.get(f"{cfg}-{au}", {}).get("pass") else "FAIL", pp(cm.get((cfg, au, "last500"), {}).get("sr")),
                  f4(cm.get((cfg, au, "last500"), {}).get("r_ref_9A_mean")), f1(cm.get((cfg, au, "last500"), {}).get("success_single_step_avg_ms")),
                  f4(stab_all[cfg]["actual_reward_mean"][au]["mean"]), f4(stab_all[cfg]["actual_reward_mean"][au]["std"])] for cfg in CONFIG_NAMES for au in UPS]
     qa = [
@@ -616,10 +650,10 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
         ("2. 移除成功门控后，三种 DRL 的奖励改善是否更清晰？", A["q2_ans"], [f"{e}-{au}: Δactual={sgn(r[4])}, ΔR_ref_A={sgn(r[5])}, ΔR_ref_9A={sgn(r[6])}, ΔR_ref_9C={sgn(r[7])}" for r, (e, au) in zip(A["q2_rows"], [(r[0], r[1]) for r in A["q2_rows"]])]),
         ("3. K10-B 的 50% 历史 SR 调节是否相对 K10-A 进一步改善？", A["q3_ans"], [f"{au}: B-A last500 actual={sgn(v['B_minus_A_actual'])}, R_ref_A={sgn(v['B_minus_A_refA'])}, SR={sgn(v['B_minus_A_sr'])}, L={sgn(v['B_minus_A_L'],1)}ms" for au, v in A["cmp_ab"].items()]),
         ("4. K10-B 是否引入额外历史 SR 波动？", A["q4_ans"], [f"{r[0]}: actual std={f4(r[2])}, fixed-ref std={f4(r[3])}, actual-fixed mean={sgn(r[4])}, std={f4(r[5])}, corr(B,diff)={f4(r[6])}, CV actual={f4(r[7])}, fixed={f4(r[8])}" for r in A["q4_rows"]]),
-        ("5. 实际奖励的算法区分度是否扩大？", A["q5_ans"], [f"{r[0]}: range={f4(r[1])}, pair|Δ|={f4(r[2])}, sep={f4(r[3])}, pair_sep={f4(r[4])}, rank={r[5]}, preserve={f4(r[6])}" for r in A["q5_rows"]]),
-        ("6. 统一参考奖励的区分度是否也扩大？", A["q6_ans"], [f"{r[0]} {r[1]}: range={f4(r[2])}, sep={f4(r[3])}, pair_sep={f4(r[4])}, pair|Δ|={f4(r[5])}, preserve={f4(r[6])}" for r in A["q6_rows"]]),
+        ("5. 实际奖励的算法区分度是否扩大？", A["q5_ans"], [f"{r[0]}: 5algos sep={f4(r[3])}, pair_sep={f4(r[4])}, range={f4(r[1])}, preserve={f4(r[6])}; matched3 sep={f4(r[7])}, pair_sep={f4(r[8])}" for r in A["q5_rows"]]),
+        ("6. 统一参考奖励的区分度是否也扩大？", A["q6_ans"], [f"{r[0]} {r[1]}: 5algos sep={f4(r[3])}, pair_sep={f4(r[4])}, range={f4(r[2])}, preserve={f4(r[6])}; matched3 sep={f4(r[7])}, pair_sep={f4(r[8])}" for r in A["q6_rows"]]),
         ("7. 成功任务单步时延是否真的下降？", A["q7_ans"], [f"{r[0]}-{r[1]}: {f1(r[2])}→{f1(r[3])} ms, drop={f1(r[4])} ms" for r in A["q7_rows"]]),
-        ("8. 三种算法能否保持 SR≥50%？", A["q8_ans"], [f"{k}: last500 SR={pp(v)}" for k, v in A["sr_last500"].items()]),
+        ("8. 基础三算法及扩展 TD3/PPO 能否保持 SR≥50%？", A["q8_ans"], [f"{k}: last500 SR={pp(v)}" for k, v in A["sr_last500"].items()]),
         ("9. 是否存在以降低 SR/增加失败换取更高奖励？", A["q9_ans"], [f"{r[0]}-{r[1]}: SR {pp(r[2])}→{pp(r[3])}, Actual {f4(r[4])}→{f4(r[5])}, success_rew={f4(r[6])}, failure_rew={f4(r[7])}, failure_steps={f2(r[8])}, early_fail_ratio={pp(r[9])}, zero_service={pp(r[10])}" for r in A["q9_rows"]]),
         ("10. 是否存在早期失败以获取更低单步时延？", A["q10_ans"], [f"{r[0]}-{r[1]}: success_L={f1(r[2])}, failure_L={f1(r[3])}, success_steps={f2(r[4])}, failure_steps={f2(r[5])}, early_fail={pp(r[6])}, failure_L<success_L={r[7]}" for r in A["q10_rows"]]),
         ("11. K10-A/K10-B/K9-A/K9-C 中哪个最适合继续深化？", A["q11_ans"], []),
@@ -629,10 +663,10 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
     for i, (q, ans, details) in enumerate(qa, 1):
         qa_md.append(f"### Q{i}. {q}\n\n**回答**：{ans}\n")
         if details: qa_md.append("\n".join(f"- {x}" for x in details) + "\n")
-    final_md = ["# K10 最终报告（Stage 17D-P9-K10）", "", f"生成时间：{nowstr()}；阶段：K10-A/K10-B × DQN/DDPG/SAC，各 5000 Episode，从零训练，总 30,000 Episode。", "",
-                f"- 完成状态：all_tasks_complete={complete}；奖励/Replay/零服务/历史SR 无泄漏/checkpoint 审计 audit_pass={audit_pass}；六 Run 逐局奖励恒等式/步和恒等全部验证。",
+    final_md = ["# K10 最终报告（Stage 17D-P9-K10）", "", f"生成时间：{nowstr()}；阶段：K10-A/K10-B × 5 DRL（DQN/DDPG/SAC + 扩展 TD3/PPO），共 10 Run，各 5000 Episode 从零训练，总 50,000 Episode（基础 6 Run 30,000 + 扩展 4 Run 20,000）。", "",
+                f"- 完成状态：all_tasks_complete={complete}；奖励/Replay/PPO rollout/零服务/历史SR 无泄漏/checkpoint 审计 audit_pass={audit_pass}；十 Run 逐局奖励恒等式/步和恒等全部验证。",
                 f"- 内容提交（content commit A）：`{content_commit}`；最终报告/清单提交：`{remote_commit if (stage == 'final' and remote_commit and remote_commit != 'PENDING') else 'PENDING'}`；远端验证：{remote_verified}。",
-                f"- 总实际训练时间：约见下（首末 run 时间）；正式启动 2026-12-18 20:48:21 北京时间；建议以六 run 完成时间统计。", "",
+                f"- 总实际训练时间：基础 6 Run 2026-12-18 20:48:21 → {base_times[1]}；扩展 4 Run（基础完成后自动启动）{ext_times[0]} → {ext_times[1]}。", "",
                 "## 1. 固定链接", "",
                 f"- 最终报告：{links['final_report']}",
                 f"- 全部图目录（PNG≥300dpi+PDF+绘图源CSV）：{links['plots_dir']}",
@@ -642,14 +676,21 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
                 f"- Checkpoint 清单：{links['checkpoint_manifest']}",
                 f"- 奖励规格：{links['reward_spec']}；单元测试：{links['unit_test']}；Smoke：{links['smoke']}；配置矩阵：{links['config_matrix']}；正确性审计：{links['audit']}",
                 f"- 数据文件：{links['episode_metrics']}、{links['m100_source']}、{links['first_last']}、{links['stability']}、{links['separation']}、{links['sf_metrics']}、{links['k9k10_common']}", "",
-                "## 2. 六 Run 最终结果总表", "",
-                table(["配置", "算法", "Episode", "审计", "last500 SR", "last500 R_ref_9A", "last500 成功单步ms", "last1000 M100 Actual mean", "last1000 M100 Actual std"], six_rows), "",
+                "## 2. 十 Run 最终结果总表（基础 6 Run + 扩展 TD3/PPO 4 Run）", "",
+                table(["配置", "算法", "组别", "Episode", "审计", "last500 SR", "last500 R_ref_9A", "last500 成功单步ms", "last1000 M100 Actual mean", "last1000 M100 Actual std"], ten_rows), "",
                 "## 3. first500 → last500（奖励增益、SR、成功单步时延）", "",
                 table(["配置", "算法", "first500 Actual", "last500 Actual", "ΔActual", "first500 SR", "last500 SR", "ΔSR pp", "first500 单步ms", "last500 单步ms", "Δ单步ms"], fl_table), "",
                 "## 4. 奖励波动、算法区分度与统一参考评价", "",
-                f"- 奖励波动（last1000 M100 actual std，三算法均值）：K9-A={f4(stab_all['K9-A']['actual_reward_mean']['avg_std'])}, K9-C={f4(stab_all['K9-C']['actual_reward_mean']['avg_std'])}, K10-A={f4(stab_all['K10-A']['actual_reward_mean']['avg_std'])}, K10-B={f4(stab_all['K10-B']['actual_reward_mean']['avg_std'])}；统一 R_ref_A std：K9-A={f4(stab_all['K9-A']['r_ref_A_mean']['avg_std'])}, K9-C={f4(stab_all['K9-C']['r_ref_A_mean']['avg_std'])}, K10-A={f4(stab_all['K10-A']['r_ref_A_mean']['avg_std'])}, K10-B={f4(stab_all['K10-B']['r_ref_A_mean']['avg_std'])}。",
-                f"- 算法区分度（last1000 M100 actual reward separation range/within）：K9-A={f4(sep.get(('K9-A','actual_reward_mean'),{}).get('separation_range_over_within'))}, K9-C={f4(sep.get(('K9-C','actual_reward_mean'),{}).get('separation_range_over_within'))}, K10-A={f4(sep.get(('K10-A','actual_reward_mean'),{}).get('separation_range_over_within'))}, K10-B={f4(sep.get(('K10-B','actual_reward_mean'),{}).get('separation_range_over_within'))}；统一口径 R_ref_9A/9C 区分度见 K9_K10_COMPARISON_REPORT.md。",
-                f"- 四实验评价（last500，三算法均值）：" + "; ".join(f"{e}: SR={pp(agg[e]['last500']['sr'])}, Actual={f4(agg[e]['last500']['actual_reward_mean'])}, R_ref_9A={f4(agg[e]['last500']['r_ref_9A_mean'])}, R_ref_9C={f4(agg[e]['last500']['r_ref_9C_mean'])}, 成功单步={f1(agg[e]['last500']['success_single_step_avg_ms'])}ms" for e in EXPS), "",
+                f"- 奖励波动（last1000 M100 actual std，各实验可用算法均值：K9 3算法、K10 5算法）：K9-A={f4(stab_all['K9-A']['actual_reward_mean']['avg_std'])}, K9-C={f4(stab_all['K9-C']['actual_reward_mean']['avg_std'])}, K10-A={f4(stab_all['K10-A']['actual_reward_mean']['avg_std'])}, K10-B={f4(stab_all['K10-B']['actual_reward_mean']['avg_std'])}；统一 R_ref_A std：K9-A={f4(stab_all['K9-A']['r_ref_A_mean']['avg_std'])}, K9-C={f4(stab_all['K9-C']['r_ref_A_mean']['avg_std'])}, K10-A={f4(stab_all['K10-A']['r_ref_A_mean']['avg_std'])}, K10-B={f4(stab_all['K10-B']['r_ref_A_mean']['avg_std'])}。",
+                f"- 算法区分度（last1000 M100 actual reward separation range/within；K9 仅3算法，K10 5算法；匹配3算法子集公平对比：K9-A={f4(sep.get(("K9-A","actual_reward_mean"),{}).get("separation_range_over_within_3algo"))}, K9-C={f4(sep.get(("K9-C","actual_reward_mean"),{}).get("separation_range_over_within_3algo"))}, K10-A={f4(sep.get(("K10-A","actual_reward_mean"),{}).get("separation_range_over_within_3algo"))}, K10-B={f4(sep.get(("K10-B","actual_reward_mean"),{}).get("separation_range_over_within_3algo"))}）：K9-A={f4(sep.get(('K9-A','actual_reward_mean'),{}).get('separation_range_over_within'))}, K9-C={f4(sep.get(('K9-C','actual_reward_mean'),{}).get('separation_range_over_within'))}, K10-A={f4(sep.get(('K10-A','actual_reward_mean'),{}).get('separation_range_over_within'))}, K10-B={f4(sep.get(('K10-B','actual_reward_mean'),{}).get('separation_range_over_within'))}；统一口径 R_ref_9A/9C 区分度见 K9_K10_COMPARISON_REPORT.md。",
+                f"- 四实验评价（last500，各实验可用算法均值：K9 3算法、K10 5算法）：" + "; ".join(f"{e}: SR={pp(agg[e]['last500']['sr'])}, Actual={f4(agg[e]['last500']['actual_reward_mean'])}, R_ref_9A={f4(agg[e]['last500']['r_ref_9A_mean'])}, R_ref_9C={f4(agg[e]['last500']['r_ref_9C_mean'])}, 成功单步={f1(agg[e]['last500']['success_single_step_avg_ms'])}ms" for e in EXPS), "",
+                "## 4b. TD3/PPO 扩展训练结果（与基础 3 算法合并报告）", "",
+                table(["配置", "算法", "last500 SR", "last500 实际奖励", "R_ref_9A", "R_ref_9C", "成功单步ms", "成功累积D ms", "首→末 R_ref_9A Δ"], [
+                    [cfg, au, pp(cm.get((cfg, au, "last500"), {}).get("sr")), f4(cm.get((cfg, au, "last500"), {}).get("actual_reward_mean")),
+                     f4(cm.get((cfg, au, "last500"), {}).get("r_ref_9A_mean")), f4(cm.get((cfg, au, "last500"), {}).get("r_ref_9C_mean")),
+                     f1(cm.get((cfg, au, "last500"), {}).get("success_single_step_avg_ms")), f1(cm.get((cfg, au, "last500"), {}).get("success_D_avg_ms")),
+                     sgn((cm.get((cfg, au, "last500"), {}).get("r_ref_9A_mean") or 0) - (cm.get((cfg, au, "first500"), {}).get("r_ref_9A_mean") or 0))]
+                    for cfg in CONFIG_NAMES for au in ["TD3", "PPO"]]), "",
                 "## 5. SR 与单步时延权衡结论 / 推荐配置", "",
                 f"- {A['q7_ans']}",
                 f"- {A['q8_ans']}",
@@ -657,7 +698,7 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
                 f"- 推荐继续深化的配置：**{A['rec']}**（详见 K10_NEXT_STAGE_RECOMMENDATION.md；仅建议，未启动新实验）。", "",
                 "## 6. 12 个最终问题明确回答", ""] + qa_md + [
                 "## 7. 产出与验收检查", "",
-                "- 六 Run 全部 5000 Episode 从零完成（30000 总 Episode，无重复/缺失）；奖励与步和恒等、实际奖励=日志=Replay、历史SR无泄漏、零服务规则、Replay/checkpoint 审计全部见 reports/K10_REWARD_CORRECTNESS_AUDIT.md。",
+                "- 十 Run 全部 5000 Episode 从零完成（50,000 总 Episode：基础 DQN/DDPG/SAC 6 Run 30,000 + 扩展 TD3/PPO 4 Run 20,000；无重复/缺失）；奖励与步和恒等、实际奖励=日志=Replay/PPO rollout、历史SR无泄漏、零服务规则、Replay/PPO buffer/checkpoint 审计全部见 reports/K10_REWARD_CORRECTNESS_AUDIT.md。TD3/PPO 使用与基础阶段相同 K10 奖励与环境/状态/任务/seed，从零训练，不加载基础权重。",
                 "- 报告：" + "、".join(REQ_REPORTS) + "；数据：" + "、".join(REQ_DATA) + "（另含 K9_K10_M100_SOURCE_DATA.csv、K10B_HISTORY_SR_METRICS.csv、逐局完整字段 CSV、原始历史 .gz 副本）；图：8 个必需 stem 的 PNG(≥300dpi)+PDF+源 CSV。",
                 "- 完整逐局原始日志/检查点保留在服务器 `/data/citynav_mec/runs/p9_k/k10/`，checkpoint 路径与 SHA256 见 manifests/K10_CHECKPOINT_MANIFEST.json；未向 Git 提交大型 checkpoint/replay。",
                 "- 异常与恢复记录见 reports/K10_RECOVERY_LOG.md；历史 K9-A/K9-C/K9/K5/K6-B/K7-A/K7-D 未覆盖；未开展范围外实验。",
@@ -718,7 +759,11 @@ def main():
         qt = json.loads((LOGD / "queue_state.json").read_text()); start_t = qt.get("created")
     except Exception: pass
     comp = {"schema": "k10_completion_manifest_v1", "generated_at": nowstr(), "experiment": "Stage17D-P9-K10",
-            "all_tasks_complete": A["summary"].get("all_tasks_complete"), "total_episodes": 30000, "six_runs": [f"{c}-{ALG_UP[a]}" for c in CONFIG_NAMES for a in ALGOS],
+            "all_tasks_complete": A["summary"].get("all_tasks_complete"), "total_episodes": 50000,
+            "total_episodes_expected": 50000, "algorithms": UPS,
+            "runs": [f"{c}-{ALG_UP[a]}" for c in CONFIG_NAMES for a in ALGOS],
+            "six_runs": [f"{c}-{ALG_UP[a]}" for c in CONFIG_NAMES for a in HIST_ALGOS],
+            "extension_four_runs": [f"{c}-{ALG_UP[a]}" for c in CONFIG_NAMES for a in ["td3", "ppo"]],
             "run_audit_pass": {k: bool(v.get("pass")) for k, v in A["summary"].get("run_audit", {}).items()},
             "audit_pass": A["summary"].get("audit_pass"), "deliverable_check": {"required_files_missing": ver["required_files_missing"], "figures_bad": ver["figures_bad"],
             "figures": ver["figures"], "raw_histories": ver["raw_history_check"], "all_required_present": ver["all_required_present"]},
@@ -733,7 +778,8 @@ def main():
             "per_run_dir_artifacts": artifacts,
             "notes": ["Single seed (42) exploratory experiment; no multi-seed significance claims.",
                       "Large checkpoints/replay remain on server; manifests record paths/SHA256; repo contains compact metadata + gzipped raw per-episode histories + compact episode metrics CSV.",
-                      "K9-A/K9-C historical logs recomputed offline for unified references; reward functions differ across experiments."]}
+                      "K9-A/K9-C historical logs recomputed offline for unified references; reward functions differ across experiments.",
+                      "Extension TD3/PPO runs were trained after base DQN/DDPG/SAC per user instruction on 3 GPUs from Episode 0 (no warm-start); included in all combined reports/figures; total 10 runs / 50,000 episodes."]}
     (MAN / "K10_COMPLETION_MANIFEST.json").write_text(json.dumps(comp, indent=2, ensure_ascii=False) + "\n")
     # re-verify including completion manifest itself, then update manifest audit block
     ver = verify_deliverables(A)
