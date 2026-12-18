@@ -182,3 +182,10 @@
 - K10-B-PPO M100 actual 0.5568 / R_ref_A 0.6590 / R_ref_9A 0.4143 / R_ref_9C 0.3647 / SR 53.0% / 成功单步 124.8ms；first500→M100 actual +0.1520、R_ref_A +0.1118、SR 47.2%→53.0%、单步 176.9→124.8ms；末500 actual 0.5307/SR 47.4%、末1000 actual 0.5262/SR 48.1%。总 10 Run 进度 48,107/50,000（96.21%）。
 - 运行/审计：编排器 n_ext_done=3/n_ext_running=1/n_ext_pending=0，blocked=false；仅 B-PPO PID 1451163（GPU0）存活；B-PPO episode 连续、zero_service=0、maxid=1.11e-15、maxstep=2.22e-16、Buffer 一致、历史SR无泄漏；queue/monitor(pid 1526474)/watchdog/gpu_sampler/orchestrator 存活；train 日志无异常；monitor 报告写入冲突修复保持正常。
 - 预计 B-PPO 06:10–06:25 完成，随后自动合并分析/绘图/报告/推送/远端验证，全部 10 Run 交付约 2026-12-19 06:25–06:55（动态更新）；GitHub 上一轮远端 HEAD `c22db2dad308b19cb2bd05ed6368baf02b198bbd`，本轮进度增量提交推送中。
+
+## 2026-12-19 05:39 进展汇报（仅剩 K10-B-PPO 运行中，3905/5000，已过 3500 milestone）
+
+- 已运行 530.3 分钟（截至 05:38:38）；基础 6 Run 全部 DONE 5000/5000 审计 PASS；扩展 A-TD3、B-TD3、A-PPO 已 DONE 5000/5000 最终审计 PASS；仅 K10-B-PPO 运行中 3905/5000（78.1%），已落盘 stage_3500.pt，milestone_1000/2000/3000、stage_stats_ep1000/2000/3000 齐全，下一 milestone 4000 临近。
+- K10-B-PPO M100 actual 0.5691 / R_ref_A 0.6613 / R_ref_9A 0.4303 / R_ref_9C 0.3747 / SR 56.0% / 成功单步 132.4ms；first500→M100 actual +0.1643、R_ref_A +0.1141、SR 47.2%→56.0%、单步 176.9→132.4ms；末500 actual 0.5374/SR 47.4%、末1000 actual 0.5374/SR 46.8%。总 10 Run 进度 48,905/50,000（97.81%）。
+- 运行/审计：编排器 n_ext_done=3/n_ext_running=1/n_ext_pending=0，blocked=false；仅 B-PPO PID 1451163（GPU0）存活；B-PPO episode 连续、zero_service=0、maxid=1.11e-15、maxstep=2.22e-16、Buffer 一致、历史SR无泄漏；queue/monitor(pid 1526474)/watchdog/gpu_sampler/orchestrator 存活；train 日志无异常；GPU 采样瞬时低为 PPO rollout 阶段特性，CPU 383.7%、history 持续推进无挂起。
+- 预计 B-PPO 06:15–06:25 完成，随后自动合并分析/绘图/报告/推送/远端验证，全部 10 Run 交付约 2026-12-19 06:30–06:55（动态更新）；GitHub 上一轮远端 HEAD `5963d152cf45744c87410e405d2c37930b2dff35`，本轮进度增量提交推送中。
