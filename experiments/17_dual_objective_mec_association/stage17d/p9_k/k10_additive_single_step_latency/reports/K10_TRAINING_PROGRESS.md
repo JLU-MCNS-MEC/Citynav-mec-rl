@@ -37,6 +37,7 @@
 
 - 用户追加授权：基础 6 Run（K10-A/B × DQN/DDPG/SAC，各5000）完成后，将剩余两 DRL（TD3、PPO）在 K10-A/K10-B 上从零各训练 5000 Episode（共4个扩展 Run，三卡并行），并将全部 10 Run（5 DRL×2配置，共50,000 Episode）结果、图、报告一并交付。
 - 已完成扩展代码：`scripts/k10_ext_common.py`（K10 PPO rollout buffer 与 K10 逐步奖励/零服务/T=0 审计）、`scripts/train_p9k10_ext.py`（TD3/PPO，奖励/159维状态/环境/任务/seed=42/网络/lr/更新/rollout与基础阶段严格一致，从 Episode0 随机初始化，不加载基础权重/Replay/优化器）、`scripts/k10_ext_orchestrator.py`（等待基础6 DONE 后自动三卡并行启动：GPU0 K10-A/B-TD3、GPU1 K10-A-PPO、GPU2 K10-B-PPO；自动恢复自身 run；完成后运行5算法合并分析/绘图/报告/推送/远端验证）。
+- 扩展测试：CPU 单元测试 `ALL_K10_EXTENSION_UNIT_TESTS_PASSED`（PPO buffer K10-A/B 恒等/零服务/非法行校验、PPO 更新、TD3 replay/更新）；CPU 1-Episode 端到端 smoke TD3/PPO 均 PASS（max_identity_diff 5.55e-17/1.67e-16，final_buffer_audit pass，全部必需日志字段存在，PPO 正步时延反馈修正后通过）。
 - 分析与绘图/报告脚本已扩展支持 5 算法（K10-A/B × DQN/DDPG/SAC/TD3/PPO，10 Run；K9-A/K9-C 历史仅3算法，对比报告同时给出匹配3算法子集公平对比）。
 - 当前编排守护已启动（pid 见 ext_state.json，tmux `citynav_k10_ab_training` 窗口 `ext`），处于 waiting_base_six；基础 6 Run 完成并退出后自动启动扩展 4 Run。旧基础阶段 30 分钟 cron 已替换为包含扩展阶段的新 cron `171fda34`；旧 stage daemon 已停止以避免提前终止服务。
 - 原基础 Phase1/Phase2 commit（`0132cde59`、`71bfe39e4`、`c27222398`、`c4535ca51`）保持不变。
