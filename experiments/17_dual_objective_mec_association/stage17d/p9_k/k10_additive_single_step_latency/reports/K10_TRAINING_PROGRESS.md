@@ -147,3 +147,10 @@
 - 扩展当前 M100：A-TD3 actual 0.6627 / R_ref_A 0.6627 / R_ref_9A 0.2931 / R_ref_9C 0.2601 / SR 37.0% / 成功单步 118.8ms；A-PPO 0.6338 / 0.6338 / 0.3688 / 0.3169 / 49.0% / 141.3ms；B-TD3 actual 0.5417 / R_ref_A 0.6614 / R_ref_9A 0.2643 / R_ref_9C 0.2319 / SR 34.0% / 127.2ms（均约3260–4100 Episode 阶段性；奖励与时延改善，A-TD3/B-TD3 M100 SR 偏低，继续观察）。
 - 动态调度：其他用户 qiuyh 三卡各占约11.2–11.6GB，保持 GPU1 A-TD3、GPU0 B-TD3、GPU2 A-PPO 三卡并行，B-PPO 排队待显存；未触碰其他用户进程。
 - 预计 B-TD3 03:05–03:12、A-TD3 03:17–03:25、A-PPO 03:53–03:58 完成；B-PPO 约 03:05–03:12 自动启动、约 06:50–07:00 完成；全部 10 Run 交付约 2026-12-19 07:05–07:40（动态更新）；GitHub 上一轮远端 HEAD `0ad624a97689699ba98ac054841cffcc403e1b6a`，本轮进度增量提交推送中。
+
+## 2026-12-19 03:09 进展汇报（K10-B-TD3 完成 5000；K10-B-PPO 自动启动；扩展 3 Run 运行中）
+
+- 已运行 380.3 分钟（截至 03:08:39）；基础 6 Run 全部 DONE 5000/5000 审计 PASS；**K10-B-TD3 已完成 5000/5000 并 DONE/最终审计 PASS（03:05:09；M100 actual 0.5666、R_ref_A 0.6773、SR 35.0%、成功单步 112.6ms；final_buffer_audit pass=true size=50000）**；扩展剩余 3 Run 共 8,677 Episode（A-TD3 4798、A-PPO 3840、B-PPO 39），总 10 Run 进度 43,677/50,000（87.35%）。
+- K10-B-PPO 由编排器于 03:05:33 自动在 GPU0 启动（pid=1451163，attempt=1，resume=None 从零训练，free_before=20841 MiB，scheduled_avail_after=7091 MiB）；前39局 episode 连续、zero_service=0、maxid=8.33e-16、Buffer 一致、日志无异常；因 save-every=100，last.pt/training_state 将在 ep100 首次落盘。
+- 运行中：A-TD3 4798/5000（M100 actual 0.6792/SR 39.0%/单步 113.5ms，ETA 03:15–03:20）；A-PPO 3840/5000（0.6366/SR 56.0%/单步 136.7ms，ETA 04:03–04:07）；B-PPO 39/5000（ETA 06:25–06:55）。
+- 预计全部 10 Run 交付约 2026-12-19 06:45–07:25（动态更新）；GitHub 上一轮远端 HEAD `94c00a5cf6072284e53a1de2e1b03d7f3b6f6c36`，本轮进度增量提交推送中。
