@@ -154,3 +154,10 @@
 - K10-B-PPO 由编排器于 03:05:33 自动在 GPU0 启动（pid=1451163，attempt=1，resume=None 从零训练，free_before=20841 MiB，scheduled_avail_after=7091 MiB）；前39局 episode 连续、zero_service=0、maxid=8.33e-16、Buffer 一致、日志无异常；因 save-every=100，last.pt/training_state 将在 ep100 首次落盘。
 - 运行中：A-TD3 4798/5000（M100 actual 0.6792/SR 39.0%/单步 113.5ms，ETA 03:15–03:20）；A-PPO 3840/5000（0.6366/SR 56.0%/单步 136.7ms，ETA 04:03–04:07）；B-PPO 39/5000（ETA 06:25–06:55）。
 - 预计全部 10 Run 交付约 2026-12-19 06:45–07:25（动态更新）；GitHub 上一轮远端 HEAD `94c00a5cf6072284e53a1de2e1b03d7f3b6f6c36`，本轮进度增量提交推送中。
+
+## 2026-12-19 03:39 进展汇报（K10-A-TD3 完成 5000；扩展 2/4 DONE，A-PPO 与 B-PPO 运行中）
+
+- 已运行 410.3 分钟（截至 03:38:38）；基础 6 Run 全部 DONE 5000/5000 审计 PASS；**K10-A-TD3 已完成 5000/5000 并 DONE/最终审计 PASS（03:15:04；M100 actual 0.6718、R_ref_A 0.6718、SR 32.0%、成功单步 111.2ms；final_buffer_audit pass=true size=50000）**；加上 K10-B-TD3（03:05:09），扩展 2/4 Run 已 DONE。
+- 运行中：A-PPO 4451/5000（M100 actual 0.6185 / SR 40.0% / 单步 138.9ms；last500 SR 48.2%、last1000 50.3%；ETA 04:04–04:07）；B-PPO 764/5000（M100 actual 0.5071 / R_ref_A 0.6040 / SR 60.0% / 单步 155.2ms，早期阶段；已落盘 stage_500.pt/last.pt/prev.pt/training_state；ETA 06:25–06:45）。总 10 Run 进度 45,215/50,000（90.43%）。
+- 检查点/审计：A-TD3/K10-B-TD3 stage_500..5000、milestone_1000..5000、stage_stats_ep1000..5000、final_buffer_audit/training_summary/DONE 齐全；A-PPO stage_500..4000、milestone_1000..4000、stats ep1000..4000；B-PPO stage_500.pt；全部 episode 连续、zero_service=0、maxid≤1.28e-15、maxstep=2.22e-16、Buffer 一致、历史SR逐行无泄漏0错误；train 日志无异常。
+- 预计全部 10 Run 交付约 2026-12-19 06:45–07:15（动态更新）；GitHub 上一轮远端 HEAD `d95e55f5e1ef0318c8edf47df29ae037681c1600`，本轮进度增量提交推送中。
