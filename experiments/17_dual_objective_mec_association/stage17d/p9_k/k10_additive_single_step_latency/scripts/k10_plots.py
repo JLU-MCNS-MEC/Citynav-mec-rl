@@ -319,10 +319,10 @@ def main():
             for exp in EXPS:
                 if key == "delta_actual_reward":
                     f = by.get((exp, au, "first500")); l = by.get((exp, au, "last500"))
-                    v = (l["actual_reward_mean"] - f["actual_reward_mean"]) if (f and l) else np.nan
+                    v = ((l["actual_reward_mean"] - f["actual_reward_mean"]) if (f and l and f.get("actual_reward_mean") is not None and l.get("actual_reward_mean") is not None) else np.nan)
                 else:
                     v = by.get((exp, au, "last500"), {}).get(key, np.nan)
-                vals.append(v)
+                vals.append(np.nan if v is None else v)
             bars = ax.bar(x + (ai - 1) * width, vals, width=width, color=COLORS[au], label=au, edgecolor="white", linewidth=0.4)
             for xi, v, b in zip(x, vals, bars):
                 if v is None or (isinstance(v, float) and not np.isfinite(v)): continue

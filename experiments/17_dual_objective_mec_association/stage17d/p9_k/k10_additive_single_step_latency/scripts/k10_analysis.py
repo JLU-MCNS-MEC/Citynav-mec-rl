@@ -609,11 +609,13 @@ def main():
         k10b_sr_summary[au] = {"actual_reward_last1000_mean": act.get("mean"), "actual_reward_last1000_std": act.get("std"),
                                "actual_reward_last1000_cv": act.get("cv"), "fixed_ref_last1000_mean": fix.get("mean"),
                                "fixed_ref_last1000_std": fix.get("std"), "fixed_ref_last1000_cv": fix.get("cv"),
-                               "actual_minus_fixed_mean": float(diff.mean()), "actual_minus_fixed_std": float(diff.std(ddof=0)),
-                               "denominator_mean_last1000": float(den.mean()), "denominator_min_last1000": float(den.min()),
-                               "denominator_max_last1000": float(den.max()),
-                               "history_sr_clipped_mean_last1000": float(np.mean([r["history_sr_clipped_mean"] for r in last])),
-                               "history_sr_raw_mean_last1000": float(np.mean([r["history_sr_raw_mean"] for r in last]))}
+                               "actual_minus_fixed_mean": (float(diff.mean()) if len(diff) else None),
+                               "actual_minus_fixed_std": (float(diff.std(ddof=0)) if len(diff) else None),
+                               "denominator_mean_last1000": (float(den.mean()) if len(den) else None),
+                               "denominator_min_last1000": (float(den.min()) if len(den) else None),
+                               "denominator_max_last1000": (float(den.max()) if len(den) else None),
+                               "history_sr_clipped_mean_last1000": (float(np.mean([r["history_sr_clipped_mean"] for r in last])) if last else None),
+                               "history_sr_raw_mean_last1000": (float(np.mean([r["history_sr_raw_mean"] for r in last])) if last else None)}
     # K10-B vs K10-A denominator/performance decomposition (first500->last500)
     k10_ab_decomp = {}
     for a in ALGOS:
@@ -621,27 +623,28 @@ def main():
         b_f = metrics(sub(histories[("K10-B", a)], 1, 500), "K10-B"); b_l = metrics(sub(histories[("K10-B", a)], 4501, 5000), "K10-B")
         a_f = metrics(sub(histories[("K10-A", a)], 1, 500), "K10-A"); a_l = metrics(sub(histories[("K10-A", a)], 4501, 5000), "K10-A")
         # identity mean actual = mean ref_A + mean (actual-ref_A) over all tasks
-        b_f_diff = b_f["actual_reward_mean"] - b_f["r_ref_A_mean"]; b_l_diff = b_l["actual_reward_mean"] - b_l["r_ref_A_mean"]
-        a_f_diff = a_f["actual_reward_mean"] - a_f["r_ref_A_mean"]; a_l_diff = a_l["actual_reward_mean"] - a_l["r_ref_A_mean"]
+        b_f_diff = dsub(b_f["actual_reward_mean"], b_f["r_ref_A_mean"]); b_l_diff = dsub(b_l["actual_reward_mean"], b_l["r_ref_A_mean"])
+        a_f_diff = dsub(a_f["actual_reward_mean"], a_f["r_ref_A_mean"]); a_l_diff = dsub(a_l["actual_reward_mean"], a_l["r_ref_A_mean"])
         k10_ab_decomp[au] = {
             "K10A_first500_actual": a_f["actual_reward_mean"], "K10A_last500_actual": a_l["actual_reward_mean"],
-            "K10A_delta_actual": a_l["actual_reward_mean"] - a_f["actual_reward_mean"],
+            "K10A_delta_actual": dsub(a_l["actual_reward_mean"], a_f["actual_reward_mean"]),
             "K10A_first500_fixed_ref": a_f["r_ref_A_mean"], "K10A_last500_fixed_ref": a_l["r_ref_A_mean"],
-            "K10A_fixed_ref_improvement": a_l["r_ref_A_mean"] - a_f["r_ref_A_mean"],
-            "K10A_denominator_effect_change": a_l_diff - a_f_diff,
+            "K10A_fixed_ref_improvement": dsub(a_l["r_ref_A_mean"], a_f["r_ref_A_mean"]),
+            "K10A_denominator_effect_change": dsub(a_l_diff, a_f_diff),
             "K10B_first500_actual": b_f["actual_reward_mean"], "K10B_last500_actual": b_l["actual_reward_mean"],
-            "K10B_delta_actual": b_l["actual_reward_mean"] - b_f["actual_reward_mean"],
+            "K10B_delta_actual": dsub(b_l["actual_reward_mean"], b_f["actual_reward_mean"]),
             "K10B_first500_fixed_ref": b_f["r_ref_A_mean"], "K10B_last500_fixed_ref": b_l["r_ref_A_mean"],
-            "K10B_fixed_ref_improvement": b_l["r_ref_A_mean"] - b_f["r_ref_A_mean"],
+            "K10B_fixed_ref_improvement": dsub(b_l["r_ref_A_mean"], b_f["r_ref_A_mean"]),
             "K10B_first500_actual_minus_fixed": b_f_diff, "K10B_last500_actual_minus_fixed": b_l_diff,
-            "K10B_denominator_effect_change": b_l_diff - b_f_diff,
-            "K10B_delta_actual_check_sum": (b_l["r_ref_A_mean"] - b_f["r_ref_A_mean"]) + (b_l_diff - b_f_diff),
+            "K10B_denominator_effect_change": dsub(b_l_diff, b_f_diff),
+            "K10B_delta_actual_check_sum": (dsub(b_l["r_ref_A_mean"], b_f["r_ref_A_mean"]) + dsub(b_l_diff, b_f_diff)) if (dsub(b_l["r_ref_A_mean"], b_f["r_ref_A_mean"]) is not None and dsub(b_l_diff, b_f_diff) is not None) else None,
             "K10B_first500_success_single_step_ms": b_f["success_single_step_avg_ms"], "K10B_last500_success_single_step_ms": b_l["success_single_step_avg_ms"],
             "K10B_delta_success_single_step_ms": (b_l["success_single_step_avg_ms"] - b_f["success_single_step_avg_ms"]) if (b_f["success_single_step_avg_ms"] is not None and b_l["success_single_step_avg_ms"] is not None) else None,
             "K10B_first500_denominator_mean": b_f["denominator_mean"], "K10B_last500_denominator_mean": b_l["denominator_mean"],
             "K10A_first500_sr": a_f["sr"], "K10A_last500_sr": a_l["sr"],
             "K10B_first500_sr": b_f["sr"], "K10B_last500_sr": b_l["sr"],
-            "K10A_delta_sr_pp": (a_l["sr"] - a_f["sr"]) * 100, "K10B_delta_sr_pp": (b_l["sr"] - b_f["sr"]) * 100,
+            "K10A_delta_sr_pp": (dsub(a_l["sr"], a_f["sr"]) * 100 if dsub(a_l["sr"], a_f["sr"]) is not None else None),
+            "K10B_delta_sr_pp": (dsub(b_l["sr"], b_f["sr"]) * 100 if dsub(b_l["sr"], b_f["sr"]) is not None else None),
         }
     # K9-K10 unified reference metrics & M100 source data
     common_rows = []; common_m100 = []
@@ -654,10 +657,12 @@ def main():
                 rows_src = hist_rows[(exp, a)]; ser = series_k9[(exp, a)]
             for pn, lo, hi in [("first500", 1, 500), ("last500", 4501, 5000), ("last1000", 4001, 5000), ("all5000", 1, 5000)]:
                 m = metrics(sub(rows_src, lo, hi), exp)
-                ar = np.asarray([r["_actual"] for r in sub(rows_src, lo, hi)], float)
-                refA = np.asarray([r["_refA"] for r in sub(rows_src, lo, hi)], float)
-                ref9A = np.asarray([r["_ref9A"] for r in sub(rows_src, lo, hi)], float)
-                ref9C = np.asarray([r["_ref9C"] for r in sub(rows_src, lo, hi)], float)
+                _subrows = sub(rows_src, lo, hi)
+                ar = np.asarray([r["_actual"] for r in _subrows], float)
+                refA = np.asarray([r["_refA"] for r in _subrows], float)
+                ref9A = np.asarray([r["_ref9A"] for r in _subrows], float)
+                ref9C = np.asarray([r["_ref9C"] for r in _subrows], float)
+                _std = lambda a: (float(a.std(ddof=0)) if len(a) else None)
                 common_rows.append({"experiment": exp, "algorithm": au, "period": pn, "n": m["n"],
                                     "sr": m["sr"], "actual_reward_mean": m["actual_reward_mean"],
                                     "r_ref_A_mean": m["r_ref_A_mean"], "r_ref_9A_mean": m["r_ref_9A_mean"], "r_ref_9C_mean": m["r_ref_9C_mean"],
@@ -668,8 +673,8 @@ def main():
                                     "success_steps_mean": m["success_steps_mean"], "failure_steps_mean": m["failure_steps_mean"],
                                     "success_reward_mean": m["success_reward_mean"], "failure_reward_mean": m["failure_reward_mean"],
                                     "zero_service_ratio": m["zero_service_ratio"],
-                                    "actual_reward_std": float(ar.std(ddof=0)), "r_ref_A_std": float(refA.std(ddof=0)),
-                                    "r_ref_9A_std": float(ref9A.std(ddof=0)), "r_ref_9C_std": float(ref9C.std(ddof=0))})
+                                    "actual_reward_std": _std(ar), "r_ref_A_std": _std(refA),
+                                    "r_ref_9A_std": _std(ref9A), "r_ref_9C_std": _std(ref9C)})
             for r in ser:
                 common_m100.append({k: r.get(k) for k in ["experiment", "config_name", "algorithm", "window_start", "window_end",
                     "n_success", "n_failure", "sr", "actual_reward_mean", "r_ref_A_mean", "r_ref_9A_mean", "r_ref_9C_mean",

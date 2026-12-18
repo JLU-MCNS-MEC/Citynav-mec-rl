@@ -19,7 +19,7 @@ for p in [REP, DATA, PLOTS, MAN]: p.mkdir(exist_ok=True)
 REL = "experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency"
 BRANCH = "exp/citynav-mec-fixed50m-topdown"
 REPO_URL = "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl"
-CONFIGS = ["K10-A", "K10-B"]; ALGOS = ["dqn", "ddpg", "sac"]; UPS = ["DQN", "DDPG", "SAC"]; ALG_UP = {"dqn": "DQN", "ddpg": "DDPG", "sac": "SAC"}
+CONFIGS = ["K10-A", "K10-B"]; CONFIG_NAMES = CONFIGS; ALGOS = ["dqn", "ddpg", "sac"]; UPS = ["DQN", "DDPG", "SAC"]; ALG_UP = {"dqn": "DQN", "ddpg": "DDPG", "sac": "SAC"}
 EXPS = ["K9-A", "K9-C", "K10-A", "K10-B"]
 REQ_REPORTS = ["K10_FINAL_REPORT.md", "K10_REWARD_SPEC.md", "K10_TRAINING_SUMMARY.md", "K10_REWARD_CONVERGENCE_ANALYSIS.md",
                "K10_SUCCESS_FAILURE_ANALYSIS.md", "K10_HISTORY_SR_ANALYSIS.md", "K9_K10_COMPARISON_REPORT.md", "K10_NEXT_STAGE_RECOMMENDATION.md"]
@@ -253,8 +253,10 @@ def analyze():
                + ", ".join(f"{e}={score[e]['score']:.4f}(SR≥50%算法数 {score[e]['sr_algos_ge_50_last500']}/3)" for e in ranked)
                + f"。在 K10-A/K10-B/K9-A/K9-C 中最建议继续深化：**{rec}**（理由见 K10_NEXT_STAGE_RECOMMENDATION.md；单 seed 描述性结论，非因果/显著性证明）。")
     # Q12
-    conv_k10 = exp_mean("K10-A", "last500", "r_ref_A_mean") - exp_mean("K10-A", "first500", "r_ref_A_mean")
-    conv_k10b = exp_mean("K10-B", "last500", "r_ref_A_mean") - exp_mean("K10-B", "first500", "r_ref_A_mean")
+    _em_a_l = exp_mean("K10-A", "last500", "r_ref_A_mean"); _em_a_f = exp_mean("K10-A", "first500", "r_ref_A_mean")
+    _em_b_l = exp_mean("K10-B", "last500", "r_ref_A_mean"); _em_b_f = exp_mean("K10-B", "first500", "r_ref_A_mean")
+    conv_k10 = (_em_a_l - _em_a_f) if (_em_a_l is not None and _em_a_f is not None) else None
+    conv_k10b = (_em_b_l - _em_b_f) if (_em_b_l is not None and _em_b_f is not None) else None
     sr_k9a = agg["K9-A"]["last500"]["sr"]; sr_k10a = agg["K10-A"]["last500"]["sr"]; sr_k10b = agg["K10-B"]["last500"]["sr"]
     convergence_improved = (conv_k10 is not None and conv_k10 > 0) or (conv_k10b is not None and conv_k10b > 0)
     sr_degraded = (sr_k10a is not None and sr_k9a is not None and sr_k10a < sr_k9a) or (sr_k10b is not None and sr_k9a is not None and sr_k10b < sr_k9a)
@@ -379,7 +381,7 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
              "环境/状态/超参数：159维状态（含 reward.sr_base=H_raw 未截断）；10 MEC 节点；冻结预测器与五专家；env500.json d_max_ms=400.0、max_steps=200、UAV能量360000J；seed=42 同一任务集与轮次顺序；DQN/DDPG/SAC 网络/Replay/batch/lr schedule/探索/warmup/target/更新频率/SAC alpha/DDPG noise 与已验证 K9-A 配置一致（详见 configs/k10_configs.json、reports/K10_EFFECTIVE_CONFIG_MATRIX.md 与 /data 下 each run effective_config.json）。", "",
              "## 2. 训练吞吐与产物", "",
              "- 正式启动：2026-12-18 20:48:21 北京时间；调度：GPU0 K10-A/B-DQN、GPU1 K10-A/B-DDPG、GPU2 K10-A/B-SAC（每卡2进程，全局6）。",
-             f"- 分析审计：{summary.get('analysis_elapsed_sec', 0):.1f} s；逐局 CSV {30000} 行；M100 源数据 K10 6×4901 + K9 6×4901 行；完整原始逐局日志保留于 `/data/citynav_mec/runs/p9_k/k10/{K10-A,K10-B}/D_{{dqn,ddpg,sac}}/history.jsonl`，并压缩副本 `K10-A/{{dqn,ddpg,sac}}/history.jsonl.gz`、`K10-B/{{dqn,ddpg,sac}}/history.jsonl.gz`；checkpoint 保留服务器并记录 SHA256 于 manifests/K10_CHECKPOINT_MANIFEST.json。",
+             f"- 分析审计：{summary.get('analysis_elapsed_sec', 0):.1f} s；逐局 CSV {30000} 行；M100 源数据 K10 6×4901 + K9 6×4901 行；完整原始逐局日志保留于 `/data/citynav_mec/runs/p9_k/k10/{{K10-A,K10-B}}/D_{{dqn,ddpg,sac}}/history.jsonl`，并压缩副本 `K10-A/{{dqn,ddpg,sac}}/history.jsonl.gz`、`K10-B/{{dqn,ddpg,sac}}/history.jsonl.gz`；checkpoint 保留服务器并记录 SHA256 于 manifests/K10_CHECKPOINT_MANIFEST.json。",
              "- 每个 run 保留 last.pt、prev.pt、stage_500..5000.pt、checkpoints/milestone_1000..5000.pt、stage_stats_ep1000..5000.json、final_buffer_audit.json、training_summary.json、effective_config.json、training_state.json、DONE。",
              "", "## 3. 关键结果（全部明细见 CSV/报告）", "",
              table(["实验", "算法", "last500 SR", "last500 实际奖励", "last500 成功单步时延 ms", "last500 成功累积D ms", "last500 R_ref_9A", "last500 R_ref_9C"], [
@@ -663,9 +665,10 @@ def write_reports(A: dict, stage: str, content_commit: str, remote_commit: str, 
     (REP / "K10_FINAL_REPORT.md").write_text("\n".join(final_md) + "\n")
     return links
 
-def verify_deliverables(A):
+def verify_deliverables(A, ignore_completion=False):
     missing = []
     for rel in REQ_FILES:
+        if ignore_completion and rel == "manifests/K10_COMPLETION_MANIFEST.json": continue
         if not (K10 / rel).exists(): missing.append(rel)
     figs = figure_dpi_check()
     bad_figs = [k for k, v in figs.items() if not (v["png_exists"] and v["pdf_exists"] and v["dpi_ge_300"] and v["source_csv_exists"])]
@@ -693,8 +696,7 @@ def main():
     artifacts = prepare_run_artifacts(A["summary"])
     ckman = build_checkpoint_manifest(A["summary"])
     links = write_reports(A, args.stage, args.content_commit, args.remote_commit, args.remote_verified, artifacts)
-    ver = verify_deliverables(A)
-    print("FINAL_REPORT_VERIFY", json.dumps({"stage": args.stage, "missing": ver["required_files_missing"], "bad_figs": ver["figures_bad"], "all_required_present": ver["all_required_present"], "raw": ver["raw_history_check"]}, ensure_ascii=False), flush=True)
+    ver = verify_deliverables(A, ignore_completion=True)
     # completion manifest (final stage gets remote info; draft gets content placeholder)
     files_meta = []
     for rel in REQ_FILES + ["data/K9_K10_M100_SOURCE_DATA.csv", "data/K10B_HISTORY_SR_METRICS.csv", "reports/K10_REWARD_CORRECTNESS_AUDIT.md",
@@ -733,9 +735,15 @@ def main():
                       "Large checkpoints/replay remain on server; manifests record paths/SHA256; repo contains compact metadata + gzipped raw per-episode histories + compact episode metrics CSV.",
                       "K9-A/K9-C historical logs recomputed offline for unified references; reward functions differ across experiments."]}
     (MAN / "K10_COMPLETION_MANIFEST.json").write_text(json.dumps(comp, indent=2, ensure_ascii=False) + "\n")
+    # re-verify including completion manifest itself, then update manifest audit block
+    ver = verify_deliverables(A)
+    comp["deliverable_check"] = {"required_files_missing": ver["required_files_missing"], "figures_bad": ver["figures_bad"],
+                                 "figures": ver["figures"], "raw_histories": ver["raw_history_check"], "all_required_present": ver["all_required_present"]}
+    (MAN / "K10_COMPLETION_MANIFEST.json").write_text(json.dumps(comp, indent=2, ensure_ascii=False) + "\n")
     # update checkpoint manifest with content/report commit info
     ckman["content_commit"] = comp["content_commit"]; ckman["report_commit"] = comp["report_commit"]; ckman["remote_verified"] = comp["remote_verified"]
     (MAN / "K10_CHECKPOINT_MANIFEST.json").write_text(json.dumps(ckman, indent=2) + "\n")
+    print("FINAL_REPORT_VERIFY", json.dumps({"stage": args.stage, "missing": ver["required_files_missing"], "bad_figs": ver["figures_bad"], "all_required_present": ver["all_required_present"], "raw": ver["raw_history_check"]}, ensure_ascii=False), flush=True)
     print(f"FINAL_REPORT_DONE stage={args.stage} all_required_present={ver['all_required_present']} elapsed={time.time()-t0:.1f}s", flush=True)
     return 0 if ver["all_required_present"] else 4
 
