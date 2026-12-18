@@ -11,3 +11,9 @@
 - 2026-12-19 00:03:29：ISSUES: GitHub push failed recently: push timeout 45s
 - 2026-12-19 00:08:29：ISSUES: GitHub push failed recently: push timeout 45s
 - 2026-12-19 00:12:03：基础 6 Run 全部完成（audit PASS）。GPU 资源动态变化：其他用户 qiuyh 在 GPU0/1/2 各占约11GB，原“GPU0 双TD3”不可行；动态调度器改为 GPU1 K10-A-TD3、GPU0 K10-B-TD3、GPU2 K10-A-PPO 三卡并行、K10-B-PPO 排队。启动瞬间（00:10:15）调度器因加载期显存未完全计入而误启动第4个 K10-B-PPO（GPU0），在写入任何数据前（00:10:51）立即停止该自启动进程并清理空目录，随后为调度器加入“未落盘加载中扩展进程预留13750MiB”规则防止过载 OOM；未触碰任何其他用户进程/文件/显存设置。
+- 2026-12-19 03:05:12：扩展 run K10-B-TD3 完成 5000 Episode（DONE 已落盘）
+- 2026-12-19 03:15:04：扩展 run K10-A-TD3 完成 5000 Episode（DONE 已落盘）
+- 2026-12-19 04:05:55：扩展 run K10-A-PPO 完成 5000 Episode（DONE 已落盘）
+
+## 2026-12-19 04:40 latest_report.md 写入冲突修复
+- 基础6-run k10_monitor.py 每30分钟覆盖 `/data/citynav_mec/logs/p9_k10/latest_report.md`（04:39:08 覆写了10-run cron报告）。已将 k10_monitor.py 的输出改到 `latest_base6_report.md`，保留 monitor_state 心跳；仅重启本实验自己的 monitor 进程，不影响任何训练进程。

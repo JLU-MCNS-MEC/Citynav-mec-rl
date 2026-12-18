@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Persistent K10 monitor: six runs (K10-A/B x DQN/DDPG/SAC), writes latest_report.md
-and monitor_state.json every 60 seconds. Exits on FINAL_K10_PUBLISHED."""
+"""Persistent K10 monitor: six runs (K10-A/B x DQN/DDPG/SAC), writes latest_base6_report.md
+(not latest_report.md, which is reserved for the 10-run cron progress report) and
+monitor_state.json every 60 seconds. Exits on FINAL_K10_PUBLISHED."""
 from __future__ import annotations
 import json, subprocess, time
 from datetime import datetime, timedelta
@@ -10,7 +11,7 @@ import numpy as np
 LOGD = Path("/data/citynav_mec/logs/p9_k10"); LOGD.mkdir(parents=True, exist_ok=True)
 RUNROOT = Path("/data/citynav_mec/runs/p9_k/k10")
 ALGOS = [("dqn", "DQN"), ("ddpg", "DDPG"), ("sac", "SAC")]; CONFIGS = ["K10-A", "K10-B"]
-FINAL = LOGD / "FINAL_K10_PUBLISHED"; LATEST = LOGD / "latest_report.md"; MONSTATE = LOGD / "monitor_state.json"
+FINAL = LOGD / "FINAL_K10_PUBLISHED"; LATEST = LOGD / "latest_base6_report.md"; MONSTATE = LOGD / "monitor_state.json"
 
 def nowstr(): return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 def f(v, d=4):
