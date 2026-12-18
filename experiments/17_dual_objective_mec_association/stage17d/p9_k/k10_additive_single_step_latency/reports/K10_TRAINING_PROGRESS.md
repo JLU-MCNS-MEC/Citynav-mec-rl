@@ -122,3 +122,12 @@
 - 扩展 3 Run episode 连续、零服务=0、奖励恒等误差≤1.17e-15、Buffer 一致、历史SR无泄漏；均已到达 1000 milestone（milestone_1000.pt/stage_1000.pt/stage_stats_ep1000.json 已生成并核对）。
 - 动态原因：其他用户 qiuyh 三卡各占约11.2–11.6GB，单卡无法容纳第2个本实验进程，故动态排为 GPU1 A-TD3、GPU0 B-TD3、GPU2 A-PPO 三卡并行，B-PPO 排队待显存；未触碰其他用户进程。
 - 预计 3 个运行中 Run 约 2026-12-19 03:35–03:59 完成；若其他用户持续占卡，B-PPO 约03:35–03:59启动，扩展全部完成约07:15–07:45，全部交付约08:00–08:45（动态更新）；GitHub 最近成功 commit `387e0b1ba8a6830f02ead60db9b8dc6f29bf2bde`。
+
+## 2026-12-19 01:39 进展汇报（基础6 DONE；扩展3运行到达2000 milestone，B-PPO排队）
+
+- 已运行 295.4 分钟（截至 01:43:47）；基础 6 Run 全部 DONE 5000/5000 审计 PASS；扩展运行中 3 Run 共 6,712 Episode（A-TD3 2209、B-TD3 2390、A-PPO 2113），K10-B-PPO pending 排队；总 10 Run 进度 36,712/50,000（73.42%）。
+- 扩展 3 Run 均已到达 2000 milestone（`stage_2000.pt`、`checkpoints/milestone_2000.pt`、`stage_stats_ep2000.json` 已生成并核对；stage_500/1000/1500/2000 齐全）；episode 连续、零服务=0、奖励恒等误差≤1.28e-15、步和恒等 2.22e-16、Buffer 一致、逐行历史SR无泄漏 0 错误。
+- 扩展当前 M100：A-TD3 actual 0.6102 / R_ref_A 0.6102 / R_ref_9A 0.3420 / R_ref_9C 0.2914 / SR 46.0% / 成功单步 146.6ms；A-PPO 0.5954 / 0.5954 / 0.3114 / 0.2649 / 42.0% / 147.7ms；B-TD3 actual 0.5122 / R_ref_A 0.6265 / R_ref_9A 0.3174 / R_ref_9C 0.2735 / SR 42.0% / 139.5ms（均约2100–2400 Episode 阶段性）。
+- 动态原因：其他用户 qiuyh 三卡各占约11.2–11.6GB，单卡无法容纳第2个本实验进程，保持 GPU1 A-TD3、GPU0 B-TD3、GPU2 A-PPO 三卡并行，B-PPO 排队待显存；未触碰其他用户进程。
+- 自检：在临时副本上以部分数据运行 5 算法合并 `k10_analysis.py`（rc=0）、`k10_plots.py`（rc=0，8 图 stem 齐全）、`k10_final_report.py --stage draft`（rc=4 仅因数据未完成，无异常）；未发布半成品，临时副本已清理。
+- 预计 B-TD3 03:08–03:25、A-TD3 03:33–03:41、A-PPO 03:51–04:01 完成；B-PPO 约 03:08–03:25 自动启动、约 06:45–07:30 完成；全部 10 Run 交付约 2026-12-19 07:15–08:00（动态更新）；GitHub 上一轮远端 HEAD `a150798a366cafbe3865387080be5b3d84ddab4d`，本轮进度增量提交推送中。
