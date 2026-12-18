@@ -139,3 +139,11 @@
 - 扩展当前 M100：A-TD3 actual 0.6340 / R_ref_A 0.6340 / R_ref_9A 0.2752 / R_ref_9C 0.2388 / SR 36.0% / 成功单步 134.7ms；A-PPO 0.6098 / 0.6098 / 0.3912 / 0.3317 / 53.0% / 149.6ms；B-TD3 actual 0.5234 / R_ref_A 0.6418 / R_ref_9A 0.2963 / R_ref_9C 0.2605 / SR 38.0% / 125.8ms（均约2600–3100 Episode 阶段性；A-TD3/B-TD3 M100 SR 较 first500 下降，奖励与时延均改善，继续观察）。
 - 动态调度：其他用户 qiuyh 三卡各占约11.2–11.6GB，保持 GPU1 A-TD3、GPU0 B-TD3、GPU2 A-PPO 三卡并行，B-PPO 排队待显存；未触碰其他用户进程。
 - 预计 B-TD3 03:05–03:18、A-TD3 03:14–03:33、A-PPO 03:55–04:04 完成；B-PPO 约 03:05–03:18 自动启动、约 06:50–07:15 完成；全部 10 Run 交付约 2026-12-19 07:10–07:45（动态更新）；GitHub 上一轮远端 HEAD `b7d4b291903a2485d21cadbc6c75d012e98ab6ae`，本轮进度增量提交推送中。
+
+## 2026-12-19 02:39 进展汇报（扩展3运行 3000–4000 milestone，B-PPO排队）
+
+- 已运行 350.3 分钟（截至 02:38:39）；基础 6 Run 全部 DONE 5000/5000 审计 PASS；扩展运行中 3 Run 共 11,168 Episode（A-TD3 3812、B-TD3 4095、A-PPO 3261），K10-B-PPO pending 排队；总 10 Run 进度 41,168/50,000（82.34%）。
+- 里程碑：A-TD3 已过 3500（stage_3500.pt；milestone_3000/stage_stats_ep3000 为最新千位里程碑），A-PPO 已过 3000（stage_3000.pt、milestone_3000.pt、stage_stats_ep3000.json），B-TD3 已过 4000（stage_4000.pt、milestone_4000.pt、stage_stats_ep4000.json）；checkpoint/JSON 体积正常；episode 连续、零服务=0、奖励恒等误差≤1.28e-15、步和恒等 2.22e-16、Buffer 一致、逐行历史SR无泄漏0错误。
+- 扩展当前 M100：A-TD3 actual 0.6627 / R_ref_A 0.6627 / R_ref_9A 0.2931 / R_ref_9C 0.2601 / SR 37.0% / 成功单步 118.8ms；A-PPO 0.6338 / 0.6338 / 0.3688 / 0.3169 / 49.0% / 141.3ms；B-TD3 actual 0.5417 / R_ref_A 0.6614 / R_ref_9A 0.2643 / R_ref_9C 0.2319 / SR 34.0% / 127.2ms（均约3260–4100 Episode 阶段性；奖励与时延改善，A-TD3/B-TD3 M100 SR 偏低，继续观察）。
+- 动态调度：其他用户 qiuyh 三卡各占约11.2–11.6GB，保持 GPU1 A-TD3、GPU0 B-TD3、GPU2 A-PPO 三卡并行，B-PPO 排队待显存；未触碰其他用户进程。
+- 预计 B-TD3 03:05–03:12、A-TD3 03:17–03:25、A-PPO 03:53–03:58 完成；B-PPO 约 03:05–03:12 自动启动、约 06:50–07:00 完成；全部 10 Run 交付约 2026-12-19 07:05–07:40（动态更新）；GitHub 上一轮远端 HEAD `0ad624a97689699ba98ac054841cffcc403e1b6a`，本轮进度增量提交推送中。
