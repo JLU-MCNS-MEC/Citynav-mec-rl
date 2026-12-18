@@ -1,0 +1,36 @@
+{
+  "experiment": "Stage17D-P9-K10-CD",
+  "configs": {
+    "K10-C": {
+      "name": "K10-C-Fixed-Additive-Latency-020-080",
+      "alpha": 0.2, "beta": 0.8, "lambda_hist": 0.0, "d_ref_ms": 400.0, "gamma": 1.0,
+      "formula": "G_i = 0.2*S_i + 0.8*(1 - L_i/400), L_i=D_i/T_i, T_i>0; T_i=0 failure -> G_i=0",
+      "step_reward": "r_latency,t = -0.8*(c_t - c_{t-1}); c_t=C_t/(N_t*400); nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t+0.8+0.2*S_i; T=0 terminal reward 0",
+      "history_sr_denominator": false, "uses_success_gating": false, "failure_participates_when_T_gt_0": true, "clip_reward": false
+    },
+    "K10-D": {
+      "name": "K10-D-Fixed-Additive-Latency-030-070",
+      "alpha": 0.3, "beta": 0.7, "lambda_hist": 0.0, "d_ref_ms": 400.0, "gamma": 1.0,
+      "formula": "G_i = 0.3*S_i + 0.7*(1 - L_i/400), L_i=D_i/T_i, T_i>0; T_i=0 failure -> G_i=0",
+      "step_reward": "r_latency,t = -0.7*(c_t - c_{t-1}); c_t=C_t/(N_t*400); nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t+0.7+0.3*S_i; T=0 terminal reward 0",
+      "history_sr_denominator": false, "uses_success_gating": false, "failure_participates_when_T_gt_0": true, "clip_reward": false
+    }
+  },
+  "shared": {
+    "state_dim": 159,
+    "state_history_sr_feature": "reward.sr_base = H_raw = (sum(prev last<=100)+10)/(n+20) (unclipped, identical K10-A state feature)",
+    "history_window": 100, "history_prior_mean": 0.5, "history_prior_weight": 20,
+    "unified_references": {
+      "R_ref_10A": "0.1*S + 0.9*(1 - L/400), T>0 else 0",
+      "R_ref_10C": "0.2*S + 0.8*(1 - L/400), T>0 else 0",
+      "R_ref_10D": "0.3*S + 0.7*(1 - L/400), T>0 else 0",
+      "R_ref_9A": "S*(1 - 0.7*L/400) = S*(0.3 + 0.7*(1 - L/400)), T>0 else 0",
+      "R_ref_9C": "S*(1 - L/400), T>0 else 0"
+    },
+    "zero_service_rule": "T_i=0 -> S_i=0, L_i=null, G_i=0; no fabricated service, no division by zero; included in overall SR/mean reward; excluded from success latency"
+  },
+  "algorithms": ["dqn", "ppo", "ddpg"],
+  "episodes_per_run": 5000,
+  "seed": 42,
+  "out_pattern": "/data/citynav_mec/runs/p9_k/k10_cd/{K10-C,K10-D}/D_{dqn,ppo,ddpg}"
+}

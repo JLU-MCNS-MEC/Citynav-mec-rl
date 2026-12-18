@@ -1,0 +1,29 @@
+{
+  "experiment": "Stage17D-P9-K10-CD",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "gpu_policy": {
+    "num_gpus": 3,
+    "max_processes_per_gpu": 2,
+    "preferred_placement": "GPU0: K10-C-DQN + K10-D-DQN; GPU1: K10-C-PPO + K10-D-PPO; GPU2: K10-C-DDPG + K10-D-DDPG",
+    "dynamic_selection": "actual GPU IDs checked from nvidia-smi; one own process per GPU when only ~15-21GB free; pair preferred when >=~15GB safe free remains; queue pending if capacity insufficient; never touch other users' processes",
+    "single_need_mib": 15000,
+    "max_processes_per_gpu_hard": 2,
+    "poll_seconds": 20
+  },
+  "queue_order": ["K10-C-DQN", "K10-C-PPO", "K10-C-DDPG", "K10-D-DQN", "K10-D-PPO", "K10-D-DDPG"],
+  "runs": [
+    {"run_id": "K10-C-DQN", "config_name": "K10-C", "algorithm": "dqn", "script": "cd_scripts/train_p9k10_cd_base.py", "out_dir": "/data/citynav_mec/runs/p9_k/k10_cd/K10-C/D_dqn", "episodes": 5000, "seed": 42, "preferred_gpu": 0},
+    {"run_id": "K10-C-PPO", "config_name": "K10-C", "algorithm": "ppo", "script": "cd_scripts/train_p9k10_cd_ppo.py", "out_dir": "/data/citynav_mec/runs/p9_k/k10_cd/K10-C/D_ppo", "episodes": 5000, "seed": 42, "preferred_gpu": 1},
+    {"run_id": "K10-C-DDPG", "config_name": "K10-C", "algorithm": "ddpg", "script": "cd_scripts/train_p9k10_cd_base.py", "out_dir": "/data/citynav_mec/runs/p9_k/k10_cd/K10-C/D_ddpg", "episodes": 5000, "seed": 42, "preferred_gpu": 2},
+    {"run_id": "K10-D-DQN", "config_name": "K10-D", "algorithm": "dqn", "script": "cd_scripts/train_p9k10_cd_base.py", "out_dir": "/data/citynav_mec/runs/p9_k/k10_cd/K10-D/D_dqn", "episodes": 5000, "seed": 42, "preferred_gpu": 0},
+    {"run_id": "K10-D-PPO", "config_name": "K10-D", "algorithm": "ppo", "script": "cd_scripts/train_p9k10_cd_ppo.py", "out_dir": "/data/citynav_mec/runs/p9_k/k10_cd/K10-D/D_ppo", "episodes": 5000, "seed": 42, "preferred_gpu": 1},
+    {"run_id": "K10-D-DDPG", "config_name": "K10-D", "algorithm": "ddpg", "script": "cd_scripts/train_p9k10_cd_base.py", "out_dir": "/data/citynav_mec/runs/p9_k/k10_cd/K10-D/D_ddpg", "episodes": 5000, "seed": 42, "preferred_gpu": 2}
+  ],
+  "exclusions": [
+    "no K10-E or other rewards",
+    "no SAC or TD3 training",
+    "no Dev-300 / Val-Seen / Val-Unseen / fixed-policy evaluation",
+    "no predictor/expert retraining or hyperparameter search",
+    "no loading K10-A/B/K9/K8/K7 weights, optimizer, replay, exploration, lr schedule state, or history-SR window"
+  ]
+}

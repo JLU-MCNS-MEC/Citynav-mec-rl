@@ -1,0 +1,15 @@
+# K10-C / K10-D 训练进度与阶段报告
+
+- 任务启动：2026-12-19 07:34:29 北京时间（tmux `citynav_k10_cd_training`，窗口 queue/monitor/watchdog/gpu/report；orchestrator pid 1677346）。
+- 正式训练：K10-C/K10-D × DQN/PPO/DDPG，6 个独立 Run 从 Episode 0 随机初始化，各 5000 Episode，共 30,000 Episode；输出 `/data/citynav_mec/runs/p9_k/k10_cd/{K10-C,K10-D}/D_{dqn,ppo,ddpg}`；日志 `/data/citynav_mec/logs/p9_k10_cd`。
+- 启动时 GPU 实际状态：GPU0/1/2 均被其他用户 qiuyh 各占约 11.3–11.9 GiB，本实验每卡仅安全容纳 1 个进程（≈13.7 GiB），因此动态三卡并行启动 K10-C-DQN(GPU0)、K10-C-PPO(GPU1)、K10-C-DDPG(GPU2)；K10-D-DQN/PPO/DDPG 排队，由编排器按显存/进程结束自动补位（每卡最多2个本实验进程，绝不影响他人进程）。
+- 启动前已完成：K10-A/B 历史原始配置/审计核对；K10-C/D 奖励实现、16类单元测试（80 PASS，含K10-A精确回归0误差）、真实环境6 Run 1-Episode smoke（全部 PASS，缺字段0，buffer审计PASS）与 DQN/PPO 断点恢复等价性（episode2逐字段一致，max diff=0.0）；smoke临时目录已清理。
+- K10-CD 奖励：K10-C `0.2*S+0.8*(1-L/400)`；K10-D `0.3*S+0.7*(1-L/400)`；λ_hist=0、D_ref=400ms、γ=1、无成功门控/失败退款/裁剪；T=0失败G=0；历史SR仅作状态特征；统一参考 R_ref_10A/10C/10D/9A/9C 离线计算。
+- K10-A/B 历史报告修正已完成并单独提交：内容修正 `79e73fdf579d43ca0e2d5bfc7c709c1abd7529f4`，最终报告/清单重签 `4fac31fed0735e403cfaad7b06a230a296977b39`（10/10真实审计 PASS、总计50000/50000 Episode；详见 reports/K10_AB_REPORT_CORRECTION.md；未重训、未覆盖K10-A/B原始数据）。
+
+## 2026-12-19 07:52 初始进展（测试通过，正式训练已启动）
+
+- 当前状态：stage=training，updated=2026-12-19 07:54:19，总进度 1283/30000；3 Run 运行中（K10-C-DQN/P PO/DDPG 各5000目标），3 Run 排队（K10-D-*），编排器动态调度。
+- 初始 ETA（启动阶段粗略，待30min按实测校准）：当前单Run约 2.8–3.2s/ep；若其他用户持续占卡，先完成3个C Run再启动3个D Run，总训练预计约 7–9 小时；若显存释放可双进程并行则约 4–5 小时；最终化约15–30分钟，动态更新。
+- 监控：cd_monitor_state.json 每60s心跳；watchdog 每180s检查/自动重启编排器；gpu_history.csv 每30s只读采样；report daemon 每1800s生成本地报告；30分钟持久cron ea0a7382 负责汇报/进展推送/异常修复（若未全部完成绝不停止/删除）。
+
