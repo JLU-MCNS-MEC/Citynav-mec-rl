@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-18 20:48:05",
+  "command": "python -I tests/test_k10_checkpoint_resume.py",
+  "output": [
+    "PASS isolation/checkpoint restore K10 K10-A dqn ep=30 hist=30 bufsize=2226 audit=True",
+    "PASS isolation/checkpoint restore K10 K10-B dqn ep=30 hist=30 bufsize=2226 audit=True",
+    "PASS isolation/checkpoint restore K10 K10-A ddpg ep=30 hist=30 bufsize=2226 audit=True",
+    "PASS isolation/checkpoint restore K10 K10-B ddpg ep=30 hist=30 bufsize=2226 audit=True",
+    "PASS isolation/checkpoint restore K10 K10-A sac ep=30 hist=30 bufsize=2167 audit=True",
+    "PASS isolation/checkpoint restore K10 K10-B sac ep=30 hist=30 bufsize=2167 audit=True",
+    "PASS reject historical /data/citynav_mec/runs/p9_k/k9/K9-A/D_dqn/last.pt",
+    "PASS reject historical /data/citynav_mec/runs/p9_k/k9/K9-B/D_dqn/last.pt",
+    "PASS reject historical /data/citynav_mec/runs/p9_k/k9c/D_dqn/last.pt",
+    "PASS actual resume K10-A dqn: episodes 1..31 contiguous no duplicates, history SR window exact, identity ok",
+    "PASS actual resume K10-A ddpg: episodes 1..31 contiguous no duplicates, history SR window exact, identity ok",
+    "PASS actual resume K10-A sac: episodes 1..31 contiguous no duplicates, history SR window exact, identity ok",
+    "ALL_K10_CHECKPOINT_RESUME_TESTS_PASSED"
+  ],
+  "all_pass": true,
+  "resume_pass": true,
+  "actual_resume_runs": [
+    "K10-A/dqn episodes 1..31",
+    "K10-A/ddpg episodes 1..31",
+    "K10-A/sac episodes 1..31"
+  ],
+  "isolation_checks": "all 6 smoke checkpoints restore histories(<=100 success flags)/replay/optimizer/policy/exploration/lr; historical K9-A/K9-B/K9-C checkpoints rejected; actual resume contiguous 1..31, history SR exact, reward identity ok"
+}

@@ -1,0 +1,36 @@
+{
+  "experiment": "Stage 17D-P9-K10",
+  "name": "K10-A fixed additive vs K10-B moderated historical-SR additive single-step latency reward",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "gpu_policy": {
+    "num_gpus": 3,
+    "max_processes_per_gpu": 2,
+    "global_max_concurrent": 6,
+    "preferred_placement": "GPU0: K10-A-DQN + K10-B-DQN; GPU1: K10-A-DDPG + K10-B-DDPG; GPU2: K10-A-SAC + K10-B-SAC",
+    "dynamic_selection": "actual GPU IDs selected from nvidia-smi available resources; pair preferred, fallback queue/reduced concurrency if insufficient; no other users' processes touched",
+    "pair_need_mib": 29000,
+    "single_need_mib": 15000
+  },
+  "queue_order": [
+    "K10-A-DQN", "K10-B-DQN",
+    "K10-A-DDPG", "K10-B-DDPG",
+    "K10-A-SAC", "K10-B-SAC"
+  ],
+  "runs": [
+    {"run_id": "K10-A-DQN", "config_name": "K10-A", "algorithm": "dqn", "run_id_short": "K10-A-DQN", "out_dir": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_dqn", "episodes": 5000, "seed": 42},
+    {"run_id": "K10-B-DQN", "config_name": "K10-B", "algorithm": "dqn", "out_dir": "/data/citynav_mec/runs/p9_k/k10/K10-B/D_dqn", "episodes": 5000, "seed": 42},
+    {"run_id": "K10-A-DDPG", "config_name": "K10-A", "algorithm": "ddpg", "out_dir": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_ddpg", "episodes": 5000, "seed": 42},
+    {"run_id": "K10-B-DDPG", "config_name": "K10-B", "algorithm": "ddpg", "out_dir": "/data/citynav_mec/runs/p9_k/k10/K10-B/D_ddpg", "episodes": 5000, "seed": 42},
+    {"run_id": "K10-A-SAC", "config_name": "K10-A", "algorithm": "sac", "out_dir": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_sac", "episodes": 5000, "seed": 42},
+    {"run_id": "K10-B-SAC", "config_name": "K10-B", "algorithm": "sac", "out_dir": "/data/citynav_mec/runs/p9_k/k10/K10-B/D_sac", "episodes": 5000, "seed": 42}
+  ],
+  "exclusions": [
+    "no K10-C or other weights/rewards",
+    "no TD3/PPO",
+    "no Dev-300 / Val-Seen / Val-Unseen closed-loop evaluation",
+    "no fixed-strategy re-evaluation",
+    "no predictor/expert retraining",
+    "no hyperparameter search",
+    "no loading historical DRL weights/optimizer/replay/exploration/history-SR window"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "experiment": "Stage 17D-P9-K10",
+  "configs": {
+    "K10-A": {
+      "name": "K10-A-Fixed-Additive-Single-Step-Latency",
+      "alpha": 0.1,
+      "beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "formula": "G_i = 0.1*S_i + 0.9*(1 - L_i/400), T_i>0; T_i=0 failure -> G_i=0",
+      "step_reward": "r_latency,t = -0.9*(c_t - c_{t-1}); c_t = C_t/(N_t*400); nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t + 0.9 + 0.1*S_i; T=0 terminal reward 0",
+      "history_sr_denominator": false,
+      "uses_success_gating": false,
+      "failure_participates_when_T_gt_0": true
+    },
+    "K10-B": {
+      "name": "K10-B-Moderated-Historical-SR-Additive-Single-Step-Latency",
+      "alpha": 0.1,
+      "beta": 0.9,
+      "lambda_hist": 0.5,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "formula": "G_i = 0.1*S_i + 0.9*(1 - L_i/B_i), B_i = 400*((1-lambda_hist)+lambda_hist*H_i) = 200*(1+H_i), H_i=clip(H_raw,0.2,1.0), T_i>0; T_i=0 failure -> G_i=0",
+      "step_reward": "r_latency,t = -0.9*(c_t - c_{t-1}); c_t = C_t/(N_t*B_i) with B_i fixed during episode; nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t + 0.9 + 0.1*S_i; T=0 terminal reward 0",
+      "history_sr_raw": "(sum(previous max100 success flags) + 10) / (n + 20)",
+      "history_sr_clipped": "clip(H_raw, 0.2, 1.0)",
+      "history_sr_effective": "0.5 + 0.5*H_i",
+      "history_sr_denominator": true,
+      "uses_success_gating": false,
+      "failure_participates_when_T_gt_0": true,
+      "clip_reward": false
+    }
+  },
+  "shared": {
+    "state_dim": 159,
+    "state_history_sr_feature": "reward.sr_base = H_raw (unclipped, identical to K9-A state definition)",
+    "history_window": 100,
+    "history_prior_mean": 0.5,
+    "history_prior_weight": 20,
+    "unified_reference_A": "R_ref_A = 0.1*S + 0.9*(1 - L/400), T>0 else 0",
+    "unified_reference_9A": "R_ref_9A = S*[0.3 + 0.7*(1 - L/400)], T>0 else 0",
+    "unified_reference_9C": "R_ref_9C = S*(1 - L/400), T>0 else 0",
+    "zero_service_rule": "T_i=0 -> S_i=0, L_i=null, G_i=0, no fabricated service, no division by zero, not included in average single-step latency numerator/denominator but included in overall SR and overall mean reward"
+  },
+  "algorithms": ["dqn", "ddpg", "sac"],
+  "episodes_per_run": 5000,
+  "seed": 42,
+  "out_pattern": "/data/citynav_mec/runs/p9_k/k10/{config}/D_{algo}"
+}
