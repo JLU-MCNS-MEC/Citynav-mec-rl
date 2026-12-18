@@ -54,3 +54,7 @@
 - 所有训练数据、checkpoint、Raw history 未覆盖、未重写；不需要重新训练任何 K10-A/B Run。
 - 修正后最终报告/清单/审计报告与真实审计数据一致：10/10 PASS、总计 50,000 Episode、`audit_pass=True`、`all_tasks_complete=True`。
 
+
+## 7. 修正提交记录
+- 内容修正提交（scripts/analysis/audit/reports/manifests）：`79e73fdf579d43ca0e2d5bfc7c709c1abd7529f4`（已推送并 ls-remote 核对）。
+- 最终报告/清单重签提交：随后由同一修复生成器以 content_commit=`79e73fdf5...` 重签全部固定链接并单独提交推送（见 git log："K10-A/B report correction final: pin reports/manifests to correction content commit"）；本修正不涉及任何训练数据/checkpoint改动、不重新训练。

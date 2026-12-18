@@ -1,6 +1,6 @@
 # K10 训练总结与十 Run 实际配置（5 DRL × 2 配置）
 
-生成时间：2026-12-19 07:42:27；阶段：Stage 17D-P9-K10（奖励函数改进：K10-A/K10-B，基础 DQN/DDPG/SAC 6 Run + 扩展 TD3/PPO 4 Run，五算法各 5000 Episode 从 Episode 0 随机初始化，总计 50,000 Episode）。
+生成时间：2026-12-19 07:54:17；阶段：Stage 17D-P9-K10（奖励函数改进：K10-A/K10-B，基础 DQN/DDPG/SAC 6 Run + 扩展 TD3/PPO 4 Run，五算法各 5000 Episode 从 Episode 0 随机初始化，总计 50,000 Episode）。
 
 - 完成状态：all_tasks_complete=True；十 run（5算法×2配置）全部 DONE=True；总 Episode=50000。
 - 阶段时间：基础 6 Run（DQN/DDPG/SAC）完成时间 2026-12-18 23:16:05 → 2026-12-19 00:06:08；扩展 4 Run（TD3/PPO，基础 6 Run 完成后自动启动）完成时间 2026-12-19 03:05:11 → 2026-12-19 06:20:50。
@@ -49,8 +49,8 @@ K10-A: `G_i=0.1*S_i+0.9*(1-L_i/400)` (T_i>0; T=0→0)；K10-B: `G_i=0.1*S_i+0.9*
 
 ## 4. 链接（最终阶段固定到下文的 content commit / report commit）
 
-- 最终报告：https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/d409e9153f0454c93ba4ffed913876dc3f2c88e2/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/reports/K10_FINAL_REPORT.md
-- 全部图（PNG≥300dpi+PDF+源CSV）：https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/d409e9153f0454c93ba4ffed913876dc3f2c88e2/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/plots
-- CSV/源数据：https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/d409e9153f0454c93ba4ffed913876dc3f2c88e2/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/data
-- Manifest：https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/d409e9153f0454c93ba4ffed913876dc3f2c88e2/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/manifests
+- 最终报告：https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/79e73fdf579d43ca0e2d5bfc7c709c1abd7529f4/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/reports/K10_FINAL_REPORT.md
+- 全部图（PNG≥300dpi+PDF+源CSV）：https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/79e73fdf579d43ca0e2d5bfc7c709c1abd7529f4/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/plots
+- CSV/源数据：https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/79e73fdf579d43ca0e2d5bfc7c709c1abd7529f4/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/data
+- Manifest：https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/79e73fdf579d43ca0e2d5bfc7c709c1abd7529f4/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/manifests
 
