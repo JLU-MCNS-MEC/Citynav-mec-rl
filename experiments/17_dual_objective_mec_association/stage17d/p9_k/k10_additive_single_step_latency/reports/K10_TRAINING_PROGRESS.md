@@ -101,3 +101,10 @@
 - K10-B-TD3: 待启动（基础6完成后自动三卡并行启动，5000 Episode 从零训练）。
 - K10-B-PPO: 待启动（基础6完成后自动三卡并行启动，5000 Episode 从零训练）。
 - 基础训练最晚预计 2026-12-19 00:09 完成（剩余 DQN/DDPG 4 Run）；扩展4 Run 将自动启动（三卡并行：GPU0 K10-A/B-TD3、GPU1 K10-A-PPO、GPU2 K10-B-PPO；GPU2 现有其他用户 qiuyh 进程约11.1GB，编排器启动前检查 free≥15000MiB 且不触碰该进程），扩展 ETA 启动后按实测更新；GitHub 最近成功 commit `208b9df82131841f4c43871212e06c1457549e8c`。
+
+## 2026-12-19 00:09 进展汇报（基础 6 Run 全部完成；扩展 TD3/PPO 动态三卡并行启动，3 运行+1 排队）
+
+- 基础 6 Run 全部 DONE 5000/5000（30,000 Episode）并通过 final_buffer_audit/Replay/checkpoint/历史SR 审计（max_id≤1.39e-15，zero_service=0，Replay size=50000，milestone_5000/stage_5000/stage_stats_ep5000 齐全）；基础完成时间：DQN A 23:58:21、DQN B 23:55:46、DDPG A 00:06:08、DDPG B 23:54:58、SAC A 23:16:05、SAC B 23:20:15。
+- 因其他用户 qiuyh 于 00:03–00:10 在 GPU0/1/2 各占约 11GB，原定 GPU0 双 TD3 不可行；动态调度调整为三卡并行各 1 个扩展 Run：GPU1 K10-A-TD3、GPU0 K10-B-TD3、GPU2 K10-A-PPO；K10-B-PPO 排队等待 GPU 可用显存≥15GB（当某 GPU 释放显存或某扩展 Run 完成后自动启动）。
+- 启动瞬间调度器曾误启动第4个 PPO，在未写数据前已立即停止并清理空目录，同时加入“加载中进程预留13750MiB”安全规则避免 OOM；未触碰其他用户进程，未影响其训练。
+- 扩展 3 Run 已开始写入 Episode（截至 00:11 各约4 Episode，无报错）；后续30分钟报告按实测更新 ETA。GitHub 网络 23:39–00:09 超时，本地提交 fb01800f1/fb6944521 与动态调度修复待推送重试。

@@ -17,8 +17,11 @@ FINAL = LOGD / "FINAL_K10_PUBLISHED"; STOPGPU = LOGD / "STOPGPU"
 LOG = LOGD / "ext_orchestrator.log"; STATE = LOGD / "ext_state.json"; LOCK = LOGD / "ext_orchestrator.lock"
 BASE_CFG = ["K10-A", "K10-B"]; BASE_ALGOS = ["dqn", "ddpg", "sac"]; EXT_ALGOS = ["td3", "ppo"]
 ALG_UP = {"dqn": "DQN", "ddpg": "DDPG", "sac": "SAC", "td3": "TD3", "ppo": "PPO"}
-# explicit three-GPU mapping for four extension runs
-EXT_MAP = [("K10-A", "td3", 0), ("K10-B", "td3", 0), ("K10-A", "ppo", 1), ("K10-B", "ppo", 2)]
+# extension task list; actual three-GPU placement is chosen dynamically from current free memory
+# (e.g., base GPU0/GPU2 may be shared by other users after base training finishes).
+EXT_TASKS = [("K10-A", "td3"), ("K10-B", "td3"), ("K10-A", "ppo"), ("K10-B", "ppo")]
+EXT_PAIR_NEED_MIB = 29000   # 2 x ~13750 MiB + safety margin
+EXT_SINGLE_NEED_MIB = 15000 # 1 x ~13750 MiB + safety margin
 PREFIX = "experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency"
 REQ_FILES = (["reports/" + x for x in ["K10_FINAL_REPORT.md", "K10_REWARD_SPEC.md", "K10_TRAINING_SUMMARY.md", "K10_REWARD_CONVERGENCE_ANALYSIS.md",
                                         "K10_SUCCESS_FAILURE_ANALYSIS.md", "K10_HISTORY_SR_ANALYSIS.md", "K9_K10_COMPARISON_REPORT.md", "K10_NEXT_STAGE_RECOMMENDATION.md"]] +
@@ -130,144 +133,217 @@ def wait_for_base(st):
         if ok: log(f"BASE_SIX_DONE {cnt}"); return True
         time.sleep(20)
 
+def live_ext_map():
+    """Return {rid: (pid, gpu)} for currently live extension training processes."""
+    out = {}
+    import re as _re
+    for ln in ps_lines():
+        if "train_p9k10_ext.py" not in ln or "grep" in ln: continue
+        m = _re.search(r"--algorithm (\w+) --config-name (K10-[AB])", ln)
+        dm = _re.search(r"--device cuda:(\d+)", ln)
+        if not m or not dm: continue
+        try: pid = int(ln.strip().split()[0])
+        except Exception: continue
+        cfg = m.group(2); algo = m.group(1); rid = f"{cfg}-{algo.upper()}"
+        out[rid] = (pid, int(dm.group(1)))
+    return out
+
+def choose_ext_map(snap, tasks):
+    """Choose GPU placement for tasks from current free memory. Prefer placing TD3 pair
+    together on a GPU with >=29000 MiB free; otherwise greedily place singles (max 2/GPU,
+    each requiring >=15000 MiB free before launch). Returns (mapping, info) or (None, info)."""
+    free = {int(g): int(v.get("free", 0)) for g, v in snap.items()}
+    avail = dict(free); used = {g: 0 for g in free}; mapping = []
+    td3_tasks = [t for t in tasks if t[1] == "td3"]
+    other_tasks = [t for t in tasks if t[1] != "td3"]
+    pair_done = False
+    if len(td3_tasks) == 2:
+        pairs = sorted([g for g in free if avail[g] >= EXT_PAIR_NEED_MIB], key=lambda g: -avail[g])
+        if pairs:
+            g = pairs[0]; avail[g] -= 27500; used[g] += 2
+            mapping.extend([(cfg, algo, g) for cfg, algo in td3_tasks]); pair_done = True
+    for cfg, algo in ([] if pair_done else td3_tasks) + other_tasks:
+        cands = [g for g in free if used[g] < 2 and avail[g] >= EXT_SINGLE_NEED_MIB]
+        if not cands:
+            return None, {"reason": f"no GPU with free>={EXT_SINGLE_NEED_MIB} MiB and <2 procs", "free_before": free, "avail_est": avail, "used": used, "partial": mapping}
+        g = max(cands, key=lambda x: (avail[x], -used[x]))
+        avail[g] -= 13750; used[g] += 1; mapping.append((cfg, algo, g))
+    order = {t: i for i, t in enumerate(tasks)}
+    mapping.sort(key=lambda x: order.get((x[0], x[1]), 99))
+    return mapping, {"free_before": free, "avail_after_estimate": avail, "used": used, "pair_gpu": (mapping[0][2] if pair_done and mapping else None)}
+
 def run_extension(st):
-    st["stage"] = "extension_starting"; st["ext_started_at"] = nowstr(); save_state(st)
+    """Dynamic 3-GPU scheduler: launches as many extension runs as current free memory
+    safely supports (max 2/GPU, threshold 15000 MiB/free before each launch), queues
+    remaining runs until GPU capacity frees (another own run finishes or other users
+    release memory); never touches other users' processes or memory."""
+    st["stage"] = "extension_training"
+    st.setdefault("ext_started_at", nowstr())
     runs = st.setdefault("runs", {})
-    # verify GPU free before launch
-    for _ in range(120):
-        g = gpu_snap()
-        ok0 = g.get(0, {}).get("free", 0) >= 29000
-        ok1 = g.get(1, {}).get("free", 0) >= 15000
-        ok2 = g.get(2, {}).get("free", 0) >= 15000
-        if ok0 and ok1 and ok2: break
-        log(f"WAIT_GPU_EXT free={ {k: v.get('free') for k, v in g.items()} }")
-        time.sleep(15)
-    procs = {}
-    for cfg, algo, gpu in EXT_MAP:
+    live_info = live_ext_map()
+    for cfg, algo in EXT_TASKS:
         rid = f"{cfg}-{algo.upper()}"; out = RUNROOT / cfg / f"D_{algo}"
-        st["runs"][rid] = {"run_id": rid, "config_name": cfg, "algorithm": algo, "gpu": gpu, "out": str(out),
-                           "status": "pending", "pid": None, "attempts": 0, "launched_at": None, "episodes": 0,
-                           "milestones": [], "last_ep_change": time.time()}
+        if rid not in runs:
+            runs[rid] = {"run_id": rid, "config_name": cfg, "algorithm": algo, "gpu": None, "out": str(out),
+                         "status": "pending", "pid": None, "attempts": 0, "launched_at": None, "episodes": 0,
+                         "milestones": [], "last_ep_change": time.time(), "resume_path": None, "_was_launched": False}
+        if rid in live_info and runs[rid].get("status") != "done":
+            pid, gpu = live_info[rid]
+            runs[rid].update({"status": "running", "pid": pid, "gpu": gpu,
+                              "attempts": max(1, int(runs[rid].get("attempts", 0))),
+                              "launched_at": runs[rid].get("launched_at") or nowstr(), "_was_launched": True})
     save_state(st)
-    log("EXT gpu_map " + json.dumps({f"{c}-{a.upper()}": g for c, a, g in EXT_MAP}))
-    for cfg, algo, gpu in EXT_MAP:
-        rid = f"{cfg}-{algo.upper()}"; out = RUNROOT / cfg / f"D_{algo}"; t = st["runs"][rid]
-        # adopt orphan live process if any
-        live = find_ext_live(cfg, algo)
-        if live:
-            t.update({"status": "running", "pid": live[0], "gpu": gpu, "launched_at": nowstr()})
-            log(f"EXT_ADOPT {rid} pid={live[0]} gpu={gpu}"); continue
-        if (out / "DONE").exists() and count_rows(out / "history.jsonl") == 5000:
-            t.update({"status": "done", "episodes": 5000, "done_at": nowstr()}); log(f"EXT_ALREADY_DONE {rid}"); continue
-        resume = None
-        if out.exists() and any(out.iterdir()):
-            if (out / "last.pt").exists():
-                resume = out / "last.pt"
-                log(f"EXT_ADOPT_RESUME {rid} last.pt")
-            else:
-                bak = out.with_name(out.name + f"_partial_bak_{time.strftime('%Y%m%d_%H%M%S')}")
-                shutil.move(str(out), str(bak)); out.mkdir(parents=True, exist_ok=True)
-                append_recovery(f"扩展 run {rid} 空目录前存在无 checkpoint 残缺输出，已备份到 {bak} 并从头启动")
-        if resume is None:
-            out.mkdir(parents=True, exist_ok=True)
-        t["attempts"] = max(1, int(t.get("attempts", 0)))
-        p = launch_run(cfg, algo, gpu, resume=resume)
-        procs[rid] = p
-        t.update({"status": "running", "pid": p.pid, "gpu": gpu, "launched_at": nowstr(), "last_ep_change": time.time()})
-    save_state(st)
-    # monitoring/restart loop
+    log(f"EXT dynamic scheduler start tasks={[c+'-'+a.upper() for c,a in EXT_TASKS]} live={live_info}")
+    procs = {}
+    last_status_print = 0.0
     while True:
-        if FINAL.exists(): log("FINAL exists in extension loop; exiting"); return True
-        ps = ps_lines(); g = gpu_snap()
-        total = 0; all_done = True; any_blocked = False
-        for cfg, algo, gpu in EXT_MAP:
-            rid = f"{cfg}-{algo.upper()}"; out = RUNROOT / cfg / f"D_{algo}"; hp = out / "history.jsonl"; t = st["runs"][rid]
+        if FINAL.exists():
+            log("FINAL exists in extension loop; exiting"); return True
+        g = gpu_snap(); ts = time.time()
+        # ---- 1) monitor existing runs / exits ----
+        for cfg, algo in EXT_TASKS:
+            rid = f"{cfg}-{algo.upper()}"; out = RUNROOT / cfg / f"D_{algo}"; hp = out / "history.jsonl"; t = runs[rid]
             last = tail_last_json(hp) if hp.exists() else None
             ep = int(last.get("episode", 0)) if last else 0
             if ep > int(t.get("episodes", 0)):
-                t["episodes"] = ep; t["last_ep"] = ep; t["last_ep_change"] = time.time()
+                t["episodes"] = ep; t["last_ep"] = ep; t["last_ep_change"] = ts
                 if last:
                     t["last_reward"] = float(last.get("actual_episode_reward", 0.0)); t["last_success"] = bool(last.get("success"))
-            total += int(t.get("episodes", 0))
-            # milestone detection
             ms = []
             for k in (500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000):
                 if (out / f"stage_{k}.pt").exists(): ms.append(k)
             t["milestones"] = ms
             done = (out / "DONE").exists() and (count_rows(hp) == 5000 if hp.exists() else False)
-            p = procs.get(rid)
-            live_pid = None
-            if p is not None:
-                if p.poll() is None: live_pid = p.pid
-            else:
-                ll = find_ext_live(cfg, algo)
-                if ll: live_pid = ll[0]
             if done:
                 if t.get("status") != "done":
-                    try: nrows = count_rows(hp)
-                    except Exception: nrows = ep
-                    t.update({"status": "done", "pid": None, "episodes": 5000, "done_at": nowstr(), "rows": nrows})
-                    log(f"EXT_DONE {rid} rows={nrows}"); append_recovery(f"扩展 run {rid} 完成 5000 Episode（DONE 已落盘）")
+                    t.update({"status": "done", "pid": None, "episodes": 5000, "done_at": nowstr()})
+                    log(f"EXT_DONE {rid} rows={count_rows(hp)} gpu={t.get('gpu')}"); append_recovery(f"扩展 run {rid} 完成 5000 Episode（DONE 已落盘）")
                 continue
+            live_pid = None
+            if rid in procs and procs[rid] is not None:
+                if procs[rid].poll() is None: live_pid = procs[rid].pid
+            if live_pid is None:
+                ll = find_ext_live(cfg, algo)
+                if ll: live_pid = ll[0]
             if live_pid is not None:
                 if t.get("status") != "running" or t.get("pid") != live_pid:
-                    t.update({"status": "running", "pid": live_pid}); log(f"EXT_RUNNING {rid} pid={live_pid} ep={ep}")
-                # occasional stall check
-                if time.time() - float(t.get("last_ep_change", time.time())) > 1200 and int(t.get("episodes", 0)) < 5000:
+                    t.update({"status": "running", "pid": live_pid})
+                    log(f"EXT_RUNNING {rid} pid={live_pid} ep={ep} gpu={t.get('gpu')}")
+                if ts - float(t.get("last_ep_change", ts)) > 1200 and int(t.get("episodes", 0)) < 5000:
                     if not t.get("_stall_logged"):
                         msg = f"扩展 run {rid} history/episode 超过20分钟未增长 (ep={ep}, pid={live_pid})"
                         log("ISSUE " + msg); append_recovery(msg); t["_stall_logged"] = True
                 else:
                     t["_stall_logged"] = False
-                all_done = False
                 continue
-            # not live and not done -> abnormal exit handling
-            all_done = False
-            if t.get("status") == "done":
+            if t.get("status") == "blocked": continue
+            # never-launched pending task: let launch step handle it
+            if t.get("status") == "pending" and not t.get("_was_launched") and not (out.exists() and any(out.iterdir())):
                 continue
-            if t.get("status") == "blocked":
-                any_blocked = True; continue
+            # abnormal exit / relaunch handling
+            prev_pid = t.get("pid"); prev_gpu = t.get("gpu")
+            if rid in procs: procs[rid] = None
+            t["pid"] = None
             err_tail = ""
-            try:
-                err_tail = (LOGD / f"train_{rid}.log").read_text(errors="ignore")[-4000:]
+            try: err_tail = (LOGD / f"train_{rid}.log").read_text(errors="ignore")[-4000:]
             except Exception: pass
-            attempts = int(t.get("attempts", 1))
-            log(f"EXT_EXIT_WITHOUT_DONE {rid} attempt={attempts} ep={ep} tail={err_tail[-500:]}")
-            append_recovery(f"扩展 run {rid} 异常退出未 DONE（attempt={attempts}, ep={ep}）；日志尾部: {err_tail[-300:].replace(chr(10),' ')}")
+            attempts = int(t.get("attempts", 0))
+            log(f"EXT_EXIT_WITHOUT_DONE {rid} attempts={attempts} ep={ep} gpu={prev_gpu} tail={err_tail[-500:]}")
+            append_recovery(f"扩展 run {rid} 异常退出未 DONE（attempts={attempts}, ep={ep}, gpu={prev_gpu}）；日志尾部: {err_tail[-300:].replace(chr(10),' ')}")
             if attempts >= 6:
-                t["status"] = "blocked"; t["last_error"] = err_tail[-500:]; any_blocked = True
-                log(f"EXT_BLOCKED {rid} attempts={attempts}"); continue
+                t["status"] = "blocked"; t["last_error"] = err_tail[-500:]; log(f"EXT_BLOCKED {rid}"); continue
             reward_err_terms = ["reward identity mismatch", "step-sum identity mismatch", "zero-service reward nonzero",
                                 "K10 reference formula", "terminal reward mismatch", "latency feedback sum mismatch",
                                 "buffer reward consistency failed", "effective MEC service count mismatch", "K10 episode reward"]
-            is_reward_err = any(x in err_tail for x in reward_err_terms)
-            if is_reward_err:
+            if any(x in err_tail for x in reward_err_terms):
                 bak = out.with_name(out.name + f"_reward_error_bak_{time.strftime('%Y%m%d_%H%M%S')}")
                 if out.exists(): shutil.move(str(out), str(bak))
                 out.mkdir(parents=True, exist_ok=True)
                 msg = f"扩展 run {rid} 检测到奖励/恒等校验错误，保留异常目录 {bak}，从零重新启动（不复用错误 checkpoint）"
-                log(msg); append_recovery(msg)
-                resume = None
+                log(msg); append_recovery(msg); t["resume_path"] = None
             elif (out / "last.pt").exists():
-                resume = out / "last.pt"
+                t["resume_path"] = str(out / "last.pt")
             else:
                 if out.exists() and any(out.iterdir()):
                     bak = out.with_name(out.name + f"_partial_bak_{time.strftime('%Y%m%d_%H%M%S')}")
                     shutil.move(str(out), str(bak)); out.mkdir(parents=True, exist_ok=True)
                     append_recovery(f"扩展 run {rid} 无有效 checkpoint，残缺目录备份到 {bak} 后从头启动")
-                resume = None
+                t["resume_path"] = None
+            t["status"] = "pending"; t["_was_launched"] = True; t["last_ep_change"] = ts
+        # ---- 2) launch pending runs if GPU capacity allows ----
+        live_now = live_ext_map()
+        counts = {int(gi): 0 for gi in g}
+        for rid, (pid, gpu) in live_now.items():
+            counts[gpu] = counts.get(gpu, 0) + 1
+        for rid, p in procs.items():
+            if p is not None and p.poll() is None and rid not in live_now:
+                gg = runs[rid].get("gpu")
+                if gg is not None: counts[gg] = counts.get(gg, 0) + 1
+        avail = {int(gi): int(v.get("free", 0)) for gi, v in g.items()}
+        # Reserve the full expected footprint (~13750 MiB) of our live extension procs that
+        # are still loading (no history.jsonl row yet); nvidia-smi free under-reports their
+        # eventual usage during model load, so without this a second launch on the same GPU
+        # could overcommit and OOM/affect other users. Once history rows exist, their real
+        # allocation is already reflected in nvidia-smi free.
+        reserved_unsettled = {int(gi): 0 for gi in g}
+        for rid, (pid, gpu) in live_now.items():
+            cfg0 = runs[rid]["config_name"]; algo0 = runs[rid]["algorithm"]
+            hp0 = RUNROOT / cfg0 / f"D_{algo0}" / "history.jsonl"
+            settled = hp0.exists() and hp0.stat().st_size > 0
+            if not settled and gpu in reserved_unsettled:
+                reserved_unsettled[gpu] += 13750
+        for cfg, algo in EXT_TASKS:
+            rid = f"{cfg}-{algo.upper()}"; t = runs[rid]; out = RUNROOT / cfg / f"D_{algo}"
+            if t.get("status") != "pending": continue
+            def _eff_free(gi): return avail.get(gi, 0) - reserved_unsettled.get(gi, 0)
+            cands = [gi for gi in sorted(avail, key=lambda x: (-_eff_free(x), x)) if counts.get(gi, 0) < 2 and _eff_free(gi) >= EXT_SINGLE_NEED_MIB]
+            if not cands:
+                t["wait_reason"] = f"waiting GPU capacity (free={ {k: avail[k] for k in sorted(avail)} }, unsettled_reserve={reserved_unsettled}, single_need={EXT_SINGLE_NEED_MIB})"
+                continue
+            gpu = cands[0]
+            if t.get("gpu") is not None and t["gpu"] in avail and counts.get(t["gpu"], 0) < 2 and _eff_free(t["gpu"]) >= EXT_SINGLE_NEED_MIB:
+                gpu = t["gpu"]
+            resume = Path(t["resume_path"]) if t.get("resume_path") else None
+            if resume is None:
+                if out.exists() and any(out.iterdir()):
+                    if (out / "last.pt").exists():
+                        resume = out / "last.pt"
+                    else:
+                        bak = out.with_name(out.name + f"_partial_bak_{time.strftime('%Y%m%d_%H%M%S')}")
+                        shutil.move(str(out), str(bak)); out.mkdir(parents=True, exist_ok=True)
+                        append_recovery(f"扩展 run {rid} 无有效 checkpoint，残缺目录备份到 {bak} 后从头启动")
+                else:
+                    out.mkdir(parents=True, exist_ok=True)
             try:
                 p = launch_run(cfg, algo, gpu, resume=resume)
                 procs[rid] = p
-                t.update({"status": "running", "pid": p.pid, "gpu": gpu, "attempts": attempts + 1, "launched_at": nowstr(), "last_ep_change": time.time()})
+                attempts = int(t.get("attempts", 0)) + 1
+                t.update({"status": "running", "pid": p.pid, "gpu": gpu, "attempts": attempts, "launched_at": nowstr(),
+                          "resume_path": (str(resume) if resume else None), "_was_launched": True, "last_ep_change": ts,
+                          "wait_reason": None})
+                avail[gpu] -= 13750; counts[gpu] = counts.get(gpu, 0) + 1
+                log(f"EXT_LAUNCH {rid} gpu={gpu} pid={p.pid} attempt={attempts} free_before={g.get(gpu, {}).get('free')} resume={resume} scheduled_avail_after={avail[gpu]}")
             except Exception as e:
-                t["status"] = "pending"; t["last_error"] = str(e); log(f"EXT_RELAUNCH_ERROR {rid} {e}")
+                t["last_error"] = str(e); log(f"EXT_LAUNCH_ERROR {rid} {e}")
+        # ---- 3) aggregate/write state ----
+        total = 0; all_done = True; any_blocked = False
+        for cfg, algo in EXT_TASKS:
+            rid = f"{cfg}-{algo.upper()}"; t = runs[rid]; total += int(t.get("episodes", 0))
+            if t.get("status") == "done": continue
+            all_done = False
+            if t.get("status") == "blocked": any_blocked = True
         st["total_ext_episodes"] = total; st["ext_gpu"] = g; st["stage"] = "extension_training"
-        st["blocked"] = any_blocked; st["n_ext_done"] = sum(1 for v in st["runs"].values() if v.get("status") == "done")
+        st["blocked"] = any_blocked; st["n_ext_done"] = sum(1 for v in runs.values() if v.get("status") == "done")
+        st["n_ext_running"] = sum(1 for v in runs.values() if v.get("status") == "running")
+        st["n_ext_pending"] = sum(1 for v in runs.values() if v.get("status") == "pending")
+        st["gpu_availability"] = {str(k): {"free": v.get("free"), "used": v.get("used"), "util": v.get("util")} for k, v in g.items()}
         save_state(st)
+        if ts - last_status_print > 120:
+            last_status_print = ts
+            log(f"EXT_STATUS ep={total} done={st['n_ext_done']} running={st['n_ext_running']} pending={st['n_ext_pending']} " +
+                ", ".join(f"{rid}:{runs[rid].get('status')}/gpu{runs[rid].get('gpu')}/ep{runs[rid].get('episodes', 0)}" for rid in runs))
         if all_done and not any_blocked:
-            # confirm no live ext processes
-            live_any = [rid for cfg, algo, gpu in EXT_MAP for rid in [f"{cfg}-{algo.upper()}"] if find_ext_live(cfg, algo)]
+            live_any = [f"{c}-{a.upper()}" for c, a in EXT_TASKS if find_ext_live(c, a)]
             if not live_any:
                 log(f"EXT_ALL_FOUR_DONE total_episodes={total}"); return True
         time.sleep(20)
@@ -393,7 +469,14 @@ def main():
     except BlockingIOError: print("another k10_ext_orchestrator running"); return 3
     if FINAL.exists(): print("FINAL already exists"); return 0
     st = {"experiment": "K10", "orchestrator_started": nowstr(), "stage": "init", "base_episodes": {}, "runs": {}, "attempts": {}}
-    save_state(st); log(f"K10_EXT_ORCHESTRATOR_START pid={os.getpid()}")
+    if STATE.exists():
+        try:
+            old = json.loads(STATE.read_text())
+            for k in ("base_episodes", "runs", "attempts", "ext_started_at", "gpu_map"):
+                if k in old: st[k] = old[k]
+            st["orchestrator_restarted_at"] = nowstr()
+        except Exception: pass
+    save_state(st); log(f"K10_EXT_ORCHESTRATOR_START pid={os.getpid()} restored_state={STATE.exists()}")
     if not wait_for_base(st): return 0
     st["base_method_reports"] = "base six already complete; extension TD3/PPO launched automatically per user request"
     save_state(st)
