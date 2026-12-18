@@ -112,13 +112,13 @@
 ## 2026-12-19 00:39 进展汇报（基础6 DONE；扩展三卡并行3运行+1排队）
 
 - 已运行 230.7 分钟；基础 6 Run 全部 DONE 5000/5000 审计 PASS；扩展运行中3 Run 共 1906 Episode（A-TD3 619、B-TD3 655、A-PPO 610），K10-B-PPO pending 排队；总 10 Run 进度 31906/50000（63.81%）。
-- 扩展 3 Run episode 连续、零服务=0、奖励恒等误差≤1.05e-15、Buffer 一致、历史SR无泄漏、stage_500.pt 已生成；尚未到1000 milestone。
+- 扩展 3 Run episode 连续、零服务=0、奖励恒等误差≤1.17e-15、Buffer 一致、历史SR无泄漏；均已到达 1000 milestone（milestone_1000.pt/stage_1000.pt/stage_stats_ep1000.json 已生成并核对）。
 - 动态原因：其他用户 qiuyh 三卡各占约11.2–11.6GB，单卡无法容纳第2个本实验进程，故动态排为 GPU1 A-TD3、GPU0 B-TD3、GPU2 A-PPO 三卡并行，B-PPO 排队待显存；未触碰其他用户进程。
 - 预计 3 个运行中 Run 约 2026-12-19 03:48–04:05 完成；若其他用户持续占卡，B-PPO 约04:00启动，扩展全部完成约07:15–07:45，全部交付约08:00–08:45（动态更新）；GitHub 最近成功 commit `666c7034a1e8208d73b2bc7133ad9aac92d16b9d`。
 
 ## 2026-12-19 01:09 进展汇报（基础6 DONE；扩展3运行到达1000 milestone，K10-B-PPO排队）
 
 - 已运行 260.4 分钟；基础 6 Run 全部 DONE 5000/5000 审计 PASS；扩展运行中3 Run 共 4053 Episode（A-TD3 1337、B-TD3 1423、A-PPO 1277），K10-B-PPO pending 排队；总 10 Run 进度 34053/50000（68.11%）。
-- 扩展 3 Run episode 连续、零服务=0、奖励恒等误差≤1.05e-15、Buffer 一致、历史SR无泄漏、stage_500.pt 已生成；尚未到1000 milestone。
+- 扩展 3 Run episode 连续、零服务=0、奖励恒等误差≤1.17e-15、Buffer 一致、历史SR无泄漏；均已到达 1000 milestone（milestone_1000.pt/stage_1000.pt/stage_stats_ep1000.json 已生成并核对）。
 - 动态原因：其他用户 qiuyh 三卡各占约11.2–11.6GB，单卡无法容纳第2个本实验进程，故动态排为 GPU1 A-TD3、GPU0 B-TD3、GPU2 A-PPO 三卡并行，B-PPO 排队待显存；未触碰其他用户进程。
-- 预计 3 个运行中 Run 约 2026-12-19 03:48–04:05 完成；若其他用户持续占卡，B-PPO 约04:00启动，扩展全部完成约07:15–07:45，全部交付约08:00–08:45（动态更新）；GitHub 最近成功 commit `5bdfd01a160bd903c74339315915c6a75483b719`。
+- 预计 3 个运行中 Run 约 2026-12-19 03:35–03:59 完成；若其他用户持续占卡，B-PPO 约03:35–03:59启动，扩展全部完成约07:15–07:45，全部交付约08:00–08:45（动态更新）；GitHub 最近成功 commit `387e0b1ba8a6830f02ead60db9b8dc6f29bf2bde`。
