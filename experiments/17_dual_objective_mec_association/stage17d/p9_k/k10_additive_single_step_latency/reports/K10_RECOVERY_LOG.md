@@ -17,3 +17,6 @@
 
 ## 2026-12-19 04:40 latest_report.md 写入冲突修复
 - 基础6-run k10_monitor.py 每30分钟覆盖 `/data/citynav_mec/logs/p9_k10/latest_report.md`（04:39:08 覆写了10-run cron报告）。已将 k10_monitor.py 的输出改到 `latest_base6_report.md`，保留 monitor_state 心跳；仅重启本实验自己的 monitor 进程，不影响任何训练进程。
+
+## 2026-12-19 05:39 GitHub 推送超时重试
+- 05:39 进度增量提交 `9b7c814ec865e7e15c85604a367d22e57583f4ef` 首次推送因 GitHub 网络过慢（Operation too slow, <1000 bytes/sec）失败（publish rc=8）；本地提交已保留，按既定策略自动重试，不影响训练/编排。
