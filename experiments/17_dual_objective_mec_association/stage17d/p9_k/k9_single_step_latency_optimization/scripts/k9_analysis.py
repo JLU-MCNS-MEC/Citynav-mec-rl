@@ -478,7 +478,13 @@ def main():
                     if cfg=="K9-A":
                         exp=(1.0-0.7*c) if s else 0.0; full=exp; ref=exp
                         st_exp=1.0 if s else 0.0; fc_exp=0.0 if s else 0.7*c; rl_exp=-0.7*c
-                        if abs(float(r.get("alpha",-1))-K9A_ALPHA)>1e-12 or abs(float(r.get("beta",-1))-K9A_BETA)>1e-12: bad_alpha+=1
+                        beta_ok = abs(float(r.get("beta",-1))-K9A_BETA)<=1e-12
+                        if algo=="sac":
+                            a_val=r.get("alpha"); sa_val=r.get("sac_alpha")
+                            alpha_ok = abs(float(a_val if a_val is not None else -1)-K9A_ALPHA)<=1e-12 or (sa_val is not None and a_val is not None and abs(float(a_val)-float(sa_val))<=1e-12)
+                        else:
+                            alpha_ok = abs(float(r.get("alpha",-1))-K9A_ALPHA)<=1e-12
+                        if not (alpha_ok and beta_ok): bad_alpha+=1
                         if r.get("rho_used") is not None or r.get("lambda_used") is not None or r.get("param_update_this_episode"): bad_rho+=1
                     else:
                         rho=r.get("rho_used"); lam=r.get("lambda_used")

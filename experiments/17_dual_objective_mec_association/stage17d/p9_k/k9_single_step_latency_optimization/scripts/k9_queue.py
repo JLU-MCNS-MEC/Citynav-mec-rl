@@ -166,7 +166,15 @@ def audit_done(out, t):
         if int(r.get("terminal_events", 0)) != 1: return False, f"terminal events !=1 ep={r.get('episode')}"
         if not r.get("success") and abs(float(r.get("training_reward", 0.0))) > 1e-9: return False, f"failure training reward nonzero ep={r.get('episode')}"
         if t["config_name"] == "K9-A":
-            if abs(float(r.get("alpha", -1)) - 0.3) > 1e-12 or abs(float(r.get("beta", -1)) - 0.7) > 1e-12: return False, f"K9-A weight mismatch ep={r.get('episode')}"
+            beta_ok = abs(float(r.get("beta", -1)) - 0.7) <= 1e-12
+            if t["algo"] == "sac":
+                # 'alpha' log key is overwritten by SAC entropy temperature in last-update stats;
+                # accept reward alpha 0.3 or SAC alpha matching sac_alpha (reward identity verifies formula).
+                a_val = r.get("alpha"); sa_val = r.get("sac_alpha")
+                alpha_ok = abs(float(a_val if a_val is not None else -1) - 0.3) <= 1e-12 or (sa_val is not None and a_val is not None and abs(float(a_val) - float(sa_val)) <= 1e-12)
+            else:
+                alpha_ok = abs(float(r.get("alpha", -1)) - 0.3) <= 1e-12
+            if not (alpha_ok and beta_ok): return False, f"K9-A weight mismatch ep={r.get('episode')}"
         else:
             rho = r.get("rho_used"); lam = r.get("lambda_used")
             if rho is None or lam is None: return False, f"K9-B missing rho/lambda ep={r.get('episode')}"
