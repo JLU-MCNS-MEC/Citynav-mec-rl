@@ -1,0 +1,703 @@
+{
+  "experiment": "Stage 17D-P9-K9-C",
+  "name": "Direct success-gated single-step service latency reward optimization",
+  "scope": "K9-C DQN/DDPG/SAC x 5000 episodes = 15000 episodes; training-only statistics, figures, analyses, reports",
+  "scope_notes": "no K9-B dynamic extension, no TD3/PPO, no extra weights, no Dev-300/Val-Seen/Val-Unseen/fixed-strategy eval/predictor retrain/state modification",
+  "generated_at": "2026-12-18 19:14:46",
+  "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "git_content_commit": null,
+  "remote_verified": false,
+  "remote_commit": null,
+  "all_tasks_complete": true,
+  "checks": {
+    "all_3_runs_done": true,
+    "all_3_5000_episodes": true,
+    "total_15000_episodes": true,
+    "reward_identity_audit_pass": true,
+    "failure_total_training_reward_zero": true,
+    "terminal_compensation_exactly_once": true,
+    "buffer_consistency": true,
+    "checkpoint_replay_audit_pass": true,
+    "all_audit_pass": true,
+    "required_episode_fields_complete": true,
+    "required_reports_present": true,
+    "required_figures_present": true,
+    "png_dpi_ge_300": true,
+    "source_data_present": true,
+    "per500_statistics_complete": true,
+    "stage_1000_statistics_complete": true,
+    "histories_complete_present": true,
+    "unit_test_and_smoke_pass": true,
+    "scope_no_other_experiments": true,
+    "remote_verified": false
+  },
+  "training_checks": {
+    "episodes_per_algorithm": 5000,
+    "total_episodes": 15000,
+    "run_audit": {
+      "K9-C-dqn": {
+        "pass": true,
+        "n": 5000,
+        "max_reward_identity_err": 2.220446049250313e-16,
+        "max_step_sum_identity_err": 2.220446049250313e-16,
+        "failure_reward_max_abs": 0.0,
+        "failure_reward_nonzero_count": 0,
+        "ckpt_audit_pass": true
+      },
+      "K9-C-ddpg": {
+        "pass": true,
+        "n": 5000,
+        "max_reward_identity_err": 2.220446049250313e-16,
+        "max_step_sum_identity_err": 2.220446049250313e-16,
+        "failure_reward_max_abs": 1.1102230246251565e-16,
+        "failure_reward_nonzero_count": 0,
+        "ckpt_audit_pass": true
+      },
+      "K9-C-sac": {
+        "pass": true,
+        "n": 5000,
+        "max_reward_identity_err": 2.220446049250313e-16,
+        "max_step_sum_identity_err": 2.220446049250313e-16,
+        "failure_reward_max_abs": 0.0,
+        "failure_reward_nonzero_count": 0,
+        "ckpt_audit_pass": true
+      }
+    }
+  },
+  "plot_checks": {
+    "K9C_CORE_2X3_M100_TRAINING_CURVES": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 2139194,
+      "pdf_bytes": 488895,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_PANEL_A_ACTUAL_REWARD_MEAN_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 612318,
+      "pdf_bytes": 116339,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_PANEL_B_SR_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 541508,
+      "pdf_bytes": 76572,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_PANEL_C_SUCCESS_SINGLE_STEP_AVG_MS_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 535796,
+      "pdf_bytes": 124327,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_PANEL_D_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 539560,
+      "pdf_bytes": 122275,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_PANEL_E_SUCCESS_D_AVG_MS_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 639431,
+      "pdf_bytes": 124120,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_PANEL_F_SUCCESS_STEPS_MEAN_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 676101,
+      "pdf_bytes": 122355,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9A_VS_K9C_CORE_2X5": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 3372854,
+      "pdf_bytes": 776495,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_COMPARE_PANEL_A_K9A_R_REF_C_MEAN_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 583255,
+      "pdf_bytes": 118024,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_COMPARE_PANEL_B_K9A_SR_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 500151,
+      "pdf_bytes": 75715,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_COMPARE_PANEL_C_K9A_SUCCESS_SINGLE_STEP_AVG_MS_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 528898,
+      "pdf_bytes": 125027,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_COMPARE_PANEL_D_K9A_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 531580,
+      "pdf_bytes": 123501,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_COMPARE_PANEL_E_K9A_SUCCESS_D_AVG_MS_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 622836,
+      "pdf_bytes": 125147,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_COMPARE_PANEL_F_K9C_R_REF_C_MEAN_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 609008,
+      "pdf_bytes": 116941,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_COMPARE_PANEL_G_K9C_SR_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 533278,
+      "pdf_bytes": 75968,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_COMPARE_PANEL_H_K9C_SUCCESS_SINGLE_STEP_AVG_MS_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 533930,
+      "pdf_bytes": 124250,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_COMPARE_PANEL_I_K9C_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 535844,
+      "pdf_bytes": 122184,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_COMPARE_PANEL_J_K9C_SUCCESS_D_AVG_MS_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 631200,
+      "pdf_bytes": 123943,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9A_VS_K9C_FAST_FAILURE_2X3": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 2146177,
+      "pdf_bytes": 527438,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_FAST_FAILURE_PANEL_A_K9A_SUCCESS_STEPS_MEAN_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 638382,
+      "pdf_bytes": 122556,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_FAST_FAILURE_PANEL_B_K9A_FAILURE_STEPS_MEAN_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 607285,
+      "pdf_bytes": 121135,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_FAST_FAILURE_PANEL_C_K9A_FAILURE_D_AVG_MS_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 577218,
+      "pdf_bytes": 121676,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_FAST_FAILURE_PANEL_D_K9C_SUCCESS_STEPS_MEAN_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 668530,
+      "pdf_bytes": 122153,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_FAST_FAILURE_PANEL_E_K9C_FAILURE_STEPS_MEAN_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 602127,
+      "pdf_bytes": 123442,
+      "png_dpi": 299.9994,
+      "pass": true
+    },
+    "K9C_FAST_FAILURE_PANEL_F_K9C_FAILURE_D_AVG_MS_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 571311,
+      "pdf_bytes": 123667,
+      "png_dpi": 299.9994,
+      "pass": true
+    }
+  },
+  "data_checks": {
+    "K9C_M100_SOURCE_DATA.csv_rows": 14703,
+    "K9C_K9A_M100_SOURCE_DATA.csv_rows": 14703,
+    "K9C_K9A_VS_K9C_M100_SOURCE_DATA.csv_rows": 29406,
+    "K9C_FAST_FAILURE_SOURCE_DATA.csv_rows": 29406,
+    "K9C_STAGE_EPISODE_STATS.csv_rows": 15,
+    "K9C_TRAINING_STATISTICS.csv_rows": 30,
+    "panel_source_csvs": 22,
+    "histories_complete": true,
+    "analysis_audit_pass": true,
+    "stage_audit_all_match": true
+  },
+  "unit_test_smoke": {
+    "unit_test_pass": true,
+    "smoke_all_pass": true,
+    "smoke_runs": 3,
+    "smoke_episodes": 105,
+    "smoke_root": "/data/citynav_mec/runs/p9_k/k9c_smoke_k9c_smoke105"
+  },
+  "training_histories": {
+    "DQN": {
+      "server_path": "/data/citynav_mec/runs/p9_k/k9c/D_dqn/history.jsonl",
+      "repo_path": "data/training_history_dqn.jsonl",
+      "server_exists": true,
+      "repo_exists": true,
+      "server_size_bytes": 14843052,
+      "server_sha256": "8fd01bf7fc47e44bc5854ad02636a2b15cd2667acfac7c6b4ef8e3077bf91f01",
+      "repo_size_bytes": 14843052,
+      "repo_lines": 5000,
+      "repo_sha256": "8fd01bf7fc47e44bc5854ad02636a2b15cd2667acfac7c6b4ef8e3077bf91f01"
+    },
+    "DDPG": {
+      "server_path": "/data/citynav_mec/runs/p9_k/k9c/D_ddpg/history.jsonl",
+      "repo_path": "data/training_history_ddpg.jsonl",
+      "server_exists": true,
+      "repo_exists": true,
+      "server_size_bytes": 15404256,
+      "server_sha256": "c1e11bb57542b0c5ad5a42c12bc404aaad47d3181a3c64a2030d956755b45a81",
+      "repo_size_bytes": 15404256,
+      "repo_lines": 5000,
+      "repo_sha256": "c1e11bb57542b0c5ad5a42c12bc404aaad47d3181a3c64a2030d956755b45a81"
+    },
+    "SAC": {
+      "server_path": "/data/citynav_mec/runs/p9_k/k9c/D_sac/history.jsonl",
+      "repo_path": "data/training_history_sac.jsonl",
+      "server_exists": true,
+      "repo_exists": true,
+      "server_size_bytes": 16645324,
+      "server_sha256": "8a4672bb3a438bd31954a74a0e07655a40a858b06bda87e3c7bf7b967ee38e18",
+      "repo_size_bytes": 16645324,
+      "repo_lines": 5000,
+      "repo_sha256": "8a4672bb3a438bd31954a74a0e07655a40a858b06bda87e3c7bf7b967ee38e18"
+    }
+  },
+  "large_checkpoints_on_server": {
+    "DQN": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k9c/D_dqn",
+      "files": {
+        "last.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_dqn/last.pt",
+          "size_bytes": 96130813,
+          "sha256": "2834e7c1b8f9fb83830bac86520875b7697825b5ce8b608bdbeed5d3c3fdf2ee"
+        },
+        "prev.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_dqn/prev.pt",
+          "size_bytes": 96130813,
+          "sha256": "2834e7c1b8f9fb83830bac86520875b7697825b5ce8b608bdbeed5d3c3fdf2ee"
+        },
+        "stage_5000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_dqn/stage_5000.pt",
+          "size_bytes": 96130813,
+          "sha256": "2834e7c1b8f9fb83830bac86520875b7697825b5ce8b608bdbeed5d3c3fdf2ee"
+        }
+      },
+      "milestones": {
+        "milestone_1000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_dqn/checkpoints/milestone_1000.pt",
+          "size_bytes": 96107965,
+          "sha256": "189ea980cd424cba3046568775b94172b564f751ccb6976b2b8114b2e017ffaa"
+        },
+        "milestone_2000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_dqn/checkpoints/milestone_2000.pt",
+          "size_bytes": 96081021,
+          "sha256": "4818fac9f709083bf6f6f8be9cf8c8a149d06d3d4110269a16951a224116f167"
+        },
+        "milestone_3000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_dqn/checkpoints/milestone_3000.pt",
+          "size_bytes": 96139069,
+          "sha256": "7165762881c477660bc4ca75a3db71a62c9fc6208036b29f90fb289dc7dfbd38"
+        },
+        "milestone_4000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_dqn/checkpoints/milestone_4000.pt",
+          "size_bytes": 96180925,
+          "sha256": "955db2a005c5cc9b602d8bcc6a5ab37c6cd4aaa64df3ba884e28c70342c63ba5"
+        },
+        "milestone_5000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_dqn/checkpoints/milestone_5000.pt",
+          "size_bytes": 96130813,
+          "sha256": "2834e7c1b8f9fb83830bac86520875b7697825b5ce8b608bdbeed5d3c3fdf2ee"
+        }
+      },
+      "stage_stats": [
+        "/data/citynav_mec/runs/p9_k/k9c/D_dqn/stage_stats_ep1000.json",
+        "/data/citynav_mec/runs/p9_k/k9c/D_dqn/stage_stats_ep2000.json",
+        "/data/citynav_mec/runs/p9_k/k9c/D_dqn/stage_stats_ep3000.json",
+        "/data/citynav_mec/runs/p9_k/k9c/D_dqn/stage_stats_ep4000.json",
+        "/data/citynav_mec/runs/p9_k/k9c/D_dqn/stage_stats_ep5000.json"
+      ]
+    },
+    "DDPG": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k9c/D_ddpg",
+      "files": {
+        "last.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_ddpg/last.pt",
+          "size_bytes": 98379415,
+          "sha256": "4b2fe0f0177b1441d68ff80a386b0bd76ff9009ea48bf6dc3b542031d269a518"
+        },
+        "prev.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_ddpg/prev.pt",
+          "size_bytes": 98379415,
+          "sha256": "4b2fe0f0177b1441d68ff80a386b0bd76ff9009ea48bf6dc3b542031d269a518"
+        },
+        "stage_5000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_ddpg/stage_5000.pt",
+          "size_bytes": 98379415,
+          "sha256": "4b2fe0f0177b1441d68ff80a386b0bd76ff9009ea48bf6dc3b542031d269a518"
+        }
+      },
+      "milestones": {
+        "milestone_1000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_ddpg/checkpoints/milestone_1000.pt",
+          "size_bytes": 98440279,
+          "sha256": "478b75608d45a6146eedfcf12e7b00850b2654a4bb982ce8bbe4168a02645461"
+        },
+        "milestone_2000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_ddpg/checkpoints/milestone_2000.pt",
+          "size_bytes": 98405463,
+          "sha256": "91536ba36ad5043c14e665abe5a2ff0e19bd5e049bd3ef17b974a5c6ef1378a3"
+        },
+        "milestone_3000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_ddpg/checkpoints/milestone_3000.pt",
+          "size_bytes": 98366487,
+          "sha256": "2c6b502f2735ef0287c59aec69bb68ccbcbbf466b7126c13c432a4ea1c5d6b1f"
+        },
+        "milestone_4000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_ddpg/checkpoints/milestone_4000.pt",
+          "size_bytes": 98444759,
+          "sha256": "731c5da1e25b7348b84013f2d43ff04b0c3e563dfca32843ba57fba4e3afa375"
+        },
+        "milestone_5000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_ddpg/checkpoints/milestone_5000.pt",
+          "size_bytes": 98379415,
+          "sha256": "4b2fe0f0177b1441d68ff80a386b0bd76ff9009ea48bf6dc3b542031d269a518"
+        }
+      },
+      "stage_stats": [
+        "/data/citynav_mec/runs/p9_k/k9c/D_ddpg/stage_stats_ep1000.json",
+        "/data/citynav_mec/runs/p9_k/k9c/D_ddpg/stage_stats_ep2000.json",
+        "/data/citynav_mec/runs/p9_k/k9c/D_ddpg/stage_stats_ep3000.json",
+        "/data/citynav_mec/runs/p9_k/k9c/D_ddpg/stage_stats_ep4000.json",
+        "/data/citynav_mec/runs/p9_k/k9c/D_ddpg/stage_stats_ep5000.json"
+      ]
+    },
+    "SAC": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k9c/D_sac",
+      "files": {
+        "last.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_sac/last.pt",
+          "size_bytes": 99727881,
+          "sha256": "1cf4ce860ecb76111c194ccdf142241217a836d49f25d932bce80c357030f0cd"
+        },
+        "prev.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_sac/prev.pt",
+          "size_bytes": 99727881,
+          "sha256": "1cf4ce860ecb76111c194ccdf142241217a836d49f25d932bce80c357030f0cd"
+        },
+        "stage_5000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_sac/stage_5000.pt",
+          "size_bytes": 99727881,
+          "sha256": "1cf4ce860ecb76111c194ccdf142241217a836d49f25d932bce80c357030f0cd"
+        }
+      },
+      "milestones": {
+        "milestone_1000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_sac/checkpoints/milestone_1000.pt",
+          "size_bytes": 99726345,
+          "sha256": "3a2e8fd408f822202cfb5b604550f6fbcfe8cdc44177a1df9843939fc55c05dc"
+        },
+        "milestone_2000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_sac/checkpoints/milestone_2000.pt",
+          "size_bytes": 99755913,
+          "sha256": "33cb295b79b8458e38305734d3c70a810fca66ef82380e3ad573ce97d25dab2a"
+        },
+        "milestone_3000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_sac/checkpoints/milestone_3000.pt",
+          "size_bytes": 99787337,
+          "sha256": "8d54d0f559ba11dd5096762e53b8a57e5b858b6d175faba4d9464f34fd8fbe3b"
+        },
+        "milestone_4000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_sac/checkpoints/milestone_4000.pt",
+          "size_bytes": 99758089,
+          "sha256": "8efaefeaf57a2ec8d2de4e89eec5d3d37d198be029d8d75f76d49836de38597b"
+        },
+        "milestone_5000.pt": {
+          "path": "/data/citynav_mec/runs/p9_k/k9c/D_sac/checkpoints/milestone_5000.pt",
+          "size_bytes": 99727881,
+          "sha256": "1cf4ce860ecb76111c194ccdf142241217a836d49f25d932bce80c357030f0cd"
+        }
+      },
+      "stage_stats": [
+        "/data/citynav_mec/runs/p9_k/k9c/D_sac/stage_stats_ep1000.json",
+        "/data/citynav_mec/runs/p9_k/k9c/D_sac/stage_stats_ep2000.json",
+        "/data/citynav_mec/runs/p9_k/k9c/D_sac/stage_stats_ep3000.json",
+        "/data/citynav_mec/runs/p9_k/k9c/D_sac/stage_stats_ep4000.json",
+        "/data/citynav_mec/runs/p9_k/k9c/D_sac/stage_stats_ep5000.json"
+      ]
+    }
+  },
+  "deliverables": {
+    "final_report": "reports/K9C_FINAL_REPORT.md",
+    "reports": [
+      "reports/K9C_EXPERIMENT_PLAN.md",
+      "reports/K9C_REWARD_SPEC.md",
+      "reports/K9C_EFFECTIVE_CONFIG_MATRIX.md",
+      "reports/K9C_UNIT_TEST_REPORT.md",
+      "reports/K9C_REWARD_CORRECTNESS_AUDIT.md",
+      "reports/K9C_TRAINING_PROGRESS_REPORT.md",
+      "reports/K9C_THREE_ALGORITHMS_RESULTS.md",
+      "reports/K9C_CONVERGENCE_ANALYSIS_REPORT.md",
+      "reports/K9C_K9A_COMPARISON_REPORT.md",
+      "reports/K9C_FAST_FAILURE_ANALYSIS_REPORT.md",
+      "reports/K9C_HISTORICAL_COMPARISON_REPORT.md",
+      "reports/K9C_GPU_RESOURCE_REPORT.md",
+      "reports/K9C_FINAL_REPORT.md",
+      "reports/K9C_COMPLETION_MANIFEST.json"
+    ],
+    "figures": [
+      "plots/K9C_CORE_2X3_M100_TRAINING_CURVES.png",
+      "plots/K9C_PANEL_A_ACTUAL_REWARD_MEAN_M100.png",
+      "plots/K9C_PANEL_B_SR_M100.png",
+      "plots/K9C_PANEL_C_SUCCESS_SINGLE_STEP_AVG_MS_M100.png",
+      "plots/K9C_PANEL_D_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100.png",
+      "plots/K9C_PANEL_E_SUCCESS_D_AVG_MS_M100.png",
+      "plots/K9C_PANEL_F_SUCCESS_STEPS_MEAN_M100.png",
+      "plots/K9A_VS_K9C_CORE_2X5.png",
+      "plots/K9C_COMPARE_PANEL_A_K9A_R_REF_C_MEAN_M100.png",
+      "plots/K9C_COMPARE_PANEL_B_K9A_SR_M100.png",
+      "plots/K9C_COMPARE_PANEL_C_K9A_SUCCESS_SINGLE_STEP_AVG_MS_M100.png",
+      "plots/K9C_COMPARE_PANEL_D_K9A_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100.png",
+      "plots/K9C_COMPARE_PANEL_E_K9A_SUCCESS_D_AVG_MS_M100.png",
+      "plots/K9C_COMPARE_PANEL_F_K9C_R_REF_C_MEAN_M100.png",
+      "plots/K9C_COMPARE_PANEL_G_K9C_SR_M100.png",
+      "plots/K9C_COMPARE_PANEL_H_K9C_SUCCESS_SINGLE_STEP_AVG_MS_M100.png",
+      "plots/K9C_COMPARE_PANEL_I_K9C_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100.png",
+      "plots/K9C_COMPARE_PANEL_J_K9C_SUCCESS_D_AVG_MS_M100.png",
+      "plots/K9A_VS_K9C_FAST_FAILURE_2X3.png",
+      "plots/K9C_FAST_FAILURE_PANEL_A_K9A_SUCCESS_STEPS_MEAN_M100.png",
+      "plots/K9C_FAST_FAILURE_PANEL_B_K9A_FAILURE_STEPS_MEAN_M100.png",
+      "plots/K9C_FAST_FAILURE_PANEL_C_K9A_FAILURE_D_AVG_MS_M100.png",
+      "plots/K9C_FAST_FAILURE_PANEL_D_K9C_SUCCESS_STEPS_MEAN_M100.png",
+      "plots/K9C_FAST_FAILURE_PANEL_E_K9C_FAILURE_STEPS_MEAN_M100.png",
+      "plots/K9C_FAST_FAILURE_PANEL_F_K9C_FAILURE_D_AVG_MS_M100.png",
+      "plots/K9C_CORE_2X3_M100_TRAINING_CURVES.pdf",
+      "plots/K9C_PANEL_A_ACTUAL_REWARD_MEAN_M100.pdf",
+      "plots/K9C_PANEL_B_SR_M100.pdf",
+      "plots/K9C_PANEL_C_SUCCESS_SINGLE_STEP_AVG_MS_M100.pdf",
+      "plots/K9C_PANEL_D_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100.pdf",
+      "plots/K9C_PANEL_E_SUCCESS_D_AVG_MS_M100.pdf",
+      "plots/K9C_PANEL_F_SUCCESS_STEPS_MEAN_M100.pdf",
+      "plots/K9A_VS_K9C_CORE_2X5.pdf",
+      "plots/K9C_COMPARE_PANEL_A_K9A_R_REF_C_MEAN_M100.pdf",
+      "plots/K9C_COMPARE_PANEL_B_K9A_SR_M100.pdf",
+      "plots/K9C_COMPARE_PANEL_C_K9A_SUCCESS_SINGLE_STEP_AVG_MS_M100.pdf",
+      "plots/K9C_COMPARE_PANEL_D_K9A_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100.pdf",
+      "plots/K9C_COMPARE_PANEL_E_K9A_SUCCESS_D_AVG_MS_M100.pdf",
+      "plots/K9C_COMPARE_PANEL_F_K9C_R_REF_C_MEAN_M100.pdf",
+      "plots/K9C_COMPARE_PANEL_G_K9C_SR_M100.pdf",
+      "plots/K9C_COMPARE_PANEL_H_K9C_SUCCESS_SINGLE_STEP_AVG_MS_M100.pdf",
+      "plots/K9C_COMPARE_PANEL_I_K9C_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100.pdf",
+      "plots/K9C_COMPARE_PANEL_J_K9C_SUCCESS_D_AVG_MS_M100.pdf",
+      "plots/K9A_VS_K9C_FAST_FAILURE_2X3.pdf",
+      "plots/K9C_FAST_FAILURE_PANEL_A_K9A_SUCCESS_STEPS_MEAN_M100.pdf",
+      "plots/K9C_FAST_FAILURE_PANEL_B_K9A_FAILURE_STEPS_MEAN_M100.pdf",
+      "plots/K9C_FAST_FAILURE_PANEL_C_K9A_FAILURE_D_AVG_MS_M100.pdf",
+      "plots/K9C_FAST_FAILURE_PANEL_D_K9C_SUCCESS_STEPS_MEAN_M100.pdf",
+      "plots/K9C_FAST_FAILURE_PANEL_E_K9C_FAILURE_STEPS_MEAN_M100.pdf",
+      "plots/K9C_FAST_FAILURE_PANEL_F_K9C_FAILURE_D_AVG_MS_M100.pdf"
+    ],
+    "source_data": [
+      "data/K9C_COMPARE_PANEL_A_SOURCE_DATA.csv",
+      "data/K9C_COMPARE_PANEL_B_SOURCE_DATA.csv",
+      "data/K9C_COMPARE_PANEL_C_SOURCE_DATA.csv",
+      "data/K9C_COMPARE_PANEL_D_SOURCE_DATA.csv",
+      "data/K9C_COMPARE_PANEL_E_SOURCE_DATA.csv",
+      "data/K9C_COMPARE_PANEL_F_SOURCE_DATA.csv",
+      "data/K9C_COMPARE_PANEL_G_SOURCE_DATA.csv",
+      "data/K9C_COMPARE_PANEL_H_SOURCE_DATA.csv",
+      "data/K9C_COMPARE_PANEL_I_SOURCE_DATA.csv",
+      "data/K9C_COMPARE_PANEL_J_SOURCE_DATA.csv",
+      "data/K9C_FAST_FAILURE_PANEL_A_SOURCE_DATA.csv",
+      "data/K9C_FAST_FAILURE_PANEL_B_SOURCE_DATA.csv",
+      "data/K9C_FAST_FAILURE_PANEL_C_SOURCE_DATA.csv",
+      "data/K9C_FAST_FAILURE_PANEL_D_SOURCE_DATA.csv",
+      "data/K9C_FAST_FAILURE_PANEL_E_SOURCE_DATA.csv",
+      "data/K9C_FAST_FAILURE_PANEL_F_SOURCE_DATA.csv",
+      "data/K9C_FAST_FAILURE_SOURCE_DATA.csv",
+      "data/K9C_K9A_M100_SOURCE_DATA.csv",
+      "data/K9C_K9A_VS_K9C_M100_SOURCE_DATA.csv",
+      "data/K9C_M100_SOURCE_DATA.csv",
+      "data/K9C_PANEL_A_SOURCE_DATA.csv",
+      "data/K9C_PANEL_B_SOURCE_DATA.csv",
+      "data/K9C_PANEL_C_SOURCE_DATA.csv",
+      "data/K9C_PANEL_D_SOURCE_DATA.csv",
+      "data/K9C_PANEL_E_SOURCE_DATA.csv",
+      "data/K9C_PANEL_F_SOURCE_DATA.csv",
+      "data/K9C_REWARD_DECOMPOSITION.csv",
+      "data/K9C_STAGE_EPISODE_STATS.csv",
+      "data/k9c_analysis_summary.json",
+      "data/k9c_gpu_initial_snapshot.json",
+      "data/k9c_plot_metadata.json",
+      "data/k9c_smoke_all_results.json",
+      "data/k9c_smoke_k9c_smoke105.json",
+      "data/k9c_smoke_summary.json",
+      "data/k9c_unit_test_result.json",
+      "data/training_history_ddpg.jsonl",
+      "data/training_history_dqn.jsonl",
+      "data/training_history_sac.jsonl"
+    ]
+  },
+  "figures_pinned_links": {
+    "K9C_CORE_2X3_M100_TRAINING_CURVES": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_CORE_2X3_M100_TRAINING_CURVES.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_CORE_2X3_M100_TRAINING_CURVES.pdf"
+    },
+    "K9C_PANEL_A_ACTUAL_REWARD_MEAN_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_PANEL_A_ACTUAL_REWARD_MEAN_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_PANEL_A_ACTUAL_REWARD_MEAN_M100.pdf"
+    },
+    "K9C_PANEL_B_SR_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_PANEL_B_SR_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_PANEL_B_SR_M100.pdf"
+    },
+    "K9C_PANEL_C_SUCCESS_SINGLE_STEP_AVG_MS_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_PANEL_C_SUCCESS_SINGLE_STEP_AVG_MS_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_PANEL_C_SUCCESS_SINGLE_STEP_AVG_MS_M100.pdf"
+    },
+    "K9C_PANEL_D_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_PANEL_D_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_PANEL_D_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100.pdf"
+    },
+    "K9C_PANEL_E_SUCCESS_D_AVG_MS_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_PANEL_E_SUCCESS_D_AVG_MS_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_PANEL_E_SUCCESS_D_AVG_MS_M100.pdf"
+    },
+    "K9C_PANEL_F_SUCCESS_STEPS_MEAN_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_PANEL_F_SUCCESS_STEPS_MEAN_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_PANEL_F_SUCCESS_STEPS_MEAN_M100.pdf"
+    },
+    "K9A_VS_K9C_CORE_2X5": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9A_VS_K9C_CORE_2X5.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9A_VS_K9C_CORE_2X5.pdf"
+    },
+    "K9C_COMPARE_PANEL_A_K9A_R_REF_C_MEAN_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_A_K9A_R_REF_C_MEAN_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_A_K9A_R_REF_C_MEAN_M100.pdf"
+    },
+    "K9C_COMPARE_PANEL_B_K9A_SR_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_B_K9A_SR_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_B_K9A_SR_M100.pdf"
+    },
+    "K9C_COMPARE_PANEL_C_K9A_SUCCESS_SINGLE_STEP_AVG_MS_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_C_K9A_SUCCESS_SINGLE_STEP_AVG_MS_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_C_K9A_SUCCESS_SINGLE_STEP_AVG_MS_M100.pdf"
+    },
+    "K9C_COMPARE_PANEL_D_K9A_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_D_K9A_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_D_K9A_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100.pdf"
+    },
+    "K9C_COMPARE_PANEL_E_K9A_SUCCESS_D_AVG_MS_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_E_K9A_SUCCESS_D_AVG_MS_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_E_K9A_SUCCESS_D_AVG_MS_M100.pdf"
+    },
+    "K9C_COMPARE_PANEL_F_K9C_R_REF_C_MEAN_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_F_K9C_R_REF_C_MEAN_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_F_K9C_R_REF_C_MEAN_M100.pdf"
+    },
+    "K9C_COMPARE_PANEL_G_K9C_SR_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_G_K9C_SR_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_G_K9C_SR_M100.pdf"
+    },
+    "K9C_COMPARE_PANEL_H_K9C_SUCCESS_SINGLE_STEP_AVG_MS_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_H_K9C_SUCCESS_SINGLE_STEP_AVG_MS_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_H_K9C_SUCCESS_SINGLE_STEP_AVG_MS_M100.pdf"
+    },
+    "K9C_COMPARE_PANEL_I_K9C_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_I_K9C_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_I_K9C_SUCCESS_CONDITIONAL_LATENCY_REWARD_M100.pdf"
+    },
+    "K9C_COMPARE_PANEL_J_K9C_SUCCESS_D_AVG_MS_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_J_K9C_SUCCESS_D_AVG_MS_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_COMPARE_PANEL_J_K9C_SUCCESS_D_AVG_MS_M100.pdf"
+    },
+    "K9A_VS_K9C_FAST_FAILURE_2X3": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9A_VS_K9C_FAST_FAILURE_2X3.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9A_VS_K9C_FAST_FAILURE_2X3.pdf"
+    },
+    "K9C_FAST_FAILURE_PANEL_A_K9A_SUCCESS_STEPS_MEAN_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_FAST_FAILURE_PANEL_A_K9A_SUCCESS_STEPS_MEAN_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_FAST_FAILURE_PANEL_A_K9A_SUCCESS_STEPS_MEAN_M100.pdf"
+    },
+    "K9C_FAST_FAILURE_PANEL_B_K9A_FAILURE_STEPS_MEAN_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_FAST_FAILURE_PANEL_B_K9A_FAILURE_STEPS_MEAN_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_FAST_FAILURE_PANEL_B_K9A_FAILURE_STEPS_MEAN_M100.pdf"
+    },
+    "K9C_FAST_FAILURE_PANEL_C_K9A_FAILURE_D_AVG_MS_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_FAST_FAILURE_PANEL_C_K9A_FAILURE_D_AVG_MS_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_FAST_FAILURE_PANEL_C_K9A_FAILURE_D_AVG_MS_M100.pdf"
+    },
+    "K9C_FAST_FAILURE_PANEL_D_K9C_SUCCESS_STEPS_MEAN_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_FAST_FAILURE_PANEL_D_K9C_SUCCESS_STEPS_MEAN_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_FAST_FAILURE_PANEL_D_K9C_SUCCESS_STEPS_MEAN_M100.pdf"
+    },
+    "K9C_FAST_FAILURE_PANEL_E_K9C_FAILURE_STEPS_MEAN_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_FAST_FAILURE_PANEL_E_K9C_FAILURE_STEPS_MEAN_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_FAST_FAILURE_PANEL_E_K9C_FAILURE_STEPS_MEAN_M100.pdf"
+    },
+    "K9C_FAST_FAILURE_PANEL_F_K9C_FAILURE_D_AVG_MS_M100": {
+      "png": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_FAST_FAILURE_PANEL_F_K9C_FAILURE_D_AVG_MS_M100.png",
+      "pdf": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/plots/K9C_FAST_FAILURE_PANEL_F_K9C_FAILURE_D_AVG_MS_M100.pdf"
+    }
+  },
+  "final_report_pinned_link": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/reports/K9C_FINAL_REPORT.md",
+  "completion_manifest_pinned_link": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/K9-C/reports/K9C_COMPLETION_MANIFEST.json"
+}

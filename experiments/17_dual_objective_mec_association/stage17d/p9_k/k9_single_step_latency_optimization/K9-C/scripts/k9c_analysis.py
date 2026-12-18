@@ -618,7 +618,7 @@ def main():
             rows = hist_map[a]; periods_m = {pname: metrics(sub(rows, lo, hi)) for pname, lo, hi in periods}
             for pname, lo, hi in [("first500", 1, 500), ("last500", 4501, 5000), ("first1000", 1, 1000), ("last1000", 4001, 5000), ("all5000", 1, 5000)]:
                 m = periods_m[pname]
-                row = {"config_name": cfg_name, "algorithm": ALG_UP[a], "period": pname, "n": m["n"], "sr": m["sr"],
+                row = {"config_name": cfg_name, "algorithm": ALG_UP[a], "period": pname, "n": m["n"], "n_success": m["n_success"], "n_failure": m["n_failure"], "sr": m["sr"],
                        "success_conditional_latency_reward": m["success_conditional_latency_reward"],
                        "success_single_step_avg_ms": m["success_single_step_avg_ms"],
                        "success_single_step_pooled_ms": m["success_single_step_pooled_ms"],

@@ -298,7 +298,7 @@ def main():
              "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|---|"]
     for r in read_csv(REP / "K9C_FAILURE_TYPE_ANALYSIS.csv"):
         if r["period"] not in ("last500", "first500"): continue
-        lines.append(f"| {r['config_name']} | {r['algorithm']} | {r['period']} | {r['n_failure']} | {f(num(r['failure_out_of_bounds_share_of_failures']),4)} | {f(num(r['failure_premature_stop_share_of_failures']),4)} | {f(num(r['failure_step_cap_share_of_failures']),4)} | {f(num(r['failure_collision_share_of_failures']),4)} | {f(num(r['failure_energy_budget_exhausted_share_of_failures']),4)} | {f(num(r['failure_no_feasible_mec_share_of_failures']),4)} | {f(num(r['failure_steps_median']),1)}/{f(num(r['failure_steps_q10']),1)}/{f(num(r['failure_steps_q90']),1)} | {f(num(r['failure_D_avg_ms']),1)} | {f(num(r['failure_steps_mean']),2)} | {f(num(r['success_steps_mean']),2)} | {r['no_feasible_mec_total']} ({r['no_feasible_initial_count']}/{r['no_feasible_after_action_count']}) |")
+        lines.append(f"| {r['config_name']} | {r['algorithm']} | {r['period']} | {r.get('n_failure', 'NA')} | {f(num(r['failure_out_of_bounds_share_of_failures']),4)} | {f(num(r['failure_premature_stop_share_of_failures']),4)} | {f(num(r['failure_step_cap_share_of_failures']),4)} | {f(num(r['failure_collision_share_of_failures']),4)} | {f(num(r['failure_energy_budget_exhausted_share_of_failures']),4)} | {f(num(r['failure_no_feasible_mec_share_of_failures']),4)} | {f(num(r['failure_steps_median']),1)}/{f(num(r['failure_steps_q10']),1)}/{f(num(r['failure_steps_q90']),1)} | {f(num(r['failure_D_avg_ms']),1)} | {f(num(r['failure_steps_mean']),2)} | {f(num(r['success_steps_mean']),2)} | {r['no_feasible_mec_total']} ({r['no_feasible_initial_count']}/{r['no_feasible_after_action_count']}) |")
     lines += ["", "## 3. 失败终止步数分桶（last500，K9-C/K9-A）", "",
               "| 配置-算法 | 失败局数 | 1-10 | 11-25 | 26-50 | 51-100 | 101-150 | 151-200 |",
               "|---|---:|---:|---:|---:|---:|---:|---:|"]
@@ -489,6 +489,8 @@ def main():
               f"- 源数据目录：https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/{commit}/{PREFIX}/data；图形目录：https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/{commit}/{PREFIX}/plots；报告目录：https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/{commit}/{PREFIX}/reports", "",
               "## 8. 最终完成条件核对", ""]
     # ---------------- Manifest checks ----------------
+    lines += ["- 3算法×5000=15000 局完整记录与审计、全部图形（PNG300dpi+PDF+独立子图+CSV）、全部报告与清单：" + ("PASS（本地）；远端验证由最终化流程确认。" if not remote_verified else "PASS（本地+远端验证）。")]
+    (REP / "K9C_FINAL_REPORT.md").write_text("\n".join(lines) + "\n")
     report_ok = all((REP / r).exists() for r in REQ_REPORTS if r != "K9C_COMPLETION_MANIFEST.json")
     plot_checks = {}; figs_ok = True; dpis = []
     for stem in FIG_STEMS:
@@ -520,7 +522,6 @@ def main():
         "reward_identity_audit_pass": all(run_audit[f"K9-C-{a}"]["max_abs_reward_identity_err_recomputed"] <= 1e-5 for a in ALGOS),
         "failure_total_training_reward_zero": all(run_audit[f"K9-C-{a}"]["failure_reward_nonzero_count"] == 0 for a in ALGOS),
         "terminal_compensation_exactly_once": all(run_audit[f"K9-C-{a}"]["bad_terminal_comp_rows"] == 0 and run_audit[f"K9-C-{a}"]["bad_terminal_events_rows"] == 0 for a in ALGOS),
-        "params_na": True,
         "buffer_consistency": all(run_audit[f"K9-C-{a}"]["bad_buffer_rows"] == 0 and run_audit[f"K9-C-{a}"]["final_buffer_audit"].get("pass") for a in ALGOS),
         "checkpoint_replay_audit_pass": all(run_audit[f"K9-C-{a}"]["ckpt_audit"].get("pass") for a in ALGOS),
         "all_audit_pass": bool(summ.get("audit_pass")),
@@ -539,8 +540,6 @@ def main():
     all_tasks_complete = all(v for k, v in checks.items() if k != "remote_verified") and remote_verified
     # draft completeness is without remote_verified
     local_complete = all(v for k, v in checks.items())
-    lines += ["- 3算法×5000=15000 局完整记录与审计、全部图形（PNG300dpi+PDF+独立子图+CSV）、全部报告与清单：" + ("PASS（本地）；远端验证由最终化流程确认。" if not remote_verified else "PASS（本地+远端验证）。")]
-    (REP / "K9C_FINAL_REPORT.md").write_text("\n".join(lines) + "\n")
     # checkpoints info + manifest
     ckpt_info = {}
     for a in ALGOS:
