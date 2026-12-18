@@ -1,0 +1,889 @@
+{
+  "experiment": "Stage 17D-P9-K9",
+  "name": "K9 Single-Step End-Edge Service Latency Optimization (K9-A no SR constraint vs K9-B overall SR>=0.5 constraint)",
+  "scope": "K9-A/K9-B x DQN/DDPG/SAC x 5000 episodes = 30000 episodes; training-only statistics, figures, analyses, reports",
+  "scope_notes": "No Dev-300, Val-Seen, Val-Unseen, fixed-strategy re-eval, TD3/PPO training, extra weight search, task-difficulty constraints, new predictor training, or state-space ablation; no historical DRL warm-start.",
+  "generated_at": "2026-12-18 14:39:46",
+  "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "git_content_commit": null,
+  "remote_verified": false,
+  "remote_commit": null,
+  "all_tasks_complete": true,
+  "checks": {
+    "all_6_runs_done": true,
+    "all_6_runs_5000_episodes": true,
+    "total_30000_episodes": true,
+    "reward_identity_audit_pass": true,
+    "failure_total_training_reward_zero": true,
+    "terminal_compensation_exactly_once": true,
+    "params_update_audit_pass": true,
+    "buffer_consistency": true,
+    "checkpoint_replay_audit_pass": true,
+    "all_audit_pass": true,
+    "required_episode_fields_complete": true,
+    "required_reports_present": true,
+    "required_figures_present": true,
+    "png_dpi_ge_300": true,
+    "source_data_present": true,
+    "per500_statistics_complete": true,
+    "stage_1000_statistics_complete": true,
+    "unit_test_and_smoke_pass": true,
+    "scope_no_dev_val_fixed_or_other_ablations": true,
+    "remote_verified": false
+  },
+  "training_checks": {
+    "K9-A-dqn": {
+      "config_name": "K9-A",
+      "algorithm": "dqn",
+      "episodes": 5000,
+      "done": true,
+      "started": "2026-12-18 11:19:34",
+      "done_at": "2026-12-18 14:27:45",
+      "duration_hours": 3.1362558102607725,
+      "gpu": 0,
+      "audit_pass": true,
+      "max_abs_reward_identity_err": 6.661338147750939e-16,
+      "max_abs_step_sum_identity_err": 2.220446049250313e-16,
+      "failure_reward_max_abs": 6.661338147750939e-16,
+      "failure_reward_nonzero_count": 0,
+      "negative_success_training_reward_count": 0,
+      "params_audit": {
+        "config_name": "K9-A",
+        "algorithm": "dqn",
+        "events": 0,
+        "pass": true,
+        "note": "K9-A no dynamic params"
+      },
+      "final_buffer_audit": {
+        "size": 50000,
+        "max_abs_reward_identity_diff": 0.0,
+        "nonterminal_terminal_bad": 0,
+        "bad_success_comp": 0,
+        "bad_failure_comp": 0,
+        "bad_failure_tc": 0,
+        "finite": true,
+        "pass": true
+      },
+      "last_pt_path": "/data/citynav_mec/runs/p9_k/k9/K9-A/D_dqn/last.pt",
+      "last_pt_sha256": "7d6002c6629a776cc044be260f3ceddb28208acace835daa9ce07d2875684084",
+      "last_pt_bytes": 96102525,
+      "last_pt_config": {
+        "config_name": "K9-A",
+        "algorithm": "dqn",
+        "d_ref_ms": 400.0,
+        "alpha": 0.3,
+        "beta": 0.7
+      },
+      "stage_5000_pt_path": "/data/citynav_mec/runs/p9_k/k9/K9-A/D_dqn/stage_5000.pt",
+      "stage_5000_pt_sha256": "7d6002c6629a776cc044be260f3ceddb28208acace835daa9ce07d2875684084",
+      "stage_5000_pt_bytes": 96102525
+    },
+    "K9-A-ddpg": {
+      "config_name": "K9-A",
+      "algorithm": "ddpg",
+      "episodes": 5000,
+      "done": true,
+      "started": "2026-12-18 11:19:34",
+      "done_at": "2026-12-18 14:29:18",
+      "duration_hours": 3.1621116370624964,
+      "gpu": 1,
+      "audit_pass": true,
+      "max_abs_reward_identity_err": 7.771561172376096e-16,
+      "max_abs_step_sum_identity_err": 2.220446049250313e-16,
+      "failure_reward_max_abs": 7.771561172376096e-16,
+      "failure_reward_nonzero_count": 0,
+      "negative_success_training_reward_count": 0,
+      "params_audit": {
+        "config_name": "K9-A",
+        "algorithm": "ddpg",
+        "events": 0,
+        "pass": true,
+        "note": "K9-A no dynamic params"
+      },
+      "final_buffer_audit": {
+        "size": 50000,
+        "max_abs_reward_identity_diff": 0.0,
+        "nonterminal_terminal_bad": 0,
+        "bad_success_comp": 0,
+        "bad_failure_comp": 0,
+        "bad_failure_tc": 0,
+        "finite": true,
+        "pass": true
+      },
+      "last_pt_path": "/data/citynav_mec/runs/p9_k/k9/K9-A/D_ddpg/last.pt",
+      "last_pt_sha256": "4bee9b2be779ae3f529ea3f4ec2123c4f8249bfde01faa06366944b5ea247731",
+      "last_pt_bytes": 98426519,
+      "last_pt_config": {
+        "config_name": "K9-A",
+        "algorithm": "ddpg",
+        "d_ref_ms": 400.0,
+        "alpha": 0.3,
+        "beta": 0.7
+      },
+      "stage_5000_pt_path": "/data/citynav_mec/runs/p9_k/k9/K9-A/D_ddpg/stage_5000.pt",
+      "stage_5000_pt_sha256": "4bee9b2be779ae3f529ea3f4ec2123c4f8249bfde01faa06366944b5ea247731",
+      "stage_5000_pt_bytes": 98426519
+    },
+    "K9-A-sac": {
+      "config_name": "K9-A",
+      "algorithm": "sac",
+      "episodes": 5000,
+      "done": true,
+      "started": "2026-12-18 14:29:18",
+      "done_at": "2026-12-18 14:29:50",
+      "duration_hours": 0.008882285422748989,
+      "gpu": 2,
+      "audit_pass": true,
+      "max_abs_reward_identity_err": 5.551115123125783e-16,
+      "max_abs_step_sum_identity_err": 2.220446049250313e-16,
+      "failure_reward_max_abs": 5.551115123125783e-16,
+      "failure_reward_nonzero_count": 0,
+      "negative_success_training_reward_count": 0,
+      "params_audit": {
+        "config_name": "K9-A",
+        "algorithm": "sac",
+        "events": 0,
+        "pass": true,
+        "note": "K9-A no dynamic params"
+      },
+      "final_buffer_audit": {
+        "size": 50000,
+        "max_abs_reward_identity_diff": 0.0,
+        "nonterminal_terminal_bad": 0,
+        "bad_success_comp": 0,
+        "bad_failure_comp": 0,
+        "bad_failure_tc": 0,
+        "finite": true,
+        "pass": true
+      },
+      "last_pt_path": "/data/citynav_mec/runs/p9_k/k9/K9-A/D_sac/last.pt",
+      "last_pt_sha256": "8dc343b9ea7ae5c718be7d609f5ef4630310ba99fdb6a1ac5082d402383b6bbc",
+      "last_pt_bytes": 99808137,
+      "last_pt_config": {
+        "config_name": "K9-A",
+        "algorithm": "sac",
+        "d_ref_ms": 400.0,
+        "alpha": 0.3,
+        "beta": 0.7
+      },
+      "stage_5000_pt_path": "/data/citynav_mec/runs/p9_k/k9/K9-A/D_sac/stage_5000.pt",
+      "stage_5000_pt_sha256": "8dc343b9ea7ae5c718be7d609f5ef4630310ba99fdb6a1ac5082d402383b6bbc",
+      "stage_5000_pt_bytes": 99808137
+    },
+    "K9-B-dqn": {
+      "config_name": "K9-B",
+      "algorithm": "dqn",
+      "episodes": 5000,
+      "done": true,
+      "started": "2026-12-18 11:19:34",
+      "done_at": "2026-12-18 14:29:34",
+      "duration_hours": 3.1665426308578914,
+      "gpu": 0,
+      "audit_pass": true,
+      "max_abs_reward_identity_err": 2.220446049250313e-16,
+      "max_abs_step_sum_identity_err": 2.220446049250313e-16,
+      "failure_reward_max_abs": 1.1102230246251565e-16,
+      "failure_reward_nonzero_count": 0,
+      "negative_success_training_reward_count": 0,
+      "params_audit": {
+        "config_name": "K9-B",
+        "algorithm": "dqn",
+        "events": 50,
+        "pass": true,
+        "final_rho": 0.4099009999713742,
+        "final_lambda": 0.8909999999999996,
+        "bad_values": 0,
+        "block_bad": 0,
+        "fail_reasons": []
+      },
+      "final_buffer_audit": {
+        "size": 50000,
+        "max_abs_collected_identity_diff": 0.0,
+        "nonterminal_terminal_bad": 0,
+        "bad_success_comp_collected": 0,
+        "bad_failure_comp": 0,
+        "bad_failure_tc": 0,
+        "current_rho": 0.4099009999713742,
+        "current_lambda": 0.8909999999999996,
+        "finite": true,
+        "pass": true
+      },
+      "last_pt_path": "/data/citynav_mec/runs/p9_k/k9/K9-B/D_dqn/last.pt",
+      "last_pt_sha256": "ffbf341220f06dc52989f03da556376a0333cb434d3b84919dc2bfd9b2e1c11a",
+      "last_pt_bytes": 97381501,
+      "last_pt_config": {
+        "config_name": "K9-B",
+        "algorithm": "dqn",
+        "d_ref_ms": 400.0,
+        "rho_init": 0.5,
+        "lambda_init": 1.0,
+        "update_every": 100,
+        "sr_target": 0.5
+      },
+      "stage_5000_pt_path": "/data/citynav_mec/runs/p9_k/k9/K9-B/D_dqn/stage_5000.pt",
+      "stage_5000_pt_sha256": "ffbf341220f06dc52989f03da556376a0333cb434d3b84919dc2bfd9b2e1c11a",
+      "stage_5000_pt_bytes": 97381501
+    },
+    "K9-B-ddpg": {
+      "config_name": "K9-B",
+      "algorithm": "ddpg",
+      "episodes": 5000,
+      "done": true,
+      "started": "2026-12-18 13:51:08",
+      "done_at": "2026-12-18 13:52:08",
+      "duration_hours": 0.01653005599975586,
+      "gpu": 1,
+      "audit_pass": true,
+      "max_abs_reward_identity_err": 2.220446049250313e-16,
+      "max_abs_step_sum_identity_err": 2.220446049250313e-16,
+      "failure_reward_max_abs": 1.1102230246251565e-16,
+      "failure_reward_nonzero_count": 0,
+      "negative_success_training_reward_count": 0,
+      "params_audit": {
+        "config_name": "K9-B",
+        "algorithm": "ddpg",
+        "events": 50,
+        "pass": true,
+        "final_rho": 0.40169463135737626,
+        "final_lambda": 1.4389999999999987,
+        "bad_values": 0,
+        "block_bad": 0,
+        "fail_reasons": []
+      },
+      "final_buffer_audit": {
+        "size": 50000,
+        "max_abs_collected_identity_diff": 0.0,
+        "nonterminal_terminal_bad": 0,
+        "bad_success_comp_collected": 0,
+        "bad_failure_comp": 0,
+        "bad_failure_tc": 0,
+        "current_rho": 0.40169463135737626,
+        "current_lambda": 1.4389999999999987,
+        "finite": true,
+        "pass": true
+      },
+      "last_pt_path": "/data/citynav_mec/runs/p9_k/k9/K9-B/D_ddpg/last.pt",
+      "last_pt_sha256": "dcf98abd4ac1cb7afc8b1234c5a7b331bcb3badc7e257819ae068d1b769c2702",
+      "last_pt_bytes": 99543831,
+      "last_pt_config": {
+        "config_name": "K9-B",
+        "algorithm": "ddpg",
+        "d_ref_ms": 400.0,
+        "rho_init": 0.5,
+        "lambda_init": 1.0,
+        "update_every": 100,
+        "sr_target": 0.5
+      },
+      "stage_5000_pt_path": "/data/citynav_mec/runs/p9_k/k9/K9-B/D_ddpg/stage_5000.pt",
+      "stage_5000_pt_sha256": "dcf98abd4ac1cb7afc8b1234c5a7b331bcb3badc7e257819ae068d1b769c2702",
+      "stage_5000_pt_bytes": 99543831
+    },
+    "K9-B-sac": {
+      "config_name": "K9-B",
+      "algorithm": "sac",
+      "episodes": 5000,
+      "done": true,
+      "started": "2026-12-18 11:19:34",
+      "done_at": "2026-12-18 14:32:08",
+      "duration_hours": 3.2094023959504234,
+      "gpu": 2,
+      "audit_pass": true,
+      "max_abs_reward_identity_err": 2.220446049250313e-16,
+      "max_abs_step_sum_identity_err": 2.220446049250313e-16,
+      "failure_reward_max_abs": 0.0,
+      "failure_reward_nonzero_count": 0,
+      "negative_success_training_reward_count": 0,
+      "params_audit": {
+        "config_name": "K9-B",
+        "algorithm": "sac",
+        "events": 50,
+        "pass": true,
+        "final_rho": 0.34319210904862946,
+        "final_lambda": 1.0119999999999998,
+        "bad_values": 0,
+        "block_bad": 0,
+        "fail_reasons": []
+      },
+      "final_buffer_audit": {
+        "size": 50000,
+        "max_abs_collected_identity_diff": 0.0,
+        "nonterminal_terminal_bad": 0,
+        "bad_success_comp_collected": 0,
+        "bad_failure_comp": 0,
+        "bad_failure_tc": 0,
+        "current_rho": 0.34319210904862946,
+        "current_lambda": 1.0119999999999998,
+        "finite": true,
+        "pass": true
+      },
+      "last_pt_path": "/data/citynav_mec/runs/p9_k/k9/K9-B/D_sac/last.pt",
+      "last_pt_sha256": "e8ae2b0e3eddc6a238f7e1a9d3bc5b76a11b4a02cd8c9fc1a0211f79d161d940",
+      "last_pt_bytes": 100931017,
+      "last_pt_config": {
+        "config_name": "K9-B",
+        "algorithm": "sac",
+        "d_ref_ms": 400.0,
+        "rho_init": 0.5,
+        "lambda_init": 1.0,
+        "update_every": 100,
+        "sr_target": 0.5
+      },
+      "stage_5000_pt_path": "/data/citynav_mec/runs/p9_k/k9/K9-B/D_sac/stage_5000.pt",
+      "stage_5000_pt_sha256": "e8ae2b0e3eddc6a238f7e1a9d3bc5b76a11b4a02cd8c9fc1a0211f79d161d940",
+      "stage_5000_pt_bytes": 100931017
+    }
+  },
+  "plot_checks": {
+    "K9_CORE_2X4_M100_TRAINING_CURVES": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 2135930,
+      "pdf_bytes": 598555,
+      "png_dpi": 300.0,
+      "pass": true
+    },
+    "K9_ACTUAL_TRAINING_REWARD_1X2": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 967044,
+      "pdf_bytes": 211992,
+      "png_dpi": 300.0,
+      "pass": true
+    },
+    "K9_FAST_FAILURE_2X3": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 1533581,
+      "pdf_bytes": 516246,
+      "png_dpi": 300.0,
+      "pass": true
+    },
+    "K9_SR_CONSTRAINT_3X3": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 643158,
+      "pdf_bytes": 56728,
+      "png_dpi": 300.0,
+      "pass": true
+    },
+    "K9_PANEL_A_K9A_K9_REF_REWARD_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 485218,
+      "pdf_bytes": 120179,
+      "png_dpi": 300.0,
+      "pass": true
+    },
+    "K9_PANEL_B_K9B_K9_REF_REWARD_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 546578,
+      "pdf_bytes": 117702,
+      "png_dpi": 300.0,
+      "pass": true
+    },
+    "K9_PANEL_C_K9A_SR_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 385948,
+      "pdf_bytes": 71976,
+      "png_dpi": 300.0,
+      "pass": true
+    },
+    "K9_PANEL_D_K9B_SR_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 428984,
+      "pdf_bytes": 72732,
+      "png_dpi": 300.0,
+      "pass": true
+    },
+    "K9_PANEL_E_K9A_SUCCESS_SINGLE_STEP_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 351839,
+      "pdf_bytes": 115232,
+      "png_dpi": 300.0,
+      "pass": true
+    },
+    "K9_PANEL_F_K9B_SUCCESS_SINGLE_STEP_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 354185,
+      "pdf_bytes": 114164,
+      "png_dpi": 300.0,
+      "pass": true
+    },
+    "K9_PANEL_G_K9A_SUCCESS_CUMULATIVE_D_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 463749,
+      "pdf_bytes": 125860,
+      "png_dpi": 300.0,
+      "pass": true
+    },
+    "K9_PANEL_H_K9B_SUCCESS_CUMULATIVE_D_M100": {
+      "png_exists": true,
+      "pdf_exists": true,
+      "png_bytes": 464133,
+      "pdf_bytes": 123487,
+      "png_dpi": 300.0,
+      "pass": true
+    }
+  },
+  "data_checks": {
+    "K9_TRAINING_STATISTICS.csv_rows": 60,
+    "K9_M100_SOURCE_DATA.csv_rows": 29406,
+    "K9_STAGE_1000_EPISODE_STATS.csv_rows": 30,
+    "K9_HISTORICAL_COMPARISON.csv_exists": true,
+    "K9_FAILURE_TYPE_ANALYSIS.csv_exists": true,
+    "K9_LATENCY_DECOMPOSITION.csv_exists": true,
+    "K9_SR_CONSTRAINT_SOURCE_DATA.csv_exists": true,
+    "K9_ACTUAL_TRAINING_REWARD_SOURCE_DATA.csv_exists": true,
+    "K9_FAST_FAILURE_SOURCE_DATA.csv_exists": true,
+    "plot_script_exists": true,
+    "panel_source_csvs": true
+  },
+  "unit_test_smoke": {
+    "summary": {
+      "created_at": "k9_smoke105",
+      "root": "/data/citynav_mec/runs/p9_k/k9_smoke_k9_smoke105",
+      "episodes": 105,
+      "n_runs": 6,
+      "n_pass": 6,
+      "all_pass": true,
+      "results": [
+        {
+          "config": "K9-A",
+          "algorithm": "dqn",
+          "episodes": 105,
+          "rc": 0,
+          "elapsed_sec": 269.33,
+          "out": "/data/citynav_mec/runs/p9_k/k9_smoke_k9_smoke105/K9-A/D_dqn",
+          "log": "/data/citynav_mec/runs/p9_k/k9_smoke_k9_smoke105/logs/K9-A_dqn.log",
+          "n_rows": 105,
+          "done": true,
+          "max_identity_err": 3.885780586188048e-16,
+          "max_step_err": 2.220446049250313e-16,
+          "buffer_all": true,
+          "terminal_all1": true,
+          "failure_reward_zero": true,
+          "T_ok": true,
+          "c_i_ok": true,
+          "ref_ok": true,
+          "fields_ok": true,
+          "final_buffer_audit_pass": true,
+          "n_updates": 1848,
+          "rho": null,
+          "lambda": null,
+          "n_param_updates": 0,
+          "neg_success": 0,
+          "param_events": 0,
+          "param_event_eps": [],
+          "param_updates_ok": true,
+          "k9b_param_fields_ok": true,
+          "last": {
+            "episode": 105,
+            "success": true,
+            "T_i": 23,
+            "D_i_ms": 3716.499554499494,
+            "L_i_ms": 161.5869371521519,
+            "c_i": 0.4039673428803798,
+            "reward": 0.7172228599837343,
+            "k9_reference_reward": 0.7172228599837343,
+            "rho_used": null,
+            "lambda_used": null,
+            "sr_m100": 0.53,
+            "constraint_violation": null
+          },
+          "pass": true
+        },
+        {
+          "config": "K9-A",
+          "algorithm": "ddpg",
+          "episodes": 105,
+          "rc": 0,
+          "elapsed_sec": 276.65,
+          "out": "/data/citynav_mec/runs/p9_k/k9_smoke_k9_smoke105/K9-A/D_ddpg",
+          "log": "/data/citynav_mec/runs/p9_k/k9_smoke_k9_smoke105/logs/K9-A_ddpg.log",
+          "n_rows": 105,
+          "done": true,
+          "max_identity_err": 4.440892098500626e-16,
+          "max_step_err": 2.220446049250313e-16,
+          "buffer_all": true,
+          "terminal_all1": true,
+          "failure_reward_zero": true,
+          "T_ok": true,
+          "c_i_ok": true,
+          "ref_ok": true,
+          "fields_ok": true,
+          "final_buffer_audit_pass": true,
+          "n_updates": 1861,
+          "rho": null,
+          "lambda": null,
+          "n_param_updates": 0,
+          "neg_success": 0,
+          "param_events": 0,
+          "param_event_eps": [],
+          "param_updates_ok": true,
+          "k9b_param_fields_ok": true,
+          "last": {
+            "episode": 105,
+            "success": true,
+            "T_i": 23,
+            "D_i_ms": 3514.699158709456,
+            "L_i_ms": 152.81300690041112,
+            "c_i": 0.3820325172510278,
+            "reward": 0.7325772379242803,
+            "k9_reference_reward": 0.7325772379242805,
+            "rho_used": null,
+            "lambda_used": null,
+            "sr_m100": 0.48,
+            "constraint_violation": null
+          },
+          "pass": true
+        },
+        {
+          "config": "K9-A",
+          "algorithm": "sac",
+          "episodes": 105,
+          "rc": 0,
+          "elapsed_sec": 227.45,
+          "out": "/data/citynav_mec/runs/p9_k/k9_smoke_k9_smoke105/K9-A/D_sac",
+          "log": "/data/citynav_mec/runs/p9_k/k9_smoke_k9_smoke105/logs/K9-A_sac.log",
+          "n_rows": 105,
+          "done": true,
+          "max_identity_err": 6.661338147750939e-16,
+          "max_step_err": 1.1102230246251565e-16,
+          "buffer_all": true,
+          "terminal_all1": true,
+          "failure_reward_zero": true,
+          "T_ok": true,
+          "c_i_ok": true,
+          "ref_ok": true,
+          "fields_ok": true,
+          "final_buffer_audit_pass": true,
+          "n_updates": 1602,
+          "rho": null,
+          "lambda": null,
+          "n_param_updates": 0,
+          "neg_success": 0,
+          "param_events": 0,
+          "param_event_eps": [],
+          "param_updates_ok": true,
+          "k9b_param_fields_ok": true,
+          "last": {
+            "episode": 105,
+            "success": true,
+            "T_i": 23,
+            "D_i_ms": 4741.950973648239,
+            "L_i_ms": 206.1717814629669,
+            "c_i": 0.5154294536574172,
+            "reward": 0.6391993824398079,
+            "k9_reference_reward": 0.6391993824398079,
+            "rho_used": null,
+            "lambda_used": null,
+            "sr_m100": 0.4,
+            "constraint_violation": null
+          },
+          "pass": true
+        },
+        {
+          "config": "K9-B",
+          "algorithm": "dqn",
+          "episodes": 105,
+          "rc": 0,
+          "elapsed_sec": 270.59,
+          "out": "/data/citynav_mec/runs/p9_k/k9_smoke_k9_smoke105/K9-B/D_dqn",
+          "log": "/data/citynav_mec/runs/p9_k/k9_smoke_k9_smoke105/logs/K9-B_dqn.log",
+          "n_rows": 105,
+          "done": true,
+          "max_identity_err": 2.220446049250313e-16,
+          "max_step_err": 2.220446049250313e-16,
+          "buffer_all": true,
+          "terminal_all1": true,
+          "failure_reward_zero": true,
+          "T_ok": true,
+          "c_i_ok": true,
+          "ref_ok": true,
+          "fields_ok": true,
+          "final_buffer_audit_pass": true,
+          "n_updates": 1848,
+          "rho": 0.49578475718636206,
+          "lambda": 1.0,
+          "n_param_updates": 1,
+          "neg_success": 0,
+          "param_events": 1,
+          "param_event_eps": [
+            100
+          ],
+          "param_updates_ok": true,
+          "k9b_param_fields_ok": true,
+          "last": {
+            "episode": 105,
+            "success": true,
+            "T_i": 23,
+            "D_i_ms": 3716.499554499494,
+            "L_i_ms": 161.5869371521519,
+            "c_i": 0.4039673428803798,
+            "reward": 1.0918174143059822,
+            "k9_reference_reward": 0.7172228599837343,
+            "rho_used": 0.49578475718636206,
+            "lambda_used": 1.0,
+            "sr_m100": 0.53,
+            "constraint_violation": 0.0
+          },
+          "pass": true
+        },
+        {
+          "config": "K9-B",
+          "algorithm": "ddpg",
+          "episodes": 105,
+          "rc": 0,
+          "elapsed_sec": 279.4,
+          "out": "/data/citynav_mec/runs/p9_k/k9_smoke_k9_smoke105/K9-B/D_ddpg",
+          "log": "/data/citynav_mec/runs/p9_k/k9_smoke_k9_smoke105/logs/K9-B_ddpg.log",
+          "n_rows": 105,
+          "done": true,
+          "max_identity_err": 2.220446049250313e-16,
+          "max_step_err": 2.220446049250313e-16,
+          "buffer_all": true,
+          "terminal_all1": true,
+          "failure_reward_zero": true,
+          "T_ok": true,
+          "c_i_ok": true,
+          "ref_ok": true,
+          "fields_ok": true,
+          "final_buffer_audit_pass": true,
+          "n_updates": 1861,
+          "rho": 0.49644737816821244,
+          "lambda": 1.004,
+          "n_param_updates": 1,
+          "neg_success": 0,
+          "param_events": 1,
+          "param_event_eps": [
+            100
+          ],
+          "param_updates_ok": true,
+          "k9b_param_fields_ok": true,
+          "last": {
+            "episode": 105,
+            "success": true,
+            "T_i": 23,
+            "D_i_ms": 3514.699158709456,
+            "L_i_ms": 152.81300690041112,
+            "c_i": 0.3820325172510278,
+            "reward": 1.1184148609171847,
+            "k9_reference_reward": 0.7325772379242805,
+            "rho_used": 0.49644737816821244,
+            "lambda_used": 1.004,
+            "sr_m100": 0.48,
+            "constraint_violation": 0.020000000000000018
+          },
+          "pass": true
+        },
+        {
+          "config": "K9-B",
+          "algorithm": "sac",
+          "episodes": 105,
+          "rc": 0,
+          "elapsed_sec": 229.68,
+          "out": "/data/citynav_mec/runs/p9_k/k9_smoke_k9_smoke105/K9-B/D_sac",
+          "log": "/data/citynav_mec/runs/p9_k/k9_smoke_k9_smoke105/logs/K9-B_sac.log",
+          "n_rows": 105,
+          "done": true,
+          "max_identity_err": 2.220446049250313e-16,
+          "max_step_err": 2.220446049250313e-16,
+          "buffer_all": true,
+          "terminal_all1": true,
+          "failure_reward_zero": true,
+          "T_ok": true,
+          "c_i_ok": true,
+          "ref_ok": true,
+          "fields_ok": true,
+          "final_buffer_audit_pass": true,
+          "n_updates": 1527,
+          "rho": 0.4950483281216905,
+          "lambda": 1.015,
+          "n_param_updates": 1,
+          "neg_success": 0,
+          "param_events": 1,
+          "param_event_eps": [
+            100
+          ],
+          "param_updates_ok": true,
+          "k9b_param_fields_ok": true,
+          "last": {
+            "episode": 105,
+            "success": true,
+            "T_i": 23,
+            "D_i_ms": 3921.69111999417,
+            "L_i_ms": 170.50830956496392,
+            "c_i": 0.4262707739124098,
+            "reward": 1.0837775542092805,
+            "k9_reference_reward": 0.7016104582613132,
+            "rho_used": 0.4950483281216905,
+            "lambda_used": 1.015,
+            "sr_m100": 0.35,
+            "constraint_violation": 0.15000000000000002
+          },
+          "pass": true
+        }
+      ]
+    }
+  },
+  "deliverables": {
+    "K9_EXPERIMENT_PLAN.md": {
+      "path": "reports/K9_EXPERIMENT_PLAN.md",
+      "exists": true
+    },
+    "K9_REWARD_SPEC.md": {
+      "path": "reports/K9_REWARD_SPEC.md",
+      "exists": true
+    },
+    "K9_REWARD_CORRECTNESS_AUDIT.md": {
+      "path": "reports/K9_REWARD_CORRECTNESS_AUDIT.md",
+      "exists": true
+    },
+    "K9_EFFECTIVE_CONFIG_MATRIX.md": {
+      "path": "reports/K9_EFFECTIVE_CONFIG_MATRIX.md",
+      "exists": true
+    },
+    "K9_UNIT_TEST_REPORT.md": {
+      "path": "reports/K9_UNIT_TEST_REPORT.md",
+      "exists": true
+    },
+    "K9A_RESULTS_REPORT.md": {
+      "path": "reports/K9A_RESULTS_REPORT.md",
+      "exists": true
+    },
+    "K9B_RESULTS_REPORT.md": {
+      "path": "reports/K9B_RESULTS_REPORT.md",
+      "exists": true
+    },
+    "K9_CONVERGENCE_ANALYSIS_REPORT.md": {
+      "path": "reports/K9_CONVERGENCE_ANALYSIS_REPORT.md",
+      "exists": true
+    },
+    "K9_SR_CONSTRAINT_ANALYSIS_REPORT.md": {
+      "path": "reports/K9_SR_CONSTRAINT_ANALYSIS_REPORT.md",
+      "exists": true
+    },
+    "K9_FAST_FAILURE_ANALYSIS_REPORT.md": {
+      "path": "reports/K9_FAST_FAILURE_ANALYSIS_REPORT.md",
+      "exists": true
+    },
+    "K9_HISTORICAL_COMPARISON_REPORT.md": {
+      "path": "reports/K9_HISTORICAL_COMPARISON_REPORT.md",
+      "exists": true
+    },
+    "K9_GPU_RESOURCE_REPORT.md": {
+      "path": "reports/K9_GPU_RESOURCE_REPORT.md",
+      "exists": true
+    },
+    "K9_FINAL_REPORT.md": {
+      "path": "reports/K9_FINAL_REPORT.md",
+      "exists": true
+    },
+    "K9_COMPLETION_MANIFEST.json": {
+      "path": "reports/K9_COMPLETION_MANIFEST.json",
+      "exists": true
+    }
+  },
+  "large_checkpoints_on_server": {
+    "K9-A-dqn": {
+      "path": "/data/citynav_mec/runs/p9_k/k9/K9-A/D_dqn/last.pt",
+      "config": {
+        "config_name": "K9-A",
+        "algorithm": "dqn",
+        "d_ref_ms": 400.0,
+        "alpha": 0.3,
+        "beta": 0.7
+      },
+      "sha256": "7d6002c6629a776cc044be260f3ceddb28208acace835daa9ce07d2875684084",
+      "bytes": 96102525
+    },
+    "K9-A-ddpg": {
+      "path": "/data/citynav_mec/runs/p9_k/k9/K9-A/D_ddpg/last.pt",
+      "config": {
+        "config_name": "K9-A",
+        "algorithm": "ddpg",
+        "d_ref_ms": 400.0,
+        "alpha": 0.3,
+        "beta": 0.7
+      },
+      "sha256": "4bee9b2be779ae3f529ea3f4ec2123c4f8249bfde01faa06366944b5ea247731",
+      "bytes": 98426519
+    },
+    "K9-A-sac": {
+      "path": "/data/citynav_mec/runs/p9_k/k9/K9-A/D_sac/last.pt",
+      "config": {
+        "config_name": "K9-A",
+        "algorithm": "sac",
+        "d_ref_ms": 400.0,
+        "alpha": 0.3,
+        "beta": 0.7
+      },
+      "sha256": "8dc343b9ea7ae5c718be7d609f5ef4630310ba99fdb6a1ac5082d402383b6bbc",
+      "bytes": 99808137
+    },
+    "K9-B-dqn": {
+      "path": "/data/citynav_mec/runs/p9_k/k9/K9-B/D_dqn/last.pt",
+      "config": {
+        "config_name": "K9-B",
+        "algorithm": "dqn",
+        "d_ref_ms": 400.0,
+        "rho_init": 0.5,
+        "lambda_init": 1.0,
+        "update_every": 100,
+        "sr_target": 0.5
+      },
+      "sha256": "ffbf341220f06dc52989f03da556376a0333cb434d3b84919dc2bfd9b2e1c11a",
+      "bytes": 97381501
+    },
+    "K9-B-ddpg": {
+      "path": "/data/citynav_mec/runs/p9_k/k9/K9-B/D_ddpg/last.pt",
+      "config": {
+        "config_name": "K9-B",
+        "algorithm": "ddpg",
+        "d_ref_ms": 400.0,
+        "rho_init": 0.5,
+        "lambda_init": 1.0,
+        "update_every": 100,
+        "sr_target": 0.5
+      },
+      "sha256": "dcf98abd4ac1cb7afc8b1234c5a7b331bcb3badc7e257819ae068d1b769c2702",
+      "bytes": 99543831
+    },
+    "K9-B-sac": {
+      "path": "/data/citynav_mec/runs/p9_k/k9/K9-B/D_sac/last.pt",
+      "config": {
+        "config_name": "K9-B",
+        "algorithm": "sac",
+        "d_ref_ms": 400.0,
+        "rho_init": 0.5,
+        "lambda_init": 1.0,
+        "update_every": 100,
+        "sr_target": 0.5
+      },
+      "sha256": "e8ae2b0e3eddc6a238f7e1a9d3bc5b76a11b4a02cd8c9fc1a0211f79d161d940",
+      "bytes": 100931017
+    }
+  },
+  "figures_pinned_links": {
+    "K9_CORE_2X4_M100_TRAINING_CURVES": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/plots/K9_CORE_2X4_M100_TRAINING_CURVES.png",
+    "K9_ACTUAL_TRAINING_REWARD_1X2": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/plots/K9_ACTUAL_TRAINING_REWARD_1X2.png",
+    "K9_FAST_FAILURE_2X3": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/plots/K9_FAST_FAILURE_2X3.png",
+    "K9_SR_CONSTRAINT_3X3": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/plots/K9_SR_CONSTRAINT_3X3.png",
+    "K9_PANEL_A_K9A_K9_REF_REWARD_M100": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/plots/K9_PANEL_A_K9A_K9_REF_REWARD_M100.png",
+    "K9_PANEL_B_K9B_K9_REF_REWARD_M100": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/plots/K9_PANEL_B_K9B_K9_REF_REWARD_M100.png",
+    "K9_PANEL_C_K9A_SR_M100": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/plots/K9_PANEL_C_K9A_SR_M100.png",
+    "K9_PANEL_D_K9B_SR_M100": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/plots/K9_PANEL_D_K9B_SR_M100.png",
+    "K9_PANEL_E_K9A_SUCCESS_SINGLE_STEP_M100": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/plots/K9_PANEL_E_K9A_SUCCESS_SINGLE_STEP_M100.png",
+    "K9_PANEL_F_K9B_SUCCESS_SINGLE_STEP_M100": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/plots/K9_PANEL_F_K9B_SUCCESS_SINGLE_STEP_M100.png",
+    "K9_PANEL_G_K9A_SUCCESS_CUMULATIVE_D_M100": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/plots/K9_PANEL_G_K9A_SUCCESS_CUMULATIVE_D_M100.png",
+    "K9_PANEL_H_K9B_SUCCESS_CUMULATIVE_D_M100": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/plots/K9_PANEL_H_K9B_SUCCESS_CUMULATIVE_D_M100.png"
+  },
+  "final_report_pinned_link": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/exp/citynav-mec-fixed50m-topdown/experiments/17_dual_objective_mec_association/stage17d/p9_k/k9_single_step_latency_optimization/reports/K9_FINAL_REPORT.md"
+}

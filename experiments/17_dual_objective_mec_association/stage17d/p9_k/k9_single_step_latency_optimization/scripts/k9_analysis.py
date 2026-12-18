@@ -146,7 +146,7 @@ def agg(rows,cfg):
         for key_suffix in ("count","share_of_failures","share_of_tasks"):
             src=b.get(f"failure_{ft}_{key_suffix}")
             out[f"failure_{ft}_{key_suffix}"]=src
-    ref_from = b["sr"]*(1.0-0.7*b["c_avg_success"]) if b["c_avg_success"] is not None else 0.0
+    ref_from = out["sr"]*(1.0-0.7*out["c_avg_success"]) if out["c_avg_success"] is not None else 0.0
     out["k9_reference_formula"]=float(ref_from); out["k9_ref_identity_diff"]=float(out["k9_reference_reward_mean"]-ref_from)
     out["_failure_counts"]=b["_failure_counts"]
     return out
