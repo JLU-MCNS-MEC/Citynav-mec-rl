@@ -24,8 +24,11 @@ def main():
         b2 = K10PpoBuffer(cfg); b2.load_state_dict(b.state_dict()); assert len(b2) == 2 and b2.audit()["pass"]
         b3 = K10PpoBuffer(cfg); b3.add(s, m, 0, 0.0, 0.0, 0.0, 0, True, 0.0, -1.0, 0.0, s2, m2, d_cum_ms=0.0, n_service=0, denominator=400.0)
         assert b3.audit()["pass"], b3.audit()
+        # valid positive step reward (running-average c_t decreases when new service is faster)
+        bpos = K10PpoBuffer(cfg); bpos.add(s, m, 0, 40.0, 0.057, 0.0, 0, False, 0.057, -1.0, 0.0, s2, m2, d_cum_ms=40.0, n_service=1, denominator=400.0)
+        assert bpos.audit()["pass"] and bpos.audit()["positive_r_latency"] == 1
         for bad in [dict(r_latency=0.0, terminal_comp=0.9, success_term=0, done=True, reward=0.9, d_cum_ms=0.0, n_service=0),
-                    dict(r_latency=0.1, terminal_comp=0.0, success_term=0, done=False, reward=0.1, d_cum_ms=40.0, n_service=1),
+                    dict(r_latency=-0.09, terminal_comp=0.1, success_term=0, done=False, reward=0.01, d_cum_ms=40.0, n_service=1),
                     dict(r_latency=-0.09, terminal_comp=0.0, success_term=1, done=False, reward=-0.09, d_cum_ms=40.0, n_service=1),
                     dict(r_latency=-0.1, terminal_comp=0.8, success_term=0, done=True, reward=0.7, d_cum_ms=120.0, n_service=2)]:
             try:

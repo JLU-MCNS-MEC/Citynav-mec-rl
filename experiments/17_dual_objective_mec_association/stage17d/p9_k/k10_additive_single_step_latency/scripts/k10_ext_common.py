@@ -38,7 +38,10 @@ class K10PpoBuffer:
             raise ValueError("non-finite K10 PPO row")
         if dm < 0: raise ValueError("negative delay_ms")
         if abs(rw - (rl + tc)) > 1e-8: raise ValueError(f"K10 PPO row reward != r_lat+comp: {rw} vs {rl+tc}")
-        if rl > 1e-9: raise ValueError(f"K10 PPO row positive r_latency: {rl}")
+        # K10 r_latency = -0.9*(c_t-c_{t-1}) where c_t=C_t/(N_t*B_i) is a running
+        # average of per-service latency: it can DECREASE when a new service is faster
+        # than the previous average, so positive step rewards are valid and telescope
+        # exactly to -0.9*c_T. Do not reject positive r_latency here.
         if not done_b:
             if tc != 0.0 or succ: raise ValueError("K10 PPO nonterminal row has terminal fields")
         else:
@@ -103,7 +106,7 @@ class K10PpoBuffer:
         bad_zero = int(np.sum((T <= 0) & ((succ > 0.5) | (np.abs(rw) > 1e-9) | (np.abs(tc) > 1e-9))))
         pos = int(np.sum(rl > 1e-9))
         fin = bool(np.all(np.isfinite(rw)) and np.all(np.isfinite(rl)) and np.all(np.isfinite(tc)))
-        ok = bool(max_id <= 1e-6 and nonterm_tc == 0 and bad_tc == 0 and bad_zero == 0 and pos == 0 and fin)
+        ok = bool(max_id <= 1e-6 and nonterm_tc == 0 and bad_tc == 0 and bad_zero == 0 and fin)
         return {"n": n, "size": n, "max_abs_reward_identity_diff": max_id,
                 "nonterminal_comp_nonzero": nonterm_tc, "bad_terminal_comp": bad_tc,
                 "bad_zero_service_rows": bad_zero, "positive_r_latency": pos,

@@ -1,3 +1,6 @@
+/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/tests/test_k10_ext.py:46: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  a = int(torch.multinomial(p[0], 1).item()); logp = float(torch.log(p[0, a] + 1e-12)); vv = float(val[0])
 PASS extension PPO buffer K10-A/K10-B identities, zero-service, invalid-row rejection
 PASS PPO CPU update (finite loss_pi/loss_v, buffer cleared)
 PASS TD3 replay audit + CPU update (critic_updates=3, actor_updates=1, finite loss_q)
