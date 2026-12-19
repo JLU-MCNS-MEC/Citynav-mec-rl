@@ -117,3 +117,13 @@
 - GPU：GPU0/1/2 显存 25.0/27.5/25.6GB，利用率约86/80/90%，温度51/46/57°C；每卡本实验进程数1/2/2（均≤2）；未触碰其他用户进程。
 - 计数口径更新：本次新增 = 基础6 Run/30,000 + K10-C扩展2 Run/10,000 = 8 Run/40,000；历史 K10-A/B 10 Run/50,000；累计 K10-A/B/C/D = 18 Run/90,000。原6-run核心交付保持不变，扩展结果将另行纳入最终报告与图表。
 - GitHub：最近成功 commit `0732e7704`；本轮将提交扩展训练器/配置/测试记录/编排与监控更新/恢复日志/进度快照，仅提交K10相关文件。
+
+## 2026-12-19 12:20 30分钟自动化检查快照（8 Run：基础6+K10-C扩展2）
+- 已运行 286.4 分钟；总进度 25007/40000（62.52%）：基础6 23906/30000（4/6 完成：C-DQN/C-PPO/C-DDPG/D-DQN 各5000 审计PASS）；扩展2 1101/10000；运行中4：K10-D-PPO 1928/5000（GPU0，M100 R=0.5871, SR=60.0%, 165.7ms, ETA14:30）、K10-D-DDPG 1978/5000（GPU1，M100 R=0.5937, SR=57.0%, 158.1ms, ETA14:10）、K10-C-TD3 401/5000（GPU2，M100 R=0.5392, SR=48.0%, 176.6ms, ETA15:48）、K10-C-SAC 700/5000（GPU1，M100 R=0.4939, SR=33.0%, 197.9ms, ETA14:08）；4个已完成Run末100局：C-DQN 0.6314/48.0%/129.9ms，C-PPO 0.6120/47.0%/136.4ms，C-DDPG 0.5614/35.0%/150.2ms，D-DQN 0.5836/47.0%/144.8ms。
+- 里程碑：K10-C-SAC 500（12:16:08 files_ok=True）；stage_500.pt已落盘；TD3 当前401接近500；D两Run当前1928/1978，stage_1000/1500 与 milestone_1000 已落盘，下一里程碑2000待到达。
+- 当前日志审计：TD3 400 / SAC 698 / D-PPO 1927 / D-DDPG 1978 条记录均连续无重复、必需字段缺失0；奖励恒等最大误差≤8.33e-16；历史SR无泄漏bad=0；零服务任务0、零服务规则bad=0；buffer不一致0；数值非有限0；训练日志无新Traceback/OOM/NaN/Inf（D两Run日志保留首轮OOM尝试记录及12:02重启resume记录）。
+- 检查：orchestrator pid1901325/watchdog/gpu_sampler/monitor(新)/progress daemon(新)全部存活；watchdog重启0次；GPU0/1/2 利用率 80%/69%/86%，显存25.0/27.5/25.6GB，温度51/47/59°C；每卡本实验进程1/2/2（≤2）；内存22/94GiB used；/data 36%（4.5T可用）；load 22.68/21.29/17.88；他人qiuyh等进程未受影响。
+- 说明：K10-D-PPO/D-DDPG于12:02因自建orchestrator纳入扩展队列重启，原进程退出后自动从prev.pt(ep1500)断点恢复为attempt3，历史备份并截断后连续写入，当前1927/1978无重复无异常；SAC早期M100 SR=33%、TD3=48%，为零服务0、无奖励错误的初始探索阶段值，继续监控。
+- K10-A/B历史修正复核通过：K10_AB_REPORT_CORRECTION.md存在；K10_FINAL_REPORT.md 10/10 Run审计列PASS；K10_REWARD_CORRECTNESS_AUDIT.md总体50000/50000 Episode、audit_pass=True；K10_COMPLETION_MANIFEST.json all_tasks_complete=True/audit_pass=True/total_episodes=50000/expected=50000/remote_verified=True/run_audit_pass10/10；79e73fdf5、4fac31fed在当前祖先链且远端已有（远端HEAD e42dc7778）。
+- ETA：D-PPO约14:30、D-DDPG约14:10、TD3约15:48、SAC约14:08（动态）；全部训练完成后最终化约15–30分钟；扩展结果将纳入最终报告/图表。
+- GitHub：最近成功commit `e42dc77787d3f2638f7c6d67624a17dc012def58`；本次仅追加本进度文件并单独提交推送；无force push、无无关文件提交。
