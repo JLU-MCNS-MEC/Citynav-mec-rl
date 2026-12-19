@@ -1,0 +1,216 @@
+{
+  "experiment": "K11-D",
+  "generated_at": "2026-12-19 22:44:04",
+  "synthetic_boundary_audit": {
+    "n_cases": 57,
+    "alpha0_vs_min_latency_mismatch": 0,
+    "alpha05_vs_weighted05_mismatch": 0,
+    "alpha1_vs_max_quality_random_tie_mismatch_cases": 9,
+    "alpha1_vs_max_quality_total_decisions": 56,
+    "ties_qmax_decisions": 17,
+    "ties_dmin_decisions": 3,
+    "cases": [
+      {
+        "name": "no_feasible",
+        "feas": [],
+        "alpha0": null,
+        "min_latency": null,
+        "match_0": true,
+        "alpha0.5": null,
+        "weighted05_sr": null,
+        "match_05": true,
+        "alpha1": null,
+        "max_quality_sr_random_tie": null,
+        "match_1": true,
+        "tie_qmax": 0,
+        "tie_dmin": 0
+      },
+      {
+        "name": "single_feasible",
+        "feas": [
+          3
+        ],
+        "alpha0": 3,
+        "min_latency": 3,
+        "match_0": true,
+        "alpha0.5": 3,
+        "weighted05_sr": 3,
+        "match_05": true,
+        "alpha1": 3,
+        "max_quality_sr_random_tie": 3,
+        "match_1": true,
+        "tie_qmax": 0,
+        "tie_dmin": 0
+      },
+      {
+        "name": "all_equal_q_d",
+        "feas": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "alpha0": 0,
+        "min_latency": 0,
+        "match_0": true,
+        "alpha0.5": 0,
+        "weighted05_sr": 0,
+        "match_05": true,
+        "alpha1": 0,
+        "max_quality_sr_random_tie": 1,
+        "match_1": false,
+        "tie_qmax": 4,
+        "tie_dmin": 4
+      },
+      {
+        "name": "all_equal_q",
+        "feas": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "alpha0": 0,
+        "min_latency": 0,
+        "match_0": true,
+        "alpha0.5": 0,
+        "weighted05_sr": 0,
+        "match_05": true,
+        "alpha1": 0,
+        "max_quality_sr_random_tie": 3,
+        "match_1": false,
+        "tie_qmax": 5,
+        "tie_dmin": 1
+      },
+      {
+        "name": "all_equal_d",
+        "feas": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "alpha0": 0,
+        "min_latency": 0,
+        "match_0": true,
+        "alpha0.5": 2,
+        "weighted05_sr": 2,
+        "match_05": true,
+        "alpha1": 2,
+        "max_quality_sr_random_tie": 2,
+        "match_1": true,
+        "tie_qmax": 1,
+        "tie_dmin": 6
+      },
+      {
+        "name": "tie_qmax_d_different",
+        "feas": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "alpha0": 1,
+        "min_latency": 1,
+        "match_0": true,
+        "alpha0.5": 1,
+        "weighted05_sr": 1,
+        "match_05": true,
+        "alpha1": 1,
+        "max_quality_sr_random_tie": 5,
+        "match_1": false,
+        "tie_qmax": 3,
+        "tie_dmin": 1
+      },
+      {
+        "name": "tie_dmin_q_different",
+        "feas": [
+          2,
+          4,
+          6,
+          7,
+          8
+        ],
+        "alpha0": 2,
+        "min_latency": 2,
+        "match_0": true,
+        "alpha0.5": 2,
+        "weighted05_sr": 2,
+        "match_05": true,
+        "alpha1": 2,
+        "max_quality_sr_random_tie": 7,
+        "match_1": false,
+        "tie_qmax": 2,
+        "tie_dmin": 3
+      }
+    ],
+    "conclusion": {
+      "alpha0_equivalent_to_MinLatency": true,
+      "alpha05_equivalent_to_Weighted05SR": true,
+      "alpha1_equivalent_to_MaxQualitySR": false,
+      "alpha1_tie_rule_difference": "Weighted alpha=1 uses deterministic first feasible tie; Max-Quality-SR uses pure random tie sha256(seed|task_id|decision_step); when max Q_SR is tied among feasible MECs the chosen action can differ. Thus alpha=1 Val-Seen is evaluated NEW and not blindly reused from Max-Quality-SR; alpha=0 and 0.5 are exact equivalents and Val-Seen historical results are reused after protocol audit.",
+      "reuse_decision": {
+        "alpha_0.0_val_seen": "REUSED_HISTORICAL_K10A_MIN_LATENCY",
+        "alpha_0.5_val_seen": "REUSED_HISTORICAL_K10A_WEIGHTED05_SR",
+        "alpha_1.0_val_seen": "NEW_REQUIRED_DUE_TO_TIE_RULE_NON_EQUIVALENCE",
+        "other_alphas": "NEW_REQUIRED_NO_HISTORICAL_EQUIVALENT"
+      }
+    }
+  },
+  "historical_reuse_audit": {
+    "0.0": {
+      "audit_pass": true,
+      "n_rows": 2498,
+      "source_journal": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/val_seen/min_latency/journal.jsonl",
+      "source_journal_sha256": "859ed5f2a8bbe1eab9f9ceb0ab092a8f1513d51e3d8d6075c8b8a6834ba48fe9",
+      "metrics": {
+        "n": 2498,
+        "n_success": 1205,
+        "n_failure": 1293,
+        "n_zero_service": 0,
+        "sr": 0.48238590872698156,
+        "avg_reward": 0.7450308631622701,
+        "success_avg_single_step_latency_ms": 91.03144414844016,
+        "success_avg_cumulative_latency_ms": 4265.801808364822,
+        "success_avg_cumulative_latency_s": 4.265801808364822,
+        "sum_D_ms_success_only": 5140291.179079611,
+        "sum_T_success_only": 55653.0,
+        "lcsr_100": 0.37149719775820655,
+        "lcsr_120": 0.4371497197758207,
+        "lcsr_150": 0.47157726180944753,
+        "lcsr_200": 0.48238590872698156,
+        "lcsr_primary_tau_ms": 120,
+        "lcsr_primary": 0.4371497197758207
+      }
+    },
+    "0.5": {
+      "audit_pass": true,
+      "n_rows": 2498,
+      "source_journal": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/val_seen/weighted05_sr/journal.jsonl",
+      "source_journal_sha256": "d3844800074b94b65e6c64b5bf84d9da2de2bec29cfee42c8f22f6c85a346764",
+      "metrics": {
+        "n": 2498,
+        "n_success": 1393,
+        "n_failure": 1105,
+        "n_zero_service": 0,
+        "sr": 0.5576461168935148,
+        "avg_reward": 0.7111375113522933,
+        "success_avg_single_step_latency_ms": 107.89819250858763,
+        "success_avg_cumulative_latency_ms": 5454.858869595916,
+        "success_avg_cumulative_latency_s": 5.454858869595916,
+        "sum_D_ms_success_only": 7598618.405347111,
+        "sum_T_success_only": 69764.0,
+        "lcsr_100": 0.22698158526821458,
+        "lcsr_120": 0.4155324259407526,
+        "lcsr_150": 0.5300240192153723,
+        "lcsr_200": 0.5576461168935148,
+        "lcsr_primary_tau_ms": 120,
+        "lcsr_primary": 0.4155324259407526
+      }
+    }
+  }
+}
