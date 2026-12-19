@@ -1,6 +1,6 @@
 {
   "schema": "k10a_selected_checkpoints_v1",
-  "updated_at": "2026-12-19 18:30:14",
+  "updated_at": "2026-12-19 18:34:17",
   "config_name": "K10-A",
   "criterion": "Dev-300 mean K10-A reward over all 300 tasks (success + failure); higher is better; exact tie -> lower episode; no other metric used",
   "candidate_episodes": [
@@ -360,6 +360,238 @@
           "success_avg_cumulative_latency_ms": 5327.032212855497,
           "n_success": 161,
           "n_failure": 139
+        }
+      ]
+    },
+    "ppo": {
+      "config_name": "K10-A",
+      "algorithm": "ppo",
+      "algorithm_display": "PPO",
+      "episode": 5000,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_ppo/stage_5000.pt",
+      "checkpoint_sha256": "81d40075ec7e71bf5bd02ca1ce5abc822cd7337096b384d129c65e46bc8e2ae0",
+      "selection_criterion": "argmax Dev-300 mean K10-A raw reward (all 300 tasks, full precision); exact tie -> lower episode",
+      "selection_reason": "highest_dev300_k10a_avg_reward",
+      "selected_at": "2026-12-19 18:31:13",
+      "dev300_metrics": {
+        "n": 300,
+        "n_success": 160,
+        "n_failure": 140,
+        "sr": 0.5333333333333333,
+        "dev300_avg_reward": 0.6619753128676241,
+        "success_avg_single_step_latency_ms": 125.91128771926466,
+        "success_avg_cumulative_latency_ms": 5520.917800891043,
+        "success_avg_cumulative_latency_s": 5.520917800891043,
+        "n_zero_service": 0,
+        "max_reward_identity_error": 6.106226635438361e-16,
+        "max_history_error": 0.0
+      },
+      "candidate_metrics": [
+        {
+          "episode": 1000,
+          "checkpoint_sha256": "8d2858152b8fb899828c51a1e24565fa0e8701214f58034c2799d4314f41c923",
+          "dev300_avg_reward": 0.6205029855984292,
+          "sr": 0.4666666666666667,
+          "success_avg_single_step_latency_ms": 140.21685139736852,
+          "success_avg_cumulative_latency_ms": 5650.58997227814,
+          "n_success": 140,
+          "n_failure": 160
+        },
+        {
+          "episode": 1500,
+          "checkpoint_sha256": "962b29136de61e0fd6b00023d5c486d791285d1d9b27cc9c5b39a92ccf3e882e",
+          "dev300_avg_reward": 0.6046049648400824,
+          "sr": 0.43666666666666665,
+          "success_avg_single_step_latency_ms": 149.12552382393088,
+          "success_avg_cumulative_latency_ms": 5960.251854018073,
+          "n_success": 131,
+          "n_failure": 169
+        },
+        {
+          "episode": 2000,
+          "checkpoint_sha256": "16bbbdf35e895b4771c5d20490d4ce4857494bb4f15825b9c564e76a231730c3",
+          "dev300_avg_reward": 0.6414983100437575,
+          "sr": 0.5066666666666667,
+          "success_avg_single_step_latency_ms": 131.5172206263512,
+          "success_avg_cumulative_latency_ms": 5623.122756178672,
+          "n_success": 152,
+          "n_failure": 148
+        },
+        {
+          "episode": 2500,
+          "checkpoint_sha256": "b91ee0b63142b7cb928024ad8cd3f842d8fb447adf1760ad4951cc452b6cacc5",
+          "dev300_avg_reward": 0.6457317497186359,
+          "sr": 0.49,
+          "success_avg_single_step_latency_ms": 129.11292804152245,
+          "success_avg_cumulative_latency_ms": 5544.734321950483,
+          "n_success": 147,
+          "n_failure": 153
+        },
+        {
+          "episode": 3000,
+          "checkpoint_sha256": "8ec6eba52e469ef074771f922312bd5d082509297baf17f8972a27a20485b5dd",
+          "dev300_avg_reward": 0.6513145012654061,
+          "sr": 0.52,
+          "success_avg_single_step_latency_ms": 131.22061952659487,
+          "success_avg_cumulative_latency_ms": 6065.970478226444,
+          "n_success": 156,
+          "n_failure": 144
+        },
+        {
+          "episode": 3500,
+          "checkpoint_sha256": "512209d4039da64d2fd9d3b2a084f3f35f54d112fd324c189d7855837baf8eb2",
+          "dev300_avg_reward": 0.6607039869890999,
+          "sr": 0.5533333333333333,
+          "success_avg_single_step_latency_ms": 129.37282900780986,
+          "success_avg_cumulative_latency_ms": 5738.724896593722,
+          "n_success": 166,
+          "n_failure": 134
+        },
+        {
+          "episode": 4000,
+          "checkpoint_sha256": "35784c1b7e74afe16a0a5aba6109d3ec81ec90fb50a74d109c37030452c7dd2a",
+          "dev300_avg_reward": 0.6554536825687023,
+          "sr": 0.5133333333333333,
+          "success_avg_single_step_latency_ms": 125.70664818933349,
+          "success_avg_cumulative_latency_ms": 5798.894781288507,
+          "n_success": 154,
+          "n_failure": 146
+        },
+        {
+          "episode": 4500,
+          "checkpoint_sha256": "84f10ce920313a615aead18098c4ec48b137fd7bf2bc94d6ba0184fdea490cae",
+          "dev300_avg_reward": 0.6567927398070498,
+          "sr": 0.5233333333333333,
+          "success_avg_single_step_latency_ms": 125.96926212660316,
+          "success_avg_cumulative_latency_ms": 5535.219563546561,
+          "n_success": 157,
+          "n_failure": 143
+        },
+        {
+          "episode": 5000,
+          "checkpoint_sha256": "81d40075ec7e71bf5bd02ca1ce5abc822cd7337096b384d129c65e46bc8e2ae0",
+          "dev300_avg_reward": 0.6619753128676241,
+          "sr": 0.5333333333333333,
+          "success_avg_single_step_latency_ms": 125.91128771926466,
+          "success_avg_cumulative_latency_ms": 5520.917800891043,
+          "n_success": 160,
+          "n_failure": 140
+        }
+      ]
+    },
+    "td3": {
+      "config_name": "K10-A",
+      "algorithm": "td3",
+      "algorithm_display": "TD3",
+      "episode": 3000,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_td3/stage_3000.pt",
+      "checkpoint_sha256": "b03f0f87e2bb645ea8d747f9da517f5ef24ffb664e07ce69e43504ea84eba0c7",
+      "selection_criterion": "argmax Dev-300 mean K10-A raw reward (all 300 tasks, full precision); exact tie -> lower episode",
+      "selection_reason": "highest_dev300_k10a_avg_reward",
+      "selected_at": "2026-12-19 18:34:17",
+      "dev300_metrics": {
+        "n": 300,
+        "n_success": 112,
+        "n_failure": 188,
+        "sr": 0.37333333333333335,
+        "dev300_avg_reward": 0.6858372594406116,
+        "success_avg_single_step_latency_ms": 107.7924147661878,
+        "success_avg_cumulative_latency_ms": 3411.7766551223895,
+        "success_avg_cumulative_latency_s": 3.4117766551223894,
+        "n_zero_service": 0,
+        "max_reward_identity_error": 3.3306690738754696e-16,
+        "max_history_error": 0.0
+      },
+      "candidate_metrics": [
+        {
+          "episode": 1000,
+          "checkpoint_sha256": "49609f75322081a7764e09070526e2a03f627b2e4363753fc7da425f9773d2e6",
+          "dev300_avg_reward": 0.6235508157503226,
+          "sr": 0.39666666666666667,
+          "success_avg_single_step_latency_ms": 138.11988309690292,
+          "success_avg_cumulative_latency_ms": 4679.147763069967,
+          "n_success": 119,
+          "n_failure": 181
+        },
+        {
+          "episode": 1500,
+          "checkpoint_sha256": "ea2868f48c768546ba3ec2e96df53c7cd9d6931f2e32504bc5c9d53d54f7b5cd",
+          "dev300_avg_reward": 0.6397982046108776,
+          "sr": 0.41,
+          "success_avg_single_step_latency_ms": 130.55164157828696,
+          "success_avg_cumulative_latency_ms": 4505.559108980886,
+          "n_success": 123,
+          "n_failure": 177
+        },
+        {
+          "episode": 2000,
+          "checkpoint_sha256": "ee9e52c392def6679f5750d59936362c62eb432c86087ed787e15fd82644cceb",
+          "dev300_avg_reward": 0.6805229581946186,
+          "sr": 0.41,
+          "success_avg_single_step_latency_ms": 111.24070517389947,
+          "success_avg_cumulative_latency_ms": 3719.568553614877,
+          "n_success": 123,
+          "n_failure": 177
+        },
+        {
+          "episode": 2500,
+          "checkpoint_sha256": "1948de2c40bb0d7fe14d79c7e62208338491aa16c04be536851fa06789fe641e",
+          "dev300_avg_reward": 0.6793224807648396,
+          "sr": 0.38,
+          "success_avg_single_step_latency_ms": 115.46750343809965,
+          "success_avg_cumulative_latency_ms": 3509.532593831607,
+          "n_success": 114,
+          "n_failure": 186
+        },
+        {
+          "episode": 3000,
+          "checkpoint_sha256": "b03f0f87e2bb645ea8d747f9da517f5ef24ffb664e07ce69e43504ea84eba0c7",
+          "dev300_avg_reward": 0.6858372594406116,
+          "sr": 0.37333333333333335,
+          "success_avg_single_step_latency_ms": 107.7924147661878,
+          "success_avg_cumulative_latency_ms": 3411.7766551223895,
+          "n_success": 112,
+          "n_failure": 188
+        },
+        {
+          "episode": 3500,
+          "checkpoint_sha256": "da53b8b678c886a0d41f5ec3a6ae3b9e6a0c79abcbc1f58179b9e5cdc9acfc6f",
+          "dev300_avg_reward": 0.6809525311852656,
+          "sr": 0.3466666666666667,
+          "success_avg_single_step_latency_ms": 108.41782335734658,
+          "success_avg_cumulative_latency_ms": 3046.5491580295934,
+          "n_success": 104,
+          "n_failure": 196
+        },
+        {
+          "episode": 4000,
+          "checkpoint_sha256": "7b69cdb70d875d07e0f136449cedbfcec892357fcb6908da0d08cbab28764bb0",
+          "dev300_avg_reward": 0.6788923264840326,
+          "sr": 0.3433333333333333,
+          "success_avg_single_step_latency_ms": 110.16977716922932,
+          "success_avg_cumulative_latency_ms": 3075.5553391461335,
+          "n_success": 103,
+          "n_failure": 197
+        },
+        {
+          "episode": 4500,
+          "checkpoint_sha256": "75b84c8ecdac28bd086bcd35e5d807469379d6fdaa2a096f7add110776d14b13",
+          "dev300_avg_reward": 0.6781077993780728,
+          "sr": 0.35333333333333333,
+          "success_avg_single_step_latency_ms": 108.66563884397131,
+          "success_avg_cumulative_latency_ms": 3237.2789370534174,
+          "n_success": 106,
+          "n_failure": 194
+        },
+        {
+          "episode": 5000,
+          "checkpoint_sha256": "6cdee5a2edf4a08ae26da7049547aa6d3d44b57b582359d0054ce8f716b4074d",
+          "dev300_avg_reward": 0.6854065249641685,
+          "sr": 0.38333333333333336,
+          "success_avg_single_step_latency_ms": 112.04788875126292,
+          "success_avg_cumulative_latency_ms": 3425.7607580761974,
+          "n_success": 115,
+          "n_failure": 185
         }
       ]
     }
