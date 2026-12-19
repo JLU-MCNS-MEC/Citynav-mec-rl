@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-19 16:27:08",
+  "dev300": {
+    "source": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k6_reward_weight_ablation/diagnostics/configs/dev300_manifest.json",
+    "sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+    "n_tasks": 300,
+    "unique_ids": 300,
+    "task_ids_sha256": "177618dc50923d2fce93b6e693d8fdc6eb2addff706d22c040194d6f82b9983a",
+    "source_dataset": "fixed Dev-300 built by make_dev300.py from citynav_train_seen.json excluding DRL train1000, Val-Seen, K4-A diag and K4-B tasks; stratified by map x start-target distance quartile (seed 20261214)",
+    "all_fields_present": true
+  },
+  "val_seen": {
+    "source": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/06_closed_loop_success_rate/results/seed42/manifest.json",
+    "sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+    "n_tasks": 2498,
+    "unique_ids": 2498,
+    "task_ids_sha256": "6dad0740bad5f6b796d91d894bd6e7cc70e468b5f7d389df323389410967acfa",
+    "source_filter": "split == val_seen from seed42 manifest"
+  },
+  "train1000": {
+    "source": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+    "n_tasks": 1000,
+    "unique_indices": 1000,
+    "sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af"
+  },
+  "overlap": {
+    "dev300_unique": true,
+    "val_seen_unique": true,
+    "dev300_val_seen_overlap": 0,
+    "dev300_train1000_overlap": 0,
+    "dev300_vs_val_manifest_all_splits_overlap": 14,
+    "val_seen_train1000_overlap": 113,
+    "dev300_k4a_dev_tasks_overlap": 0,
+    "dev300_k4b_train_tasks_overlap": 0
+  },
+  "audit_pass": true,
+  "historical_overlap_notes": {
+    "val_seen_vs_train1000_id_overlap": 113,
+    "dev300_vs_val_unseen_id_overlap": 14,
+    "source": "historical K7D_SR_TASK_OVERLAP_AUDIT.csv; pre-existing split property, not changed in this task"
+  }
+}

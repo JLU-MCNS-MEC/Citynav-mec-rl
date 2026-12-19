@@ -1,0 +1,202 @@
+{
+  "generated_at": "2026-12-19 16:38:30",
+  "purpose": "independent short smoke tests; outputs isolated under logs/smoke* and never used as formal history state",
+  "formal_data_contaminated": false,
+  "tests": {
+    "logs/smoke/ppo_ep1000/journal.jsonl": {
+      "n": 1,
+      "all_audit_pass": true,
+      "first_row": {
+        "split": "dev300",
+        "strategy_name": "PPO",
+        "checkpoint_episode": 1000,
+        "task_id": "train:2503",
+        "success": false,
+        "valid_mec_service_count": 120,
+        "navigation_steps": 120,
+        "cumulative_e2e_ms": 23181.640841558135,
+        "actual_episode_reward": 0.46534423422078525,
+        "formula_episode_reward": 0.46534423422078497,
+        "reward_identity_error": 2.7755575615628914e-16,
+        "history_sr_before": 0.5,
+        "history_sr_after": 0.47619047619047616
+      }
+    },
+    "logs/smoke2/ddpg_1000/journal.jsonl": {
+      "n": 1,
+      "all_audit_pass": true,
+      "first_row": {
+        "split": "dev300",
+        "strategy_name": "DDPG",
+        "checkpoint_episode": 1000,
+        "task_id": "train:2503",
+        "success": true,
+        "valid_mec_service_count": 19,
+        "navigation_steps": 19,
+        "cumulative_e2e_ms": 1746.4430007868418,
+        "actual_episode_reward": 0.7931843814857688,
+        "formula_episode_reward": 0.7931843814857686,
+        "reward_identity_error": 1.1102230246251565e-16,
+        "history_sr_before": 0.5,
+        "history_sr_after": 0.5238095238095238
+      }
+    },
+    "logs/smoke2/ppo_1000/journal.jsonl": {
+      "n": 1,
+      "all_audit_pass": true,
+      "first_row": {
+        "split": "dev300",
+        "strategy_name": "PPO",
+        "checkpoint_episode": 1000,
+        "task_id": "train:2503",
+        "success": false,
+        "valid_mec_service_count": 120,
+        "navigation_steps": 120,
+        "cumulative_e2e_ms": 23181.640841558135,
+        "actual_episode_reward": 0.46534423422078525,
+        "formula_episode_reward": 0.46534423422078497,
+        "reward_identity_error": 2.7755575615628914e-16,
+        "history_sr_before": 0.5,
+        "history_sr_after": 0.47619047619047616
+      }
+    },
+    "logs/smoke2/td3_1000/journal.jsonl": {
+      "n": 1,
+      "all_audit_pass": true,
+      "first_row": {
+        "split": "dev300",
+        "strategy_name": "TD3",
+        "checkpoint_episode": 1000,
+        "task_id": "train:2503",
+        "success": true,
+        "valid_mec_service_count": 19,
+        "navigation_steps": 19,
+        "cumulative_e2e_ms": 1596.269402857858,
+        "actual_episode_reward": 0.8109680970299905,
+        "formula_episode_reward": 0.8109680970299905,
+        "reward_identity_error": 0.0,
+        "history_sr_before": 0.5,
+        "history_sr_after": 0.5238095238095238
+      }
+    },
+    "logs/smoke3/dqn/journal.jsonl": {
+      "n": 4,
+      "all_audit_pass": true,
+      "first_row": {
+        "split": "dev300",
+        "strategy_name": "DQN",
+        "checkpoint_episode": 1000,
+        "task_id": "train:2503",
+        "success": true,
+        "valid_mec_service_count": 20,
+        "navigation_steps": 20,
+        "cumulative_e2e_ms": 4443.909503925536,
+        "actual_episode_reward": 0.5000601808083772,
+        "formula_episode_reward": 0.5000601808083771,
+        "reward_identity_error": 1.1102230246251565e-16,
+        "history_sr_before": 0.5,
+        "history_sr_after": 0.5238095238095238
+      }
+    },
+    "logs/smoke4/sac/journal.jsonl": {
+      "n": 5,
+      "all_audit_pass": true,
+      "first_row": {
+        "split": "dev300",
+        "strategy_name": "SAC",
+        "checkpoint_episode": 1000,
+        "task_id": "train:2503",
+        "success": true,
+        "valid_mec_service_count": 19,
+        "navigation_steps": 19,
+        "cumulative_e2e_ms": 1661.9045186223527,
+        "actual_episode_reward": 0.8031955175315635,
+        "formula_episode_reward": 0.8031955175315635,
+        "reward_identity_error": 0.0,
+        "history_sr_before": 0.5,
+        "history_sr_after": 0.5238095238095238
+      }
+    },
+    "logs/smoke_fixed/max_quality_sr/journal.jsonl": {
+      "n": 1,
+      "all_audit_pass": true,
+      "first_row": {
+        "split": "val_seen",
+        "strategy_name": "Max-Quality-SR",
+        "checkpoint_episode": null,
+        "task_id": "val_seen:01942",
+        "success": true,
+        "valid_mec_service_count": 15,
+        "navigation_steps": 15,
+        "cumulative_e2e_ms": 3398.288249072786,
+        "actual_episode_reward": 0.49025676263908213,
+        "formula_episode_reward": 0.49025676263908213,
+        "reward_identity_error": 0.0,
+        "history_sr_before": 0.5,
+        "history_sr_after": 0.5238095238095238
+      }
+    },
+    "logs/smoke_fixed/min_latency/journal.jsonl": {
+      "n": 1,
+      "all_audit_pass": true,
+      "first_row": {
+        "split": "val_seen",
+        "strategy_name": "Min-Latency",
+        "checkpoint_episode": null,
+        "task_id": "val_seen:01942",
+        "success": false,
+        "valid_mec_service_count": 12,
+        "navigation_steps": 12,
+        "cumulative_e2e_ms": 1118.8511661214397,
+        "actual_episode_reward": 0.6902154063522301,
+        "formula_episode_reward": 0.69021540635223,
+        "reward_identity_error": 1.1102230246251565e-16,
+        "history_sr_before": 0.5,
+        "history_sr_after": 0.47619047619047616
+      }
+    },
+    "logs/smoke_fixed/weighted05_sr/journal.jsonl": {
+      "n": 1,
+      "all_audit_pass": true,
+      "first_row": {
+        "split": "val_seen",
+        "strategy_name": "Weighted05-SR",
+        "checkpoint_episode": null,
+        "task_id": "val_seen:01942",
+        "success": false,
+        "valid_mec_service_count": 12,
+        "navigation_steps": 12,
+        "cumulative_e2e_ms": 1118.8511661214397,
+        "actual_episode_reward": 0.6902154063522301,
+        "formula_episode_reward": 0.69021540635223,
+        "reward_identity_error": 1.1102230246251565e-16,
+        "history_sr_before": 0.5,
+        "history_sr_after": 0.47619047619047616
+      }
+    }
+  },
+  "fixed_policy_first_task_equivalence": {
+    "min_latency": {
+      "historical_success": false,
+      "historical_d_sum_ms": 1118.8511661214397,
+      "historical_steps": 12,
+      "new_match": true
+    },
+    "max_quality_sr": {
+      "historical_success": true,
+      "historical_d_sum_ms": 3398.288249072786,
+      "historical_steps": 15,
+      "new_match": true
+    },
+    "weighted05_sr": {
+      "historical_success": false,
+      "historical_d_sum_ms": 1118.8511661214397,
+      "historical_steps": 12,
+      "new_match": true
+    }
+  },
+  "gpu_memory_measurement": {
+    "single_worker_peak_mib_observed": 13532,
+    "schedule_rule": "one worker per GPU when free < ~29GB; memory-aware dynamic check NEED_MIB=15500, RESERVE_MIB=14000, NEVER launch 2 workers on same GPU unless free allows"
+  }
+}

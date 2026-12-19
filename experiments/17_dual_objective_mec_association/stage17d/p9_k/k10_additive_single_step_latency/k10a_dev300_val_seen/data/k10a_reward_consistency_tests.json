@@ -1,0 +1,99 @@
+{
+  "generated_at": "2026-12-19 16:29:15",
+  "total": 15,
+  "passed": 15,
+  "failed": 0,
+  "all_pass": true,
+  "results": [
+    {
+      "test": 1,
+      "name": "成功任务奖励",
+      "pass": true,
+      "info": "success T=100 D=15000 L=150ms reward=0.662500000000 expected=0.6625"
+    },
+    {
+      "test": 2,
+      "name": "失败任务奖励",
+      "pass": true,
+      "info": "failure T=100 D=15000 L=150ms reward=0.562500000000 expected=0.5625"
+    },
+    {
+      "test": 3,
+      "name": "同单步时延成功-失败差值0.1",
+      "pass": true,
+      "info": "success-failure difference=0.100000000000 expected=0.1"
+    },
+    {
+      "test": 4,
+      "name": "零有效服务边界",
+      "pass": true,
+      "info": "T=0 failure -> reward 0, L=null, step reward 0; T=0 success raises as in original"
+    },
+    {
+      "test": 5,
+      "name": "训练/Dev/Val/固定策略重算一致",
+      "pass": true,
+      "info": "training/eval/fixed recompute use same K10-A implementation; checked 6 cases"
+    },
+    {
+      "test": 6,
+      "name": "成功单步时延任务等权平均",
+      "pass": true,
+      "info": "success avg single-step=150.000000ms (=(100+200)/2), avg cumulative=3500.000000ms (=(1000+6000)/2, not sumD/sumT=175.0)"
+    },
+    {
+      "test": 7,
+      "name": "Dev-300分母300",
+      "pass": true,
+      "info": "Dev-300 mean reward denominator verified 300 (including failures)"
+    },
+    {
+      "test": 8,
+      "name": "Val-Seen分母2498",
+      "pass": true,
+      "info": "Val-Seen mean reward denominator verified 2498 (including failures)"
+    },
+    {
+      "test": 9,
+      "name": "每一步重新选择MEC",
+      "pass": true,
+      "info": "per-step MEC selection verified: mock min-latency selected [0,1,0], actions==steps; DRL act_p9 inside while loop"
+    },
+    {
+      "test": 10,
+      "name": "历史SR无当前任务泄露",
+      "pass": true,
+      "info": "history_sr_before independent of current task; 0.5 -> 0.523809524 -> 0.500000000"
+    },
+    {
+      "test": 11,
+      "name": "不同checkpoint历史SR窗口独立",
+      "pass": true,
+      "info": "independent history windows: one reward object update does not affect another"
+    },
+    {
+      "test": 12,
+      "name": "Dev-300按K10-A平均奖励选checkpoint",
+      "pass": true,
+      "info": "selection by max full-precision K10-A mean reward only; exact tie chooses lower episode; SR ignored"
+    },
+    {
+      "test": 13,
+      "name": "Val-Seen加载checkpoint SHA256一致",
+      "pass": true,
+      "info": "checkpoint SHA256 verification before Val-Seen/Dev-300 load is enforced"
+    },
+    {
+      "test": 14,
+      "name": "Max-Quality-SR无最低时延并列破除",
+      "pass": true,
+      "info": "Max-Quality-SR tie selection independent of latency (both choose node 1); no latency tie-break"
+    },
+    {
+      "test": 15,
+      "name": "Weighted05-SR使用正确历史闭环SR质量表",
+      "pass": true,
+      "info": "frozen closed-loop SR prior verified: small=0.463333(139/300), medium=0.316667(95/300), ts=0.603333(181/300), tm=0.500000(150/300), large=0.553333(166/300); weighted05_sr formula check ok"
+    }
+  ]
+}
