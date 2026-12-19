@@ -1,0 +1,16 @@
+# K10-A Dev-300 checkpoint 筛选结果
+
+更新时间：2026-12-19 18:27:06。评测协议：固定 Dev-300 共 300 条唯一任务，任务顺序固定，全部成功与失败任务均计入 K10-A 原始平均奖励。唯一筛选标准：每种算法分别选择 Dev-300 全部 300 条任务 K10-A 平均奖励 `J_dev(theta)=sum_i G_i/300` 最高的候选 checkpoint；完整精度比较；若平均奖励完全相等，按候选 Episode 升序取第一个最大值，不引入其他指标。未使用 SR、时延、K9-A/K9-C 奖励或 Val-Seen 结果筛选。
+
+DQN：9 个候选 checkpoint 已完成 9/9，选中 Episode 4000，checkpoint `/data/citynav_mec/runs/p9_k/k10/K10-A/D_dqn/stage_4000.pt`，SHA256 `87a4c8379b186a419101b54ca93a87b612eb27ee7dd38a4bf8934dc56c2f1ad9`；Dev-300 平均奖励 0.700594662，SR 56.67%，成功任务平均单步服务时延 109.77 ms，成功任务平均累积服务时延 4845.719 ms（4.846 s），成功 170 条、失败 130 条。
+候选比较（仅记录，不参与排名）：Episode 1000 平均奖励 0.574373187；Episode 1500 平均奖励 0.599467976；Episode 2000 平均奖励 0.620289738；Episode 2500 平均奖励 0.627316714；Episode 3000 平均奖励 0.657177330；Episode 3500 平均奖励 0.668329376；Episode 4000 平均奖励 0.700594662；Episode 4500 平均奖励 0.698310352；Episode 5000 平均奖励 0.666239834。
+
+DDPG：Dev-300 已完成 8/9 个候选 checkpoint，最佳 checkpoint 尚未锁定。
+
+TD3：Dev-300 已完成 8/9 个候选 checkpoint，最佳 checkpoint 尚未锁定。
+
+SAC：Dev-300 已完成 8/9 个候选 checkpoint，最佳 checkpoint 尚未锁定。
+
+PPO：Dev-300 已完成 8/9 个候选 checkpoint，最佳 checkpoint 尚未锁定。
+
+筛选严格以 Dev-300 K10-A 平均奖励最大值为唯一标准；Episode 5000 与其他候选完全相同地参与排名，不额外执行 Episode 5000 的 Val-Seen 对照实验；每种算法只使用由 Dev-300 选出的单个最佳 checkpoint 进行 Val-Seen 正式闭环评测。
