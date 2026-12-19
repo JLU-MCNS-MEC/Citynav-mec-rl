@@ -1,6 +1,6 @@
 # K10-A Val-Seen Episode 5000 补充闭环对照测试报告（用户追加授权）
 
-生成时间：2026-12-19 21:49:15。说明：本报告为对 Dev-300 选中 checkpoint 不是 Episode 5000 的算法补充进行的 Episode 5000 checkpoint Val-Seen 完整连续非分片闭环对照测试，每种算法 2498 条任务。正式 Dev-300 checkpoint 筛选与正式 Val-Seen 八策略结果完全不变；补充结果独立存放于 val_seen_ep5000/，不用于 checkpoint 选择、不覆盖正式结果。
+生成时间：2026-12-19 21:50:42。说明：本报告为对 Dev-300 选中 checkpoint 不是 Episode 5000 的算法补充进行的 Episode 5000 checkpoint Val-Seen 完整连续非分片闭环对照测试，每种算法 2498 条任务。正式 Dev-300 checkpoint 筛选与正式 Val-Seen 八策略结果完全不变；补充结果独立存放于 val_seen_ep5000/，不用于 checkpoint 选择、不覆盖正式结果。
 
 DQN：Dev-300 选中 Episode 4000；正式 Val-Seen（选中 checkpoint）平均奖励 0.681759，SR 50.96%，成功任务平均单步服务时延 118.23 ms，成功任务平均累积服务时延 5.531 s，成功 1273 条、失败 1225 条。补充 Episode 5000 checkpoint Val-Seen：完成 2498 条任务，成功 1185 条、失败 1313 条，平均奖励 0.660581，SR 47.44%，成功任务平均单步服务时延 124.74 ms，成功任务平均累积服务时延 5.930 s，checkpoint SHA256 30bf8ca3a5e8cb675833cd3d494d793d5a856c1e3dcb3a91944e7e9a4e3c812c，审计 PASS。补充 Episode 5000 相对选中 checkpoint：Δ平均奖励 -0.021178，ΔSR -3.52 个百分点，Δ成功单步时延 +6.51 ms，Δ成功累积时延 +0.399 s。
 
