@@ -243,6 +243,50 @@ def state_layout(variant):
     return r
 
 
+def load_pool_k11(version=POOL_VERSION, device="cuda", verify_sha=True):
+    """Load the exact same frozen expert pool as pool17.load_pool, but stage
+    checkpoints on CPU and call gc/empty_cache after each expert. This changes
+    only host/GPU staging (reduces transient GPU peak); model classes, weights,
+    SHAs, flops and quality are identical to pool17.load_pool."""
+    import gc
+    import torch
+    from pool17 import POOL_CONFIGS, PoolSpec
+    import pool17 as _p17
+    if version not in POOL_CONFIGS:
+        raise ValueError(f"unknown pool version {version!r}")
+    cfg = json.loads((_p17.ROOT / POOL_CONFIGS[version]).read_text())
+    from models import build_model
+    models, flops, quality, ckpts, shas = {}, {}, {}, {}, {}
+    for key, e in cfg["experts"].items():
+        ck = _p17.REPO / e["checkpoint"]
+        if not ck.exists():
+            raise FileNotFoundError(ck)
+        if verify_sha and e.get("sha256"):
+            got = sha256_file(ck)
+            if got != e["sha256"]:
+                raise RuntimeError(f"{key}: sha mismatch {got} != {e['sha256']}")
+            shas[key] = got
+        if e["loader"] == "stage11_small_mec4":
+            from model11_small import SmallMEC4
+            m = SmallMEC4(**{k: v for k, v in e.get("kwargs", {}).items()})
+        else:
+            m = build_model(key)
+        sd = torch.load(ck, map_location="cpu", weights_only=False)
+        m.load_state_dict(sd["model"])
+        del sd
+        m.to(device).eval()
+        for prm in m.parameters():
+            prm.requires_grad_(False)
+        models[key] = m
+        flops[key] = float(e["gflops"])
+        quality[key] = e.get("dev_macro_f1")
+        ckpts[key] = str(ck)
+        gc.collect()
+        if str(device).startswith("cuda"):
+            torch.cuda.empty_cache()
+    return PoolSpec(version, models, flops, quality, ckpts, shas)
+
+
 def load_tasks(split):
     if split == "dev300":
         raw = json.loads(DEV300_MANIFEST.read_text())
@@ -257,8 +301,7 @@ def load_tasks(split):
 
 
 def make_env(device):
-    from pool17 import load_pool
-    pool = load_pool(POOL_VERSION, device)
+    pool = load_pool_k11(POOL_VERSION, device)
     env_cfg = base.load_config(str(ENV_CONFIG_PATH))
     raw = json.loads(Path(NORM_FILE).read_text(encoding="utf-8"))["standardized"]
     norm = {k: (np.asarray(raw[k]["mean"], np.float32), np.asarray(raw[k]["std"], np.float32))

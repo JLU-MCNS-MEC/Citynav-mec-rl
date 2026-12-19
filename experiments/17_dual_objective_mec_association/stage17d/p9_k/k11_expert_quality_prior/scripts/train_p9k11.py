@@ -200,7 +200,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     qt = load_expert_quality_tables()
     q_sr = qt["q_sr"]; q_f1 = qt["q_f1"]
-    pool = load_pool(args.pool_version, args.device)
+    pool = load_pool_k11(args.pool_version, args.device)
     if str(args.device).startswith("cuda"):
         torch.cuda.empty_cache()
     # Verify pool quality matches Macro-F1 table and prior expert checkpoint SHAs match loaded pool.

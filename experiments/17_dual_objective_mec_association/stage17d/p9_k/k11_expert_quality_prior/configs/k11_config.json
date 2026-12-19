@@ -293,9 +293,15 @@
       "dev300": 300,
       "val_seen": 2498
     },
-    "official_recommendation_rule": "pre-fixed before Val-Seen: primary official weight = alpha maximizing full-precision Dev-300 mean K10-A reward; exact tie: higher Dev-300 SR, lower successful avg single-step latency ms, lower alpha. Also report all Dev-300 Pareto-nondominated weights (SR vs successful avg single-step latency, and reward vs latency) as secondary sensitivity recommendations. Val-Seen all 11 weights used for sensitivity/Pareto only, never for unbiased selection.",
+    "official_recommendation_rule": "All formal recommendations must be selected on Dev-300 only (never Val-Seen). Pre-fixed analysis: (D1) alpha maximizing Dev-300 mean K10-A reward; (D2) alpha maximizing Dev-300 SR; (D3) alpha maximizing Dev-300 LCSR@120ms; (D4) alpha minimizing successful avg single-step latency ms subject to Dev-300 SR>=0.50 (infeasible marked). Exact ties: higher reward, higher SR, lower successful avg single-step latency ms, higher LCSR@120ms, lower alpha. Primary official recommendation = D1 (max Dev-300 reward, consistent with K10-A/K11-C C1); all four Dev-300-selected findings reported. Val-Seen all 11 weights used for sensitivity/Pareto only, never for unbiased selection.",
     "reward_metric": "K10-A reward unchanged (G_i from k10_common.ref_k10a), plus SR, successful avg single-step latency, LCSR tau curve",
-    "reuse_rule": "reuse K7-D-SR/K10-A Val-Seen historical results only after verifying exact protocol equivalence including tie rule and identical per-task outcomes; otherwise rerun independently"
+    "reuse_rule": "reuse K7-D-SR/K10-A Val-Seen historical results only after verifying exact protocol equivalence including tie rule and identical per-task outcomes; otherwise rerun independently",
+    "val_seen_reuse_decision": {
+      "alpha_0.0": "REUSED_HISTORICAL_K10A_MIN_LATENCY_EXACT_EQUIVALENT",
+      "alpha_0.5": "REUSED_HISTORICAL_K10A_WEIGHTED05_SR_EXACT_EQUIVALENT",
+      "alpha_1.0": "NEW_REQUIRED_DETERMINISTIC_TIE_NOT_EQUIVALENT_TO_RANDOM_TIE_MAX_QUALITY_SR",
+      "others": "NEW_REQUIRED_NO_HISTORICAL_EQUIVALENT"
+    }
   },
   "metrics": {
     "avg_reward": "mean over all tasks/N (300 Dev-300 or 2498 Val-Seen), including failures and T=0 zero reward",

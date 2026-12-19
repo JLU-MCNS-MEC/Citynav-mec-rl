@@ -1,0 +1,30 @@
+{
+  "experiment": "K11-B",
+  "config_name": "K11-B",
+  "variant": "K11-B",
+  "algorithm": "dqn",
+  "episodes": 5000,
+  "final_episode": 5000,
+  "reward_family": "K10",
+  "alpha": 0.1,
+  "beta": 0.9,
+  "lambda_hist": 0.0,
+  "d_ref_ms": 400.0,
+  "gamma": 1.0,
+  "state_dim": 164,
+  "state_mechanism": "K11-B appends closed-loop SR at indices 159:164 after original 159-d K10-A state",
+  "max_reward_identity_diff": 7.771561172376096e-16,
+  "max_step_sum_identity_diff": 2.220446049250313e-16,
+  "zero_service_count": 0,
+  "seed": 42,
+  "n_updates": 85005,
+  "final_buffer_audit": {
+    "size": 50000,
+    "max_abs_reward_identity_diff": 0.0,
+    "nonterminal_terminal_bad": 0,
+    "bad_terminal_comp": 0,
+    "bad_zero_service_rows": 0,
+    "finite": true,
+    "pass": true
+  }
+}
