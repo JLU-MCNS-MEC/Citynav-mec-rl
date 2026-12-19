@@ -14,6 +14,10 @@ REL="experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_si
 REPO_URL="https://github.com/JLU-MCNS-MEC/Citynav-mec-rl"
 ALGOS=["dqn","ppo","ddpg"]; UPS={"dqn":"DQN","ppo":"PPO","ddpg":"DDPG"}; CONFIGS=["K10-A","K10-C","K10-D"]
 CD_RUNS=[("K10-C","dqn"),("K10-C","ppo"),("K10-C","ddpg"),("K10-D","dqn"),("K10-D","ppo"),("K10-D","ddpg")]
+EXT_RUNS=[("K10-C","td3"),("K10-C","sac")]; EXT_UPS={"td3":"TD3","sac":"SAC"}; RUNS_ALL=CD_RUNS+EXT_RUNS
+EXT_REQ_REPORTS=["K10_C_EXT_TD3_SAC_REPORT.md"]
+EXT_REQ_DATA=["K10_C_EXT_TD3_SAC_EPISODE_METRICS.csv","K10_C_EXT_TD3_SAC_M100_SOURCE_DATA.csv","K10_C_FIVE_ALGORITHMS_M100_SOURCE_DATA.csv","K10_C_EXT_TD3_SAC_SUMMARY.json"]
+EXT_REQ_PLOTS=["K10_C_FIVE_ALGORITHMS_M100"]
 REQ_REPORTS=["K10_CD_FINAL_REPORT.md","K10_CD_REWARD_SPEC.md","K10_CD_UNIT_TEST_REPORT.md","K10_CD_EFFECTIVE_CONFIG_MATRIX.md",
              "K10_CD_TRAINING_SUMMARY.md","K10_CD_REWARD_CORRECTNESS_AUDIT.md","K10_CD_REWARD_CONVERGENCE_ANALYSIS.md",
              "K10_CD_SUCCESS_FAILURE_ANALYSIS.md","K10_ACD_WEIGHT_ABLATION_REPORT.md","K10_ACD_MATCHED_TASK_ANALYSIS.md",
@@ -65,7 +69,7 @@ def tree(commit,path): return f"{REPO_URL}/tree/{commit}/{REL}/{path}"
 
 def prepare_run_artifacts():
     artifacts={}
-    for cfg,algo in CD_RUNS:
+    for cfg,algo in RUNS_ALL:
         src=RUNROOT/cfg/f"D_{algo}"; dst=K10/cfg/algo; dst.mkdir(parents=True,exist_ok=True)
         copied=[]
         for fn in ["effective_config.json","training_summary.json","final_buffer_audit.json","training_state.json","final_residual_update.json",
@@ -76,13 +80,14 @@ def prepare_run_artifacts():
         if hp.exists():
             with open(hp,"rb") as fi, gzip.open(gz,"wb",compresslevel=6) as fo: shutil.copyfileobj(fi,fo)
             copied.append("history.jsonl.gz")
-        artifacts[f"{cfg}-{UPS[algo]}"]={"dir":f"{cfg}/{algo}","files":copied,"history_rows":sum(1 for l in hp.open() if l.strip()) if hp.exists() else 0}
+        up=UPS.get(algo,EXT_UPS.get(algo,algo.upper()))
+        artifacts[f"{cfg}-{up}"]={"dir":f"{cfg}/{algo}","files":copied,"history_rows":sum(1 for l in hp.open() if l.strip()) if hp.exists() else 0}
     return artifacts
 
 def build_ckpt_manifest(summary, content_commit, report_commit, remote_verified, stage):
     runs={}
-    for cfg,algo in CD_RUNS:
-        out=RUNROOT/cfg/f"D_{algo}"; rid=f"{cfg}-{UPS[algo]}"
+    for cfg,algo in RUNS_ALL:
+        out=RUNROOT/cfg/f"D_{algo}"; up=UPS.get(algo,EXT_UPS.get(algo,algo.upper())); rid=f"{cfg}-{up}"
         files={}
         for fn in ["last.pt","prev.pt","stage_500.pt","stage_1000.pt","stage_1500.pt","stage_2000.pt","stage_2500.pt","stage_3000.pt","stage_3500.pt","stage_4000.pt","stage_4500.pt","stage_5000.pt",
                    "checkpoints/milestone_1000.pt","checkpoints/milestone_2000.pt","checkpoints/milestone_3000.pt","checkpoints/milestone_4000.pt","checkpoints/milestone_5000.pt",
@@ -90,14 +95,19 @@ def build_ckpt_manifest(summary, content_commit, report_commit, remote_verified,
                    "stage_stats_ep1000.json","stage_stats_ep2000.json","stage_stats_ep3000.json","stage_stats_ep4000.json","stage_stats_ep5000.json"]:
             p=out/fn
             if p.exists(): files[fn]={"path":str(p),"size_bytes":p.stat().st_size,"sha256":sha_file(p)}
-        ra=summary.get("run_audit",{}).get(f"{cfg}-{algo}",summary.get("run_audit",{}).get(f"{cfg}-{UPS[algo]}",{}))
-        runs[rid]={"config_name":cfg,"algorithm":UPS[algo],"seed":42,"episodes":5000,
+        amap=summary.get("extension_run_audit",{}) if algo in EXT_UPS else summary.get("run_audit",{})
+        ra=amap.get(f"{cfg}-{algo}",amap.get(f"{cfg}-{up}",{}))
+        runs[rid]={"config_name":cfg,"algorithm":up,"seed":42,"episodes":5000,
                    "out_dir":str(out),"repo_artifacts_dir":f"{cfg}/{algo}","repo_history_gz":f"{cfg}/{algo}/history.jsonl.gz",
                    "files":files,"ckpt_audit":ra.get("ckpt_audit"),"audit_pass":bool(ra.get("pass")),"done":(out/"DONE").exists()}
     man={"schema":"k10_cd_checkpoint_manifest_v1","generated_at":nowstr(),"experiment":"Stage17D-P9-K10-CD",
          "new_experiment_runs":6,"new_experiment_episodes":30000,"historical_k10_ab_runs":10,"historical_k10_ab_episodes":50000,
          "cumulative_k10_abcd_runs":16,"cumulative_k10_abcd_episodes":80000,
-         "runs":runs,"n_runs":6,"algorithms":["DQN","PPO","DDPG"],"configs":["K10-C","K10-D"],
+         "base_experiment_runs":6,"base_experiment_episodes":30000,
+         "extension_k10c_runs":2,"extension_k10c_episodes":10000,
+         "new_experiment_total_runs":8,"new_experiment_total_episodes":40000,
+         "cumulative_total_runs":18,"cumulative_total_episodes":90000,
+         "runs":runs,"n_runs":8,"base_runs":6,"extension_runs":2,"algorithms":["DQN","PPO","DDPG","TD3","SAC"],"configs":["K10-C","K10-D"],
          "all_runs_done":all(v["done"] for v in runs.values()),
          "content_commit":content_commit,"report_commit":report_commit,"remote_verified":remote_verified,
          "notes":["Large checkpoints/replay remain on /data server; SHA256 and paths recorded here; repo contains compact metadata, stats and gzipped raw histories.",
@@ -110,6 +120,7 @@ def write_reports(summary, stage, content_commit, remote_commit, remote_verified
     commit=content_commit if (stage=="final" and content_commit and content_commit!="PENDING") else "PENDING_CONTENT_COMMIT"
     rep_commit=remote_commit if (stage=="final" and remote_commit and remote_commit!="PENDING") else "PENDING_REPORT_COMMIT"
     per=summary["periods"]; stab=summary["stability"]; trade=summary["tradeoff"]; sep=summary["separation"]; k9d=summary["k9d"]; audits=summary["run_audit"]
+    ext_summary=summary.get("extension_summary",{}); ext_runs=ext_summary.get("runs",{}); ext_audits=summary.get("extension_run_audit",{})
     def P(exp,algo,pn,k): return per.get(exp,{}).get(algo,{}).get(pn,{}).get(k)
     def avg3(exp,pn,k):
         vals=[P(exp,a,pn,k) for a in ALGOS if P(exp,a,pn,k) is not None]
@@ -124,10 +135,14 @@ def write_reports(summary, stage, content_commit, remote_commit, remote_verified
         rid=f"{cfg}-{algo}"; ra=audits.get(rid,{}); d=RUNROOT/cfg/f"D_{algo}/DONE"
         rows.append([cfg,UPS[algo],42,ra.get("n"),"PASS" if ra.get("pass") else "FAIL",0.2 if cfg=="K10-C" else 0.3,0.8 if cfg=="K10-C" else 0.7,0.0,400.0,1.0,
                      f"{ra.get('max_abs_reward_identity_err_recomputed',0):.2e}", ra.get("zero_service_count"), datetime.fromtimestamp(d.stat().st_mtime).strftime("%Y-%m-%d %H:%M:%S") if d.exists() else "NA"])
-    ts=["# K10-C / K10-D 训练总结（6 个新 Run；共 30,000 Episode）","",f"生成时间：{nowstr()}。",
-        "- 本次新增：K10-C/K10-D × DQN/PPO/DDPG = **6 Run × 5000 = 30,000 Episode**（全部从 Episode 0 随机初始化，独立训练，seed=42）。",
-        "- 历史 K10-A/B：**10 Run × 5000 = 50,000 Episode**；累计 K10-A/B/C/D：**16 Run × 5000 = 80,000 Episode**。","",
-        "## 1. 六 Run 配置与真实审计","",
+    for cfg,algo in EXT_RUNS:
+        up=EXT_UPS[algo]; ra=ext_audits.get(f"{cfg}-{algo}",{}); d=RUNROOT/cfg/f"D_{algo}/DONE"
+        rows.append([cfg,up+"（扩展）",42,ra.get("n"),"PASS" if ra.get("pass") else "FAIL",0.2,0.8,0.0,400.0,1.0,
+                     f"{ra.get('max_abs_reward_identity_err_recomputed',0):.2e}", ra.get("zero_service_count"), datetime.fromtimestamp(d.stat().st_mtime).strftime("%Y-%m-%d %H:%M:%S") if d.exists() else "NA"])
+    ts=["# K10-C / K10-D 训练总结（基础6 Run 30,000 + K10-C扩展 TD3/SAC 2 Run 10,000 = 新增8 Run/40,000 Episode）","",f"生成时间：{nowstr()}。",
+        "- 本次新增：基础 K10-C/K10-D × DQN/PPO/DDPG = **6 Run × 5000 = 30,000 Episode**；用户追加 K10-C × TD3/SAC 扩展 = **2 Run × 5000 = 10,000 Episode**；新增合计 **8 Run/40,000 Episode**（全部从 Episode 0 随机初始化，独立训练，seed=42）。",
+        "- 历史 K10-A/B：**10 Run × 5000 = 50,000 Episode**；累计 K10-A/B/C/D：**18 Run × 5000 = 90,000 Episode**（基础累计16 Run/80,000 + 扩展2 Run/10,000）。","",
+        "## 1. 八 Run 配置与真实审计（基础6 + 扩展2）","",
         md_table(["配置","算法","Seed","已完成Episode","审计","alpha","beta","lambda_hist","D_ref","gamma","最大奖励恒等误差","零服务数","DONE时间"],rows),"",
         "## 2. 与 K10-A 一致的有效配置",
         "- 159维状态（含历史SR特征 reward.sr_base=H_raw）；10 MEC候选节点；500m覆盖；env500 d_max_ms=400ms、max_steps=200、UAV能量360000J；同一冻结预测器与五专家；同一训练任务集与轮次顺序（tasks/orders SHA256 与 K10-A 相同）；seed=42；schedule=4000。",
@@ -135,7 +150,7 @@ def write_reports(summary, stage, content_commit, remote_commit, remote_verified
         "- 历史SR仅作为状态特征：window=100, prior_mean=0.5, prior_weight=20, 初始0.5, 每任务结束更新，当前任务期间固定，各Run独立；λ_hist=0，不参与奖励分母。",
         "- 未加载 K10-A/B/K9/K8/K7 历史权重/优化器/Replay/探索/学习率/历史SR窗口；checkpoint 拒绝非 K10-CD 恢复。",
         "- 数据/产物：逐局 history.jsonl 30,000 行（每 Run 5000，连续无重复/缺失）；每100局保存 last.pt，每500局 stage_500..5000.pt，每1000局 milestone_1000..5000.pt 与 stage_stats_ep1000..5000.json，结束保存 final_buffer_audit.json、training_summary.json、effective_config.json、training_state.json、DONE；checkpoint 本地保留并记录路径/SHA256于 cd_manifests/K10_CD_CHECKPOINT_MANIFEST.json。",
-        f"- 审计：K10-C/D 6/6 Run audit_pass={all(a.get('pass') for a in audits.values())}；详见 cd_reports/K10_CD_REWARD_CORRECTNESS_AUDIT.md。",""]
+        f"- 审计：基础 K10-C/D 6/6 Run audit_pass={all(a.get('pass') for a in audits.values())}；扩展 K10-C TD3/SAC 2/2 Run audit_pass={all(a.get('pass') for a in ext_audits.values())}；详见 cd_reports/K10_CD_REWARD_CORRECTNESS_AUDIT.md 与 cd_reports/K10_C_EXT_TD3_SAC_REPORT.md。",""]
     (REP/"K10_CD_TRAINING_SUMMARY.md").write_text("\n".join(ts)+"\n")
     # ---------- convergence ----------
     conv=["# K10-C / K10-D 奖励收敛、稳定性与算法区分度分析","",f"生成时间：{nowstr()}。单 seed(42) 探索性分析；M100 为真实尾随100局窗口（结束 episode 100..5000，共4901窗口/run），无平滑/无异常删除。","",
@@ -349,8 +364,28 @@ def write_reports(summary, stage, content_commit, remote_commit, remote_verified
     # Q17 val
     val_ok=(avg_sr[best] is not None and (avg_sr[best]>=0.5 or (deltas_sr[best] or 0)>0))
     q17_ans=(f"{'值得后续开展' if val_ok else '建议先改善SR/稳定性再开展'}最佳配置{best}的 Val-Seen/Val-Unseen 完整闭环测试：三算法平均last500 SR={pp(avg_sr[best])}，相对K10-A ΔSR={sgn(deltas_sr[best],2)}pp，ΔL={sgn(deltas_L[best],2)}ms；当前仅训练集单seed，闭环泛化未验证。本阶段不自动启动顺序外实验。")
+    # ---------- K10-C extension report ----------
+    ext_tbl=[]; ext_final_tbl=[]
+    for cfg,a in EXT_RUNS:
+        up=EXT_UPS[a]; key=f"K10-C-{a}"; run=ext_runs.get(key,{}); ra=ext_audits.get(key,{})
+        last=run.get("last500") or {}; first=run.get("first500") or {}; stb=run.get("stability_last1000") or {}; fm=run.get("final_m100") or {}
+        ext_tbl.append([up,"PASS" if ra.get("pass") else "FAIL",pp(last.get("sr")),f4(last.get("actual_reward_mean")),f4(last.get("r_ref_10A_mean")),f4(last.get("r_ref_10C_mean")),f4(last.get("r_ref_9A_mean")),f1(last.get("success_single_step_avg_ms")),f1(last.get("success_D_avg_ms")),f4(stb.get("actual_m100_mean")),f4(stb.get("actual_m100_std")),f4(stb.get("actual_m100_cv")),pp(stb.get("sr_m100_mean"))])
+        ext_final_tbl.append([up,"PASS" if ra.get("pass") else "FAIL",pp(last.get("sr")),f4(last.get("actual_reward_mean")),f4(last.get("r_ref_10A_mean")),f4(last.get("r_ref_9A_mean")),f1(last.get("success_single_step_avg_ms")),f1(last.get("success_D_avg_ms")),f4(fm.get("actual_reward_mean")),pp(fm.get("sr"))])
+    ext_lines=["# K10-C TD3/SAC 扩展训练报告（用户追加）","",f"生成时间：{nowstr()}。","",
+        "- 配置：K10-C (alpha=0.2, beta=0.8, lambda_hist=0, D_ref=400ms, gamma=1)；159维状态/同一环境/任务/order/seed=42；TD3/SAC 从 Episode 0 独立训练5000 Episode，超参数沿用K10-A已验证协议；checkpoint 标记 k10_cd=True,k10_cd_ext=True。",
+        f"- 审计：2/2 Run audit_pass={ext_summary.get('extension_audit_pass')}；总体新增8 Run/40,000 Episode，历史10 Run/50,000，累计18 Run/90,000（基础累计16 Run/80,000 + 扩展2 Run/10,000）。","",
+        "## 1. 扩展 Run 最终结果（last500 与 last1000 稳定性）","",
+        md_table(["算法","审计","last500 SR","last500 Actual","R_ref_10A","R_ref_10C","R_ref_9A","成功单步ms","成功累积D ms","last1000 M100均值","M100 std","M100 CV","SR M100均值"],ext_tbl),"",
+        "## 2. 末100局 M100 与 first500→last500","",
+        md_table(["算法","审计","last500 SR","last500 Actual","R_ref_10A","R_ref_9A","成功单步ms","成功累积D ms","末100局Actual","末100局SR"],ext_final_tbl),"",
+        "## 3. 说明","",
+        "- 扩展 Run 数据文件：cd_data/K10_C_EXT_TD3_SAC_EPISODE_METRICS.csv、K10_C_EXT_TD3_SAC_M100_SOURCE_DATA.csv、K10_C_EXT_TD3_SAC_SUMMARY.json；五算法对比图：cd_plots/K10_C_FIVE_ALGORITHMS_M100.png/pdf/source.csv。",
+        "- 单 seed 探索性补训；扩展结果不改变基础6 Run的审计与统计；所有奖励/零服务/历史SR/Replay审计见 K10_CD_REWARD_CORRECTNESS_AUDIT.md。",""]
+    (REP/"K10_C_EXT_TD3_SAC_REPORT.md").write_text("\n".join(ext_lines)+"\n")
     # ---------- final report ----------
     links={"final_report":blk(commit,"cd_reports/K10_CD_FINAL_REPORT.md"),"plots_dir":tree(commit,"cd_plots"),"data_dir":tree(commit,"cd_data"),
+           "extension_report":blk(commit,"cd_reports/K10_C_EXT_TD3_SAC_REPORT.md"),"extension_plot":blk(commit,"cd_plots/K10_C_FIVE_ALGORITHMS_M100.png"),
+           "extension_summary":blk(commit,"cd_data/K10_C_EXT_TD3_SAC_SUMMARY.json"),
            "manifests_dir":tree(commit,"cd_manifests"),"completion_manifest":blk(commit,"cd_manifests/K10_CD_COMPLETION_MANIFEST.json"),
            "checkpoint_manifest":blk(commit,"cd_manifests/K10_CD_CHECKPOINT_MANIFEST.json"),"reward_spec":blk(commit,"cd_reports/K10_CD_REWARD_SPEC.md"),
            "unit_test":blk(commit,"cd_reports/K10_CD_UNIT_TEST_REPORT.md"),"smoke":blk(commit,"cd_reports/K10_CD_SMOKE_TEST_REPORT.md"),
@@ -377,15 +412,16 @@ def write_reports(summary, stage, content_commit, remote_commit, remote_verified
         ("14. K10-D与K9-A相比，取消成功门控的效果如何？",q14_ans),("15. K10-A、K10-C、K10-D哪一组最值得保留？",q15_ans),
         ("16. 是否值得后续扩展SAC和TD3？",q16_ans),("17. 是否值得后续开展Val-Seen和Val-Unseen完整闭环测试？",q17_ans)]
     final=["# K10-C / K10-D 最终报告（Stage 17D-P9-K10-C/D 奖励权重消融）","",
-           f"生成时间：{nowstr()}。本阶段新增：**K10-C (0.2/0.8)、K10-D (0.3/0.7) × DQN/PPO/DDPG = 6 个独立 Run × 5000 Episode = 30,000 Episode**；历史 K10-A/B：**10 Run / 50,000 Episode**；累计 K10-A/B/C/D：**16 Run / 80,000 Episode**。","",
-           f"- 完成状态：all_tasks_complete={summary.get('all_tasks_complete')}；audit_pass={summary.get('audit_pass')}；新增 6 Run 逐局奖励恒等/步和/零服务/历史SR无泄漏/Replay/PPO/checkpoint 审计见 K10_CD_REWARD_CORRECTNESS_AUDIT.md。",
+           f"生成时间：{nowstr()}。本阶段新增：**基础 K10-C(0.2/0.8)/K10-D(0.3/0.7) × DQN/PPO/DDPG = 6 Run × 5000 = 30,000 Episode + 用户追加 K10-C × TD3/SAC 扩展 = 2 Run × 5000 = 10,000 Episode，新增合计 8 Run / 40,000 Episode**；历史 K10-A/B：**10 Run / 50,000 Episode**；累计 K10-A/B/C/D：**18 Run / 90,000 Episode**（基础累计16 Run/80,000 + 扩展2 Run/10,000）。","",
+           f"- 完成状态：all_tasks_complete={summary.get('all_tasks_complete')}；audit_pass={summary.get('audit_pass')}；基础6 Run+扩展2 Run逐局奖励恒等/步和/零服务/历史SR无泄漏/Replay/PPO/checkpoint 审计见 K10_CD_REWARD_CORRECTNESS_AUDIT.md 与 K10_C_EXT_TD3_SAC_REPORT.md。",
            f"- Content commit A：`{content_commit}`；Final report/manifest commit B：`{remote_commit}`；remote_verified={remote_verified}。","",
            "## 1. 固定链接","",
            f"- 最终报告：{links['final_report']}",f"- 全部图目录：{links['plots_dir']}",f"- CSV/数据目录：{links['data_dir']}",f"- Manifest目录：{links['manifests_dir']}",
            f"- 完成清单：{links['completion_manifest']}；Checkpoint清单：{links['checkpoint_manifest']}",
            f"- 奖励规格：{links['reward_spec']}；单元测试：{links['unit_test']}；Smoke：{links['smoke']}；配置矩阵：{links['config_matrix']}；正确性审计：{links['audit']}",
            f"- 权重消融：{links['weight_ablation']}；共同任务：{links['matched']}；SR-时延权衡：{links['tradeoff']}；K9A-K10D：{links['k9d']}；下一阶段建议：{links['next_stage']}",
-           f"- 关键图：九宫格 {links['plots_3x3']}；六子图 {links['plots_6']}；权衡散点 {links['plots_tradeoff']}","",
+           f"- 关键图：九宫格 {links['plots_3x3']}；六子图 {links['plots_6']}；权衡散点 {links['plots_tradeoff']}",
+           f"- K10-C 扩展报告：{links['extension_report']}；五算法对比图：{links['extension_plot']}；扩展摘要：{links['extension_summary']}","",
            "## 2. K10-C / K10-D 六个 Run 最终结果（last500，实际奖励与统一参考）","",
            md_table(["配置","算法","审计","SR","Actual Reward","R_ref_10A","R_ref_10C","R_ref_10D","R_ref_9A","成功单步ms","成功累积D ms","Last1000 M100 std"],six_rows),"",
            "## 3. K10-A / K10-C / K10-D 权重对比（三算法等权平均，last500；同算法集合3算法，公平平均）","",
@@ -408,12 +444,16 @@ def write_reports(summary, stage, content_commit, remote_commit, remote_verified
            "## 8. 推荐配置与下一阶段","",
            f"- 推荐保留/深化：**{best}**（依据见 K10_CD_NEXT_STAGE_RECOMMENDATION.md；不提前预设权重，由实际数据判定）。",
            f"- 是否扩展 SAC/TD3：{q16_ans}", f"- 是否开展 Val-Seen/Val-Unseen：{q17_ans}","",
+           "## 8b. 用户追加 K10-C TD3/SAC 扩展结果（2 Run/10,000 Episode）","",
+           md_table(["算法","审计","last500 SR","last500 Actual","R_ref_10A","R_ref_9A","成功单步ms","成功累积D ms","末100局Actual","末100局SR"],ext_final_tbl),"",
+           "- 扩展 Run 与基础6 Run独立训练，保持同一K10-C奖励/环境/任务/seed；详见 K10_C_EXT_TD3_SAC_REPORT.md。","",
            "## 9. 17 个最终问题明确回答",""]
     for q,a in qa: final += [f"### {q}","",f"**回答**：{a}",""]
     final += ["## 10. 交付物与数量核对",
-              f"- 本次新增实验：**6 Runs / 30,000 Episodes**（K10-C/D × DQN/PPO/DDPG，各5000，全部从零训练，seed=42；总时延口径与K10-A一致）。",
+              f"- 基础新增实验：**6 Runs / 30,000 Episodes**（K10-C/D × DQN/PPO/DDPG，各5000，全部从零训练，seed=42）。",
+              f"- 用户追加扩展：**2 Runs / 10,000 Episodes**（K10-C × TD3/SAC，各5000，从零独立训练，seed=42）；本次新增合计 **8 Runs / 40,000 Episodes**。",
               "- 历史 K10-A/B：**10 Runs / 50,000 Episodes**（保持不变，仅修正历史报告展示审计状态与50000/30000分母错误；未重训、未覆盖原始数据）。",
-              "- 累计 K10-A/B/C/D：**16 Runs / 80,000 Episodes**。",
+              "- 累计 K10-A/B/C/D：**18 Runs / 90,000 Episodes**（基础累计16 Runs/80,000 + K10-C扩展2 Runs/10,000）。",
               "- 全部报告/flags/CSV/图/清单：reports 清单见 cd_reports/；数据见 cd_data/；图8 stem（PNG>=300dpi+PDF+source CSV，另含zoom 0-1与last1000散点补充）；清单 cd_manifests/K10_CD_COMPLETION_MANIFEST.json 与 K10_CD_CHECKPOINT_MANIFEST.json。",
               "- 限制：单 seed(42) 探索性训练对比，无多 seed 统计显著性/全局最优宣称；K9历史仅DQN/DDPG/3算法历史存档，PPO无K9数据标N/A；未开展 Dev-300/Val-Seen/Val-Unseen/固定策略评测/预测器或专家重训/超参搜索；所有奖励/状态/超参与K10-A对齐。",""]
     (REP/"K10_CD_FINAL_REPORT.md").write_text("\n".join(final)+"\n")
@@ -421,12 +461,12 @@ def write_reports(summary, stage, content_commit, remote_commit, remote_verified
 
 def build_completion_manifest(summary, stage, content_commit, remote_commit, remote_verified, artifacts, links):
     files_meta=[]
-    for rel in [f"cd_reports/{x}" for x in REQ_REPORTS]+[f"cd_data/{x}" for x in REQ_DATA]+[f"cd_manifests/K10_CD_CHECKPOINT_MANIFEST.json"]:
+    for rel in [f"cd_reports/{x}" for x in REQ_REPORTS+EXT_REQ_REPORTS]+[f"cd_data/{x}" for x in REQ_DATA+EXT_REQ_DATA]+[f"cd_manifests/K10_CD_CHECKPOINT_MANIFEST.json"]:
         p=K10/rel
         if p.exists(): files_meta.append({"path":rel,"size_bytes":p.stat().st_size,"sha256":sha_file(p)})
     for p in sorted(PLOTS.glob("*.png"))+sorted(PLOTS.glob("*.pdf"))+sorted(PLOTS.glob("*_source.csv")):
         files_meta.append({"path":str(p.relative_to(K10)),"size_bytes":p.stat().st_size,"sha256":sha_file(p)})
-    for cfg,algo in CD_RUNS:
+    for cfg,algo in RUNS_ALL:
         for fn in ["effective_config.json","training_summary.json","final_buffer_audit.json","training_state.json","history.jsonl.gz","stage_stats_ep1000.json","stage_stats_ep2000.json","stage_stats_ep3000.json","stage_stats_ep4000.json","stage_stats_ep5000.json"]:
             p=K10/cfg/algo/fn
             if p.exists(): files_meta.append({"path":str(p.relative_to(K10)),"size_bytes":p.stat().st_size,"sha256":sha_file(p)})
@@ -435,9 +475,17 @@ def build_completion_manifest(summary, stage, content_commit, remote_commit, rem
           "new_experiment_runs":6,"new_experiment_episodes":30000,"new_experiment_expected_episodes":30000,
           "historical_k10_ab_runs":10,"historical_k10_ab_episodes":50000,
           "cumulative_k10_abcd_runs":16,"cumulative_k10_abcd_episodes":80000,
-          "runs":[f"{c}-{UPS[a]}" for c,a in CD_RUNS],"algorithms":["DQN","PPO","DDPG"],"configs":["K10-C","K10-D"],
+          "base_experiment_runs":6,"base_experiment_episodes":30000,
+          "extension_k10c_runs":2,"extension_k10c_episodes":10000,
+          "new_experiment_total_runs":8,"new_experiment_total_episodes":40000,
+          "cumulative_total_runs":18,"cumulative_total_episodes":90000,
+          "base_audit_pass":bool(summary.get("base_audit_pass")),"extension_audit_pass":bool(summary.get("extension_audit_pass")),
+          "runs":[f"{c}-{UPS[a]}" for c,a in CD_RUNS],"extension_runs":[f"{c}-{EXT_UPS[a]}" for c,a in EXT_RUNS],
+          "algorithms":["DQN","PPO","DDPG","TD3","SAC"],"configs":["K10-C","K10-D"],
           "run_audit_pass":{k:bool(v.get("pass")) for k,v in summary.get("run_audit",{}).items()},
+          "extension_run_audit_pass":{k:bool(v.get("pass")) for k,v in summary.get("extension_run_audit",{}).items()},
           "required_reports":REQ_REPORTS,"required_data":REQ_DATA,"required_plot_stems":REQ_PLOTS,
+          "extension_required_reports":EXT_REQ_REPORTS,"extension_required_data":EXT_REQ_DATA,"extension_required_plot_stems":EXT_REQ_PLOTS,
           "content_commit":content_commit if stage=="final" else "PENDING_CONTENT_COMMIT",
           "report_commit":remote_commit if stage=="final" else "PENDING_REPORT_COMMIT",
           "remote_verified":bool(remote_verified and stage=="final"),"links":links,
@@ -454,7 +502,7 @@ def build_completion_manifest(summary, stage, content_commit, remote_commit, rem
 
 def figure_check():
     out={}
-    for stem in REQ_PLOTS:
+    for stem in REQ_PLOTS+EXT_REQ_PLOTS:
         png=PLOTS/f"{stem}.png"; pdf=PLOTS/f"{stem}.pdf"; src=PLOTS/f"{stem}_source.csv"
         dpi=None
         if png.exists():
@@ -468,15 +516,16 @@ def figure_check():
 
 def verify(summary, ignore_completion=False):
     missing=[]
-    for rel in [f"cd_reports/{x}" for x in REQ_REPORTS]+[f"cd_data/{x}" for x in REQ_DATA]+[f"cd_manifests/K10_CD_COMPLETION_MANIFEST.json",f"cd_manifests/K10_CD_CHECKPOINT_MANIFEST.json"]:
+    for rel in [f"cd_reports/{x}" for x in REQ_REPORTS+EXT_REQ_REPORTS]+[f"cd_data/{x}" for x in REQ_DATA+EXT_REQ_DATA]+[f"cd_manifests/K10_CD_COMPLETION_MANIFEST.json",f"cd_manifests/K10_CD_CHECKPOINT_MANIFEST.json"]:
         if ignore_completion and rel.endswith("K10_CD_COMPLETION_MANIFEST.json"): continue
         if not (K10/rel).exists(): missing.append(rel)
     figs=figure_check(); bad=[k for k,v in figs.items() if not (v["png_exists"] and v["pdf_exists"] and v["source_csv_exists"] and v["dpi_ge_300"])]
     raw={}
-    for cfg,a in CD_RUNS:
+    for cfg,a in RUNS_ALL:
         hp=RUNROOT/cfg/f"D_{a}"/"history.jsonl"; gz=K10/cfg/a/"history.jsonl.gz"
         n=sum(1 for l in hp.open() if l.strip()) if hp.exists() else 0
-        raw[f"{cfg}-{UPS[a]}"]={"server_history_rows":n,"done":(RUNROOT/cfg/f"D_{a}"/"DONE").exists(),"repo_gz_exists":gz.exists(),"repo_dir_files":len(list((K10/cfg/a).glob("*")))}
+        up=UPS.get(a,EXT_UPS.get(a,a.upper()))
+        raw[f"{cfg}-{up}"]={"server_history_rows":n,"done":(RUNROOT/cfg/f"D_{a}"/"DONE").exists(),"repo_gz_exists":gz.exists(),"repo_dir_files":len(list((K10/cfg/a).glob("*")))}
     all_ok=not missing and not bad and all(v["server_history_rows"]==5000 and v["done"] and v["repo_gz_exists"] for v in raw.values())
     return {"required_files_missing":missing,"figures":figs,"figures_bad":bad,"raw":raw,"all_required_present":all_ok,
             "audit_pass":summary.get("audit_pass"),"all_tasks_complete":summary.get("all_tasks_complete")}

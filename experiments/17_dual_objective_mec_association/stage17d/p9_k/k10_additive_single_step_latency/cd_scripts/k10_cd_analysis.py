@@ -14,6 +14,7 @@ ROOT_K9A = Path("/data/citynav_mec/runs/p9_k/k9/K9-A")
 ROOT_K9C = Path("/data/citynav_mec/runs/p9_k/k9c")
 DATA = K10 / "cd_data"; REP = K10 / "cd_reports"; DATA.mkdir(exist_ok=True); REP.mkdir(exist_ok=True)
 ALGOS = ["dqn", "ppo", "ddpg"]; UPS = {"dqn": "DQN", "ppo": "PPO", "ddpg": "DDPG"}
+EXT_ALGOS = ["td3", "sac"]; EXT_UPS = {"td3": "TD3", "sac": "SAC"}
 EXP_ALGOS = {"K10-A": ALGOS, "K10-C": ALGOS, "K10-D": ALGOS, "K9-A": ["dqn", "ddpg"], "K9-C": ["dqn", "ddpg"]}
 K10_ALPHA = {"K10-A": (0.1, 0.9), "K10-C": (0.2, 0.8), "K10-D": (0.3, 0.7)}
 REQUIRED_HIST_FIELDS = ["experiment","algorithm","config_name","seed","episode","task_id","task_order","success","termination_reason",
@@ -251,6 +252,49 @@ def separation_for(series, exp):
                     "pairwise_corr_json":json.dumps(corrs),"rank_preservation_frac":rank_tot/1000.0,"n_windows":1000})
     return out
 
+def extension_outputs(ext_data, ext_m100, ext_audits, core_m100):
+    ext_ep_rows=[]; ext_m100_rows=[]; five_rows=[]; summary={"generated_at":nowstr(),"extension":"K10-C TD3/SAC","config_name":"K10-C","alpha":0.2,"beta":0.8,
+        "lambda_hist":0.0,"d_ref_ms":400.0,"gamma":1.0,"runs":{},"audit":ext_audits,"extension_audit_pass":all(v.get("pass") for v in ext_audits.values())}
+    for algo in EXT_ALGOS:
+        d=ext_data[algo]; rows=d["rows"]
+        for r in rows:
+            raw=r["raw"]
+            ext_ep_rows.append({"experiment":"K10-C","config_name":"K10-C","algorithm":algo,"seed":42,"episode":r["episode"],"task_id":r["task_id"],
+                "task_index":r["task_index"],"task_order":r["task_order"],"round":r["round"],"order_round":r["order_round"],"round_pos":r["round_pos"],
+                "success":r["success"],"failure":r["failure"] or "","termination_reason":r["failure"] or ("success" if r["success"] else ""),
+                "navigation_steps":r["steps"],"completed_inference_count":r["T"],"valid_service_count":r["T"],"T_i":r["T"],
+                "cumulative_e2e_ms":r["D"],"D_i_ms":r["D"],"avg_single_step_latency_ms":r["L"],"L_i_ms":r["L"],
+                "actual_episode_reward":r["actual"],"alpha":r["alpha"],"beta":r["beta"],"history_sr":r["history_sr"],
+                "latency_denominator_ms":400.0,"r_ref_10A":r["r10a"],"r_ref_10C":r["r10c"],"r_ref_10D":r["r10d"],"r_ref_9A":r["r9a"],"r_ref_9C":r["r9c"],
+                "zero_service_task":r["zero"],"reward_identity_error":raw.get("reward_identity_error"),"terminal_reward":raw.get("terminal_reward"),
+                "buffer_reward_matches_log":r["buffer_ok"],"expert_selection":json.dumps(r["expert"],ensure_ascii=False)})
+        per={pn:period_agg(rows[lo-1:hi]) for pn,lo,hi in PERIODS}; per["all5000"]=period_agg(rows)
+        ws=ext_m100[algo]; last1000=ws[-1000:]
+        def vals(key): return [float(w[key]) for w in last1000 if w.get(key) is not None]
+        stb={"actual_m100_mean":mean(vals("actual_reward_mean")),"actual_m100_std":std(vals("actual_reward_mean")),"actual_m100_cv":cv(vals("actual_reward_mean")),
+             "actual_m100_slope":slope_last(vals("actual_reward_mean")),"r_ref_9A_m100_mean":mean(vals("r_ref_9A_mean")),
+             "sr_m100_mean":mean(vals("sr")),"sr_m100_std":std(vals("sr")),"sr_m100_below_50_frac":(sum(1 for x in vals("sr") if x<0.5)/len(vals("sr")) if vals("sr") else None),
+             "success_latency_m100_mean":mean(vals("success_single_step_avg_ms")),"success_latency_m100_std":std(vals("success_single_step_avg_ms"))}
+        summary["runs"][f"K10-C-{algo}"]={"algorithm":EXT_UPS[algo],"n":d["n"],"audit_pass":ext_audits[f"K10-C-{algo}"].get("pass"),
+            "max_abs_reward_identity_err":ext_audits[f"K10-C-{algo}"].get("max_abs_reward_identity_err_recomputed"),
+            "first500":per["first500"],"last500":per["last500"],"last1000":per["last1000"],"all5000":per["all5000"],
+            "final_m100":ws[-1],"stability_last1000":stb}
+        up=EXT_UPS[algo]
+        for w in ws:
+            ext_m100_rows.append({"experiment":"K10-C","config_name":"K10-C","algorithm":up,**w})
+            five_rows.append({"experiment":"K10-C","config_name":"K10-C","algorithm":up,**{k:w[k] for k in ["window_start","window_end","actual_reward_mean","r_ref_9A_mean","sr","success_single_step_avg_ms"]}})
+    for algo in ALGOS:
+        up=UPS[algo]
+        for w in core_m100[("K10-C",algo)]:
+            five_rows.append({"experiment":"K10-C","config_name":"K10-C","algorithm":up,**{k:w[k] for k in ["window_start","window_end","actual_reward_mean","r_ref_9A_mean","sr","success_single_step_avg_ms"]}})
+    write_csv(DATA/"K10_C_EXT_TD3_SAC_EPISODE_METRICS.csv", ext_ep_rows)
+    write_csv(DATA/"K10_C_EXT_TD3_SAC_M100_SOURCE_DATA.csv", ext_m100_rows)
+    ext_order={"DQN":0,"PPO":1,"DDPG":2,"TD3":3,"SAC":4}
+    five_rows.sort(key=lambda r:(ext_order.get(r["algorithm"],9), r["window_end"]))
+    write_csv(DATA/"K10_C_FIVE_ALGORITHMS_M100_SOURCE_DATA.csv", five_rows)
+    (DATA/"K10_C_EXT_TD3_SAC_SUMMARY.json").write_text(json.dumps(summary,indent=2,ensure_ascii=False,default=str)+"\n")
+    return summary
+
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--require-complete",action="store_true"); args=ap.parse_args(); t0=time.time()
     data={}; audits={}; all_complete=True
@@ -261,8 +305,16 @@ def main():
                 if d is None or d["n"]!=5000 or not d["contiguous"]: all_complete=False
                 audits[f"{exp}-{algo}"]=run_audit_k10cd(d,exp) if d is not None else {"pass":False,"n":0}
     audit_pass=all(v.get("pass") for v in audits.values()) and len(audits)==6
-    if args.require_complete and not (all_complete and audit_pass):
-        print(f"NOT_COMPLETE all_complete={all_complete} audit_pass={audit_pass}",flush=True); return 2
+    ext_data={}; ext_audits={}; ext_all_complete=True
+    for algo in EXT_ALGOS:
+        d=load_run("K10-C",algo); ext_data[algo]=d
+        if d is None or d["n"]!=5000 or not d["contiguous"]: ext_all_complete=False
+        ext_audits[f"K10-C-{algo}"]=run_audit_k10cd(d,"K10-C") if d is not None else {"pass":False,"n":0}
+    ext_audit_pass=all(v.get("pass") for v in ext_audits.values()) and len(ext_audits)==2
+    overall_audit_pass=bool(audit_pass and ext_audit_pass)
+    overall_complete=bool(all_complete and ext_all_complete)
+    if args.require_complete and not (overall_complete and overall_audit_pass):
+        print(f"NOT_COMPLETE all_complete={all_complete} audit_pass={audit_pass} ext_all_complete={ext_all_complete} ext_audit_pass={ext_audit_pass}",flush=True); return 2
     # episode metrics
     ep_rows=[]
     for exp in ["K10-C","K10-D"]:
@@ -291,6 +343,8 @@ def main():
     write_csv(DATA/"K10_ACD_M100_SOURCE_DATA.csv", m100_acd)
     m100_k9d=[{"experiment":exp,"config_name":exp,"algorithm":UPS[algo],**w} for exp in ["K9-A","K10-D"] for algo in ["dqn","ddpg"] for w in m100[(exp,algo)]]
     write_csv(DATA/"K9_K10D_M100_SOURCE_DATA.csv", m100_k9d)
+    ext_m100={algo:m100_series(ext_data[algo]["rows"]) for algo in EXT_ALGOS}
+    ext_summary=extension_outputs(ext_data, ext_m100, ext_audits, m100)
     # periods
     per={}; period_rows=[]
     for exp in ["K10-A","K10-C","K10-D","K9-A","K9-C"]:
@@ -458,21 +512,28 @@ def main():
             va,vb,vc=fa.get(k,"<absent>"),fb.get(k,"<absent>"),fc.get(k,"<absent>")
             if vb!=vc or (a and va!=vb): diffs.append({"key":k,"K9-A":str(va)[:160],"K10-A":str(vb)[:160],"K10-D":str(vc)[:160]})
         cfg_diff[algo]=diffs
-    summary={"generated_at":nowstr(),"new_experiment":"K10-C/K10-D","new_runs":6,"new_episodes":30000,"historical_k10_ab_runs":10,"historical_k10_ab_episodes":50000,
-             "cumulative_k10_abcd_runs":16,"cumulative_k10_abcd_episodes":80000,"all_tasks_complete":all_complete,"audit_pass":audit_pass,
-             "run_audit":audits,"periods":{e:{a:per[e][a] for a in EXP_ALGOS[e]} for e in per},
+    summary={"generated_at":nowstr(),"new_experiment":"K10-C/K10-D base (6 runs) + K10-C TD3/SAC extension (2 runs)","new_runs":6,"new_episodes":30000,"historical_k10_ab_runs":10,"historical_k10_ab_episodes":50000,
+             "cumulative_k10_abcd_runs":16,"cumulative_k10_abcd_episodes":80000,
+             "base_runs":6,"base_episodes":30000,"extension_runs":2,"extension_episodes":10000,"new_total_runs":8,"new_total_episodes":40000,
+             "cumulative_total_runs":18,"cumulative_total_episodes":90000,
+             "all_tasks_complete":overall_complete,"audit_pass":overall_audit_pass,"base_audit_pass":audit_pass,"extension_audit_pass":ext_audit_pass,
+             "run_audit":audits,"extension_run_audit":ext_audits,"extension_summary":ext_summary,"periods":{e:{a:per[e][a] for a in EXP_ALGOS[e]} for e in per},
              "stability":stab,"separation":sep,"tradeoff":trade_summary,"matched":matched_summary,"k9d":k9d,
              "config_diff_K9A_vs_K10":cfg_diff,"analysis_elapsed_sec":time.time()-t0}
     (DATA/"k10_cd_analysis_summary.json").write_text(json.dumps(summary,indent=2,ensure_ascii=False,default=str)+"\n")
     # correctness audit report
     lines=["# K10-C / K10-D 奖励正确性审计（最终）","",f"生成时间：{nowstr()}。","",
-           f"总体：{sum(v['n'] for v in audits.values())}/{len(audits)*5000} Episode（新增 6 Run × 5000 = 30,000；历史 K10-A/B 10 Run = 50,000；累计 K10-A/B/C/D 16 Run = 80,000）；all_tasks_complete={all_complete}；audit_pass={audit_pass}。","",
+           f"基础：{sum(v['n'] for v in audits.values())}/{len(audits)*5000} Episode（K10-C/D 6 Run × 5000 = 30,000）；扩展：{sum(v['n'] for v in ext_audits.values())}/{len(ext_audits)*5000} Episode（K10-C TD3/SAC 2 Run × 5000 = 10,000）；新增合计 8 Run/40,000；历史 K10-A/B 10 Run = 50,000；累计 K10-A/B/C/D 18 Run = 90,000（基础累计16 Run/80,000 + 扩展2 Run/10,000）；all_tasks_complete={overall_complete}；base_audit_pass={audit_pass}；extension_audit_pass={ext_audit_pass}；audit_pass={overall_audit_pass}。","",
            "## 1. 逐局审计（K10-C/D 6 Run）","",
            "| 配置 | 算法 | 局数 | 连续 | 字段完整 | 最大奖励恒等误差 | 最大步和误差 | 历史SR无泄漏bad | 零服务规则bad | Buffer不一致 | 审计 |",
            "|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|"]
     for k,ra in audits.items():
         cfg,algo=k.rsplit("-",1)
         lines.append(f"| {cfg} | {UPS.get(algo,UPS.get(algo.lower(),algo.upper()))} | {ra['n']} | {ra['done']} | {ra['fields_complete']} | {ra['max_abs_reward_identity_err_recomputed']:.3e} | {ra['max_abs_step_sum_identity_err']:.3e} | {ra['history_sr_no_leakage_bad_rows']} | {ra['zero_service_rule_bad_rows']} | {ra['buffer_mismatch_rows']} | {'PASS' if ra['pass'] else 'FAIL'} |")
+    lines += ["","### 1b. K10-C 扩展 TD3/SAC 逐局审计","","| 配置 | 算法 | 局数 | 连续 | 字段完整 | 最大奖励恒等误差 | 最大步和误差 | 历史SR无泄漏bad | 零服务规则bad | Buffer不一致 | 审计 |","|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|"]
+    for k,ra in ext_audits.items():
+        cfg,algo=k.rsplit("-",1)
+        lines.append(f"| {cfg} | {EXT_UPS.get(algo,algo.upper())} | {ra['n']} | {ra['done']} | {ra['fields_complete']} | {ra['max_abs_reward_identity_err_recomputed']:.3e} | {ra['max_abs_step_sum_identity_err']:.3e} | {ra['history_sr_no_leakage_bad_rows']} | {ra['zero_service_rule_bad_rows']} | {ra['buffer_mismatch_rows']} | {'PASS' if ra['pass'] else 'FAIL'} |")
     lines += ["","## 2. Checkpoint / Replay / PPO Rollout 审计","",
               "| 配置 | 算法 | last.pt字节 | episode | k10_cd/config/alpha_beta/lambda | hist_sr窗口一致 | Buffer行数 | Buffer审计 | 文件齐全 | 通过 |","|---|---|---:|---:|---|---|---:|---|---|---|"]
     for k,ra in audits.items():
@@ -486,9 +547,9 @@ def main():
               "- PPO 在每个 rollout 更新后清空 rollout buffer；最终 last.pt 的 ppo_buf 可能为 0 行（最终残余更新后清空）。审计因此同时核对：若 checkpoint 含行则逐行核查恒等/终止补偿/零服务；并汇总 5000 局日志的 n_learning_transitions>0、逐局 buffer_reward_matches_log 全部一致、final_buffer_audit.json pass；单元测试与真实环境 smoke 另行验证 PPO rollout 逐行审计。",
               "- 历史 SR 仅作状态特征 `reward.sr_base=H_raw`（窗口100，Beta先验权重20，初始0.5，每任务结束更新，每 Run 独立），逐行无泄漏核对 0 错误；不参与奖励分母。",
               "- K10-D 与 K9-A 0.3/0.7 名义权重对照：成功任务奖励相同；K10-D 失败任务保留 `0.7*(1-L/400)` 时延奖励，K9-A 失败任务奖励严格0（成功门控/失败退款）。","",
-              f"- 结论：K10-C/D 6 Run 奖励/步和/零服务/历史SR无泄漏/Replay/PPO/checkpoint 审计 {'PASS' if audit_pass else 'FAIL'}。"]
+              f"- 结论：基础 K10-C/D 6 Run 审计 {'PASS' if audit_pass else 'FAIL'}；扩展 K10-C TD3/SAC 2 Run 审计 {'PASS' if ext_audit_pass else 'FAIL'}；总体 {'PASS' if overall_audit_pass else 'FAIL'}。"]
     (REP/"K10_CD_REWARD_CORRECTNESS_AUDIT.md").write_text("\n".join(lines)+"\n")
-    print(f"K10_CD_ANALYSIS_DONE audit_pass={audit_pass} all_complete={all_complete} runs={len(audits)} elapsed={time.time()-t0:.1f}s",flush=True)
-    return 0 if audit_pass or not args.require_complete else 3
+    print(f"K10_CD_ANALYSIS_DONE audit_pass={overall_audit_pass} base_audit_pass={audit_pass} extension_audit_pass={ext_audit_pass} all_complete={overall_complete} runs={len(audits)}+{len(ext_audits)} elapsed={time.time()-t0:.1f}s",flush=True)
+    return 0 if overall_audit_pass or not args.require_complete else 3
 
 if __name__=="__main__": raise SystemExit(main())

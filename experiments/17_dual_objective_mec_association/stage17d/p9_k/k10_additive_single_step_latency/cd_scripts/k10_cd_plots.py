@@ -18,6 +18,7 @@ plt.rcParams.update({"font.size":8.5,"axes.titlesize":9.2,"axes.labelsize":8.5,"
     "grid.alpha":0.25,"grid.linewidth":0.5,"lines.linewidth":1.4,"axes.spines.top":False,"axes.spines.right":False,"figure.dpi":DPI,"savefig.dpi":DPI})
 REQ_STEMS=["K10_CD_M100_2x3","K10_ACD_WEIGHT_ABLATION_M100_3x3","K10_ACD_REWARD_ZOOM_M100","K10_ACD_PER_ALGORITHM_M100_3x3",
            "K10_CD_SUCCESS_FAILURE_DIAGNOSTICS","K10_ACD_LAST500_COMPARISON","K10_ACD_SR_LATENCY_TRADEOFF","K9A_K10D_SUCCESS_GATING_COMPARISON"]
+EXT_STEM="K10_C_FIVE_ALGORITHMS_M100"
 
 def read_csv(p):
     rows=[]
@@ -224,12 +225,35 @@ def main():
         xlim(ax); ax.legend(loc="best",ncol=2,fontsize=6.4)
     fig.suptitle("K9-A (success-gated) vs K10-D (additive, 0.3/0.7): DQN and DDPG",y=1.01); fig.tight_layout()
     save(fig,"K9A_K10D_SUCCESS_GATING_COMPARISON"); write_src("K9A_K10D_SUCCESS_GATING_COMPARISON",m_k9d,["experiment","algorithm","window_start","window_end","actual_reward_mean","r_ref_9A_mean","sr","success_single_step_avg_ms"])
+    # 9. K10-C five-algorithm extension curves (DQN/PPO/DDPG/TD3/SAC, M100)
+    five_p=DATA/"K10_C_FIVE_ALGORITHMS_M100_SOURCE_DATA.csv"
+    if not five_p.exists():
+        print("MISSING_EXT_SOURCE",five_p,flush=True); return 5
+    five=read_csv(five_p)
+    algs5=["DQN","PPO","DDPG","TD3","SAC"]
+    col5={"DQN":"#1f77b4","PPO":"#d62728","DDPG":"#2ca02c","TD3":"#9467bd","SAC":"#ff7f0e"}
+    fig,axes=plt.subplots(1,3,figsize=(12.6,3.7))
+    lat5=[r["success_single_step_avg_ms"] for r in five if r.get("success_single_step_avg_ms") is not None]
+    ymin5,ymax5=(min(lat5),max(lat5)) if lat5 else (0,1); pad5=(ymax5-ymin5)*0.05 or 1
+    p5=[("actual_reward_mean","Episode Reward (M100)","M100 Reward",(0,1),False),
+        ("sr","Success Rate (M100)","Success Rate",(0,1),True),
+        ("success_single_step_avg_ms","Success Avg Single-Step Latency (ms, M100)","Latency (ms)",(ymin5-pad5,ymax5+pad5),False)]
+    for ax,(key,title,ylab,ylim,hline) in zip(axes,p5):
+        for alg in algs5:
+            line(ax,five,"K10-C",alg,"window_end",key,col5[alg],alg)
+        ax.set_title(f"K10-C: {title}"); ax.set_ylabel(ylab); ax.set_xlabel("Episode")
+        ax.set_xlim(0,5000); ax.set_ylim(*ylim); ax.xaxis.set_major_locator(MaxNLocator(nbins=6,integer=True)); ax.margins(x=0)
+        if hline: ax.axhline(0.5,color="#444444",ls="--",lw=0.8)
+        ax.legend(loc="best",ncol=2,fontsize=6.2)
+    fig.suptitle("K10-C (alpha=0.2, beta=0.8) Five-Algorithm Training Curves (base 3 + TD3/SAC extension, M100, 5000 episodes)",y=1.03)
+    fig.tight_layout(); save(fig,EXT_STEM)
+    write_src(EXT_STEM,five,["experiment","algorithm","window_start","window_end","actual_reward_mean","r_ref_9A_mean","sr","success_single_step_avg_ms"])
     # verify required stems
     missing=[]
-    for stem in REQ_STEMS:
+    for stem in REQ_STEMS+[EXT_STEM]:
         for suf in [".png",".pdf","_source.csv"]:
             if not (PLOTS/f"{stem}{suf}").exists(): missing.append(f"{stem}{suf}")
-    print("K10_CD_PLOTS_DONE stems",len(REQ_STEMS),"missing",missing,flush=True)
+    print("K10_CD_PLOTS_DONE stems",len(REQ_STEMS)+1,"missing",missing,flush=True)
     return 0 if (not missing or not args.require_all) else 4
 
 if __name__=="__main__": raise SystemExit(main())

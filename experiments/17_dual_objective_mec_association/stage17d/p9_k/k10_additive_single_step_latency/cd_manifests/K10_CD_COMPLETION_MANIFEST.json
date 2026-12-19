@@ -1,0 +1,1006 @@
+{
+  "schema": "k10_cd_completion_manifest_v1",
+  "generated_at": "2026-12-19 15:19:52",
+  "experiment": "Stage17D-P9-K10-CD",
+  "all_tasks_complete": true,
+  "audit_pass": true,
+  "new_experiment_runs": 6,
+  "new_experiment_episodes": 30000,
+  "new_experiment_expected_episodes": 30000,
+  "historical_k10_ab_runs": 10,
+  "historical_k10_ab_episodes": 50000,
+  "cumulative_k10_abcd_runs": 16,
+  "cumulative_k10_abcd_episodes": 80000,
+  "base_experiment_runs": 6,
+  "base_experiment_episodes": 30000,
+  "extension_k10c_runs": 2,
+  "extension_k10c_episodes": 10000,
+  "new_experiment_total_runs": 8,
+  "new_experiment_total_episodes": 40000,
+  "cumulative_total_runs": 18,
+  "cumulative_total_episodes": 90000,
+  "base_audit_pass": true,
+  "extension_audit_pass": true,
+  "runs": [
+    "K10-C-DQN",
+    "K10-C-PPO",
+    "K10-C-DDPG",
+    "K10-D-DQN",
+    "K10-D-PPO",
+    "K10-D-DDPG"
+  ],
+  "extension_runs": [
+    "K10-C-TD3",
+    "K10-C-SAC"
+  ],
+  "algorithms": [
+    "DQN",
+    "PPO",
+    "DDPG",
+    "TD3",
+    "SAC"
+  ],
+  "configs": [
+    "K10-C",
+    "K10-D"
+  ],
+  "run_audit_pass": {
+    "K10-C-dqn": true,
+    "K10-C-ppo": true,
+    "K10-C-ddpg": true,
+    "K10-D-dqn": true,
+    "K10-D-ppo": true,
+    "K10-D-ddpg": true
+  },
+  "extension_run_audit_pass": {
+    "K10-C-td3": true,
+    "K10-C-sac": true
+  },
+  "required_reports": [
+    "K10_CD_FINAL_REPORT.md",
+    "K10_CD_REWARD_SPEC.md",
+    "K10_CD_UNIT_TEST_REPORT.md",
+    "K10_CD_EFFECTIVE_CONFIG_MATRIX.md",
+    "K10_CD_TRAINING_SUMMARY.md",
+    "K10_CD_REWARD_CORRECTNESS_AUDIT.md",
+    "K10_CD_REWARD_CONVERGENCE_ANALYSIS.md",
+    "K10_CD_SUCCESS_FAILURE_ANALYSIS.md",
+    "K10_ACD_WEIGHT_ABLATION_REPORT.md",
+    "K10_ACD_MATCHED_TASK_ANALYSIS.md",
+    "K10_ACD_SR_LATENCY_TRADEOFF.md",
+    "K9A_K10D_GATING_COMPARISON.md",
+    "K10_CD_NEXT_STAGE_RECOMMENDATION.md"
+  ],
+  "required_data": [
+    "K10_CD_EPISODE_METRICS.csv",
+    "K10_CD_M100_SOURCE_DATA.csv",
+    "K10_CD_FIRST500_LAST500_COMPARISON.csv",
+    "K10_ACD_LAST500_COMPARISON.csv",
+    "K10_ACD_LAST1000_COMPARISON.csv",
+    "K10_ACD_REWARD_STABILITY.csv",
+    "K10_ACD_ALGORITHM_SEPARATION.csv",
+    "K10_ACD_COMMON_REFERENCE_REWARD.csv",
+    "K10_ACD_MATCHED_TASK_COMPARISON.csv",
+    "K10_ACD_SR_LATENCY_TRADEOFF.csv"
+  ],
+  "required_plot_stems": [
+    "K10_CD_M100_2x3",
+    "K10_ACD_WEIGHT_ABLATION_M100_3x3",
+    "K10_ACD_REWARD_ZOOM_M100",
+    "K10_ACD_PER_ALGORITHM_M100_3x3",
+    "K10_CD_SUCCESS_FAILURE_DIAGNOSTICS",
+    "K10_ACD_LAST500_COMPARISON",
+    "K10_ACD_SR_LATENCY_TRADEOFF",
+    "K9A_K10D_SUCCESS_GATING_COMPARISON"
+  ],
+  "extension_required_reports": [
+    "K10_C_EXT_TD3_SAC_REPORT.md"
+  ],
+  "extension_required_data": [
+    "K10_C_EXT_TD3_SAC_EPISODE_METRICS.csv",
+    "K10_C_EXT_TD3_SAC_M100_SOURCE_DATA.csv",
+    "K10_C_FIVE_ALGORITHMS_M100_SOURCE_DATA.csv",
+    "K10_C_EXT_TD3_SAC_SUMMARY.json"
+  ],
+  "extension_required_plot_stems": [
+    "K10_C_FIVE_ALGORITHMS_M100"
+  ],
+  "content_commit": "PENDING_CONTENT_COMMIT",
+  "report_commit": "PENDING_REPORT_COMMIT",
+  "remote_verified": false,
+  "links": {
+    "final_report": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_reports/K10_CD_FINAL_REPORT.md",
+    "plots_dir": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_plots",
+    "data_dir": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_data",
+    "extension_report": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_reports/K10_C_EXT_TD3_SAC_REPORT.md",
+    "extension_plot": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_plots/K10_C_FIVE_ALGORITHMS_M100.png",
+    "extension_summary": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_data/K10_C_EXT_TD3_SAC_SUMMARY.json",
+    "manifests_dir": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_manifests",
+    "completion_manifest": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_manifests/K10_CD_COMPLETION_MANIFEST.json",
+    "checkpoint_manifest": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_manifests/K10_CD_CHECKPOINT_MANIFEST.json",
+    "reward_spec": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_reports/K10_CD_REWARD_SPEC.md",
+    "unit_test": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_reports/K10_CD_UNIT_TEST_REPORT.md",
+    "smoke": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_reports/K10_CD_SMOKE_TEST_REPORT.md",
+    "config_matrix": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_reports/K10_CD_EFFECTIVE_CONFIG_MATRIX.md",
+    "audit": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_reports/K10_CD_REWARD_CORRECTNESS_AUDIT.md",
+    "weight_ablation": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_reports/K10_ACD_WEIGHT_ABLATION_REPORT.md",
+    "matched": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_reports/K10_ACD_MATCHED_TASK_ANALYSIS.md",
+    "tradeoff": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_reports/K10_ACD_SR_LATENCY_TRADEOFF.md",
+    "k9d": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_reports/K9A_K10D_GATING_COMPARISON.md",
+    "next_stage": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_reports/K10_CD_NEXT_STAGE_RECOMMENDATION.md",
+    "plots_tradeoff": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_plots/K10_ACD_SR_LATENCY_TRADEOFF.png",
+    "plots_3x3": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_plots/K10_ACD_WEIGHT_ABLATION_M100_3x3.png",
+    "plots_6": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/PENDING_CONTENT_COMMIT/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/cd_plots/K10_CD_M100_2x3.png"
+  },
+  "files": [
+    {
+      "path": "cd_reports/K10_CD_FINAL_REPORT.md",
+      "size_bytes": 21501,
+      "sha256": "bb1dbf7f4dc63df51ea2c795bb9cf5b6f6f417f9afd9782b8763986edbbac86f"
+    },
+    {
+      "path": "cd_reports/K10_CD_REWARD_SPEC.md",
+      "size_bytes": 3024,
+      "sha256": "831c39bd9ec28c23c0d412e9b319832a411262663d28bd59f9303bf24632a205"
+    },
+    {
+      "path": "cd_reports/K10_CD_UNIT_TEST_REPORT.md",
+      "size_bytes": 3010,
+      "sha256": "61a786d45d40677c71bd55ef9e1bd4aeffce9395e3960bc616ec4da3f12af172"
+    },
+    {
+      "path": "cd_reports/K10_CD_EFFECTIVE_CONFIG_MATRIX.md",
+      "size_bytes": 3161,
+      "sha256": "d02ef6517ab7eb1503950adc17edfc23ee2e46efce464cb1420344de558d0d55"
+    },
+    {
+      "path": "cd_reports/K10_CD_TRAINING_SUMMARY.md",
+      "size_bytes": 3306,
+      "sha256": "3f3359adfbddc224c8f816a92faf04c226a3ab6fc4ac22c0da9370ae8584b0ff"
+    },
+    {
+      "path": "cd_reports/K10_CD_REWARD_CORRECTNESS_AUDIT.md",
+      "size_bytes": 4418,
+      "sha256": "78b726f059c70c246ba30aa0e6b72c1c53742f991cd77f37f4e1b835100597ac"
+    },
+    {
+      "path": "cd_reports/K10_CD_REWARD_CONVERGENCE_ANALYSIS.md",
+      "size_bytes": 15879,
+      "sha256": "2530bb5ab09f852c59d1a86d9f542f7bebddfd3e493a5586c12762b6fc81f912"
+    },
+    {
+      "path": "cd_reports/K10_CD_SUCCESS_FAILURE_ANALYSIS.md",
+      "size_bytes": 4952,
+      "sha256": "ada4974d00e7e70d07ab8ccebedb2d9589d2a254eb7f7935f35852cae19f4b7f"
+    },
+    {
+      "path": "cd_reports/K10_ACD_WEIGHT_ABLATION_REPORT.md",
+      "size_bytes": 4298,
+      "sha256": "af6c567ad6f201b9f6739368c4c31c10cf7f999494a17eafee5145041dca8518"
+    },
+    {
+      "path": "cd_reports/K10_ACD_MATCHED_TASK_ANALYSIS.md",
+      "size_bytes": 6144,
+      "sha256": "328040054e47b3fbcffa366d83ffef82d7f909d85221d15e63619c5717ab1dbe"
+    },
+    {
+      "path": "cd_reports/K10_ACD_SR_LATENCY_TRADEOFF.md",
+      "size_bytes": 3290,
+      "sha256": "47ddc0e04cbf26035c41517cc0855b71032483e01f5f2a4c74d073c686f5c984"
+    },
+    {
+      "path": "cd_reports/K9A_K10D_GATING_COMPARISON.md",
+      "size_bytes": 2909,
+      "sha256": "6c3215c769909b60e9036a2519599a5a50d85a91a02d0733f3143cff36c4b5f1"
+    },
+    {
+      "path": "cd_reports/K10_CD_NEXT_STAGE_RECOMMENDATION.md",
+      "size_bytes": 1117,
+      "sha256": "0fdfbea7bdbe7d6175046ccf2be14cbeb740084a1238c8c78e192d9946b48ef1"
+    },
+    {
+      "path": "cd_reports/K10_C_EXT_TD3_SAC_REPORT.md",
+      "size_bytes": 1867,
+      "sha256": "827f5ed5d13b78667ae80e54887db669c3d3342251fd8bae4b140173e38d78cb"
+    },
+    {
+      "path": "cd_data/K10_CD_EPISODE_METRICS.csv",
+      "size_bytes": 12613977,
+      "sha256": "cec0bf1041d5b1b0617754de098494ae2f995805c07c871bb2294ff53611e6bd"
+    },
+    {
+      "path": "cd_data/K10_CD_M100_SOURCE_DATA.csv",
+      "size_bytes": 7675093,
+      "sha256": "dbf0de4a6f3abd6281bd06f102d7e596d17d0b940d95ea7284dc8a9e8bf24f07"
+    },
+    {
+      "path": "cd_data/K10_CD_FIRST500_LAST500_COMPARISON.csv",
+      "size_bytes": 3025,
+      "sha256": "df7469c3f85cd015d228ca8a591f0ffeb4e2f06557a5f5e1a96be0aff6bfec75"
+    },
+    {
+      "path": "cd_data/K10_ACD_LAST500_COMPARISON.csv",
+      "size_bytes": 4993,
+      "sha256": "60d630a1588cd1fada41fe3465b901da8a0a2860c9cd8affda4b93c71f1dffdf"
+    },
+    {
+      "path": "cd_data/K10_ACD_LAST1000_COMPARISON.csv",
+      "size_bytes": 5056,
+      "sha256": "82e248214c8990afbcb4fe247697698b7ca882e9a36ad88a949af4616dd42621"
+    },
+    {
+      "path": "cd_data/K10_ACD_REWARD_STABILITY.csv",
+      "size_bytes": 3974,
+      "sha256": "070ecee9a8f31bbe625a28c7cc62b1f40051b1be48b3be81bb073b506c37abfc"
+    },
+    {
+      "path": "cd_data/K10_ACD_ALGORITHM_SEPARATION.csv",
+      "size_bytes": 6516,
+      "sha256": "6a281aae440da8e4b3bcdf03d9158b7d0433abe7249f5ea918fac88169ca7096"
+    },
+    {
+      "path": "cd_data/K10_ACD_COMMON_REFERENCE_REWARD.csv",
+      "size_bytes": 50655,
+      "sha256": "e8f58fd328528138dff81670c9499bcec58c4dc065e4e6a26950a1fb30cc8398"
+    },
+    {
+      "path": "cd_data/K10_ACD_MATCHED_TASK_COMPARISON.csv",
+      "size_bytes": 25528,
+      "sha256": "dd3e81faea16fa28c8cc5ea82f137306caa67061327588b6d54b361ed1e67eee"
+    },
+    {
+      "path": "cd_data/K10_ACD_SR_LATENCY_TRADEOFF.csv",
+      "size_bytes": 5951,
+      "sha256": "d2d73fc0395769a56b5334f06b988ffad311ccaf3d7957ca9b4955ea64b8a06d"
+    },
+    {
+      "path": "cd_data/K10_C_EXT_TD3_SAC_EPISODE_METRICS.csv",
+      "size_bytes": 4172073,
+      "sha256": "4e90da3811770bf724261abb78f713bfe10c1e6ea88e26ecfb4d658fbdb98ce9"
+    },
+    {
+      "path": "cd_data/K10_C_EXT_TD3_SAC_M100_SOURCE_DATA.csv",
+      "size_bytes": 2557564,
+      "sha256": "f30919c8067d5b7ee5a55fc9fdd3f74182924e17928fb9dd8f165dccc52d3f11"
+    },
+    {
+      "path": "cd_data/K10_C_FIVE_ALGORITHMS_M100_SOURCE_DATA.csv",
+      "size_bytes": 2173663,
+      "sha256": "cc43629fb3a23ff0d5da33411befcab999934aa6a17d48244e58c1a1217da1ea"
+    },
+    {
+      "path": "cd_data/K10_C_EXT_TD3_SAC_SUMMARY.json",
+      "size_bytes": 18607,
+      "sha256": "180a97ecfa1579445e52425cf84a30a2e48082bca250282c78a4f2d5dacb04ee"
+    },
+    {
+      "path": "cd_manifests/K10_CD_CHECKPOINT_MANIFEST.json",
+      "size_bytes": 63770,
+      "sha256": "9747621579662b663bbb4badb762fec1d7028379871c49cba9aadb1627a51f55"
+    },
+    {
+      "path": "cd_plots/K10_ACD_LAST500_COMPARISON.png",
+      "size_bytes": 357729,
+      "sha256": "bc3ed1e5318dae0a92860f651347374189b66df862c2932bbda03db8a009216a"
+    },
+    {
+      "path": "cd_plots/K10_ACD_PER_ALGORITHM_M100_3x3.png",
+      "size_bytes": 1480064,
+      "sha256": "e0db534a6ffd89f6f0ac17f17d6dfe376efd2ffca9c6157221e3b7928ba5c806"
+    },
+    {
+      "path": "cd_plots/K10_ACD_REWARD_ZOOM_M100.png",
+      "size_bytes": 462767,
+      "sha256": "667d655faf8d94119b4068bc6aa5ba4a7d685fbd804762379c46bd087b9a4e09"
+    },
+    {
+      "path": "cd_plots/K10_ACD_REWARD_ZOOM_M100_0_1.png",
+      "size_bytes": 315603,
+      "sha256": "8d013244b1124ff60dc89aba553f5c6f5eade9727789d4797d64ba270ec97631"
+    },
+    {
+      "path": "cd_plots/K10_ACD_SR_LATENCY_TRADEOFF.png",
+      "size_bytes": 113430,
+      "sha256": "e0555447a72e79fc94c038b7af6eeaa05dfa4c3accfdaac67cd22bcf1a7566bd"
+    },
+    {
+      "path": "cd_plots/K10_ACD_SR_LATENCY_TRADEOFF_LAST1000.png",
+      "size_bytes": 118003,
+      "sha256": "59caadc907a82b6d524f756c8cae1e758af1c66feb0b1d7899533315ad86fb7d"
+    },
+    {
+      "path": "cd_plots/K10_ACD_WEIGHT_ABLATION_M100_3x3.png",
+      "size_bytes": 1160473,
+      "sha256": "3018b9e4ebdda80ac5510a132dab010491ceaa91136ae25d1b742901f8eb445e"
+    },
+    {
+      "path": "cd_plots/K10_CD_M100_2x3.png",
+      "size_bytes": 817312,
+      "sha256": "aba8e5ab85bf4919887e7c2461b8107d0d2df9da88ad75ca57d1ec032187dc90"
+    },
+    {
+      "path": "cd_plots/K10_CD_SUCCESS_FAILURE_DIAGNOSTICS.png",
+      "size_bytes": 331338,
+      "sha256": "5a96a5a92551baedcc8a4d2cb3893ea4d7e06f798931ea35b151a4882c19478e"
+    },
+    {
+      "path": "cd_plots/K10_C_FIVE_ALGORITHMS_M100.png",
+      "size_bytes": 569986,
+      "sha256": "8df0854532a844ace54d62b1ff9027e61c51a10a6c08b9cd515a315be8bbb32e"
+    },
+    {
+      "path": "cd_plots/K10_C_THREE_ALGORITHMS_M100.png",
+      "size_bytes": 446944,
+      "sha256": "014cbc6abf5f6c4cc5d15a00c28298aca3e9d6f56ac8bf000ee5706b80dd096d"
+    },
+    {
+      "path": "cd_plots/K9A_K10D_SUCCESS_GATING_COMPARISON.png",
+      "size_bytes": 883966,
+      "sha256": "26054a034fa9821069f0f7a9fc2c32ce69033d5e518baa3037e673b5d31c583e"
+    },
+    {
+      "path": "cd_plots/K10_ACD_LAST500_COMPARISON.pdf",
+      "size_bytes": 26493,
+      "sha256": "3bf1ca4a3eab7304c10aadd8edb5d9d424967408ddacf71e9f0424e013f93cdf"
+    },
+    {
+      "path": "cd_plots/K10_ACD_PER_ALGORITHM_M100_3x3.pdf",
+      "size_bytes": 559322,
+      "sha256": "5b8af9b45431090235a11a5502e13509c97eb6d39d16d5918b5ddcc7720d451c"
+    },
+    {
+      "path": "cd_plots/K10_ACD_REWARD_ZOOM_M100.pdf",
+      "size_bytes": 240528,
+      "sha256": "01cf77ce314bcebdb05f7eda3d60114ffeea0f3eda3c82f9ad7c4069e88f7dff"
+    },
+    {
+      "path": "cd_plots/K10_ACD_REWARD_ZOOM_M100_0_1.pdf",
+      "size_bytes": 229835,
+      "sha256": "bc86fa261d7bc430e4f53bb06079f31cd27dfacb27bc21dcc3a0fa91368e2887"
+    },
+    {
+      "path": "cd_plots/K10_ACD_SR_LATENCY_TRADEOFF.pdf",
+      "size_bytes": 20156,
+      "sha256": "7d18a11d6b64cf323dded57185b982b633b895ba8c06682ce322d17fc8e6a148"
+    },
+    {
+      "path": "cd_plots/K10_ACD_SR_LATENCY_TRADEOFF_LAST1000.pdf",
+      "size_bytes": 20239,
+      "sha256": "3cc186258abcdbb175e8de9517a11298daaba892913783f3143df757435e714e"
+    },
+    {
+      "path": "cd_plots/K10_ACD_WEIGHT_ABLATION_M100_3x3.pdf",
+      "size_bytes": 565433,
+      "sha256": "25c96e5f0492bdf5861ea6821c218de0a8c1e0455ebeeea53998892b3fa2073c"
+    },
+    {
+      "path": "cd_plots/K10_CD_M100_2x3.pdf",
+      "size_bytes": 384236,
+      "sha256": "e13de6783daf9465c03dcfb71e3a668b9750edd5fdad4c862e985a7dd1df1151"
+    },
+    {
+      "path": "cd_plots/K10_CD_SUCCESS_FAILURE_DIAGNOSTICS.pdf",
+      "size_bytes": 21806,
+      "sha256": "730a9f50a18179adf96ab6b4ea470b20997c1fc13298afb54f5854eedf7a61eb"
+    },
+    {
+      "path": "cd_plots/K10_C_FIVE_ALGORITHMS_M100.pdf",
+      "size_bytes": 317631,
+      "sha256": "f5de768edd361ec56731b6e6c37c641cfa137c14ba215862ddd48a0f1a784b55"
+    },
+    {
+      "path": "cd_plots/K10_C_THREE_ALGORITHMS_M100.pdf",
+      "size_bytes": 201012,
+      "sha256": "5459139cfc099d7ce5a5bd510a02dc0d1ed59441cf07f6199306fbacd514da29"
+    },
+    {
+      "path": "cd_plots/K9A_K10D_SUCCESS_GATING_COMPARISON.pdf",
+      "size_bytes": 400534,
+      "sha256": "4c2999a07cdc8b07540511d8d360f7ef6de0e7e082c04fb0f258ebc38a567fee"
+    },
+    {
+      "path": "cd_plots/K10_ACD_LAST500_COMPARISON_source.csv",
+      "size_bytes": 3185,
+      "sha256": "d902a5081a219ff2cf07e379020387ca2ea0d7be2214d2e7528f75d481f14509"
+    },
+    {
+      "path": "cd_plots/K10_ACD_PER_ALGORITHM_M100_3x3_source.csv",
+      "size_bytes": 2818872,
+      "sha256": "23308aa89e791466fe269e5d15570dd99902d58f21d87efdf1898ada7a1e31e7"
+    },
+    {
+      "path": "cd_plots/K10_ACD_REWARD_ZOOM_M100_0_1_source.csv",
+      "size_bytes": 1755675,
+      "sha256": "92e7e91342626cd14feb1d29b5a881264ffa0e0f816e9f1b4b4e7b0472cfb27d"
+    },
+    {
+      "path": "cd_plots/K10_ACD_REWARD_ZOOM_M100_source.csv",
+      "size_bytes": 1755675,
+      "sha256": "92e7e91342626cd14feb1d29b5a881264ffa0e0f816e9f1b4b4e7b0472cfb27d"
+    },
+    {
+      "path": "cd_plots/K10_ACD_SR_LATENCY_TRADEOFF_LAST1000_source.csv",
+      "size_bytes": 3150,
+      "sha256": "9dd5eb9a1ffe5104b53ccd951df3af96ab9ea1d01ee28d1e671866dcd3f78f92"
+    },
+    {
+      "path": "cd_plots/K10_ACD_SR_LATENCY_TRADEOFF_source.csv",
+      "size_bytes": 3174,
+      "sha256": "4d192c88d30b23639c08bb8d187b7e7c327b15f83ec7471de79cc9d87b2c2aa7"
+    },
+    {
+      "path": "cd_plots/K10_ACD_WEIGHT_ABLATION_M100_3x3_source.csv",
+      "size_bytes": 2796474,
+      "sha256": "fbe0552253ca239f7f5aa037be4e6d477f8c62330708bf9a8a84f7518ca85b17"
+    },
+    {
+      "path": "cd_plots/K10_CD_M100_2x3_source.csv",
+      "size_bytes": 1864205,
+      "sha256": "d068dbbdc2e6426b79b08b69e30e89ff02ab3289c5752c2720e32c1fefb929df"
+    },
+    {
+      "path": "cd_plots/K10_CD_SUCCESS_FAILURE_DIAGNOSTICS_source.csv",
+      "size_bytes": 2221,
+      "sha256": "2d54615e8eb59a7e223bb56fb22862881bc3623a3c734e5702cdf897d897dfbd"
+    },
+    {
+      "path": "cd_plots/K10_C_FIVE_ALGORITHMS_M100_source.csv",
+      "size_bytes": 2026621,
+      "sha256": "e5fb31012894705aac9ea0bc0db5053a98a3ceaeaa9df82b1a62ce02c8746638"
+    },
+    {
+      "path": "cd_plots/K10_C_THREE_ALGORITHMS_M100_source.csv",
+      "size_bytes": 932009,
+      "sha256": "9737f363b7e24f5b3001d12bcccc71b3c953311b4322aa231b92e798ae7326f8"
+    },
+    {
+      "path": "cd_plots/K9A_K10D_SUCCESS_GATING_COMPARISON_source.csv",
+      "size_bytes": 1621130,
+      "sha256": "8427c6a65c039b4312190fb6aeb0c7eeea0d547f903defadc6123ffc1236761d"
+    },
+    {
+      "path": "K10-C/dqn/effective_config.json",
+      "size_bytes": 5755,
+      "sha256": "199e7f20662e73b24fa9357cb018452cb4b4b4a5c7c188c2b78d1193b8995260"
+    },
+    {
+      "path": "K10-C/dqn/training_summary.json",
+      "size_bytes": 726,
+      "sha256": "792974de9190e5985045d054cffd7d89449718be6c21f3cb80496ff038ac6c6d"
+    },
+    {
+      "path": "K10-C/dqn/final_buffer_audit.json",
+      "size_bytes": 181,
+      "sha256": "df337b08bc5da39e705b6789ace6ef3e9d349ecfbab2710525809b00772aa6f2"
+    },
+    {
+      "path": "K10-C/dqn/training_state.json",
+      "size_bytes": 322,
+      "sha256": "1c50ba7e07326b2c3f5abcc0e918a5dfa1e105513892ebbbbfb19e795cfee016"
+    },
+    {
+      "path": "K10-C/dqn/history.jsonl.gz",
+      "size_bytes": 2798259,
+      "sha256": "a17bba1f0a0421d7933929f2324b4a6f2c443fdccae8f5ed868a4edc4528dbf5"
+    },
+    {
+      "path": "K10-C/dqn/stage_stats_ep1000.json",
+      "size_bytes": 5106,
+      "sha256": "f2fd36ef717d821d6aa8e431883824b83b4c5b8200b17dc77e4035cf5266b800"
+    },
+    {
+      "path": "K10-C/dqn/stage_stats_ep2000.json",
+      "size_bytes": 5122,
+      "sha256": "136e48927b64d4dc944ff9b01897a0fcbd9f2eef86042d49da5a39b971f1edc2"
+    },
+    {
+      "path": "K10-C/dqn/stage_stats_ep3000.json",
+      "size_bytes": 5136,
+      "sha256": "8eb9a187149d5703ebf655c53d02932ef36c98c4668e6ed096693b438b35ad5e"
+    },
+    {
+      "path": "K10-C/dqn/stage_stats_ep4000.json",
+      "size_bytes": 5128,
+      "sha256": "876fc498213a735ea5bf2e704cebb00f123ce77356455cb35277bd126c712ef6"
+    },
+    {
+      "path": "K10-C/dqn/stage_stats_ep5000.json",
+      "size_bytes": 5114,
+      "sha256": "f9994125d679dad5ed15022732e3d7d5ddf3e6213b5493ccaee2d2f6b5750b40"
+    },
+    {
+      "path": "K10-C/ppo/effective_config.json",
+      "size_bytes": 6338,
+      "sha256": "9e01d9e9e2a76cfd2d9666c4e8c9bac5033829b41045f5f5fbcefe3ba3408b95"
+    },
+    {
+      "path": "K10-C/ppo/training_summary.json",
+      "size_bytes": 783,
+      "sha256": "f55a6f4e9230248c6cb30d44afa6f258b3e92e8af1b670f29d73de25f047849f"
+    },
+    {
+      "path": "K10-C/ppo/final_buffer_audit.json",
+      "size_bytes": 214,
+      "sha256": "b02c90e3c51799e6c71ab3a3a0a8401957858aa725e962641b90d5b33a69e7e7"
+    },
+    {
+      "path": "K10-C/ppo/training_state.json",
+      "size_bytes": 349,
+      "sha256": "50f7ea8999bba4cad6ee412a18bdb82317118c4b7ef97b3500a4998d9aaff7be"
+    },
+    {
+      "path": "K10-C/ppo/history.jsonl.gz",
+      "size_bytes": 2340229,
+      "sha256": "221f5e00ae02ddf5c50ef39dcb0157cd3a2c9b91191c044ad1b7219fad97ca18"
+    },
+    {
+      "path": "K10-C/ppo/stage_stats_ep1000.json",
+      "size_bytes": 5053,
+      "sha256": "9a0cfadfb2c2a23eb1e96bd7686786cc29df120f25d7a36e08dca9f6354de24c"
+    },
+    {
+      "path": "K10-C/ppo/stage_stats_ep2000.json",
+      "size_bytes": 5091,
+      "sha256": "755158a9c00da693bccfe464c20d7edb88145ff1884278ec227468e3d4e0e717"
+    },
+    {
+      "path": "K10-C/ppo/stage_stats_ep3000.json",
+      "size_bytes": 5100,
+      "sha256": "5e3409b631e36418ee3bbce758751bda934d48063d826ac07faf8daa2b88cede"
+    },
+    {
+      "path": "K10-C/ppo/stage_stats_ep4000.json",
+      "size_bytes": 5106,
+      "sha256": "8eec808c15d83cb4f269a4abd997be9e0708450f27d35679fcf0777900c7a82e"
+    },
+    {
+      "path": "K10-C/ppo/stage_stats_ep5000.json",
+      "size_bytes": 5096,
+      "sha256": "8207e8353815295758909eb4671c4a2f7edede385410dee6daa7d9f7a2f345c9"
+    },
+    {
+      "path": "K10-C/ddpg/effective_config.json",
+      "size_bytes": 5756,
+      "sha256": "6cb35a5f81910673e50673f22d5e7c1b927c10fc8b152a189743b7bfea2c8b5d"
+    },
+    {
+      "path": "K10-C/ddpg/training_summary.json",
+      "size_bytes": 728,
+      "sha256": "c2f195752dc2f0f921a7fda9f2d049e2a3473fece71795904c09331592799ee9"
+    },
+    {
+      "path": "K10-C/ddpg/final_buffer_audit.json",
+      "size_bytes": 181,
+      "sha256": "df337b08bc5da39e705b6789ace6ef3e9d349ecfbab2710525809b00772aa6f2"
+    },
+    {
+      "path": "K10-C/ddpg/training_state.json",
+      "size_bytes": 320,
+      "sha256": "12c62f1293d9f9257e208911673b866d5901fa29eed4b639809923f3eeed309f"
+    },
+    {
+      "path": "K10-C/ddpg/history.jsonl.gz",
+      "size_bytes": 2964327,
+      "sha256": "286711fa64f3b167cd27946e69af407315448c1b629e7c9b2a4708c570751a2d"
+    },
+    {
+      "path": "K10-C/ddpg/stage_stats_ep1000.json",
+      "size_bytes": 5162,
+      "sha256": "bc1c8dab4cc89bef054574122776588d084dcfb9940ec3f260706d616309ea05"
+    },
+    {
+      "path": "K10-C/ddpg/stage_stats_ep2000.json",
+      "size_bytes": 5132,
+      "sha256": "6a9d107abad749705d2c2ecc1e8e18689a2e5e7aa4a116b516b82d0fb9c84504"
+    },
+    {
+      "path": "K10-C/ddpg/stage_stats_ep3000.json",
+      "size_bytes": 5140,
+      "sha256": "e249580417562b1d6fe4bc62b11234a4cc7e2e401aaf527fb246f0be1a3742cf"
+    },
+    {
+      "path": "K10-C/ddpg/stage_stats_ep4000.json",
+      "size_bytes": 5164,
+      "sha256": "c1690278c9f51e4f33935650d823d38f13ee98de2e86c1f75be902cb0e44775d"
+    },
+    {
+      "path": "K10-C/ddpg/stage_stats_ep5000.json",
+      "size_bytes": 5154,
+      "sha256": "dd78d92a813a5397049ba87de571cb75d470832e24b652121374a1f1c55120a8"
+    },
+    {
+      "path": "K10-D/dqn/effective_config.json",
+      "size_bytes": 5755,
+      "sha256": "c55d3c0832ff9b317379a8df1b80b3251cbf3086c430d8b5c6cd102cb7086f14"
+    },
+    {
+      "path": "K10-D/dqn/training_summary.json",
+      "size_bytes": 726,
+      "sha256": "3301376c1576a8fe803842427735384df0bd97cd0e1f09ad740af61a66d7cf1c"
+    },
+    {
+      "path": "K10-D/dqn/final_buffer_audit.json",
+      "size_bytes": 181,
+      "sha256": "df337b08bc5da39e705b6789ace6ef3e9d349ecfbab2710525809b00772aa6f2"
+    },
+    {
+      "path": "K10-D/dqn/training_state.json",
+      "size_bytes": 322,
+      "sha256": "c948a4d256dc176aaec116d5a57d4d13d44ca0f7a76c9895d6faf4e70b8ec662"
+    },
+    {
+      "path": "K10-D/dqn/history.jsonl.gz",
+      "size_bytes": 2805961,
+      "sha256": "35fb7549ebb1b86aa89adde1b706124a5c45c96250eb7dba8f113a2b7d1f3742"
+    },
+    {
+      "path": "K10-D/dqn/stage_stats_ep1000.json",
+      "size_bytes": 5149,
+      "sha256": "17c5eb58aefae6ad242b2d168321f0bbaa7524bf076259de4573e2e19e042eea"
+    },
+    {
+      "path": "K10-D/dqn/stage_stats_ep2000.json",
+      "size_bytes": 5141,
+      "sha256": "b363f977dd3fb0a016d4c79a00ca10e4cf8e0e051c4001e81ec5602a4c77f6fb"
+    },
+    {
+      "path": "K10-D/dqn/stage_stats_ep3000.json",
+      "size_bytes": 5171,
+      "sha256": "8bc3e584a2d06e4531e62186d613ced44153ff60888d86ca98d265faa4ac231b"
+    },
+    {
+      "path": "K10-D/dqn/stage_stats_ep4000.json",
+      "size_bytes": 5156,
+      "sha256": "323b0cb11f5fe5f605ca29e04bf67fae078115b098318265ecc3608cd7a9350c"
+    },
+    {
+      "path": "K10-D/dqn/stage_stats_ep5000.json",
+      "size_bytes": 5138,
+      "sha256": "f041ceb34a6e1e9c32df747b50d125fbc47074f66ee8e7c9b48389a5da345d0c"
+    },
+    {
+      "path": "K10-D/ppo/effective_config.json",
+      "size_bytes": 6338,
+      "sha256": "fff863d1d706c471d838ed9365f5731b71de3b61b9f095f8b8d56bfe9ff28089"
+    },
+    {
+      "path": "K10-D/ppo/training_summary.json",
+      "size_bytes": 783,
+      "sha256": "56dc8949b695302b59f2e1a1fb9909dad4631d5031d1b350c371206e9ba528ee"
+    },
+    {
+      "path": "K10-D/ppo/final_buffer_audit.json",
+      "size_bytes": 214,
+      "sha256": "b02c90e3c51799e6c71ab3a3a0a8401957858aa725e962641b90d5b33a69e7e7"
+    },
+    {
+      "path": "K10-D/ppo/training_state.json",
+      "size_bytes": 349,
+      "sha256": "cb663a58cd2e93dde390125f40cacbbeababa4a573d85eb9037f9093b81c833d"
+    },
+    {
+      "path": "K10-D/ppo/history.jsonl.gz",
+      "size_bytes": 2311737,
+      "sha256": "50bcbee8734b0772b289e3dff6c578d96daaf4c3d4cdb7701622f63ee667af81"
+    },
+    {
+      "path": "K10-D/ppo/stage_stats_ep1000.json",
+      "size_bytes": 5128,
+      "sha256": "6ed12ade863fba217cc8cf49e4fa957e8dfbbbbe9229ff926bbe6a7694a7c793"
+    },
+    {
+      "path": "K10-D/ppo/stage_stats_ep2000.json",
+      "size_bytes": 5142,
+      "sha256": "19a4aa53edce975029c8288e7b7b8b9ea7fa3362445b72d2e21e1d144fe43579"
+    },
+    {
+      "path": "K10-D/ppo/stage_stats_ep3000.json",
+      "size_bytes": 5172,
+      "sha256": "00c0fd86c9d89b06129b0c80817316d4d5354483b9157fec90ee727102b0ae5b"
+    },
+    {
+      "path": "K10-D/ppo/stage_stats_ep4000.json",
+      "size_bytes": 5143,
+      "sha256": "3aaf189dd35bf0907e83d66f0337ae20bee9b5476c6d4d04f92f361b8345bec4"
+    },
+    {
+      "path": "K10-D/ppo/stage_stats_ep5000.json",
+      "size_bytes": 5154,
+      "sha256": "e8ca95242559f4b30c3d3dfa4914829046cb30cb9bbbda0326152fcdc09e8d3d"
+    },
+    {
+      "path": "K10-D/ddpg/effective_config.json",
+      "size_bytes": 5756,
+      "sha256": "a41ba5f4b43f20abc4a494c7c1005f1942501f82243a32206f4a1d00bb833a13"
+    },
+    {
+      "path": "K10-D/ddpg/training_summary.json",
+      "size_bytes": 727,
+      "sha256": "3697b9102be026aef6bb5da38761d06e142da46cc7d41191ab81ec18def65dd7"
+    },
+    {
+      "path": "K10-D/ddpg/final_buffer_audit.json",
+      "size_bytes": 181,
+      "sha256": "df337b08bc5da39e705b6789ace6ef3e9d349ecfbab2710525809b00772aa6f2"
+    },
+    {
+      "path": "K10-D/ddpg/training_state.json",
+      "size_bytes": 319,
+      "sha256": "fea24571c3e56c80bf8873c9014d7e52a488d74ab47ae1014a248d5502fdc573"
+    },
+    {
+      "path": "K10-D/ddpg/history.jsonl.gz",
+      "size_bytes": 3051483,
+      "sha256": "31b450fb1eb5c587313f5aba0c86e10ac1ce8ebc3d6d5861e911222d8eae7ac1"
+    },
+    {
+      "path": "K10-D/ddpg/stage_stats_ep1000.json",
+      "size_bytes": 5153,
+      "sha256": "da02c319013a4a118e315df98c3ba997ec627e3a5932839e6ac1aa3cb5dd05e6"
+    },
+    {
+      "path": "K10-D/ddpg/stage_stats_ep2000.json",
+      "size_bytes": 5143,
+      "sha256": "e3e27c6ab254c648523c163a2177b3511899d6080e63a0d7117aecb58fdfb678"
+    },
+    {
+      "path": "K10-D/ddpg/stage_stats_ep3000.json",
+      "size_bytes": 5174,
+      "sha256": "666da919246f9cb7bd11418b401aecdead0bf4e609e420bde67c59068fdc4b19"
+    },
+    {
+      "path": "K10-D/ddpg/stage_stats_ep4000.json",
+      "size_bytes": 5147,
+      "sha256": "adc990d8196e5670ff0252c94a9069423256d08b7adfc47265c9bd3f9f19d27e"
+    },
+    {
+      "path": "K10-D/ddpg/stage_stats_ep5000.json",
+      "size_bytes": 5135,
+      "sha256": "165d6c4b88784ae7f219bc03fc347901e2f4ce1d5fc5a20609fffb693422fc6d"
+    },
+    {
+      "path": "K10-C/td3/effective_config.json",
+      "size_bytes": 6259,
+      "sha256": "ff42ae86f988eb6de4af3edbf45054f7697f5d7f2172142f57422fc734764f67"
+    },
+    {
+      "path": "K10-C/td3/training_summary.json",
+      "size_bytes": 890,
+      "sha256": "8ced93ece6e3592bba9ef8efcdca3f9dfebc585050b45877ffc21a1c434298f2"
+    },
+    {
+      "path": "K10-C/td3/final_buffer_audit.json",
+      "size_bytes": 181,
+      "sha256": "df337b08bc5da39e705b6789ace6ef3e9d349ecfbab2710525809b00772aa6f2"
+    },
+    {
+      "path": "K10-C/td3/training_state.json",
+      "size_bytes": 322,
+      "sha256": "6f8c8ce5a5822eb322f272015432bcbcf160b568dd67626f8043689d8b229d1d"
+    },
+    {
+      "path": "K10-C/td3/history.jsonl.gz",
+      "size_bytes": 2640659,
+      "sha256": "05c5d866bbef7f586806dbc8810e3eee503d88e588cd71061e17a6a9b59eca95"
+    },
+    {
+      "path": "K10-C/td3/stage_stats_ep1000.json",
+      "size_bytes": 5062,
+      "sha256": "73062e0c7574a899f31d500d40a1f38f54572a90fe46bf6daec5c474263dacc1"
+    },
+    {
+      "path": "K10-C/td3/stage_stats_ep2000.json",
+      "size_bytes": 5125,
+      "sha256": "a1a12274b97e23c6431664d09740f45b2264c824b73ebec6b12051cc8fc5126c"
+    },
+    {
+      "path": "K10-C/td3/stage_stats_ep3000.json",
+      "size_bytes": 5123,
+      "sha256": "c94302f214c2b022cd8d9b89fbb08bcd4a42a738575407da2844df5f5c7277a2"
+    },
+    {
+      "path": "K10-C/td3/stage_stats_ep4000.json",
+      "size_bytes": 5106,
+      "sha256": "c65b7fb46fae92b6019c69679e3c1659a095f228d981a16040f111e9b5882fa2"
+    },
+    {
+      "path": "K10-C/td3/stage_stats_ep5000.json",
+      "size_bytes": 5104,
+      "sha256": "3ea10ac3f531394cc2d0e0d7ba298c472518118411fd0147811475fc0f04bd70"
+    },
+    {
+      "path": "K10-C/sac/effective_config.json",
+      "size_bytes": 6127,
+      "sha256": "6bddf537ade6c840315bdb1c4f87230d6093c69e55622fb97338a29c21e71abd"
+    },
+    {
+      "path": "K10-C/sac/training_summary.json",
+      "size_bytes": 890,
+      "sha256": "250fd798e2f4a15816ee07342d62d617391797f916577be8decdee4789720582"
+    },
+    {
+      "path": "K10-C/sac/final_buffer_audit.json",
+      "size_bytes": 181,
+      "sha256": "df337b08bc5da39e705b6789ace6ef3e9d349ecfbab2710525809b00772aa6f2"
+    },
+    {
+      "path": "K10-C/sac/training_state.json",
+      "size_bytes": 322,
+      "sha256": "25fa7d67529d86953a73da5d332235a1542a9b06f85015ede658dcfe523654e4"
+    },
+    {
+      "path": "K10-C/sac/history.jsonl.gz",
+      "size_bytes": 3135410,
+      "sha256": "254ee48b57c9ff654e37d8ee20e08950e0c9f2cf8acea6ec6c64bc94b3b6b051"
+    },
+    {
+      "path": "K10-C/sac/stage_stats_ep1000.json",
+      "size_bytes": 5155,
+      "sha256": "c158cf13b4210e7dcde9b43003b5680c73f47b152a8e53db5a4e7cb361b3008f"
+    },
+    {
+      "path": "K10-C/sac/stage_stats_ep2000.json",
+      "size_bytes": 5157,
+      "sha256": "906a2439712725ecbf7d8f66bfa7c0c34a2f94be4f4a7aa37ef130269740c267"
+    },
+    {
+      "path": "K10-C/sac/stage_stats_ep3000.json",
+      "size_bytes": 5156,
+      "sha256": "017c1ec76758ddebddc8eedbda3ba42df6f7104490078a6948165510a46a68f5"
+    },
+    {
+      "path": "K10-C/sac/stage_stats_ep4000.json",
+      "size_bytes": 5128,
+      "sha256": "03380185e9807942585caf5ea0ebe8c9b5a5b8fea74f701672231cec20b1b6de"
+    },
+    {
+      "path": "K10-C/sac/stage_stats_ep5000.json",
+      "size_bytes": 5137,
+      "sha256": "f993cec26fdc6d049c6ffb18e7f73bfbf9840ee652a82ce3fc822d259eb8135f"
+    }
+  ],
+  "checkpoint_manifest": "cd_manifests/K10_CD_CHECKPOINT_MANIFEST.json",
+  "per_run_artifacts": {
+    "K10-C-DQN": {
+      "dir": "K10-C/dqn",
+      "files": [
+        "effective_config.json",
+        "training_summary.json",
+        "final_buffer_audit.json",
+        "training_state.json",
+        "stage_stats_ep1000.json",
+        "stage_stats_ep2000.json",
+        "stage_stats_ep3000.json",
+        "stage_stats_ep4000.json",
+        "stage_stats_ep5000.json",
+        "history.jsonl.gz"
+      ],
+      "history_rows": 5000
+    },
+    "K10-C-PPO": {
+      "dir": "K10-C/ppo",
+      "files": [
+        "effective_config.json",
+        "training_summary.json",
+        "final_buffer_audit.json",
+        "training_state.json",
+        "final_residual_update.json",
+        "stage_stats_ep1000.json",
+        "stage_stats_ep2000.json",
+        "stage_stats_ep3000.json",
+        "stage_stats_ep4000.json",
+        "stage_stats_ep5000.json",
+        "history.jsonl.gz"
+      ],
+      "history_rows": 5000
+    },
+    "K10-C-DDPG": {
+      "dir": "K10-C/ddpg",
+      "files": [
+        "effective_config.json",
+        "training_summary.json",
+        "final_buffer_audit.json",
+        "training_state.json",
+        "stage_stats_ep1000.json",
+        "stage_stats_ep2000.json",
+        "stage_stats_ep3000.json",
+        "stage_stats_ep4000.json",
+        "stage_stats_ep5000.json",
+        "history.jsonl.gz"
+      ],
+      "history_rows": 5000
+    },
+    "K10-D-DQN": {
+      "dir": "K10-D/dqn",
+      "files": [
+        "effective_config.json",
+        "training_summary.json",
+        "final_buffer_audit.json",
+        "training_state.json",
+        "stage_stats_ep1000.json",
+        "stage_stats_ep2000.json",
+        "stage_stats_ep3000.json",
+        "stage_stats_ep4000.json",
+        "stage_stats_ep5000.json",
+        "history.jsonl.gz"
+      ],
+      "history_rows": 5000
+    },
+    "K10-D-PPO": {
+      "dir": "K10-D/ppo",
+      "files": [
+        "effective_config.json",
+        "training_summary.json",
+        "final_buffer_audit.json",
+        "training_state.json",
+        "final_residual_update.json",
+        "stage_stats_ep1000.json",
+        "stage_stats_ep2000.json",
+        "stage_stats_ep3000.json",
+        "stage_stats_ep4000.json",
+        "stage_stats_ep5000.json",
+        "history.jsonl.gz"
+      ],
+      "history_rows": 5000
+    },
+    "K10-D-DDPG": {
+      "dir": "K10-D/ddpg",
+      "files": [
+        "effective_config.json",
+        "training_summary.json",
+        "final_buffer_audit.json",
+        "training_state.json",
+        "stage_stats_ep1000.json",
+        "stage_stats_ep2000.json",
+        "stage_stats_ep3000.json",
+        "stage_stats_ep4000.json",
+        "stage_stats_ep5000.json",
+        "history.jsonl.gz"
+      ],
+      "history_rows": 5000
+    },
+    "K10-C-TD3": {
+      "dir": "K10-C/td3",
+      "files": [
+        "effective_config.json",
+        "training_summary.json",
+        "final_buffer_audit.json",
+        "training_state.json",
+        "stage_stats_ep1000.json",
+        "stage_stats_ep2000.json",
+        "stage_stats_ep3000.json",
+        "stage_stats_ep4000.json",
+        "stage_stats_ep5000.json",
+        "history.jsonl.gz"
+      ],
+      "history_rows": 5000
+    },
+    "K10-C-SAC": {
+      "dir": "K10-C/sac",
+      "files": [
+        "effective_config.json",
+        "training_summary.json",
+        "final_buffer_audit.json",
+        "training_state.json",
+        "stage_stats_ep1000.json",
+        "stage_stats_ep2000.json",
+        "stage_stats_ep3000.json",
+        "stage_stats_ep4000.json",
+        "stage_stats_ep5000.json",
+        "history.jsonl.gz"
+      ],
+      "history_rows": 5000
+    }
+  },
+  "unit_tests": {
+    "reward_unit_pass": true,
+    "smoke_all_pass": true
+  },
+  "notes": [
+    "K10-C (alpha=0.2,beta=0.8) and K10-D (alpha=0.3,beta=0.7), lambda_hist=0, D_ref=400ms, gamma=1; fixed additive latency reward, no success gating/failure refund; zero-service failure G=0.",
+    "New experiment: 6 runs x 5000 = 30000 episodes; historical K10-A/B: 10 runs x 5000 = 50000 episodes; cumulative K10-A/B/C/D: 16 runs x 5000 = 80000 episodes.",
+    "Single seed (42) exploratory comparison; no multi-seed significance or global optimum claim; K9-A/K9-C historical logs only DQN/DDPG common in comparison (PPO N/A).",
+    "Large checkpoints/replay remain on server with paths/SHA256 in K10_CD_CHECKPOINT_MANIFEST.json; repo contains compact metadata, stage stats, gzipped raw histories and analysis outputs.",
+    "K10-A/B historical report correction committed separately; no retraining of K10-A/B and no overwrite of its data/checkpoints."
+  ]
+}
