@@ -1,0 +1,393 @@
+{
+  "experiment": "K11",
+  "name": "K11 — Expert Quality Prior Enhancement and Multi-Objective Decision Analysis",
+  "repo_branch": "exp/citynav-mec-fixed50m-topdown",
+  "repo_remote": "JLU-MCNS-MEC/Citynav-mec-rl",
+  "k11_root_relative": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior",
+  "frozen_references": {
+    "k10_root": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency",
+    "k10a_dev300_val_seen_dir": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen",
+    "k7d_sr_root": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr",
+    "k10a_final_commit": "2111f18ac79f9f5dcb52e9d7ddc937c2f340d2a4",
+    "rule": "Historical K10-A/K7-D-SR artifacts are read-only; never overwrite or modify."
+  },
+  "reward": {
+    "family": "K10",
+    "config_name": "K10-A",
+    "implementation": "k10_common.K10Reward / ref_k10a (unchanged in K11-A/B)",
+    "formula": "G_i=0.1*S_i+0.9*(1-L_i/400) for T_i>0 with L_i=D_i/T_i; G_i=0 for T_i=0 failure; c_t=C_t/(N_t*400); r_lat=-0.9*(c_t-c_{t-1}); terminal(T>0) +0.9+0.1*S_i; gamma=1",
+    "alpha": 0.1,
+    "beta": 0.9,
+    "lambda_hist": 0.0,
+    "d_ref_ms": 400.0,
+    "gamma": 1.0,
+    "history_sr_window": 100,
+    "history_sr_prior_mean": 0.5,
+    "history_sr_prior_weight": 20.0,
+    "zero_service_boundary": "T_i=0 failure: G_i=0, L_i=null, c=0, no terminal 0.9, no fabricated service; included in mean reward and SR denominator, excluded from successful single-step latency",
+    "history_sr_state_feature": "reward.sr_base = H_raw (unclipped Beta-smoothed history SR of previous tasks) at index 128; independent of expert closed-loop SR"
+  },
+  "state": {
+    "base_127": "Stage-17 build_state17 (Stage-16 74 + energy 3 + candidate latency 10 + candidate energy 10 + deadline mask 10 + coverage mask 10 + feasible mask 10)",
+    "index_127": "cumulative_coll_latency_ms/10000",
+    "index_128": "reward.sr_base (history SR)",
+    "predictor_indices": "129:149 J1A_M action probabilities 5x4; 149:153 J1BC_M agreement 4; 153:154 J1BC_M disagreement 1",
+    "variants": {
+      "K10-A": {
+        "dim": 159,
+        "quality_indices": "154:159",
+        "quality_source": "pool stage14r dev_macro_f1 [small,medium,ts,tm,large]",
+        "quality_values": [
+          0.6132454103678778,
+          0.5994739901581578,
+          0.6459113914100157,
+          0.6421292805855306,
+          0.6394591636780703
+        ]
+      },
+      "K11-A": {
+        "dim": 159,
+        "mechanism": "replace Macro-F1 quality at 154:159 with frozen expert closed-loop navigation SR Q_SR",
+        "quality_indices": "154:159",
+        "quality_source": "K7D_EXPERT_SR_PRIOR.json Q_SR [small,medium,ts,tm,large]",
+        "quality_values": [
+          0.4633333333333333,
+          0.31666666666666665,
+          0.6033333333333334,
+          0.5,
+          0.5533333333333333
+        ]
+      },
+      "K11-B": {
+        "dim": 164,
+        "mechanism": "keep all 159 K10-A features (including Macro-F1 at 154:159) and append 5 Q_SR features at 159:164",
+        "appended_indices": "159:164",
+        "appended_source": "K7D_EXPERT_SR_PRIOR.json Q_SR [small,medium,ts,tm,large]",
+        "not_historical_k5_164_suitability": "Distinct from historical K5 164-d suitability state; here 159 K10-A + 5 frozen Q_SR."
+      }
+    },
+    "expert_order": [
+      "small",
+      "medium",
+      "ts",
+      "tm",
+      "large"
+    ],
+    "predictors": {
+      "J1A_M": {
+        "path": "experiments/17_dual_objective_mec_association/stage17d/p9_j/j1_predictors/action_prediction/J1A_M/best.pt",
+        "sha256_expected": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "frozen": true,
+        "retrained": false
+      },
+      "J1BC_M": {
+        "path": "experiments/17_dual_objective_mec_association/stage17d/p9_j/j1_predictors/disagreement_detection/J1BC_M/best.pt",
+        "sha256_expected": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6",
+        "frozen": true,
+        "retrained": false
+      }
+    }
+  },
+  "expert_prior": {
+    "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+    "pool": "stage14r",
+    "pool_config": "experiments/17_dual_objective_mec_association/configs/expert_pool_stage14r.json",
+    "frozen": true,
+    "no_val_seen_or_val_unseen_used": true,
+    "calibration_task_set": "fixed Dev-300",
+    "calibration_manifest": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k6_reward_weight_ablation/diagnostics/configs/dev300_manifest.json",
+    "calibration_manifest_sha256_expected": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+    "expert_checks": {
+      "small": {
+        "checkpoint": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt",
+        "sha256": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b"
+      },
+      "medium": {
+        "checkpoint": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt",
+        "sha256": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9"
+      },
+      "ts": {
+        "checkpoint": "/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt",
+        "sha256": "92f7e9caf135ee8c2a5cc19b219b19ec3e619730abb3a764b85dde88eb37e938"
+      },
+      "tm": {
+        "checkpoint": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt",
+        "sha256": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9"
+      },
+      "large": {
+        "checkpoint": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt",
+        "sha256": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b"
+      }
+    },
+    "overlap_note": "K7D prior calibrated on fixed Dev-300: overlap with expert Stage14 training 294/300 and internal dev 6/300; NOT an independent expert generalization estimate; 0 overlap with DRL train1000, predictor training, Val-Seen/Val-Unseen per K7D audit (to be reverified by K11 pre-audit)."
+  },
+  "training": {
+    "episodes": 5000,
+    "start_episode": 0,
+    "initialization": "from scratch; never load K10-A or other stage DRL weights; only frozen visual encoders/navigation experts/predictors reused",
+    "schedule": 4000,
+    "seed": 42,
+    "variants": [
+      "K11-A",
+      "K11-B"
+    ],
+    "algorithms": [
+      "dqn",
+      "ddpg",
+      "ppo"
+    ],
+    "gpu_mapping": {
+      "cuda:0": [
+        "K11-A/dqn",
+        "K11-B/dqn"
+      ],
+      "cuda:1": [
+        "K11-A/ddpg",
+        "K11-B/ddpg"
+      ],
+      "cuda:2": [
+        "K11-A/ppo",
+        "K11-B/ppo"
+      ]
+    },
+    "hyperparameters_source": "K10-A identical (train17c/train_config.json + K10 protocol overrides): batch128, warmup2000, replay_cap50000, hidden256, lr_dqn1e-4->3e-5, lr_actor3e-4->1e-4, tau0.005, target_sync_steps200, ppo_epochs4, ppo_clip0.2, gae_lambda0.95, update_every4, policy_delay2, ppo_rollout2048, ppo_minibatch128, ppo_entropy0.001, ppo_target_kl0.02, ppo_gae_lambda0.99; DQN n-step=5; linear lr over schedule4000; residual final PPO update",
+    "tasks_file": "experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+    "orders_file": "experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+    "env_config": "experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+    "threads_per_process": 4,
+    "checkpoint_save": {
+      "last_every": 100,
+      "stage_every": 500,
+      "milestone_every": 1000,
+      "scored_candidates": [
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000
+      ]
+    },
+    "server_run_root": "/data/citynav_mec/runs/p9_k/k11",
+    "server_log_dir": "/data/citynav_mec/logs/p9_k11"
+  },
+  "k11a_k11b_eval": {
+    "dev300_n": 300,
+    "val_seen_n": 2498,
+    "candidate_checkpoints_per_algo": [
+      1000,
+      1500,
+      2000,
+      2500,
+      3000,
+      3500,
+      4000,
+      4500,
+      5000
+    ],
+    "selection_criterion": "C1: max full-precision Dev-300 mean K10-A reward; tie: higher Dev-300 SR, lower successful avg single-step latency ms, lower episode, algo order dqn<ddpg<ppo",
+    "val_seen": "only selected checkpoints, full 2498 continuous non-sharded; no alternate standard; no Val-Unseen/Test-Unseen",
+    "history_sr_protocol": "independent per checkpoint/strategy, empty start, Beta prior mean0.5 weight20, window100, update after each task",
+    "action_selection": "deterministic act_p9(explore=False): masked argmax for DQN/DDPG; masked softmax argmax for PPO"
+  },
+  "k11c_checkpoint_reselection": {
+    "source": "existing K10-A Dev-300 journals (45 checkpoints = 5 algorithms x 9 episodes x 300 tasks); no retraining",
+    "candidate_episodes": [
+      1000,
+      1500,
+      2000,
+      2500,
+      3000,
+      3500,
+      4000,
+      4500,
+      5000
+    ],
+    "algorithms": [
+      "dqn",
+      "ddpg",
+      "td3",
+      "sac",
+      "ppo"
+    ],
+    "tie_rule_global": "Apply primary Cx metric descending/ascending as specified; if exact tie at full float64 precision: higher SR, then lower successful avg single-step latency ms, then higher LCSR@120ms, then lower episode, then fixed algorithm order dqn<ddpg<td3<sac<ppo.",
+    "criteria": {
+      "C1": {
+        "name": "max_dev300_mean_k10a_reward",
+        "primary": "dev300_avg_reward",
+        "direction": "max",
+        "scope": "all 45 checkpoints"
+      },
+      "C2": {
+        "name": "max_dev300_sr",
+        "primary": "dev300_sr",
+        "direction": "max",
+        "secondary_tie_before_global": "lower successful avg single-step latency ms",
+        "scope": "all 45 checkpoints"
+      },
+      "C3": {
+        "name": "max_dev300_lcsr_tau120",
+        "primary": "dev300_lcsr_120",
+        "direction": "max",
+        "primary_tau_ms": 120,
+        "sensitivity_tau_ms": [
+          100,
+          150,
+          200
+        ],
+        "scope": "all 45 checkpoints"
+      },
+      "C4": {
+        "name": "min_success_latency_subject_sr_ge_0.50",
+        "constraint": "dev300_sr >= 0.50",
+        "objective": "min successful avg single-step latency ms",
+        "infeasible_handling": "mark infeasible and report max-SR checkpoint; C4 contributes no unique Val-Seen selection unless feasible",
+        "scope": "all 45 checkpoints"
+      }
+    },
+    "lcsr_definition": "LCSR(tau) = (1/N) * sum_i 1[success_i=1 and valid_service_count_i>0 and (cumulative_e2e_ms_i/valid_service_count_i) <= tau] over all N tasks; tau in ms; full curve 0..400 step 1",
+    "val_seen": {
+      "unique_selected_checkpoints": "union of C1,C2,C3,C4 selections",
+      "reuse": "reuse existing K10-A Val-Seen formal selected + ep5000 supplement data iff exact protocol matches (same checkpoint, tasks/order, seed/history-SR init, deterministic action rule, reward), otherwise run new continuous 2498 test",
+      "historical_k10a_selected": [
+        "dqn:4000",
+        "ddpg:1500",
+        "td3:3000",
+        "sac:5000",
+        "ppo:5000"
+      ],
+      "historical_k10a_ep5000_supplement": [
+        "dqn:5000",
+        "ddpg:5000",
+        "td3:5000"
+      ]
+    }
+  },
+  "k11d_weight_sensitivity": {
+    "implementation_reference": "K7-D-SR exact weighted greedy: Q_SR frozen prior; D=d_coll_ms over feasible MECs; per-step reselection; U=alpha*minmax(Q_SR)+(1-alpha)*(1-minmax(D))",
+    "alpha_values": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "minmax_rule": "over feasible MECs at current step; if all feasible Q_SR equal or all D equal, normalized=0.0 for that term (implementation must exactly match K7-D-SR; audited in code)",
+    "tie_rules": {
+      "weighted": "argmax first occurrence (deterministic lower node index tie-break, exact K7D-SR implementation)",
+      "min_latency": "argmin d_coll_ms first occurrence (deterministic lower node index)",
+      "max_quality_sr": "max Q_SR with pure random tie using sha256(seed|task_id|decision_step); therefore alpha=1 is NOT equivalent to historical Max-Quality-SR unless ties never occur or selection matches",
+      "audit_requirement": "verify boundary equivalence alpha=0<->Min-Latency, alpha=0.5<->Weighted05-SR, alpha=1<->Max-Quality-SR per step including tie rules; do not blindly reuse non-equivalent historical results"
+    },
+    "splits": {
+      "dev300": 300,
+      "val_seen": 2498
+    },
+    "official_recommendation_rule": "pre-fixed before Val-Seen: primary official weight = alpha maximizing full-precision Dev-300 mean K10-A reward; exact tie: higher Dev-300 SR, lower successful avg single-step latency ms, lower alpha. Also report all Dev-300 Pareto-nondominated weights (SR vs successful avg single-step latency, and reward vs latency) as secondary sensitivity recommendations. Val-Seen all 11 weights used for sensitivity/Pareto only, never for unbiased selection.",
+    "reward_metric": "K10-A reward unchanged (G_i from k10_common.ref_k10a), plus SR, successful avg single-step latency, LCSR tau curve",
+    "reuse_rule": "reuse K7-D-SR/K10-A Val-Seen historical results only after verifying exact protocol equivalence including tie rule and identical per-task outcomes; otherwise rerun independently"
+  },
+  "metrics": {
+    "avg_reward": "mean over all tasks/N (300 Dev-300 or 2498 Val-Seen), including failures and T=0 zero reward",
+    "sr": "N_success/N",
+    "success_avg_single_step_latency_ms": "task-equal mean of L_i=D_i/T_i over successful tasks (strictly NOT sum D / sum T)",
+    "success_avg_cumulative_latency_ms": "mean D_i over successful tasks",
+    "success_avg_cumulative_latency_s": "mean D_i over successful tasks / 1000",
+    "lcsr_taus_ms": [
+      100,
+      120,
+      150,
+      200
+    ],
+    "lcsr_curve": {
+      "start_ms": 0,
+      "stop_ms": 400,
+      "step_ms": 1
+    },
+    "paired_common_success": "task-ID paired analyses vs Weighted05-SR and across K10-A/K11-A/K11-B with task-level bootstrap/t CI (paired success tasks and all-task outcome pairing)",
+    "training_stats": [
+      "first500",
+      "last500",
+      "last1000",
+      "change",
+      "std",
+      "SR fluctuation"
+    ]
+  },
+  "plots": {
+    "figures": 7,
+    "formats": [
+      "png_300dpi",
+      "pdf",
+      "source_csv",
+      "plot_script"
+    ],
+    "algorithm_colors": {
+      "dqn": "#1f77b4",
+      "ddpg": "#8c564b",
+      "ppo": "#2ca02c",
+      "sac": "#ff7f0e",
+      "td3": "#9467bd"
+    },
+    "plot_names": [
+      "fig1_k10a_k11a_k11b_training_curves_3x3",
+      "fig2_per_algorithm_k10a_k11a_k11b_3x3",
+      "fig3_k10a_checkpoint_selection_sensitivity",
+      "fig4_weight_sensitivity_2x2",
+      "fig5_sr_latency_pareto_scatter",
+      "fig6_lcsr_curves",
+      "fig7_val_seen_final_4metric_comparison"
+    ]
+  },
+  "deliverables": [
+    "K11_PRETRAIN_STATE_AND_REWARD_AUDIT.md",
+    "K11A_SR_REPLACEMENT_TRAINING_REPORT.md",
+    "K11B_SR_APPEND_TRAINING_REPORT.md",
+    "K11C_CHECKPOINT_RESELECTION_REPORT.md",
+    "K11D_WEIGHT_SENSITIVITY_REPORT.md",
+    "K11_DEV300_CHECKPOINT_SELECTION.md",
+    "K11_VAL_SEEN_CLOSED_LOOP_REPORT.md",
+    "K11_PARETO_AND_LCSR_ANALYSIS.md",
+    "K11_FINAL_COMPARATIVE_REPORT.md",
+    "K11_COMPLETION_MANIFEST.json",
+    "K11_ALL_METRICS.csv",
+    "K11_ALL_METRICS.json",
+    "K11_WEIGHT_SENSITIVITY.csv",
+    "K11_CHECKPOINT_SELECTION.csv",
+    "K11_PAIRED_SUCCESS_ANALYSIS.csv",
+    "K11_LCSR_CURVES.csv"
+  ],
+  "git_publish_stages": [
+    "stage1_state_reward_audit_config_tests",
+    "stage2_k11c_dev_analysis",
+    "stage3_k11d_weight_sensitivity",
+    "stage4_k11ab_training_completion",
+    "stage5_dev300_selection",
+    "stage6_val_seen_closed_loop",
+    "stage7_plots_reports_manifest_final"
+  ],
+  "monitoring": {
+    "report_interval_min": 30,
+    "watchdog_interval_min": 5,
+    "watchdog_checks": 14,
+    "stale_report_threshold_min": 45,
+    "persistent_files": [
+      "STATUS.md",
+      "progress.json",
+      "heartbeat.json",
+      "watchdog.log",
+      "latest_eta.json"
+    ],
+    "status_root": "/data/citynav_mec/logs/p9_k11"
+  }
+}

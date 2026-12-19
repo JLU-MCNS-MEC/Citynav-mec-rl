@@ -1,0 +1,562 @@
+{
+  "experiment": "K11",
+  "generated_at": "2026-12-19 22:29:14",
+  "config_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/configs/k11_config.json",
+  "config_sha256": "4114a73440a49e66ee711ac07f531e8c02c68d224493bffaf9f6e5a42c37352b",
+  "pretrain_audit_only": true,
+  "formal_training_started": false,
+  "expert_prior": {
+    "prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914",
+    "pool_config_sha256": "13b7055dd03142ae872f9f2e7eba1d2d2287d652023d7039cdcd1a4faac417f7",
+    "prior_frozen": true,
+    "no_val_seen_or_val_unseen_used": true,
+    "calibration_manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+    "expected_calibration_manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+    "calibration_manifest_sha_match": true,
+    "expert_order": [
+      "small",
+      "medium",
+      "ts",
+      "tm",
+      "large"
+    ],
+    "Q_SR_vector": [
+      0.4633333384990692,
+      0.3166666626930237,
+      0.6033333539962769,
+      0.5,
+      0.5533333420753479
+    ],
+    "MacroF1_vector": [
+      0.61324542760849,
+      0.5994740128517151,
+      0.6459113955497742,
+      0.6421293020248413,
+      0.6394591927528381
+    ],
+    "Q_SR_equals_success_over_n": true
+  },
+  "expert_checks": {
+    "small": {
+      "checkpoint": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt",
+      "checkpoint_sha256": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+      "sha_matches_prior": true,
+      "sha_matches_pool_config": true,
+      "macro_f1_prior": 0.6132454103678778,
+      "macro_f1_pool_config": 0.6132454103678778,
+      "Q_SR": 0.4633333333333333,
+      "closed_loop_success_count": 139,
+      "closed_loop_n_tasks": 300,
+      "expected_Q_SR_fraction": 0.4633333333333333
+    },
+    "medium": {
+      "checkpoint": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt",
+      "checkpoint_sha256": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+      "sha_matches_prior": true,
+      "sha_matches_pool_config": true,
+      "macro_f1_prior": 0.5994739901581578,
+      "macro_f1_pool_config": 0.5994739901581578,
+      "Q_SR": 0.31666666666666665,
+      "closed_loop_success_count": 95,
+      "closed_loop_n_tasks": 300,
+      "expected_Q_SR_fraction": 0.31666666666666665
+    },
+    "ts": {
+      "checkpoint": "/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt",
+      "checkpoint_sha256": "92f7e9caf135ee8c2a5cc19b219b19ec3e619730abb3a764b85dde88eb37e938",
+      "sha_matches_prior": true,
+      "sha_matches_pool_config": true,
+      "macro_f1_prior": 0.6459113914100157,
+      "macro_f1_pool_config": 0.6459113914100157,
+      "Q_SR": 0.6033333333333334,
+      "closed_loop_success_count": 181,
+      "closed_loop_n_tasks": 300,
+      "expected_Q_SR_fraction": 0.6033333333333334
+    },
+    "tm": {
+      "checkpoint": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt",
+      "checkpoint_sha256": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+      "sha_matches_prior": true,
+      "sha_matches_pool_config": true,
+      "macro_f1_prior": 0.6421292805855306,
+      "macro_f1_pool_config": 0.6421292805855306,
+      "Q_SR": 0.5,
+      "closed_loop_success_count": 150,
+      "closed_loop_n_tasks": 300,
+      "expected_Q_SR_fraction": 0.5
+    },
+    "large": {
+      "checkpoint": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt",
+      "checkpoint_sha256": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b",
+      "sha_matches_prior": true,
+      "sha_matches_pool_config": true,
+      "macro_f1_prior": 0.6394591636780703,
+      "macro_f1_pool_config": 0.6394591636780703,
+      "Q_SR": 0.5533333333333333,
+      "closed_loop_success_count": 166,
+      "closed_loop_n_tasks": 300,
+      "expected_Q_SR_fraction": 0.5533333333333333
+    }
+  },
+  "task_overlap": {
+    "dev300_n": 300,
+    "dev300_unique_episode_id": 300,
+    "dev300_unique_map_index": 300,
+    "val_seen_n": 2498,
+    "val_unseen_n": 2826,
+    "train1000_n": 1000,
+    "dev300_vs_train1000_episode_id_overlap": 0,
+    "dev300_vs_train1000_map_index_overlap": 0,
+    "dev300_vs_val_seen_episode_id_overlap": 0,
+    "dev300_vs_val_seen_coord_overlap": 0,
+    "dev300_vs_val_unseen_episode_id_overlap": 0,
+    "dev300_vs_val_unseen_coord_overlap": 0,
+    "dev300_vs_val_seen_map_index_overlap": 0,
+    "stage14_training_overlap_from_frozen_k7d_audit": {
+      "expert_gradient_train": 294,
+      "internal_dev_holdout": 6
+    },
+    "note": "K7-D-SR frozen audit reports Dev-300 300/300 inside Stage14 memmap pool (294 gradient train + 6 internal dev), 0 overlap with DRL train1000, predictor training tasks, Val-Seen, Val-Unseen; K11 alpha/beta quality vectors are frozen training-side calibration priors, not independent generalization estimates."
+  },
+  "state_layout": {
+    "K10-A_dim": 159,
+    "K11-A_dim": 159,
+    "K11-B_dim": 164,
+    "group_counts": {
+      "K10-A": 15,
+      "K11-A": 15,
+      "K11-B": 16
+    },
+    "predictor_indices": [
+      129,
+      154
+    ],
+    "base154_indices": [
+      0,
+      154
+    ],
+    "quality_order": [
+      "small",
+      "medium",
+      "ts",
+      "tm",
+      "large"
+    ],
+    "K10-A_quality": [
+      0.61324542760849,
+      0.5994740128517151,
+      0.6459113955497742,
+      0.6421293020248413,
+      0.6394591927528381
+    ],
+    "K11-A_quality": [
+      0.4633333384990692,
+      0.3166666626930237,
+      0.6033333539962769,
+      0.5,
+      0.5533333420753479
+    ],
+    "K11-B_quality_f1": [
+      0.61324542760849,
+      0.5994740128517151,
+      0.6459113955497742,
+      0.6421293020248413,
+      0.6394591927528381
+    ],
+    "K11-B_appended_sr": [
+      0.4633333384990692,
+      0.3166666626930237,
+      0.6033333539962769,
+      0.5,
+      0.5533333420753479
+    ],
+    "q_f1_equals_q_sr": false,
+    "q_f1_duplicate_of_q_sr": false,
+    "q_sr_unique_values": 5,
+    "q_f1_unique_values": 5,
+    "state_dimension_table": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/data/k11_state_dimension_table.csv",
+    "state_groups_table": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/data/k11_state_groups.csv"
+  },
+  "pure_state_assembly": {
+    "K10_A_equals_base154_plus_MacroF1": true,
+    "K11_A_equals_base154_plus_Q_SR": true,
+    "K11_B_first159_equals_K10_A": true,
+    "K11_B_last5_equals_Q_SR": true,
+    "MacroF1_present_in_K11_B_154_159": true,
+    "MacroF1_present_in_K11_A": false,
+    "no_duplicate_misalignment": true,
+    "Q_SR_equals_MacroF1": false
+  },
+  "reward_audit": {
+    "K11_reward_class": "K10Reward",
+    "config_name": "K10-A",
+    "alpha": 0.1,
+    "beta": 0.9,
+    "lambda_hist": 0.0,
+    "d_ref": 400.0,
+    "window": 100,
+    "prior": 20.0,
+    "identical_init_to_K10Reward_K10A": true,
+    "formula": "G_i=0.1*S_i+0.9*(1-L_i/400) for T_i>0 with L_i=D_i/T_i; G_i=0 for T_i=0 failure; c_t=C_t/(N_t*400); r_lat=-0.9*(c_t-c_{t-1}); terminal(T>0) +0.9+0.1*S_i; gamma=1",
+    "zero_service_boundary": "T_i=0 failure: G_i=0, L_i=null, c=0, no terminal 0.9, no fabricated service; included in mean reward and SR denominator, excluded from successful single-step latency",
+    "source_k10_common_sha256": "9405e4104af9b674897b68f7f01b69cf4e918c596d084803527e21a601a3d796",
+    "source_train_p9k10_sha256": "7e634c97ea2fd53244ba134d538426a0d3ef37e7e676a4a4a2a245bdd432581b",
+    "source_train_p9k11_sha256": "ba8504c5675f27b912627bac7cf78c337ebb711556e1eed5e6b1a0ef7104303b",
+    "source_k11_common_sha256": "6d37739fa7bf494fe9ada50bab0abd60aca2b4bbf1454e40b39c897d6f24748c",
+    "state_dependence_of_reward": "none: reward depends only on task outcome S_i, D_i, T_i and episode history flags; variant state does not enter reward",
+    "boundary_scenarios": [
+      {
+        "success": false,
+        "D_ms": 0.0,
+        "T": 0,
+        "formula_ref_k10a": 0.0,
+        "step_sum": 0.0,
+        "components_training_reward": 0.0,
+        "terminal_reward_component": 0.0,
+        "zero_service_zero_reward": true,
+        "identity_ok": true
+      },
+      {
+        "success": false,
+        "D_ms": 500.0,
+        "T": 4,
+        "formula_ref_k10a": 0.61875,
+        "step_sum": 0.61875,
+        "components_training_reward": 0.61875,
+        "terminal_reward_component": 0.9,
+        "zero_service_zero_reward": true,
+        "identity_ok": true
+      },
+      {
+        "success": true,
+        "D_ms": 120.0,
+        "T": 2,
+        "formula_ref_k10a": 0.865,
+        "step_sum": 0.865,
+        "components_training_reward": 0.865,
+        "terminal_reward_component": 1.0,
+        "zero_service_zero_reward": true,
+        "identity_ok": true
+      },
+      {
+        "success": true,
+        "D_ms": 800.0,
+        "T": 1,
+        "formula_ref_k10a": -0.8,
+        "step_sum": -0.8,
+        "components_training_reward": -0.8,
+        "terminal_reward_component": 1.0,
+        "zero_service_zero_reward": true,
+        "identity_ok": true
+      },
+      {
+        "success": false,
+        "D_ms": 0.0,
+        "T": 1,
+        "formula_ref_k10a": 0.9,
+        "step_sum": 0.9,
+        "components_training_reward": 0.9,
+        "terminal_reward_component": 0.9,
+        "zero_service_zero_reward": true,
+        "identity_ok": true
+      }
+    ],
+    "all_boundary_identity_ok": true
+  },
+  "predictor_sha_actual": {
+    "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+    "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+  },
+  "predictor_sha_match_expected": {
+    "J1A_M": true,
+    "J1BC_M": true
+  },
+  "predictor_frozen_eval": {
+    "model_a_eval": true,
+    "model_b_eval": true,
+    "model_a_requires_grad_any": false,
+    "model_b_requires_grad_any": false
+  },
+  "predictor_paths_documented": {
+    "J1A_M": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_j/j1_predictors/action_prediction/J1A_M/best.pt",
+    "J1BC_M": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_j/j1_predictors/disagreement_detection/J1BC_M/best.pt",
+    "files_exist": true
+  },
+  "pool_quality_match_q_f1": true,
+  "pool_sha_match_experts": {
+    "small": true,
+    "medium": true,
+    "ts": true,
+    "tm": true,
+    "large": true
+  },
+  "trajectory_audit": {
+    "device": "cuda:0",
+    "n_tasks": 3,
+    "deterministic_policy": "min d_coll_ms among feasible MEC (independent of variant state)",
+    "max_K10A_build_vs_original_k_common_build_state_diff": 0.0,
+    "K10A_state_exactly_equals_original_k_common_build_state": true,
+    "max_slice_invariant_diff": 0.0,
+    "slices_exact": true,
+    "all_variants_same_outcomes_and_rewards": true,
+    "max_episode_reward_diff_across_variants": 0.0,
+    "variant_state_records": [
+      {
+        "task_index": 2503,
+        "map": "birmingham_block_1",
+        "steps": 200,
+        "T": 200,
+        "D_ms": 18260.54494871657,
+        "success": false,
+        "reward_K10A": 0.6945688693269386,
+        "reward_K11A": 0.6945688693269386,
+        "reward_K11B": 0.6945688693269386,
+        "ref_k10a": 0.6945688693269385,
+        "episode_reward_max_abs_diff": 0.0,
+        "same_outcome_and_actions": true,
+        "states_compared_K11B_first159_eq_K10A": true,
+        "states_compared_K11A_first154_eq_K10A_first154": true,
+        "max_state_slice_diff": 0.0
+      },
+      {
+        "task_index": 2538,
+        "map": "birmingham_block_1",
+        "steps": 104,
+        "T": 104,
+        "D_ms": 9658.015655881076,
+        "success": true,
+        "reward_K10A": 0.7910525459064188,
+        "reward_K11A": 0.7910525459064188,
+        "reward_K11B": 0.7910525459064188,
+        "ref_k10a": 0.791052545906419,
+        "episode_reward_max_abs_diff": 0.0,
+        "same_outcome_and_actions": true,
+        "states_compared_K11B_first159_eq_K10A": true,
+        "states_compared_K11A_first154_eq_K10A_first154": true,
+        "max_state_slice_diff": 0.0
+      },
+      {
+        "task_index": 2545,
+        "map": "birmingham_block_1",
+        "steps": 62,
+        "T": 62,
+        "D_ms": 4860.287464515836,
+        "success": false,
+        "reward_K10A": 0.7236186000780543,
+        "reward_K11A": 0.7236186000780543,
+        "reward_K11B": 0.7236186000780543,
+        "ref_k10a": 0.7236186000780543,
+        "episode_reward_max_abs_diff": 0.0,
+        "same_outcome_and_actions": true,
+        "states_compared_K11B_first159_eq_K10A": true,
+        "states_compared_K11A_first154_eq_K10A_first154": true,
+        "max_state_slice_diff": 0.0
+      }
+    ],
+    "state_constant_feature_stats": {
+      "q_sr_across_states": 0.0,
+      "q_sr_min": 0.3166666626930237,
+      "q_sr_max": 0.6033333539962769,
+      "q_f1_across_states": 0.0,
+      "q_f1_min": 0.5994740128517151,
+      "q_f1_max": 0.6459113955497742
+    }
+  },
+  "network_replay_ppo_dim_tests": {
+    "dqn": {
+      "forward_shape": [
+        2,
+        10
+      ],
+      "first_layer_weight": [
+        256,
+        164
+      ]
+    },
+    "ddpg": {
+      "q_shape": [
+        2,
+        10
+      ],
+      "pi_shape": [
+        2,
+        10
+      ],
+      "first_q_weight": [
+        256,
+        164
+      ],
+      "first_pi_weight": [
+        256,
+        164
+      ]
+    },
+    "ppo": {
+      "logits_shape": [
+        2,
+        10
+      ],
+      "value_shape": [
+        2
+      ],
+      "first_layer_weight": [
+        256,
+        164
+      ]
+    },
+    "replay_164": {
+      "s_shape": [
+        16,
+        164
+      ],
+      "sample_s_shape": [
+        4,
+        164
+      ],
+      "audit": {
+        "size": 1,
+        "max_abs_reward_identity_diff": 0.0,
+        "nonterminal_terminal_bad": 0,
+        "bad_terminal_comp": 0,
+        "bad_zero_service_rows": 0,
+        "finite": true,
+        "pass": true
+      }
+    },
+    "ppo_buffer_164": {
+      "row_s_shape": [
+        164
+      ],
+      "rows": 1,
+      "audit": {
+        "n": 1,
+        "size": 1,
+        "max_abs_reward_identity_diff": 0.0,
+        "nonterminal_comp_nonzero": 0,
+        "bad_terminal_comp": 0,
+        "bad_zero_service_rows": 0,
+        "positive_r_latency": 0,
+        "finite": true,
+        "pass": true
+      }
+    }
+  },
+  "checkpoint_safety": {
+    "k10_checkpoint_checked": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_dqn/stage_1000.pt",
+    "k10_checkpoint_exists": true,
+    "k10_rejected": true,
+    "k10_reject_message": "K11 resume requires same K11 variant checkpoint (K11-A); historical/K10 weights forbidden",
+    "smoke_k11b_checkpoint": "/data/citynav_mec/logs/p9_k11/smoke/K11-B_ddpg/last.pt",
+    "smoke_k11b_exists": true,
+    "smoke_k11b_flags": {
+      "k11": true,
+      "k11_variant": "K11-B",
+      "k10": false,
+      "k10_ext": false,
+      "state_dim": 164,
+      "experiment": "K11-B"
+    },
+    "smoke_k11b_state_dim": 164,
+    "smoke_k11b_no_k10_load": true,
+    "cross_variant_rejected": true,
+    "cross_variant_message": "K11 resume requires same K11 variant checkpoint (K11-A); historical/K10 weights forbidden",
+    "smoke_k11a_state_dim": 159,
+    "smoke_k11a_flags": {
+      "k11": true,
+      "k11_variant": "K11-A",
+      "k10": false,
+      "state_dim": 159,
+      "experiment": "K11-A"
+    }
+  },
+  "constant_feature_analysis": {
+    "constant_five_dims_all_variants": true,
+    "K11-A_quality_mean": 0.48733333945274354,
+    "K11-A_quality_std": 0.09764790075745225,
+    "K11-A_quality_min": 0.3166666626930237,
+    "K11-A_quality_max": 0.6033333539962769,
+    "K11-B_appended_mean": 0.48733333945274354,
+    "K11-B_appended_std": 0.09764790075745225,
+    "K11-B_MacroF1_mean": 0.6280438661575317,
+    "K11-B_MacroF1_std": 0.018347687008655314,
+    "q_sr_macro_f1_pearson": 0.9193441435831355,
+    "rank_Q_SR": {
+      "ts": 1,
+      "large": 2,
+      "tm": 3,
+      "small": 4,
+      "medium": 5
+    },
+    "rank_MacroF1": {
+      "ts": 1,
+      "tm": 2,
+      "large": 3,
+      "small": 4,
+      "medium": 5
+    },
+    "input_normalization_check": "Agent state is passed raw to networks (first layer Linear(dim,256), no input standardization). Predictor featurization applies its own NORM only to the predictor's feature vector (state129 + visual/pose features); expert quality dims 154:164 are appended after predictor normalization and remain exact raw values. Verified on real states max slice diff 0.0.",
+    "bias_absorption": "Because the 5 quality dims are constant across all tasks/steps for a given variant, for any linear first layer the contribution of those columns is w_const @ q, a fixed per-hidden-unit offset mathematically absorbable into the layer bias. Gradients to those weights are proportional to q and act as an extra effective bias signal; they cannot encode task-specific information. They can still encode fixed expert-priority preferences relative to the 10 action logits via downstream weights (e.g., favoring MEC nodes whose expert has higher Q_SR), and K11-B provides two distinct constant signals (Macro-F1 and closed-loop SR) with correlation r=0.919344, which can be weighted separately by the network.",
+    "state_variance_check": {
+      "q_sr_across_states": 0.0,
+      "q_sr_min": 0.3166666626930237,
+      "q_sr_max": 0.6033333539962769,
+      "q_f1_across_states": 0.0,
+      "q_f1_min": 0.5994740128517151,
+      "q_f1_max": 0.6459113955497742
+    }
+  },
+  "source_audit": {
+    "k10_common_py": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/scripts/k10_common.py",
+    "k10_train_dqn_ddpg_sac": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/scripts/train_p9k10.py",
+    "k10_train_ppo_td3": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/scripts/train_p9k10_ext.py",
+    "k10_ext_common": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/scripts/k10_ext_common.py",
+    "k11_trainer": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/scripts/train_p9k11.py",
+    "k10_hparams": {
+      "episodes": 5000,
+      "schedule": 4000,
+      "seed": 42,
+      "batch": 128,
+      "warmup": 2000,
+      "replay_cap": 50000,
+      "hidden": 256,
+      "lr_dqn": [
+        0.0001,
+        3e-05
+      ],
+      "lr_actor": [
+        0.0003,
+        0.0001
+      ],
+      "tau": 0.005,
+      "target_sync_steps": 200,
+      "ppo_epochs": 4,
+      "ppo_clip": 0.2,
+      "gae_lambda": 0.95,
+      "update_every": 4,
+      "policy_delay": 2,
+      "ppo_rollout": 2048,
+      "ppo_minibatch": 128,
+      "ppo_entropy": 0.001,
+      "ppo_target_kl": 0.02,
+      "ppo_gae_lambda": 0.99,
+      "dqn_nstep": 5,
+      "gamma": 1.0
+    },
+    "training_tasks": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+    "training_tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+    "round_orders": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+    "round_orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+    "env_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "env_config_sha256": "251e71b36eb063e5aecfb82addfffd106c81f569afd89f1c214dbef9616c2ac5",
+    "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+    "norm_file_sha256": "e69d30a88319a4b138629e9af945ec21c4fca613161eaa244f4ec3ae4b919932",
+    "expert_prior_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+    "expert_prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914",
+    "pool_config_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/configs/expert_pool_stage14r.json",
+    "pool_config_sha256": "13b7055dd03142ae872f9f2e7eba1d2d2287d652023d7039cdcd1a4faac417f7",
+    "dev300_manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+    "val_seen_manifest_sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+    "val_seen_task_ids_sha256": "6dad0740bad5f6b796d91d894bd6e7cc70e468b5f7d389df323389410967acfa"
+  },
+  "audit_pass": true
+}
