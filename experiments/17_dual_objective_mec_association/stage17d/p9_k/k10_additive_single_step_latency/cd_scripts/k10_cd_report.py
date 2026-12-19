@@ -31,7 +31,12 @@ def sha_file(p):
     with open(p,"rb") as fh:
         for chunk in iter(lambda: fh.read(1<<20), b""): h.update(chunk)
     return h.hexdigest()
-def f4(v): return "NA" if v is None else f"{float(v):.4f}"
+def mean(xs):
+    xs=[float(x) for x in xs if x is not None and isinstance(x,(int,float)) and math.isfinite(float(x))]
+    return float(np.mean(xs)) if xs else None
+def f4(v):
+    if v is None: return "NA"
+    x=float(v); return f"{(0.0 if abs(x)<5e-9 else x):.4f}"
 def f2(v): return "NA" if v is None else f"{float(v):.2f}"
 def f1(v): return "NA" if v is None else f"{float(v):.1f}"
 def pp(v): return "NA" if v is None else f"{float(v)*100:.2f}%"
@@ -85,7 +90,7 @@ def build_ckpt_manifest(summary, content_commit, report_commit, remote_verified,
                    "stage_stats_ep1000.json","stage_stats_ep2000.json","stage_stats_ep3000.json","stage_stats_ep4000.json","stage_stats_ep5000.json"]:
             p=out/fn
             if p.exists(): files[fn]={"path":str(p),"size_bytes":p.stat().st_size,"sha256":sha_file(p)}
-        ra=summary.get("run_audit",{}).get(f"{cfg}-{algo}",{})
+        ra=summary.get("run_audit",{}).get(f"{cfg}-{algo}",summary.get("run_audit",{}).get(f"{cfg}-{UPS[algo]}",{}))
         runs[rid]={"config_name":cfg,"algorithm":UPS[algo],"seed":42,"episodes":5000,
                    "out_dir":str(out),"repo_artifacts_dir":f"{cfg}/{algo}","repo_history_gz":f"{cfg}/{algo}/history.jsonl.gz",
                    "files":files,"ckpt_audit":ra.get("ckpt_audit"),"audit_pass":bool(ra.get("pass")),"done":(out/"DONE").exists()}
@@ -150,7 +155,7 @@ def write_reports(summary, stage, content_commit, remote_commit, remote_verified
           "- 单 seed 结果，不宣称统计显著性或全局最优；周期指标与稳定性仅描述本训练轨迹。",""]
     (REP/"K10_CD_REWARD_CONVERGENCE_ANALYSIS.md").write_text("\n".join(conv)+"\n")
     # ---------- success/failure analysis ----------
-    sf=["# K10-C / K10-D 成功与失败任务分析","",f"生成时间：{nowstr()}。主指标成功任务平均单步时延：`L_success = mean_{i:S_i=1}(D_i/T_i)`（每条成功任务等权），另列出 pooled 补充。","",
+    sf=["# K10-C / K10-D 成功与失败任务分析","",f"生成时间：{nowstr()}。主指标成功任务平均单步时延：`L_success = mean_{{i:S_i=1}}(D_i/T_i)`（每条成功任务等权），另列出 pooled 补充。","",
         "## 1. 各 Run 全量与 last500/last1000 指标",""]
     rows=[]
     for exp in ["K10-C","K10-D"]:
@@ -196,7 +201,7 @@ def write_reports(summary, stage, content_commit, remote_commit, remote_verified
          "## 1. 匹配合法性","",json.dumps(summary.get("matched",{}),ensure_ascii=False),""]
     if not all(v.get("task_sequence_identical") for v in summary.get("matched",{}).values()):
         mat.append("警告：发现匹配序列不完全一致，需按实际 task_id/episode 交集谨慎解读。")
-    mat += ["","## 2. 成功状态转换与共同成功任务时延（last500 任务范围? 全5000匹配；下表列出全量转换与平均指标）","",
+    mat += ["","## 2. 成功状态转换与共同成功任务时延（全 5000 局逐局匹配；下表列出全量转换与平均指标）","",
             md_table(["算法","配对","类别","n","e1 SR","e2 SR","e1 L ms","e2 L ms","e1 D ms","e2 D ms","e1 steps","e2 steps","e1 actual","e2 actual"],
               [[r.get("algorithm"),r.get("pair"),r.get("category"),int(r.get("n",0) or 0),pp(r.get("e1_success_rate")),pp(r.get("e2_success_rate")),f1(r.get("e1_L_mean")),f1(r.get("e2_L_mean")),f1(r.get("e1_D_mean")),f1(r.get("e2_D_mean")),f2(r.get("e1_steps_mean")),f2(r.get("e2_steps_mean")),f4(r.get("e1_actual_mean")),f4(r.get("e2_actual_mean"))]
                for r in mr if r.get("category") in ("both_success","e1_fail_e2_success","e1_success_e2_fail","both_fail")]),"",
@@ -391,7 +396,7 @@ def write_reports(summary, stage, content_commit, remote_commit, remote_verified
              [[exp,UPS[a],pp(P(exp,a,"last500","sr")),pp(P(exp,a,"last1000","sr")),f4(P(exp,a,"last500","actual_reward_mean")),f4(P(exp,a,"last1000","actual_reward_mean")),f4(P(exp,a,"last500","r_ref_9A_mean")),f4(P(exp,a,"last1000","r_ref_9A_mean")),f1(P(exp,a,"last500","success_single_step_avg_ms")),f1(P(exp,a,"last1000","success_single_step_avg_ms")),f4(stab[exp][a]["actual_m100_std"]),f4(stab[exp][a]["actual_m100_cv"])] for exp in ["K10-C","K10-D"] for a in ALGOS]),"",
            "## 5. first500→last500 奖励提升与 SR/成功单步变化（六新 Run）","",
            md_table(["配置","算法","Actual first500→last500","ΔActual","R_ref_10A first500→last500","ΔR_ref_10A","SR first500→last500","ΔSR pp","成功单步 first500→last500","Δ单步ms"],
-             [[exp,UPS[a],f"{f4(P(exp,a,'first500','actual_reward_mean'))}→{f4(P(exp,a,'last500','actual_reward_mean'))}",sgn(P(exp,a,"last500","actual_reward_mean")-P(exp,a,"first500","actual_reward_mean")),f"{f4(P(exp,a,'first500','r_ref_10A_mean'))}→{f4(P(exp,a,'last500','r_ref_10A_mean'))}",sgn(P(exp,a,"last500","r_ref_10A_mean")-P(exp,a,"first500","r_ref_10A_mean")),f"{pp(P(exp,a,'first500','sr'))}→{pp(P(exp,a,'last500','sr'))}",sgn((P(exp,a,"last500","sr")-P(exp,a,"first500","sr"))*100,2),f"{f1(P(exp,a,'first500','success_single_step_avg_ms'))}→{f1(P(exp,a,'last500','success_single_step_avg_ms'))}",sgn(P(exp,a,"last500","success_single_step_avg_ms")-P(exp,a,"first500","success_single_step_avg_ms"),2)] for cfg,a in CD_RUNS]),"",
+             [[cfg,UPS[a],f"{f4(P(cfg,a,'first500','actual_reward_mean'))}→{f4(P(cfg,a,'last500','actual_reward_mean'))}",sgn(P(cfg,a,"last500","actual_reward_mean")-P(cfg,a,"first500","actual_reward_mean")),f"{f4(P(cfg,a,'first500','r_ref_10A_mean'))}→{f4(P(cfg,a,'last500','r_ref_10A_mean'))}",sgn(P(cfg,a,"last500","r_ref_10A_mean")-P(cfg,a,"first500","r_ref_10A_mean")),f"{pp(P(cfg,a,'first500','sr'))}→{pp(P(cfg,a,'last500','sr'))}",sgn((P(cfg,a,"last500","sr")-P(cfg,a,"first500","sr"))*100,2),f"{f1(P(cfg,a,'first500','success_single_step_avg_ms'))}→{f1(P(cfg,a,'last500','success_single_step_avg_ms'))}",sgn(P(cfg,a,"last500","success_single_step_avg_ms")-P(cfg,a,"first500","success_single_step_avg_ms"),2)] for cfg,a in CD_RUNS]),"",
            "## 6. 奖励波动稳定性（last1000 M100）","",
            md_table(["配置","算法","Actual mean","std","CV","slope/window","R_ref_10A mean","std","R_ref_10A CV","SR mean","SR std","SR<50%窗口占比"],
              [[exp,UPS[a],f4(stab[exp][a]["actual_m100_mean"]),f4(stab[exp][a]["actual_m100_std"]),f4(stab[exp][a]["actual_m100_cv"]),f"{stab[exp][a]['actual_m100_slope_per_window']:.3e}",f4(stab[exp][a]["r_ref_10A_m100_mean"]),f4(stab[exp][a]["r_ref_10A_m100_std"]),f4(stab[exp][a]["r_ref_10A_m100_cv"]),pp(stab[exp][a]["sr_m100_mean"]),f4(stab[exp][a]["sr_m100_std"]),f4(stab[exp][a]["sr_m100_below_50_frac"])] for exp in ["K10-C","K10-D"] for a in ALGOS]),"",

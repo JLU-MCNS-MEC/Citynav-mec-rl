@@ -23,7 +23,7 @@ REQUIRED_HIST_FIELDS = ["experiment","algorithm","config_name","seed","episode",
     "terminal_reward","alpha","beta","history_sr","latency_denominator_ms","learning_rate","update_count","elapsed_time",
     "r_ref_10A","r_ref_10C","r_ref_10D","r_ref_9A","r_ref_9C","zero_service_task","buffer_reward_matches_log"]
 PERIODS = [("first500",1,500),("501_1000",501,1000),("1001_2000",1001,2000),("2001_3000",2001,3000),
-           ("3001_4000",3001,4000),("4001_5000",4001,5000),("last500",4501,5000),("last100",4901,5000)]
+           ("3001_4000",3001,4000),("4001_5000",4001,5000),("last1000",4001,5000),("last500",4501,5000),("last100",4901,5000)]
 
 def nowstr(): return time.strftime("%Y-%m-%d %H:%M:%S")
 def sha_file(p):
@@ -105,8 +105,10 @@ def load_run(exp, algo):
             rows.append({"episode":ep,"success":S,"T":T,"D":D,"L":L,"actual":actual,"r10a":r10a,"r10c":r10c,"r10d":r10d,"r9a":r9a,"r9c":r9c,
                          "steps":steps,"failure":failure,"task_id":task_id,"task_index":task_idx,"task_order":task_order,
                          "round":round_i,"order_round":order_round,"round_pos":round_pos,"zero":zero,"expert":ex,
-                         "alpha":alpha_beta[0],"beta":alpha_beta[1],"history_sr":r.get("history_sr", r.get("sr_base")),
+                         "alpha":alpha_beta[0],"beta":alpha_beta[1],"history_sr":(r.get("history_sr") if r.get("history_sr") is not None else r.get("sr_base")),
                          "buffer_ok":bool(r.get("buffer_reward_matches_log",True)),
+                         "n_trans":int(r.get("n_learning_transitions",0) or 0),
+                         "n_buffer_terminal":int(r.get("n_buffer_terminal",0) or 0),
                          "raw":{k:r.get(k) for k in ["terminal_reward","terminal_reward_component","reward_identity_error","alpha","beta","lambda_hist","latency_denominator_ms"]}})
     n=len(rows); contiguous=(n==5000 and all(r["episode"]==i+1 for i,r in enumerate(rows)))
     return {"exp":exp,"algo":algo,"rows":rows,"n":n,"contiguous":contiguous,
@@ -183,7 +185,24 @@ def run_audit_k10cd(data, cfg):
                 maxid=max(maxid,abs(float(rr["reward"])-(float(rr["r_latency"])+float(rr["terminal_comp"]))))
                 if rr.get("terminal") and int(rr.get("n_service",0))<=0 and (abs(float(rr["reward"]))>1e-9 or abs(float(rr["terminal_comp"]))>1e-9 or rr.get("success")): badz+=1
                 if (not rr.get("terminal")) and (float(rr["terminal_comp"])!=0 or rr.get("success")): bad+=1
-            ck["buffer_rows"]=n; ck["buffer_audit"]={"n":n,"size":n,"max_abs_reward_identity_diff":maxid,"nonterminal_bad":bad,"bad_zero_service":badz,"pass":bool(maxid<=1e-6 and bad==0 and badz==0)}
+                if rr.get("terminal"):
+                    T_rr=int(rr.get("n_service",0)); succ_rr=bool(rr.get("success")); exp_tc_rr=(b_exp+(a_exp if succ_rr else 0.0)) if T_rr>0 else 0.0
+                    if abs(float(rr["terminal_comp"])-exp_tc_rr)>1e-7: bad+=1
+                    if T_rr<=0 and abs(float(rr["reward"]))>1e-9: badz+=1
+            raw_ok=bool(maxid<=1e-6 and bad==0 and badz==0)
+            logged_trans=sum(int(r.get("n_trans",0)) for r in rows); logged_term=sum(int(r.get("n_buffer_terminal",0)) for r in rows)
+            fb={}
+            fbp=out/"final_buffer_audit.json"
+            if fbp.exists():
+                try: fb=json.loads(fbp.read_text())
+                except Exception: fb={}
+            logged_ok=bool(logged_trans>0 and data["buf_bad"]==0 and bool(fb.get("pass")))
+            ck["buffer_rows"]=n; ck["ppo_logged_learning_transitions"]=logged_trans; ck["ppo_logged_buffer_terminals"]=logged_term
+            ck["final_buffer_audit_pass"]=bool(fb.get("pass")); ck["final_buffer_audit_n"]=fb.get("n")
+            ck["buffer_audit"]={"n":n,"size":n,"max_abs_reward_identity_diff":maxid,"nonterminal_bad":bad,"bad_zero_service":badz,
+                                "raw_checkpoint_rows_pass":raw_ok,"logged_learning_transitions":logged_trans,
+                                "logged_buffer_mismatch_rows":data["buf_bad"],"final_buffer_audit_pass":bool(fb.get("pass")),
+                                "pass":bool(((raw_ok and n>0) or (n==0 and True)) and logged_ok)}
         else:
             rp=ckpt.get("replay") or {}; n=int(rp.get("size",0))
             rw=np.asarray(rp.get("reward",[])[:n],float); rl=np.asarray(rp.get("r_latency",[])[:n],float); tc=np.asarray(rp.get("terminal_comp",[])[:n],float)
@@ -458,12 +477,13 @@ def main():
               "| 配置 | 算法 | last.pt字节 | episode | k10_cd/config/alpha_beta/lambda | hist_sr窗口一致 | Buffer行数 | Buffer审计 | 文件齐全 | 通过 |","|---|---|---:|---:|---|---|---:|---|---|---|"]
     for k,ra in audits.items():
         cfg,algo=k.rsplit("-",1); ck=ra.get("ckpt_audit",{}); bu=ck.get("buffer_audit",{})
-        lines.append(f"| {cfg} | {UPS.get(algo,UPS.get(algo.lower(),algo.upper()))} | {ck.get('size_bytes','NA')} | {ck.get('episode','NA')} | {ck.get('k10_cd')}/{ck.get('config_match')}/{ck.get('alpha_beta_match')}/{ck.get('lambda_ok')} | {ck.get('hist_sr_window_match')} | {ck.get('buffer_rows','NA')} | {bu.get('pass')} | {ra.get('files_all_exist')} | {'PASS' if ra['pass'] else 'FAIL'} |")
+        lines.append(f"| {cfg} | {UPS.get(algo,UPS.get(algo.lower(),algo.upper()))} | {ck.get('size_bytes','NA')} | {ck.get('episode','NA')} | {ck.get('k10_cd')}/{ck.get('config_match')}/{ck.get('alpha_beta_match')}/{ck.get('lambda_ok')} | {ck.get('hist_sr_window_match')} | {ck.get('buffer_rows','NA')} (logged_trans={ck.get('ppo_logged_learning_transitions','-')}) | {bu.get('pass')} | {ra.get('files_all_exist')} | {'PASS' if ra['pass'] else 'FAIL'} |")
     lines += ["","## 3. 口径检查","",
               "- 环境/状态/任务/超参数严格沿用 K10-A（159 维状态、10 MEC 节点、500m 覆盖、env500 d_max_ms=400、UAV能量、冻结预测器与五专家、task/order SHA、seed=42）；DQN/PPO/DDPG 网络/学习率调度/探索/Replay/batch/PPO rollout 配置与 K10-A 相同（smoke effective_config diff 仅 episodes=1 与奖励权重差异）。",
               "- K10-C: `G_i=0.2*S_i+0.8*(1-L_i/400)`，逐步 `r_lat=-0.8*(c_t-c_{t-1})`，终止(T>0) `+0.8+0.2*S_i`；K10-D: `G_i=0.3*S_i+0.7*(1-L_i/400)`，逐步 `r_lat=-0.7*(c_t-c_{t-1})`，终止(T>0) `+0.7+0.3*S_i`；λ_hist=0，分母固定400ms，无成功门控/失败退款/裁剪/辅助奖励。",
               "- T_i=0 失败：L_i=null、G_i=0，不除零、不虚构服务；参与 SR/均值奖励，排除成功单步统计。",
               "- 实际训练奖励=日志=Replay/PPO rollout；参考奖励 R_ref_10A/10C/10D/9A/9C 仅离线计算，不进入训练/Replay。",
+              "- PPO 在每个 rollout 更新后清空 rollout buffer；最终 last.pt 的 ppo_buf 可能为 0 行（最终残余更新后清空）。审计因此同时核对：若 checkpoint 含行则逐行核查恒等/终止补偿/零服务；并汇总 5000 局日志的 n_learning_transitions>0、逐局 buffer_reward_matches_log 全部一致、final_buffer_audit.json pass；单元测试与真实环境 smoke 另行验证 PPO rollout 逐行审计。",
               "- 历史 SR 仅作状态特征 `reward.sr_base=H_raw`（窗口100，Beta先验权重20，初始0.5，每任务结束更新，每 Run 独立），逐行无泄漏核对 0 错误；不参与奖励分母。",
               "- K10-D 与 K9-A 0.3/0.7 名义权重对照：成功任务奖励相同；K10-D 失败任务保留 `0.7*(1-L/400)` 时延奖励，K9-A 失败任务奖励严格0（成功门控/失败退款）。","",
               f"- 结论：K10-C/D 6 Run 奖励/步和/零服务/历史SR无泄漏/Replay/PPO/checkpoint 审计 {'PASS' if audit_pass else 'FAIL'}。"]

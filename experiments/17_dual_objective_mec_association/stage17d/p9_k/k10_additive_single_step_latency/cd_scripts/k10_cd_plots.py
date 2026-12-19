@@ -77,7 +77,7 @@ def main():
             xlim(ax); ax.legend(loc="best")
     fig.suptitle("K10-C / K10-D Core Training Curves (M100, 3 DRL algorithms, 5000 episodes)",y=1.02)
     fig.tight_layout(); save(fig,"K10_CD_M100_2x3")
-    write_src("K10_CD_M100_2x3",m_cd)
+    write_src("K10_CD_M100_2x3",m_cd,["experiment","algorithm","window_start","window_end","actual_reward_mean","sr","success_single_step_avg_ms"])
     # 2. 3x3 weight ablation
     fig,axes=plt.subplots(3,3,figsize=(12.2,9.6))
     lat_vals=[r["success_single_step_avg_ms"] for r in m_acd if r.get("success_single_step_avg_ms") is not None]
@@ -96,7 +96,7 @@ def main():
             else: ax.set_ylim(ymin-pad,ymax+pad); ax.set_ylabel("Latency (ms)")
             ax.legend(loc="best")
     fig.suptitle("K10-A / K10-C / K10-D Weight Ablation (M100, DQN/PPO/DDPG)",y=1.01); fig.tight_layout()
-    save(fig,"K10_ACD_WEIGHT_ABLATION_M100_3x3"); write_src("K10_ACD_WEIGHT_ABLATION_M100_3x3",m_acd)
+    save(fig,"K10_ACD_WEIGHT_ABLATION_M100_3x3"); write_src("K10_ACD_WEIGHT_ABLATION_M100_3x3",m_acd,["experiment","algorithm","window_start","window_end","actual_reward_mean","sr","success_single_step_avg_ms"])
     # 3. reward zoom
     def draw_zoom(ylim_zero,stem_suffix):
         fig,axes=plt.subplots(1,3,figsize=(12.2,3.6))
@@ -108,7 +108,7 @@ def main():
             ax.set_title(f"{exp} Episode Reward (M100)" + (" [0-1]" if ylim_zero else " [zoom]"))
             ax.set_xlabel("Episode"); ax.set_ylabel("M100 Reward"); ax.set_ylim(lo,hi); xlim(ax); ax.legend(loc="best")
         fig.suptitle("K10-A / K10-C / K10-D Reward Zoom (M100)",y=1.03); fig.tight_layout()
-        save(fig,stem_suffix); write_src(stem_suffix,m_acd)
+        save(fig,stem_suffix); write_src(stem_suffix,m_acd,["experiment","algorithm","window_start","window_end","actual_reward_mean"])
     draw_zoom(False,"K10_ACD_REWARD_ZOOM_M100")
     draw_zoom(True,"K10_ACD_REWARD_ZOOM_M100_0_1")
     # 4. per-algorithm 3x3 (unified reference reward = R_ref_9A; plus source has all refs)
@@ -127,7 +127,7 @@ def main():
             if ri==2: ax.set_xlabel("Episode"); ax.xaxis.set_major_locator(MaxNLocator(nbins=5,integer=True))
             ax.set_xlim(0,5000); ax.margins(x=0); ax.legend(loc="best")
     fig.suptitle("Per-Algorithm Weight Comparison: K10-A vs K10-C vs K10-D (M100)",y=1.01); fig.tight_layout()
-    save(fig,"K10_ACD_PER_ALGORITHM_M100_3x3"); write_src("K10_ACD_PER_ALGORITHM_M100_3x3",m_acd)
+    save(fig,"K10_ACD_PER_ALGORITHM_M100_3x3"); write_src("K10_ACD_PER_ALGORITHM_M100_3x3",m_acd,["experiment","algorithm","window_start","window_end","r_ref_9A_mean","sr","success_single_step_avg_ms"])
     # 5. success/failure diagnostics (last500 K10-C/D)
     runs=[(exp,alg,f"{exp}-{alg}") for exp in ["K10-C","K10-D"] for alg in ALGOS]
     fig,axes=plt.subplots(2,2,figsize=(11.8,7.0))
@@ -223,7 +223,7 @@ def main():
         if pi==2: ax.axhline(0.5,color="#444444",ls="--",lw=0.8)
         xlim(ax); ax.legend(loc="best",ncol=2,fontsize=6.4)
     fig.suptitle("K9-A (success-gated) vs K10-D (additive, 0.3/0.7): DQN and DDPG",y=1.01); fig.tight_layout()
-    save(fig,"K9A_K10D_SUCCESS_GATING_COMPARISON"); write_src("K9A_K10D_SUCCESS_GATING_COMPARISON",m_k9d)
+    save(fig,"K9A_K10D_SUCCESS_GATING_COMPARISON"); write_src("K9A_K10D_SUCCESS_GATING_COMPARISON",m_k9d,["experiment","algorithm","window_start","window_end","actual_reward_mean","r_ref_9A_mean","sr","success_single_step_avg_ms"])
     # verify required stems
     missing=[]
     for stem in REQ_STEMS:
