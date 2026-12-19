@@ -1,6 +1,6 @@
 # K10-C TD3/SAC 扩展训练报告（用户追加）
 
-生成时间：2026-12-19 15:19:52。
+生成时间：2026-12-19 15:20:49。
 
 - 配置：K10-C (alpha=0.2, beta=0.8, lambda_hist=0, D_ref=400ms, gamma=1)；159维状态/同一环境/任务/order/seed=42；TD3/SAC 从 Episode 0 独立训练5000 Episode，超参数沿用K10-A已验证协议；checkpoint 标记 k10_cd=True,k10_cd_ext=True。
 - 审计：2/2 Run audit_pass=True；总体新增8 Run/40,000 Episode，历史10 Run/50,000，累计18 Run/90,000（基础累计16 Run/80,000 + 扩展2 Run/10,000）。
