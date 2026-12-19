@@ -315,10 +315,10 @@ def main():
             "val_seen_total_records": aud["counts"]["val_seen_episode_rows"],
             "val_seen_expected": 19984,
             "total_formal_strategy_task_records": aud["counts"]["dev300_episode_rows"] + aud["counts"]["val_seen_episode_rows"],
-            "val_seen_supplement_ep5000_algorithms": aud["counts"].get("val_seen_supplement_ep5000_algorithms", 0),
-            "val_seen_supplement_ep5000_records": aud["counts"].get("val_seen_supplement_ep5000_rows", 0),
-            "val_seen_supplement_ep5000_expected": aud["counts"].get("val_seen_supplement_expected", 0),
-            "total_all_strategy_task_records_with_supplement": aud["counts"]["dev300_episode_rows"] + aud["counts"]["val_seen_episode_rows"] + aud["counts"].get("val_seen_supplement_ep5000_rows", 0),
+            "val_seen_supplement_ep5000_algorithms": len(vm.get("supplement_ep5000", {}).get("metrics", {})),
+            "val_seen_supplement_ep5000_records": int(vm.get("supplement_ep5000", {}).get("total_records", aud["counts"].get("val_seen_supplement_ep5000_rows", 0))),
+            "val_seen_supplement_ep5000_expected": aud["counts"].get("val_seen_supplement_expected", 7494),
+            "total_all_strategy_task_records_with_supplement": aud["counts"]["dev300_episode_rows"] + aud["counts"]["val_seen_episode_rows"] + int(vm.get("supplement_ep5000", {}).get("total_records", aud["counts"].get("val_seen_supplement_ep5000_rows", 0))),
         },
         "task_manifests": aud["task_manifests"],
         "selected_checkpoints": {a: {
@@ -369,9 +369,9 @@ def main():
         ".gitignore", "configs", "scripts", "tests", "data", "reports", "manifests",
         "dev300", "val_seen",
     ]
-    msg = ("K10-A Dev-300 checkpoint selection + Val-Seen 8-policy closed-loop complete: "
-           "45 checkpoints x300=13500 Dev-300 records; 5 selected DRL + 3 reused fixed policies x2498=19984 Val-Seen records; "
-           "K10-A original reward, independent audit PASS, Chinese prose final report (no plots/tables)")
+    msg = ("K10-A Dev-300 checkpoint selection + Val-Seen 8-policy closed-loop + Episode-5000 supplement complete: "
+           "45 checkpoints x300=13500 Dev-300 records; 5 selected DRL + 3 reused fixed policies x2498=19984 Val-Seen formal records; "
+           "supplement DQN/DDPG/TD3 ep5000 x2498=7494 records; K10-A original reward, independent audit PASS, Chinese prose final report (no plots/tables)")
     head = None
     for attempt in range(5):
         r = run([PY, "-I", str(HERE / "k10a_publish.py"), "--message", msg, "--retries", "5", "--sleep", "10",
