@@ -40,8 +40,8 @@ def main():
                 last_try = time.time(); last_head_try = head
                 ok = False; err = ""; remote = None
                 try:
-                    p = run(["git", "-c", "http.version=HTTP/1.1", "-c", "http.lowSpeedLimit=1000",
-                             "-c", "http.lowSpeedTime=15", "push", "origin", f"HEAD:{BRANCH}"], timeout=75)
+                    p = run(["git", "-c", "http.version=HTTP/1.1", "-c", "http.lowSpeedLimit=0",
+                             "-c", "http.postBuffer=524288000", "push", "origin", f"HEAD:{BRANCH}"], timeout=240)
                     if p.returncode == 0:
                         r2 = run(["git", "ls-remote", "origin", f"refs/heads/{BRANCH}"], timeout=30)
                         if r2.returncode == 0 and r2.stdout.strip():

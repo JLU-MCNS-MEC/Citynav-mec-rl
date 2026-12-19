@@ -1,0 +1,24 @@
+point_id,label,category,strategy,algorithm,checkpoint_episode,alpha,sr,success_avg_single_step_latency_ms,avg_reward,pareto_nondominated,key_mark
+weighted_a0.0,Weighted alpha=0.0,weighted,weighted_alpha_0.0,,,0.0,0.48238590872698156,91.03144414844016,0.7450308631622701,True,Min-Latency
+weighted_a0.1,Weighted alpha=0.1,weighted,weighted_alpha_0.1,,,0.1,0.4951961569255404,91.29704027002295,0.7445840138810422,True,
+weighted_a0.2,Weighted alpha=0.2,weighted,weighted_alpha_0.2,,,0.2,0.5168134507606085,92.70560836796736,0.7423506253271875,True,
+weighted_a0.3,Weighted alpha=0.3,weighted,weighted_alpha_0.3,,,0.3,0.5340272217774219,95.8622516447662,0.7362122923552564,True,
+weighted_a0.4,Weighted alpha=0.4,weighted,weighted_alpha_0.4,,,0.4,0.5468374699759808,100.34178246532794,0.7269179541929435,True,
+weighted_a0.5,Weighted alpha=0.5,weighted,weighted_alpha_0.5,,,0.5,0.5576461168935148,107.89819250858763,0.7111375113522933,True,Weighted05-SR
+weighted_a0.6,Weighted alpha=0.6,weighted,weighted_alpha_0.6,,,0.6,0.566052842273819,113.9673225467077,0.6979977547378348,True,
+weighted_a0.7,Weighted alpha=0.7,weighted,weighted_alpha_0.7,,,0.7,0.5704563650920736,119.2953235876337,0.685194906399605,True,
+weighted_a0.8,Weighted alpha=0.8,weighted,weighted_alpha_0.8,,,0.8,0.5820656525220176,136.6098704498784,0.6470728702109553,True,
+weighted_a0.9,Weighted alpha=0.9,weighted,weighted_alpha_0.9,,,0.9,0.5832666132906325,138.75871790535265,0.6428768507897925,True,
+weighted_a1.0,Weighted alpha=1.0,weighted,weighted_alpha_1.0,,,1.0,0.5832666132906325,186.82382016592976,0.5360558001406073,False,Weighted alpha=1.0 (deterministic tie; not Max-Quality-SR)
+K10A_dqn,K10-A DQN (ep4000),K10-A,dqn,dqn,4000,,0.5096076861489192,118.2345264288895,0.6817589938616178,False,
+K10A_ddpg,K10-A DDPG (ep1500),K10-A,ddpg,ddpg,1500,,0.4803843074459568,108.21161964641801,0.7028463729053877,False,
+K10A_td3,K10-A TD3 (ep3000),K10-A,td3,td3,3000,,0.3987189751801441,113.98989672643629,0.6814171502016433,False,
+K10A_sac,K10-A SAC (ep5000),K10-A,sac,sac,5000,,0.42073658927141716,104.43662783291613,0.702471297275144,False,
+K10A_ppo,K10-A PPO (ep5000),K10-A,ppo,ppo,5000,,0.5036028823058447,127.80002284370322,0.6519450659532188,False,
+K11-A_dqn,K11-A DQN (ep5000),K11-A,dqn,dqn,5000,,0.5164131305044035,113.92141014904438,0.6901766894858811,False,
+K11-A_ddpg,K11-A DDPG (ep5000),K11-A,ddpg,ddpg,5000,,0.5140112089671738,111.1944090683998,0.700394403056987,False,
+K11-A_ppo,K11-A PPO (ep5000),K11-A,ppo,ppo,5000,,0.5400320256204963,119.35181604799459,0.6826865653787854,False,Best DRL (highest SR)
+K11-B_dqn,K11-B DQN (ep5000),K11-B,dqn,dqn,5000,,0.5,113.95301275543147,0.6863206164249956,False,
+K11-B_ddpg,K11-B DDPG (ep1000),K11-B,ddpg,ddpg,1000,,0.3542834267413931,186.16962299729266,0.5174092151006023,False,
+K11-B_ppo,K11-B PPO (ep5000),K11-B,ppo,ppo,5000,,0.47678142514011207,122.67699107911884,0.6722338224527316,False,
+historical_max_quality_sr,Max-Quality-SR (historical random tie),heuristic_reference,max_quality_sr,,,,0.5832666132906325,171.98983701423293,0.5672150726216132,,Max-Quality-SR

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime
 import hashlib
 import json
 import math
@@ -737,7 +738,7 @@ def write_final_report(inp):
     m10, ma, mb = mn["K10-A"], mn["K11-A"], mn["K11-B"]
     # Q1
     lines.append(f"1. **K11-A 将 Macro-F1 替换为闭环 SR 是否有效？** 三算法 Val-Seen 平均：K10-A ({mstr(m10)}) → K11-A ({mstr(ma)})；平均变化 reward {ma['avg_reward']-m10['avg_reward']:+.4f}，SR {(ma['sr']-m10['sr'])*100:+.2f}pp，单步时延 {ma['success_avg_single_step_latency_ms']-m10['success_avg_single_step_latency_ms']:+.2f}ms，累积 {ma['success_avg_cumulative_latency_s']-m10['success_avg_cumulative_latency_s']:+.3f}s，LCSR@120 {(ma['lcsr_120']-m10['lcsr_120'])*100:+.2f}pp。逐算法变化见表 1.2；是否提高取决于这些实测方向与幅度，当前结果显示 " + ("K11-A 相对 K10-A 在平均奖励/SR 上有提升" if (ma['avg_reward'] > m10['avg_reward'] and ma['sr'] > m10['sr']) else ("K11-A 相对 K10-A 有部分指标提升但并非一致优于 K10-A" if (ma['avg_reward'] > m10['avg_reward'] or ma['sr'] > m10['sr'] or ma['success_avg_single_step_latency_ms'] < m10['success_avg_single_step_latency_ms']) else "未观察到 K11-A 相对 K10-A 的一致提升")) + "；单 seed 结果不作普遍算法优势结论。\n")
-    lines.append(f"2. **同时提供 Macro-F1 与闭环 SR（K11-B）是否比单独一种更好？** K11-B 三算法均值：{mstr(mb)}；相对 K10-A 变化 reward {mb['avg_reward']-m10['avg_reward']:+.4f}、SR {(mb['sr']-m10['sr'])*100:+.2f}pp、单步时延 {mb['success_avg_single_step_latency_ms']-m10['success_avg_single_step_latency_ms']:+.2f}ms；相对 K11-A 变化 reward {mb['avg_reward']-ma['avg_reward']:+.4f}、SR {(mb['sr']-ma['sr'])*100:+.2f}pp、单步时延 {mb['success_avg_single_step_latency_ms']-ma['success_avg_single_step_latency_ms']:+.2f}ms。若 K11-B 未在主要指标上同时优于 K10-A 与 K11-A，则本实验未证明联合提供两种固定质量特征优于单一使用；其理论意义是两条相关固定信号（r≈0.919）可被网络分别加权，但均不携带动态任务级信息。\n")
+    lines.append(f"2. **同时提供 Macro-F1 与闭环 SR（K11-B）是否比单独一种更好？** K11-B 三算法均值：{mstr(mb)}；相对 K10-A 变化 reward {mb['avg_reward']-m10['avg_reward']:+.4f}、SR {(mb['sr']-m10['sr'])*100:+.2f}pp、单步时延 {mb['success_avg_single_step_latency_ms']-m10['success_avg_single_step_latency_ms']:+.2f}ms；相对 K11-A 变化 reward {mb['avg_reward']-ma['avg_reward']:+.4f}、SR {(mb['sr']-ma['sr'])*100:+.2f}pp、单步时延 {mb['success_avg_single_step_latency_ms']-ma['success_avg_single_step_latency_ms']:+.2f}ms。" + ("本实验未证明联合提供两种固定质量特征优于单一使用（K11-B 未在主要指标上同时优于 K10-A 与 K11-A）；" if not (mb['avg_reward'] >= m10['avg_reward'] and mb['avg_reward'] >= ma['avg_reward'] and mb['sr'] >= m10['sr'] and mb['sr'] >= ma['sr'] and mb['success_avg_single_step_latency_ms'] <= m10['success_avg_single_step_latency_ms'] and mb['success_avg_single_step_latency_ms'] <= ma['success_avg_single_step_latency_ms']) else "K11-B 在均值上优于 K10-A 与 K11-A，但单 seed 下仍需独立验证；") + "其理论意义是两条相关固定信号（r≈0.919）可被网络分别加权，但均不携带动态任务级信息。注意 K11-B DDPG 训练出现明显退化（first500→last500 reward 0.5447→0.5214，SR 47.2%→33.4%），是 K11-B 均值偏低的主要来源，已如实保留并在训练报告中标注。\n")
     lines.append("3. **专家质量表为静态常数时，是否真正增强了网络可辨识信息？** 数学与代码审计（`K11_PRETRAIN_STATE_AND_REWARD_AUDIT.md`、`data/k11_pretrain_audit.json`）：5 个质量维对所有任务/步完全相同，第一层线性变换对常数维的贡献 `W_const @ q` 是固定偏置，可被 bias 吸收，梯度等价于固定偏置更新，不能编码任务特定信息；网络仅能借此表达固定专家优先级偏好。归一化未破坏这些维（真实状态切片差 0.0）。因此 K11-A/K11-B 的性能变化应解释为固定先验取值/维度参数化与训练随机性的效应，不应宣称增加了动态可辨识的专家能力信息。\n")
     # Q4 detailed metrics list
     def metric_line(d, key, unit="", pct=False):
@@ -750,7 +751,7 @@ def write_final_report(inp):
             if not r or not r0: continue
             lines.append(f"   - {label} {a.upper()}: ValSeen ΔReward={fv(r['avg_reward'])-fv(r0['avg_reward']):+.4f}, ΔSR={(fv(r['sr'])-fv(r0['sr']))*100:+.2f}pp, Δ单步={fv(r['success_avg_single_step_latency_ms'])-fv(r0['success_avg_single_step_latency_ms']):+.2f}ms, Δ累积={fv(r['success_avg_cumulative_latency_s'])-fv(r0['success_avg_cumulative_latency_s']):+.3f}s, ΔLCSR120={(fv(r['lcsr_120'])-fv(r0['lcsr_120']))*100:+.2f}pp；训练 L500 Reward Std={fmt(ts['runs'].get(f'{label}:{a}',{}).get('last500_reward_std'),4)} vs K10-A {fmt(ts['runs'].get(f'K10-A:{a}',{}).get('last500_reward_std'),4)}。")
     lines.append("")
-    lines.append("5. **不同 DRL 算法的奖励收敛曲线是否具有明显区分度？** 训练统计表（第 2 节）与图 1/2 显示同一奖励尺度（K10-A 原始奖励）下各算法 first500→last500/last1000 的均值、变化幅度、最后阶段标准差与 SR 波动；若不同算法末段 reward/SR/std 存在差异则说明曲线可区分，但同一算法三个状态设计的曲线接近时不能仅凭最后 M100 断言收敛优劣。\n")
+    lines.append("5. **不同 DRL 算法的奖励收敛曲线是否具有明显区分度？** 有区分但有限：第 2 节表与图 1/2 显示 DQN/DDPG/PPO 的 first500→last500 奖励提升分别约为 DQN +0.13~0.14、DDPG +0.14（K11-B DDPG 例外为 -0.023 的退化）、PPO +0.11~0.12；同算法下 K10-A/K11-A/K11-B 的 M100 曲线（图 1/2）走势接近，K11-B DDPG 明显下探。各 run 末段 reward 标准差约 0.08~0.09（K11-B DDPG 0.126），SR 随 episode 波动 std≈0.47~0.50。因此算法间存在可区分的收敛水平，但同一算法不同状态设计间差异小于训练波动，不能仅凭最后 M100 断言收敛优劣。\n")
     lines.append("6. **DQN、DDPG、PPO 分别学习到怎样的双目标权衡策略？** 以 Val-Seen 正式结果（表 1.1）观察：DQN 历史 K10-A 为 SR=50.96%/118.23ms；DDPG 为 SR=48.04%/108.21ms；PPO 为 SR=50.36%/127.80ms；K11-A/K11-B 各算法数值见上表。这些位置体现不同算法在 SR 与成功单步时延之间的取舍；单个 seed 下只能描述本次观测到的权衡位置，不能推断算法的普遍偏好。\n")
     lines.append("7. **原始 K10-A checkpoint 筛选是否过度偏向低时延？** 是。45 个候选 Dev-300 Avg Reward 与成功单步时延强负相关（Pearson≈-0.972），与 SR 无正相关（≈-0.111）；C1 全候选选中 SAC ep5000（SR 仅 43.33%，单步 99.06ms），而最高 SR 为 DDPG ep3500（58.33%，113.64ms）；每算法 C1 多数选择相对低 SR/低时延 checkpoint。Val-Seen 上 C1 SAC5000 SR=42.07% 进一步说明原始奖励单目标筛选未最大化成功率。\n")
     # Q8 criterion stability
@@ -791,9 +792,9 @@ def write_final_report(inp):
         sig = [p for p in pv if p.get("common_success_latency_diff_ci95_task_high") is not None and fv(p.get("common_success_latency_diff_ci95_task_high")) < 0]
         lines.append("13. **在共同成功任务上，DRL 是否具有真实的时延优势？** 与 Weighted05-SR 配对（按 task ID，共同成功任务）结果：" + "；".join(f"{p['strategy_a']}: common n={p['common_success_n']}, L_A={fmt(p['common_success_avg_single_step_latency_a_ms'],2)}ms, L_B={fmt(p['common_success_avg_single_step_latency_b_ms'],2)}ms, ΔL={fmt(p['common_success_latency_diff_a_minus_b_ms'],2)}ms [task CI {fmt(p['common_success_latency_diff_ci95_task_low'],2)}, {fmt(p['common_success_latency_diff_ci95_task_high'],2)}], A更低比例={fmt(p['common_success_a_lower_latency_ratio'],3)}" for p in pv) + "。" + (f" 其中 task-level CI 上限<0（显著更低）的策略：{', '.join(p['strategy_a'] for p in sig)}。" if sig else " 按 task-level 配对 95%CI，无策略在共同成功任务上显示显著低于 Weighted05-SR 的单步时延优势。") + " 详细 map-cluster CI 见 `K11_PAIRED_SUCCESS_ANALYSIS.csv`。\n")
     # Q14 tradeoff
-    lines.append("14. **是否出现通过降低成功率获取时延收益的情况？** 观察 Val-Seen 各策略 SR 与成功单步时延位置：Min-Latency/alpha=0.0 为低时延（SR 较低）；K11-C 的 C1 SAC ep5000 SR 较低而时延较低；若存在策略 SR 低于 Weighted05-SR 但单步时延更低，即体现以 SR 换时延的权衡（具体逐策略数值见 1.1 与 `K11_PARETO_AND_LCSR_ANALYSIS.md`）；这是权衡现象的描述，不推断因果策略选择。\n")
+    lines.append("14. **是否出现通过降低成功率获取时延收益的情况？** 是。Val-Seen 上 Min-Latency/alpha=0.0（SR=48.24%, L=91.03ms）和 K10-A SAC（SR=42.07%, L=104.44ms）均以低于 Weighted05-SR（SR=55.76%, L=107.90ms）的 SR 换取更低单步时延；K11-C 的 C1 SAC ep5000 同样 SR=42.07%、L=104.44ms。这是 SR-Latency 双目标的权衡现象描述，不推断因果策略选择；完整逐策略数值见 1.1 与 `K11_PARETO_AND_LCSR_ANALYSIS.md`。\n")
     # Q15 recommendation
-    lines.append("15. **若 DRL 仍不如 Weighted 启发式策略，限制因素与下一阶段建议**：若表 1.3/1.1 显示 DRL 未双指标超过 Weighted05-SR，可能因素包括：(i) 专家质量表为静态常数并被第一层 bias 吸收，不能提供任务/状态相关的专家可靠性；(ii) 当前状态仅提供冻结预测器输出与有限 5 专家先验，闭环决策所需的关联-导航耦合信息受限；(iii) 单一 seed 训练 5000 episodes 与有限网络容量（hidden 256）可能存在优化方差；(iv) 评估为确定性动作，探索/熵已关闭；(v) 奖励权重固定且仅衡量单步平均时延与成功，不直接优化 SR-Lagrange 或 LCSR 约束。下一阶段建议：引入随状态/任务条件变化的专家质量或不确定性特征；多 seed 重复验证；在 Dev-300 预先固定多目标 checkpoint 选择规则（如 C3/C4）并验证 Val-Unseen/Test-Unseen；在最终配置固定后再进行独立测试；不要使用 Val-Seen 反选或修改奖励以保证 DRL 获胜。\n")
+    lines.append("15. **若 DRL 仍不如 Weighted 启发式策略，限制因素与下一阶段建议**：实测表 1.1/1.3 显示 DRL 未在 SR 与成功单步时延上同时超过 Weighted05-SR（SR=55.76%, L=107.90ms）；最佳 DRL（按 SR）K11-A PPO 为 SR=54.00%/L=119.35ms，其余 DRL 的 SR 或时延至少一项落后。限制因素包括：(i) 专家质量表为静态常数并被第一层 bias 吸收，不能提供任务/状态相关的专家可靠性；(ii) 当前状态仅提供冻结预测器输出与有限 5 专家先验，闭环决策所需的关联-导航耦合信息受限；(iii) 单一 seed 训练 5000 episodes 与有限网络容量（hidden 256）存在优化方差，K11-B DDPG 已出现训练退化；(iv) 评估为确定性动作，探索/熵已关闭；(v) 奖励权重固定且仅衡量单步平均时延与成功，不直接优化 SR-Lagrange 或 LCSR 约束。下一阶段建议：引入随状态/任务条件变化的专家质量或不确定性特征；多 seed 重复验证；在 Dev-300 预先固定多目标 checkpoint 选择规则（如 C3/C4；本轮 Dev-300 选出的加权权重 alpha=0.1 按 D1/D4 可作为强基线配置）并验证 Val-Unseen/Test-Unseen；在最终配置固定后再进行独立测试；不要使用 Val-Seen 反选或修改奖励以保证 DRL 获胜。\n")
     # 4 recommendations
     mean_a, mean_b = mn["K11-A"], mn["K11-B"]
     better_state = None
@@ -803,13 +804,59 @@ def write_final_report(inp):
         better_state = "K11-A (159-d with Q_SR replacing Macro-F1)"
     rec_state = better_state if better_state else "当前证据不支持用 K11-A 或 K11-B 取代 K10-A：若必须选择，优先保持 K10-A 159-d（Macro-F1）作为默认，并将闭环 SR 特征仅作为经多 seed 与独立验证后再启用的候选；K11-A/B 的差异主要来自固定常数的不同取值/参数化，而非动态信息增加。"
     lines.append("## 4. 最终建议\n")
-    lines.append(f"- **推荐状态空间设计**：{rec_state}（依据 3 项均值：K10-A {mstr(m10)}；K11-A {mstr(ma)}；K11-B {mstr(mb)}）。")
+    lines.append(f"- **推荐状态空间设计**：{rec_state}（依据 3 项均值：K10-A {mstr(m10)}；K11-A {mstr(ma)}；K11-B {mstr(mb)}）。注意 K11-B DDPG 训练退化（末段 reward/SR 明显下降）拉低 K11-B 均值，K11-B 的劣势不能完全归因于状态设计本身；K11-A 相对 K10-A 的平均增益主要来自 SR（+6.09pp），单 seed 下仍应多 seed 与独立测试验证。")
     lines.append("- **推荐 checkpoint 筛选方式**：原始 K10-A 单目标奖励 C1 系统性偏好低时延，建议后续在 Dev-300 预先固定多目标/约束标准（例如 C3 LCSR@120 或 C4 SR≥50% 下最低单步时延，同时保留每算法 C1 结果作对照）；不得在 Val-Seen/Test 上反复调标准或预算。")
     lines.append("- **推荐启发式/权重选择**：正式推荐只能由 Dev-300 选出；Val-Seen 的 11 alpha 敏感性和非支配集合仅作观察。若 DRL 仍未超过 Weighted05-SR，可把 Weighted 类策略作为强基线，下一阶段重点在动态任务条件化专家质量先验与多 seed/独立泛化验证。")
     lines.append("- **下一阶段研究建议**：动态/上下文相关专家质量预测（融合 Macro-F1 与闭环 SR 及预测器动态输出）；多 seed 与更大规模训练；Val-Unseen/Test-Unseen 最终独立评估；预注册多目标 checkpoint 标准；分析 DRL 专家分布与共同成功任务时延行为。\n")
     lines.append("## 5. 完成时间、资源与交付\n")
-    lines.append("- 总耗时与各实验实际完成时间见 `K11_COMPLETION_MANIFEST.json`（milestones/timestamps）。")
-    lines.append("- 三张 GPU 使用：GPU0/1/2 NVIDIA RTX 5090，K11-A/B 6 个训练进程按 GPU0 DQN、GPU1 DDPG、GPU2 PPO 映射运行，评估 worker 在显存安全阈值下自动插入；未触碰其他用户进程/文件；无强制推送、无大 checkpoint 入库。")
+    # explicit timing table
+    def _mt(p):
+        try:
+            return datetime.datetime.fromtimestamp(Path(p).stat().st_mtime, datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S")
+        except Exception:
+            return "N/A"
+    rs = load_json(Path("/data/citynav_mec/logs/p9_k11/run_start.json"), {}) or {}
+    now_s = kc.now_bjt()
+    total_elapsed = None
+    try:
+        t0 = datetime.datetime.strptime(rs.get("task_start_bjt", ""), "%Y-%m-%d %H:%M:%S")
+        t1 = datetime.datetime.strptime(now_s, "%Y-%m-%d %H:%M:%S")
+        mins = int((t1 - t0).total_seconds() // 60)
+        total_elapsed = f"{mins // 60} 小时 {mins % 60} 分钟"
+    except Exception:
+        pass
+    train_done = {}
+    for v in ["K11-A", "K11-B"]:
+        for a in ALGOS_AB:
+            train_done[f"{v}:{a}"] = _mt(Path("/data/citynav_mec/runs/p9_k/k11") / v / f"D_{a}" / "DONE")
+    def _max_mt(paths):
+        vals = [(Path(p).stat().st_mtime, _mt(p)) for p in paths if Path(p).exists()]
+        return max(vals)[1] if vals else "N/A"
+    dev_ab_done = _max_mt([ROOT / "k11a_sr_replace/dev300" / a / f"ep{ep}/DONE" for a in ALGOS_AB for ep in [1000,1500,2000,2500,3000,3500,4000,4500,5000]] +
+                          [ROOT / "k11b_sr_append/dev300" / a / f"ep{ep}/DONE" for a in ALGOS_AB for ep in [1000,1500,2000,2500,3000,3500,4000,4500,5000]])
+    val_ab_done = _max_mt([ROOT / "k11a_sr_replace/val_seen" / a / "DONE" for a in ALGOS_AB] + [ROOT / "k11b_sr_append/val_seen" / a / "DONE" for a in ALGOS_AB])
+    k11c_done = _max_mt([ROOT / "k11c_checkpoint_reselection/val_seen_runs/ddpg_ep3500/DONE"])
+    k11d_done = _max_mt([ROOT / "k11d_weight_sensitivity/dev300" / f"weighted_alpha_{a:.1f}" / "DONE" for a in ALPHAS] +
+                        [ROOT / "k11d_weight_sensitivity/val_seen" / f"weighted_alpha_{a:.1f}" / "DONE" for a in ALPHAS])
+    all_eval_done = max([x for x in [dev_ab_done, val_ab_done, k11c_done, k11d_done, train_done.get("K11-A:ddpg", "N/A")] if x != "N/A"], default="N/A")
+    stages = load_json(Path("/data/citynav_mec/logs/p9_k11/stages_done.json"), {}) or {}
+    lines.append(f"- **任务起点**：{rs.get('task_start_bjt', 'N/A')}（训练启动 {rs.get('training_launch_bjt', 'N/A')}）；**本报告生成时间**：{now_s}；**总耗时**：{total_elapsed or 'N/A'}（任务起点至本报告生成，含审计/训练/评估/分析/报告/提交全程）。")
+    lines.append("")
+    lines.append(md_table(["阶段/实验", "完成时间 (CST)", "说明"], [
+        ["K11-A DQN 训练 5000 ep", train_done.get("K11-A:dqn", "N/A"), "GPU0"],
+        ["K11-A DDPG 训练 5000 ep", train_done.get("K11-A:ddpg", "N/A"), "GPU1"],
+        ["K11-A PPO 训练 5000 ep", train_done.get("K11-A:ppo", "N/A"), "GPU2"],
+        ["K11-B DQN 训练 5000 ep", train_done.get("K11-B:dqn", "N/A"), "GPU0"],
+        ["K11-B DDPG 训练 5000 ep", train_done.get("K11-B:ddpg", "N/A"), "GPU1（退化，如实保留）"],
+        ["K11-B PPO 训练 5000 ep", train_done.get("K11-B:ppo", "N/A"), "GPU2"],
+        ["K11-C 45 候选 Dev-300 重算 + 新 Val-Seen DDPG3500", k11c_done, "唯一选中 3 个 checkpoint（2 历史复用 + 1 新增）"],
+        ["K11-D Dev-300 11 alpha + Val-Seen 11 alpha", k11d_done, "2 历史精确等价复用 + 9 新增 Val-Seen"],
+        ["K11-A/B Dev-300 54 候选评估", dev_ab_done, "6 run × 9 checkpoint × 300 任务"],
+        ["K11-A/B Val-Seen 6 选中评估", val_ab_done, "6 run × 2498 任务"],
+        ["全部闭环评估完成", all_eval_done, "含 K11-C/K11-D/K11-A/K11-B"],
+    ]))
+    lines.append("")
+    lines.append("- 三张 GPU 使用：GPU0/1/2 NVIDIA RTX 5090（32GB），K11-A/B 6 个训练进程按 GPU0 DQN、GPU1 DDPG、GPU2 PPO 映射运行，评估 worker 在显存安全阈值下自动插入（CPU 暂存加载专家池降低显存峰值）；GPU1 与另一用户任务共享时按实时空闲显存调度并把 OOM worker 重排队到其他 GPU，未终止或修改任何其他用户进程/文件；全程无强制推送、无大 checkpoint/Replay Buffer 入库。")
     lines.append("- 交付文件：`K11_A` 等 9 个 Markdown 报告、`K11_ALL_METRICS.csv/json`、`K11_WEIGHT_SENSITIVITY.csv`、`K11_CHECKPOINT_SELECTION.csv`、`K11_PAIRED_SUCCESS_ANALYSIS.csv`、`K11_LCSR_CURVES.csv`、7 张图 PNG/PDF/源 CSV/脚本、训练日志与 checkpoint 元数据清单。")
     lines.append("- 最终 GitHub 结果交付 commit：`{{FINAL_COMMIT}}`；远端验证记录见 `K11_COMPLETION_MANIFEST.json`；文件链接：{{GITHUB_LINKS}}。")
     (ROOT / "K11_FINAL_COMPARATIVE_REPORT.md").write_text("\n".join(lines) + "\n")

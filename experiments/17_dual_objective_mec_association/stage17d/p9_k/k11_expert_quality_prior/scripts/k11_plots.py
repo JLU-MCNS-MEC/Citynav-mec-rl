@@ -337,9 +337,10 @@ def fig5(metrics, curves, ws, tstats, pareto, sel):
     # historical Max-Quality-SR reference
     if mq:
         m = mq[0]
-        ax.scatter([m["success_avg_single_step_latency_ms"]], [m["sr"] * 100.0], s=150, marker="D",
+        mq_lat = fv(m["success_avg_single_step_latency_ms"]); mq_sr = fv(m["sr"]) * 100.0
+        ax.scatter([mq_lat], [mq_sr], s=150, marker="D",
                    facecolor="none", edgecolor="#111111", linewidth=1.6, linestyle="--", zorder=6)
-        ax.annotate("Max-Quality-SR\n(historical, random tie)", (m["success_avg_single_step_latency_ms"], m["sr"] * 100.0),
+        ax.annotate("Max-Quality-SR\n(historical, random tie)", (mq_lat, mq_sr),
                     textcoords="offset points", xytext=(-95, -30), fontsize=8)
     # mark key weighted alpha 0, 0.5, 1.0
     for p in wp:
@@ -458,7 +459,7 @@ def fig6(metrics, curves, ws, tstats, pareto, sel):
         if cand:
             cand.sort(reverse=True)
             _, _, algo, rr = cand[0]
-            reps.append((label, group, algo, rr[0]))
+            reps.append((label, group, algo, rr))
     ls_rep = {"K10-A": "-", "K11-A": "--", "K11-B": ":"}
     for label, group, algo, rr in reps:
         cur = _curve_for(curves, "val_seen", group, algo, ep=rr["checkpoint_episode"])

@@ -85,7 +85,7 @@ def check_all_done():
 
 
 def snapshot_status_files():
-    dst = ROOT / "logs" / "final_status"
+    dst = ROOT / "final_status"
     dst.mkdir(parents=True, exist_ok=True)
     for fn in ["STATUS.md", "progress.json", "heartbeat.json", "latest_eta.json", "watchdog.log", "watchdog_status.json"]:
         src = Path("/data/citynav_mec/logs/p9_k11") / fn
@@ -106,7 +106,7 @@ def regen_all():
                          ("k11_reports.py", ["--all"])]:
         r = run([PY, str(HERE / script)] + args, timeout=1800)
         log(f"{script} rc={r.returncode} tail={(r.stdout or '')[-300:]} err={(r.stderr or '')[-300:]}")
-        if r.returncode != 0 and script != "k11_plots.py":
+        if r.returncode != 0:
             raise SystemExit(f"{script} failed rc={r.returncode}: {r.stderr[-1000:]}")
     # validate plots
     for i in range(1, 8):
@@ -127,7 +127,7 @@ def stage_paths():
         rels.append(p.name)
     if (ROOT / ".gitignore").exists():
         rels.append(".gitignore")
-    for d in ["data", "plots", "scripts", "configs", "tests", "manifests", "logs",
+    for d in ["data", "plots", "scripts", "configs", "tests", "manifests", "final_status",
               "k11a_sr_replace", "k11b_sr_append", "k11c_checkpoint_reselection", "k11d_weight_sensitivity", "reports"]:
         rels.append(d)
     return rels
@@ -177,14 +177,15 @@ def commit_stage7(msg):
     return head
 
 
-def push_until(commit, attempts=20, sleep=15):
+def push_until(commit, attempts=30, sleep=20):
     for i in range(attempts):
         try:
-            p = run(["git", "-c", "http.version=HTTP/1.1", "-c", "http.lowSpeedLimit=1000",
-                     "-c", "http.lowSpeedTime=20", "push", "origin", f"HEAD:{BRANCH}"], cwd=REPO, timeout=120)
+            p = run(["git", "-c", "http.version=HTTP/1.1", "-c", "http.lowSpeedLimit=0",
+                     "-c", "http.lowSpeedTime=999999", "-c", "http.postBuffer=524288000",
+                     "push", "origin", f"HEAD:{BRANCH}"], cwd=REPO, timeout=240)
             if p.returncode == 0:
                 try:
-                    ls = run(["git", "ls-remote", "origin", f"refs/heads/{BRANCH}"], cwd=REPO, timeout=40)
+                    ls = run(["git", "ls-remote", "origin", f"refs/heads/{BRANCH}"], cwd=REPO, timeout=60)
                     if ls.returncode == 0 and ls.stdout.strip():
                         remote = ls.stdout.split()[0]
                         if remote == commit:
@@ -214,14 +215,31 @@ def verify_remote(commit, required_files):
     tree = None
     for attempt in range(3):
         try:
-            tree = api_get(f"https://api.github.com/repos/{REPO_SLUG}/git/trees/{commit}?recursive=1", timeout=60)
+            # Walk only the K11 subtree (full recursive repo tree may exceed API truncation limit)
+            cur = commit
+            ok_path = True
+            for part in K11_REL.split("/"):
+                obj = api_get(f"https://api.github.com/repos/{REPO_SLUG}/git/trees/{cur}", timeout=60)
+                match = [x for x in obj.get("tree", []) if x.get("path") == part and x.get("type") == "tree"]
+                if not match:
+                    ok_path = False
+                    break
+                cur = match[0]["sha"]
+            if not ok_path:
+                raise RuntimeError("K11 path not found in remote tree")
+            tr = api_get(f"https://api.github.com/repos/{REPO_SLUG}/git/trees/{cur}?recursive=1", timeout=60)
+            entries = {}
+            for x in tr.get("tree", []):
+                if x.get("type") == "blob":
+                    entries[f"{K11_REL}/{x['path']}"] = x
+            tree = {"truncated": tr.get("truncated"), "entries": entries}
             break
         except Exception as e:
             errors.append(f"tree api attempt {attempt+1}: {e}")
             time.sleep(5)
     files_checked = 0; missing = []; sha_mismatch = []
     if tree and not tree.get("truncated"):
-        entries = {x["path"]: x for x in tree.get("tree", [])}
+        entries = tree["entries"]
         for rel in required_files:
             full = REPO / rel
             if not full.exists():
@@ -234,12 +252,19 @@ def verify_remote(commit, required_files):
             files_checked += 1
     else:
         errors.append(f"tree unavailable/truncated: {tree.get('truncated') if tree else None}")
-    # API manifest content base64 decode and sha256 compare
+    # API manifest blob base64 decode and sha256 compare
     manifest_ok = False
     try:
         mrel = f"{K11_REL}/K11_COMPLETION_MANIFEST.json"
-        j = api_get(f"https://api.github.com/repos/{REPO_SLUG}/contents/{mrel}?ref={commit}", timeout=40)
-        content = base64.b64decode(j.get("content", "")).decode("utf-8")
+        msha = None
+        if tree and not tree.get("truncated"):
+            msha = tree["entries"].get(mrel, {}).get("sha")
+        if not msha:
+            j = api_get(f"https://api.github.com/repos/{REPO_SLUG}/contents/{mrel}?ref={commit}", timeout=40)
+            content = base64.b64decode(j.get("content", "")).decode("utf-8")
+        else:
+            b = api_get(f"https://api.github.com/repos/{REPO_SLUG}/git/blobs/{msha}", timeout=60)
+            content = base64.b64decode(b.get("content", "")).decode("utf-8")
         local = (REPO / mrel).read_text()
         manifest_ok = hashlib.sha256(content.encode()).hexdigest() == hashlib.sha256(local.encode()).hexdigest()
         if not manifest_ok:
@@ -275,7 +300,7 @@ def main():
     head = commit_stage7("K11 stage7: all figures, source data, statistics, final reports and completion manifest")
     if not head:
         return 3
-    if not push_until(head, attempts=20, sleep=15):
+    if not push_until(head, attempts=30, sleep=20):
         log("PUSH_FAILED_STAGE7")
         print(json.dumps({"pushed": False, "commit": head}))
         return 4
@@ -335,7 +360,7 @@ def main():
         log(f"metadata commit failed {c.stderr[-500:]}"); return 7
     headB = run(["git", "rev-parse", "HEAD"], cwd=REPO).stdout.strip()
     log(f"metadata COMMITTED {headB}")
-    if not push_until(headB, attempts=20, sleep=15):
+    if not push_until(headB, attempts=30, sleep=20):
         log("PUSH_FAILED_METADATA")
         return 8
     r = run(["git", "ls-tree", "-r", "--name-only", headB, K11_REL], cwd=REPO, timeout=120)

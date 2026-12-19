@@ -129,6 +129,29 @@ def log_tail_since_start(path, max_chars=20000):
     return txt
 
 
+
+def eval_log_current_attempt(path, max_chars=20000):
+    p = Path(path)
+    if not p.exists():
+        return ""
+    try:
+        with open(p, "rb") as f:
+            f.seek(0, os.SEEK_END)
+            size = f.tell()
+            f.seek(max(0, size - max_chars))
+            txt = f.read().decode("utf-8", errors="replace")
+        # OOM can happen during pool load before WORKER_START; new retry appends another
+        # WORKER_START after that. If the last WORKER_START occurs after the last error
+        # traceback, treat log as healthy current attempt.
+        last_start = txt.rfind("WORKER_START")
+        last_err = max(txt.rfind("Traceback"), txt.rfind("OutOfMemoryError"), txt.rfind("CUDA out of memory"))
+        if last_start > last_err:
+            return txt[last_start:]
+        return txt
+    except Exception:
+        return ""
+
+
 def proc_alive(pid):
     try:
         pid = int(pid)
@@ -548,7 +571,7 @@ def build_progress_and_eta(state):
         sim_slots(max(1, slots_after_training), 0.0)
     # now simulate remaining with slots_after_training analytically via fluid timeline:
     while remaining and tmin < 1e9:
-        slots = max(1, slots_after_training)
+        slots = max(1, min(slots_after_training, len(remaining)))
         cap = slots * avg_rate_min
         # time to reduce total remaining to next job completion or all
         total_rem = sum(j["rem"] for j in remaining)
@@ -653,10 +676,7 @@ def build_progress_and_eta(state):
     for j in active_jobs:
         logp = LOGD / "eval_logs" / f"{j['job_id']}.log"
         if logp.exists():
-            try:
-                txt = logp.read_text(errors="replace")[-4000:]
-            except Exception:
-                txt = ""
+            txt = eval_log_current_attempt(logp, 20000)
             if "CUDA out of memory" in txt or "OutOfMemoryError" in txt:
                 anomalies.append(f"eval {j['job_id']} OOM")
     gps = query_gpus()
@@ -914,7 +934,7 @@ def run_watchdog(state, progress):
         if j["status"] == "running":
             logp = LOGD / "eval_logs" / f"{j['job_id']}.log"
             if logp.exists():
-                txt = logp.read_text(errors="replace")[-5000:]
+                txt = eval_log_current_attempt(logp, 20000)
                 if "CUDA out of memory" in txt or "OutOfMemoryError" in txt:
                     oom.append(j["job_id"])
                 if "Traceback" in txt:
