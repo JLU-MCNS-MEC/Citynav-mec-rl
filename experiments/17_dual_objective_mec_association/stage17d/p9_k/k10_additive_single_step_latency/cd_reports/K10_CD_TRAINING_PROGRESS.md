@@ -147,3 +147,11 @@
 - K10-A/B历史修正复核通过：K10_AB_REPORT_CORRECTION.md存在；K10_FINAL_REPORT.md 10/10 Run审计列PASS；K10_REWARD_CORRECTNESS_AUDIT.md总体50000/50000 Episode、audit_pass=True；K10_COMPLETION_MANIFEST.json all_tasks_complete=True/audit_pass=True/total_episodes=50000/expected=50000/remote_verified=True/run_audit_pass10/10；79e73fdf5/4fac31fed在当前祖先链且远端已有（HEAD 860a107cd）。
 - ETA：D-PPO约14:38、D-DDPG约14:24、TD3约15:30、SAC约14:34（动态）；全部训练完成后最终化约15–30分钟；扩展结果将纳入最终报告/图表。
 - GitHub：最近成功commit `860a107cd558dc0784b50906e42d5def5a5ca2e4`；本次仅追加本进度文件并单独提交推送；无force push、无无关文件提交。
+
+## 2026-12-19 13:50 30分钟自动化检查快照（8 Run；D-DDPG 4000、SAC 3500、TD3 2500、D-PPO 3500里程碑）
+- 已运行 376.5 分钟；总进度 34402/40000（86.00%）：基础6 28182/30000（4/6完成），扩展2 6220/10000；运行中4：K10-D-PPO 3983/5000（GPU0，79.7%，M100 R=0.6172, SR=66.0%, 160.4ms, ETA14:25）、K10-D-DDPG 4199/5000（GPU1，84.0%，M100 R=0.5604, SR=43.0%, 156.0ms, ETA14:29）、K10-C-TD3 2553/5000（GPU2，51.1%，M100 R=0.5612, SR=40.0%, 163.7ms, ETA15:32）、K10-C-SAC 3667/5000（GPU1，73.3%，M100 R=0.6534, SR=46.0%, 120.0ms, ETA14:29）；4个已完成Run（C-DQN 0.6314/48.0%/129.9ms，C-PPO 0.6120/47.0%/136.4ms，C-DDPG 0.5614/35.0%/150.2ms，D-DQN 0.5836/47.0%/144.8ms，均审计PASS）。
+- 里程碑（files_ok）：D-DDPG 3500（13:22:20）、4000（13:41:49）；TD3 2000（13:28:23）、2500（13:48:32）；D-PPO 3500（13:30:03）；SAC 3000（13:31:24）、3500（13:46:11）。对应 stage/milestone/stage_stats 落盘。
+- 当前日志审计：TD3 2548 / SAC 3663 / D-PPO 3983 / D-DDPG 4195 条记录均连续无重复、必需字段缺失0；奖励恒等最大误差≤8.88e-16；历史SR无泄漏bad=0；零服务任务0、零服务规则bad=0；buffer不一致0；数值非有限0；无新异常/OOM/NaN/Inf/Traceback（D日志保留首轮OOM及12:02 resume记录）。
+- 检查：orchestrator/watchdog/gpu_sampler/monitor/progress daemon全部存活；watchdog重启0次；GPU0/1/2利用率95%/78%/95%，显存25.0/27.5/25.6GB，温度54/50/58°C；每卡本实验进程1/2/2（≤2）；内存20/94GiB used、可用73GiB；/data 36%（4.5T可用）；load 13.31/15.51/16.79；他人qiuyh等进程未受影响。
+- K10-A/B历史修正复核通过（文件/manifest/审计50000/50000均一致，仍由主流程跟踪）；GitHub最近成功commit `862fefe19`；本次仅追加本进度文件并单独提交推送。
+- ETA：D-PPO约14:25、D-DDPG约14:29、TD3约15:32、SAC约14:29（动态）；全部训练完成后最终化约15–30分钟。
