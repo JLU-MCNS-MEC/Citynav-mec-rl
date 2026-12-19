@@ -27,6 +27,7 @@ from k10a_common import *  # noqa: E402,F403
 
 PY = "/home/zhangty/envs/citynav-mec/bin/python"
 LOGD = SERVER_LOG_DIR
+VAL_SEEN_EP5000_DIR = NEW / "val_seen_ep5000"
 WORKER_LOGD = LOGD / "workers"
 REQ_DIR = LOGD / "publish_requests"
 LOCK = LOGD / "orchestrator.lock"
@@ -208,14 +209,36 @@ def make_specs(ck_map):
             key = f"K10-A-{ALGO_DISPLAY[algo]}-ep{ep}"
             ce = ck_map[key]
             jid = f"dev300:{algo}:ep{ep}"
+            if ep == 1000 and algo in ("dqn", "ppo", "ddpg"):
+                prio = (-1, {"dqn": 0, "ppo": 1, "ddpg": 2}[algo], ep)
+                pref = {"dqn": 0, "ppo": 1, "ddpg": 2}[algo]
+            else:
+                prio = (1, CANDIDATE_EPISODES.index(ep), ALGO_ORDER.index(algo))
+                pref = None
             specs[jid] = {
                 "job_id": jid, "kind": "dev300", "split": "dev300", "strategy": algo,
                 "algorithm": algo, "strategy_name": ALGO_DISPLAY[algo], "episode": ep,
                 "checkpoint": ce["path"], "checkpoint_sha256": ce["sha256"],
                 "out": str(DEV300_DIR / algo / f"ep{ep:04d}"), "expected_rows": 300,
-                "priority_order": (1, ALGO_ORDER.index(algo), ep),
-                "preferred_gpu": {"dqn": 0, "ppo": 1, "ddpg": 2}.get(algo) if ep == 1000 else None,
+                "priority_order": prio,
+                "preferred_gpu": pref,
             }
+    # Supplement Val-Seen Episode-5000 closed-loop tests for algorithms whose
+    # Dev-300 selected checkpoint is NOT Episode 5000 (user follow-up request).
+    sel0 = read_sel()
+    for algo, ssel in sel0.items():
+        if int(ssel.get("episode", 0)) == 5000:
+            continue
+        key = f"K10-A-{ALGO_DISPLAY[algo]}-ep5000"
+        ce = ck_map[key]
+        jid = f"supp_ep5000:{algo}"
+        specs[jid] = {
+            "job_id": jid, "kind": "supp_ep5000", "split": "val_seen", "strategy": algo,
+            "algorithm": algo, "strategy_name": ALGO_DISPLAY[algo], "episode": 5000,
+            "checkpoint": ce["path"], "checkpoint_sha256": ce["sha256"],
+            "out": str(VAL_SEEN_EP5000_DIR / algo), "expected_rows": 2498,
+            "priority_order": (2, ALGO_ORDER.index(algo), 5000), "preferred_gpu": None,
+        }
     # Fixed policies: if reuse audit says not reused, add full Val-Seen rerun jobs.
     rp = DATA_DIR / "k10a_fixed_policy_reuse_audit.json"
     if rp.exists():
@@ -297,6 +320,17 @@ def main():
             jobs = old.get("jobs", {})
         except Exception:
             jobs = {}
+    # Ensure selected Val-Seen jobs exist in specs BEFORE adoption/reconciliation.
+    for algo, sel in read_sel().items():
+        jid = f"val_seen:{algo}"
+        if jid not in specs:
+            specs[jid] = {
+                "job_id": jid, "kind": "val_seen", "split": "val_seen", "strategy": algo,
+                "algorithm": algo, "strategy_name": ALGO_DISPLAY[algo], "episode": sel["episode"],
+                "checkpoint": sel["checkpoint_path"], "checkpoint_sha256": sel["checkpoint_sha256"],
+                "out": str(VAL_SEEN_DIR / algo), "expected_rows": 2498,
+                "priority_order": (0, ALGO_ORDER.index(algo), 0), "preferred_gpu": None,
+            }
     for jid, spec in specs.items():
         j = jobs.get(jid, {})
         if j.get("out") != spec["out"]:
@@ -385,6 +419,24 @@ def main():
                                                               "out", "expected_rows")},
                              "status": "pending", "attempts": 0, "cooldown_until": 0, "pid": None, "gpu": None}
                 log(f"enqueued val_seen job for {algo} selected ep={sel['episode']}", {"event": "enqueue_val", "algo": algo, "episode": sel["episode"]})
+            if int(sel.get("episode", 0)) != 5000:
+                sjid = f"supp_ep5000:{algo}"
+                if sjid not in specs:
+                    key = f"K10-A-{ALGO_DISPLAY[algo]}-ep5000"
+                    ce = ck_map[key]
+                    specs[sjid] = {
+                        "job_id": sjid, "kind": "supp_ep5000", "split": "val_seen", "strategy": algo,
+                        "algorithm": algo, "strategy_name": ALGO_DISPLAY[algo], "episode": 5000,
+                        "checkpoint": ce["path"], "checkpoint_sha256": ce["sha256"],
+                        "out": str(VAL_SEEN_EP5000_DIR / algo), "expected_rows": 2498,
+                        "priority_order": (2, ALGO_ORDER.index(algo), 5000), "preferred_gpu": None,
+                    }
+                if sjid not in jobs:
+                    jobs[sjid] = {**{k: specs[sjid][k] for k in ("job_id", "kind", "split", "strategy", "strategy_name",
+                                                                   "algorithm", "episode", "checkpoint", "checkpoint_sha256",
+                                                                   "out", "expected_rows")},
+                                  "status": "pending", "attempts": 0, "cooldown_until": 0, "pid": None, "gpu": None}
+                    log(f"enqueued supplement Val-Seen ep5000 job for {algo}", {"event": "enqueue_supp", "algo": algo, "episode": 5000})
         # 1) Check running jobs.
         for jid, j in list(jobs.items()):
             if j.get("status") != "running":
@@ -418,6 +470,23 @@ def main():
                 reservations.pop(jid, None)
                 log(f"job DONE {jid} n={aud['metrics']['n']} avg_reward={aud['metrics']['avg_reward']:.6f} sr={aud['metrics']['sr']:.6f}",
                     {"event": "job_done", "job_id": jid})
+                # Supplement Val-Seen Episode 5000 metrics + phase4 supplement publish.
+                if spec.get("kind") == "supp_ep5000":
+                    sel_now_metrics = read_sel()
+                    write_json_atomic(Path(spec["out"]) / "metrics.json", {
+                        "split": "val_seen", "supplement": True,
+                        "supplement_for": "Dev-300 selected episode != 5000",
+                        "dev300_selected_episode": sel_now_metrics.get(spec["algorithm"], {}).get("episode"),
+                        "strategy": spec["strategy"], "strategy_name": spec["strategy_name"],
+                        "algorithm": spec["algorithm"], "checkpoint_episode": spec["episode"],
+                        "checkpoint_sha256": spec["checkpoint_sha256"], "n": aud["metrics"]["n"],
+                        "audit_pass": True, **aud["metrics"],
+                    })
+                    request_publish(
+                        f"phase4_supp_ep5000_{spec['algorithm']}",
+                        f"K10-A Dev-300/Val-Seen phase4 supplement: {spec['strategy_name']} Val-Seen Episode-5000 checkpoint full 2498-task continuous non-sharded control (Dev-300 selected ep{sel_now_metrics.get(spec['algorithm'], {}).get('episode')} != 5000; formal selection unchanged; audit PASS)",
+                        [f"val_seen_ep5000/{spec['algorithm']}"], tag=f"phase4_supp_{spec['algorithm']}",
+                    )
                 # Write per-policy metrics.json for val_seen DRL.
                 if spec["kind"] == "val_seen" and spec.get("algorithm"):
                     write_json_atomic(Path(spec["out"]) / "metrics.json", {
@@ -483,6 +552,9 @@ def main():
                           for a in ALGOS for ep in CANDIDATE_EPISODES)
             sel_all = all(a in read_sel() for a in ALGOS)
             all_val = all(jobs.get(f"val_seen:{a}", {}).get("status") == "done" for a in ALGOS)
+            sel_now_all = read_sel()
+            supp_expected = [a for a in ALGOS if a in sel_now_all and int(sel_now_all[a].get("episode", 0)) != 5000]
+            all_supp = all(jobs.get(f"supp_ep5000:{a}", {}).get("status") == "done" for a in supp_expected)
             fixed_ok = True
             rp = DATA_DIR / "k10a_fixed_policy_reuse_audit.json"
             if rp.exists():
@@ -492,7 +564,7 @@ def main():
                         fixed_ok = fixed_ok and (jobs.get(f"val_seen:{k}", {}).get("status") == "done")
             else:
                 fixed_ok = False
-            if all_dev and sel_all and all_val and fixed_ok:
+            if all_dev and sel_all and all_val and fixed_ok and all_supp:
                 log("ALL FORMAL JOBS DONE; launching finalization pipeline", {"event": "finalize_start"})
                 finalize_launched = True
                 write_json_atomic(LOGD / "finalize_requested.json", {"time": now_bjt()})
@@ -553,14 +625,11 @@ def main():
                     continue
                 cand.append((g, active_by_gpu.get(g, 0), info["free_mib"] - res))
             chosen = None
-            if forced is not None:
-                if any(c[0] == forced for c in cand):
+            if cand:
+                cand.sort(key=lambda x: (x[1], -x[2]))
+                if forced is not None and any(c[0] == forced for c in cand):
                     chosen = forced
-                # If preferred GPU unavailable now, keep pending to try preferred on first attempt;
-                # but do not deadlock: if all GPUs unavailable, loop waits.
-            else:
-                if cand:
-                    cand.sort(key=lambda x: (x[1], -x[2]))
+                else:
                     chosen = cand[0][0]
             if chosen is None:
                 continue

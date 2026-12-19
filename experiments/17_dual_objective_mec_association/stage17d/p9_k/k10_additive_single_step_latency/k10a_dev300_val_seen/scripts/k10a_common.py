@@ -46,6 +46,7 @@ ALGOS = list(CONFIG["algorithms"])
 ALGO_DISPLAY = {"dqn": "DQN", "ddpg": "DDPG", "td3": "TD3", "sac": "SAC", "ppo": "PPO"}
 CANDIDATE_EPISODES = [int(x) for x in CONFIG["candidate_episodes"]]
 FIXED_KEYS = ["min_latency", "max_quality_sr", "weighted05_sr"]
+FIXED_ORDER = FIXED_KEYS
 FIXED_DISPLAY = {k: CONFIG["fixed_policies"][k]["display_name"] for k in FIXED_KEYS}
 DISPLAY_TO_KEY = {v: k for k, v in FIXED_DISPLAY.items()}
 

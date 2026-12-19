@@ -235,17 +235,33 @@ def compute_status():
             val_completed += 2498; val_remaining += 0
         else:
             val_remaining += max(2498 - vcnt, 0); val_completed += vcnt
-    total_completed = dev_completed + val_completed
-    total_remaining = dev_remaining + val_remaining
+    # User follow-up supplemental Val-Seen Episode-5000 controls.
+    supp_algos = [a for a in ALGOS if a in sel and int(sel.get(a, {}).get("episode", 0)) != 5000]
+    supp_expected = len(supp_algos) * 2498
+    supp_completed = 0
+    supp_status = {}
+    for algo in supp_algos:
+        d = NEW / "val_seen_ep5000" / algo
+        cnt = min(journal_count(d / "journal.jsonl"), 2498)
+        complete = (d / "complete.json").exists() and cnt == 2498
+        m = load_json(d / "metrics.json", {}) if complete else {}
+        supp_status[algo] = {"display": ALGO_DISPLAY[algo], "n": cnt, "expected": 2498,
+                             "done": complete, "metrics": m,
+                             "dev300_selected_episode": sel.get(algo, {}).get("episode"),
+                             "supplement_checkpoint_episode": 5000}
+        supp_completed += cnt
+    supp_remaining = max(supp_expected - supp_completed, 0)
+    total_completed = dev_completed + val_completed + supp_completed
+    total_remaining = dev_remaining + val_remaining + supp_remaining
     # Overall stage.
     final_pub = FINAL_MARK.exists()
     if final_pub:
         stage = "已完成（最终报告与远端验证已发布）"
     elif REQUESTED.exists() or (NEW / "logs/orchestrator.log").exists() and ("ALL FORMAL JOBS DONE" in "\n".join(tail_nonempty(NEW / "logs/orchestrator.log", 50))):
         stage = "最终独立复核、报告生成与GitHub发布阶段"
-    elif dev_remaining == 0 and val_remaining > 0:
-        stage = "Val-Seen 正式闭环测试阶段"
-    elif val_completed > 0:
+    elif dev_remaining == 0 and (val_remaining > 0 or supp_remaining > 0):
+        stage = ("Val-Seen 正式闭环测试阶段（含用户追加 Episode 5000 补充对照）" if supp_expected > 0 else "Val-Seen 正式闭环测试阶段")
+    elif any(algo_status[a]["val_seen_completed"] > 0 for a in ALGOS):
         stage = "Dev-300 筛选与 Val-Seen 并行阶段"
     else:
         stage = "Dev-300 checkpoint 筛选阶段"
@@ -289,7 +305,7 @@ def compute_status():
         return f"约 {mins:.0f} 分钟（约 {mins/60:.2f} 小时）"
     # Stage ETAs: approximate by remaining formal tasks at current total throughput.
     eta_dev = eta_of(dev_remaining)
-    eta_val = eta_of(val_remaining)
+    eta_val = eta_of(val_remaining + supp_remaining)
     eta_all = eta_of(total_remaining)
     if final_pub:
         eta_dev = eta_val = eta_all = "0分钟（已完成）"
@@ -306,13 +322,15 @@ def compute_status():
             **info, "workers": own, "who": who,
         }
     # Anomalies recent from recovery log tail 2 and failed jobs
-    rec_lines = tail_nonempty(REPORTS_DIR / "K10A_DEV300_VAL_SEEN_RECOVERY_LOG.md", 3)
+    rec_lines_all = tail_nonempty(REPORTS_DIR / "K10A_DEV300_VAL_SEEN_RECOVERY_LOG.md", 20)
+    rec_lines = [x for x in rec_lines_all if x.strip().startswith("- ") and "16:25（北京时间）" not in x
+                 and any(w in x for w in ("Watchdog", "TERM", "OOM", "CUDA", "失败", "异常", "重试", "恢复", "修正"))]
     failed_now = [jid for jid, j in jobs.items() if j.get("status") == "pending" and int(j.get("attempts", 0)) > 0 and j.get("last_error")]
     recent_anom = []
     if failed_now:
-        recent_anom.append("等待自动重试：" + "；".join(f"{x}（{jobs[x].get('last_error')}）" for x in failed_now[:4]))
+        recent_anom.append("等待按完整任务边界自动续评：" + "；".join(f"{x}（{jobs[x].get('last_error')}）" for x in failed_now[:4]))
     if rec_lines:
-        recent_anom.append("最近恢复记录：" + "；".join(rec_lines[-2:]))
+        recent_anom.append("最近恢复记录：" + "；".join(x[2:][:240] for x in rec_lines[-2:]))
     if not recent_anom:
         recent_anom = ["无异常"]
     # GitHub sync state
@@ -323,7 +341,9 @@ def compute_status():
         "time_bjt": bjt_str(now_dt), "elapsed_sec": elapsed, "elapsed_text": f"{int(elapsed//3600)}小时{int((elapsed%3600)//60)}分{int(elapsed%60)}秒",
         "start_bjt": start_bjt, "stage": stage, "rate_per_min": rate_per_min, "rate_source": rate_source,
         "dev_completed": dev_completed, "dev_expected": 13500, "val_completed": val_completed, "val_expected": 19984,
-        "total_completed": total_completed, "total_expected": 33484, "total_remaining": total_remaining,
+        "supplement_completed": supp_completed, "supplement_expected": supp_expected,
+        "supplement_status": supp_status,
+        "total_completed": total_completed, "total_expected": 40978, "total_remaining": total_remaining,
         "eta_dev300": eta_dev, "eta_val_seen": eta_val, "eta_overall": eta_all,
         "algorithms": algo_status, "fixed_policies": fixed_status, "gpus": gpu_lines,
         "anomalies": recent_anom, "github": gh, "selected": sel,
@@ -347,7 +367,7 @@ def compute_status():
     L.append(f"北京时间：{result['time_bjt']}")
     L.append(f"开始时间：{start_bjt}；已运行时间：{result['elapsed_text']}")
     L.append(f"当前整体阶段：{stage}")
-    L.append(f"整体进度：Dev-300 已完成 {dev_completed}/13500 条策略-任务记录（45 个候选 checkpoint × 300）；Val-Seen 已完成 {val_completed}/19984 条（5 DRL×2498 + 3 固定策略×2498）；合计 {total_completed}/33484 条（其中固定策略 7494 条为已验证历史结果复用并完成 K10-A 重算）。当前吞吐约 {rate_per_min:.2f} 条任务/分钟（{rate_source}）。")
+    L.append(f"整体进度：Dev-300 已完成 {dev_completed}/13500 条策略-任务记录（45 个候选 checkpoint × 300）；Val-Seen 正式八策略已完成 {val_completed}/19984 条（5 DRL×2498 + 3 固定策略×2498，其中固定策略 7494 条为已验证历史结果复用并完成 K10-A 重算）；用户追加补充 Val-Seen Episode 5000 对照已完成 {supp_completed}/{supp_expected} 条；合计 {total_completed}/40978 条。当前吞吐约 {rate_per_min:.2f} 条任务/分钟（{rate_source}）。")
     L.append("")
     for algo in ALGOS:
         s = algo_status[algo]
@@ -377,6 +397,20 @@ def compute_status():
             fix_parts.append(f"{fs['display']}：历史复用条件未满足，正在重新测评（{fs['n']}/2498）")
     L.append("三种固定策略：" + "；".join(fix_parts) + "。")
     L.append("")
+    if supp_status:
+        sp_parts = []
+        for algo in supp_algos:
+            ss = supp_status[algo]
+            if ss["done"] and ss.get("metrics"):
+                mm = ss["metrics"]
+                sp_parts.append(f"{ss['display']} Dev-300选中Episode {ss['dev300_selected_episode']}，补充Episode 5000 Val-Seen已完成 2498/2498（平均奖励 {mm.get('avg_reward', 0):.6f}，SR {mm.get('sr', 0)*100:.2f}%，成功单步 {mm.get('success_avg_single_step_latency_ms', 0):.2f} ms，成功累积 {mm.get('success_avg_cumulative_latency_s', 0):.3f} s）")
+            else:
+                sp_parts.append(f"{ss['display']} 补充Episode 5000 Val-Seen已完成 {ss['n']}/2498")
+        L.append("用户追加补充 Val-Seen Episode 5000 对照测试（仅对Dev-300选中Episode非5000的算法，独立目录不改变正式结果）：" + "；".join(sp_parts) + "。")
+        L.append("")
+    else:
+        L.append("用户追加补充 Val-Seen Episode 5000 对照测试：当前无需补充或无选中清单。")
+        L.append("")
     for g in sorted(gpu_lines):
         gi = gpu_lines[g]
         L.append(f"GPU{g}：当前 {gi['who']}；显存占用 {gi['used_mib']:.0f}/{gi['total_mib']:.0f} MiB；GPU利用率 {gi['util_pct']:.0f}%；温度 {gi['temp_c']:.0f}℃。")
