@@ -127,3 +127,13 @@
 - K10-A/B历史修正复核通过：K10_AB_REPORT_CORRECTION.md存在；K10_FINAL_REPORT.md 10/10 Run审计列PASS；K10_REWARD_CORRECTNESS_AUDIT.md总体50000/50000 Episode、audit_pass=True；K10_COMPLETION_MANIFEST.json all_tasks_complete=True/audit_pass=True/total_episodes=50000/expected=50000/remote_verified=True/run_audit_pass10/10；79e73fdf5、4fac31fed在当前祖先链且远端已有（远端HEAD e42dc7778）。
 - ETA：D-PPO约14:30、D-DDPG约14:10、TD3约15:48、SAC约14:08（动态）；全部训练完成后最终化约15–30分钟；扩展结果将纳入最终报告/图表。
 - GitHub：最近成功commit `e42dc77787d3f2638f7c6d67624a17dc012def58`；本次仅追加本进度文件并单独提交推送；无force push、无无关文件提交。
+
+## 2026-12-19 12:50 30分钟自动化检查快照（8 Run；D两Run 2500、SAC 1500、TD3 1000里程碑）
+- 已运行 316.5 分钟；总进度 28129/40000（70.32%）：基础6 25364/30000（4/6完成），扩展2 2765/10000；运行中4：K10-D-PPO 2634/5000（GPU0，52.7%，M100 R=0.5972, SR=56.0%, 158.1ms, ETA14:32）、K10-D-DDPG 2730/5000（GPU1，54.6%，M100 R=0.5814, SR=55.0%, 158.2ms, ETA14:17）、K10-C-TD3 1115/5000（GPU2，22.3%，M100 R=0.5630, SR=50.0%, 165.9ms, ETA15:21）、K10-C-SAC 1650/5000（GPU1，33.0%，M100 R=0.5734, SR=31.0%, 146.3ms, ETA14:21）；4个已完成Run（C-DQN 0.6314/48.0%/129.9ms，C-PPO 0.6120/47.0%/136.4ms，C-DDPG 0.5614/35.0%/150.2ms，D-DQN 0.5836/47.0%/144.8ms，均5000/5000审计PASS）。
+- 里程碑（files_ok）：D-DDPG 2000（12:21:51）、2500（12:42:00）；D-PPO 2000（12:24:12）、2500（12:44:41）；TD3 500（12:25:12）、1000（12:46:22）；SAC 500（12:16:08）、1000（12:28:54）、1500（12:46:42）。对应 stage_500..2500（D）/1000（TD3）/1500（SAC）、milestone 与 stage_stats 落盘。
+- 当前日志审计：TD3 1112 / SAC 1646 / D-PPO 2631 / D-DDPG 2726 条记录均连续无重复、必需字段缺失0；奖励恒等最大误差≤8.33e-16；历史SR无泄漏bad=0；零服务任务0、零服务规则bad=0；buffer不一致0；数值非有限0；训练日志无新Traceback/OOM/NaN/Inf。
+- 备注：SAC M100 SR=31.0%、last500 SR≈42.2%（阶段回升中），TD3 M100 SR=50.0%/last500≈49.6%；零服务=0、无奖励错误，仍属阶段波动，继续监控。D两Run自12:02断点恢复后持续正常，当前2631/2726连续无重复。
+- 检查：orchestrator pid1901325/watchdog/gpu_sampler/monitor/progress daemon全部存活；watchdog重启0次；GPU0/1/2利用率89%/72%/91%，显存25.0/27.5/25.6GB，温度54/48/58°C；每卡本实验进程1/2/2（≤2）；内存21/94GiB used、可用72GiB；/data 36%（4.5T可用）；load 17.11/20.53/19.96；他人qiuyh等进程未受影响。
+- K10-A/B历史修正复核通过：K10_AB_REPORT_CORRECTION.md存在；K10_FINAL_REPORT.md 10/10 Run审计列PASS；K10_REWARD_CORRECTNESS_AUDIT.md总体50000/50000 Episode、audit_pass=True；K10_COMPLETION_MANIFEST.json all_tasks_complete=True/audit_pass=True/total_episodes=50000/expected=50000/remote_verified=True/run_audit_pass10/10；79e73fdf5/4fac31fed在当前祖先链且远端已有（HEAD 5757eac15）。
+- ETA：D-PPO约14:32、D-DDPG约14:17、TD3约15:21、SAC约14:21（动态）；全部训练完成后最终化约15–30分钟；扩展结果将纳入最终报告/图表。
+- GitHub：最近成功commit `5757eac15a3dfdf20809cf31ce5f4b4bb3b6eca6`；本次仅追加本进度文件并单独提交推送；无force push、无无关文件提交。
