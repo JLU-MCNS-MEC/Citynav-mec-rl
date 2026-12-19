@@ -23,3 +23,11 @@
 - 检查：orchestrator/watchdog/gpu_sampler/report daemon/monitor 全部存活；watchdog 重启 0 次、事件 0；训练日志无 Traceback/OOM/NaN/Inf；stage_500.pt 三 Run 均已落盘，milestone 500 files_ok=True；monitor 修复后正常读取真实 episodes；GPU0/1/2 利用率 80–100%（瞬时采样 80/93/24%）、显存 25.0/25.3/25.6 GB、温度 52–59°C，他人 qiuyh 进程未受影响；内存 20/94 GiB used、/data 36% used、load 20.9/18.7/15.2。
 - ETA：按当前实测吞吐，K10-C-DQN 约 10:37、K10-C-PPO 约 10:39、K10-C-DDPG 约 10:48；K10-D 三 Run 待 K10-C 完成/显存释放后动态补位（若随后三卡并行约额外 2.5–3 小时，即全部训练约 13:30–14:00，若显存提前释放可双进程并行则更早）；最终化/绘图/报告/推送/远端验证约 15–30 分钟；动态更新。
 - GitHub：最近成功推送 commit `316a65eebf6f734c8a350c487fc22a452f5eeafa`（07:54 修复 monitor 配置路径/初始进度/恢复日志）；K10-A/B 修正提交 `79e73fdf5`、`4fac31fed` 已在远端；本次仅追加本进度文件并单独提交推送，不触碰其他文件/用户修改；无 force push。
+
+## 2026-12-19 08:08 30分钟自动化检查快照（cron/托管，含动态调度补位与终稿脚本dry-run）
+- 已运行 34.3 分钟；总进度 2469/30000（8.23%）；4 Run 运行中：K10-C-DQN 797/5000（GPU0，15.9%，M100 R=0.5634，SR=57.0%，单步170.6ms）、K10-C-PPO 813/5000（GPU1，16.3%，M100 R=0.5649，SR=56.0%，单步173.1ms）、K10-C-DDPG 732/5000（GPU2，14.6%，M100 R=0.5607，SR=50.0%，单步166.7ms）、K10-D-DQN 127/5000（GPU1，2.5%，M100 R=0.5315，SR=50.0%，单步181.9ms）；K10-D-PPO/DDPG 排队（各GPU free 7.6/5.1/7.0GB < 15000MiB，本实验 own=1/2/1，max 2/卡）。
+- 动态调度：08:03:03 GPU1 其他用户进程结束释放容量，编排器自动补位启动 K10-D-DQN（pid 1704058，fresh，GPU1 现 2 个本实验进程共约27.5GB，其余用户进程未触碰/未影响）；K10-C/D 三卡运行正常，milestone 500 已在 C 三个 Run 落盘，D-DQN 启动后加载正常并开始产出 Episode。
+- 检查：orchestrator/watchdog/gpu_sampler/report daemon/monitor 全部存活；watchdog 重启 0 次；训练日志无 Traceback/OOM/NaN/Inf；GPU0/1/2 利用率 83–100%、显存 25.0/27.5/25.6GB、温度 52/49/60°C；内存 20/94GiB used、/data 36%、load 正常。
+- 终稿脚本离线dry-run：在临时目录用合成完整 6×5000 数据跑通 analysis/plots/report draft/final 全流程（rc=0，verify all_required_present=True），修复 last1000周期、PPO buffer审计增强(逐局n_learning_transitions+日志buffer一致+final_buffer_audit)、report审计键大小写/f-string/mean helper/第5节表格变量、plots source CSV裁剪（减小仓库体积）；未触碰正式运行数据；修复与记录已提交推送 `89bcf57b0`。
+- ETA：K10-C-DQN 约10:54、K10-C-PPO 约10:49、K10-C-DDPG 约11:38、K10-D-DQN 约11:06（按当前实测吞吐动态）；K10-D-PPO/DDPG 待 GPU 容量释放后自动启动（若后续三卡并行约12:30–13:30完成训练；若维持当前4路则约13:00–14:00）；最终化/绘图/报告/推送/远端验证约15–30分钟；动态更新。
+- GitHub：最近成功 commit `89bcf57b09e8d7dbaee53fbcf7f4559cf53c06bb`（终稿脚本dry-run修复+恢复日志）；此前进度 `f0eb6267e`、monitor修复 `316a65eeb`、stage2 `cd4c0548f` 均在远端；K10-A/B 修正 `79e73fdf5`/`4fac31fed` 已在远端；无 force push；未提交任何其他用户/无关改动。
