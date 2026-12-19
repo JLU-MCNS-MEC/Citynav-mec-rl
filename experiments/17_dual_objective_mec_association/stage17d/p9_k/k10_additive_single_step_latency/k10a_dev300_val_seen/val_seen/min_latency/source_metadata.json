@@ -1,0 +1,27 @@
+{
+  "policy_key": "min_latency",
+  "display_name": "Min-Latency",
+  "reused": true,
+  "historical_stage": "K6-B fixed-policy sharded eval -> K7-D formal reuse audit -> K7-D-SR Val-Seen reuse verification",
+  "source_files": {
+    "/data/citynav_mec/runs/p9_k/k6b_eval/val_seen/fixed_min_latency/shard0/journal.jsonl": "abd43a4d30ecfefdf146b8cc581a3c6bc574954dfc6ec0cc1d5a6c6f2026e982",
+    "/data/citynav_mec/runs/p9_k/k6b_eval/val_seen/fixed_min_latency/shard1/journal.jsonl": "45f505ec3ab4b16c62dd383879c2248944e600783cd6e8444de3918cfa42f1e6"
+  },
+  "prior_json": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+  "prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914",
+  "non_sharded_equivalence": "Min-Latency is a deterministic per-step argmin d_coll_ms rule with no dependence on state/history SR/task order; K7-D_FIXED_REUSE_AUDIT documented K6 cross-shard rerun exact per-task match and K7-D_FIXED_EQUIVALENCE_SMOKE.json all_exact_match=true; this audit verifies full 2498 unique task set, shard pattern tasks[shard::2], steps==service_count==model_selection sum, and no no-feasible/invalid terminations.",
+  "standardized_journal_sha256": "859ed5f2a8bbe1eab9f9ceb0ab092a8f1513d51e3d8d6075c8b8a6834ba48fe9",
+  "metrics": {
+    "n": 2498,
+    "n_success": 1205,
+    "n_failure": 1293,
+    "sr": 0.48238590872698156,
+    "avg_reward": 0.7450308631622701,
+    "success_avg_single_step_latency_ms": 91.03144414844016,
+    "success_avg_cumulative_latency_ms": 4265.801808364822,
+    "success_avg_cumulative_latency_s": 4.265801808364822,
+    "max_reward_identity_error": 1.1102230246251565e-16,
+    "max_history_error": 0.0
+  },
+  "audit_pass": true
+}

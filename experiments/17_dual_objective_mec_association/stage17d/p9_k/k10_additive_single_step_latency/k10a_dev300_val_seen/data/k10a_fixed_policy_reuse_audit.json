@@ -1,0 +1,457 @@
+{
+  "generated_at": "2026-12-19 16:31:57",
+  "val_manifest_sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+  "prior_json": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+  "prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914",
+  "expert_checks": {
+    "small": {
+      "expert_type": "small",
+      "expert_name": "Small",
+      "checkpoint": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt",
+      "exists": true,
+      "prior_checkpoint_sha256": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+      "actual_checkpoint_sha256": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+      "sha_match": true,
+      "closed_loop_success_count": 139,
+      "closed_loop_n_tasks": 300,
+      "Q_SR": 0.4633333333333333,
+      "dev_macro_f1": 0.6132454103678778,
+      "journal_sha256": "91fe3e1e49404f3d373e853464982d2f8b082d13b008caa139658bd35c1c264f"
+    },
+    "medium": {
+      "expert_type": "medium",
+      "expert_name": "Medium",
+      "checkpoint": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt",
+      "exists": true,
+      "prior_checkpoint_sha256": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+      "actual_checkpoint_sha256": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+      "sha_match": true,
+      "closed_loop_success_count": 95,
+      "closed_loop_n_tasks": 300,
+      "Q_SR": 0.31666666666666665,
+      "dev_macro_f1": 0.5994739901581578,
+      "journal_sha256": "1f52755bf2cb7c3b330fd520bdbc5c22cfb6c3ffa857208dca5b3f791c812aa0"
+    },
+    "ts": {
+      "expert_type": "ts",
+      "expert_name": "Transformer-S",
+      "checkpoint": "/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt",
+      "exists": true,
+      "prior_checkpoint_sha256": "92f7e9caf135ee8c2a5cc19b219b19ec3e619730abb3a764b85dde88eb37e938",
+      "actual_checkpoint_sha256": "92f7e9caf135ee8c2a5cc19b219b19ec3e619730abb3a764b85dde88eb37e938",
+      "sha_match": true,
+      "closed_loop_success_count": 181,
+      "closed_loop_n_tasks": 300,
+      "Q_SR": 0.6033333333333334,
+      "dev_macro_f1": 0.6459113914100157,
+      "journal_sha256": "c1ff7f7465f8ed7acd5418e0805f9d4ba0a13700fef91c38e8b661d55d9e012a"
+    },
+    "tm": {
+      "expert_type": "tm",
+      "expert_name": "Transformer-M",
+      "checkpoint": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt",
+      "exists": true,
+      "prior_checkpoint_sha256": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+      "actual_checkpoint_sha256": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+      "sha_match": true,
+      "closed_loop_success_count": 150,
+      "closed_loop_n_tasks": 300,
+      "Q_SR": 0.5,
+      "dev_macro_f1": 0.6421292805855306,
+      "journal_sha256": "873d1acdfa1e97a40c6d57baadbbe10e3887cf6e3db970e778da2253752dbf91"
+    },
+    "large": {
+      "expert_type": "large",
+      "expert_name": "Large",
+      "checkpoint": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt",
+      "exists": true,
+      "prior_checkpoint_sha256": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b",
+      "actual_checkpoint_sha256": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b",
+      "sha_match": true,
+      "closed_loop_success_count": 166,
+      "closed_loop_n_tasks": 300,
+      "Q_SR": 0.5533333333333333,
+      "dev_macro_f1": 0.6394591636780703,
+      "journal_sha256": "e3c0015dee60bfc61d4b834b8189d77ec4c8a944e739e8edcfe98f24626e7d33"
+    }
+  },
+  "policies": {
+    "min_latency": {
+      "val_manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/06_closed_loop_success_rate/results/seed42/manifest.json",
+      "val_manifest_sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+      "val_task_ids_sha256": "6dad0740bad5f6b796d91d894bd6e7cc70e468b5f7d389df323389410967acfa",
+      "n_tasks": 2498,
+      "prior_json": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+      "prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914",
+      "per_shard_audit": {
+        "shard0": {
+          "path": "/data/citynav_mec/runs/p9_k/k6b_eval/val_seen/fixed_min_latency/shard0/journal.jsonl",
+          "sha256": "abd43a4d30ecfefdf146b8cc581a3c6bc574954dfc6ec0cc1d5a6c6f2026e982",
+          "n": 1249,
+          "errors": [],
+          "pass": true
+        },
+        "shard1": {
+          "path": "/data/citynav_mec/runs/p9_k/k6b_eval/val_seen/fixed_min_latency/shard1/journal.jsonl",
+          "sha256": "45f505ec3ab4b16c62dd383879c2248944e600783cd6e8444de3918cfa42f1e6",
+          "n": 1249,
+          "errors": [],
+          "pass": true
+        }
+      },
+      "source_sha256": {
+        "/data/citynav_mec/runs/p9_k/k6b_eval/val_seen/fixed_min_latency/shard0/journal.jsonl": "abd43a4d30ecfefdf146b8cc581a3c6bc574954dfc6ec0cc1d5a6c6f2026e982",
+        "/data/citynav_mec/runs/p9_k/k6b_eval/val_seen/fixed_min_latency/shard1/journal.jsonl": "45f505ec3ab4b16c62dd383879c2248944e600783cd6e8444de3918cfa42f1e6"
+      },
+      "reused": true,
+      "reuse_reason": "reused_k7d_sr_historical_per_task_verified",
+      "historical_stage": "K6-B fixed-policy sharded eval -> K7-D formal reuse audit -> K7-D-SR Val-Seen reuse verification",
+      "non_sharded_equivalence": "Min-Latency is a deterministic per-step argmin d_coll_ms rule with no dependence on state/history SR/task order; K7-D_FIXED_REUSE_AUDIT documented K6 cross-shard rerun exact per-task match and K7-D_FIXED_EQUIVALENCE_SMOKE.json all_exact_match=true; this audit verifies full 2498 unique task set, shard pattern tasks[shard::2], steps==service_count==model_selection sum, and no no-feasible/invalid terminations.",
+      "source_compact": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_val_seen_per_task_compact.csv",
+      "source_compact_sha256": "c6d9ff67efeb974c00208ebb325e0f752fa1b23bfe59eb4044d2a6ddc7061259",
+      "audit": {
+        "split": "val_seen",
+        "n": 2498,
+        "n_expected": 2498,
+        "audit_pass": true,
+        "errors": [],
+        "n_errors": 0,
+        "max_actual_formula_error": 1.1102230246251565e-16,
+        "max_logged_formula_error": 0.0,
+        "max_sum_step_reward_error": 0.0,
+        "max_history_before_error": 0.0,
+        "max_history_after_error": 0.0,
+        "metrics": {
+          "n": 2498,
+          "n_success": 1205,
+          "n_failure": 1293,
+          "sr": 0.48238590872698156,
+          "avg_reward": 0.7450308631622701,
+          "success_avg_single_step_latency_ms": 91.03144414844016,
+          "success_avg_cumulative_latency_ms": 4265.801808364822,
+          "success_avg_cumulative_latency_s": 4.265801808364822,
+          "max_reward_identity_error": 1.1102230246251565e-16,
+          "max_history_error": 0.0
+        }
+      },
+      "metrics": {
+        "n": 2498,
+        "n_success": 1205,
+        "n_failure": 1293,
+        "sr": 0.48238590872698156,
+        "avg_reward": 0.7450308631622701,
+        "success_avg_single_step_latency_ms": 91.03144414844016,
+        "success_avg_cumulative_latency_ms": 4265.801808364822,
+        "success_avg_cumulative_latency_s": 4.265801808364822,
+        "max_reward_identity_error": 1.1102230246251565e-16,
+        "max_history_error": 0.0
+      },
+      "standardized_journal": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/val_seen/min_latency/journal.jsonl",
+      "standardized_journal_sha256": "859ed5f2a8bbe1eab9f9ceb0ab092a8f1513d51e3d8d6075c8b8a6834ba48fe9",
+      "reuse_conditions": {
+        "complete_val_seen_2498": true,
+        "task_id_set_identical": true,
+        "no_missing_duplicate_tasks": true,
+        "mec_deployment_and_resources_identical": true,
+        "comm_latency_energy_model_identical": true,
+        "expert_versions_identical": true,
+        "navigation_success_termination_identical": true,
+        "mec_reselected_every_step": true,
+        "fixed_policy_implementation_identical": true,
+        "mec_quality_uses_historical_closed_loop_sr": true,
+        "per_task_success_flag": true,
+        "per_task_cumulative_service_latency": true,
+        "per_task_valid_service_count": true,
+        "recompute_k10a_reward_possible": true
+      }
+    },
+    "max_quality_sr": {
+      "val_manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/06_closed_loop_success_rate/results/seed42/manifest.json",
+      "val_manifest_sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+      "val_task_ids_sha256": "6dad0740bad5f6b796d91d894bd6e7cc70e468b5f7d389df323389410967acfa",
+      "n_tasks": 2498,
+      "prior_json": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+      "prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914",
+      "per_run_meta": {
+        "protocol": "k7d_sr_fixed_v1",
+        "split": "val_seen",
+        "method": "fixed_max_quality_sr",
+        "reward_formula": "G=0.3*S+0.7*(1-D/80000); no historical SR denominator",
+        "reward_denominator": "fixed_80000_no_SR",
+        "manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/06_closed_loop_success_rate/results/seed42/manifest.json",
+        "manifest_sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+        "n_manifest_tasks": 2498,
+        "limit": null,
+        "reward_family": "k7d",
+        "reward_a": 0.3,
+        "reward_b": 0.7,
+        "d_upper_ms": 80000.0,
+        "sr_base_state_index": 128,
+        "state_layout": {
+          "state17": [
+            0,
+            127
+          ],
+          "cum_latency_norm": 127,
+          "sr_base": 128,
+          "predictor_extra": [
+            129,
+            159
+          ]
+        },
+        "algorithm": null,
+        "policy": "max_quality_sr",
+        "checkpoint": null,
+        "checkpoint_episode": null,
+        "device": "cuda:1",
+        "started_at": 1797407971.0554476,
+        "prior": {
+          "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+          "sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914",
+          "frozen": true,
+          "values": {
+            "small": 0.4633333333333333,
+            "medium": 0.31666666666666665,
+            "ts": 0.6033333333333334,
+            "tm": 0.5,
+            "large": 0.5533333333333333
+          },
+          "calibration_task_manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239"
+        },
+        "completed": true,
+        "n_rows": 2498,
+        "finished_at": 1797413718.5968375
+      },
+      "source_sha256": {
+        "/data/citynav_mec/runs/p9_k/k7d_sr/eval/val_seen/fixed_max_quality_sr/journal.jsonl": "b72be92825e12d9f5facd3a1e119a3355ec4de90cb003674d2d11676ac471bc4"
+      },
+      "errors": [],
+      "reused": true,
+      "reuse_reason": "reused_k7d_sr_continuous_val_seen_per_task_verified",
+      "historical_stage": "K7-D-SR new continuous non-sharded Val-Seen eval (2026-12-16)",
+      "non_sharded_equivalence": "single continuous process in original Val-Seen manifest order, no sharding, 2498 unique tasks, history-SR sequence verified",
+      "source_compact": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_val_seen_per_task_compact.csv",
+      "source_compact_sha256": "c6d9ff67efeb974c00208ebb325e0f752fa1b23bfe59eb4044d2a6ddc7061259",
+      "audit": {
+        "split": "val_seen",
+        "n": 2498,
+        "n_expected": 2498,
+        "audit_pass": true,
+        "errors": [],
+        "n_errors": 0,
+        "max_actual_formula_error": 1.1102230246251565e-16,
+        "max_logged_formula_error": 0.0,
+        "max_sum_step_reward_error": 0.0,
+        "max_history_before_error": 0.0,
+        "max_history_after_error": 0.0,
+        "metrics": {
+          "n": 2498,
+          "n_success": 1457,
+          "n_failure": 1041,
+          "sr": 0.5832666132906325,
+          "avg_reward": 0.5672150726216132,
+          "success_avg_single_step_latency_ms": 171.98983701423293,
+          "success_avg_cumulative_latency_ms": 8887.206871784561,
+          "success_avg_cumulative_latency_s": 8.887206871784562,
+          "max_reward_identity_error": 1.1102230246251565e-16,
+          "max_history_error": 0.0
+        }
+      },
+      "metrics": {
+        "n": 2498,
+        "n_success": 1457,
+        "n_failure": 1041,
+        "sr": 0.5832666132906325,
+        "avg_reward": 0.5672150726216132,
+        "success_avg_single_step_latency_ms": 171.98983701423293,
+        "success_avg_cumulative_latency_ms": 8887.206871784561,
+        "success_avg_cumulative_latency_s": 8.887206871784562,
+        "max_reward_identity_error": 1.1102230246251565e-16,
+        "max_history_error": 0.0
+      },
+      "standardized_journal": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/val_seen/max_quality_sr/journal.jsonl",
+      "standardized_journal_sha256": "352ce520c24b7ecc21da0ea74c7ba43b4ab9d980677b5589201698eafc63e18d",
+      "reuse_conditions": {
+        "complete_val_seen_2498": true,
+        "task_id_set_identical": true,
+        "no_missing_duplicate_tasks": true,
+        "mec_deployment_and_resources_identical": true,
+        "comm_latency_energy_model_identical": true,
+        "expert_versions_identical": true,
+        "navigation_success_termination_identical": true,
+        "mec_reselected_every_step": true,
+        "fixed_policy_implementation_identical": true,
+        "mec_quality_uses_historical_closed_loop_sr": true,
+        "per_task_success_flag": true,
+        "per_task_cumulative_service_latency": true,
+        "per_task_valid_service_count": true,
+        "recompute_k10a_reward_possible": true
+      }
+    },
+    "weighted05_sr": {
+      "val_manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/06_closed_loop_success_rate/results/seed42/manifest.json",
+      "val_manifest_sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+      "val_task_ids_sha256": "6dad0740bad5f6b796d91d894bd6e7cc70e468b5f7d389df323389410967acfa",
+      "n_tasks": 2498,
+      "prior_json": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+      "prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914",
+      "per_run_meta": {
+        "protocol": "k7d_sr_fixed_v1",
+        "split": "val_seen",
+        "method": "fixed_weighted05_sr",
+        "reward_formula": "G=0.3*S+0.7*(1-D/80000); no historical SR denominator",
+        "reward_denominator": "fixed_80000_no_SR",
+        "manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/06_closed_loop_success_rate/results/seed42/manifest.json",
+        "manifest_sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+        "n_manifest_tasks": 2498,
+        "limit": null,
+        "reward_family": "k7d",
+        "reward_a": 0.3,
+        "reward_b": 0.7,
+        "d_upper_ms": 80000.0,
+        "sr_base_state_index": 128,
+        "state_layout": {
+          "state17": [
+            0,
+            127
+          ],
+          "cum_latency_norm": 127,
+          "sr_base": 128,
+          "predictor_extra": [
+            129,
+            159
+          ]
+        },
+        "algorithm": null,
+        "policy": "weighted05_sr",
+        "checkpoint": null,
+        "checkpoint_episode": null,
+        "device": "cuda:0",
+        "started_at": 1797407971.0283654,
+        "prior": {
+          "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+          "sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914",
+          "frozen": true,
+          "values": {
+            "small": 0.4633333333333333,
+            "medium": 0.31666666666666665,
+            "ts": 0.6033333333333334,
+            "tm": 0.5,
+            "large": 0.5533333333333333
+          },
+          "calibration_task_manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239"
+        },
+        "completed": true,
+        "n_rows": 2498,
+        "finished_at": 1797413848.3608408
+      },
+      "source_sha256": {
+        "/data/citynav_mec/runs/p9_k/k7d_sr/eval/val_seen/fixed_weighted05_sr/journal.jsonl": "b70912e752ff579d2817ef8111b8340d0b263136309d87f8ebceed31a9bd1e39"
+      },
+      "errors": [],
+      "reused": true,
+      "reuse_reason": "reused_k7d_sr_continuous_val_seen_per_task_verified",
+      "historical_stage": "K7-D-SR new continuous non-sharded Val-Seen eval (2026-12-16)",
+      "non_sharded_equivalence": "single continuous process in original Val-Seen manifest order, no sharding, 2498 unique tasks, history-SR sequence verified",
+      "source_compact": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_SR_val_seen_per_task_compact.csv",
+      "source_compact_sha256": "c6d9ff67efeb974c00208ebb325e0f752fa1b23bfe59eb4044d2a6ddc7061259",
+      "audit": {
+        "split": "val_seen",
+        "n": 2498,
+        "n_expected": 2498,
+        "audit_pass": true,
+        "errors": [],
+        "n_errors": 0,
+        "max_actual_formula_error": 1.1102230246251565e-16,
+        "max_logged_formula_error": 0.0,
+        "max_sum_step_reward_error": 0.0,
+        "max_history_before_error": 0.0,
+        "max_history_after_error": 0.0,
+        "metrics": {
+          "n": 2498,
+          "n_success": 1393,
+          "n_failure": 1105,
+          "sr": 0.5576461168935148,
+          "avg_reward": 0.7111375113522932,
+          "success_avg_single_step_latency_ms": 107.89819250858766,
+          "success_avg_cumulative_latency_ms": 5454.858869595916,
+          "success_avg_cumulative_latency_s": 5.454858869595916,
+          "max_reward_identity_error": 1.1102230246251565e-16,
+          "max_history_error": 0.0
+        }
+      },
+      "metrics": {
+        "n": 2498,
+        "n_success": 1393,
+        "n_failure": 1105,
+        "sr": 0.5576461168935148,
+        "avg_reward": 0.7111375113522932,
+        "success_avg_single_step_latency_ms": 107.89819250858766,
+        "success_avg_cumulative_latency_ms": 5454.858869595916,
+        "success_avg_cumulative_latency_s": 5.454858869595916,
+        "max_reward_identity_error": 1.1102230246251565e-16,
+        "max_history_error": 0.0
+      },
+      "standardized_journal": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/val_seen/weighted05_sr/journal.jsonl",
+      "standardized_journal_sha256": "d3844800074b94b65e6c64b5bf84d9da2de2bec29cfee42c8f22f6c85a346764",
+      "reuse_conditions": {
+        "complete_val_seen_2498": true,
+        "task_id_set_identical": true,
+        "no_missing_duplicate_tasks": true,
+        "mec_deployment_and_resources_identical": true,
+        "comm_latency_energy_model_identical": true,
+        "expert_versions_identical": true,
+        "navigation_success_termination_identical": true,
+        "mec_reselected_every_step": true,
+        "fixed_policy_implementation_identical": true,
+        "mec_quality_uses_historical_closed_loop_sr": true,
+        "per_task_success_flag": true,
+        "per_task_cumulative_service_latency": true,
+        "per_task_valid_service_count": true,
+        "recompute_k10a_reward_possible": true
+      }
+    }
+  },
+  "metrics": {
+    "min_latency": {
+      "display_name": "Min-Latency",
+      "n": 2498,
+      "n_success": 1205,
+      "n_failure": 1293,
+      "sr": 0.48238590872698156,
+      "avg_reward": 0.7450308631622701,
+      "success_avg_single_step_latency_ms": 91.03144414844016,
+      "success_avg_cumulative_latency_ms": 4265.801808364822,
+      "success_avg_cumulative_latency_s": 4.265801808364822,
+      "max_reward_identity_error": 1.1102230246251565e-16,
+      "max_history_error": 0.0
+    },
+    "max_quality_sr": {
+      "display_name": "Max-Quality-SR",
+      "n": 2498,
+      "n_success": 1457,
+      "n_failure": 1041,
+      "sr": 0.5832666132906325,
+      "avg_reward": 0.5672150726216132,
+      "success_avg_single_step_latency_ms": 171.98983701423293,
+      "success_avg_cumulative_latency_ms": 8887.206871784561,
+      "success_avg_cumulative_latency_s": 8.887206871784562,
+      "max_reward_identity_error": 1.1102230246251565e-16,
+      "max_history_error": 0.0
+    },
+    "weighted05_sr": {
+      "display_name": "Weighted05-SR",
+      "n": 2498,
+      "n_success": 1393,
+      "n_failure": 1105,
+      "sr": 0.5576461168935148,
+      "avg_reward": 0.7111375113522932,
+      "success_avg_single_step_latency_ms": 107.89819250858766,
+      "success_avg_cumulative_latency_ms": 5454.858869595916,
+      "success_avg_cumulative_latency_s": 5.454858869595916,
+      "max_reward_identity_error": 1.1102230246251565e-16,
+      "max_history_error": 0.0
+    }
+  },
+  "all_three_reused": true
+}
