@@ -40,3 +40,12 @@
 - K10-A/B 历史修正复核（只读检查）：K10_AB_REPORT_CORRECTION.md 存在；K10_FINAL_REPORT.md 10/10 Run 审计列 PASS；K10_REWARD_CORRECTNESS_AUDIT.md 总体严格 50000/50000 Episode、audit_pass=True；K10_COMPLETION_MANIFEST.json all_tasks_complete=True/audit_pass=True/total_episodes=50000/expected=50000/remote_verified=True、run_audit_pass 10/10 true；修正提交 79e73fdf5 与最终报告清单 4fac31fed 均在当前远端分支祖先链（远端 HEAD a6fa48e91 已包含），无重训/无覆盖历史数据。
 - ETA：K10-C-DQN 约10:47、K10-C-PPO 约10:45、K10-C-DDPG 约11:19、K10-D-DQN 约11:07（按当前实测吞吐）；K10-D-PPO/DDPG 待显存容量释放后自动启动（若维持4路并行训练约13:00–14:00完成；若后续补位5–6路可提前）；最终化约15–30分钟；动态更新。
 - GitHub：最近成功 commit `a6fa48e917d45aa66ce010f850eb043900bf1d68`（08:08进度快照）；本次仅追加本进度文件并单独提交推送；无 force push、无无关文件提交。
+
+## 2026-12-19 08:50 30分钟自动化检查快照（1500里程碑 + D-DQN 1000里程碑）
+- 已运行 76.4 分钟；总进度 6690/30000（22.30%）；4 Run 运行中：K10-C-DQN 1798/5000（GPU0，36.0%，M100 R=0.5566，SR=48.0%，单步168.8ms）、K10-C-PPO 1893/5000（GPU1，37.9%，M100 R=0.5604，SR=49.0%，单步163.3ms）、K10-C-DDPG 1748/5000（GPU2，35.0%，M100 R=0.5610，SR=50.0%，单步165.2ms）、K10-D-DQN 1251/5000（GPU1，25.0%，M100 R=0.5326，SR=51.0%，单步181.6ms）；K10-D-PPO/DDPG 继续排队等待显存（free≈7.6/5.1/7.0GB < 15000MiB，own=1/2/1，max 2/卡）。
+- 里程碑（files_ok）：K10-D-DQN 500（08:22:33）；K10-C-PPO 1500（08:34:58）；K10-C-DQN 1500（08:38:40）；K10-C-DDPG 1500（08:41:22）；K10-D-DQN 1000（08:41:22，08:41:01 曾等待 stage_stats_ep1000.json，随后齐全）；各Run stage_500/1000/1500（D 至1000）及 milestone_1000、stage_stats_ep1000 等文件齐全。
+- 当前部分日志审计：K10-C-DQN 1797 / PPO 1890 / DDPG 1748 / D-DQN 1251 条记录，episode 连续无重复、必需字段缺失 0；奖励恒等最大误差 7.22e-16；历史SR无泄漏 bad=0；buffer_reward_matches_log 不一致=0；零服务奖励规则 bad=0、零服务任务=0；数值非有限=0；训练日志无 Traceback/OOM/NaN/Inf。
+- 检查：orchestrator/watchdog/gpu_sampler/report daemon/monitor 全部存活；watchdog 重启 0 次、事件 0；GPU0/1/2 利用率 75%/75%/100%，显存 25.0/27.5/25.6GB，温度 51/49/61°C；内存 22/94GiB used、可用72GiB；/data 36%（4.5T可用）；load 20.25/16.70/18.10；他人 qiuyh 等进程未被触碰。
+- K10-A/B 历史修正复核：K10_AB_REPORT_CORRECTION.md 存在；K10_FINAL_REPORT.md 10/10 Run 审计列 PASS；K10_REWARD_CORRECTNESS_AUDIT.md 总体 50000/50000 Episode、audit_pass=True；K10_COMPLETION_MANIFEST.json all_tasks_complete=True/audit_pass=True/total_episodes=50000/expected=50000/remote_verified=True/run_audit_pass 10/10；79e73fdf5 与 4fac31fed 均为当前远端 HEAD a5d2d5627 祖先，已推送。
+- ETA：K10-C-DQN 约11:12、K10-C-PPO 约11:08、K10-C-DDPG 约10:58、K10-D-DQN 约11:19（动态）；K10-D-PPO/DDPG 待显存释放自动启动；若维持4路并行全部训练约13:00–14:00，若后续补位5–6路可提前；最终化约15–30分钟。
+- GitHub：最近成功 commit `a5d2d5627c21a332966773ed7cd80e968786dc5d`；本次仅追加本进度文件并单独提交推送；无 force push、无无关文件提交。
