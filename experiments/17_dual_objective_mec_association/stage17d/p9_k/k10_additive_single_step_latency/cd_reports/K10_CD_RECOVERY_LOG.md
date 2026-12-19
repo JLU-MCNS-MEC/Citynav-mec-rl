@@ -11,3 +11,4 @@
 
 - 2026-12-19 10:45:19：Run K10-D-DDPG 异常退出未 DONE（attempts=1, ep=0, gpu=2），编排器将自动断点恢复/重试
 - 2026-12-19 10:44–10:45：K10-C-DDPG 于 10:44:18 完成（5000/5000，自动审计 PASS）并释放 GPU2；编排器 10:44:18 启动 K10-D-PPO（pid1836044, attempt1）后，10:44:39 又在 GPU2 启动 K10-D-DDPG（pid1836432, attempt1），两进程加载期间显存叠加，于 10:45:19 双双 OOM 退出（均 ep=0、未产生有效数据/checkpoint损失）。编排器自动检测 EXIT_WITHOUT_DONE，于 10:45:19 仅重启 D-PPO（pid1837198, attempt2 fresh，GPU2，运行正常、已产出100+ Episode），并将 D-DDPG 置回 pending（attempts=1）等待容量；未触碰其他用户进程，训练与监控服务未停止。后续仅剩1个 pending Run，不存在同卡双启动触发条件。
+- 2026-12-19 10:53:03：K10-C-PPO 完成（5000/5000，审计 PASS）释放 GPU1 后，编排器自动启动 K10-D-DDPG attempt2（pid1843904，fresh，GPU1）；D-PPO attempt2 与 D-DDPG attempt2 分别独占 GPU2/GPU1 稳定训练，无再次 OOM。
