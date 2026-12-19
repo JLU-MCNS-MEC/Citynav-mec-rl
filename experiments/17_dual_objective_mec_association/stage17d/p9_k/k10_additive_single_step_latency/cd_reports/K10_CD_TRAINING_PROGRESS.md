@@ -17,3 +17,9 @@
 ## 2026-12-19 07:59 自动化检查快照
 - 已运行 24.5 分钟；总进度 1669/30000；3 Run 运行中（K10-C-DQN 575、K10-C-PPO 571、K10-C-DDPG 523），3 Run 排队（K10-D-*）；monitor 已修复配置路径并确认读取真实日志（total_episodes=1669）；orchestrator/monitor/watchdog/gpu_sampler/report 全部存活；无 OOM/NaN/Inf/异常退出；K10-C/D 单元测试 80 PASS、smoke 6/6 PASS+resume等价、静态文档已提交 cd4c0548f；K10-A/B历史报告修正已提交并推送 79e73fdf5 / 4fac31fed。
 - 初始 ETA 校准：当前约 2.4–2.7s/Episode（C-DQN/PPO），C-DDPG ~2.8s/ep；若其他用户持续占卡，C 三Run约11:10–11:30完成，D三Run随后约14:40–15:10完成；若他人释放显存可双进程并行则全部约11:40前后完成；最终化+15–30分钟；动态更新。
+
+## 2026-12-19 08:01 30分钟自动化检查快照（cron/托管）
+- 已运行 26.7 分钟；总进度 1796/30000（5.99%）；K10-C 三 Run 运行中：DQN 615/5000（GPU0，12.3%，M100 R=0.5755，SR=66.0%，单步174.8ms）、PPO 610/5000（GPU1，12.2%，M100 R=0.5620，SR=58.0%，单步175.1ms）、DDPG 571/5000（GPU2，11.4%，M100 R=0.5854，SR=65.0%，单步170.2ms）；K10-D 三 Run 排队（0/5000，等待 GPU 容量：各卡 free≈7.0–7.6GB < single_need=15000MiB，本实验每卡1进程，max 2/卡）。
+- 检查：orchestrator/watchdog/gpu_sampler/report daemon/monitor 全部存活；watchdog 重启 0 次、事件 0；训练日志无 Traceback/OOM/NaN/Inf；stage_500.pt 三 Run 均已落盘，milestone 500 files_ok=True；monitor 修复后正常读取真实 episodes；GPU0/1/2 利用率 80–100%（瞬时采样 80/93/24%）、显存 25.0/25.3/25.6 GB、温度 52–59°C，他人 qiuyh 进程未受影响；内存 20/94 GiB used、/data 36% used、load 20.9/18.7/15.2。
+- ETA：按当前实测吞吐，K10-C-DQN 约 10:37、K10-C-PPO 约 10:39、K10-C-DDPG 约 10:48；K10-D 三 Run 待 K10-C 完成/显存释放后动态补位（若随后三卡并行约额外 2.5–3 小时，即全部训练约 13:30–14:00，若显存提前释放可双进程并行则更早）；最终化/绘图/报告/推送/远端验证约 15–30 分钟；动态更新。
+- GitHub：最近成功推送 commit `316a65eebf6f734c8a350c487fc22a452f5eeafa`（07:54 修复 monitor 配置路径/初始进度/恢复日志）；K10-A/B 修正提交 `79e73fdf5`、`4fac31fed` 已在远端；本次仅追加本进度文件并单独提交推送，不触碰其他文件/用户修改；无 force push。
