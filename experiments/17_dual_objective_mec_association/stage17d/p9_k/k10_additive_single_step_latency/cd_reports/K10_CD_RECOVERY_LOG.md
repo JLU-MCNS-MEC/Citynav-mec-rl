@@ -18,3 +18,5 @@
 
 - 2026-12-19 12:02:02：Run K10-D-DDPG 异常退出未 DONE（attempts=2, ep=1990, gpu=1），编排器将自动断点恢复/重试
 - 2026-12-19 12:02：为纳入 K10-C-TD3/K10-C-SAC 两个扩展 Run，重启自建 orchestrator（只操作本实验进程）。重启期间原 tmux queue 窗口子进程收到挂断，K10-D-PPO/K10-D-DDPG（原attempt2 ep约1759/1990）退出；新编排器自动检测 EXIT_WITHOUT_DONE，并从最近 prev.pt（ep1500）断点恢复为 attempt3，历史已备份为 history.jsonl.truncated_bak_20261219_120220 并截断到1500行后继续（当前1510+，连续无重复）；无数据文件损坏。新编排器同时自动启动 K10-C-TD3（GPU2，fresh，pid1902258）与 K10-C-SAC（GPU1，fresh，pid1902259）；两扩展 Run 已开始产出 Episode。监控/进度 daemon 同步更新为8 Run视图。
+- 2026-12-19 13:51：13:50进度快照本地提交 `c5c856270` 已生成；GitHub 临时网络缓慢导致推送失败（Operation too slow <1000 B/s；ls-remote 超时），本地提交保留，待网络恢复重试；训练与监控服务继续正常运行未受影响。
+- 2026-12-19 14:20：GitHub网络恢复，ls-remote成功；开始重试推送13:50进度（本地c5c856270）、恢复日志及14:20进度快照；训练继续正常。
