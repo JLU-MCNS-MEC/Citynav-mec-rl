@@ -369,8 +369,8 @@ def buffer_add_transition_cd(algo, s, m, a, delay_ms, r_latency, terminal_comp, 
         if nstep is None: raise ValueError("DQN requires nstep")
         nstep.add(s, m, a, delay_ms, r_latency, terminal_comp, success_term, terminal,
                   s2, m2, reward, d_cum_ms, n_service)
-    elif algo == "ddpg":
-        if replay is None: raise ValueError("DDPG requires replay")
+    elif algo in ("ddpg", "td3", "sac"):
+        if replay is None: raise ValueError(f"{algo.upper()} requires replay")
         replay.add_transition(s, m, a, s2, m2, terminal, delay_ms, r_latency, terminal_comp,
                               success_term, reward, d_cum_ms, n_service, denominator=denominator)
     elif algo == "ppo":
@@ -379,7 +379,7 @@ def buffer_add_transition_cd(algo, s, m, a, delay_ms, r_latency, terminal_comp, 
         ppo_buf.add(s, m, a, delay_ms, r_latency, terminal_comp, success_term, terminal,
                     reward, logp, val, s2, m2, d_cum_ms=d_cum_ms, n_service=n_service, denominator=denominator)
     else:
-        raise ValueError(f"K10-CD supports only dqn/ddpg/ppo, got {algo}")
+        raise ValueError(f"K10-CD supports only dqn/ddpg/td3/sac/ppo, got {algo}")
 
 def run_episode_cd(env, reward, algo, s, meta, percept, agent_fn, next_state_fn,
                    on_transition=None, nstep=None, replay=None, ppo_buf=None):

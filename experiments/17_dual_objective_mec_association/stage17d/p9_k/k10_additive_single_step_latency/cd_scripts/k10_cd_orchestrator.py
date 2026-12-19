@@ -14,7 +14,7 @@ LOCK = LOGD / "cd_orchestrator.lock"; FinalFlag = LOGD / "FINAL_K10_CD_PUBLISHED
 SINGLE_NEED = 15000; MAX_PER_GPU = 2; TICK = 20
 PREFIX = "experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency"
 BRANCH = "exp/citynav-mec-fixed50m-topdown"
-QUEUE = ["K10-C-DQN", "K10-C-PPO", "K10-C-DDPG", "K10-D-DQN", "K10-D-PPO", "K10-D-DDPG"]
+QUEUE = ["K10-C-DQN", "K10-C-PPO", "K10-C-DDPG", "K10-D-DQN", "K10-D-PPO", "K10-D-DDPG", "K10-C-TD3", "K10-C-SAC"]
 RUN_META = {
     "K10-C-DQN": {"cfg": "K10-C", "algo": "dqn", "script": "train_p9k10_cd_base.py", "pref_gpu": 0},
     "K10-C-PPO": {"cfg": "K10-C", "algo": "ppo", "script": "train_p9k10_cd_ppo.py", "pref_gpu": 1},
@@ -22,6 +22,8 @@ RUN_META = {
     "K10-D-DQN": {"cfg": "K10-D", "algo": "dqn", "script": "train_p9k10_cd_base.py", "pref_gpu": 0},
     "K10-D-PPO": {"cfg": "K10-D", "algo": "ppo", "script": "train_p9k10_cd_ppo.py", "pref_gpu": 1},
     "K10-D-DDPG": {"cfg": "K10-D", "algo": "ddpg", "script": "train_p9k10_cd_base.py", "pref_gpu": 2},
+    "K10-C-TD3": {"cfg": "K10-C", "algo": "td3", "script": "train_p9k10_cd_ext.py", "pref_gpu": 0},
+    "K10-C-SAC": {"cfg": "K10-C", "algo": "sac", "script": "train_p9k10_cd_ext.py", "pref_gpu": 1},
 }
 REQ_REPORTS = ["K10_CD_FINAL_REPORT.md", "K10_CD_REWARD_SPEC.md", "K10_CD_UNIT_TEST_REPORT.md", "K10_CD_EFFECTIVE_CONFIG_MATRIX.md",
                "K10_CD_TRAINING_SUMMARY.md", "K10_CD_REWARD_CORRECTNESS_AUDIT.md", "K10_CD_REWARD_CONVERGENCE_ANALYSIS.md",
@@ -51,7 +53,7 @@ def save_state(st):
 
 def init_state():
     st = {"experiment": "K10-CD", "started": nowstr(), "stage": "init", "runs": {}, "attempts": {},
-          "total_episodes": 0, "n_done": 0, "n_running": 0, "n_pending": 6, "blocked": False,
+          "total_episodes": 0, "n_done": 0, "n_running": 0, "n_pending": len(QUEUE), "blocked": False,
           "gpu_availability": {}, "content_commit": None, "report_commit": None}
     for rid in QUEUE:
         m = RUN_META[rid]; out = RUNROOT / m["cfg"] / f"D_{m['algo']}"
@@ -100,7 +102,7 @@ def live_procs():
         parts = line.split(None, 1)
         if len(parts) != 2 or not parts[0].isdigit(): continue
         pid = int(parts[0]); args = parts[1]
-        if "train_p9k10_cd_base.py" not in args and "train_p9k10_cd_ppo.py" not in args: continue
+        if "train_p9k10_cd_base.py" not in args and "train_p9k10_cd_ppo.py" not in args and "train_p9k10_cd_ext.py" not in args: continue
         if "python" not in args: continue
         m = re.search(r"--config-name\s+(\S+)", args); a = re.search(r"--algorithm\s+(\S+)", args); d = re.search(r"--device\s+cuda:(\d+)", args)
         o = re.search(r"--out\s+(\S+)", args); r = re.search(r"--resume\s+(\S+)", args)
@@ -411,8 +413,8 @@ def main():
             log("CD_STATUS " + " ".join(f"{rid}:{r['status']}/gpu{r['gpu']}/ep{r['episodes']}" for rid, r in ((k, st['runs'][k]) for k in QUEUE)) +
                 f" total={total} done={st['n_done']} running={st['n_running']} pending={st['n_pending']}")
             save_state(st)
-            if st["n_done"] == 6 and all(int(st["runs"][rid]["episodes"]) >= 5000 for rid in QUEUE):
-                log("ALL_SIX_DONE total_episodes=30000")
+            if st["n_done"] == len(QUEUE) and all(int(st["runs"][rid]["episodes"]) >= 5000 for rid in QUEUE):
+                log(f"ALL_RUNS_DONE n_runs={len(QUEUE)} total_episodes={sum(int(st['runs'][rid]['episodes']) for rid in QUEUE)}")
                 ok = finalize(st)
                 return 0 if ok else 6
             if st.get("blocked") and st["n_running"] == 0:

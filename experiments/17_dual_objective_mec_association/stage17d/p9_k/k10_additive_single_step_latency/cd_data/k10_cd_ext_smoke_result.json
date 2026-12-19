@@ -1,0 +1,51 @@
+{
+  "schema": "k10_c_ext_smoke_v1",
+  "time": "2026-12-19 12:03:29",
+  "config_name": "K10-C",
+  "episodes_smoke": 1,
+  "resume_to_episode": 2,
+  "algorithms": {
+    "td3": {
+      "rows": 2,
+      "episodes": [
+        1,
+        2
+      ],
+      "max_reward_identity_error": 1.1102230246251565e-16,
+      "max_step_sum_identity_diff": 0.0,
+      "zero_service_count": 0,
+      "buffer_audit_pass": true,
+      "buffer_size": 209,
+      "alpha": 0.2,
+      "beta": 0.8,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "DONE": true,
+      "last_episode": 2,
+      "last_reward": 0.4190928684813692
+    },
+    "sac": {
+      "rows": 2,
+      "episodes": [
+        1,
+        2
+      ],
+      "max_reward_identity_error": 1.1102230246251565e-16,
+      "max_step_sum_identity_diff": 0.0,
+      "zero_service_count": 0,
+      "buffer_audit_pass": true,
+      "buffer_size": 250,
+      "alpha": 0.2,
+      "beta": 0.8,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "DONE": true,
+      "last_episode": 2,
+      "last_reward": 0.4354859235941663
+    }
+  },
+  "unit_tests": "ALL_K10_CD_UNIT_TESTS_PASSED n=80",
+  "note": "K10-C TD3/SAC extension trainer smoke (warmup=5,batch=8) real env GPU0; histories 2 rows after resume; temp dir removed"
+}

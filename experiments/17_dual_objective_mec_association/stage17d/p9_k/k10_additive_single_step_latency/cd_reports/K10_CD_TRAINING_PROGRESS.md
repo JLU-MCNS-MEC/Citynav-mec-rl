@@ -107,3 +107,13 @@
 - K10-A/B 历史修正复核通过：K10_AB_REPORT_CORRECTION.md存在；K10_FINAL_REPORT.md 10/10 Run审计列PASS；K10_REWARD_CORRECTNESS_AUDIT.md总体50000/50000 Episode、audit_pass=True；K10_COMPLETION_MANIFEST.json all_tasks_complete=True/audit_pass=True/total_episodes=50000/expected=50000/remote_verified=True/run_audit_pass10/10；79e73fdf5与4fac31fed在当前祖先链且远端已有（远端HEAD 3fdf24ca7）。
 - ETA：K10-D-PPO约14:12（约142分）；K10-D-DDPG约13:46（约116分）；全部训练完成后最终化约15–30分钟。
 - GitHub：最近成功commit `3fdf24ca7b4b6e90feba812f692f643052c1a811`；本次仅追加本进度文件并单独提交推送；无force push、无无关文件提交。
+
+## 2026-12-19 12:03 用户追加任务快照：K10-C TD3/SAC 扩展补训已启动（8 Run 托管）
+- 用户指令：利用空闲GPU资源补训 K10-C 的 TD3 与 SAC。已实现 `cd_scripts/train_p9k10_cd_ext.py`（K10-C reward 0.2/0.8, lambda_hist=0, D_ref=400, gamma=1；159-d状态/同一环境/任务/seed42；TD3/SAC 从0独立训练5000 Episode；沿用K10-A/B验证过的TD3/SAC超参数）；`k10_cd_common.py` 支持 TD3/SAC Replay；checkpoint flags `k10_cd=True,k10_cd_ext=True,k10=False`，拒绝非K10-CD恢复。
+- 验证：已有16类奖励单测 80 PASS；新增 TD3/SAC 各1局真实环境smoke（warmup5,batch8,GPU0）+ resume至ep2全部通过：奖励恒等误差≤1.11e-16、步和误差0、零服务0、Replay final audit pass（TD3 209行/SAC 250行）、episode 1→2 连续；smoke临时目录已清理；记录于 cd_configs/k10_c_ext_runs.json 与 cd_data/k10_cd_ext_smoke_result.json。
+- 调度：主编排器队列扩展为8 Run（基础6 + K10-C-TD3 + K10-C-SAC），仅重启本实验自建orchestrator进程；新编排器在12:02:02检测到原D-PPO/D-DDPG因旧tmux队列窗口挂断退出，自动从prev.pt(ep1500)断点恢复为attempt3（历史备份 `history.jsonl.truncated_bak_20261219_120220`，截断至1500后继续，当前1527+连续无重复）；12:02:22自动启动 K10-C-TD3（GPU2，fresh，pid1902258）与 K10-C-SAC（GPU1，fresh，pid1902259）。重启用时短暂、未改写任何实验数据。
+- 当前8 Run 状态（12:03:18）：完成4（C-DQN/C-PPO/C-DDPG/D-DQN 各5000，最终审计PASS）；运行4：K10-D-PPO 1527/5000（GPU0，M100 R=0.5890, SR=57.0%, 162.3ms, ETA约14:11）、K10-D-DDPG 1527/5000（GPU1，M100 R=0.5874, SR=54.0%, 155.0ms, ETA约13:55）、K10-C-TD3 10/5000（GPU2，早期M100 R=0.4916, SR=20.0%, 179.2ms，ETA约15:48）、K10-C-SAC 13/5000（GPU1，早期M100 R=0.5167, SR=30.8%, 171.3ms，ETA约15:19）；新增总量 23077/40000（57.69%；基础6 23054/30000，扩展2 23/10000）。
+- 当前部分日志审计：D-PPO 1527 / D-DDPG 1527 / TD3 / SAC 均连续无重复、必需字段缺失0、奖励恒等最大误差≤8.33e-16、历史SR无泄漏bad=0、零服务0、buffer不一致0；TD3/SAC早期M100 SR较低属初始探索阶段，持续监控。
+- GPU：GPU0/1/2 显存 25.0/27.5/25.6GB，利用率约86/80/90%，温度51/46/57°C；每卡本实验进程数1/2/2（均≤2）；未触碰其他用户进程。
+- 计数口径更新：本次新增 = 基础6 Run/30,000 + K10-C扩展2 Run/10,000 = 8 Run/40,000；历史 K10-A/B 10 Run/50,000；累计 K10-A/B/C/D = 18 Run/90,000。原6-run核心交付保持不变，扩展结果将另行纳入最终报告与图表。
+- GitHub：最近成功 commit `0732e7704`；本轮将提交扩展训练器/配置/测试记录/编排与监控更新/恢复日志/进度快照，仅提交K10相关文件。

@@ -12,3 +12,9 @@
 - 2026-12-19 10:45:19：Run K10-D-DDPG 异常退出未 DONE（attempts=1, ep=0, gpu=2），编排器将自动断点恢复/重试
 - 2026-12-19 10:44–10:45：K10-C-DDPG 于 10:44:18 完成（5000/5000，自动审计 PASS）并释放 GPU2；编排器 10:44:18 启动 K10-D-PPO（pid1836044, attempt1）后，10:44:39 又在 GPU2 启动 K10-D-DDPG（pid1836432, attempt1），两进程加载期间显存叠加，于 10:45:19 双双 OOM 退出（均 ep=0、未产生有效数据/checkpoint损失）。编排器自动检测 EXIT_WITHOUT_DONE，于 10:45:19 仅重启 D-PPO（pid1837198, attempt2 fresh，GPU2，运行正常、已产出100+ Episode），并将 D-DDPG 置回 pending（attempts=1）等待容量；未触碰其他用户进程，训练与监控服务未停止。后续仅剩1个 pending Run，不存在同卡双启动触发条件。
 - 2026-12-19 10:53:03：K10-C-PPO 完成（5000/5000，审计 PASS）释放 GPU1 后，编排器自动启动 K10-D-DDPG attempt2（pid1843904，fresh，GPU1）；D-PPO attempt2 与 D-DDPG attempt2 分别独占 GPU2/GPU1 稳定训练，无再次 OOM。
+- 2026-12-19 12:00：应用户要求“利用空闲GPU资源补训K10-C TD3和SAC”，新增 cd_scripts/train_p9k10_cd_ext.py（K10-C reward 0.2/0.8、lambda_hist=0、D_ref=400、gamma=1；TD3/SAC 从0独立训练5000 Episode，沿用K10-A对应算法超参数）；1局真实环境smoke（TD3/SAC）与resume到ep2已验证通过、单元测试80 PASS；扩展训练器加入扩展编排队列（K10-C-TD3/K10-C-SAC）并重启自建orchestrator（仅自身进程，训练子进程未中断）。
+
+- 2026-12-19 12:02:02：Run K10-D-PPO 异常退出未 DONE（attempts=2, ep=1759, gpu=2），编排器将自动断点恢复/重试
+
+- 2026-12-19 12:02:02：Run K10-D-DDPG 异常退出未 DONE（attempts=2, ep=1990, gpu=1），编排器将自动断点恢复/重试
+- 2026-12-19 12:02：为纳入 K10-C-TD3/K10-C-SAC 两个扩展 Run，重启自建 orchestrator（只操作本实验进程）。重启期间原 tmux queue 窗口子进程收到挂断，K10-D-PPO/K10-D-DDPG（原attempt2 ep约1759/1990）退出；新编排器自动检测 EXIT_WITHOUT_DONE，并从最近 prev.pt（ep1500）断点恢复为 attempt3，历史已备份为 history.jsonl.truncated_bak_20261219_120220 并截断到1500行后继续（当前1510+，连续无重复）；无数据文件损坏。新编排器同时自动启动 K10-C-TD3（GPU2，fresh，pid1902258）与 K10-C-SAC（GPU1，fresh，pid1902259）；两扩展 Run 已开始产出 Episode。监控/进度 daemon 同步更新为8 Run视图。

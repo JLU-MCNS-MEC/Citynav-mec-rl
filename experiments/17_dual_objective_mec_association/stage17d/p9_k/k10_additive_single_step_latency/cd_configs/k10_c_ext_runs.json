@@ -1,0 +1,42 @@
+{
+  "experiment": "Stage17D-P9-K10-C-DRL-Extension",
+  "config_name": "K10-C",
+  "reward_mechanism": "K10-C-Fixed-Additive-Latency-020-080",
+  "alpha": 0.2,
+  "beta": 0.8,
+  "lambda_hist": 0.0,
+  "d_ref_ms": 400.0,
+  "gamma": 1.0,
+  "history_sr": "state feature only (reward.sr_base=H_raw; window100 prior_weight20 initial0.5); lambda_hist=0, never reward denominator",
+  "runs": [
+    {
+      "run_id": "K10-C-TD3",
+      "config_name": "K10-C",
+      "algorithm": "td3",
+      "script": "cd_scripts/train_p9k10_cd_ext.py",
+      "out_dir": "/data/citynav_mec/runs/p9_k/k10_cd/K10-C/D_td3",
+      "episodes": 5000,
+      "seed": 42,
+      "preferred_gpu": 0
+    },
+    {
+      "run_id": "K10-C-SAC",
+      "config_name": "K10-C",
+      "algorithm": "sac",
+      "script": "cd_scripts/train_p9k10_cd_ext.py",
+      "out_dir": "/data/citynav_mec/runs/p9_k/k10_cd/K10-C/D_sac",
+      "episodes": 5000,
+      "seed": 42,
+      "preferred_gpu": 1
+    }
+  ],
+  "queue_order": [
+    "K10-C-TD3",
+    "K10-C-SAC"
+  ],
+  "notes": [
+    "User-requested K10-C TD3/SAC extension after base 6 K10-C/D runs; independent from Episode 0; same K10-C reward/state/env/tasks/order/seed42.",
+    "TD3/SAC hyperparameters reused from verified K10-A/B protocol (batch128,warmup2000,update_every4,replay50000,policy_delay2,tau0.005,target_sync_steps200,lr3e-4->1e-4,schedule4000; SAC alpha_init3e-4,min1e-5,max1e-3,eta0.5,auto_alpha).",
+    "Checkpoint flags k10_cd=True,k10_cd_ext=True,k10=False; resume refuses non-K10-CD checkpoints."
+  ]
+}

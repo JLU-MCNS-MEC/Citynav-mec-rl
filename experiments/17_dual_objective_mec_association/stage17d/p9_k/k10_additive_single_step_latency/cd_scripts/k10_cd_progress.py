@@ -8,7 +8,8 @@ HERE=Path(__file__).resolve().parent; K10_ROOT=HERE.parent
 LOGD=Path('/data/citynav_mec/logs/p9_k10_cd'); RUNROOT=Path('/data/citynav_mec/runs/p9_k/k10_cd')
 LOGD.mkdir(parents=True,exist_ok=True)
 STATE=LOGD/'cd_state.json'; LATEST=LOGD/'cd_latest_report.md'; HIST=LOGD/'cd_progress_history.jsonl'; STOP=LOGD/'FINAL_K10_CD_PUBLISHED'
-QUEUE=['K10-C-DQN','K10-C-PPO','K10-C-DDPG','K10-D-DQN','K10-D-PPO','K10-D-DDPG']
+QUEUE=['K10-C-DQN','K10-C-PPO','K10-C-DDPG','K10-D-DQN','K10-D-PPO','K10-D-DDPG','K10-C-TD3','K10-C-SAC']
+EXPECTED_EPISODES=40000
 START_TS=datetime.strptime('2026-12-19 07:34:29','%Y-%m-%d %H:%M:%S')
 def nowstr(): return datetime.now().strftime('%Y-%m-%d %H:%M:%S')
 def tail(path,n=200):
@@ -80,7 +81,7 @@ def main():
             states[rid]={'status':status,'gpu':st.get('runs',{}).get(rid,{}).get('gpu'),'episodes':n}
         gpus=gpu_info(); procs=gpu_procs(); now=nowstr(); elapsed=(datetime.now()-START_TS).total_seconds()/60.0
         stage=st.get('stage','unknown')
-        lines=[f"【K10-C / K10-D实验进展】","",f"北京时间：{now}",f"任务启动时间：2026-12-19 07:34:29",f"已运行时间：{elapsed:.1f} 分钟（约 {elapsed/60:.2f} 小时）",f"当前阶段：{stage}（新增 6 Run × 5000 Episode，共 30,000 Episode；K10-A/B 历史 10 Run 50,000 Episode；累计 K10-A/B/C/D 16 Run 80,000 Episode）","",
+        lines=[f"【K10-C / K10-D实验进展】","",f"北京时间：{now}",f"任务启动时间：2026-12-19 07:34:29",f"已运行时间：{elapsed:.1f} 分钟（约 {elapsed/60:.2f} 小时）",f"当前阶段：{stage}（新增 8 Run × 5000 Episode，共 40,000 Episode：基础 K10-C/D 6 Run 30,000 + K10-C 扩展 TD3/SAC 2 Run 10,000；K10-A/B 历史 10 Run 50,000 Episode；累计 K10-A/B/C/D 18 Run 90,000 Episode）","",
                "| GPU | 配置 | 算法 | Episode | 完成率 | M100奖励 | M100 SR | 成功单步时延 | ETA |","|---|---|---|---:|---:|---:|---:|---:|---|"]
         for rid,cfg,au,n,status,mm,f5,eta,gp in runs:
             lines.append(f"| {'GPU'+str(gp) if gp is not None else '—'} | {cfg} | {au} | {n}/5000 | {n/50:.1f}% | {mm['reward']:.4f} | {mm['sr']*100:.1f}% | {mm['lat']:.1f}ms | {eta} |" if mm else f"| {'GPU'+str(gp) if gp is not None else '—'} | {cfg} | {au} | {n}/5000 | {n/50:.1f}% | — | — | — | {eta} |")
@@ -88,7 +89,7 @@ def main():
         for g in gpus:
             lines.append(f"| GPU{g['idx']} | {g['name']} | {g['used']} MiB | {g['total']} MiB | {g['util']}% | {g['temp']}°C | 见进程列表 |")
         lines += ["", f"计算进程：`nvidia-smi --query-compute-apps` 输出：{procs}", "", "补充文字汇报：", ""]
-        lines.append("1. 六个Run当前训练状态：" + "；".join(f"{rid}={status}({n}/5000, gpu={gp})" for rid,cfg,au,n,status,mm,f5,eta,gp in runs) + f"；总完成 {total}/30000（{total/300:.2f}%）。")
+        lines.append("1. 八个Run当前训练状态（基础6+K10-C扩展2）：" + "；".join(f"{rid}={status}({n}/5000, gpu={gp})" for rid,cfg,au,n,status,mm,f5,eta,gp in runs) + f"；总完成 {total}/{EXPECTED_EPISODES}（{total/EXPECTED_EPISODES*100:.2f}%）。")
         lines.append("2. K10-C与K10-D奖励上升趋势：" + "；".join(f"{cfg}-{au} first500={f5['reward']:.4f}→M100={mm['reward']:.4f}" if f5 and mm else f"{cfg}-{au}待采样" for rid,cfg,au,n,status,mm,f5,eta,gp in runs) + "（早期/阶段值；不足500局不作最终趋势判断）。")
         lines.append("3. 当前SR与K10-A相比的变化：" + "；".join(f"{cfg}-{au} M100 SR={mm['sr']*100:.1f}%" if mm else f"{cfg}-{au}=待采样" for rid,cfg,au,n,status,mm,f5,eta,gp in runs) + "；K10-A最终M100 SR：DQN 54.0%、PPO 45.0%、DDPG 41.0%（K10-A为阶段对照参考）。")
         lines.append("4. 成功任务平均单步时延变化：" + "；".join((f"{cfg}-{au} first500={f5['lat']:.1f}ms→M100={mm['lat']:.1f}ms" if f5 and mm and f5.get('lat') is not None and mm.get('lat') is not None else (f"{cfg}-{au} M100={mm['lat']:.1f}ms" if mm and mm.get('lat') is not None else f"{cfg}-{au}=待采样")) for rid,cfg,au,n,status,mm,f5,eta,gp in runs) + "；K10-A最终M100单步：DQN 117.2ms、PPO 135.9ms、DDPG 118.9ms。")
@@ -106,7 +107,8 @@ def main():
         lines.append("10. 各Run预计完成时间：" + "；".join(f"{rid}={eta}" if eta else f"{rid}=计算中" for rid,cfg,au,n,status,mm,f5,eta,gp in runs) + "。")
         done_n=sum(1 for r in runs if r[4]=='done' and r[3]>=5000)
         slow_rem=max([5000-r[3] for r in runs])
-        lines.append(f"11. 全部实验预计完成时间：训练完成 {done_n}/6，剩余 {30000-total} Episode；需考虑排队（当前 {sum(1 for r in runs if r[3]==0)} 个未启动）与最慢Run；最终化（分析/绘图/报告/推送/远端验证）约15–30分钟；动态ETA见上表与各run项。")
+        base_runs=runs[:6]; ext_runs=runs[6:]; done_base=sum(1 for r in base_runs if r[4]=="done" and r[3]>=5000); total_base=sum(r[3] for r in base_runs); total_ext=sum(r[3] for r in ext_runs)
+        lines.append(f"11. 全部实验预计完成时间：新增8 Run（基础6+K10-C扩展2）训练完成 {done_n}/{len(QUEUE)}（基础6 {done_base}/6，基础Episode {total_base}/30000；扩展Episode {total_ext}/10000），剩余 {EXPECTED_EPISODES-total} Episode；当前排队/未启动 {sum(1 for r in runs if r[3]==0)} 个；最终化（分析/绘图/报告/推送/远端验证）约15–30分钟；动态ETA见上表与各run项。")
         ps=LOGD/'git_push_status.json'
         try:
             pst=json.loads(ps.read_text()); gitline=f"GitHub最近成功 commit={pst.get('last_success_commit')} last_success={pst.get('last_success')} err={pst.get('last_error')}"

@@ -8,7 +8,7 @@ import numpy as np
 LOGD=Path('/data/citynav_mec/logs/p9_k10_cd'); LOGD.mkdir(parents=True, exist_ok=True)
 RUNROOT=Path('/data/citynav_mec/runs/p9_k/k10_cd')
 STATE=LOGD/'cd_state.json'; MON=LOGD/'cd_monitor_state.json'; STOP=LOGD/'FINAL_K10_CD_PUBLISHED'; LOCK=LOGD/'monitor.lock'
-QUEUE=['K10-C-DQN','K10-C-PPO','K10-C-DDPG','K10-D-DQN','K10-D-PPO','K10-D-DDPG']
+QUEUE=['K10-C-DQN','K10-C-PPO','K10-C-DDPG','K10-D-DQN','K10-D-PPO','K10-D-DDPG','K10-C-TD3','K10-C-SAC']
 META={r: (r.split('-')[1], r.split('-')[2].lower()) for r in QUEUE}
 def now(): return datetime.now().strftime('%Y-%m-%d %H:%M:%S')
 def tail_rows(path, max_lines=120):
