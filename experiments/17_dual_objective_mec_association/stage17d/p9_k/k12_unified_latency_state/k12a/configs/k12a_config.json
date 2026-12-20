@@ -1,0 +1,204 @@
+{
+  "schema": "k12a_config_v1",
+  "experiment": "Stage17D-P9-K12-A — Unified Latency State Representation for DRL-Based MEC Association",
+  "chinese_name": "统一时延状态表征下的五种DRL算法训练与闭环性能验证",
+  "type": "single_factor_state_ablation_training_and_eval",
+  "base_experiment": "K11-A",
+  "variant": "K12-A",
+  "state_dim": 159,
+  "algorithms": [
+    "dqn",
+    "ddpg",
+    "td3",
+    "sac",
+    "ppo"
+  ],
+  "episodes_per_algo": 5000,
+  "total_training_episodes": 25000,
+  "seeds": {
+    "training": 42,
+    "evaluation_rng_seed": 42
+  },
+  "reward": {
+    "config_name": "K10-A",
+    "class": "K10Reward",
+    "alpha": 0.1,
+    "beta": 0.9,
+    "lambda_hist": 0.0,
+    "d_ref_ms": 400.0,
+    "gamma": 1.0,
+    "unchanged": true
+  },
+  "state_branches": {
+    "predictor_branch": {
+      "name": "state129_predictor_legacy",
+      "uses_original_k11a_legacy_comm_e2e": true,
+      "unchanged": true
+    },
+    "drl_branch": {
+      "name": "state129_drl_unified",
+      "modify_only_indices": [
+        7,
+        8,
+        9,
+        14,
+        15,
+        16,
+        21,
+        22,
+        23,
+        28,
+        29,
+        30,
+        35,
+        36,
+        37,
+        42,
+        43,
+        44,
+        49,
+        50,
+        51,
+        56,
+        57,
+        58,
+        63,
+        64,
+        65,
+        70,
+        71,
+        72
+      ],
+      "base_comm": "candidate_table.latency.d_up_ms / 100.0",
+      "base_inf": "candidate_table.latency.d_inf_ms / 25.0",
+      "base_e2e": "candidate_table.latency.d_coll_ms / 100.0",
+      "candidate_service_latency_77_87": "unchanged actual d_coll_ms / 400.0",
+      "other_fields": "unchanged K11-A"
+    }
+  },
+  "forbidden": {
+    "seml": true,
+    "5d_expert_action_space": true,
+    "shared_scoring_network": true,
+    "state_dim_change": true,
+    "reward_change": true,
+    "expert_retraining": true,
+    "predictor_retraining": true,
+    "heuristic_prior": true,
+    "algorithm_mechanism_change": true,
+    "c2_c3_c4": true,
+    "extra_ep5000_val": true,
+    "val_unseen_test_unseen": true
+  },
+  "gpu_scheduling": {
+    "mode": "dynamic_three_gpu_safe",
+    "max_main_processes_per_gpu": 2,
+    "preferred_initial": {
+      "gpu0": [
+        "dqn",
+        "ppo"
+      ],
+      "gpu1": [
+        "ddpg",
+        "sac"
+      ],
+      "gpu2": [
+        "td3",
+        "dev300_eval"
+      ]
+    },
+    "respect_other_users": true,
+    "never_touch_gpu1_if_occupied": true
+  },
+  "checkpoints": {
+    "candidates_episodes": [
+      1000,
+      1500,
+      2000,
+      2500,
+      3000,
+      3500,
+      4000,
+      4500,
+      5000
+    ],
+    "selection": "C1 max full-precision Dev-300 mean K10-A reward per algorithm",
+    "tie_rule": "higher SR, lower success avg single-step latency ms, lower episode",
+    "n_dev300_per_candidate": 300,
+    "n_candidates_total": 45,
+    "n_dev300_tasks_total": 13500
+  },
+  "val_seen": {
+    "n_tasks_per_algo": 2498,
+    "n_total": 12490,
+    "no_sharding": true,
+    "deterministic": true,
+    "explore": false,
+    "independent_history_per_job": true,
+    "no_seml": true
+  },
+  "diagnostics": {
+    "same_expert_pairs": {
+      "G1-G6": "small",
+      "G2-G7": "medium",
+      "G3-G8": "ts",
+      "G4-G9": "tm",
+      "G5-G10": "large"
+    },
+    "tie_tol_ms": 1e-09,
+    "state_latency_identity_tol_ms": 0.001,
+    "diag_on": "dev300_and_val_seen_c1_checkpoints_and_training_logs"
+  },
+  "deliverables": [
+    "K12A_PRETRAIN_CODE_AUDIT.md",
+    "K12A_STATE_CONSISTENCY_AUDIT.md",
+    "K12A_PREDICTOR_COMPATIBILITY_AUDIT.md",
+    "K12A_REWARD_IDENTITY_AUDIT.md",
+    "K12A_DQN_TRAINING_REPORT.md",
+    "K12A_DDPG_TRAINING_REPORT.md",
+    "K12A_TD3_TRAINING_REPORT.md",
+    "K12A_SAC_TRAINING_REPORT.md",
+    "K12A_PPO_TRAINING_REPORT.md",
+    "K12A_FIVE_DRL_TRAINING_REPORT.md",
+    "K12A_DEV300_C1_SELECTION.md",
+    "K12A_VAL_SEEN_CLOSED_LOOP_REPORT.md",
+    "K11A_VS_K12A_COMPARISON.md",
+    "K11E_SEML_VS_K12A_DEV300_COMPARISON.md",
+    "K12A_SAME_EXPERT_DIAGNOSTICS.md",
+    "K12A_ACTION_CONCENTRATION_REPORT.md",
+    "K12A_PARETO_AND_LCSR_ANALYSIS.md",
+    "K12A_FINAL_COMPARATIVE_REPORT.md",
+    "K12A_COMPLETION_MANIFEST.json",
+    "K12A_ALL_METRICS.csv",
+    "K12A_ALL_METRICS.json",
+    "K12A_TRAINING_STATS.csv",
+    "K12A_C1_CHECKPOINT_SELECTION.csv",
+    "K12A_STATE_FIELD_DIFF.csv",
+    "K12A_LATENCY_IDENTITY_CHECK.csv",
+    "K12A_SAME_EXPERT_REGRET.csv",
+    "K12A_NODE_SELECTION.csv",
+    "K12A_ACTION_CONCENTRATION.csv",
+    "K12A_LCSR_CURVES.csv"
+  ],
+  "figures": {
+    "count": 12,
+    "formats": [
+      "png_300dpi",
+      "pdf",
+      "source_csv"
+    ],
+    "colors": {
+      "DQN": "#1f77b4",
+      "DDPG": "#8c564b",
+      "TD3": "#9467bd",
+      "SAC": "#ff7f0e",
+      "PPO": "#2ca02c"
+    }
+  },
+  "paths": {
+    "repo_root": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_unified_latency_state/k12a",
+    "server_run_root": "/data/citynav_mec/runs/p9_k/k12/K12-A",
+    "server_log_dir": "/data/citynav_mec/logs/p9_k12a"
+  },
+  "config_audit_sha256": null
+}
