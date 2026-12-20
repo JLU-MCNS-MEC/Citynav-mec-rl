@@ -813,8 +813,15 @@ def write_report(state, tp, ep, eta, force=False):
         try: git_info = json.loads(gp.read_text())
         except Exception: git_info = None
     if git_info:
-        lines.append(f"- 最新本地/远端 commit：{git_info.get('latest_commit') or git_info.get('head') or 'N/A'}")
-        lines.append(f"- 最近推送时间：{git_info.get('last_push_time') or git_info.get('push_time') or 'N/A'}")
+        push_live = None
+        ps_p = LOGD / "git_push_status.json"
+        if ps_p.exists():
+            try: push_live = json.loads(ps_p.read_text())
+            except Exception: push_live = None
+        latest = (push_live or {}).get("last_success_commit") or git_info.get("latest_commit") or git_info.get("head") or "N/A"
+        ptime = (push_live or {}).get("last_success_time") or git_info.get("last_push_time") or "N/A"
+        lines.append(f"- 最新远端已核验 commit：{latest}（远端 SHA={(push_live or {}).get('remote_commit', 'N/A')}，成功={((push_live or {}).get('last_success', 'N/A'))}）")
+        lines.append(f"- 最近推送时间：{ptime}")
         lines.append(f"- 已推送结果/阶段：{git_info.get('pushed_results') or git_info.get('stages') or 'N/A'}")
         lines.append(f"- 尚未完成阶段：{git_info.get('missing_stages') or 'N/A'}")
     else:
@@ -947,7 +954,7 @@ def run_watchdog(state, tp, ep, eta):
         for r in tail_jsonl(RUN_ROOT / f"D_{a}" / "history.jsonl", 5):
             if int(r.get("state_dim", 0)) != 159: dim_bad.append(a)
     chk("13_state_dim_159", not dim_bad, dim_bad)
-    compat_ok = (ROOT / "reports" / "K12B_ACTION_MAPPING_AUDIT.md").exists() and (ROOT / "diagnostics" / "k12b_pretrain_audit.json").exists()
+    compat_ok = (ROOT / "K12B_ACTION_MAPPING_AUDIT.md").exists() and (ROOT / "diagnostics" / "k12b_pretrain_audit.json").exists()
     if compat_ok:
         try:
             sd = json.loads((ROOT / "diagnostics" / "k12b_pretrain_audit.json").read_text()); compat_ok = bool(sd.get("all_pass")) and all(
