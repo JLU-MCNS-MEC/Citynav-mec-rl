@@ -495,7 +495,10 @@ def schedule(state):
             fail_epoch = float(j.get("last_failure_epoch", 0) or 0) if isinstance(j.get("last_failure_epoch"), (int, float)) else 0.0
             if time.time() - fail_epoch < 30: continue
             pending.append((int(j.get("priority", 30)), jid, spec))
-    pending.sort(key=lambda x: (x[0], x[1]))
+    algo_done = {}
+    for a in k12.ALGOS:
+        algo_done[a] = sum(1 for jj in state["eval"].values() if jj.get("kind") == "dev300" and jj.get("algorithm") == a and jj.get("status") == "completed")
+    pending.sort(key=lambda x: (x[0], algo_done.get(x[2]["algorithm"], 0) if x[2].get("kind") == "dev300" else 0, int(x[2].get("episode") or 0), x[1]))
     if pending:
         # only launch if a GPU slot exists; choose_gpu handles foreign
         probe_gpu, gi = choose_gpu(state, None, gpus, apps)
@@ -625,7 +628,7 @@ def eval_progress(state):
         if res["val"][a]["done"]: res["total_tasks_done"] += 2498
         else: res["total_tasks_done"] += res["val"][a]["completed_tasks"]
     res["running_jobs"] = active_jobs
-    res["pending_jobs"] += max(0, 45 - res["all_candidates_done"]) + max(0, 5 - res["all_val_done"])
+    res["pending_jobs"] = max(0, 45 - res["all_candidates_done"]) + max(0, 5 - res["all_val_done"])
     return res
 
 
@@ -863,11 +866,15 @@ def run_watchdog(state, tp, ep, eta):
     log_bad = []
     for a in k12.ALGOS:
         if tp[a]["status"] == "running":
-            p = LOGD / "logs" / f"K12A_train_{a}.log"
-            if p.exists() and now - p.stat().st_mtime > 900: log_bad.append(a)
+            hp = RUN_ROOT / f"D_{a}" / "history.jsonl"
+            lp = LOGD / "logs" / f"K12A_train_{a}.log"
+            ages = [now - q.stat().st_mtime for q in (hp, lp) if q.exists()]
+            if not ages or min(ages) > 600: log_bad.append(a)
     for j in ep["running_jobs"]:
-        p = LOGD / "eval_logs" / f"{j['job_id']}.log"
-        if p.exists() and now - p.stat().st_mtime > 900: log_bad.append(j["job_id"])
+        out = Path(state["eval"].get(j["job_id"], {}).get("out", ""))
+        cand = [out / "state.json", out / "journal.jsonl", LOGD / "eval_logs" / f"{j['job_id']}.log"]
+        ages = [now - q.stat().st_mtime for q in cand if q.exists()]
+        if not ages or min(ages) > 600: log_bad.append(j["job_id"])
     chk("7_logs_growing", not log_bad, log_bad)
     oom_hits = []
     for a in k12.ALGOS:
@@ -1026,6 +1033,8 @@ def main():
         log(f"initial report error {type(e).__name__}: {e}")
     while True:
         try:
+            if (LOGD / "STOP_SERVICES").exists():
+                log("STOP_SERVICES detected; exiting ops gracefully"); break
             schedule(state)
             tp = {a: training_progress(state, a) for a in k12.ALGOS}
             ep = eval_progress(state); eta = compute_eta(state, tp, ep)

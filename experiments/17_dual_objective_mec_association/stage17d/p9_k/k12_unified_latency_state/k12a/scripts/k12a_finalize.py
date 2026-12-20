@@ -6,7 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 import k12a_common as k12
 import k12a_reports as kr
-ROOT = k12.K12A_ROOT; REPO = k12.REPO; LOGD = k12.SERVER_LOG_DIR; PY = "/home/zhangty/envs/citynav-mec/bin/python"
+ROOT = k12.K12A_ROOT; DATA = ROOT / "data"; REPO = k12.REPO; LOGD = k12.SERVER_LOG_DIR; PY = "/home/zhangty/envs/citynav-mec/bin/python"
 BRANCH = "exp/citynav-mec-fixed50m-topdown"; REPO_SLUG = "JLU-MCNS-MEC/Citynav-mec-rl"
 REL = "experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_unified_latency_state/k12a"
 STAGES_P = LOGD / "k12a_git_stages.json"
@@ -296,11 +296,12 @@ def finalize_all():
         if (ROOT / "val_seen" / a / "DONE").exists() and f"stage5_{a}" not in stages:
             try: stage5(a)
             except Exception as e: log(f"stage5 {a} failed: {e}")
-    # final analyses/plots/reports
-    for script_args in [["k12a_training_analysis.py"], ["k12a_checkpoint_manifest.py"], ["k12a_eval_analysis.py"], ["k12a_plots.py"], ["k12a_final_reports.py"]]:
-        r = run([PY, "-I", str(HERE / script_args[0])] + script_args[1:], timeout=3600)
-        log(f"{script_args[0]} rc={r.returncode} tail={(r.stdout or '')[-300:]} err={(r.stderr or '')[-300:]}")
-        if r.returncode != 0: raise SystemExit(f"{script_args[0]} failed: {r.stderr[-1500:]}")
+    # final analyses/plots/reports (skip re-running if stage6 already committed)
+    if not (stages.get("stage6", {}) or {}).get("commit"):
+        for script_args in [["k12a_training_analysis.py"], ["k12a_checkpoint_manifest.py"], ["k12a_eval_analysis.py"], ["k12a_plots.py"], ["k12a_final_reports.py"]]:
+            r = run([PY, "-I", str(HERE / script_args[0])] + script_args[1:], timeout=3600)
+            log(f"{script_args[0]} rc={r.returncode} tail={(r.stdout or '')[-300:]} err={(r.stderr or '')[-300:]}")
+            if r.returncode != 0: raise SystemExit(f"{script_args[0]} failed: {r.stderr[-1500:]}")
     # stage6 commit comparison/data/plots/reports (excluding final comparative & manifest)
     s6_files = ["K12A_ALL_METRICS.csv", "K12A_ALL_METRICS.json", "K12A_TRAINING_STATS.csv", "K12A_C1_CHECKPOINT_SELECTION.csv",
                 "K12A_SAME_EXPERT_REGRET.csv", "K12A_NODE_SELECTION.csv", "K12A_ACTION_CONCENTRATION.csv", "K12A_LCSR_CURVES.csv",
@@ -315,7 +316,7 @@ def finalize_all():
     build_manifest(stages)
     snapshot_status()
     s7_files = ["K12A_FINAL_COMPARATIVE_REPORT.md", "K12A_COMPLETION_MANIFEST.json", "final_status", "K12A_TRAINING_SNAPSHOT.csv",
-                "K12A_TRAINING_MILESTONE_1000.md", "configs", "tests", "reports", "manifests"]
+                "K12A_TRAINING_MILESTONE_1000.md", "configs", "tests", "reports", "manifests", "scripts/k12a_finalize.py"]
     h7 = commit_stage("stage7", "K12-A stage7: final Chinese comparative report (20 questions), completion manifest, all final figures/data/reports and final status snapshot", s7_files, stages)
     if not h7: raise SystemExit("stage7 commit failed")
     log(f"waiting push of result commit {h7}")

@@ -1,0 +1,819 @@
+{
+  "schema": "k12a_completion_manifest_v1",
+  "generated_at": "2026-12-20 21:00:02",
+  "experiment": "Stage17D-P9-K12-A — Unified Latency State Representation for DRL-Based MEC Association",
+  "repo_branch": "exp/citynav-mec-fixed50m-topdown",
+  "task_start": {
+    "task_start_bjt": "2026-12-20 15:40:58",
+    "ops_launch_bjt": null,
+    "experiment": "Stage17D-P9-K12-A",
+    "variant": "K12-A",
+    "baseline_commit": "889679e2cf2bdf91fb56b06eab7d2bcb0aa3adcc",
+    "three_gpu_mode": true,
+    "active_gpus": [
+      0,
+      1,
+      2
+    ],
+    "note": "GPU1 occupied by other user at start; scheduler uses only safe available GPUs and never touches other users"
+  },
+  "two_or_three_gpu_mode": "dynamic safe scheduling across GPU0/1/2; each GPU max 2 own main processes; GPU1 never used while occupied by other users",
+  "required_deliverables_count": 29,
+  "required_deliverables": [
+    {
+      "path": "K12A_PRETRAIN_CODE_AUDIT.md",
+      "bytes": 8287,
+      "sha256": "4d748108dfe04a31cc65f84d7b7be12ad5249b6f4e5aa3bce75a1960469e6afd"
+    },
+    {
+      "path": "K12A_STATE_CONSISTENCY_AUDIT.md",
+      "bytes": 5871,
+      "sha256": "c7cb9af06461b16df9616ad49ec9bc8319f08c93374439f85f7bcdc1661c0389"
+    },
+    {
+      "path": "K12A_PREDICTOR_COMPATIBILITY_AUDIT.md",
+      "bytes": 1197,
+      "sha256": "66ef5ef377786b3879c14766b69808e2a56d33be608388e77a3b997a62886486"
+    },
+    {
+      "path": "K12A_REWARD_IDENTITY_AUDIT.md",
+      "bytes": 1859,
+      "sha256": "9e76a724a28176767d03fa9c9e6c529b7cb1128011fdeb7340f3298e35fde39a"
+    },
+    {
+      "path": "K12A_DQN_TRAINING_REPORT.md",
+      "bytes": 3587,
+      "sha256": "d95b06c3664d0a4627353a867cb324740ce5e1edf3fb26887d7b5057d876169d"
+    },
+    {
+      "path": "K12A_DDPG_TRAINING_REPORT.md",
+      "bytes": 3614,
+      "sha256": "9349f07b7b69d7457454943d56aa2c680f07b4d513d9775a1138f186904ff6f9"
+    },
+    {
+      "path": "K12A_TD3_TRAINING_REPORT.md",
+      "bytes": 3612,
+      "sha256": "f8e9735ebb19d98fb2d074c7ed636a212ae8bbaae8346dde58715b05b9af36c5"
+    },
+    {
+      "path": "K12A_SAC_TRAINING_REPORT.md",
+      "bytes": 3608,
+      "sha256": "45169253d3450cc37af9ee462178ff957c7a254ff1c716ff966f5a256574a351"
+    },
+    {
+      "path": "K12A_PPO_TRAINING_REPORT.md",
+      "bytes": 3590,
+      "sha256": "2ef696eda662e13ba66fcb33f63b62c2bcdc593560e6a372f18dd1afd52d1bfe"
+    },
+    {
+      "path": "K12A_FIVE_DRL_TRAINING_REPORT.md",
+      "bytes": 3562,
+      "sha256": "946ded10ddbcd5bfd92341cb914e91238c5b27dff988f78b484f5155870c5550"
+    },
+    {
+      "path": "K12A_DEV300_C1_SELECTION.md",
+      "bytes": 4723,
+      "sha256": "a0f1c50f48c1b6459007b8f71747c98a63d234189c92203a50a9f2786c7b0366"
+    },
+    {
+      "path": "K12A_VAL_SEEN_CLOSED_LOOP_REPORT.md",
+      "bytes": 1504,
+      "sha256": "f83163d2bd914b0eeda62cb20f0b6e9d5a5ed04deb39105b54e973d3307c4bf6"
+    },
+    {
+      "path": "K11A_VS_K12A_COMPARISON.md",
+      "bytes": 2532,
+      "sha256": "1a79c7d682749d99a54f0e3306eb9043d4b963d05201099107f691718d8e6bcb"
+    },
+    {
+      "path": "K11E_SEML_VS_K12A_DEV300_COMPARISON.md",
+      "bytes": 1173,
+      "sha256": "859c5f526340425dc643c8b9fbbfcfa8cdd08779609f2f038f86553cb2e9cb7c"
+    },
+    {
+      "path": "K12A_SAME_EXPERT_DIAGNOSTICS.md",
+      "bytes": 1625,
+      "sha256": "b8340426c675d596826a5f2f6045cccc15746792b0a2bc5f82e3f66a86e7830e"
+    },
+    {
+      "path": "K12A_ACTION_CONCENTRATION_REPORT.md",
+      "bytes": 2206,
+      "sha256": "a570ae7df16fb644793c1d9b00751e5858874e7ef36c7546073771c4a05b8785"
+    },
+    {
+      "path": "K12A_PARETO_AND_LCSR_ANALYSIS.md",
+      "bytes": 3093,
+      "sha256": "027c1e33d7982d593b285606e0797a5b3ebc009f954d8a6e3183c79a7799c3d3"
+    },
+    {
+      "path": "K12A_FINAL_COMPARATIVE_REPORT.md",
+      "bytes": 13045,
+      "sha256": "485cc53c5997d1d189446d04a16818c9178c187f0100e8f322c512f25c3627a7"
+    },
+    {
+      "path": "K12A_ALL_METRICS.csv",
+      "bytes": 78762,
+      "sha256": "88d3c4c39b0a4c9461e1234538ddf1e0f71eb3a49319ca635ce59ed4f23fa51d"
+    },
+    {
+      "path": "K12A_ALL_METRICS.json",
+      "bytes": 35540,
+      "sha256": "35387de4308914ca67d3143de7daab95a30864e85b0818791223037d6772459b"
+    },
+    {
+      "path": "K12A_TRAINING_STATS.csv",
+      "bytes": 13258,
+      "sha256": "6064e692ff2261b29dfc584d057bc497de1b31c241f967976a6af440d49c7230"
+    },
+    {
+      "path": "K12A_C1_CHECKPOINT_SELECTION.csv",
+      "bytes": 20531,
+      "sha256": "3c7181ca7808ca72fb590714d29e494ff6c02427533726d4041d3c2c0c39ef5f"
+    },
+    {
+      "path": "K12A_STATE_FIELD_DIFF.csv",
+      "bytes": 6647,
+      "sha256": "7066b0627430d1c28fc55f2eaf043c6e6251f2628e1a708a5644629cfa41fda3"
+    },
+    {
+      "path": "K12A_LATENCY_IDENTITY_CHECK.csv",
+      "bytes": 1263760,
+      "sha256": "734b59075f1b7a5086b0b28d32c49ecf6825144d0b4a771c7df296136679b8a3"
+    },
+    {
+      "path": "K12A_SAME_EXPERT_REGRET.csv",
+      "bytes": 3261,
+      "sha256": "44761fcaa14c8192cbe9b9ad5bccb1177dd6026c9e366af7337956e75b0e9667"
+    },
+    {
+      "path": "K12A_NODE_SELECTION.csv",
+      "bytes": 12675,
+      "sha256": "780552268f18ebee7c938506cda2d2882fdf838060a54f5add4fe63af60db653"
+    },
+    {
+      "path": "K12A_ACTION_CONCENTRATION.csv",
+      "bytes": 4292,
+      "sha256": "6af8ecaa4d36cc61f50cc3a8e93c92429500d2db66bba677ebbf7a175de4c22c"
+    },
+    {
+      "path": "K12A_LCSR_CURVES.csv",
+      "bytes": 840385,
+      "sha256": "84c970fb869ea264adf7a8ee60968c35f061212eea9c5b6f8f1507d65859a3f9"
+    },
+    {
+      "path": "K12A_COMPLETION_MANIFEST.json",
+      "bytes": null,
+      "sha256": null,
+      "note": "self-referential"
+    }
+  ],
+  "required_deliverables_missing": [],
+  "plots_and_sources": [
+    {
+      "path": "plots/fig10_sr_latency_pareto_front.png",
+      "bytes": 210708,
+      "sha256": "c142f1b60cbac24a23f57d5bac52ac5282d172ec5ba725bb5cf5204bd668f818"
+    },
+    {
+      "path": "plots/fig11_lcsr_comparison.png",
+      "bytes": 374263,
+      "sha256": "d6d7486e966b6392b1a57a312d4274493ca2726407a1b851eac3979307238bbd"
+    },
+    {
+      "path": "plots/fig12_latency_state_consistency_before_after.png",
+      "bytes": 345527,
+      "sha256": "df0df9044cb45239116ee7ca47510b10cc14909b65f15512512e7bfb4ec772c4"
+    },
+    {
+      "path": "plots/fig1_k11a_k12a_five_algorithm_training_comparison.png",
+      "bytes": 886368,
+      "sha256": "a29f5346ffbfc29b23ce5ba637d0b4c9b851be8b4f91a269c1c776e81a716e52"
+    },
+    {
+      "path": "plots/fig2_k12a_five_algorithm_training_curves.png",
+      "bytes": 512549,
+      "sha256": "c63416f665545288368fb322626b16b68d9cfe4cf8c5e2cb259d6f24770e96d1"
+    },
+    {
+      "path": "plots/fig2b_k12a_five_algorithm_reward_zoom.png",
+      "bytes": 579828,
+      "sha256": "5c8c68a03476c97d66696c056a9e90de019b4918dace0a805b85f5afdd057dea"
+    },
+    {
+      "path": "plots/fig3_k10a_k11a_k12a_historical_evolution.png",
+      "bytes": 1310850,
+      "sha256": "ea4ace6c6fb859dabcdacc45e6f5ab06d1b73b9fd575541bf2545d65bec25ed1"
+    },
+    {
+      "path": "plots/fig4_per_algorithm_k11a_vs_k12a_training_curves.png",
+      "bytes": 1143337,
+      "sha256": "372730998c266b90a68966c43d8140e2d11a6d176c9173e1b7efa4330a16d110"
+    },
+    {
+      "path": "plots/fig5_k11a_vs_k12a_val_seen_performance.png",
+      "bytes": 220712,
+      "sha256": "64c5f03d6a9dfc5a8a8444ecc2da5ac54cc76d814f9e9d45f8b1b10bf2679126"
+    },
+    {
+      "path": "plots/fig6_k12a_five_drl_vs_heuristics_val_seen.png",
+      "bytes": 401115,
+      "sha256": "1642522d503e8f5f9466e10bda1fdabffbdab8029a6ba710c91b9b2c85ce6d80"
+    },
+    {
+      "path": "plots/fig7_dev300_original_seml_k12a_comparison.png",
+      "bytes": 260044,
+      "sha256": "eb983b646b353758a7018f4128e73589c31efcda128b4c47d083323a31220966"
+    },
+    {
+      "path": "plots/fig8_same_expert_node_selection_diagnostics.png",
+      "bytes": 150401,
+      "sha256": "1d93b45dbeb7b1d10bdd04f2b9800e92ec1dc6412bdfb1aa642a0d964eb4652f"
+    },
+    {
+      "path": "plots/fig9_action_concentration_mec_heatmaps.png",
+      "bytes": 507832,
+      "sha256": "c074f8ac7dd26fbc5effddf88ca6074f42b9bf37804800ba6dd0f12190453ef9"
+    },
+    {
+      "path": "plots/fig10_sr_latency_pareto_front.pdf",
+      "bytes": 24843,
+      "sha256": "6c25f7aead87356d1570d7b5745ac69b4eadc6f89d14faa51ae20c809ff0ce17"
+    },
+    {
+      "path": "plots/fig11_lcsr_comparison.pdf",
+      "bytes": 31413,
+      "sha256": "904faed204fe59df173952b779a7f26ff48cc5e2642557c9f42929a2db012a96"
+    },
+    {
+      "path": "plots/fig12_latency_state_consistency_before_after.pdf",
+      "bytes": 173311,
+      "sha256": "46ec963d822767de6cc2da08d96d20b1a3656b75c3164f421a7b451ce3214670"
+    },
+    {
+      "path": "plots/fig1_k11a_k12a_five_algorithm_training_comparison.pdf",
+      "bytes": 571186,
+      "sha256": "d268913cd134fc687e8189eda1eb0c951716ade593504cf271026f634c5eeede"
+    },
+    {
+      "path": "plots/fig2_k12a_five_algorithm_training_curves.pdf",
+      "bytes": 297749,
+      "sha256": "88de44e21c3a398811f9664828d6d99232142394b2fd65821920110a7e4dc5bc"
+    },
+    {
+      "path": "plots/fig2b_k12a_five_algorithm_reward_zoom.pdf",
+      "bytes": 306852,
+      "sha256": "6e8ae65dfb0b5fd093a4c0831b554bb5fee0a721e391722fdb8a44e57870550d"
+    },
+    {
+      "path": "plots/fig3_k10a_k11a_k12a_historical_evolution.pdf",
+      "bytes": 848010,
+      "sha256": "a50ec64e08aeddfbfaafa8b7028950ad517649e718c92f88860c9370b16fad39"
+    },
+    {
+      "path": "plots/fig4_per_algorithm_k11a_vs_k12a_training_curves.pdf",
+      "bytes": 579417,
+      "sha256": "dce5c4d17b84f35202be3eabeda85d40aa11fd6e5fdfed189a21e45664da02eb"
+    },
+    {
+      "path": "plots/fig5_k11a_vs_k12a_val_seen_performance.pdf",
+      "bytes": 22391,
+      "sha256": "e0290b11d01e46fdc5d49bb447afc2a8c7211f7b75e836bf78c3fe3e23572906"
+    },
+    {
+      "path": "plots/fig6_k12a_five_drl_vs_heuristics_val_seen.pdf",
+      "bytes": 26147,
+      "sha256": "07539e51b679033bbfb6a1d9c35d7b8394ae68743a4c9e43cfe4e515d4515697"
+    },
+    {
+      "path": "plots/fig7_dev300_original_seml_k12a_comparison.pdf",
+      "bytes": 23257,
+      "sha256": "817d5be21d9df0b8ed99e1b3190fb99a0c234128c6801bc7bbc0d234b2ad1eac"
+    },
+    {
+      "path": "plots/fig8_same_expert_node_selection_diagnostics.pdf",
+      "bytes": 20311,
+      "sha256": "260cedf4bf112c666b634e3bba5c8d111d0a7b642172d48da503904dcf726e9b"
+    },
+    {
+      "path": "plots/fig9_action_concentration_mec_heatmaps.pdf",
+      "bytes": 68401,
+      "sha256": "2d102d9f3d082d42213dc95ab5b1779e94dbe387d08cbb2590d0f67b9542f5ba"
+    },
+    {
+      "path": "plots/stage3/K12A_DDPG_training_m100.pdf",
+      "bytes": 73424,
+      "sha256": "8ad04d563fbd17ceb67dd64e85d95393dfb03e13c70d42519fac7051b7a18a2e"
+    },
+    {
+      "path": "plots/stage3/K12A_DDPG_training_m100.png",
+      "bytes": 225145,
+      "sha256": "2169c16a25018952bec7e0d47a9d90b7ea2ffb4bc048833fa561f2373205abcd"
+    },
+    {
+      "path": "plots/stage3/K12A_DQN_training_m100.pdf",
+      "bytes": 74077,
+      "sha256": "f523c47e71a1e5f1b7b68653fdea5dc1616713f8baea13839669381634c06e46"
+    },
+    {
+      "path": "plots/stage3/K12A_DQN_training_m100.png",
+      "bytes": 224726,
+      "sha256": "4d079668eb3eedf4c94eca04ff901be5ddcd300ef36ba1439d9bd16d093c6335"
+    },
+    {
+      "path": "plots/stage3/K12A_PPO_training_m100.pdf",
+      "bytes": 73858,
+      "sha256": "99cd85247b1c82bd38b55666bcb1b8b16133c69ce94196bf6d9545a48ccffdd4"
+    },
+    {
+      "path": "plots/stage3/K12A_PPO_training_m100.png",
+      "bytes": 205617,
+      "sha256": "8e41a1fef43e54df60056c92d5653ed01abbdd5866f2fe839ec212cf57358203"
+    },
+    {
+      "path": "plots/stage3/K12A_SAC_training_m100.pdf",
+      "bytes": 71102,
+      "sha256": "296ba0d732bcf4711a719f39bd244f684f2234b52825bc300adfa9c9d2b6c82a"
+    },
+    {
+      "path": "plots/stage3/K12A_SAC_training_m100.png",
+      "bytes": 204786,
+      "sha256": "ca8e5888c9a04e1907e10d3cea8b59053bb98816ff45d2fb238ab8c986bc3d46"
+    },
+    {
+      "path": "plots/stage3/K12A_TD3_training_m100.pdf",
+      "bytes": 71563,
+      "sha256": "c1dc7a8be0b56ff7d1dcefcd9ae0d104ed804e98fef09fd7866d8fef9530266a"
+    },
+    {
+      "path": "plots/stage3/K12A_TD3_training_m100.png",
+      "bytes": 208313,
+      "sha256": "a2f1fa51c81eeaa4491f9801832afbd7e4a6de2bf2c810dcbe0ecc03461a1895"
+    },
+    {
+      "path": "plots/data/fig10_sr_latency_pareto_front_source.csv",
+      "bytes": 2362,
+      "sha256": "82dcab268b1024923092e3ab644a9e29c892d36320cc141704ad75fa05b57ef0"
+    },
+    {
+      "path": "plots/data/fig11_lcsr_comparison_source.csv",
+      "bytes": 159610,
+      "sha256": "d9d90291d53515e59b7aade8b8d7513905e642731095301ac7f8afa177296951"
+    },
+    {
+      "path": "plots/data/fig12_latency_state_consistency_before_after_source.csv",
+      "bytes": 723684,
+      "sha256": "57f52a18de9f95f9df70ef496d35b6ff6242d95f8acc242091f338648777c1bb"
+    },
+    {
+      "path": "plots/data/fig1_k11a_k12a_five_algorithm_training_comparison_source.csv",
+      "bytes": 205734,
+      "sha256": "3206d9be088b2f3edb9929cf61e565d1e8c48a48749399a4bdaff88c6eab88a8"
+    },
+    {
+      "path": "plots/data/fig2_k12a_five_algorithm_training_curves_source.csv",
+      "bytes": 34752,
+      "sha256": "5758eb36caff5b6d73972cc89e43fbd188cee07f11d581d93986869c05cc2fc9"
+    },
+    {
+      "path": "plots/data/fig2b_k12a_five_algorithm_reward_zoom_source.csv",
+      "bytes": 34752,
+      "sha256": "5758eb36caff5b6d73972cc89e43fbd188cee07f11d581d93986869c05cc2fc9"
+    },
+    {
+      "path": "plots/data/fig3_k10a_k11a_k12a_historical_evolution_source.csv",
+      "bytes": 104151,
+      "sha256": "c23a11dc927004f595de690af653b0807f080f9975ccac04306cd0e7f820376e"
+    },
+    {
+      "path": "plots/data/fig4_per_algorithm_k11a_vs_k12a_training_curves_source.csv",
+      "bytes": 78633,
+      "sha256": "e21386da23d7dba86a0b2f17e169c78170e641fb5dab37dc8db7ccde0fed6915"
+    },
+    {
+      "path": "plots/data/fig5_k11a_vs_k12a_val_seen_performance_source.csv",
+      "bytes": 1310,
+      "sha256": "962681fac70724ce8f527c4b15d2d134131838a28203d395a3102edd7a650a5f"
+    },
+    {
+      "path": "plots/data/fig6_k12a_five_drl_vs_heuristics_val_seen_source.csv",
+      "bytes": 1860,
+      "sha256": "a57c34b4ba49fe39a7f83d45a71b5eac805851badc9e7a0ea8f5d3d9942944b3"
+    },
+    {
+      "path": "plots/data/fig7_dev300_original_seml_k12a_comparison_source.csv",
+      "bytes": 1253,
+      "sha256": "4f784d0bf339f5ba23c0c82a2c6f520fee6985b8b747a2080cab03f82af27aa0"
+    },
+    {
+      "path": "plots/data/fig8_same_expert_node_selection_diagnostics_source.csv",
+      "bytes": 648,
+      "sha256": "67948ed7458af993e175ea358339d84e8ffb88d55783afd7786c9d08bf13ddf1"
+    },
+    {
+      "path": "plots/data/fig9_action_concentration_mec_heatmaps_source.csv",
+      "bytes": 8302,
+      "sha256": "fc097618a4344d834ff5f81708b4bcfec55cf3e087b826bf8c0745f71bcb68b7"
+    },
+    {
+      "path": "plots/data/stage3_ddpg_training_m100_source.csv",
+      "bytes": 4121,
+      "sha256": "e3c5d7c6b34152bc61bf166e9882c710a1b5558e9bf24874568ecc2bb50f78b6"
+    },
+    {
+      "path": "plots/data/stage3_dqn_training_m100_source.csv",
+      "bytes": 4031,
+      "sha256": "f6d29f3946598fb7e349b6d1b30b4ba85e834ce9b70506ff6bdf4ea6b9838eb7"
+    },
+    {
+      "path": "plots/data/stage3_ppo_training_m100_source.csv",
+      "bytes": 4031,
+      "sha256": "94e6f92f9bd15ce65035892e236b0331f0c4a0de411d32e3c8f90e4662b87966"
+    },
+    {
+      "path": "plots/data/stage3_sac_training_m100_source.csv",
+      "bytes": 4012,
+      "sha256": "40500aa731e53231caff1859c0b54cfd9728da7074b36d3a8d5d982ca5799eaa"
+    },
+    {
+      "path": "plots/data/stage3_td3_training_m100_source.csv",
+      "bytes": 4019,
+      "sha256": "c566a6b212ce37fcf948e551ee75ccfbc0cd231f3643eb25c0c1110f3313b005"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "scripts/k12a_audit_pretrain.py",
+      "bytes": 14130,
+      "sha256": "7bbd9dadcf1574af62729344b7d126faf9e542b1e13fb760840b5bae8a609894"
+    },
+    {
+      "path": "scripts/k12a_audit_reward.py",
+      "bytes": 8893,
+      "sha256": "65e57e99f505fb27c0494570458fbe2a70ee24a3f5ae39786b184959ee48fe7c"
+    },
+    {
+      "path": "scripts/k12a_audit_state.py",
+      "bytes": 27001,
+      "sha256": "38690b2a13a0e7035a4001e7a5f588bdbcbd69b97b5381e2c419fcdd359c0938"
+    },
+    {
+      "path": "scripts/k12a_audit_state_extra.py",
+      "bytes": 16419,
+      "sha256": "9e2e8dd17dda0f61867c30b9646974500f0c00ec04322b464fb7342505e0078e"
+    },
+    {
+      "path": "scripts/k12a_checkpoint_manifest.py",
+      "bytes": 1841,
+      "sha256": "e430f589e2e0e8f971dd77065c4525ffaca5cdfb8bd55717b7d8ad6092c47915"
+    },
+    {
+      "path": "scripts/k12a_common.py",
+      "bytes": 9060,
+      "sha256": "6ade1a09f92a14991caa104c405c88b5949b30e40e309b69ba813f423d966011"
+    },
+    {
+      "path": "scripts/k12a_eval_analysis.py",
+      "bytes": 37663,
+      "sha256": "caaa1ab17ed1391758ccdd27cca58b0cf941323ff37746af67a040682bbda8bb"
+    },
+    {
+      "path": "scripts/k12a_eval_worker.py",
+      "bytes": 27179,
+      "sha256": "761d69dee5b6051292d32bf14ffe3cfdc70e398b07276976ec099e7bdf2b82fd"
+    },
+    {
+      "path": "scripts/k12a_final_reports.py",
+      "bytes": 45098,
+      "sha256": "52c4963fb0bc523fbedd82d9c8a3de81a8fcf8aebfae2ffae327e73f014dc64a"
+    },
+    {
+      "path": "scripts/k12a_finalize.py",
+      "bytes": 28399,
+      "sha256": "b94aae72e2e98c66155701b2461b33e4e997cbaaed2ceef301b421d11dd3773b"
+    },
+    {
+      "path": "scripts/k12a_ops.py",
+      "bytes": 57691,
+      "sha256": "659539673f9259d52198a07cc0a2d2f6dc6db5777e5523dc18214cb1d1f9a3e6"
+    },
+    {
+      "path": "scripts/k12a_plots.py",
+      "bytes": 33519,
+      "sha256": "7e6f2e61486e42836878ab316937cbe06fdcf2993b4c473a1cbd8422d5bb729e"
+    },
+    {
+      "path": "scripts/k12a_prepare_plot_data.py",
+      "bytes": 3428,
+      "sha256": "a23e2c598e19ea6459d7f58ff3c224fdf20e1324a792ad4b184110a3529e250c"
+    },
+    {
+      "path": "scripts/k12a_push_daemon.py",
+      "bytes": 2747,
+      "sha256": "6d4b99bfd961311b00708a9d6b4e1026da1b433687a2cb014d8849b242c3914e"
+    },
+    {
+      "path": "scripts/k12a_reports.py",
+      "bytes": 18336,
+      "sha256": "fb1ea9a152c23ada3debe7e113b06fe8b8e28ae73b1dfb64fe9607256511bfcb"
+    },
+    {
+      "path": "scripts/k12a_select.py",
+      "bytes": 4729,
+      "sha256": "1f96825955bae9c6cd110253563b109130014c24ce9b1de6bbaa5d2ceea79d6b"
+    },
+    {
+      "path": "scripts/k12a_train.py",
+      "bytes": 45094,
+      "sha256": "70cae22b947984612ccd52070c95771144694dc380f18e50a50b9b2d3fea0e8a"
+    },
+    {
+      "path": "scripts/k12a_training_analysis.py",
+      "bytes": 13300,
+      "sha256": "f16dd38238703852033b64c7953f6f47b8b0309451821095f83a38ae49091f5c"
+    },
+    {
+      "path": "scripts/k12a_watchdog.py",
+      "bytes": 3421,
+      "sha256": "b7547fa85632b61dc93d1e60f4fa750718e964fa9393cb5d97a1bdfef34ab5df"
+    }
+  ],
+  "data_files": [
+    {
+      "path": "data/c1_candidates_ddpg.json",
+      "bytes": 20073,
+      "sha256": "577ec2e3070b219c71698fbc7f48f3146a5b4e3af057a4b371389035fc45d8ce"
+    },
+    {
+      "path": "data/c1_candidates_dqn.json",
+      "bytes": 19794,
+      "sha256": "cdcd2e7b40c3758c13815d537004a9da082faa53851c5ceff82d742765ebe3c1"
+    },
+    {
+      "path": "data/c1_candidates_ppo.json",
+      "bytes": 19757,
+      "sha256": "acfc506a6f0da41aab7ab7fff9b9d49268b1e013d6ec1e8e0744fe08b7a2d57b"
+    },
+    {
+      "path": "data/c1_candidates_sac.json",
+      "bytes": 20312,
+      "sha256": "b440d810f09155e43a983d44e8d0794b93c3cb31be56b233d9e8ede244deff83"
+    },
+    {
+      "path": "data/c1_candidates_td3.json",
+      "bytes": 19780,
+      "sha256": "5c1963b508f624e48eb6ac6e68c45c84600aa4a5f22ca29bf490e222e9adcf54"
+    },
+    {
+      "path": "data/k12a_eval_analysis.json",
+      "bytes": 360981,
+      "sha256": "6df5202b106d0e7ac21b5d7f5ac9ed2d34e555a48228dbe36764623eb03374ec"
+    },
+    {
+      "path": "data/k12a_final_answers.json",
+      "bytes": 29220,
+      "sha256": "0af8307c85ea1c09713947e0a5eeacb22cfe83992d155a61f5ca1292aca45a6c"
+    },
+    {
+      "path": "data/k12a_latency_scatter_meta.json",
+      "bytes": 487,
+      "sha256": "75de1be75e26f1c08a6b130a1aecc5b6947d48c15f6b67de969eb8143a23947b"
+    },
+    {
+      "path": "data/k12a_latency_scatter_source.csv",
+      "bytes": 5714079,
+      "sha256": "799de7d114c1521351ee8aa59efe1b709aa4cbf2c8839b965cfa158513ba436a"
+    },
+    {
+      "path": "data/k12a_pretrain_audit.json",
+      "bytes": 26530,
+      "sha256": "682c5e6a5e6be8f4e13f95a6240aba18bab9fe49aaa2ca7e226fbccae7fdc915"
+    },
+    {
+      "path": "data/k12a_reward_identity_audit.json",
+      "bytes": 8960,
+      "sha256": "e4569ed5acba85bbf010040094ae83a7c3e480e73a2ae3c41450f15437ecc04b"
+    },
+    {
+      "path": "data/k12a_run_start.json",
+      "bytes": 387,
+      "sha256": "80bd54b5fce7fd8c316ede7ebef4e0b60f0a414eea1e962d217e27bb4c2af439"
+    },
+    {
+      "path": "data/k12a_state_consistency_audit.json",
+      "bytes": 3632,
+      "sha256": "38e1142873a8b7c32288fd7ed2561cebd14f2424f145531dec6a0409dbd6fdf3"
+    },
+    {
+      "path": "data/k12a_training_m100_curves.csv",
+      "bytes": 4402135,
+      "sha256": "30ad0053e54439b038c41be38d07d691546ede12288e9142779f389163067f7c"
+    },
+    {
+      "path": "data/k12a_training_stats.json",
+      "bytes": 44756,
+      "sha256": "8b90c05eeee2c095ac7912d54aff535b9127916acce759e94640308126c94e8b"
+    },
+    {
+      "path": "data/k12a_unit_tests.txt",
+      "bytes": 764,
+      "sha256": "cf17eab5a4d1ec2719cc8da40d55268e4b3f5ac555efd35336906b63ef84505a"
+    },
+    {
+      "path": "data/selection_ddpg.json",
+      "bytes": 12076,
+      "sha256": "f65b55a3e108d611f3d74d7fd1080e0fb4f15bb8d60a11585f1a9c6c6be80796"
+    },
+    {
+      "path": "data/selection_dqn.json",
+      "bytes": 11920,
+      "sha256": "b70a6da875b4e7c884a5b6dd09db7cbce9b5d64b543e25e812c2e9489b82d1b9"
+    },
+    {
+      "path": "data/selection_ppo.json",
+      "bytes": 11903,
+      "sha256": "e0c06512fc82ed87e5ff47c938a9c71c3987e6d5c2b5f616146326042c3667c1"
+    },
+    {
+      "path": "data/selection_sac.json",
+      "bytes": 12205,
+      "sha256": "f1b82a24c8ed48794fca6beee6b9638af95479fdb778ecc3473aadf728348e1b"
+    },
+    {
+      "path": "data/selection_td3.json",
+      "bytes": 11937,
+      "sha256": "5d928f25c19de7c853c8a9c4a303f3bc79a6b107bfbb61cfb7ccfb63f9d3006c"
+    },
+    {
+      "path": "data/val_seen_summary_ddpg.json",
+      "bytes": 3811,
+      "sha256": "5e29c2acc37e4c38038e4257c7a0621b51301eb5aa40c300e54131e691633f62"
+    },
+    {
+      "path": "data/val_seen_summary_dqn.json",
+      "bytes": 4172,
+      "sha256": "c433706957d1f9a8afccf41125693dd8cde294e33c4ef3ad0cf20b94a29d873c"
+    },
+    {
+      "path": "data/val_seen_summary_ppo.json",
+      "bytes": 3824,
+      "sha256": "798cd930cb4c719d0e3d85efd6facb8119ea17dd3833db6fc3a1ca25f4d294fb"
+    },
+    {
+      "path": "data/val_seen_summary_sac.json",
+      "bytes": 3474,
+      "sha256": "61e2772619dead204328ee23bd5209f264c955d38b0aa9033759cd9df5050eb5"
+    },
+    {
+      "path": "data/val_seen_summary_td3.json",
+      "bytes": 3886,
+      "sha256": "9493d0bb8953c6d8911ec633e062a38aa389434ef94903d1fa79442534d6573b"
+    }
+  ],
+  "checkpoint_manifest": {
+    "path": "manifests/K12A_CHECKPOINT_MANIFEST.json",
+    "n_files": 70,
+    "server_run_root": "/data/citynav_mec/runs/p9_k/k12/K12-A",
+    "large_checkpoints_not_in_git": true
+  },
+  "audits": {
+    "pretrain": true,
+    "state_consistency": true,
+    "reward_identity": true
+  },
+  "milestones": {
+    "stage1": {
+      "commit": "26847e1b1c54095da4b73801bed210ba6d15ad9a",
+      "note": "pre-existing"
+    },
+    "stage1_supplement": {
+      "commit": "16eeec8be2606b0726b88c657b192aada6c4bf8d",
+      "note": "pre-existing"
+    },
+    "stage2": {
+      "commit": "f63bd08b9b3c2be9955b7ad58042ca96f39269b2",
+      "note": "pre-existing"
+    },
+    "stage3_sac": {
+      "commit": "986f5a71fa39853b261743747b9957a35e136a71",
+      "time": "2026-12-20 18:52:14",
+      "files": 8,
+      "tag": "stage3_sac"
+    },
+    "stage3_td3": {
+      "commit": "d3a87e17c3da246e38286c48be798f2567aa015e",
+      "time": "2026-12-20 18:52:19",
+      "files": 5,
+      "tag": "stage3_td3"
+    },
+    "stage3_ddpg": {
+      "commit": "26fbdf3990c3ed8818b5c6985db8e7a4efaa6c8a",
+      "time": "2026-12-20 18:52:24",
+      "files": 5,
+      "tag": "stage3_ddpg"
+    },
+    "stage3_dqn": {
+      "commit": "e579a0232e23b7eb146bd48fbe97a674cbfbfbd3",
+      "time": "2026-12-20 19:22:09",
+      "files": 5,
+      "tag": "stage3_dqn"
+    },
+    "stage3_ppo": {
+      "commit": "5a59653dd53891cfe34ac12c777715c56e9018de",
+      "time": "2026-12-20 19:22:13",
+      "files": 5,
+      "tag": "stage3_ppo"
+    },
+    "stage4_dqn": {
+      "commit": "bbddaa1fde45c5dc072995c8f49aaae0d67dd3fe",
+      "time": "2026-12-20 19:22:43",
+      "files": 30,
+      "tag": "stage4_dqn"
+    },
+    "stage4_ddpg": {
+      "commit": "58e1e5146f083aac63ce1196044f25589807a380",
+      "time": "2026-12-20 19:52:05",
+      "files": 30,
+      "tag": "stage4_ddpg"
+    },
+    "stage4_td3": {
+      "commit": "2f18529f36ba1a51631cb58316edde6e1a0077a7",
+      "time": "2026-12-20 19:52:08",
+      "files": 30,
+      "tag": "stage4_td3"
+    },
+    "stage4_sac": {
+      "commit": "cdc28db26abb2f15fb06d00f480c1b7bc73b77f9",
+      "time": "2026-12-20 19:52:10",
+      "files": 30,
+      "tag": "stage4_sac"
+    },
+    "stage4_ppo": {
+      "commit": "e98aa391a43ea564b9411fcc4e9b107882470d43",
+      "time": "2026-12-20 19:52:13",
+      "files": 30,
+      "tag": "stage4_ppo"
+    },
+    "stage5_ddpg": {
+      "commit": "57bd5cc6f891914613cb9f1c16c10539cfe1c1d0",
+      "time": "2026-12-20 20:52:05",
+      "files": 5,
+      "tag": "stage5_ddpg"
+    },
+    "stage5_td3": {
+      "commit": "fe8530a1f924df25d61deea1ff9efd7e7ba6af05",
+      "time": "2026-12-20 20:52:07",
+      "files": 5,
+      "tag": "stage5_td3"
+    },
+    "stage5_sac": {
+      "commit": "90e721e4943f9af0e794dd8510c841cca6050c9e",
+      "time": "2026-12-20 20:52:09",
+      "files": 5,
+      "tag": "stage5_sac"
+    },
+    "stage5_dqn": {
+      "commit": "f82db3469bfbcdfafd87f7d0cd398622351a23fa",
+      "time": "2026-12-20 20:56:43",
+      "files": 5,
+      "tag": "stage5_dqn"
+    },
+    "stage5_ppo": {
+      "commit": "830e8350a11c948a657e7127d0641aeebf1127c7",
+      "time": "2026-12-20 20:56:45",
+      "files": 5,
+      "tag": "stage5_ppo"
+    },
+    "stage6": {
+      "commit": "2239ece2fa035cefd278f7a05698c93f27d44e49",
+      "time": "2026-12-20 20:59:40",
+      "files": 62,
+      "tag": "stage6"
+    }
+  },
+  "final_job_summary": {
+    "training": {
+      "dqn": 5000,
+      "ddpg": 5000,
+      "td3": 5000,
+      "sac": 5000,
+      "ppo": 5000
+    },
+    "dev_candidates_done": 45,
+    "val_seen_done": 5,
+    "total_closed_loop_tasks": 25990
+  },
+  "validation": {
+    "all_five_trainings_5000": true,
+    "all_45_dev300_candidates_audit_pass": true,
+    "all_5_val_seen_audit_pass": true,
+    "state_latency_identity_verified": true,
+    "reward_identity_verified": true,
+    "predictor_compatibility_verified": true,
+    "historical_not_modified": true,
+    "no_force_push": true,
+    "large_files_not_committed": true
+  },
+  "final_commit": "{{FINAL_COMMIT}}",
+  "github_links": "{{GITHUB_LINKS}}",
+  "remote_verification": null
+}
