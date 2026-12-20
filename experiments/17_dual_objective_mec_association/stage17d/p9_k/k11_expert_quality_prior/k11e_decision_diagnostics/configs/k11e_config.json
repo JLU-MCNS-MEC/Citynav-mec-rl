@@ -1,0 +1,239 @@
+{
+  "schema": "k11e_config_v1",
+  "experiment": "Stage17D-P9-K11-E — DRL Decision Behavior and State Representation Diagnostics",
+  "chinese_name": "K11-A 五种 DRL 算法决策行为与状态空间有效性诊断",
+  "type": "diagnostic_analysis_only",
+  "no_retraining": {
+    "drl": true,
+    "experts": true,
+    "predictors": true,
+    "reward_unchanged": true
+  },
+  "dev300": {
+    "n_tasks": 300,
+    "algorithms": [
+      "dqn",
+      "ddpg",
+      "td3",
+      "sac",
+      "ppo"
+    ],
+    "deterministic": true,
+    "explore": false
+  },
+  "two_gpu_mode": {
+    "active_gpus": [
+      0,
+      2
+    ],
+    "gpu1_unused_by_k11e": true,
+    "policy": "leave GPU1 idle for other users"
+  },
+  "checkpoints": {
+    "dqn": {
+      "path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_dqn/stage_5000.pt",
+      "sha256": "420a8e5df0360bb2d27660c82e0c3ef455fe6dd576ed4533c34c764600ecc381",
+      "episode": 5000,
+      "state_dim": 159
+    },
+    "ddpg": {
+      "path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ddpg/stage_5000.pt",
+      "sha256": "9db4920142ba140eb2263648ceeb32448923b4bc79baeb90c8eb44246e6076cf",
+      "episode": 5000,
+      "state_dim": 159
+    },
+    "td3": {
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_td3/stage_4000.pt",
+      "sha256": "65026c43eeb344fdd4991b29888dca028db4565118b558cbf6e2b5b8158f761e",
+      "episode": 4000,
+      "state_dim": 159
+    },
+    "sac": {
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_sac/stage_5000.pt",
+      "sha256": "2fcb30eeeaae8aabfb2ef2139f5b6dd4d02c98b9a2650a8b8165de2a53027315",
+      "episode": 5000,
+      "state_dim": 159
+    },
+    "ppo": {
+      "path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/stage_5000.pt",
+      "sha256": "e06f4e95fcf23004623bec7f44f65052767c560d49f1b7b54cd3d970ec661ba7",
+      "episode": 5000,
+      "state_dim": 159
+    }
+  },
+  "state": {
+    "dim": 159,
+    "layout": {
+      "base_stage16": [
+        0,
+        74
+      ],
+      "energy": [
+        74,
+        77
+      ],
+      "actual_candidate_latency_div400": [
+        77,
+        87
+      ],
+      "energy_cost": [
+        87,
+        97
+      ],
+      "deadline_mask": [
+        97,
+        107
+      ],
+      "coverage_mask": [
+        107,
+        117
+      ],
+      "feasible_mask": [
+        117,
+        127
+      ],
+      "cumulative_latency_div10000": [
+        127,
+        128
+      ],
+      "history_sr_base": [
+        128,
+        129
+      ],
+      "predictor_action_probs": [
+        129,
+        149
+      ],
+      "predictor_agreement": [
+        149,
+        153
+      ],
+      "predictor_disagreement": [
+        153,
+        154
+      ],
+      "frozen_q_sr": [
+        154,
+        159
+      ]
+    }
+  },
+  "reward": {
+    "class": "K10Reward",
+    "variant": "K10-A",
+    "alpha": 0.1,
+    "beta": 0.9,
+    "lambda_hist": 0.0,
+    "d_ref_ms": 400,
+    "gamma": 1.0
+  },
+  "constraints": {
+    "max_step_latency_ms": 400,
+    "coverage_m": 500
+  },
+  "same_expert": {
+    "pairs": {
+      "G1-G6": "small",
+      "G2-G7": "medium",
+      "G3-G8": "ts",
+      "G4-G9": "tm",
+      "G5-G10": "large"
+    },
+    "tie_tol_ms": 1e-09
+  },
+  "seml": {
+    "rule": "preserve raw DRL expert type; among feasible same-expert nodes select min actual d_coll_ms; tie preserves raw node; execute corrected node closed-loop",
+    "n_tasks_per_algo": 300
+  },
+  "sensitivity": {
+    "type1_predictor_outputs_fixed": true,
+    "type2_predictor_recompute_performed": false,
+    "type2_reason": "requires perceptual visual inputs/running frozen predictor on perturbed states; not feasible offline; not claimed",
+    "sampling": "every 2nd Dev-300 task order_idx, policy step_index 0/5/15, up to 360 states/algo",
+    "conditions": {
+      "latency_consistency": [
+        "D0_original",
+        "D1_base_comm_replaced_new_comm",
+        "D2_base_comm_e2e_replaced_new",
+        "D3_actual_candidate_latency_plus10ms"
+      ],
+      "expert_quality": [
+        "Q0",
+        "Q1_all_mean",
+        "Q2_swap_TS_Medium",
+        "Q3_swap_Large_Small",
+        "Q4_e_+0.05",
+        "Q5_e_-0.05",
+        "Q6_zero"
+      ],
+      "candidate_latency": {
+        "deltas_ms": [
+          5,
+          10,
+          20
+        ],
+        "modes": [
+          "direct",
+          "synced"
+        ]
+      },
+      "predictor": [
+        "P0",
+        "P1_action_probs_mean",
+        "P2_agreement_disagreement_mean",
+        "P2a_agreement_mean",
+        "P2b_disagreement_mean",
+        "P3_both_mean",
+        "P4_permuted_across_tasks"
+      ],
+      "node_swap": "full attribute swap between same-expert feasible node pair"
+    }
+  },
+  "figures": {
+    "count": 9,
+    "formats": [
+      "png_300dpi",
+      "pdf",
+      "source_csv"
+    ],
+    "colors": {
+      "DQN": "#1f77b4",
+      "DDPG": "#8c564b",
+      "TD3": "#9467bd",
+      "SAC": "#ff7f0e",
+      "PPO": "#2ca02c"
+    }
+  },
+  "deliverables": [
+    "K11E_CODE_AND_MODEL_AUDIT.md",
+    "K11E_BASELINE_REPRODUCTION_REPORT.md",
+    "K11E_SAME_EXPERT_LATENCY_REPORT.md",
+    "K11E_ACTION_CONCENTRATION_REPORT.md",
+    "K11E_DUAL_LATENCY_CONSISTENCY_REPORT.md",
+    "K11E_SEML_CLOSED_LOOP_REPORT.md",
+    "K11E_STATE_SENSITIVITY_REPORT.md",
+    "K11E_PREDICTOR_SENSITIVITY_REPORT.md",
+    "K11E_DRL_IMPLEMENTATION_AUDIT.md",
+    "K11E_FINAL_DIAGNOSTIC_REPORT.md",
+    "K11E_COMPLETION_MANIFEST.json",
+    "K11E_ALL_METRICS.csv",
+    "K11E_NODE_SELECTION.csv",
+    "K11E_SAME_EXPERT_REGRET.csv",
+    "K11E_ACTION_CONCENTRATION.csv",
+    "K11E_DUAL_LATENCY_ERRORS.csv",
+    "K11E_SEML_COMPARISON.csv",
+    "K11E_FEATURE_SENSITIVITY.csv",
+    "K11E_ALGORITHM_AUDIT.csv"
+  ],
+  "run_start": {
+    "task_start_bjt": "2026-12-20 12:58:21",
+    "ops_launch_bjt": "2026-12-20 13:02:09",
+    "two_gpu_mode": true,
+    "active_gpus": [
+      0,
+      2
+    ],
+    "inactive_gpu": 1,
+    "note": "K11-E two-GPU mode: GPU0 and GPU2 used, GPU1 left free for other users"
+  }
+}
