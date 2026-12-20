@@ -191,7 +191,7 @@ def main():
         taus, vals = lcsr_curve(rows_v, 0, 400, 1)
         for t, v in zip(taus, vals): curves.append({"dataset": "k12b_val_seen", "experiment": "K12-B", "split": "val_seen", "algorithm": a, "strategy": a, "tau_ms": t, "lcsr": v})
         # diagnostics rows for split dev/val
-        for split, dg, sel_flag in [("dev300", dg_dev[a], True), ("val_seen", dg_v, True)]:
+        for split, dg, sel_flag in [("dev300", diag_dev[a], True), ("val_seen", dg_v, True)]:
             ex_row = {"variant": "K12-B", "split": split, "algorithm": a, "strategy": a,
                       "n_tasks": dg.get("n_tasks"),
                       "expert_action_counts": json.dumps(dg.get("expert_selection_counts"), ensure_ascii=False),

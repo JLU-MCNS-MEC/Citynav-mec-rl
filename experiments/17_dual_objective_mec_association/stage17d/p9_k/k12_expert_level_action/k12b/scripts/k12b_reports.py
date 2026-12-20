@@ -89,19 +89,21 @@ def write_stage3_algo(algo):
 
 
 def write_stage4_algo(algo):
-    ev = load_eval(); sel = json.loads((DATA / f"selection_{algo}.json").read_text())
-    cands = [r for r in ev["c1_candidates"] if r["algorithm"] == algo]
+    sel = json.loads((DATA / f"selection_{algo}.json").read_text())
+    if not sel.get("ready"): raise RuntimeError(f"selection {algo} not ready")
+    cands = sel.get("all_candidates") or []
     kb.atomic_json(DATA / f"c1_candidates_{algo}.json", {"variant": "K12-B", "algorithm": algo, "criterion": sel["criterion"],
                                                         "tie_rule": sel["tie_rule"], "selected_episode": sel["selected_episode"],
-                                                        "selected_checkpoint": sel["selected_checkpoint"], "selected_checkpoint_sha256": sel["selected_checkpoint_sha256"],
+                                                        "selected_checkpoint": sel["selected_checkpoint"],
+                                                        "selected_checkpoint_sha256": sel["selected_checkpoint_sha256"],
                                                         "candidates": cands, "ready": True})
     L = [f"# K12-B {DISPLAY[algo]} Dev-300 候选评估与 C1 选择", "",
          f"- 选择准则：{sel['criterion']}；tie rule：{sel['tie_rule']}",
          f"- 选中 Episode：**{sel['selected_episode']}**；checkpoint：`{sel['selected_checkpoint']}`；SHA256=`{sel['selected_checkpoint_sha256']}`",
-         f"- Dev-300：每候选 300 任务确定性闭环（无探索，同一任务 manifest/顺序），全部 9 候选共 2700 任务审计通过。",
+         "- Dev-300：每候选 300 任务确定性闭环（无探索，同一任务 manifest/顺序），全部 9 候选共 2700 任务审计通过。",
          "", "| Episode | Dev-300 avg reward | SR | 成功单步时延(ms) | 成功累计时延(ms) | LCSR@120 | 同专家最低选择率 | regret mean(ms) | selected |", "|---|---|---|---|---|---|---|---|---|"]
-    for c in sorted(cands, key=lambda x: x["checkpoint_episode"]):
-        L.append(f"| {c['checkpoint_episode']} | {fmt(c['dev300_avg_reward'],6)} | {fmt(c['dev300_sr'],4,True)} | {fmt(c['dev300_success_avg_single_step_latency_ms'],2)} | {fmt(c['dev300_success_avg_cumulative_latency_ms'],1)} | {fmt(c['dev300_lcsr_120'],4,True)} | {fmt(c['same_expert_min_selection_rate'],4,True)} | {fmt(c['same_expert_regret_mean_ms'],6)} | {'YES' if c['selected_C1_for_algorithm'] else ''} |")
+    for c in sorted(cands, key=lambda x: int(x["episode"])):
+        L.append(f"| {c['episode']} | {fmt(c.get('dev300_avg_reward'),6)} | {fmt(c.get('dev300_sr'),4,True)} | {fmt(c.get('dev300_success_avg_single_step_latency_ms'),2)} | {fmt(c.get('dev300_success_avg_cumulative_latency_ms'),1)} | {fmt(c.get('dev300_lcsr_120'),4,True)} | {fmt(c.get('same_expert_min_selection_rate'),4,True)} | {fmt(c.get('same_expert_regret_mean_ms'),6)} | {'YES' if int(c['episode']) == int(sel['selected_episode']) else ''} |")
     L += ["", f"- 结果文件：`data/selection_{algo}.json`、`data/c1_candidates_{algo}.json`、dev300/{algo}/ep*/complete.json 与 journal.jsonl。",
           "- 仅按 C1 选择；未做 C2/C3/C4 或强制 ep5000 选择；Val-Seen 将只跑选中 checkpoint。", ""]
     (REPORTS / f"K12B_C1_{algo.upper()}.md").write_text("\n".join(L))
@@ -109,13 +111,16 @@ def write_stage4_algo(algo):
 
 
 def write_stage5_algo(algo):
-    ev = load_eval(); m = ev["metrics_k12b_val_seen"][algo]; sel = ev["c1_selection"][algo]
-    dg = ev["diagnostics_k12b_val_seen"][algo]
+    sel = json.loads((DATA / f"selection_{algo}.json").read_text())
+    comp_p = ROOT / "val_seen" / algo / "complete.json"
+    if not comp_p.exists(): raise RuntimeError(f"missing val_seen complete.json for {algo}")
+    comp = json.loads(comp_p.read_text())
+    m = comp["metrics"]; dg = comp.get("diagnostics", {})
     summary = {"variant": "K12-B", "algorithm": algo, "selected_episode": sel["selected_episode"],
                "selected_checkpoint": sel["selected_checkpoint"], "selected_checkpoint_sha256": sel["selected_checkpoint_sha256"],
-               "n_tasks": m["n"], "metrics": {k: m[k] for k in ("avg_reward", "sr", "success_avg_single_step_latency_ms", "success_avg_cumulative_latency_ms", "success_avg_cumulative_latency_s", "lcsr_100", "lcsr_120", "lcsr_150", "lcsr_200", "lcsr_primary", "n_success", "n_failure", "n_zero_service")},
-               "diagnostics": dg, "paired_vs_historical": {k: ev["paired_val_seen"].get(k) for k in ev["paired_val_seen"] if k.endswith("_" + algo)},
-               "generated_at": kb.now_bjt()}
+               "n_tasks": comp.get("n_rows", m.get("n")), "audit_pass": comp.get("audit_pass"),
+               "metrics": {k: m.get(k) for k in ("avg_reward", "sr", "success_avg_single_step_latency_ms", "success_avg_cumulative_latency_ms", "success_avg_cumulative_latency_s", "lcsr_100", "lcsr_120", "lcsr_150", "lcsr_200", "lcsr_primary", "n_success", "n_failure", "n_zero_service")},
+               "diagnostics": dg, "generated_at": kb.now_bjt()}
     kb.atomic_json(DATA / f"val_seen_summary_{algo}.json", summary)
     se = dg.get("same_expert", {}); sl = dg.get("state_latency", {}); sf = dg.get("success_failure", {})
     L = [f"# K12-B {DISPLAY[algo]} Val-Seen 完整连续闭环报告（2498 任务）", "",
@@ -123,11 +128,11 @@ def write_stage5_algo(algo):
          "- 连续闭环 2498 任务，同一 task manifest/顺序，确定性无探索，独立 history 初始化，无分片/跳过；严格连续任务日志（journal.jsonl）审计通过。",
          "", "## 核心指标", "",
          "| 指标 | 数值 |", "|---|---|",
-         f"| 全部任务平均 K10-A Reward | {fmt(m['avg_reward'],6)} |",
-         f"| 任务成功率 SR | {fmt(m['sr'],4,True)}（{m.get('n_success')}/{m.get('n')}） |",
-         f"| 成功任务平均单步时延 sum(S*L)/sum(S) | {fmt(m['success_avg_single_step_latency_ms'],2)} ms |",
-         f"| 成功任务平均累计时延 | {fmt(m['success_avg_cumulative_latency_ms'],2)} ms（{fmt(m['success_avg_cumulative_latency_s'],3)} s） |",
-         f"| LCSR@100/120/150/200 ms | {fmt(m['lcsr_100'],4,True)} / {fmt(m['lcsr_120'],4,True)} / {fmt(m['lcsr_150'],4,True)} / {fmt(m['lcsr_200'],4,True)} |",
+         f"| 全部任务平均 K10-A Reward | {fmt(m.get('avg_reward'),6)} |",
+         f"| 任务成功率 SR | {fmt(m.get('sr'),4,True)}（{m.get('n_success')}/{m.get('n')}） |",
+         f"| 成功任务平均单步时延 sum(S*L)/sum(S) | {fmt(m.get('success_avg_single_step_latency_ms'),2)} ms |",
+         f"| 成功任务平均累计时延 | {fmt(m.get('success_avg_cumulative_latency_ms'),2)} ms（{fmt(m.get('success_avg_cumulative_latency_s'),3)} s） |",
+         f"| LCSR@100/120/150/200 ms | {fmt(m.get('lcsr_100'),4,True)} / {fmt(m.get('lcsr_120'),4,True)} / {fmt(m.get('lcsr_150'),4,True)} / {fmt(m.get('lcsr_200'),4,True)} |",
          f"| 零服务任务数 | {m.get('n_zero_service')} |",
          "", "## 专家动作与 MEC 选择诊断（Val-Seen）", "",
          f"- 专家动作计数：{json.dumps(dg.get('expert_selection_counts'), ensure_ascii=False)}",
@@ -144,11 +149,7 @@ def write_stage5_algo(algo):
          f"- 成功任务：平均步数 {fmt(sf.get('success_avg_navigation_steps'),2)}；平均单步时延 {fmt(sf.get('success_avg_single_step_latency_ms'),2)} ms；平均累计时延 {fmt(sf.get('success_avg_cumulative_latency_ms'),1)} ms；平均奖励 {fmt(sf.get('success_avg_reward'),4)}",
          f"- 失败任务：平均步数 {fmt(sf.get('failure_avg_navigation_steps'),2)}；平均单步时延 {fmt(sf.get('failure_avg_single_step_latency_ms'),2)} ms；平均累计时延 {fmt(sf.get('failure_avg_cumulative_latency_ms'),1)} ms；平均奖励 {fmt(sf.get('failure_avg_reward'),4)}",
          f"- 终止原因计数：{json.dumps(sf.get('termination_reason_counts'), ensure_ascii=False)}；零服务任务={sf.get('zero_service_task_count')}；含无可行步任务={sf.get('tasks_with_any_no_feasible_step')}",
-         "", "## 与历史 Val-Seen 的任务级配对 Bootstrap（2000 次重采样，按 order_idx 对齐同一组 2498 任务）", ""]
-    for k, v in summary["paired_vs_historical"].items():
-        if not v: continue
-        L.append(f"- **{v['name']}**：ΔReward={fmt(v['avg_reward_diff_comparison_minus_baseline'],6)} (95% CI {v.get('avg_reward_diff_ci95_task')})；ΔSR={fmt(v['sr_diff_comparison_minus_baseline'],4,True)} (CI {v.get('sr_diff_ci95_task')})；共同成功 n={v.get('common_success_n')}，Δ单步时延={fmt(v.get('common_success_latency_diff_comparison_minus_baseline_ms'),2)} ms (CI {v.get('common_success_latency_diff_ci95_task')})")
-    L += ["", f"- 完整任务日志：`val_seen/{algo}/journal.jsonl`（2498 行）；摘要：`data/val_seen_summary_{algo}.json`。", ""]
+         f"- 完整任务日志：`val_seen/{algo}/journal.jsonl`（2498 行）；摘要：`data/val_seen_summary_{algo}.json`；与历史/启发式的同任务配对 Bootstrap 见 `K12B_FINAL_COMPARATIVE_REPORT.md` 与 `K12B_ALL_METRICS.csv`。", ""]
     (REPORTS / f"K12B_VAL_SEEN_{algo.upper()}.md").write_text("\n".join(L))
     return str(REPORTS / f"K12B_VAL_SEEN_{algo.upper()}.md")
 

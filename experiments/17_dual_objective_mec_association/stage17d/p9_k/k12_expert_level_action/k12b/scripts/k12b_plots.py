@@ -149,7 +149,8 @@ def fig2_val_four(ev):
             ax.set_ylim(0, hi * 1.18)
         else:
             ax.set_ylim(0, max(1.0, hi * 1.18) if key == "avg_reward" else min(100.0, hi * 1.18))
-        for i, (b, v) in enumerate(zip(bars, vals)):
+        for i, a in enumerate(ALGOS):
+            b = bars[i]; v = vals[i]
             ax.annotate(fmt.format(v), (b.get_x() + b.get_width() / 2, b.get_height()), xytext=(0, 2), textcoords="offset points",
                         ha="center", va="bottom", fontsize=6.3)
             src.append({"algorithm": a, "algorithm_display": DISPLAY[a], "metric": key, "value": v,
