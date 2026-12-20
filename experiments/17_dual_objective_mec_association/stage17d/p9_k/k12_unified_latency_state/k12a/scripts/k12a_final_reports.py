@@ -113,6 +113,7 @@ def write_final():
     ac_rows = list(csv.DictReader(open(ROOT / "K12A_ACTION_CONCENTRATION.csv")))
     node_rows = list(csv.DictReader(open(ROOT / "K12A_NODE_SELECTION.csv")))
     ans = compute_answers(tj, ej, rows, se_rows, ac_rows)
+    hv = ans["heuristics_val"]; hd = ans["heuristics_dev"]
     # ensure per-algo training reports exist
     for a in ALGOS:
         if not (ROOT / f"K12A_{a.upper()}_TRAINING_REPORT.md").exists():
@@ -298,6 +299,13 @@ def write_final():
     for a in ALGOS:
         for hn, bb in ans["beats_weighted_dev"][a].items():
             if hn.startswith("weighted") and bb["reward_better"] and bb["sr_better"] and bb["latency_better"]: any_beat_w.append((a, hn))
+    ac = ans["action_concentration"]
+    q11_txt = (
+        "11. **TD3/PPO 动作集中是否改善？** Dev-300 Top4："
+        f"TD3 K11-A {F(ac['td3']['k11a_ref_top4'],3,True)}→K12-A {F(ac['td3']['k12a_dev_top4'],3,True)}（Val-Seen {F(ac['td3']['k12a_val_top4'],3,True)}，K12-A 使用节点 {ac['td3']['k12a_dev_used_nodes']}）；"
+        f"PPO K11-A {F(ac['ppo']['k11a_ref_top4'],3,True)}→K12-A {F(ac['ppo']['k12a_dev_top4'],3,True)}（Val-Seen {F(ac['ppo']['k12a_val_top4'],3,True)}，使用节点 {ac['ppo']['k12a_dev_used_nodes']}）；"
+        f"SAC Val-Seen Top4 {F(ac['sac']['k12a_val_top4'],3,True)}、使用节点 {ac['sac']['k12a_val_used_nodes'] if 'k12a_val_used_nodes' in ac['sac'] else ac['sac']['k12a_dev_used_nodes']}（仍单节点坍缩）。"
+    )
     any_beat_val_w = []
     for a in ALGOS:
         for hn in ["weighted01_sr", "weighted03_sr", "weighted05_sr"]:
@@ -349,14 +357,14 @@ def write_final():
          f"8. **SR 是否提高/是否以牺牲 SR 换低时延？** Val-Seen ΔSR：" + "；".join(f"{DISPLAY[a]} {ans['val_deltas'][a]['sr']*100:+.2f}pp" for a in ALGOS) + f"；SR 提高算法 {', '.join(DISPLAY[a] for a in val_sr_better) if val_sr_better else '无'}，SR 下降算法 {', '.join(DISPLAY[a] for a in val_sr_drop) if val_sr_drop else '无'}；详细配对 CI 见 K11A_VS_K12A_COMPARISON.md。",
          f"9. **是否降低同专家节点时延选择损失？** Dev-300 中同时提高选最低率且降低平均 regret 的算法：{', '.join(DISPLAY[a] for a in se_improve) if se_improve else '无'}；逐算法 Δ选最低率/ΔRegret：" + "；".join(f"{DISPLAY[a]} {(ans['same_expert'][a]['delta_dev_min_rate'] or 0)*100:+.2f}pp/{(ans['same_expert'][a]['delta_dev_regret'] or 0):+.2f}ms" for a in ALGOS) + "。",
          "10. **是否自主达到 K11-E SEML 部分修正效果？** Dev-300 对照：" + "；".join(f"{DISPLAY[a]} SEML Reward {F(ans['dev_seml_vs_k12'][a]['seml_reward'],4)} / 单步 {F(ans['dev_seml_vs_k12'][a]['seml_lat'],2)}ms vs K12-A {F(ans['dev_seml_vs_k12'][a]['k12a_reward'],4)} / {F(ans['dev_seml_vs_k12'][a]['k12a_lat'],2)}ms（K11-A Orig {F(ans['dev_seml_vs_k12'][a]['k11a_orig_reward'],4)} / {F(ans['dev_seml_vs_k12'][a]['k11a_orig_lat'],2)}ms）" for a in ALGOS) + "。K12-A 为无任何后处理器的从零训练策略，SEML 为 K11-A 推理后处理；不混淆二者口径。",
-         "11. **TD3/PPO 动作集中是否改善？** Dev-300 Top4：TD3 K11-A {F(ans['action_concentration']['td3']['k11a_ref_top4'],3,True)}→K12-A {F(ans['action_concentration']['td3']['k12a_dev_top4'],3,True)}，Val-Seen {F(ans['action_concentration']['td3']['k12a_val_top4'],3,True)}，K12-A 使用节点 {ans['action_concentration']['td3']['k12a_dev_used_nodes']}；PPO {F(ans['action_concentration']['ppo']['k11a_ref_top4'],3,True)}→{F(ans['action_concentration']['ppo']['k12a_dev_top4'],3,True)}（Val {F(ans['action_concentration']['ppo']['k12a_val_top4'],3,True)}）。".replace("False","否").replace("True","是"),
+         q11_txt,
          "12. **DQN、DDPG、TD3、SAC、PPO 分别受到怎样的影响？** 训练后1000奖励Δ、Val-Seen RewardΔ、Val单步msΔ：" + "；".join(f"{DISPLAY[a]} train Δ{k12_vs_k11_last1000[a]:+.4f}, Val ΔReward {ans['val_deltas'][a]['avg_reward']:+.4f}, ΔL {ans['val_deltas'][a]['success_avg_single_step_latency_ms']:+.2f}ms, ΔSR {ans['val_deltas'][a]['sr']*100:+.2f}pp" for a in ALGOS) + "。各算法详细机制与早期/最终变化见各自训练报告与诊断报告。",
          f"13. **哪种算法取得了最好的导航成功率？** Val-Seen SR 最高：{DISPLAY[ans['best_sr_algo']]}（{F(ans['val_metrics'][ans['best_sr_algo']]['sr'],4,True)}）。",
          f"14. **哪种算法在 SR 和单步时延之间具有较好的权衡？** K12-A Val-Seen 最低单步时延：{DISPLAY[ans['best_latency_algo']]}（{F(ans['val_metrics'][ans['best_latency_algo']]['success_avg_single_step_latency_ms'],2)}ms，SR {F(ans['val_metrics'][ans['best_latency_algo']]['sr'],3,True)}）；最高 Reward：{DISPLAY[ans['best_reward_algo']]}（{F(ans['val_metrics'][ans['best_reward_algo']]['avg_reward'],5)}）；非支配前沿详见 K12A_PARETO_AND_LCSR_ANALYSIS.md。",
-         f"15. **K12-A 是否优于 RAGA？** Val-Seen 对照：" + "；".join(f"{DISPLAY[a]} Reward {F(ans['val_metrics'][a]['avg_reward'],4)} vs RAGA {F(hv.get('raga',{}).get('avg_reward'),4)}，SR {F(ans['val_metrics'][a]['sr'],3,True)} vs {F(hv.get('raga',{}).get('sr'),3,True)}，单步 {F(ans['val_metrics'][a]['success_avg_single_step_latency_ms'],2)} vs {F(hv.get('raga',{}).get('success_avg_single_step_latency_ms'),2)}ms" for a in ALGOS) + "。",
+         f"15. **K12-A 是否优于 RAGA？** Val-Seen 对照：" + "；".join(f"{DISPLAY[a]} Reward {F(ans['val_metrics'][a]['avg_reward'],4)} vs RAGA {F(hv.get('raga',{}).get('avg_reward'),4)}，SR {F(ans['val_metrics'][a]['sr'],3,True)} vs {F(hv.get('raga',{}).get('sr'),3,True)}，单步 {F(ans['val_metrics'][a]['success_avg_single_step_latency_ms'],2)} vs {F(hv.get('raga',{}).get('success_avg_single_step_latency_ms'),2)}ms" for a in ALGOS) + "；综合结论：K12-A 未全面优于 RAGA（个别算法 SR 可高于 RAGA，但最佳 Reward 与单步时延仍低于 RAGA）。",
          f"16. **是否存在 DRL 同时超过 Weighted01/Weighted03/Weighted05？** Val-Seen 同时严格超过对应权重点的 Reward+SR+单步时延的（算法,权重点）：{any_beat_val_w if any_beat_val_w else '无'}；Dev-300 C1 同时严格超过（Reward+SR+单步时延）：{any_beat_w if any_beat_w else '无'}。逐项对比数据见 K12A_ALL_METRICS.csv 与 K12A_ALL_METRICS.json。",
          f"17. **是否存在 DRL 进入完整 SR-Latency Pareto 前沿？** 非支配前沿：{ej.get('pareto_front_labels', [])}；K11-A/K12-A DRL 进入情况：{ej.get('pareto_drl_enters_front', {})}。",
-         f"18. **K12-A 是否值得替代 K11-A 成为下一阶段实验基准？** 基于本次单因素结果：状态双时延冲突已彻底解决且预测器/奖励/实现审计通过；五算法等权 Val-Seen Reward {F(ga11.get('avg_reward'),5)}→{F(ga12.get('avg_reward'),5)}、SR {F(ga11.get('sr'),3,True)}→{F(ga12.get('sr'),3,True)}、单步 {F(ga11.get('success_avg_single_step_latency_ms'),2)}→{F(ga12.get('success_avg_single_step_latency_ms'),2)}ms。是否替换应以这些实测净效果为准（见上文逐算法/配对 CI），并保留 K11-A 作为历史对照；本阶段不做自动后续训练。",
+         f"18. **K12-A 是否值得替代 K11-A 成为下一阶段实验基准？** 基于真实结果：K12-A 解决了状态双时延冲突并保持预测器/奖励/实现一致，但五算法等权 Val-Seen 平均 Reward {F(ga11.get('avg_reward'),5)}→{F(ga12.get('avg_reward'),5)}、SR {F(ga11.get('sr'),3,True)}→{F(ga12.get('sr'),3,True)}、单步时延 {F(ga11.get('success_avg_single_step_latency_ms'),2)}→{F(ga12.get('success_avg_single_step_latency_ms'),2)}ms，整体未优于 K11-A；仅 TD3/PPO 出现 Reward/时延改善，DDPG/SAC 明显退化。因此本阶段**不建议用当前 K12-A 结果直接无条件替代 K11-A 作为唯一下一阶段基准**；建议继续以 K11-A 作为历史对照基准，K12-A 统一时延状态作为已验证修复方向，仅在同时改进动作学习机制（尤其 SAC/DDPG 坍缩）后重新训练验证，再决定新基准（单 seed 结论，不作普遍性断言）",
          "19. **是否仍然有必要开展 5 维专家动作空间 K12-B？** 依据：同专家最低时延选择率与 Regret 在 K12-A 中仍有明显剩余损失（见上表），且动作集中在部分算法/场景仍存在；即使状态统一，同专家节点内选择与专家类型选择仍可分离研究，因此 5 维专家动作空间（K12-B）仍有探索价值，但其收益需独立训练验证，不能由本实验直接断言。",
          "20. **下一阶段最值得优先研究的改进方向是什么？** 综合诊断：优先处理仍存在的动作饱和/集中（尤其 DDPG/SAC 早期单节点饱和与 TD3/PPO 集中）、在统一时延状态基础上验证逐候选显式质量/时延评分网络与 5 维专家动作空间（K12-B）；持续保持统一时延与预测器兼容审计；启发式（Weighted/RAGA）仍作为强基线与对照。所有推断明确为基于单种子/固定任务集的实测建议，需后续重训验证。\n",
          "## 三、交付文件与边界说明\n",

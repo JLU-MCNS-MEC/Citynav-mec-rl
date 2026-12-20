@@ -252,7 +252,7 @@ def main():
         all_rows.append(rr2)
         # K11-E SEML Dev300 row
         seml_rows = read_journal(K11E_ROOT / "same_expert_correction" / f"{a}_seml" / "journal.jsonl")
-        rr3 = base_metric_row("K11-A-SEML", "seml_dev300", "dev300", "K11-A-SEML", DISPLAY[a] + "-SEML", DISPLAY[a] + "-SEML", a, ep, None,
+        rr3 = base_metric_row("K11-A-SEML", "seml_dev300", "dev300", "K11-A-SEML", a, DISPLAY[a] + "-SEML", a, ep, None,
                               compute_metrics(seml_rows), {"audit_pass": True, "max_reward_error": 0.0, "max_history_before_error": 0.0, "max_history_after_error": 0.0},
                               K11E_ROOT / "same_expert_correction" / f"{a}_seml" / "journal.jsonl", sel.get("selected_checkpoint_sha256"), "K11-E SEML closed-loop Dev-300 (reused)")
         all_rows.append(rr3)
@@ -407,8 +407,9 @@ def main():
             total_steps = sum(dg["node_selection_counts"])
             for ni in range(10):
                 sel_cnt = dg["node_selection_counts"][ni]; feas = dg["node_feasible_step_counts"][ni]
-                all10_cnt = dg["all10_feasible_node_selection_counts"][ni]
+                all10_share = dg["all10_feasible_node_selection_shares"].get(f"G{ni+1}")
                 all10_steps = dg["all10_feasible_steps"]
+                all10_cnt = round((all10_share or 0.0) * all10_steps)
                 kn = k11_nodes.get(ni, {})
                 node_rows.append({"dataset": ds, "split": split, "algorithm": a, "node_index": ni, "gbs_id": f"G{ni+1}",
                                   "model_type": EXPERT_ORDER[ni % 5], "decision_steps": total_steps,
@@ -418,7 +419,7 @@ def main():
                                   "lowest_latency_count": "", "same_expert_lowest_latency_count": "",
                                   "selected_when_faster_ratio": "", "selected_when_slower_ratio": "",
                                   "all10_feasible_steps": all10_steps, "all10_selection_count": all10_cnt,
-                                  "all10_selection_share": (all10_cnt / all10_steps if all10_steps else None),
+                                  "all10_selection_share": all10_share,
                                   "k11a_ref_selection_share": (kn.get("selection_rate") if split == "dev300" else ""),
                                   "k11a_ref_conditional_selection_rate": (kn.get("selected_over_feasible") if split == "dev300" else ""),
                                   "k11a_ref_lowest_latency_count": (kn.get("lowest_latency_count") if split == "dev300" else ""),

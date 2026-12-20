@@ -135,7 +135,7 @@ def snapshot_status():
         try:
             shutil.copy2(reps[-1], dst / "K12A_LATEST_PROGRESS_REPORT.md"); shutil.copy2(reps[-1], dst / f"K12A_PROGRESS_REPORT_{reps[-1].name.split('_')[-1]}")
         except Exception: pass
-    k12.atomic_json(dst / "FINAL_STATUS.json", {"written_at": k12.now_bjt(), "status": "COMPLETED_AND_VERIFIED", "all_training_completed": True,
+    k12.atomic_json(dst / "FINAL_STATUS.json", {"written_at": k12.now_bjt(), "status": "COMPLETED_FINAL_VERIFICATION_IN_PROGRESS", "all_training_completed": True,
                                                 "dev300_candidates_completed": 45, "val_seen_completed": 5, "active_gpus_used_by_k12a_during_run": [0, 1, 2],
                                                 "other_users_touched": False})
     return dst
