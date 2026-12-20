@@ -1,0 +1,88 @@
+{
+  "experiment": "K11-A Extension — Five-DRL Completion and Reward-Aligned Greedy Association Evaluation",
+  "name": "Stage17D-P9-K11-A Extension",
+  "repo_branch": "exp/citynav-mec-fixed50m-topdown",
+  "repo_remote": "JLU-MCNS-MEC/Citynav-mec-rl",
+  "extension_root_relative": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_extension",
+  "k11_root_relative": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior",
+  "frozen_references": {
+    "k11a_config": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/configs/k11_config.json",
+    "k10_common": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/scripts/k10_common.py",
+    "k11_pretrain_audit": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/K11_PRETRAIN_STATE_AND_REWARD_AUDIT.md",
+    "k11_final_report": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/K11_FINAL_COMPARATIVE_REPORT.md",
+    "note": "All historical K10-A/K11-A/K11-D artifacts are read-only; never overwrite historical results or checkpoints."
+  },
+  "state": {
+    "variant": "K11-A",
+    "dim": 159,
+    "base154": "Stage-17 127 + cumulative latency/10000 + reward.sr_base H_raw + predictor J1A_M 25 (probs5x4, agree4, disagree1)",
+    "quality_indices": [154, 159],
+    "quality_source": "frozen K7-D-SR expert closed-loop navigation SR prior Q_SR",
+    "expert_order": ["small", "medium", "ts", "tm", "large"],
+    "expected_success_counts": [139, 95, 181, 150, 166],
+    "expected_q_sr": [0.4633333333333333, 0.31666666666666665, 0.6033333333333334, 0.5, 0.5533333333333333],
+    "macro_f1_removed": true,
+    "predictors": {"J1A_M": "frozen sha256 a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+                   "J1BC_M": "frozen sha256 2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"},
+    "expert_pool": "stage14r frozen (same 5 checkpoints as historical K11-A)",
+    "frozen_prior": true,
+    "no_val_seen_or_val_unseen_used": true
+  },
+  "reward": {
+    "family": "K10-A", "implementation": "k10_common.K10Reward / ref_k10a (unchanged)",
+    "formula": "G_i=0.1*S_i+0.9*(1-L_i/400), L_i=D_i/T_i for T_i>0; T_i=0 failure G_i=0; c_t=C_t/(N_t*400); r_lat=-0.9*(c_t-c_prev); terminal(T>0) +0.9+0.1*S_i; gamma=1",
+    "alpha": 0.1, "beta": 0.9, "lambda_hist": 0.0, "d_ref_ms": 400.0, "gamma": 1.0,
+    "zero_service_rule": "T_i=0 failure -> G_i=0, L_i=null, no fabricated service; included in mean reward and SR denominator; excluded from successful latency",
+    "history_sr_window": 100, "history_sr_prior_mean": 0.5, "history_sr_prior_weight": 20.0,
+    "no_other_reward_terms": true
+  },
+  "training": {
+    "algorithms_new": ["sac", "td3"], "variant": "K11-A", "episodes": 5000, "seed": 42, "random_init_from_episode_0": true,
+    "reuse_k10a_hyperparameters": true,
+    "sac": {"network_hidden": 256, "batch": 128, "warmup": 2000, "replay_cap": 50000, "lr_actor": 0.0003, "lr_schedule": "3e-4 -> 1e-4 linear over 4000 episodes", "tau": 0.005, "target_sync_steps": 200, "update_every": 4, "sac_eta": 0.5, "sac_alpha_init": 0.0003, "sac_alpha_min": 1e-05, "sac_alpha_max": 0.001, "sac_auto_alpha": true},
+    "td3": {"network_hidden": 256, "batch": 128, "warmup": 2000, "replay_cap": 50000, "lr_actor": 0.0003, "lr_schedule": "3e-4 -> 1e-4 linear over 4000 episodes", "tau": 0.005, "target_sync_steps": 200, "update_every": 4, "policy_delay": 2},
+    "tasks_file": "experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+    "orders_file": "experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+    "gpu_mapping": {"sac": 0, "td3": 1},
+    "server_run_root": "/data/citynav_mec/runs/p9_k/k11a_ext"
+  },
+  "checkpoint_selection": {
+    "criterion": "C1 only: max full-precision Dev-300 mean K10-A reward",
+    "tie_rule": "higher SR, lower successful avg single-step latency ms, lower episode",
+    "candidates": [1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000],
+    "per_algorithm": true,
+    "no_c2_c3_c4": true,
+    "no_extra_ep5000_val_seen": true,
+    "use_val_seen_for_selection": false
+  },
+  "raga": {
+    "name": "Reward-Aligned Greedy Association",
+    "formula": "U_m,t = 0.1*Q_m + 0.9*(1 - D_m,t/400)",
+    "alpha": 0.1, "beta": 0.9, "d_ref_ms": 400.0,
+    "q_source": "raw frozen expert closed-loop SR probability Q_SR (no min-max normalization)",
+    "d_source": "raw d_coll_ms ms divided by fixed 400ms (no dynamic min-max)",
+    "tie_rule": "deterministic first feasible candidate (argmax first occurrence)",
+    "no_history_sr": true, "no_future_success": true, "per_step_reselection": true,
+    "final_reward": "K10-A reward G_i=0.1*S_i+0.9*(1-L_i/400), U_m,t not used as final reward",
+    "counterfactual_weighted01": "computed on same candidate_table state without changing RAGA action or extra expert inference",
+    "unit_tests": "10/10 PASS incl analytic Delta_D=8.888888...ms threshold and RAGA-vs-Weighted01 difference case"
+  },
+  "evaluation": {
+    "dev300_n": 300, "val_seen_n": 2498, "continuous_non_sharded": true,
+    "new_closed_loop_tasks": {"sac_dev300": 2700, "td3_dev300": 2700, "raga_dev300": 300, "sac_val_seen": 2498, "td3_val_seen": 2498, "raga_val_seen": 2498, "total_new": 13194},
+    "metrics": ["avg_reward all N", "SR", "n_success", "n_failure", "success_avg_single_step_latency_ms task-equal", "success_avg_cumulative_latency_ms", "success_avg_cumulative_latency_s", "lcsr_100", "lcsr_120", "lcsr_150", "lcsr_200", "full LCSR tau=0..400 step1"],
+    "cannot_use_LCSR_for_selection_or_reward": true
+  },
+  "comparisons": {
+    "k10a_five_drl": "reused historical K10-A formal C1 Val-Seen and Dev-300",
+    "k11a_five_drl": ["dqn", "ddpg", "ppo", "sac", "td3"],
+    "heuristics": ["Min-Latency", "Max-Quality-SR", "Weighted01-SR", "Weighted03-SR", "Weighted05-SR", "RAGA"],
+    "k11d_11_weights_reused_for_pareto": true,
+    "pairing_and_bootstrap": "task-ID paired; task-level and map-cluster bootstrap 2000 reps",
+    "expert_selection": "from journals expert_selection_counts; Val-Seen selected strategies; RAGA counterfactual same-state Weighted01"
+  },
+  "plots": ["fig1 K10-A vs K11-A five-algo training M100 2x3", "fig2 K11-A five-algo 1x3 + fig2b zoomed reward", "fig3 per-algorithm 5x3", "fig4 K11-A five DRL vs heuristics 2x2", "fig5 K10-A vs K11-A same-algo 2x2", "fig6 SR-Latency Pareto", "fig7 LCSR curves", "fig8 expert selection stacked bars"],
+  "deliverables": ["K11A_EXTENSION_PRETRAIN_AUDIT.md", "RAGA_IMPLEMENTATION_AUDIT.md", "RAGA_DEV300_VAL_SEEN_REPORT.md", "K11A_SAC_TRAINING_REPORT.md", "K11A_TD3_TRAINING_REPORT.md", "K11A_FIVE_DRL_C1_SELECTION.md", "K11A_FIVE_DRL_VAL_SEEN_REPORT.md", "K10A_VS_K11A_FIVE_DRL_COMPARISON.md", "K11A_DRL_VS_GREEDY_ANALYSIS.md", "K11A_PARETO_AND_LCSR_ANALYSIS.md", "K11A_EXPERT_SELECTION_ANALYSIS.md", "K11A_EXTENSION_FINAL_REPORT.md", "K11A_EXTENSION_COMPLETION_MANIFEST.json", "K11A_EXTENSION_ALL_METRICS.csv", "K11A_EXTENSION_ALL_METRICS.json", "K11A_C1_CHECKPOINT_SELECTION.csv", "K11A_PAIRED_SUCCESS_ANALYSIS.csv", "K11A_EXPERT_SELECTION_RATIOS.csv", "plots/*+scripts"],
+  "git_stages": ["stage1 audits/config/RAGA/scripts", "stage2 RAGA results", "stage3 SAC/TD3 training complete", "stage4 Dev-300 C1 selection", "stage5 SAC/TD3 Val-Seen", "stage6 five-DRL comparison/Pareto/LCSR/plots", "stage7 final report/manifest/verification"],
+  "prohibited": ["K11-B continuation", "C2/C3/C4", "extra ep5000 checkpoint control", "reward modification", "new state space", "expert/predictor retraining", "Val-Unseen/Test-Unseen", "force push", "other-user impact", "committing checkpoints/replay to git"]
+}
