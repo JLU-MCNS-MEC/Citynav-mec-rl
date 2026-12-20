@@ -95,7 +95,11 @@ def commit_stage(tag, msg, paths, stages):
             rel.startswith(EXT_REL + "/STATUS.md") or rel.startswith(EXT_REL + "/progress.json") or
             rel.startswith(EXT_REL + "/heartbeat.json") or rel.startswith(EXT_REL + "/latest_eta.json")):
             bad.append((rel, sz))
-        else: good.append(rel)
+        else:
+            ig = run(["git", "check-ignore", "-q", rel], cwd=REPO, timeout=20)
+            if ig.returncode == 0:
+                continue
+            good.append(rel)
     if bad: log(f"{tag} skipped forbidden {bad[:5]}")
     if not good:
         log(f"{tag} no paths"); head = run(["git", "rev-parse", "HEAD"], cwd=REPO).stdout.strip()
@@ -220,7 +224,7 @@ def stage_lists():
     s4 = [f"same_expert_correction/{a}_seml/{f}" for a in ALGOS for f in ["journal.jsonl", "complete.json", "DONE"]]
     s4 += ["K11E_SEML_CLOSED_LOOP_REPORT.md", "K11E_SEML_COMPARISON.csv"] + [f"data/partial_seml_{a}.json" for a in ALGOS]
     s5 = ["K11E_STATE_SENSITIVITY_REPORT.md", "K11E_PREDICTOR_SENSITIVITY_REPORT.md", "K11E_FEATURE_SENSITIVITY.csv"] + [f"data/sensitivity_{a}.json" for a in ALGOS]
-    s6 = ["plots", "K11E_ALL_METRICS.csv", "K11E_ALL_METRICS.json", "K11E_FINAL_DIAGNOSTIC_REPORT.md", "K11E_COMPLETION_MANIFEST.json",
+    s6 = [".gitignore", "plots", "K11E_ALL_METRICS.csv", "K11E_ALL_METRICS.json", "K11E_FINAL_DIAGNOSTIC_REPORT.md", "K11E_COMPLETION_MANIFEST.json",
           "data/k11e_final_summary.json", "final_status", "scripts/k11e_reports.py", "scripts/k11e_finalize.py"]
     s6 += [p.name for p in EXT.glob("K11E_*.md")] + [p.name for p in EXT.glob("K11E_*.csv")]
     return [
