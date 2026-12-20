@@ -1,0 +1,160 @@
+{
+  "algorithm": "td3",
+  "checkpoint_episode": 4000,
+  "checkpoint_sha256": "65026c43eeb344fdd4991b29888dca028db4565118b558cbf6e2b5b8158f761e",
+  "baseline_audit_pass": true,
+  "seml_audit_pass": true,
+  "baseline_metrics": {
+    "n": 300,
+    "n_success": 122,
+    "n_failure": 178,
+    "n_zero_service": 0,
+    "sr": 0.4066666666666667,
+    "avg_reward": 0.6878443031850983,
+    "success_avg_single_step_latency_ms": 109.68217777100382,
+    "success_avg_cumulative_latency_ms": 3534.6120917166627,
+    "success_avg_cumulative_latency_s": 3.534612091716663,
+    "sum_D_ms_success_only": 431222.67518943286,
+    "sum_T_success_only": 3955.0,
+    "lcsr_100": 0.18333333333333332,
+    "lcsr_120": 0.2866666666666667,
+    "lcsr_150": 0.36333333333333334,
+    "lcsr_200": 0.4033333333333333,
+    "lcsr_primary_tau_ms": 120,
+    "lcsr_primary": 0.2866666666666667
+  },
+  "seml_metrics": {
+    "n": 300,
+    "n_success": 122,
+    "n_failure": 178,
+    "n_zero_service": 0,
+    "sr": 0.4066666666666667,
+    "avg_reward": 0.6927220949311551,
+    "success_avg_single_step_latency_ms": 107.71575893919929,
+    "success_avg_cumulative_latency_ms": 3482.552717736697,
+    "success_avg_cumulative_latency_s": 3.4825527177366973,
+    "sum_D_ms_success_only": 424871.43156387703,
+    "sum_T_success_only": 3955.0,
+    "lcsr_100": 0.20333333333333334,
+    "lcsr_120": 0.2966666666666667,
+    "lcsr_150": 0.36666666666666664,
+    "lcsr_200": 0.4066666666666667,
+    "lcsr_primary_tau_ms": 120,
+    "lcsr_primary": 0.2966666666666667
+  },
+  "delta_seml_minus_baseline": {
+    "avg_reward": 0.004877791746056848,
+    "sr": 0.0,
+    "success_avg_single_step_latency_ms": -1.966418831804532,
+    "success_avg_cumulative_latency_ms": -52.059373979965585,
+    "success_avg_cumulative_latency_s": -0.05205937397996552,
+    "lcsr_100": 0.020000000000000018,
+    "lcsr_120": 0.010000000000000009,
+    "lcsr_150": 0.0033333333333332993,
+    "lcsr_200": 0.003333333333333355,
+    "sr_pp": 0.0,
+    "lcsr_120_pp": 1.0000000000000009
+  },
+  "correction_total": 996,
+  "correction_tasks": 116,
+  "correction_avg_per_task": 3.32,
+  "pairing": {
+    "algorithm": "td3",
+    "n_tasks": 300,
+    "both_success": 122,
+    "only_baseline_success": 0,
+    "only_seml_success": 0,
+    "both_fail": 178,
+    "sr_baseline": 0.4066666666666667,
+    "sr_seml": 0.4066666666666667,
+    "sr_diff_seml_minus_baseline": 0.0,
+    "sr_diff_ci95_task": [
+      0.0,
+      0.0
+    ],
+    "sr_diff_ci95_map": [
+      0.0,
+      0.0
+    ],
+    "avg_reward_baseline": 0.6878443031850983,
+    "avg_reward_seml": 0.6927220949311551,
+    "avg_reward_diff_seml_minus_baseline": 0.004877791746056876,
+    "avg_reward_diff_ci95_task": [
+      0.0033627811037676117,
+      0.006564423627062964
+    ],
+    "avg_reward_diff_ci95_map": [
+      0.0026093388850776823,
+      0.00755517371404979
+    ],
+    "common_success_n": 122,
+    "common_success_latency_baseline_ms": 109.68217777100384,
+    "common_success_latency_seml_ms": 107.7157589391993,
+    "common_success_latency_diff_seml_minus_baseline_ms": -1.9664188318045328,
+    "common_success_latency_diff_ci95_task": [
+      -3.270678767293942,
+      -0.95360518959498
+    ],
+    "common_success_latency_diff_ci95_map": [
+      -3.4122452357650355,
+      -0.64832954126979
+    ],
+    "common_success_cumulative_diff_seml_minus_baseline_ms": -52.059373979965756,
+    "common_success_cumulative_diff_ci95_task": [
+      -80.898472048074,
+      -27.13405210712857
+    ],
+    "common_success_cumulative_diff_ci95_map": [
+      -84.30784362730209,
+      -21.627013328034653
+    ],
+    "seml_lower_latency_ratio_on_common_success": 0.26229508196721313,
+    "n_map_clusters": 22
+  },
+  "first_divergence": {
+    "tasks_compared": 300,
+    "tasks_with_correction": 116,
+    "tasks_with_mec_node_divergence": 116,
+    "first_mec_divergence_equals_first_seml_correction_tasks": 116,
+    "tasks_with_expert_type_divergence": 21,
+    "tasks_with_nav_action_divergence": 1,
+    "tasks_with_uav_state_divergence": 1,
+    "first_divergence_step_index_stats": {
+      "mec_node": {
+        "n": 116,
+        "mean": 23.96551724137931,
+        "median": 15.5,
+        "min": 0.0,
+        "max": 118.0,
+        "p90": 64.0
+      },
+      "expert_type": {
+        "n": 21,
+        "mean": 20.285714285714285,
+        "median": 11.0,
+        "min": 1.0,
+        "max": 91.0,
+        "p90": 39.0
+      },
+      "nav_action": {
+        "n": 1,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "p90": 1.0
+      },
+      "uav_state": {
+        "n": 1,
+        "mean": 2.0,
+        "median": 2.0,
+        "min": 2.0,
+        "max": 2.0,
+        "p90": 2.0
+      }
+    },
+    "tasks_with_nav_or_uav_divergence_after_first_mec": 1
+  },
+  "step_log_sha256_baseline": "f1d2857211a2bd1aab7fd5d291187ac85bb7010b3123f7b9ecf33909c0b21761",
+  "step_log_sha256_seml": "53013de2687b105325a8ea6984a66a19e6cb81483ee88a54d1200a73cc652559"
+}

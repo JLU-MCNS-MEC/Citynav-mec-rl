@@ -1,0 +1,160 @@
+{
+  "algorithm": "ddpg",
+  "checkpoint_episode": 5000,
+  "checkpoint_sha256": "9db4920142ba140eb2263648ceeb32448923b4bc79baeb90c8eb44246e6076cf",
+  "baseline_audit_pass": true,
+  "seml_audit_pass": true,
+  "baseline_metrics": {
+    "n": 300,
+    "n_success": 156,
+    "n_failure": 144,
+    "n_zero_service": 0,
+    "sr": 0.52,
+    "avg_reward": 0.7056884174370323,
+    "success_avg_single_step_latency_ms": 107.9007930064393,
+    "success_avg_cumulative_latency_ms": 4675.478149494439,
+    "success_avg_cumulative_latency_s": 4.675478149494439,
+    "sum_D_ms_success_only": 729374.5913211325,
+    "sum_T_success_only": 6670.0,
+    "lcsr_100": 0.28,
+    "lcsr_120": 0.36333333333333334,
+    "lcsr_150": 0.47333333333333333,
+    "lcsr_200": 0.5166666666666667,
+    "lcsr_primary_tau_ms": 120,
+    "lcsr_primary": 0.36333333333333334
+  },
+  "seml_metrics": {
+    "n": 300,
+    "n_success": 156,
+    "n_failure": 144,
+    "n_zero_service": 0,
+    "sr": 0.52,
+    "avg_reward": 0.713536411907612,
+    "success_avg_single_step_latency_ms": 104.50745681241821,
+    "success_avg_cumulative_latency_ms": 4537.111578599435,
+    "success_avg_cumulative_latency_s": 4.537111578599435,
+    "sum_D_ms_success_only": 707789.406261512,
+    "sum_T_success_only": 6680.0,
+    "lcsr_100": 0.29,
+    "lcsr_120": 0.39,
+    "lcsr_150": 0.48,
+    "lcsr_200": 0.5166666666666667,
+    "lcsr_primary_tau_ms": 120,
+    "lcsr_primary": 0.39
+  },
+  "delta_seml_minus_baseline": {
+    "avg_reward": 0.007847994470579711,
+    "sr": 0.0,
+    "success_avg_single_step_latency_ms": -3.3933361940210887,
+    "success_avg_cumulative_latency_ms": -138.36657089500386,
+    "success_avg_cumulative_latency_s": -0.1383665708950037,
+    "lcsr_100": 0.009999999999999953,
+    "lcsr_120": 0.026666666666666672,
+    "lcsr_150": 0.006666666666666654,
+    "lcsr_200": 0.0,
+    "sr_pp": 0.0,
+    "lcsr_120_pp": 2.666666666666667
+  },
+  "correction_total": 1736,
+  "correction_tasks": 157,
+  "correction_avg_per_task": 5.786666666666667,
+  "pairing": {
+    "algorithm": "ddpg",
+    "n_tasks": 300,
+    "both_success": 155,
+    "only_baseline_success": 1,
+    "only_seml_success": 1,
+    "both_fail": 143,
+    "sr_baseline": 0.52,
+    "sr_seml": 0.52,
+    "sr_diff_seml_minus_baseline": 0.0,
+    "sr_diff_ci95_task": [
+      -0.01,
+      0.01
+    ],
+    "sr_diff_ci95_map": [
+      -0.009934599898792106,
+      0.009868421052631578
+    ],
+    "avg_reward_baseline": 0.7056884174370321,
+    "avg_reward_seml": 0.713536411907612,
+    "avg_reward_diff_seml_minus_baseline": 0.00784799447057978,
+    "avg_reward_diff_ci95_task": [
+      0.006035267479400627,
+      0.009876876224643678
+    ],
+    "avg_reward_diff_ci95_map": [
+      0.004585315183834259,
+      0.012002923972730447
+    ],
+    "common_success_n": 155,
+    "common_success_latency_baseline_ms": 107.63352759468819,
+    "common_success_latency_seml_ms": 104.46061107971289,
+    "common_success_latency_diff_seml_minus_baseline_ms": -3.172916514975301,
+    "common_success_latency_diff_ci95_task": [
+      -4.385793191887574,
+      -2.168551243328745
+    ],
+    "common_success_latency_diff_ci95_map": [
+      -4.933411093357612,
+      -1.6801658795498908
+    ],
+    "common_success_cumulative_diff_seml_minus_baseline_ms": -137.9892063730576,
+    "common_success_cumulative_diff_ci95_task": [
+      -190.91161366405498,
+      -92.90753133419823
+    ],
+    "common_success_cumulative_diff_ci95_map": [
+      -206.64986448698593,
+      -76.35867207110198
+    ],
+    "seml_lower_latency_ratio_on_common_success": 0.45806451612903226,
+    "n_map_clusters": 22
+  },
+  "first_divergence": {
+    "tasks_compared": 300,
+    "tasks_with_correction": 157,
+    "tasks_with_mec_node_divergence": 159,
+    "first_mec_divergence_equals_first_seml_correction_tasks": 156,
+    "tasks_with_expert_type_divergence": 70,
+    "tasks_with_nav_action_divergence": 5,
+    "tasks_with_uav_state_divergence": 5,
+    "first_divergence_step_index_stats": {
+      "mec_node": {
+        "n": 159,
+        "mean": 20.968553459119498,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 188.0,
+        "p90": 60.20000000000002
+      },
+      "expert_type": {
+        "n": 70,
+        "mean": 28.47142857142857,
+        "median": 13.0,
+        "min": 0.0,
+        "max": 149.0,
+        "p90": 75.1
+      },
+      "nav_action": {
+        "n": 5,
+        "mean": 6.2,
+        "median": 3.0,
+        "min": 1.0,
+        "max": 19.0,
+        "p90": 13.8
+      },
+      "uav_state": {
+        "n": 5,
+        "mean": 7.2,
+        "median": 4.0,
+        "min": 2.0,
+        "max": 20.0,
+        "p90": 14.8
+      }
+    },
+    "tasks_with_nav_or_uav_divergence_after_first_mec": 5
+  },
+  "step_log_sha256_baseline": "fc88f050d4bac9dee4cfcab9df39372ad6fa3d75164d47834834594e3877c9b3",
+  "step_log_sha256_seml": "fdc55fc27e40fac111270af8eace4beb4b1f45c901a36656de7b3265b0607616"
+}
