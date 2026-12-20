@@ -1,5 +1,5 @@
 {
-  "n_states": 4408,
+  "n_states": 4410,
   "n_tasks": 60,
   "maps": {
     "birmingham_block_1": 983,
@@ -8,11 +8,13 @@
     "birmingham_block_7": 475
   },
   "conditions": {
-    "total": 4408,
+    "total": 4410,
     "multi_feasible": 4408,
     "all10_feasible": 4213,
-    "partial_infeasible": 195,
-    "same_expert_both_feasible": 4408
+    "partial_infeasible": 196,
+    "same_expert_both_feasible": 4408,
+    "single_feasible": 1,
+    "no_feasible": 1
   },
   "termination_reasons": {
     "step_cap": 7,
@@ -83,11 +85,11 @@
   },
   "latency_identity": {
     "base5_vs_table_max_ms": 1.1920834282364012e-05,
-    "base5_vs_table_mean_abs_ms": 4.13806216144382e-06,
+    "base5_vs_table_mean_abs_ms": 4.13644808959723e-06,
     "s77_vs_table_max_ms": 2.6689387084388727e-05,
-    "s77_vs_table_mean_abs_ms": 5.673165843107214e-06,
+    "s77_vs_table_mean_abs_ms": 5.671051893782647e-06,
     "base5_vs_s77_max_ms": 2.384185791015625e-05,
-    "base5_vs_s77_mean_abs_ms": 4.208158235151842e-06,
+    "base5_vs_s77_mean_abs_ms": 4.206790405065835e-06,
     "comm_vs_up_max_ms": 1.192049612086521e-05,
     "inf_vs_table_max_ms": 7.129722590093479e-07,
     "k12a_min_node_agreement": 1.0,
@@ -95,11 +97,11 @@
     "k12a_spearman_min": 1.0,
     "k12a_pairwise_reversal_mean": 0.0,
     "k12a_pairwise_reversal_max": 0.0,
-    "legacy_old_vs_actual_mae_mean_ms": 121.66321683011095,
-    "legacy_min_node_agreement": 0.6234119782214156,
-    "legacy_spearman_mean": 0.9397074190177638,
-    "legacy_pairwise_reversal_mean": 0.07311453922161726,
-    "n_states_identity_max_le_1e-3ms": 4408
+    "legacy_old_vs_actual_mae_mean_ms": 121.65476894041865,
+    "legacy_min_node_agreement": 0.6235827664399093,
+    "legacy_spearman_mean": 0.9397182711468426,
+    "legacy_pairwise_reversal_mean": 0.07311161501637692,
+    "n_states_identity_max_le_1e-3ms": 4410
   },
   "predictor_compatibility": {
     "legacy_s129_max_abs_diff": 0.0,
@@ -111,10 +113,25 @@
     "direct_repredict_probs_max_abs_diff": 0.0,
     "direct_repredict_agree_max_abs_diff": 0.0,
     "direct_repredict_disagree_max_abs_diff": 0.0,
-    "direct_repredict_n": 4408
+    "direct_repredict_n": 4410
   },
   "audit_pass": true,
   "dev300_manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
   "generated_at": "2026-12-20 15:47:31",
-  "source": "real env17/K2Env states under deterministic scripted policy (no policy-state modification)"
+  "source": "real env17/K2Env states under deterministic scripted policy (no policy-state modification)",
+  "controlled_energy_states": {
+    "task_id": "train:2503",
+    "map": "birmingham_block_1",
+    "single_feasible_remaining_energy_j": 12.952680082225434,
+    "single_feasible_n_feasible": 1,
+    "no_feasible_remaining_energy_j": 0.0,
+    "no_feasible_n_feasible": 0,
+    "both_pairs_identity_max_err_ms": 1.1920928955078125e-05,
+    "both_legacy_s129_diff": 0.0,
+    "both_predictor_probs_diff": 0.0,
+    "both_k12a_min_node_agreement": 1.0,
+    "both_k12a_reversal": 0.0
+  },
+  "conditions_coverage_pass": true,
+  "updated_with_controlled_energy_states_at": "2026-12-20 16:23:09"
 }
