@@ -1,0 +1,626 @@
+{
+  "variant": "K12-B",
+  "experiment": "Stage17D-P9-K12-B — Expert-Level DRL Association with Minimum-Latency Feasible MEC Selection",
+  "generated_at": "2026-12-21 03:51:49",
+  "status": "completed_pending_final_verification",
+  "required_reports": [
+    "K12B_PRETRAIN_CODE_AUDIT.md",
+    "K12B_ACTION_MAPPING_AUDIT.md",
+    "K12B_REWARD_IDENTITY_AUDIT.md",
+    "K12B_FIVE_DRL_TRAINING_REPORT.md",
+    "K12B_DQN_TRAINING_REPORT.md",
+    "K12B_DDPG_TRAINING_REPORT.md",
+    "K12B_TD3_TRAINING_REPORT.md",
+    "K12B_SAC_TRAINING_REPORT.md",
+    "K12B_PPO_TRAINING_REPORT.md",
+    "K12B_DEV300_C1_SELECTION.md",
+    "K12B_VAL_SEEN_CLOSED_LOOP_REPORT.md",
+    "K12B_EXPERT_ACTION_DIAGNOSTICS.md",
+    "K12B_MEC_SELECTION_DIAGNOSTICS.md",
+    "K12B_FINAL_COMPARATIVE_REPORT.md",
+    "K12B_RECOVERY_LOG.md",
+    "K12B_TRAINING_STATS.csv",
+    "K12B_ALL_METRICS.csv",
+    "K12B_ALL_METRICS.json",
+    "K12B_C1_CHECKPOINT_SELECTION.csv",
+    "K12B_LCSR_CURVES.csv",
+    "K12B_EXPERT_ACTION_DIAGNOSTICS.csv",
+    "K12B_MEC_SELECTION_DIAGNOSTICS.csv",
+    "K12B_SAME_EXPERT_REGRET.csv"
+  ],
+  "missing_reports": [],
+  "metrics_summary": {
+    "c1_episodes": {
+      "dqn": 4500,
+      "ddpg": 1500,
+      "td3": 5000,
+      "sac": 1000,
+      "ppo": 5000
+    },
+    "val_seen": {
+      "dqn": {
+        "avg_reward": 0.7001952642545075,
+        "sr": 0.510808646917534,
+        "success_avg_single_step_latency_ms": 108.72381061194379,
+        "success_avg_cumulative_latency_ms": 5374.305703885997,
+        "lcsr_100": 0.21136909527622097,
+        "lcsr_120": 0.36909527622097676,
+        "lcsr_150": 0.4787830264211369,
+        "lcsr_200": 0.5100080064051241
+      },
+      "ddpg": {
+        "avg_reward": 0.7055240294313776,
+        "sr": 0.5408326661329064,
+        "success_avg_single_step_latency_ms": 107.94369626074189,
+        "success_avg_cumulative_latency_ms": 5516.631154340193,
+        "lcsr_100": 0.2522017614091273,
+        "lcsr_120": 0.3987189751801441,
+        "lcsr_150": 0.5012009607686149,
+        "lcsr_200": 0.5400320256204963
+      },
+      "td3": {
+        "avg_reward": 0.7159403348108844,
+        "sr": 0.3867093674939952,
+        "success_avg_single_step_latency_ms": 96.87247543679443,
+        "success_avg_cumulative_latency_ms": 3537.8548626156858,
+        "lcsr_100": 0.26301040832666134,
+        "lcsr_120": 0.33306645316253003,
+        "lcsr_150": 0.3759007205764612,
+        "lcsr_200": 0.38630904723779025
+      },
+      "sac": {
+        "avg_reward": 0.6314732023544553,
+        "sr": 0.41793434747798236,
+        "success_avg_single_step_latency_ms": 135.1623422700389,
+        "success_avg_cumulative_latency_ms": 5685.41431946816,
+        "lcsr_100": 0.10408326661329063,
+        "lcsr_120": 0.17493995196156925,
+        "lcsr_150": 0.2674139311449159,
+        "lcsr_200": 0.3875100080064051
+      },
+      "ppo": {
+        "avg_reward": 0.7005978965219438,
+        "sr": 0.4743795036028823,
+        "success_avg_single_step_latency_ms": 109.31686863673424,
+        "success_avg_cumulative_latency_ms": 5104.962935487755,
+        "lcsr_100": 0.1977582065652522,
+        "lcsr_120": 0.3278622898318655,
+        "lcsr_150": 0.43514811849479584,
+        "lcsr_200": 0.4731785428342674
+      }
+    }
+  },
+  "diagnostic_correctness": {
+    "same_expert_min_selection_rate_all_100pct": true,
+    "mapping_mismatch_total": 0,
+    "infeasible_total": 0,
+    "regret_max_ms_val": 0.0,
+    "state_latency_identity_max_error_ms": 4.76837158203125e-05
+  },
+  "figures": [
+    "fig1_k12b_training_m100_curves",
+    "fig1b_k12b_training_reward_zoom",
+    "fig2_k12b_val_seen_four_metrics",
+    "fig3_k12b_expert_action_heatmap",
+    "fig4_k12b_mec_node_selection_heatmap",
+    "fig5_k12b_action_concentration_and_selection_diagnostics",
+    "fig6_k12b_historical_k11a_k12a_val_seen_comparison"
+  ],
+  "files": {
+    "K12B_PRETRAIN_CODE_AUDIT.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_PRETRAIN_CODE_AUDIT.md",
+      "size_bytes": 5785,
+      "sha256": "9d4420f2cbbb4e242077dac943ca432c7a32910a4c892a9328bb0fcaf9ef16b9"
+    },
+    "K12B_ACTION_MAPPING_AUDIT.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_ACTION_MAPPING_AUDIT.md",
+      "size_bytes": 3879,
+      "sha256": "eda1d571cf4a973bd1b97141c97d46e017d418eaf7c8c32bd4429f4c34f99f49"
+    },
+    "K12B_REWARD_IDENTITY_AUDIT.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_REWARD_IDENTITY_AUDIT.md",
+      "size_bytes": 2325,
+      "sha256": "6634deaffcf23e0fc0b659bc22c172218c03bdfee605ade08eab2bf11024001a"
+    },
+    "K12B_FIVE_DRL_TRAINING_REPORT.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_FIVE_DRL_TRAINING_REPORT.md",
+      "size_bytes": 5324,
+      "sha256": "885085d9085fe553875f6419ff1c88fb67192d54cb9bb582581c8350bc741acc"
+    },
+    "K12B_DQN_TRAINING_REPORT.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_DQN_TRAINING_REPORT.md",
+      "size_bytes": 4363,
+      "sha256": "d8a70c6ca54cdfd09fe0b90ae6938e2b96199c44fc11acae71267326c491bbe7"
+    },
+    "K12B_DDPG_TRAINING_REPORT.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_DDPG_TRAINING_REPORT.md",
+      "size_bytes": 4446,
+      "sha256": "55d966585ae3685cc83b6b0bff1e05c5dcd86dd29b27b599c073bec91b448b7c"
+    },
+    "K12B_TD3_TRAINING_REPORT.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_TD3_TRAINING_REPORT.md",
+      "size_bytes": 4430,
+      "sha256": "3e0c02a488d8de3ac31a5f220044dd17ac0c02bf3634ea70ee9a1ab3ffeac10c"
+    },
+    "K12B_SAC_TRAINING_REPORT.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_SAC_TRAINING_REPORT.md",
+      "size_bytes": 4293,
+      "sha256": "e909e0983aa2229b96a04b2d6c772a2c91c2710ec5fecdfcf312eca305abc40f"
+    },
+    "K12B_PPO_TRAINING_REPORT.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_PPO_TRAINING_REPORT.md",
+      "size_bytes": 4391,
+      "sha256": "a4addc010526c20b64d64c87bf91c29de66a3e3ceafeb3b084821751ae53c331"
+    },
+    "K12B_DEV300_C1_SELECTION.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_DEV300_C1_SELECTION.md",
+      "size_bytes": 4215,
+      "sha256": "3eb75e08395cd2fc3c3a98e8d8149b275daad22089e90e51cb95361aabf8e6dc"
+    },
+    "K12B_VAL_SEEN_CLOSED_LOOP_REPORT.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_VAL_SEEN_CLOSED_LOOP_REPORT.md",
+      "size_bytes": 5422,
+      "sha256": "a4103cf8bbc48fc4040fe9cda09d5ae4f39658ca2f3b8b8cd2e52aa86b29aa26"
+    },
+    "K12B_EXPERT_ACTION_DIAGNOSTICS.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_EXPERT_ACTION_DIAGNOSTICS.md",
+      "size_bytes": 7243,
+      "sha256": "309cecd3857e60ee45551589c70dfe4a0439db7895d175fce3612a54ccd2dcf6"
+    },
+    "K12B_MEC_SELECTION_DIAGNOSTICS.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_MEC_SELECTION_DIAGNOSTICS.md",
+      "size_bytes": 6870,
+      "sha256": "4d1d5a949227f5b5bb0d4be79a4db14c50b68559ee121e76a6c96b52f3d09626"
+    },
+    "K12B_FINAL_COMPARATIVE_REPORT.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_FINAL_COMPARATIVE_REPORT.md",
+      "size_bytes": 17571,
+      "sha256": "6c15253b07ed981713462220d6a1fa5eef3a7d501fd24d20bada44bd591468fc"
+    },
+    "K12B_RECOVERY_LOG.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_RECOVERY_LOG.md",
+      "size_bytes": 144,
+      "sha256": "48c8e1467027a3bbc15ba9fe1c5481a1721415ae7d5b3d68e95ed6b8a4a76015"
+    },
+    "K12B_TRAINING_STATS.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_TRAINING_STATS.csv",
+      "size_bytes": 10362,
+      "sha256": "349349b593f89f2633211d6779fcabda93a01777eb86c488b3c6c480534317c4"
+    },
+    "K12B_ALL_METRICS.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_ALL_METRICS.csv",
+      "size_bytes": 61796,
+      "sha256": "c328d9b5a5bed0591d6424b452e57f1deb5549074bc7d4545c5707b2cd53c93f"
+    },
+    "K12B_ALL_METRICS.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_ALL_METRICS.json",
+      "size_bytes": 74390,
+      "sha256": "fc84bdbc4a433f65bf408bc0fb741b5dae5e72986c20320df9e6f19374117c1e"
+    },
+    "K12B_C1_CHECKPOINT_SELECTION.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_C1_CHECKPOINT_SELECTION.csv",
+      "size_bytes": 12337,
+      "sha256": "d2ab2198fe765181fa6f2d25fc700c2790afc70c75f1385e0aef4ab8181bfa05"
+    },
+    "K12B_LCSR_CURVES.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_LCSR_CURVES.csv",
+      "size_bytes": 957364,
+      "sha256": "e0f5b34ab766fa197f1ec4edfa1190c30b7db69dea9e2641d2258103ed82ccb0"
+    },
+    "K12B_EXPERT_ACTION_DIAGNOSTICS.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_EXPERT_ACTION_DIAGNOSTICS.csv",
+      "size_bytes": 9014,
+      "sha256": "5b31057738127c83d9ccde8823155acc100ecf35f022a12b87aef96d7f616057"
+    },
+    "K12B_MEC_SELECTION_DIAGNOSTICS.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_MEC_SELECTION_DIAGNOSTICS.csv",
+      "size_bytes": 9571,
+      "sha256": "ef59fc9cb77d2afb2a22448e43e079dc45d99036a5bbbec685cc2fd06da82890"
+    },
+    "K12B_SAME_EXPERT_REGRET.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/K12B_SAME_EXPERT_REGRET.csv",
+      "size_bytes": 856,
+      "sha256": "a53827c7d87cd3ccb6a58da0f4ed4b92c2d2006aff376b343e66fe59d85744c3"
+    },
+    "data/k12b_training_stats.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/k12b_training_stats.json",
+      "size_bytes": 27242,
+      "sha256": "c8b0cbe75544abe53ebede2193ddb67b6341051c5dbb888cccea14ea63ed18a6"
+    },
+    "data/k12b_eval_analysis.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/k12b_eval_analysis.json",
+      "size_bytes": 217615,
+      "sha256": "13165df4db748d66970f40c6671257bc6f2376dd866840c5d635934f78a88573"
+    },
+    "configs/k12b_config.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/configs/k12b_config.json",
+      "size_bytes": 4909,
+      "sha256": "03bc7bcc302f06ad3120270d673148dcb3a7b25ebd1075425a7e0c9be392b3a6"
+    },
+    "tests/test_k12b_unit.py": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/tests/test_k12b_unit.py",
+      "size_bytes": 5788,
+      "sha256": "b0041ba613fa7504cf38ace181a6dba51e773f4e88c6593f2b5ca55fdd79dadf"
+    },
+    "manifests/K12B_CHECKPOINT_MANIFEST.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/manifests/K12B_CHECKPOINT_MANIFEST.json",
+      "size_bytes": 20272,
+      "sha256": "92777dfa754bbbcf6dcb1d9f914397c5f5cbfa0a7ace389b24b43c20790a1ddb"
+    },
+    "plots/fig1_k12b_training_m100_curves.png": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/fig1_k12b_training_m100_curves.png",
+      "size_bytes": 726120,
+      "sha256": "6fe2d640c7a7344a5320ecbd1a14351b8a8649baa36f91a0c09232fd80654b78"
+    },
+    "plots/fig1_k12b_training_m100_curves.pdf": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/fig1_k12b_training_m100_curves.pdf",
+      "size_bytes": 448459,
+      "sha256": "521e452dfa79bd488aa75378b36359b82321e21d9934ab7fa868cb41ef699906"
+    },
+    "plots/data/fig1_k12b_training_m100_curves_source.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/data/fig1_k12b_training_m100_curves_source.csv",
+      "size_bytes": 4580122,
+      "sha256": "a4705540390c241cc81248d8d0af7d7ec672ebae5200b68020bea7e9f9cba955"
+    },
+    "plots/fig1b_k12b_training_reward_zoom.png": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/fig1b_k12b_training_reward_zoom.png",
+      "size_bytes": 434936,
+      "sha256": "4cc841d4587b150cd343611117c774daf6343442cb347aa7cfcaafa7af081037"
+    },
+    "plots/fig1b_k12b_training_reward_zoom.pdf": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/fig1b_k12b_training_reward_zoom.pdf",
+      "size_bytes": 155072,
+      "sha256": "39edb22dcfa616b131a6ab7b740f874b41f0a43f0176766ae599cd763c2e4c91"
+    },
+    "plots/data/fig1b_k12b_training_reward_zoom_source.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/data/fig1b_k12b_training_reward_zoom_source.csv",
+      "size_bytes": 98472,
+      "sha256": "4f85db5e9616a160d5220215a2b701732618c21abc62e50d4a3fa7d8d69a5060"
+    },
+    "plots/fig2_k12b_val_seen_four_metrics.png": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/fig2_k12b_val_seen_four_metrics.png",
+      "size_bytes": 251681,
+      "sha256": "a1de0d995594854c9a21921be556a534c90f7e6e30e5ed707557b1be7f700587"
+    },
+    "plots/fig2_k12b_val_seen_four_metrics.pdf": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/fig2_k12b_val_seen_four_metrics.pdf",
+      "size_bytes": 22610,
+      "sha256": "558587fb09c9181e567379987cd969f163c4e45854acffccf66f275690e0430a"
+    },
+    "plots/data/fig2_k12b_val_seen_four_metrics_source.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/data/fig2_k12b_val_seen_four_metrics_source.csv",
+      "size_bytes": 998,
+      "sha256": "4b707c85a7e0564f6ec08da6b7d4ed8280f79e258d8417ec77550129f667fa30"
+    },
+    "plots/fig3_k12b_expert_action_heatmap.png": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/fig3_k12b_expert_action_heatmap.png",
+      "size_bytes": 154812,
+      "sha256": "56d1f7eb1df9e2b67b59083a83ac1ed7aa58a66251b793122c4610a3552e7921"
+    },
+    "plots/fig3_k12b_expert_action_heatmap.pdf": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/fig3_k12b_expert_action_heatmap.pdf",
+      "size_bytes": 49239,
+      "sha256": "b864af7fe0c1d9abf5b2c4170b85cfd0c7df9aa209cccb15439283910d39dd50"
+    },
+    "plots/data/fig3_k12b_expert_action_heatmap_source.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/data/fig3_k12b_expert_action_heatmap_source.csv",
+      "size_bytes": 3403,
+      "sha256": "80a7313b24ff3352931a76d5b0056a3c5078a599ace4a22adec49f92eede55a5"
+    },
+    "plots/fig4_k12b_mec_node_selection_heatmap.png": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/fig4_k12b_mec_node_selection_heatmap.png",
+      "size_bytes": 207441,
+      "sha256": "9c0440961cf3fc07689b80f3f8b6b7ad9a7ee0fa31942e0b9ee7930741c4273a"
+    },
+    "plots/fig4_k12b_mec_node_selection_heatmap.pdf": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/fig4_k12b_mec_node_selection_heatmap.pdf",
+      "size_bytes": 68730,
+      "sha256": "d02e79fd85ee7f5fa1ba8c7a5adf6abefd7df6a4bb3d8875dda5521381a52e78"
+    },
+    "plots/data/fig4_k12b_mec_node_selection_heatmap_source.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/data/fig4_k12b_mec_node_selection_heatmap_source.csv",
+      "size_bytes": 5647,
+      "sha256": "1db123a65c36cc846225c28a2dd263d7981030b0ad0520d8e939372b6c6348ed"
+    },
+    "plots/fig5_k12b_action_concentration_and_selection_diagnostics.png": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/fig5_k12b_action_concentration_and_selection_diagnostics.png",
+      "size_bytes": 463283,
+      "sha256": "8ac37f48c29f46d9d3c7b6c62315bbbe488d10c3286896792824d7f3530d8b98"
+    },
+    "plots/fig5_k12b_action_concentration_and_selection_diagnostics.pdf": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/fig5_k12b_action_concentration_and_selection_diagnostics.pdf",
+      "size_bytes": 29969,
+      "sha256": "b8cc3a71f21caa418dd2493cf0502e0ea7cbc25bae36d026b2edbf8445790c2e"
+    },
+    "plots/data/fig5_k12b_action_concentration_and_selection_diagnostics_source.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/data/fig5_k12b_action_concentration_and_selection_diagnostics_source.csv",
+      "size_bytes": 1538,
+      "sha256": "dda3e5ccdd952ecb329792d9b307534b0bed4b511fccbb20777b1e27a96be2d6"
+    },
+    "plots/fig6_k12b_historical_k11a_k12a_val_seen_comparison.png": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/fig6_k12b_historical_k11a_k12a_val_seen_comparison.png",
+      "size_bytes": 354127,
+      "sha256": "05dd7c31f804ea1f7a0594251672d79ca453b51ea214a831c72002327186f8dd"
+    },
+    "plots/fig6_k12b_historical_k11a_k12a_val_seen_comparison.pdf": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/fig6_k12b_historical_k11a_k12a_val_seen_comparison.pdf",
+      "size_bytes": 24995,
+      "sha256": "d5a4b39c883d60d0699a83abd30c7deb504119de39ad31827ce7c66b72b99d28"
+    },
+    "plots/data/fig6_k12b_historical_k11a_k12a_val_seen_comparison_source.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/data/fig6_k12b_historical_k11a_k12a_val_seen_comparison_source.csv",
+      "size_bytes": 1985,
+      "sha256": "9c1c76a9c2b514d0ac01f93b965002f40b641786c80a3345d28d593370838fb3"
+    },
+    "data/selection_dqn.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/selection_dqn.json",
+      "size_bytes": 11622,
+      "sha256": "6d63450e2118cc3524e7f8010c79e1fd0c7da73f5833d3b5c0df03645a80565e"
+    },
+    "data/c1_candidates_dqn.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/c1_candidates_dqn.json",
+      "size_bytes": 10900,
+      "sha256": "bd35fbf86085442401fc3e31eb98ca08f4c246f6aa9b4faa826d4cfe1db65ce6"
+    },
+    "data/val_seen_summary_dqn.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/val_seen_summary_dqn.json",
+      "size_bytes": 5390,
+      "sha256": "8b935426fb72e1242551670c0b8d834c50a1d92bfe15e83350c908e07d0c1c30"
+    },
+    "data/per_episode_dqn.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/per_episode_dqn.csv",
+      "size_bytes": 1844134,
+      "sha256": "9a8e30debc1f63b895702e541619b8e7628c2e6b0e65cf1eb068b34fbd47cd0b"
+    },
+    "plots/stage3/K12B_DQN_training_m100.png": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/stage3/K12B_DQN_training_m100.png",
+      "size_bytes": 307826,
+      "sha256": "d5346ea6c14e828694119fc3925e130047b41b6c0743a25a02dc85452ae49d4d"
+    },
+    "plots/stage3/K12B_DQN_training_m100.pdf": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/stage3/K12B_DQN_training_m100.pdf",
+      "size_bytes": 85476,
+      "sha256": "66c87aea333dd1a98b16570fced0184eda0d5d2f546f85a75b5420ece4fe5fca"
+    },
+    "plots/data/stage3/K12B_DQN_training_m100_source.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/data/stage3/K12B_DQN_training_m100_source.csv",
+      "size_bytes": 149042,
+      "sha256": "5c06b9a6a454fdfbb9b92da375ba748fd5075e7ea4fe492c62ff905c338081e5"
+    },
+    "manifests/K12B_DQN_TRAINING_MANIFEST.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/manifests/K12B_DQN_TRAINING_MANIFEST.json",
+      "size_bytes": 3661,
+      "sha256": "266ae32d7a468098d300aa21af1ed33d81203387c040647aa8f95749dc09d0a1"
+    },
+    "reports/K12B_C1_DQN.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/reports/K12B_C1_DQN.md",
+      "size_bytes": 1717,
+      "sha256": "c743311987f3bde5a8f60939d049ca7b78dccb0b1d8b38afc47979b5c5ca87b3"
+    },
+    "reports/K12B_VAL_SEEN_DQN.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/reports/K12B_VAL_SEEN_DQN.md",
+      "size_bytes": 2792,
+      "sha256": "d8fe42a0bf9f60cebfb04fa604527f69ee43399256d94feb0b858942ef0e7f2b"
+    },
+    "data/selection_ddpg.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/selection_ddpg.json",
+      "size_bytes": 11613,
+      "sha256": "0cb7dfe43b9f6b8efa56fafc99aa5d3ba1833fcacaf6631bf1f8dc9016a04b75"
+    },
+    "data/c1_candidates_ddpg.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/c1_candidates_ddpg.json",
+      "size_bytes": 10892,
+      "sha256": "778194575b11197566ea82430e595016ae91d1a319a37e267f178b348739d5f4"
+    },
+    "data/val_seen_summary_ddpg.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/val_seen_summary_ddpg.json",
+      "size_bytes": 5230,
+      "sha256": "ad7820fc2a5dac56e8c6ff7e07a94fa896878319a2bf8484605da01f6f34430e"
+    },
+    "data/per_episode_ddpg.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/per_episode_ddpg.csv",
+      "size_bytes": 2032751,
+      "sha256": "5bd4e91d51e8ca6b0c8c225a098ba555149eb0045727a6e4872d1b1d1e8a4e76"
+    },
+    "plots/stage3/K12B_DDPG_training_m100.png": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/stage3/K12B_DDPG_training_m100.png",
+      "size_bytes": 304794,
+      "sha256": "1668e3503dc338dd35df789663c42fae9316db3c59a4940c1d624d92a2f7e951"
+    },
+    "plots/stage3/K12B_DDPG_training_m100.pdf": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/stage3/K12B_DDPG_training_m100.pdf",
+      "size_bytes": 85247,
+      "sha256": "3a8a97258b366599ea574cb935fb0f7c8a47a991068c5a915ea168999e17c5a3"
+    },
+    "plots/data/stage3/K12B_DDPG_training_m100_source.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/data/stage3/K12B_DDPG_training_m100_source.csv",
+      "size_bytes": 151958,
+      "sha256": "ce240a3db3329b00f0080244f8b6cafac9d6db09ded3a171be521616a7a0b8ef"
+    },
+    "manifests/K12B_DDPG_TRAINING_MANIFEST.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/manifests/K12B_DDPG_TRAINING_MANIFEST.json",
+      "size_bytes": 3678,
+      "sha256": "f237d5a980ae0827bec352a43b7b8307f3c35c0b2b709f4abe5ffb11e0263ff1"
+    },
+    "reports/K12B_C1_DDPG.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/reports/K12B_C1_DDPG.md",
+      "size_bytes": 1722,
+      "sha256": "58deb540228d776c6aec6f094c459a88b1e310f89a12ea3122df165f27ad49a6"
+    },
+    "reports/K12B_VAL_SEEN_DDPG.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/reports/K12B_VAL_SEEN_DDPG.md",
+      "size_bytes": 2725,
+      "sha256": "49eef2fd838bd6ac90afec01dacf968cfbdd677ddc58203a7629cdec4eeac1cc"
+    },
+    "data/selection_td3.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/selection_td3.json",
+      "size_bytes": 11543,
+      "sha256": "0e6bfa8f705f94527aa60c106b70acbe61c698ea971ae3b973bc98a62f63f67a"
+    },
+    "data/c1_candidates_td3.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/c1_candidates_td3.json",
+      "size_bytes": 10817,
+      "sha256": "62926f62699da81d01864684b95b2499c7ca95fc0e81fc1b294f69562ac02ac7"
+    },
+    "data/val_seen_summary_td3.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/val_seen_summary_td3.json",
+      "size_bytes": 5361,
+      "sha256": "29b7afe82f0bee843e1606b9974c9003ba866cbbfe1d6a53a0f1235753425d60"
+    },
+    "data/per_episode_td3.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/per_episode_td3.csv",
+      "size_bytes": 1975990,
+      "sha256": "caddcc8d2bff94cb65012d7aed70055d9c77982d5aba2f727785591e36f319f0"
+    },
+    "plots/stage3/K12B_TD3_training_m100.png": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/stage3/K12B_TD3_training_m100.png",
+      "size_bytes": 297115,
+      "sha256": "aaf2f855cec7a7269b27333da9ebc8e48057d294b7004f5d451418b3d00b61a4"
+    },
+    "plots/stage3/K12B_TD3_training_m100.pdf": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/stage3/K12B_TD3_training_m100.pdf",
+      "size_bytes": 83696,
+      "sha256": "ebcb9b43cf9a190811694d50fd8aeed4ab82bb480e1b8812577b2467d229d7ac"
+    },
+    "plots/data/stage3/K12B_TD3_training_m100_source.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/data/stage3/K12B_TD3_training_m100_source.csv",
+      "size_bytes": 149033,
+      "sha256": "bd508a2fb3de46cdf9bc303e03dbe953c194e1d5bf9bf688735f318fabc4f98f"
+    },
+    "manifests/K12B_TD3_TRAINING_MANIFEST.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/manifests/K12B_TD3_TRAINING_MANIFEST.json",
+      "size_bytes": 3661,
+      "sha256": "1174048d698631959ce16ff0a274a7f98d7b9b436b1bfc263eb11f801afc5ce1"
+    },
+    "reports/K12B_C1_TD3.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/reports/K12B_C1_TD3.md",
+      "size_bytes": 1710,
+      "sha256": "e7e6c66f2139207c948021094d9b37fa28a73fe15a38c27bc1ff29bf2a48f75d"
+    },
+    "reports/K12B_VAL_SEEN_TD3.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/reports/K12B_VAL_SEEN_TD3.md",
+      "size_bytes": 2767,
+      "sha256": "87769667497d632660e7d2d35c7f3ab9c1b34ba2efd53c96d72216e190868173"
+    },
+    "data/selection_sac.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/selection_sac.json",
+      "size_bytes": 11829,
+      "sha256": "b1890a06b4b395032f6a09ab8450305faed0f3d0b999c8ca23a8a1c3aa4f6e27"
+    },
+    "data/c1_candidates_sac.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/c1_candidates_sac.json",
+      "size_bytes": 11091,
+      "sha256": "81cbb2f700b788d07a067c2a7be52f60f9440f34d4ca98eb610683f372092275"
+    },
+    "data/val_seen_summary_sac.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/val_seen_summary_sac.json",
+      "size_bytes": 4719,
+      "sha256": "b95c14a95eed99771e77ceb700a7e44fdb4f22a46aa3533314a13280e7bba444"
+    },
+    "data/per_episode_sac.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/per_episode_sac.csv",
+      "size_bytes": 2084456,
+      "sha256": "6c2c8cd8deedad0b9fc2310c1eaecb197d2ab5156fd278551fbf1315757d8ff0"
+    },
+    "plots/stage3/K12B_SAC_training_m100.png": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/stage3/K12B_SAC_training_m100.png",
+      "size_bytes": 310508,
+      "sha256": "f2d6cd9cbe5e61bb576aeca4bfeb547b19f31088a75d7d47fd93b1c24a8d0d67"
+    },
+    "plots/stage3/K12B_SAC_training_m100.pdf": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/stage3/K12B_SAC_training_m100.pdf",
+      "size_bytes": 82786,
+      "sha256": "b6695eaae70ef95b0d26f662d0f24db7b1b03e1ee0236ef4aa1384ae38d77380"
+    },
+    "plots/data/stage3/K12B_SAC_training_m100_source.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/data/stage3/K12B_SAC_training_m100_source.csv",
+      "size_bytes": 148907,
+      "sha256": "90a626bb1217eab9d4ee4a5c592a0dfd760c691329f24d425ea43d07900754ee"
+    },
+    "manifests/K12B_SAC_TRAINING_MANIFEST.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/manifests/K12B_SAC_TRAINING_MANIFEST.json",
+      "size_bytes": 3661,
+      "sha256": "f2ec4f234f770c3f58873105e502748e08ebd92de1c643347d74f6cbeecf255e"
+    },
+    "reports/K12B_C1_SAC.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/reports/K12B_C1_SAC.md",
+      "size_bytes": 1717,
+      "sha256": "57fe0d36d48ea4ad5687528a5c6f49b50a00f3f24a9c37f905de9d99c960ec6a"
+    },
+    "reports/K12B_VAL_SEEN_SAC.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/reports/K12B_VAL_SEEN_SAC.md",
+      "size_bytes": 2518,
+      "sha256": "1565d9a8b9b6104df79b262f5ac02dab61e6f2abc7d6931810bc58403a96c6b8"
+    },
+    "data/selection_ppo.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/selection_ppo.json",
+      "size_bytes": 11630,
+      "sha256": "0f9bdcb2df6c460b2fc3097af2eab7006a4b89af131a3010632f38813793d171"
+    },
+    "data/c1_candidates_ppo.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/c1_candidates_ppo.json",
+      "size_bytes": 10906,
+      "sha256": "5df77e7d802774ae1806b9c699b376f397cdfecba620960fe4a04f8098b4e178"
+    },
+    "data/val_seen_summary_ppo.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/val_seen_summary_ppo.json",
+      "size_bytes": 5392,
+      "sha256": "ab2eddf8a791ffd8ddd23de4c0b269b0745e216cd340feea835f5710febba4d1"
+    },
+    "data/per_episode_ppo.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/data/per_episode_ppo.csv",
+      "size_bytes": 1663243,
+      "sha256": "a6178bd89eebc76cd71b380aae052cabbdc9a81bb3e2515c1e4319a8a1ea8d1d"
+    },
+    "plots/stage3/K12B_PPO_training_m100.png": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/stage3/K12B_PPO_training_m100.png",
+      "size_bytes": 298158,
+      "sha256": "21df98c084ffc7f1938ab1999f67c7a7cbd0d1705a82758603f3213515585984"
+    },
+    "plots/stage3/K12B_PPO_training_m100.pdf": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/stage3/K12B_PPO_training_m100.pdf",
+      "size_bytes": 84692,
+      "sha256": "12def99c7d2c3d9f4a8ad40f15b506eabf72997e39079bfba4dde570adb3e62e"
+    },
+    "plots/data/stage3/K12B_PPO_training_m100_source.csv": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/plots/data/stage3/K12B_PPO_training_m100_source.csv",
+      "size_bytes": 149048,
+      "sha256": "1ae648afd5beaefb6a356b6f151e9e20ced5d4406f222b005f8cf013f4fa5b0b"
+    },
+    "manifests/K12B_PPO_TRAINING_MANIFEST.json": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/manifests/K12B_PPO_TRAINING_MANIFEST.json",
+      "size_bytes": 3879,
+      "sha256": "d9d21e8fcfba9181907a6a4b2203a449baf535722288ab0d5342e2260d4bf8d6"
+    },
+    "reports/K12B_C1_PPO.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/reports/K12B_C1_PPO.md",
+      "size_bytes": 1717,
+      "sha256": "1205e2bc1cf29b1182255764cc2dfffdc1e3e73eca9a1b0f2449e3702a485560"
+    },
+    "reports/K12B_VAL_SEEN_PPO.md": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/reports/K12B_VAL_SEEN_PPO.md",
+      "size_bytes": 2786,
+      "sha256": "cef74436c444cb162c2da80bfb8dab780256f0a6780d25b56dbf0d89665accd1"
+    }
+  },
+  "n_files": 99,
+  "server_large_artifacts": {
+    "note": "checkpoints/history/logs remain on server; paths+SHA in manifests/K12B_CHECKPOINT_MANIFEST.json",
+    "run_root": "/data/citynav_mec/runs/p9_k/k12/K12-B",
+    "log_dir": "/data/citynav_mec/logs/p9_k12b"
+  },
+  "historical_data": "read-only reused K11-A/K12-A/K10-A/K11-D/K11-E; never modified",
+  "forbidden_executed": {
+    "extra_experiments": false,
+    "val_unseen_test_unseen": false,
+    "extra_ep5000": false,
+    "seml_rerun": false,
+    "reward_ablation": false
+  },
+  "github": {
+    "final_commit": "{{FINAL_COMMIT}}",
+    "remote_verified": false,
+    "links": "{{GITHUB_LINKS}}"
+  },
+  "final_report": "K12B_FINAL_COMPARATIVE_REPORT.md"
+}

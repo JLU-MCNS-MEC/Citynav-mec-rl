@@ -1,0 +1,9090 @@
+{
+  "started_at": "2026-12-20 22:00:26",
+  "started_epoch": 1797775226.5348706,
+  "train": {
+    "dqn": {
+      "status": "completed",
+      "attempts": 1,
+      "last_episode": 0,
+      "pid": null,
+      "gpu": 0,
+      "started_epoch": 1797775226.7641935,
+      "pending_resume": false,
+      "pending_fresh": false,
+      "last_episode_check_epoch": 1797775226.764195,
+      "resumed_from_last_pt": false,
+      "completed_at": "2026-12-21 01:07:10"
+    },
+    "ddpg": {
+      "status": "completed",
+      "attempts": 1,
+      "last_episode": 0,
+      "pid": null,
+      "gpu": 0,
+      "started_epoch": 1797775227.2268767,
+      "pending_resume": false,
+      "pending_fresh": false,
+      "last_episode_check_epoch": 1797775227.2268782,
+      "resumed_from_last_pt": false,
+      "completed_at": "2026-12-21 01:09:10"
+    },
+    "td3": {
+      "status": "completed",
+      "attempts": 1,
+      "last_episode": 0,
+      "pid": null,
+      "gpu": 1,
+      "started_epoch": 1797775237.6689746,
+      "pending_resume": false,
+      "pending_fresh": false,
+      "last_episode_check_epoch": 1797775237.6689756,
+      "resumed_from_last_pt": false,
+      "completed_at": "2026-12-21 00:30:55"
+    },
+    "sac": {
+      "status": "completed",
+      "attempts": 1,
+      "last_episode": 0,
+      "pid": null,
+      "gpu": 1,
+      "started_epoch": 1797775247.9771292,
+      "pending_resume": false,
+      "pending_fresh": false,
+      "last_episode_check_epoch": 1797775247.9771304,
+      "resumed_from_last_pt": false,
+      "completed_at": "2026-12-21 00:28:12"
+    },
+    "ppo": {
+      "status": "completed",
+      "attempts": 1,
+      "last_episode": 0,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797775258.2814105,
+      "pending_resume": false,
+      "pending_fresh": false,
+      "last_episode_check_epoch": 1797775258.2814116,
+      "resumed_from_last_pt": false,
+      "completed_at": "2026-12-21 00:40:47"
+    }
+  },
+  "eval": {
+    "K12B_DEV300_sac_ep1000": {
+      "job_id": "K12B_DEV300_sac_ep1000",
+      "kind": "dev300",
+      "algorithm": "sac",
+      "episode": 1000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_sac/stage_1000.pt",
+      "sha": "fcbd1fc7ef13bd2480ad6956e66a2eba7b34bbda3fd8a6bd01d317e455d99fdb",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/sac/ep1000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_sac_ep1000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797778653.4288466,
+      "last_completed": 0,
+      "last_progress_epoch": 1797778653.4288478,
+      "completed_tasks": 291,
+      "next_task_id": "train:21447",
+      "completed_at": "2026-12-20 23:05:12"
+    },
+    "K12B_DEV300_ppo_ep1000": {
+      "job_id": "K12B_DEV300_ppo_ep1000",
+      "kind": "dev300",
+      "algorithm": "ppo",
+      "episode": 1000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ppo/stage_1000.pt",
+      "sha": "61affb8dc119c03f9a2d7c09f93148c1372feaa8b8647234a228d10bf05c566e",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ppo/ep1000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ppo_ep1000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797777038.6634963,
+      "last_completed": 0,
+      "last_progress_epoch": 1797777038.6634974,
+      "completed_tasks": 298,
+      "next_task_id": "train:21886",
+      "completed_at": "2026-12-20 22:38:57"
+    },
+    "K12B_DEV300_td3_ep1000": {
+      "job_id": "K12B_DEV300_td3_ep1000",
+      "kind": "dev300",
+      "algorithm": "td3",
+      "episode": 1000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_td3/stage_1000.pt",
+      "sha": "029acf2e9a341bc44b550e700fec4c79f4a357b19b7888d953acb1a945e5778a",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/td3/ep1000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_td3_ep1000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797779113.5857544,
+      "last_completed": 0,
+      "last_progress_epoch": 1797779113.5857556,
+      "completed_tasks": 294,
+      "next_task_id": "train:21658",
+      "completed_at": "2026-12-20 23:12:54"
+    },
+    "K12B_DEV300_ddpg_ep1000": {
+      "job_id": "K12B_DEV300_ddpg_ep1000",
+      "kind": "dev300",
+      "algorithm": "ddpg",
+      "episode": 1000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ddpg/stage_1000.pt",
+      "sha": "5455c3ea28ebd9a89410b01ed996e60c87d0297dc13bd21ab25d453f223c1e80",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ddpg/ep1000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ddpg_ep1000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797777537.8948364,
+      "last_completed": 0,
+      "last_progress_epoch": 1797777537.894838,
+      "completed_tasks": 298,
+      "next_task_id": "train:21886",
+      "completed_at": "2026-12-20 22:47:29"
+    },
+    "K12B_DEV300_dqn_ep1000": {
+      "job_id": "K12B_DEV300_dqn_ep1000",
+      "kind": "dev300",
+      "algorithm": "dqn",
+      "episode": 1000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_dqn/stage_1000.pt",
+      "sha": "c429393245da99693944c3009d86548472ecfd8fbf532bd82d2d97ee4924e6ee",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/dqn/ep1000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_dqn_ep1000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797778050.227394,
+      "last_completed": 0,
+      "last_progress_epoch": 1797778050.227395,
+      "completed_tasks": 296,
+      "next_task_id": "train:21841",
+      "completed_at": "2026-12-20 22:57:31"
+    },
+    "K12B_DEV300_sac_ep1500": {
+      "job_id": "K12B_DEV300_sac_ep1500",
+      "kind": "dev300",
+      "algorithm": "sac",
+      "episode": 1500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_sac/stage_1500.pt",
+      "sha": "6c42b59f3b7968d32f201d09ab6d4067ed47c6d50585a998e5ff622fc349a3ee",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/sac/ep1500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_sac_ep1500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797781297.0912497,
+      "last_completed": 0,
+      "last_progress_epoch": 1797781297.091251,
+      "completed_tasks": 292,
+      "next_task_id": "train:21607",
+      "completed_at": "2026-12-20 23:49:23"
+    },
+    "K12B_DEV300_ppo_ep1500": {
+      "job_id": "K12B_DEV300_ppo_ep1500",
+      "kind": "dev300",
+      "algorithm": "ppo",
+      "episode": 1500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ppo/stage_1500.pt",
+      "sha": "2b5e63c638df542e119ac224daf13114889dbe3a9eb0e520f5236615fbb57bb9",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ppo/ep1500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ppo_ep1500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797780790.7379968,
+      "last_completed": 0,
+      "last_progress_epoch": 1797780790.737998,
+      "completed_tasks": 292,
+      "next_task_id": "train:21607",
+      "completed_at": "2026-12-20 23:41:33"
+    },
+    "K12B_DEV300_td3_ep1500": {
+      "job_id": "K12B_DEV300_td3_ep1500",
+      "kind": "dev300",
+      "algorithm": "td3",
+      "episode": 1500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_td3/stage_1500.pt",
+      "sha": "74876c2ececfae02b7a9faaccf0c73587653ded7899aa2b2c0c9ac4c3ad1111b",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/td3/ep1500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_td3_ep1500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797781767.1558852,
+      "last_completed": 0,
+      "last_progress_epoch": 1797781767.1558864,
+      "completed_tasks": 293,
+      "next_task_id": "train:21625",
+      "completed_at": "2026-12-20 23:57:19"
+    },
+    "K12B_DEV300_ddpg_ep1500": {
+      "job_id": "K12B_DEV300_ddpg_ep1500",
+      "kind": "dev300",
+      "algorithm": "ddpg",
+      "episode": 1500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ddpg/stage_1500.pt",
+      "sha": "de4e78e67dc09d8f9c442be12806f7eb95382502f55f24f9242270ae94844730",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ddpg/ep1500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ddpg_ep1500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797779576.7714715,
+      "last_completed": 0,
+      "last_progress_epoch": 1797779576.7714725,
+      "completed_tasks": 293,
+      "next_task_id": "train:21625",
+      "completed_at": "2026-12-20 23:23:31"
+    },
+    "K12B_DEV300_dqn_ep1500": {
+      "job_id": "K12B_DEV300_dqn_ep1500",
+      "kind": "dev300",
+      "algorithm": "dqn",
+      "episode": 1500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_dqn/stage_1500.pt",
+      "sha": "ab506e79bfb5d0550db1b71bde004ed082d6fe5b51933619a060e5bc5f3d00af",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/dqn/ep1500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_dqn_ep1500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797780212.911519,
+      "last_completed": 0,
+      "last_progress_epoch": 1797780212.91152,
+      "completed_tasks": 296,
+      "next_task_id": "train:21841",
+      "completed_at": "2026-12-20 23:33:07"
+    },
+    "K12B_DEV300_sac_ep2000": {
+      "job_id": "K12B_DEV300_sac_ep2000",
+      "kind": "dev300",
+      "algorithm": "sac",
+      "episode": 2000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_sac/stage_2000.pt",
+      "sha": "5deaf79aaf490a2a2efe0835309437de31b7c8b746500507ad8774d6c3396771",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/sac/ep2000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_sac_ep2000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797783943.099229,
+      "last_completed": 0,
+      "last_progress_epoch": 1797783943.0992303,
+      "completed_tasks": 288,
+      "next_task_id": "train:21231",
+      "completed_at": "2026-12-21 00:33:21"
+    },
+    "K12B_DEV300_ppo_ep2000": {
+      "job_id": "K12B_DEV300_ppo_ep2000",
+      "kind": "dev300",
+      "algorithm": "ppo",
+      "episode": 2000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ppo/stage_2000.pt",
+      "sha": "e4fa754570a1bec891ec3fd2e69f8462b1ea58ba19df2618de5921e97574dd82",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ppo/ep2000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ppo_ep2000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797783419.414068,
+      "last_completed": 0,
+      "last_progress_epoch": 1797783419.4140692,
+      "completed_tasks": 297,
+      "next_task_id": "train:21851",
+      "completed_at": "2026-12-21 00:25:37"
+    },
+    "K12B_DEV300_td3_ep2000": {
+      "job_id": "K12B_DEV300_td3_ep2000",
+      "kind": "dev300",
+      "algorithm": "td3",
+      "episode": 2000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_td3/stage_2000.pt",
+      "sha": "7f29454a68d8ad2ced6aa21dcd01c7f46b7f8aef8af32a93779300c77d022d70",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/td3/ep2000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_td3_ep2000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 1,
+      "started_epoch": 1797784097.8857512,
+      "last_completed": 0,
+      "last_progress_epoch": 1797784097.8857527,
+      "completed_tasks": 293,
+      "next_task_id": "train:21625",
+      "completed_at": "2026-12-21 00:36:10"
+    },
+    "K12B_DEV300_dqn_ep2000": {
+      "job_id": "K12B_DEV300_dqn_ep2000",
+      "kind": "dev300",
+      "algorithm": "dqn",
+      "episode": 2000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_dqn/stage_2000.pt",
+      "sha": "1138f99943a844fb37f5d833bee73bb5b27b24d1c9fe771e6431b87cc7b927bf",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/dqn/ep2000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_dqn_ep2000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797782862.5570962,
+      "last_completed": 0,
+      "last_progress_epoch": 1797782862.5570977,
+      "completed_tasks": 292,
+      "next_task_id": "train:21607",
+      "completed_at": "2026-12-21 00:16:56"
+    },
+    "K12B_DEV300_ddpg_ep2000": {
+      "job_id": "K12B_DEV300_ddpg_ep2000",
+      "kind": "dev300",
+      "algorithm": "ddpg",
+      "episode": 2000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ddpg/stage_2000.pt",
+      "sha": "0fdbed0461dddf41d34325b93df1f1c3efb5467b13691d0bcc8d3f67129ce487",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ddpg/ep2000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ddpg_ep2000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797782243.57802,
+      "last_completed": 0,
+      "last_progress_epoch": 1797782243.578021,
+      "completed_tasks": 299,
+      "next_task_id": "train:21933"
+    },
+    "K12B_DEV300_sac_ep2500": {
+      "job_id": "K12B_DEV300_sac_ep2500",
+      "kind": "dev300",
+      "algorithm": "sac",
+      "episode": 2500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_sac/stage_2500.pt",
+      "sha": "3ecfa7e7e27a0d328cd7b60470ec8abe2ca096970b710c8ae21e0360d2230a16",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/sac/ep2500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_sac_ep2500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 1,
+      "started_epoch": 1797784261.3414075,
+      "last_completed": 0,
+      "last_progress_epoch": 1797784261.3414087,
+      "completed_tasks": 298,
+      "next_task_id": "train:21886"
+    },
+    "K12B_DEV300_ppo_ep2500": {
+      "job_id": "K12B_DEV300_ppo_ep2500",
+      "kind": "dev300",
+      "algorithm": "ppo",
+      "episode": 2500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ppo/stage_2500.pt",
+      "sha": "b3494c998bf54146627a5750eaf3f6e153ac648ae3c2327250a5e8dc17a9133b",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ppo/ep2500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ppo_ep2500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797784853.5480845,
+      "last_completed": 0,
+      "last_progress_epoch": 1797784853.5480855,
+      "completed_tasks": 294,
+      "next_task_id": "train:21658",
+      "completed_at": "2026-12-21 00:49:11"
+    },
+    "K12B_DEV300_td3_ep2500": {
+      "job_id": "K12B_DEV300_td3_ep2500",
+      "kind": "dev300",
+      "algorithm": "td3",
+      "episode": 2500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_td3/stage_2500.pt",
+      "sha": "d266bb9f92eec4584ab6fbad429ce53a59654c18b86a091324267d7bb2474004",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/td3/ep2500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_td3_ep2500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797784407.4231699,
+      "last_completed": 0,
+      "last_progress_epoch": 1797784407.4231708,
+      "completed_tasks": 295,
+      "next_task_id": "train:21755",
+      "completed_at": "2026-12-21 00:41:30"
+    },
+    "K12B_DEV300_sac_ep3000": {
+      "job_id": "K12B_DEV300_sac_ep3000",
+      "kind": "dev300",
+      "algorithm": "sac",
+      "episode": 3000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_sac/stage_3000.pt",
+      "sha": "454b77bd5bc9bc44433566837b7f6b3db634a1e88c48c0398c95f93df9e54b88",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/sac/ep3000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_sac_ep3000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797785516.6373107,
+      "last_completed": 0,
+      "last_progress_epoch": 1797785516.6373117,
+      "completed_tasks": 290,
+      "next_task_id": "train:21357",
+      "completed_at": "2026-12-21 00:59:47"
+    },
+    "K12B_DEV300_dqn_ep2500": {
+      "job_id": "K12B_DEV300_dqn_ep2500",
+      "kind": "dev300",
+      "algorithm": "dqn",
+      "episode": 2500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_dqn/stage_2500.pt",
+      "sha": "805ac3c58f51afb412dbdfc059ec118ea82282326b1cec4f5eae678e22e68b55",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/dqn/ep2500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_dqn_ep2500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 1,
+      "started_epoch": 1797784745.73715,
+      "last_completed": 0,
+      "last_progress_epoch": 1797784745.7371507,
+      "completed_tasks": 296,
+      "next_task_id": "train:21841",
+      "completed_at": "2026-12-21 00:49:33"
+    },
+    "K12B_DEV300_ddpg_ep2500": {
+      "job_id": "K12B_DEV300_ddpg_ep2500",
+      "kind": "dev300",
+      "algorithm": "ddpg",
+      "episode": 2500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ddpg/stage_2500.pt",
+      "sha": "385f6867db18a739b6be755ac4e0dcd65e94c8f66ca6c7521674f15479f5f4dc",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ddpg/ep2500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ddpg_ep2500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 1,
+      "started_epoch": 1797784576.8820944,
+      "last_completed": 0,
+      "last_progress_epoch": 1797784576.8820953,
+      "completed_tasks": 295,
+      "next_task_id": "train:21755",
+      "completed_at": "2026-12-21 00:45:31"
+    },
+    "K12B_DEV300_ppo_ep3000": {
+      "job_id": "K12B_DEV300_ppo_ep3000",
+      "kind": "dev300",
+      "algorithm": "ppo",
+      "episode": 3000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ppo/stage_3000.pt",
+      "sha": "c7e918d6def56ad585fb178e19462ff9620c5932a6f1d78ce4b0fb518a9fac61",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ppo/ep3000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ppo_ep3000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 1,
+      "started_epoch": 1797785380.4356542,
+      "last_completed": 0,
+      "last_progress_epoch": 1797785380.435655,
+      "completed_tasks": 289,
+      "next_task_id": "train:21345",
+      "completed_at": "2026-12-21 00:58:42"
+    },
+    "K12B_DEV300_td3_ep3000": {
+      "job_id": "K12B_DEV300_td3_ep3000",
+      "kind": "dev300",
+      "algorithm": "td3",
+      "episode": 3000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_td3/stage_3000.pt",
+      "sha": "40c0d4fe4108e9615509d24ef4fb29e69de8739d38440819801ee39460be9585",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/td3/ep3000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_td3_ep3000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 1,
+      "started_epoch": 1797785812.3683405,
+      "last_completed": 0,
+      "last_progress_epoch": 1797785812.3683412,
+      "completed_tasks": 290,
+      "next_task_id": "train:21357",
+      "completed_at": "2026-12-21 01:04:49"
+    },
+    "K12B_DEV300_sac_ep3500": {
+      "job_id": "K12B_DEV300_sac_ep3500",
+      "kind": "dev300",
+      "algorithm": "sac",
+      "episode": 3500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_sac/stage_3500.pt",
+      "sha": "5d16acab8b64f3d05a3d69c81829ab6cafdc28908776ecb9ccc8713c27d06932",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/sac/ep3500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_sac_ep3500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 1,
+      "started_epoch": 1797785926.4179058,
+      "last_completed": 0,
+      "last_progress_epoch": 1797785926.417907,
+      "completed_tasks": 294,
+      "next_task_id": "train:21658",
+      "completed_at": "2026-12-21 01:06:46"
+    },
+    "K12B_DEV300_td3_ep3500": {
+      "job_id": "K12B_DEV300_td3_ep3500",
+      "kind": "dev300",
+      "algorithm": "td3",
+      "episode": 3500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_td3/stage_3500.pt",
+      "sha": "335493099639ca1479850ed5870f96fddfd7566d7d476c9514879f85fab3b5d0",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/td3/ep3500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_td3_ep3500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797785949.3462958,
+      "last_completed": 0,
+      "last_progress_epoch": 1797785949.3462968,
+      "completed_tasks": 293,
+      "next_task_id": "train:21625",
+      "completed_at": "2026-12-21 01:07:34"
+    },
+    "K12B_DEV300_dqn_ep3000": {
+      "job_id": "K12B_DEV300_dqn_ep3000",
+      "kind": "dev300",
+      "algorithm": "dqn",
+      "episode": 3000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_dqn/stage_3000.pt",
+      "sha": "a8346641742431ce354a4c5d8be27ceb4b6bf528154c7a14630d471a12e4b3ec",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/dqn/ep3000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_dqn_ep3000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 1,
+      "started_epoch": 1797785138.0771604,
+      "last_completed": 0,
+      "last_progress_epoch": 1797785138.0771613,
+      "completed_tasks": 295,
+      "next_task_id": "train:21755",
+      "completed_at": "2026-12-21 00:56:45"
+    },
+    "K12B_DEV300_ddpg_ep3000": {
+      "job_id": "K12B_DEV300_ddpg_ep3000",
+      "kind": "dev300",
+      "algorithm": "ddpg",
+      "episode": 3000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ddpg/stage_3000.pt",
+      "sha": "dc2bb5bcdd5ad666257ce723075aff8b351b6f0418c650e1df8a421769cc5dc0",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ddpg/ep3000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ddpg_ep3000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797784896.9279277,
+      "last_completed": 0,
+      "last_progress_epoch": 1797784896.9279292,
+      "completed_tasks": 296,
+      "next_task_id": "train:21841",
+      "completed_at": "2026-12-21 00:51:49"
+    },
+    "K12B_DEV300_ppo_ep3500": {
+      "job_id": "K12B_DEV300_ppo_ep3500",
+      "kind": "dev300",
+      "algorithm": "ppo",
+      "episode": 3500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ppo/stage_3500.pt",
+      "sha": "0aa825abbdd7bd5cc97f9887cb05ff43c4eada6872e4be8ba0befc8e51953f46",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ppo/ep3500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ppo_ep3500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 1,
+      "started_epoch": 1797786414.7220843,
+      "last_completed": 0,
+      "last_progress_epoch": 1797786414.7220852,
+      "completed_tasks": 293,
+      "next_task_id": "train:21625",
+      "completed_at": "2026-12-21 01:15:47"
+    },
+    "K12B_DEV300_sac_ep4000": {
+      "job_id": "K12B_DEV300_sac_ep4000",
+      "kind": "dev300",
+      "algorithm": "sac",
+      "episode": 4000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_sac/stage_4000.pt",
+      "sha": "663d0c65a3ecbd6044233d875d6a16de41fb08f8aa35d28540ab4ac3805ecb49",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/sac/ep4000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_sac_ep4000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797786980.5653718,
+      "last_completed": 0,
+      "last_progress_epoch": 1797786980.5653727,
+      "completed_tasks": 290,
+      "next_task_id": "train:21357",
+      "completed_at": "2026-12-21 01:24:09"
+    },
+    "K12B_DEV300_td3_ep4000": {
+      "job_id": "K12B_DEV300_td3_ep4000",
+      "kind": "dev300",
+      "algorithm": "td3",
+      "episode": 4000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_td3/stage_4000.pt",
+      "sha": "9d576da520bd1699edca03d6066710d472bdf30692870c5278c6532f4d2acc1c",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/td3/ep4000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_td3_ep4000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797785995.237342,
+      "last_completed": 0,
+      "last_progress_epoch": 1797785995.237343,
+      "completed_tasks": 287,
+      "next_task_id": "train:21057",
+      "completed_at": "2026-12-21 01:07:34"
+    },
+    "K12B_DEV300_ppo_ep4000": {
+      "job_id": "K12B_DEV300_ppo_ep4000",
+      "kind": "dev300",
+      "algorithm": "ppo",
+      "episode": 4000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ppo/stage_4000.pt",
+      "sha": "e925f184293866dd903925f94145863dffabf54e621fe26f50ae7cf5e8d01af4",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ppo/ep4000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ppo_ep4000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797786462.6389818,
+      "last_completed": 0,
+      "last_progress_epoch": 1797786462.6389832,
+      "completed_tasks": 289,
+      "next_task_id": "train:21345",
+      "completed_at": "2026-12-21 01:16:15"
+    },
+    "K12B_DEV300_dqn_ep3500": {
+      "job_id": "K12B_DEV300_dqn_ep3500",
+      "kind": "dev300",
+      "algorithm": "dqn",
+      "episode": 3500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_dqn/stage_3500.pt",
+      "sha": "f9796bf79f2d4c884fd3d9e18a1c17b2555f9f43676c913127ffc2ce9f6f90e6",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/dqn/ep3500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_dqn_ep3500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797785358.0215158,
+      "last_completed": 0,
+      "last_progress_epoch": 1797785358.021517,
+      "completed_tasks": 298,
+      "next_task_id": "train:21886"
+    },
+    "K12B_DEV300_ddpg_ep3500": {
+      "job_id": "K12B_DEV300_ddpg_ep3500",
+      "kind": "dev300",
+      "algorithm": "ddpg",
+      "episode": 3500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ddpg/stage_3500.pt",
+      "sha": "63ca8ed06bb7e92b81aed09cfad5aed6c1fd16f7c3b9281127f0b9230c0e485f",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ddpg/ep3500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ddpg_ep3500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 1,
+      "started_epoch": 1797786296.891752,
+      "last_completed": 0,
+      "last_progress_epoch": 1797786296.8917532,
+      "completed_tasks": 298,
+      "next_task_id": "train:21886"
+    },
+    "K12B_DEV300_sac_ep4500": {
+      "job_id": "K12B_DEV300_sac_ep4500",
+      "kind": "dev300",
+      "algorithm": "sac",
+      "episode": 4500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_sac/stage_4500.pt",
+      "sha": "791687c3f8364d7b10374af747870c93ba62d7e8097a32e4b82988b7d174be08",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/sac/ep4500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_sac_ep4500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 0,
+      "started_epoch": 1797787106.4236996,
+      "last_completed": 0,
+      "last_progress_epoch": 1797787106.4237008,
+      "completed_tasks": 289,
+      "next_task_id": "train:21345",
+      "completed_at": "2026-12-21 01:26:44"
+    },
+    "K12B_DEV300_td3_ep4500": {
+      "job_id": "K12B_DEV300_td3_ep4500",
+      "kind": "dev300",
+      "algorithm": "td3",
+      "episode": 4500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_td3/stage_4500.pt",
+      "sha": "42f38252ba746bfe682f5dee2d1e13b89c0740df8257d91945658528cae7e923",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/td3/ep4500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_td3_ep4500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797787458.347323,
+      "last_completed": 0,
+      "last_progress_epoch": 1797787458.3473241,
+      "completed_tasks": 287,
+      "next_task_id": "train:21057",
+      "completed_at": "2026-12-21 01:31:53"
+    },
+    "K12B_DEV300_ppo_ep4500": {
+      "job_id": "K12B_DEV300_ppo_ep4500",
+      "kind": "dev300",
+      "algorithm": "ppo",
+      "episode": 4500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ppo/stage_4500.pt",
+      "sha": "1f0bc87eaf1e36f21341d1d25bb085880f049b071cc0cc15c4257bc2fc3b7721",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ppo/ep4500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ppo_ep4500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 0,
+      "started_epoch": 1797786534.978659,
+      "last_completed": 0,
+      "last_progress_epoch": 1797786534.9786615,
+      "completed_tasks": 292,
+      "next_task_id": "train:21607",
+      "completed_at": "2026-12-21 01:17:52"
+    },
+    "K12B_DEV300_sac_ep5000": {
+      "job_id": "K12B_DEV300_sac_ep5000",
+      "kind": "dev300",
+      "algorithm": "sac",
+      "episode": 5000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_sac/stage_5000.pt",
+      "sha": "404fbfec5fd5bd2e17aa7d69adc2f0cfb02fe4f977ed4141af41ad8dad0f8f4d",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/sac/ep5000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_sac_ep5000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 1,
+      "started_epoch": 1797787561.23721,
+      "last_completed": 0,
+      "last_progress_epoch": 1797787561.2372115,
+      "completed_tasks": 282,
+      "next_task_id": "train:20484",
+      "completed_at": "2026-12-21 01:33:41"
+    },
+    "K12B_DEV300_dqn_ep4000": {
+      "job_id": "K12B_DEV300_dqn_ep4000",
+      "kind": "dev300",
+      "algorithm": "dqn",
+      "episode": 4000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_dqn/stage_4000.pt",
+      "sha": "4745b8886ecdafbfb3ae82e9488a7051ffbe5a7f22c77266ce1f68911854613b",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/dqn/ep4000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_dqn_ep4000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 1,
+      "started_epoch": 1797786955.829725,
+      "last_completed": 0,
+      "last_progress_epoch": 1797786955.829726,
+      "completed_tasks": 297,
+      "next_task_id": "train:21851",
+      "completed_at": "2026-12-21 01:25:51"
+    },
+    "K12B_DEV300_ddpg_ep4000": {
+      "job_id": "K12B_DEV300_ddpg_ep4000",
+      "kind": "dev300",
+      "algorithm": "ddpg",
+      "episode": 4000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ddpg/stage_4000.pt",
+      "sha": "cc6f48fc08ae2d7bbb2384319b5700a5c30b976821a5c54f5401ae4473d5f683",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ddpg/ep4000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ddpg_ep4000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 0,
+      "started_epoch": 1797786438.4762886,
+      "last_completed": 0,
+      "last_progress_epoch": 1797786438.4762897,
+      "completed_tasks": 290,
+      "next_task_id": "train:21357",
+      "completed_at": "2026-12-21 01:17:31"
+    },
+    "K12B_DEV300_td3_ep5000": {
+      "job_id": "K12B_DEV300_td3_ep5000",
+      "kind": "dev300",
+      "algorithm": "td3",
+      "episode": 5000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_td3/stage_5000.pt",
+      "sha": "c63555cff2209403a4330bbcd2724ed2004b740ce032d1e945fb0ec80793b39c",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/td3/ep5000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_td3_ep5000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 0,
+      "started_epoch": 1797787613.7110264,
+      "last_completed": 0,
+      "last_progress_epoch": 1797787613.7110274,
+      "completed_tasks": 287,
+      "next_task_id": "train:21057",
+      "completed_at": "2026-12-21 01:34:28"
+    },
+    "K12B_DEV300_ppo_ep5000": {
+      "job_id": "K12B_DEV300_ppo_ep5000",
+      "kind": "dev300",
+      "algorithm": "ppo",
+      "episode": 5000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ppo/stage_5000.pt",
+      "sha": "50e821f857c0b8bd2aac2ee1fa747365705f5fa6b9cdd1ef9a18d382390f0bd7",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ppo/ep5000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ppo_ep5000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 1,
+      "started_epoch": 1797786930.7579694,
+      "last_completed": 0,
+      "last_progress_epoch": 1797786930.75797,
+      "completed_tasks": 297,
+      "next_task_id": "train:21851"
+    },
+    "K12B_DEV300_dqn_ep4500": {
+      "job_id": "K12B_DEV300_dqn_ep4500",
+      "kind": "dev300",
+      "algorithm": "dqn",
+      "episode": 4500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_dqn/stage_4500.pt",
+      "sha": "902c670fbcaf221d79207fc012b194bfb3e46665c15efad5ab60c836f307471d",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/dqn/ep4500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_dqn_ep4500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 0,
+      "started_epoch": 1797787081.3754902,
+      "last_completed": 0,
+      "last_progress_epoch": 1797787081.3754916,
+      "completed_tasks": 296,
+      "next_task_id": "train:21841",
+      "completed_at": "2026-12-21 01:28:26"
+    },
+    "K12B_DEV300_ddpg_ep4500": {
+      "job_id": "K12B_DEV300_ddpg_ep4500",
+      "kind": "dev300",
+      "algorithm": "ddpg",
+      "episode": 4500,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ddpg/stage_4500.pt",
+      "sha": "bf4d9006ad941f974f66ab6b418ff28d2159475891f91fb54c72d0e88d8fb881",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ddpg/ep4500",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ddpg_ep4500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797786486.7101316,
+      "last_completed": 0,
+      "last_progress_epoch": 1797786486.7101328,
+      "completed_tasks": 290,
+      "next_task_id": "train:21357",
+      "completed_at": "2026-12-21 01:17:52"
+    },
+    "K12B_DEV300_dqn_ep5000": {
+      "job_id": "K12B_DEV300_dqn_ep5000",
+      "kind": "dev300",
+      "algorithm": "dqn",
+      "episode": 5000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_dqn/stage_5000.pt",
+      "sha": "869ac1fb9088950f3e9f2a40beb4081b151584ad0f5003acdbf6ff833bcae081",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/dqn/ep5000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_dqn_ep5000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797787131.505425,
+      "last_completed": 0,
+      "last_progress_epoch": 1797787131.505426,
+      "completed_tasks": 293,
+      "next_task_id": "train:21625",
+      "completed_at": "2026-12-21 01:29:17"
+    },
+    "K12B_DEV300_ddpg_ep5000": {
+      "job_id": "K12B_DEV300_ddpg_ep5000",
+      "kind": "dev300",
+      "algorithm": "ddpg",
+      "episode": 5000,
+      "priority": 30,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ddpg/stage_5000.pt",
+      "sha": "088947bc44de3429ec880615b68270dd557221ad0b3947e1eaa043f2be1e30b6",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/dev300/ddpg/ep5000",
+      "n_tasks": 300,
+      "split": "dev300",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_DEV300_ddpg_ep5000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 0,
+      "started_epoch": 1797787715.6349547,
+      "last_completed": 0,
+      "last_progress_epoch": 1797787715.6349561,
+      "completed_tasks": 287,
+      "next_task_id": "train:21057",
+      "completed_at": "2026-12-21 01:39:05"
+    },
+    "K12B_VAL_SEEN_ppo_ep5000": {
+      "job_id": "K12B_VAL_SEEN_ppo_ep5000",
+      "kind": "val_seen",
+      "algorithm": "ppo",
+      "episode": 5000,
+      "priority": 20,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ppo/stage_5000.pt",
+      "sha": "50e821f857c0b8bd2aac2ee1fa747365705f5fa6b9cdd1ef9a18d382390f0bd7",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/val_seen/ppo",
+      "n_tasks": 2498,
+      "split": "val_seen",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_VAL_SEEN_ppo_ep5000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 1,
+      "started_epoch": 1797787510.6300356,
+      "last_completed": 0,
+      "last_progress_epoch": 1797787510.630037,
+      "completed_tasks": 2491,
+      "next_task_id": "val_seen:00678",
+      "completed_at": "2026-12-21 02:44:57"
+    },
+    "K12B_VAL_SEEN_dqn_ep4500": {
+      "job_id": "K12B_VAL_SEEN_dqn_ep4500",
+      "kind": "val_seen",
+      "algorithm": "dqn",
+      "episode": 4500,
+      "priority": 20,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_dqn/stage_4500.pt",
+      "sha": "902c670fbcaf221d79207fc012b194bfb3e46665c15efad5ab60c836f307471d",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/val_seen/dqn",
+      "n_tasks": 2498,
+      "split": "val_seen",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_VAL_SEEN_dqn_ep4500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 2,
+      "started_epoch": 1797787769.4052954,
+      "last_completed": 0,
+      "last_progress_epoch": 1797787769.405296,
+      "completed_tasks": 2497,
+      "next_task_id": "val_seen:02052"
+    },
+    "K12B_VAL_SEEN_sac_ep1000": {
+      "job_id": "K12B_VAL_SEEN_sac_ep1000",
+      "kind": "val_seen",
+      "algorithm": "sac",
+      "episode": 1000,
+      "priority": 20,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_sac/stage_1000.pt",
+      "sha": "fcbd1fc7ef13bd2480ad6956e66a2eba7b34bbda3fd8a6bd01d317e455d99fdb",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/val_seen/sac",
+      "n_tasks": 2498,
+      "split": "val_seen",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_VAL_SEEN_sac_ep1000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 1,
+      "started_epoch": 1797788027.1241024,
+      "last_completed": 0,
+      "last_progress_epoch": 1797788027.124103,
+      "completed_tasks": 2486,
+      "next_task_id": "val_seen:00226",
+      "completed_at": "2026-12-21 02:44:35"
+    },
+    "K12B_VAL_SEEN_td3_ep5000": {
+      "job_id": "K12B_VAL_SEEN_td3_ep5000",
+      "kind": "val_seen",
+      "algorithm": "td3",
+      "episode": 5000,
+      "priority": 20,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_td3/stage_5000.pt",
+      "sha": "c63555cff2209403a4330bbcd2724ed2004b740ce032d1e945fb0ec80793b39c",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/val_seen/td3",
+      "n_tasks": 2498,
+      "split": "val_seen",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_VAL_SEEN_td3_ep5000.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 0,
+      "started_epoch": 1797788080.1455932,
+      "last_completed": 0,
+      "last_progress_epoch": 1797788080.1455941,
+      "completed_tasks": 2490,
+      "next_task_id": "val_seen:01989",
+      "completed_at": "2026-12-21 02:45:46"
+    },
+    "K12B_VAL_SEEN_ddpg_ep1500": {
+      "job_id": "K12B_VAL_SEEN_ddpg_ep1500",
+      "kind": "val_seen",
+      "algorithm": "ddpg",
+      "episode": 1500,
+      "priority": 20,
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12/K12-B/D_ddpg/stage_1500.pt",
+      "sha": "de4e78e67dc09d8f9c442be12806f7eb95382502f55f24f9242270ae94844730",
+      "out": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_expert_level_action/k12b/val_seen/ddpg",
+      "n_tasks": 2498,
+      "split": "val_seen",
+      "log": "/data/citynav_mec/logs/p9_k12b/eval_logs/K12B_VAL_SEEN_ddpg_ep1500.log",
+      "status": "completed",
+      "attempts": 1,
+      "pid": null,
+      "gpu": 0,
+      "started_epoch": 1797788357.252181,
+      "last_completed": 0,
+      "last_progress_epoch": 1797788357.2521822,
+      "completed_tasks": 2497,
+      "next_task_id": "val_seen:02052"
+    }
+  },
+  "samples": {
+    "dqn": [
+      [
+        1797793890.6022003,
+        5000
+      ],
+      [
+        1797793915.5400555,
+        5000
+      ],
+      [
+        1797793940.471346,
+        5000
+      ],
+      [
+        1797793965.4400444,
+        5000
+      ],
+      [
+        1797793990.4171045,
+        5000
+      ],
+      [
+        1797794015.3570964,
+        5000
+      ],
+      [
+        1797794040.286154,
+        5000
+      ],
+      [
+        1797794065.2074983,
+        5000
+      ],
+      [
+        1797794090.1453779,
+        5000
+      ],
+      [
+        1797794115.112233,
+        5000
+      ],
+      [
+        1797794140.143788,
+        5000
+      ],
+      [
+        1797794165.128192,
+        5000
+      ],
+      [
+        1797794191.7208776,
+        5000
+      ],
+      [
+        1797794216.6403909,
+        5000
+      ],
+      [
+        1797794241.571869,
+        5000
+      ],
+      [
+        1797794266.6125867,
+        5000
+      ],
+      [
+        1797794291.766062,
+        5000
+      ],
+      [
+        1797794316.8595278,
+        5000
+      ],
+      [
+        1797794341.9319742,
+        5000
+      ],
+      [
+        1797794367.009732,
+        5000
+      ],
+      [
+        1797794392.2006228,
+        5000
+      ],
+      [
+        1797794417.3666165,
+        5000
+      ],
+      [
+        1797794442.4422133,
+        5000
+      ],
+      [
+        1797794467.626993,
+        5000
+      ],
+      [
+        1797794494.5564349,
+        5000
+      ],
+      [
+        1797794519.6413777,
+        5000
+      ],
+      [
+        1797794544.745304,
+        5000
+      ],
+      [
+        1797794569.8763425,
+        5000
+      ],
+      [
+        1797794594.9694347,
+        5000
+      ],
+      [
+        1797794620.0627494,
+        5000
+      ],
+      [
+        1797794645.1929471,
+        5000
+      ],
+      [
+        1797794670.255066,
+        5000
+      ],
+      [
+        1797794695.3274705,
+        5000
+      ],
+      [
+        1797794720.4393904,
+        5000
+      ],
+      [
+        1797794745.5574582,
+        5000
+      ],
+      [
+        1797794770.6644695,
+        5000
+      ],
+      [
+        1797794797.4796987,
+        5000
+      ],
+      [
+        1797794822.7032444,
+        5000
+      ],
+      [
+        1797794847.8220913,
+        5000
+      ],
+      [
+        1797794872.8668735,
+        5000
+      ],
+      [
+        1797794897.8899288,
+        5000
+      ],
+      [
+        1797794922.913222,
+        5000
+      ],
+      [
+        1797794948.008238,
+        5000
+      ],
+      [
+        1797794973.172982,
+        5000
+      ],
+      [
+        1797794998.332468,
+        5000
+      ],
+      [
+        1797795023.3893797,
+        5000
+      ],
+      [
+        1797795048.4099157,
+        5000
+      ],
+      [
+        1797795073.43213,
+        5000
+      ],
+      [
+        1797795100.1910012,
+        5000
+      ],
+      [
+        1797795125.2576451,
+        5000
+      ],
+      [
+        1797795150.285441,
+        5000
+      ],
+      [
+        1797795175.3120465,
+        5000
+      ],
+      [
+        1797795200.4171858,
+        5000
+      ],
+      [
+        1797795225.457245,
+        5000
+      ],
+      [
+        1797795250.510463,
+        5000
+      ],
+      [
+        1797795275.5558286,
+        5000
+      ],
+      [
+        1797795300.6541033,
+        5000
+      ],
+      [
+        1797795325.782196,
+        5000
+      ],
+      [
+        1797795350.906351,
+        5000
+      ],
+      [
+        1797795375.9880438,
+        5000
+      ],
+      [
+        1797795402.7342093,
+        5000
+      ],
+      [
+        1797795427.8731651,
+        5000
+      ],
+      [
+        1797795453.0002573,
+        5000
+      ],
+      [
+        1797795478.0493052,
+        5000
+      ],
+      [
+        1797795503.0776708,
+        5000
+      ],
+      [
+        1797795528.086229,
+        5000
+      ],
+      [
+        1797795553.1538572,
+        5000
+      ],
+      [
+        1797795578.3216147,
+        5000
+      ],
+      [
+        1797795603.4614422,
+        5000
+      ],
+      [
+        1797795628.5610745,
+        5000
+      ],
+      [
+        1797795653.6799242,
+        5000
+      ],
+      [
+        1797795678.1347878,
+        5000
+      ],
+      [
+        1797795703.7685862,
+        5000
+      ],
+      [
+        1797795727.837347,
+        5000
+      ],
+      [
+        1797795751.8884578,
+        5000
+      ],
+      [
+        1797795775.8720872,
+        5000
+      ],
+      [
+        1797795799.8754892,
+        5000
+      ],
+      [
+        1797795823.8742518,
+        5000
+      ],
+      [
+        1797795847.887427,
+        5000
+      ],
+      [
+        1797795871.9143999,
+        5000
+      ],
+      [
+        1797795896.0852733,
+        5000
+      ],
+      [
+        1797795920.1923566,
+        5000
+      ],
+      [
+        1797795944.4724112,
+        5000
+      ],
+      [
+        1797795968.6743565,
+        5000
+      ],
+      [
+        1797795992.7928364,
+        5000
+      ],
+      [
+        1797796018.4415443,
+        5000
+      ],
+      [
+        1797796042.4714978,
+        5000
+      ],
+      [
+        1797796066.5209515,
+        5000
+      ],
+      [
+        1797796090.5541794,
+        5000
+      ],
+      [
+        1797796114.630382,
+        5000
+      ],
+      [
+        1797796138.6872344,
+        5000
+      ],
+      [
+        1797796162.7041078,
+        5000
+      ],
+      [
+        1797796186.8516135,
+        5000
+      ],
+      [
+        1797796210.9525058,
+        5000
+      ],
+      [
+        1797796234.9806058,
+        5000
+      ],
+      [
+        1797796258.949507,
+        5000
+      ],
+      [
+        1797796282.9594035,
+        5000
+      ]
+    ],
+    "ddpg": [
+      [
+        1797793890.781049,
+        5000
+      ],
+      [
+        1797793915.7114837,
+        5000
+      ],
+      [
+        1797793940.6425867,
+        5000
+      ],
+      [
+        1797793965.613674,
+        5000
+      ],
+      [
+        1797793990.589876,
+        5000
+      ],
+      [
+        1797794015.529315,
+        5000
+      ],
+      [
+        1797794040.4610813,
+        5000
+      ],
+      [
+        1797794065.3875468,
+        5000
+      ],
+      [
+        1797794090.358529,
+        5000
+      ],
+      [
+        1797794115.283845,
+        5000
+      ],
+      [
+        1797794140.3163319,
+        5000
+      ],
+      [
+        1797794165.3021681,
+        5000
+      ],
+      [
+        1797794191.89433,
+        5000
+      ],
+      [
+        1797794216.813087,
+        5000
+      ],
+      [
+        1797794241.7442925,
+        5000
+      ],
+      [
+        1797794266.7888732,
+        5000
+      ],
+      [
+        1797794291.9385314,
+        5000
+      ],
+      [
+        1797794317.0347443,
+        5000
+      ],
+      [
+        1797794342.1065829,
+        5000
+      ],
+      [
+        1797794367.1884737,
+        5000
+      ],
+      [
+        1797794392.3832495,
+        5000
+      ],
+      [
+        1797794417.5404708,
+        5000
+      ],
+      [
+        1797794442.6251175,
+        5000
+      ],
+      [
+        1797794467.802766,
+        5000
+      ],
+      [
+        1797794494.734561,
+        5000
+      ],
+      [
+        1797794519.8148186,
+        5000
+      ],
+      [
+        1797794544.9229634,
+        5000
+      ],
+      [
+        1797794570.0574965,
+        5000
+      ],
+      [
+        1797794595.1422431,
+        5000
+      ],
+      [
+        1797794620.2437718,
+        5000
+      ],
+      [
+        1797794645.363908,
+        5000
+      ],
+      [
+        1797794670.431076,
+        5000
+      ],
+      [
+        1797794695.501141,
+        5000
+      ],
+      [
+        1797794720.6117117,
+        5000
+      ],
+      [
+        1797794745.7269104,
+        5000
+      ],
+      [
+        1797794770.8415897,
+        5000
+      ],
+      [
+        1797794797.661273,
+        5000
+      ],
+      [
+        1797794822.8806703,
+        5000
+      ],
+      [
+        1797794847.9944098,
+        5000
+      ],
+      [
+        1797794873.0390275,
+        5000
+      ],
+      [
+        1797794898.0619195,
+        5000
+      ],
+      [
+        1797794923.0857902,
+        5000
+      ],
+      [
+        1797794948.184492,
+        5000
+      ],
+      [
+        1797794973.344004,
+        5000
+      ],
+      [
+        1797794998.5045145,
+        5000
+      ],
+      [
+        1797795023.5617156,
+        5000
+      ],
+      [
+        1797795048.5825486,
+        5000
+      ],
+      [
+        1797795073.6115863,
+        5000
+      ],
+      [
+        1797795100.3639843,
+        5000
+      ],
+      [
+        1797795125.4329243,
+        5000
+      ],
+      [
+        1797795150.4586382,
+        5000
+      ],
+      [
+        1797795175.5258121,
+        5000
+      ],
+      [
+        1797795200.5924551,
+        5000
+      ],
+      [
+        1797795225.6332905,
+        5000
+      ],
+      [
+        1797795250.683581,
+        5000
+      ],
+      [
+        1797795275.72893,
+        5000
+      ],
+      [
+        1797795300.8323636,
+        5000
+      ],
+      [
+        1797795325.9647954,
+        5000
+      ],
+      [
+        1797795351.0829875,
+        5000
+      ],
+      [
+        1797795376.1616113,
+        5000
+      ],
+      [
+        1797795402.9146035,
+        5000
+      ],
+      [
+        1797795428.0481105,
+        5000
+      ],
+      [
+        1797795453.1743376,
+        5000
+      ],
+      [
+        1797795478.2254946,
+        5000
+      ],
+      [
+        1797795503.2499816,
+        5000
+      ],
+      [
+        1797795528.2582705,
+        5000
+      ],
+      [
+        1797795553.329265,
+        5000
+      ],
+      [
+        1797795578.49542,
+        5000
+      ],
+      [
+        1797795603.6339538,
+        5000
+      ],
+      [
+        1797795628.7389145,
+        5000
+      ],
+      [
+        1797795653.85538,
+        5000
+      ],
+      [
+        1797795678.298347,
+        5000
+      ],
+      [
+        1797795703.9330752,
+        5000
+      ],
+      [
+        1797795728.008376,
+        5000
+      ],
+      [
+        1797795752.0517707,
+        5000
+      ],
+      [
+        1797795776.0326347,
+        5000
+      ],
+      [
+        1797795800.0373735,
+        5000
+      ],
+      [
+        1797795824.0365002,
+        5000
+      ],
+      [
+        1797795848.0511024,
+        5000
+      ],
+      [
+        1797795872.0811417,
+        5000
+      ],
+      [
+        1797795896.2507627,
+        5000
+      ],
+      [
+        1797795920.3547568,
+        5000
+      ],
+      [
+        1797795944.6330407,
+        5000
+      ],
+      [
+        1797795968.8380299,
+        5000
+      ],
+      [
+        1797795992.9548836,
+        5000
+      ],
+      [
+        1797796018.6021643,
+        5000
+      ],
+      [
+        1797796042.6341138,
+        5000
+      ],
+      [
+        1797796066.682324,
+        5000
+      ],
+      [
+        1797796090.7156267,
+        5000
+      ],
+      [
+        1797796114.7941394,
+        5000
+      ],
+      [
+        1797796138.8486261,
+        5000
+      ],
+      [
+        1797796162.87308,
+        5000
+      ],
+      [
+        1797796187.0160573,
+        5000
+      ],
+      [
+        1797796211.1176293,
+        5000
+      ],
+      [
+        1797796235.1415284,
+        5000
+      ],
+      [
+        1797796259.1101549,
+        5000
+      ],
+      [
+        1797796283.1309483,
+        5000
+      ]
+    ],
+    "td3": [
+      [
+        1797793890.9541914,
+        5000
+      ],
+      [
+        1797793915.878563,
+        5000
+      ],
+      [
+        1797793940.8160768,
+        5000
+      ],
+      [
+        1797793965.7831063,
+        5000
+      ],
+      [
+        1797793990.7595375,
+        5000
+      ],
+      [
+        1797794015.6996012,
+        5000
+      ],
+      [
+        1797794040.6315007,
+        5000
+      ],
+      [
+        1797794065.5554876,
+        5000
+      ],
+      [
+        1797794090.5266473,
+        5000
+      ],
+      [
+        1797794115.450458,
+        5000
+      ],
+      [
+        1797794140.4849484,
+        5000
+      ],
+      [
+        1797794165.47509,
+        5000
+      ],
+      [
+        1797794192.0630531,
+        5000
+      ],
+      [
+        1797794216.9798925,
+        5000
+      ],
+      [
+        1797794241.9118986,
+        5000
+      ],
+      [
+        1797794266.961906,
+        5000
+      ],
+      [
+        1797794292.1109908,
+        5000
+      ],
+      [
+        1797794317.202659,
+        5000
+      ],
+      [
+        1797794342.2774541,
+        5000
+      ],
+      [
+        1797794367.3640249,
+        5000
+      ],
+      [
+        1797794392.5660746,
+        5000
+      ],
+      [
+        1797794417.7115288,
+        5000
+      ],
+      [
+        1797794442.7944934,
+        5000
+      ],
+      [
+        1797794467.9830723,
+        5000
+      ],
+      [
+        1797794494.9054172,
+        5000
+      ],
+      [
+        1797794519.9870682,
+        5000
+      ],
+      [
+        1797794545.0908976,
+        5000
+      ],
+      [
+        1797794570.2243552,
+        5000
+      ],
+      [
+        1797794595.3129592,
+        5000
+      ],
+      [
+        1797794620.4211602,
+        5000
+      ],
+      [
+        1797794645.5292206,
+        5000
+      ],
+      [
+        1797794670.6015933,
+        5000
+      ],
+      [
+        1797794695.6729524,
+        5000
+      ],
+      [
+        1797794720.7860434,
+        5000
+      ],
+      [
+        1797794745.8928921,
+        5000
+      ],
+      [
+        1797794771.0124178,
+        5000
+      ],
+      [
+        1797794797.8384688,
+        5000
+      ],
+      [
+        1797794823.05325,
+        5000
+      ],
+      [
+        1797794848.1640244,
+        5000
+      ],
+      [
+        1797794873.2072651,
+        5000
+      ],
+      [
+        1797794898.2289598,
+        5000
+      ],
+      [
+        1797794923.2539253,
+        5000
+      ],
+      [
+        1797794948.3555017,
+        5000
+      ],
+      [
+        1797794973.5125895,
+        5000
+      ],
+      [
+        1797794998.6744866,
+        5000
+      ],
+      [
+        1797795023.7301056,
+        5000
+      ],
+      [
+        1797795048.7531238,
+        5000
+      ],
+      [
+        1797795073.7901707,
+        5000
+      ],
+      [
+        1797795100.5323906,
+        5000
+      ],
+      [
+        1797795125.6001568,
+        5000
+      ],
+      [
+        1797795150.6276119,
+        5000
+      ],
+      [
+        1797795175.6948225,
+        5000
+      ],
+      [
+        1797795200.7640166,
+        5000
+      ],
+      [
+        1797795225.802231,
+        5000
+      ],
+      [
+        1797795250.8516462,
+        5000
+      ],
+      [
+        1797795275.9010243,
+        5000
+      ],
+      [
+        1797795301.001502,
+        5000
+      ],
+      [
+        1797795326.1335,
+        5000
+      ],
+      [
+        1797795351.2537267,
+        5000
+      ],
+      [
+        1797795376.3303072,
+        5000
+      ],
+      [
+        1797795403.0824554,
+        5000
+      ],
+      [
+        1797795428.2170868,
+        5000
+      ],
+      [
+        1797795453.3495963,
+        5000
+      ],
+      [
+        1797795478.3922403,
+        5000
+      ],
+      [
+        1797795503.41746,
+        5000
+      ],
+      [
+        1797795528.4270582,
+        5000
+      ],
+      [
+        1797795553.4981031,
+        5000
+      ],
+      [
+        1797795578.6691716,
+        5000
+      ],
+      [
+        1797795603.804922,
+        5000
+      ],
+      [
+        1797795628.9105468,
+        5000
+      ],
+      [
+        1797795654.0277662,
+        5000
+      ],
+      [
+        1797795678.461856,
+        5000
+      ],
+      [
+        1797795704.087649,
+        5000
+      ],
+      [
+        1797795728.1669831,
+        5000
+      ],
+      [
+        1797795752.207142,
+        5000
+      ],
+      [
+        1797795776.194196,
+        5000
+      ],
+      [
+        1797795800.1944473,
+        5000
+      ],
+      [
+        1797795824.1938322,
+        5000
+      ],
+      [
+        1797795848.2076914,
+        5000
+      ],
+      [
+        1797795872.2409694,
+        5000
+      ],
+      [
+        1797795896.4101067,
+        5000
+      ],
+      [
+        1797795920.5143526,
+        5000
+      ],
+      [
+        1797795944.7924368,
+        5000
+      ],
+      [
+        1797795969.0023234,
+        5000
+      ],
+      [
+        1797795993.111409,
+        5000
+      ],
+      [
+        1797796018.759839,
+        5000
+      ],
+      [
+        1797796042.7925344,
+        5000
+      ],
+      [
+        1797796066.839345,
+        5000
+      ],
+      [
+        1797796090.874142,
+        5000
+      ],
+      [
+        1797796114.9584634,
+        5000
+      ],
+      [
+        1797796139.012623,
+        5000
+      ],
+      [
+        1797796163.0364604,
+        5000
+      ],
+      [
+        1797796187.1706614,
+        5000
+      ],
+      [
+        1797796211.2793581,
+        5000
+      ],
+      [
+        1797796235.3009639,
+        5000
+      ],
+      [
+        1797796259.2677758,
+        5000
+      ],
+      [
+        1797796283.288716,
+        5000
+      ]
+    ],
+    "sac": [
+      [
+        1797793891.1364653,
+        5000
+      ],
+      [
+        1797793916.0578616,
+        5000
+      ],
+      [
+        1797793940.9910672,
+        5000
+      ],
+      [
+        1797793965.9606717,
+        5000
+      ],
+      [
+        1797793990.9367054,
+        5000
+      ],
+      [
+        1797794015.8781304,
+        5000
+      ],
+      [
+        1797794040.8110864,
+        5000
+      ],
+      [
+        1797794065.7301872,
+        5000
+      ],
+      [
+        1797794090.7022653,
+        5000
+      ],
+      [
+        1797794115.6251895,
+        5000
+      ],
+      [
+        1797794140.663656,
+        5000
+      ],
+      [
+        1797794165.6533651,
+        5000
+      ],
+      [
+        1797794192.2371337,
+        5000
+      ],
+      [
+        1797794217.1573162,
+        5000
+      ],
+      [
+        1797794242.0879874,
+        5000
+      ],
+      [
+        1797794267.1417935,
+        5000
+      ],
+      [
+        1797794292.2934208,
+        5000
+      ],
+      [
+        1797794317.3823266,
+        5000
+      ],
+      [
+        1797794342.4527686,
+        5000
+      ],
+      [
+        1797794367.5500457,
+        5000
+      ],
+      [
+        1797794392.7525954,
+        5000
+      ],
+      [
+        1797794417.8925688,
+        5000
+      ],
+      [
+        1797794442.9784968,
+        5000
+      ],
+      [
+        1797794468.1635199,
+        5000
+      ],
+      [
+        1797794495.0878975,
+        5000
+      ],
+      [
+        1797794520.166801,
+        5000
+      ],
+      [
+        1797794545.2725685,
+        5000
+      ],
+      [
+        1797794570.4034243,
+        5000
+      ],
+      [
+        1797794595.4893143,
+        5000
+      ],
+      [
+        1797794620.6088257,
+        5000
+      ],
+      [
+        1797794645.7041018,
+        5000
+      ],
+      [
+        1797794670.7804995,
+        5000
+      ],
+      [
+        1797794695.8522537,
+        5000
+      ],
+      [
+        1797794720.9664252,
+        5000
+      ],
+      [
+        1797794746.0663707,
+        5000
+      ],
+      [
+        1797794771.1916502,
+        5000
+      ],
+      [
+        1797794798.0225735,
+        5000
+      ],
+      [
+        1797794823.2367764,
+        5000
+      ],
+      [
+        1797794848.341164,
+        5000
+      ],
+      [
+        1797794873.385219,
+        5000
+      ],
+      [
+        1797794898.4083757,
+        5000
+      ],
+      [
+        1797794923.431269,
+        5000
+      ],
+      [
+        1797794948.536097,
+        5000
+      ],
+      [
+        1797794973.6979303,
+        5000
+      ],
+      [
+        1797794998.861644,
+        5000
+      ],
+      [
+        1797795023.908987,
+        5000
+      ],
+      [
+        1797795048.9309273,
+        5000
+      ],
+      [
+        1797795073.976883,
+        5000
+      ],
+      [
+        1797795100.709633,
+        5000
+      ],
+      [
+        1797795125.7782986,
+        5000
+      ],
+      [
+        1797795150.806279,
+        5000
+      ],
+      [
+        1797795175.8719509,
+        5000
+      ],
+      [
+        1797795200.9416482,
+        5000
+      ],
+      [
+        1797795225.979122,
+        5000
+      ],
+      [
+        1797795251.0332665,
+        5000
+      ],
+      [
+        1797795276.077573,
+        5000
+      ],
+      [
+        1797795301.1827958,
+        5000
+      ],
+      [
+        1797795326.3124588,
+        5000
+      ],
+      [
+        1797795351.4334486,
+        5000
+      ],
+      [
+        1797795376.5089564,
+        5000
+      ],
+      [
+        1797795403.2629263,
+        5000
+      ],
+      [
+        1797795428.3978417,
+        5000
+      ],
+      [
+        1797795453.5290468,
+        5000
+      ],
+      [
+        1797795478.5689154,
+        5000
+      ],
+      [
+        1797795503.5947707,
+        5000
+      ],
+      [
+        1797795528.603332,
+        5000
+      ],
+      [
+        1797795553.6788862,
+        5000
+      ],
+      [
+        1797795578.8462772,
+        5000
+      ],
+      [
+        1797795603.9816937,
+        5000
+      ],
+      [
+        1797795629.092057,
+        5000
+      ],
+      [
+        1797795654.2054038,
+        5000
+      ],
+      [
+        1797795678.6337676,
+        5000
+      ],
+      [
+        1797795704.2556841,
+        5000
+      ],
+      [
+        1797795728.3320522,
+        5000
+      ],
+      [
+        1797795752.3734655,
+        5000
+      ],
+      [
+        1797795776.3580606,
+        5000
+      ],
+      [
+        1797795800.359997,
+        5000
+      ],
+      [
+        1797795824.3576336,
+        5000
+      ],
+      [
+        1797795848.3756862,
+        5000
+      ],
+      [
+        1797795872.4067352,
+        5000
+      ],
+      [
+        1797795896.5805624,
+        5000
+      ],
+      [
+        1797795920.6825454,
+        5000
+      ],
+      [
+        1797795944.959595,
+        5000
+      ],
+      [
+        1797795969.1738863,
+        5000
+      ],
+      [
+        1797795993.277223,
+        5000
+      ],
+      [
+        1797796018.9282022,
+        5000
+      ],
+      [
+        1797796042.9677708,
+        5000
+      ],
+      [
+        1797796067.0071821,
+        5000
+      ],
+      [
+        1797796091.0395784,
+        5000
+      ],
+      [
+        1797796115.1229444,
+        5000
+      ],
+      [
+        1797796139.1802468,
+        5000
+      ],
+      [
+        1797796163.2042606,
+        5000
+      ],
+      [
+        1797796187.3355107,
+        5000
+      ],
+      [
+        1797796211.4593506,
+        5000
+      ],
+      [
+        1797796235.469404,
+        5000
+      ],
+      [
+        1797796259.4345775,
+        5000
+      ],
+      [
+        1797796283.4629166,
+        5000
+      ]
+    ],
+    "ppo": [
+      [
+        1797793891.3043644,
+        5000
+      ],
+      [
+        1797793916.2206318,
+        5000
+      ],
+      [
+        1797793941.1571262,
+        5000
+      ],
+      [
+        1797793966.1258385,
+        5000
+      ],
+      [
+        1797793991.10183,
+        5000
+      ],
+      [
+        1797794016.0446355,
+        5000
+      ],
+      [
+        1797794040.9769394,
+        5000
+      ],
+      [
+        1797794065.8915854,
+        5000
+      ],
+      [
+        1797794090.8622153,
+        5000
+      ],
+      [
+        1797794115.7852762,
+        5000
+      ],
+      [
+        1797794140.82712,
+        5000
+      ],
+      [
+        1797794165.820386,
+        5000
+      ],
+      [
+        1797794192.3980317,
+        5000
+      ],
+      [
+        1797794217.335931,
+        5000
+      ],
+      [
+        1797794242.2510996,
+        5000
+      ],
+      [
+        1797794267.31585,
+        5000
+      ],
+      [
+        1797794292.4608939,
+        5000
+      ],
+      [
+        1797794317.5437038,
+        5000
+      ],
+      [
+        1797794342.6196084,
+        5000
+      ],
+      [
+        1797794367.7216694,
+        5000
+      ],
+      [
+        1797794392.9296727,
+        5000
+      ],
+      [
+        1797794418.057924,
+        5000
+      ],
+      [
+        1797794443.1410406,
+        5000
+      ],
+      [
+        1797794468.3338304,
+        5000
+      ],
+      [
+        1797794495.2505465,
+        5000
+      ],
+      [
+        1797794520.3300507,
+        5000
+      ],
+      [
+        1797794545.4359298,
+        5000
+      ],
+      [
+        1797794570.5652359,
+        5000
+      ],
+      [
+        1797794595.6572268,
+        5000
+      ],
+      [
+        1797794620.7802465,
+        5000
+      ],
+      [
+        1797794645.8706617,
+        5000
+      ],
+      [
+        1797794670.9446754,
+        5000
+      ],
+      [
+        1797794696.0233672,
+        5000
+      ],
+      [
+        1797794721.1344767,
+        5000
+      ],
+      [
+        1797794746.2279065,
+        5000
+      ],
+      [
+        1797794771.3586998,
+        5000
+      ],
+      [
+        1797794798.1968322,
+        5000
+      ],
+      [
+        1797794823.405433,
+        5000
+      ],
+      [
+        1797794848.503558,
+        5000
+      ],
+      [
+        1797794873.549602,
+        5000
+      ],
+      [
+        1797794898.5748284,
+        5000
+      ],
+      [
+        1797794923.595344,
+        5000
+      ],
+      [
+        1797794948.7092514,
+        5000
+      ],
+      [
+        1797794973.8597314,
+        5000
+      ],
+      [
+        1797794999.0247066,
+        5000
+      ],
+      [
+        1797795024.0721939,
+        5000
+      ],
+      [
+        1797795049.095061,
+        5000
+      ],
+      [
+        1797795074.146593,
+        5000
+      ],
+      [
+        1797795100.8745248,
+        5000
+      ],
+      [
+        1797795125.941886,
+        5000
+      ],
+      [
+        1797795150.9718733,
+        5000
+      ],
+      [
+        1797795176.0355537,
+        5000
+      ],
+      [
+        1797795201.1065345,
+        5000
+      ],
+      [
+        1797795226.1428266,
+        5000
+      ],
+      [
+        1797795251.196653,
+        5000
+      ],
+      [
+        1797795276.2412415,
+        5000
+      ],
+      [
+        1797795301.3471408,
+        5000
+      ],
+      [
+        1797795326.479113,
+        5000
+      ],
+      [
+        1797795351.6012757,
+        5000
+      ],
+      [
+        1797795376.6704292,
+        5000
+      ],
+      [
+        1797795403.4275246,
+        5000
+      ],
+      [
+        1797795428.563106,
+        5000
+      ],
+      [
+        1797795453.697319,
+        5000
+      ],
+      [
+        1797795478.7312076,
+        5000
+      ],
+      [
+        1797795503.7582526,
+        5000
+      ],
+      [
+        1797795528.7659159,
+        5000
+      ],
+      [
+        1797795553.8439004,
+        5000
+      ],
+      [
+        1797795579.0213766,
+        5000
+      ],
+      [
+        1797795604.1450064,
+        5000
+      ],
+      [
+        1797795629.2556124,
+        5000
+      ],
+      [
+        1797795654.3725598,
+        5000
+      ],
+      [
+        1797795678.793241,
+        5000
+      ],
+      [
+        1797795704.411896,
+        5000
+      ],
+      [
+        1797795728.4837537,
+        5000
+      ],
+      [
+        1797795752.5247455,
+        5000
+      ],
+      [
+        1797795776.514273,
+        5000
+      ],
+      [
+        1797795800.5127556,
+        5000
+      ],
+      [
+        1797795824.509407,
+        5000
+      ],
+      [
+        1797795848.5290904,
+        5000
+      ],
+      [
+        1797795872.558707,
+        5000
+      ],
+      [
+        1797795896.7325864,
+        5000
+      ],
+      [
+        1797795920.8358302,
+        5000
+      ],
+      [
+        1797795945.1127486,
+        5000
+      ],
+      [
+        1797795969.3268812,
+        5000
+      ],
+      [
+        1797795993.4284654,
+        5000
+      ],
+      [
+        1797796019.0802202,
+        5000
+      ],
+      [
+        1797796043.1236002,
+        5000
+      ],
+      [
+        1797796067.1583252,
+        5000
+      ],
+      [
+        1797796091.1940677,
+        5000
+      ],
+      [
+        1797796115.2767708,
+        5000
+      ],
+      [
+        1797796139.338743,
+        5000
+      ],
+      [
+        1797796163.3597348,
+        5000
+      ],
+      [
+        1797796187.4890962,
+        5000
+      ],
+      [
+        1797796211.611991,
+        5000
+      ],
+      [
+        1797796235.6210506,
+        5000
+      ],
+      [
+        1797796259.628527,
+        5000
+      ],
+      [
+        1797796283.614634,
+        5000
+      ]
+    ]
+  },
+  "eval_samples": {
+    "K12B_DEV300_ppo_ep1000": [
+      [
+        1797777038.9467888,
+        0
+      ],
+      [
+        1797777049.6873136,
+        0
+      ],
+      [
+        1797777060.5522768,
+        0
+      ],
+      [
+        1797777071.0385213,
+        4
+      ],
+      [
+        1797777081.8156173,
+        11
+      ],
+      [
+        1797777092.328865,
+        19
+      ],
+      [
+        1797777102.8394127,
+        22
+      ],
+      [
+        1797777113.3383684,
+        28
+      ],
+      [
+        1797777123.8343253,
+        32
+      ],
+      [
+        1797777134.3772726,
+        38
+      ],
+      [
+        1797777144.8946831,
+        46
+      ],
+      [
+        1797777155.3963099,
+        57
+      ],
+      [
+        1797777165.8994827,
+        66
+      ],
+      [
+        1797777176.4074318,
+        69
+      ],
+      [
+        1797777186.9229088,
+        76
+      ],
+      [
+        1797777197.484944,
+        85
+      ],
+      [
+        1797777208.0012007,
+        95
+      ],
+      [
+        1797777218.507626,
+        102
+      ],
+      [
+        1797777229.008503,
+        116
+      ],
+      [
+        1797777239.512832,
+        124
+      ],
+      [
+        1797777250.0142975,
+        129
+      ],
+      [
+        1797777260.698379,
+        136
+      ],
+      [
+        1797777271.3165684,
+        141
+      ],
+      [
+        1797777282.1110432,
+        144
+      ],
+      [
+        1797777293.0993721,
+        153
+      ],
+      [
+        1797777304.393536,
+        159
+      ],
+      [
+        1797777315.1452312,
+        164
+      ],
+      [
+        1797777325.9048026,
+        172
+      ],
+      [
+        1797777336.7795305,
+        180
+      ],
+      [
+        1797777347.6811867,
+        189
+      ],
+      [
+        1797777358.7274544,
+        195
+      ],
+      [
+        1797777369.7490501,
+        205
+      ],
+      [
+        1797777380.7566745,
+        213
+      ],
+      [
+        1797777392.0797596,
+        220
+      ],
+      [
+        1797777403.1012576,
+        228
+      ],
+      [
+        1797777414.1072776,
+        235
+      ],
+      [
+        1797777425.1290889,
+        240
+      ],
+      [
+        1797777436.1741986,
+        243
+      ],
+      [
+        1797777447.7498932,
+        252
+      ],
+      [
+        1797777459.0161564,
+        256
+      ],
+      [
+        1797777470.306187,
+        267
+      ],
+      [
+        1797777482.1229632,
+        275
+      ],
+      [
+        1797777493.3928568,
+        279
+      ],
+      [
+        1797777504.6605394,
+        287
+      ],
+      [
+        1797777515.9192138,
+        293
+      ],
+      [
+        1797777527.1776264,
+        298
+      ]
+    ],
+    "K12B_DEV300_ddpg_ep1000": [
+      [
+        1797777538.5791435,
+        0
+      ],
+      [
+        1797777549.8375757,
+        0
+      ],
+      [
+        1797777561.1616452,
+        1
+      ],
+      [
+        1797777572.438928,
+        4
+      ],
+      [
+        1797777583.7739809,
+        12
+      ],
+      [
+        1797777595.0454807,
+        19
+      ],
+      [
+        1797777606.316908,
+        25
+      ],
+      [
+        1797777617.602559,
+        31
+      ],
+      [
+        1797777628.8748946,
+        35
+      ],
+      [
+        1797777640.1327558,
+        41
+      ],
+      [
+        1797777651.4183486,
+        45
+      ],
+      [
+        1797777662.6772513,
+        54
+      ],
+      [
+        1797777674.030552,
+        65
+      ],
+      [
+        1797777685.2954426,
+        69
+      ],
+      [
+        1797777696.9239144,
+        76
+      ],
+      [
+        1797777708.192685,
+        86
+      ],
+      [
+        1797777719.4753978,
+        97
+      ],
+      [
+        1797777730.7477686,
+        109
+      ],
+      [
+        1797777742.009661,
+        118
+      ],
+      [
+        1797777753.2763946,
+        127
+      ],
+      [
+        1797777764.5584846,
+        133
+      ],
+      [
+        1797777775.8368056,
+        140
+      ],
+      [
+        1797777787.0996025,
+        145
+      ],
+      [
+        1797777798.3989697,
+        153
+      ],
+      [
+        1797777809.6904593,
+        157
+      ],
+      [
+        1797777820.9985094,
+        162
+      ],
+      [
+        1797777832.281217,
+        168
+      ],
+      [
+        1797777843.5533316,
+        176
+      ],
+      [
+        1797777854.8484902,
+        184
+      ],
+      [
+        1797777866.150248,
+        191
+      ],
+      [
+        1797777877.435826,
+        201
+      ],
+      [
+        1797777888.730636,
+        211
+      ],
+      [
+        1797777900.1450305,
+        219
+      ],
+      [
+        1797777911.5518317,
+        226
+      ],
+      [
+        1797777923.0776436,
+        234
+      ],
+      [
+        1797777934.7090938,
+        240
+      ],
+      [
+        1797777946.2764108,
+        243
+      ],
+      [
+        1797777957.8527484,
+        250
+      ],
+      [
+        1797777969.4174533,
+        257
+      ],
+      [
+        1797777981.0352516,
+        269
+      ],
+      [
+        1797777992.6355093,
+        276
+      ],
+      [
+        1797778004.557023,
+        280
+      ],
+      [
+        1797778016.1199918,
+        288
+      ],
+      [
+        1797778027.665047,
+        293
+      ],
+      [
+        1797778039.24478,
+        298
+      ]
+    ],
+    "K12B_DEV300_dqn_ep1000": [
+      [
+        1797778051.0379305,
+        0
+      ],
+      [
+        1797778063.1005602,
+        0
+      ],
+      [
+        1797778074.828509,
+        1
+      ],
+      [
+        1797778086.5213456,
+        4
+      ],
+      [
+        1797778098.1999323,
+        13
+      ],
+      [
+        1797778109.9148216,
+        20
+      ],
+      [
+        1797778121.5976553,
+        25
+      ],
+      [
+        1797778133.2974653,
+        31
+      ],
+      [
+        1797778144.993758,
+        35
+      ],
+      [
+        1797778156.7126691,
+        41
+      ],
+      [
+        1797778168.3945558,
+        48
+      ],
+      [
+        1797778180.0885456,
+        56
+      ],
+      [
+        1797778191.7809634,
+        63
+      ],
+      [
+        1797778203.45465,
+        68
+      ],
+      [
+        1797778215.2416754,
+        74
+      ],
+      [
+        1797778227.0235503,
+        81
+      ],
+      [
+        1797778238.8508313,
+        91
+      ],
+      [
+        1797778250.8733425,
+        101
+      ],
+      [
+        1797778263.162695,
+        113
+      ],
+      [
+        1797778275.119543,
+        118
+      ],
+      [
+        1797778287.1154513,
+        126
+      ],
+      [
+        1797778299.120526,
+        131
+      ],
+      [
+        1797778311.4968443,
+        135
+      ],
+      [
+        1797778323.489735,
+        140
+      ],
+      [
+        1797778335.4477098,
+        144
+      ],
+      [
+        1797778347.4033399,
+        152
+      ],
+      [
+        1797778359.391031,
+        157
+      ],
+      [
+        1797778371.3531442,
+        163
+      ],
+      [
+        1797778383.3168437,
+        165
+      ],
+      [
+        1797778395.2543619,
+        168
+      ],
+      [
+        1797778407.197131,
+        172
+      ],
+      [
+        1797778419.1368608,
+        174
+      ],
+      [
+        1797778431.0879734,
+        179
+      ],
+      [
+        1797778443.183275,
+        189
+      ],
+      [
+        1797778455.2913911,
+        195
+      ],
+      [
+        1797778467.4977791,
+        200
+      ],
+      [
+        1797778479.7126923,
+        209
+      ],
+      [
+        1797778491.9138348,
+        217
+      ],
+      [
+        1797778504.221351,
+        225
+      ],
+      [
+        1797778516.598871,
+        231
+      ],
+      [
+        1797778529.0929067,
+        237
+      ],
+      [
+        1797778541.5845668,
+        242
+      ],
+      [
+        1797778554.0497432,
+        246
+      ],
+      [
+        1797778566.5612395,
+        253
+      ],
+      [
+        1797778579.0580175,
+        266
+      ],
+      [
+        1797778591.5747626,
+        275
+      ],
+      [
+        1797778604.0619574,
+        278
+      ],
+      [
+        1797778616.9504378,
+        281
+      ],
+      [
+        1797778629.4630778,
+        290
+      ],
+      [
+        1797778641.943734,
+        297
+      ]
+    ],
+    "K12B_DEV300_sac_ep1000": [
+      [
+        1797778654.6616652,
+        0
+      ],
+      [
+        1797778667.219871,
+        0
+      ],
+      [
+        1797778679.7956152,
+        1
+      ],
+      [
+        1797778692.3597581,
+        5
+      ],
+      [
+        1797778705.0026658,
+        16
+      ],
+      [
+        1797778717.5473938,
+        24
+      ],
+      [
+        1797778730.1542919,
+        32
+      ],
+      [
+        1797778742.7007763,
+        37
+      ],
+      [
+        1797778755.2558339,
+        45
+      ],
+      [
+        1797778767.8463032,
+        58
+      ],
+      [
+        1797778780.6139219,
+        69
+      ],
+      [
+        1797778793.3606582,
+        80
+      ],
+      [
+        1797778806.2209415,
+        93
+      ],
+      [
+        1797778819.020259,
+        110
+      ],
+      [
+        1797778831.849677,
+        120
+      ],
+      [
+        1797778844.6637692,
+        129
+      ],
+      [
+        1797778857.4986842,
+        137
+      ],
+      [
+        1797778870.4023125,
+        142
+      ],
+      [
+        1797778883.273623,
+        148
+      ],
+      [
+        1797778896.0830464,
+        155
+      ],
+      [
+        1797778908.8900404,
+        162
+      ],
+      [
+        1797778922.171891,
+        168
+      ],
+      [
+        1797778934.9961355,
+        176
+      ],
+      [
+        1797778947.8182974,
+        181
+      ],
+      [
+        1797778960.6892877,
+        191
+      ],
+      [
+        1797778973.6154115,
+        202
+      ],
+      [
+        1797778986.4758155,
+        215
+      ],
+      [
+        1797778999.3208697,
+        223
+      ],
+      [
+        1797779012.1366804,
+        232
+      ],
+      [
+        1797779024.9486547,
+        240
+      ],
+      [
+        1797779037.7784307,
+        246
+      ],
+      [
+        1797779050.6018355,
+        253
+      ],
+      [
+        1797779063.422675,
+        262
+      ],
+      [
+        1797779076.2432196,
+        275
+      ],
+      [
+        1797779089.0684605,
+        282
+      ],
+      [
+        1797779101.887371,
+        293
+      ]
+    ],
+    "K12B_DEV300_td3_ep1000": [
+      [
+        1797779114.9654357,
+        0
+      ],
+      [
+        1797779128.0127003,
+        0
+      ],
+      [
+        1797779140.9723406,
+        3
+      ],
+      [
+        1797779153.9402304,
+        11
+      ],
+      [
+        1797779166.9102435,
+        20
+      ],
+      [
+        1797779179.8776846,
+        27
+      ],
+      [
+        1797779192.8644466,
+        33
+      ],
+      [
+        1797779205.9909112,
+        40
+      ],
+      [
+        1797779219.0794992,
+        51
+      ],
+      [
+        1797779232.831268,
+        65
+      ],
+      [
+        1797779246.0703783,
+        71
+      ],
+      [
+        1797779259.3234906,
+        78
+      ],
+      [
+        1797779272.5422516,
+        91
+      ],
+      [
+        1797779285.7581856,
+        104
+      ],
+      [
+        1797779299.010364,
+        117
+      ],
+      [
+        1797779312.2505543,
+        127
+      ],
+      [
+        1797779325.6007724,
+        136
+      ],
+      [
+        1797779338.8469563,
+        141
+      ],
+      [
+        1797779352.0605438,
+        151
+      ],
+      [
+        1797779365.3022187,
+        157
+      ],
+      [
+        1797779378.5128262,
+        165
+      ],
+      [
+        1797779391.7402778,
+        174
+      ],
+      [
+        1797779405.1240742,
+        184
+      ],
+      [
+        1797779418.3718822,
+        194
+      ],
+      [
+        1797779431.6815653,
+        206
+      ],
+      [
+        1797779444.977887,
+        217
+      ],
+      [
+        1797779458.2080975,
+        223
+      ],
+      [
+        1797779471.6005602,
+        234
+      ],
+      [
+        1797779484.829922,
+        240
+      ],
+      [
+        1797779498.05732,
+        247
+      ],
+      [
+        1797779511.3307896,
+        255
+      ],
+      [
+        1797779524.570927,
+        269
+      ],
+      [
+        1797779538.3325098,
+        279
+      ],
+      [
+        1797779551.5892298,
+        289
+      ],
+      [
+        1797779564.800635,
+        296
+      ]
+    ],
+    "K12B_DEV300_ddpg_ep1500": [
+      [
+        1797779578.2710166,
+        0
+      ],
+      [
+        1797779591.669467,
+        0
+      ],
+      [
+        1797779605.0054195,
+        2
+      ],
+      [
+        1797779618.4251738,
+        8
+      ],
+      [
+        1797779631.8418784,
+        18
+      ],
+      [
+        1797779645.4714391,
+        21
+      ],
+      [
+        1797779659.0724127,
+        26
+      ],
+      [
+        1797779673.0946016,
+        31
+      ],
+      [
+        1797779687.2893524,
+        35
+      ],
+      [
+        1797779701.8295553,
+        41
+      ],
+      [
+        1797779716.0273037,
+        47
+      ],
+      [
+        1797779730.2738016,
+        60
+      ],
+      [
+        1797779744.403566,
+        69
+      ],
+      [
+        1797779758.605104,
+        76
+      ],
+      [
+        1797779772.7180831,
+        89
+      ],
+      [
+        1797779786.8561788,
+        102
+      ],
+      [
+        1797779800.9701002,
+        113
+      ],
+      [
+        1797779815.0894496,
+        122
+      ],
+      [
+        1797779829.2011943,
+        129
+      ],
+      [
+        1797779843.9593883,
+        133
+      ],
+      [
+        1797779858.1154013,
+        138
+      ],
+      [
+        1797779872.2945795,
+        142
+      ],
+      [
+        1797779886.4184492,
+        146
+      ],
+      [
+        1797779900.5445206,
+        153
+      ],
+      [
+        1797779914.6800203,
+        155
+      ],
+      [
+        1797779928.865505,
+        159
+      ],
+      [
+        1797779942.9993725,
+        163
+      ],
+      [
+        1797779957.1344645,
+        166
+      ],
+      [
+        1797779971.2922096,
+        170
+      ],
+      [
+        1797779985.4072566,
+        174
+      ],
+      [
+        1797779999.6012204,
+        181
+      ],
+      [
+        1797780013.7501745,
+        191
+      ],
+      [
+        1797780027.9086823,
+        199
+      ],
+      [
+        1797780042.0417087,
+        211
+      ],
+      [
+        1797780056.169921,
+        220
+      ],
+      [
+        1797780070.3048213,
+        230
+      ],
+      [
+        1797780084.4651847,
+        234
+      ],
+      [
+        1797780098.7983727,
+        241
+      ],
+      [
+        1797780113.0568593,
+        245
+      ],
+      [
+        1797780127.5069523,
+        253
+      ],
+      [
+        1797780141.9255724,
+        267
+      ],
+      [
+        1797780156.9860952,
+        275
+      ],
+      [
+        1797780171.4405985,
+        279
+      ],
+      [
+        1797780185.8409872,
+        285
+      ],
+      [
+        1797780200.237858,
+        296
+      ]
+    ],
+    "K12B_DEV300_dqn_ep1500": [
+      [
+        1797780214.9819043,
+        0
+      ],
+      [
+        1797780229.6651046,
+        0
+      ],
+      [
+        1797780244.3970044,
+        5
+      ],
+      [
+        1797780259.037686,
+        19
+      ],
+      [
+        1797780273.6749527,
+        25
+      ],
+      [
+        1797780288.2937634,
+        31
+      ],
+      [
+        1797780302.9331217,
+        38
+      ],
+      [
+        1797780317.532905,
+        45
+      ],
+      [
+        1797780332.1273456,
+        54
+      ],
+      [
+        1797780346.7502344,
+        62
+      ],
+      [
+        1797780361.3976817,
+        69
+      ],
+      [
+        1797780375.992398,
+        77
+      ],
+      [
+        1797780390.5926607,
+        90
+      ],
+      [
+        1797780405.2087297,
+        104
+      ],
+      [
+        1797780419.8936088,
+        116
+      ],
+      [
+        1797780434.5774744,
+        124
+      ],
+      [
+        1797780449.2016842,
+        133
+      ],
+      [
+        1797780464.4999952,
+        140
+      ],
+      [
+        1797780479.1354682,
+        149
+      ],
+      [
+        1797780493.8000581,
+        155
+      ],
+      [
+        1797780508.4057786,
+        158
+      ],
+      [
+        1797780523.0328104,
+        162
+      ],
+      [
+        1797780537.6277883,
+        167
+      ],
+      [
+        1797780552.3299837,
+        173
+      ],
+      [
+        1797780567.1146383,
+        176
+      ],
+      [
+        1797780581.99945,
+        189
+      ],
+      [
+        1797780596.8467295,
+        199
+      ],
+      [
+        1797780611.7031815,
+        209
+      ],
+      [
+        1797780626.651531,
+        219
+      ],
+      [
+        1797780641.5748181,
+        227
+      ],
+      [
+        1797780656.4580023,
+        237
+      ],
+      [
+        1797780671.3895943,
+        243
+      ],
+      [
+        1797780686.319049,
+        252
+      ],
+      [
+        1797780701.2308261,
+        263
+      ],
+      [
+        1797780716.1947298,
+        275
+      ],
+      [
+        1797780731.1177883,
+        278
+      ],
+      [
+        1797780746.2007506,
+        282
+      ],
+      [
+        1797780761.4975824,
+        290
+      ],
+      [
+        1797780777.5542047,
+        297
+      ]
+    ],
+    "K12B_DEV300_ppo_ep1500": [
+      [
+        1797780793.4451826,
+        0
+      ],
+      [
+        1797780809.0610213,
+        0
+      ],
+      [
+        1797780824.6341534,
+        3
+      ],
+      [
+        1797780840.1896236,
+        12
+      ],
+      [
+        1797780855.7840002,
+        20
+      ],
+      [
+        1797780871.3445668,
+        28
+      ],
+      [
+        1797780886.9359002,
+        35
+      ],
+      [
+        1797780902.588539,
+        45
+      ],
+      [
+        1797780918.1797993,
+        59
+      ],
+      [
+        1797780933.7791336,
+        68
+      ],
+      [
+        1797780949.4714963,
+        76
+      ],
+      [
+        1797780965.0702984,
+        86
+      ],
+      [
+        1797780980.792813,
+        102
+      ],
+      [
+        1797780996.6432552,
+        119
+      ],
+      [
+        1797781012.447126,
+        129
+      ],
+      [
+        1797781028.2644427,
+        135
+      ],
+      [
+        1797781044.0967124,
+        142
+      ],
+      [
+        1797781060.08594,
+        151
+      ],
+      [
+        1797781076.0210183,
+        160
+      ],
+      [
+        1797781092.8545191,
+        167
+      ],
+      [
+        1797781108.7655523,
+        179
+      ],
+      [
+        1797781124.6667607,
+        191
+      ],
+      [
+        1797781140.5232046,
+        203
+      ],
+      [
+        1797781156.3866057,
+        217
+      ],
+      [
+        1797781172.3619487,
+        226
+      ],
+      [
+        1797781188.2701354,
+        234
+      ],
+      [
+        1797781204.134611,
+        241
+      ],
+      [
+        1797781220.0022435,
+        249
+      ],
+      [
+        1797781235.977806,
+        262
+      ],
+      [
+        1797781251.9216905,
+        275
+      ],
+      [
+        1797781267.8273082,
+        285
+      ],
+      [
+        1797781283.7673552,
+        294
+      ]
+    ],
+    "K12B_DEV300_sac_ep1500": [
+      [
+        1797781299.7626011,
+        0
+      ],
+      [
+        1797781315.6837413,
+        0
+      ],
+      [
+        1797781331.5717914,
+        4
+      ],
+      [
+        1797781347.5106323,
+        16
+      ],
+      [
+        1797781363.4250455,
+        26
+      ],
+      [
+        1797781379.3536968,
+        34
+      ],
+      [
+        1797781396.2478242,
+        41
+      ],
+      [
+        1797781412.1433132,
+        59
+      ],
+      [
+        1797781428.2164502,
+        72
+      ],
+      [
+        1797781444.3909614,
+        88
+      ],
+      [
+        1797781460.5673127,
+        104
+      ],
+      [
+        1797781476.7932463,
+        121
+      ],
+      [
+        1797781492.9880772,
+        131
+      ],
+      [
+        1797781509.171436,
+        140
+      ],
+      [
+        1797781525.527053,
+        149
+      ],
+      [
+        1797781541.8473883,
+        157
+      ],
+      [
+        1797781558.0355384,
+        165
+      ],
+      [
+        1797781574.1878054,
+        172
+      ],
+      [
+        1797781590.3466928,
+        180
+      ],
+      [
+        1797781606.5657954,
+        192
+      ],
+      [
+        1797781622.7863066,
+        207
+      ],
+      [
+        1797781639.0107625,
+        220
+      ],
+      [
+        1797781655.264262,
+        231
+      ],
+      [
+        1797781671.4713326,
+        239
+      ],
+      [
+        1797781687.7061613,
+        247
+      ],
+      [
+        1797781704.895588,
+        255
+      ],
+      [
+        1797781721.1245544,
+        271
+      ],
+      [
+        1797781737.3767827,
+        282
+      ],
+      [
+        1797781753.5404904,
+        295
+      ]
+    ],
+    "K12B_DEV300_td3_ep1500": [
+      [
+        1797781770.0106502,
+        0
+      ],
+      [
+        1797781786.3745065,
+        0
+      ],
+      [
+        1797781802.7878017,
+        8
+      ],
+      [
+        1797781819.3423018,
+        21
+      ],
+      [
+        1797781835.9180098,
+        31
+      ],
+      [
+        1797781852.474504,
+        39
+      ],
+      [
+        1797781869.1876724,
+        52
+      ],
+      [
+        1797781886.0687168,
+        67
+      ],
+      [
+        1797781902.9030087,
+        76
+      ],
+      [
+        1797781919.9176793,
+        91
+      ],
+      [
+        1797781936.9868953,
+        103
+      ],
+      [
+        1797781954.1154625,
+        119
+      ],
+      [
+        1797781971.2416692,
+        131
+      ],
+      [
+        1797781988.3727114,
+        138
+      ],
+      [
+        1797782006.5492048,
+        148
+      ],
+      [
+        1797782023.7159147,
+        158
+      ],
+      [
+        1797782040.8283772,
+        167
+      ],
+      [
+        1797782058.000229,
+        179
+      ],
+      [
+        1797782075.134273,
+        191
+      ],
+      [
+        1797782092.2994359,
+        204
+      ],
+      [
+        1797782109.4930775,
+        219
+      ],
+      [
+        1797782126.7212586,
+        231
+      ],
+      [
+        1797782143.8686345,
+        240
+      ],
+      [
+        1797782161.0263703,
+        247
+      ],
+      [
+        1797782178.1018436,
+        260
+      ],
+      [
+        1797782195.2316616,
+        273
+      ],
+      [
+        1797782212.3156307,
+        285
+      ],
+      [
+        1797782229.4516504,
+        296
+      ]
+    ],
+    "K12B_DEV300_ddpg_ep2000": [
+      [
+        1797782246.8143737,
+        0
+      ],
+      [
+        1797782264.1178281,
+        0
+      ],
+      [
+        1797782281.3268747,
+        6
+      ],
+      [
+        1797782298.5883489,
+        19
+      ],
+      [
+        1797782317.1518915,
+        27
+      ],
+      [
+        1797782334.5506604,
+        32
+      ],
+      [
+        1797782352.1059852,
+        37
+      ],
+      [
+        1797782369.6740215,
+        45
+      ],
+      [
+        1797782387.1975014,
+        54
+      ],
+      [
+        1797782404.8203864,
+        68
+      ],
+      [
+        1797782422.4266622,
+        77
+      ],
+      [
+        1797782439.940522,
+        94
+      ],
+      [
+        1797782457.4354093,
+        113
+      ],
+      [
+        1797782474.9438953,
+        124
+      ],
+      [
+        1797782492.4122388,
+        131
+      ],
+      [
+        1797782509.9480317,
+        138
+      ],
+      [
+        1797782527.461087,
+        144
+      ],
+      [
+        1797782545.031497,
+        150
+      ],
+      [
+        1797782562.5430124,
+        156
+      ],
+      [
+        1797782580.0659873,
+        163
+      ],
+      [
+        1797782597.5815914,
+        170
+      ],
+      [
+        1797782615.1738486,
+        175
+      ],
+      [
+        1797782634.0326402,
+        189
+      ],
+      [
+        1797782651.8686697,
+        194
+      ],
+      [
+        1797782669.631183,
+        207
+      ],
+      [
+        1797782687.5304444,
+        219
+      ],
+      [
+        1797782705.304788,
+        230
+      ],
+      [
+        1797782723.1699255,
+        240
+      ],
+      [
+        1797782741.027221,
+        246
+      ],
+      [
+        1797782758.827088,
+        257
+      ],
+      [
+        1797782776.659945,
+        270
+      ],
+      [
+        1797782794.556595,
+        277
+      ],
+      [
+        1797782812.3859246,
+        282
+      ],
+      [
+        1797782830.1933532,
+        293
+      ]
+    ],
+    "K12B_DEV300_dqn_ep2000": [
+      [
+        1797782866.1047375,
+        0
+      ],
+      [
+        1797782884.117575,
+        0
+      ],
+      [
+        1797782902.1200087,
+        6
+      ],
+      [
+        1797782920.1204221,
+        17
+      ],
+      [
+        1797782939.3562005,
+        28
+      ],
+      [
+        1797782957.4593582,
+        34
+      ],
+      [
+        1797782975.5168715,
+        41
+      ],
+      [
+        1797782993.4930503,
+        53
+      ],
+      [
+        1797783011.7047927,
+        68
+      ],
+      [
+        1797783030.0694478,
+        76
+      ],
+      [
+        1797783048.3039577,
+        91
+      ],
+      [
+        1797783066.5403187,
+        112
+      ],
+      [
+        1797783084.9144945,
+        125
+      ],
+      [
+        1797783103.4644823,
+        137
+      ],
+      [
+        1797783122.0296166,
+        143
+      ],
+      [
+        1797783140.5089972,
+        154
+      ],
+      [
+        1797783159.0075045,
+        164
+      ],
+      [
+        1797783177.492831,
+        170
+      ],
+      [
+        1797783196.0049636,
+        175
+      ],
+      [
+        1797783214.7302058,
+        189
+      ],
+      [
+        1797783233.5359933,
+        200
+      ],
+      [
+        1797783253.5418656,
+        217
+      ],
+      [
+        1797783272.4393713,
+        227
+      ],
+      [
+        1797783291.2289772,
+        237
+      ],
+      [
+        1797783310.1391637,
+        242
+      ],
+      [
+        1797783329.0137126,
+        250
+      ],
+      [
+        1797783347.815732,
+        266
+      ],
+      [
+        1797783366.675033,
+        278
+      ],
+      [
+        1797783385.466489,
+        288
+      ],
+      [
+        1797783404.3722084,
+        296
+      ]
+    ],
+    "K12B_DEV300_ppo_ep2000": [
+      [
+        1797783423.4593258,
+        0
+      ],
+      [
+        1797783442.641901,
+        1
+      ],
+      [
+        1797783461.8589358,
+        5
+      ],
+      [
+        1797783481.0997002,
+        17
+      ],
+      [
+        1797783500.2888925,
+        24
+      ],
+      [
+        1797783519.6078625,
+        32
+      ],
+      [
+        1797783539.0102408,
+        44
+      ],
+      [
+        1797783559.7893925,
+        63
+      ],
+      [
+        1797783579.133084,
+        73
+      ],
+      [
+        1797783598.3850787,
+        87
+      ],
+      [
+        1797783617.7324557,
+        106
+      ],
+      [
+        1797783637.0630054,
+        124
+      ],
+      [
+        1797783656.2570903,
+        134
+      ],
+      [
+        1797783675.5051475,
+        141
+      ],
+      [
+        1797783694.760372,
+        152
+      ],
+      [
+        1797783714.0375485,
+        161
+      ],
+      [
+        1797783733.2708852,
+        173
+      ],
+      [
+        1797783752.633393,
+        189
+      ],
+      [
+        1797783771.9251792,
+        201
+      ],
+      [
+        1797783791.2564628,
+        219
+      ],
+      [
+        1797783810.6344616,
+        231
+      ],
+      [
+        1797783829.8742425,
+        239
+      ],
+      [
+        1797783849.1056333,
+        247
+      ],
+      [
+        1797783870.01498,
+        261
+      ],
+      [
+        1797783889.2815752,
+        276
+      ],
+      [
+        1797783908.5721362,
+        290
+      ]
+    ],
+    "K12B_DEV300_sac_ep2000": [
+      [
+        1797783947.252478,
+        0
+      ],
+      [
+        1797783966.5445924,
+        1
+      ],
+      [
+        1797783985.8473074,
+        8
+      ],
+      [
+        1797784005.0780208,
+        24
+      ],
+      [
+        1797784024.3477967,
+        34
+      ],
+      [
+        1797784043.6338341,
+        46
+      ],
+      [
+        1797784062.915253,
+        66
+      ],
+      [
+        1797784082.3437662,
+        81
+      ],
+      [
+        1797784102.3454218,
+        101
+      ],
+      [
+        1797784122.5042238,
+        121
+      ],
+      [
+        1797784142.5953307,
+        136
+      ],
+      [
+        1797784162.6478841,
+        143
+      ],
+      [
+        1797784184.3574812,
+        156
+      ],
+      [
+        1797784204.5737023,
+        166
+      ],
+      [
+        1797784224.9103458,
+        177
+      ],
+      [
+        1797784245.3104584,
+        191
+      ],
+      [
+        1797784266.231155,
+        210
+      ],
+      [
+        1797784287.0710366,
+        226
+      ],
+      [
+        1797784307.811078,
+        238
+      ],
+      [
+        1797784328.691381,
+        247
+      ],
+      [
+        1797784349.479473,
+        261
+      ],
+      [
+        1797784370.404579,
+        280
+      ],
+      [
+        1797784391.2722518,
+        294
+      ]
+    ],
+    "K12B_DEV300_td3_ep2000": [
+      [
+        1797784102.3454218,
+        0
+      ],
+      [
+        1797784122.5042238,
+        2
+      ],
+      [
+        1797784142.5953307,
+        16
+      ],
+      [
+        1797784162.6478841,
+        28
+      ],
+      [
+        1797784184.3574812,
+        38
+      ],
+      [
+        1797784204.5737023,
+        52
+      ],
+      [
+        1797784224.9103458,
+        68
+      ],
+      [
+        1797784245.3104584,
+        85
+      ],
+      [
+        1797784266.231155,
+        105
+      ],
+      [
+        1797784287.0710366,
+        124
+      ],
+      [
+        1797784307.811078,
+        134
+      ],
+      [
+        1797784328.691381,
+        146
+      ],
+      [
+        1797784349.479473,
+        156
+      ],
+      [
+        1797784370.404579,
+        166
+      ],
+      [
+        1797784391.2722518,
+        180
+      ],
+      [
+        1797784412.2816298,
+        196
+      ],
+      [
+        1797784433.2226331,
+        216
+      ],
+      [
+        1797784454.2273242,
+        231
+      ],
+      [
+        1797784475.2314193,
+        241
+      ],
+      [
+        1797784497.8871238,
+        253
+      ],
+      [
+        1797784518.813065,
+        272
+      ],
+      [
+        1797784539.7461433,
+        284
+      ],
+      [
+        1797784560.6054916,
+        298
+      ]
+    ],
+    "K12B_DEV300_sac_ep2500": [
+      [
+        1797784266.231155,
+        0
+      ],
+      [
+        1797784287.0710366,
+        1
+      ],
+      [
+        1797784307.811078,
+        11
+      ],
+      [
+        1797784328.691381,
+        25
+      ],
+      [
+        1797784349.479473,
+        36
+      ],
+      [
+        1797784370.404579,
+        50
+      ],
+      [
+        1797784391.2722518,
+        68
+      ],
+      [
+        1797784412.2816298,
+        87
+      ],
+      [
+        1797784433.2226331,
+        110
+      ],
+      [
+        1797784454.2273242,
+        125
+      ],
+      [
+        1797784475.2314193,
+        138
+      ],
+      [
+        1797784497.8871238,
+        150
+      ],
+      [
+        1797784518.813065,
+        161
+      ],
+      [
+        1797784539.7461433,
+        170
+      ],
+      [
+        1797784560.6054916,
+        181
+      ],
+      [
+        1797784581.768647,
+        200
+      ],
+      [
+        1797784602.8559391,
+        221
+      ],
+      [
+        1797784623.897911,
+        235
+      ],
+      [
+        1797784644.8468432,
+        245
+      ],
+      [
+        1797784665.9607291,
+        255
+      ],
+      [
+        1797784686.962402,
+        275
+      ],
+      [
+        1797784708.0709548,
+        290
+      ]
+    ],
+    "K12B_DEV300_td3_ep2500": [
+      [
+        1797784412.2816298,
+        0
+      ],
+      [
+        1797784433.2226331,
+        2
+      ],
+      [
+        1797784454.2273242,
+        18
+      ],
+      [
+        1797784475.2314193,
+        30
+      ],
+      [
+        1797784497.8871238,
+        40
+      ],
+      [
+        1797784518.813065,
+        58
+      ],
+      [
+        1797784539.7461433,
+        74
+      ],
+      [
+        1797784560.6054916,
+        91
+      ],
+      [
+        1797784581.768647,
+        107
+      ],
+      [
+        1797784602.8559391,
+        125
+      ],
+      [
+        1797784623.897911,
+        133
+      ],
+      [
+        1797784644.8468432,
+        144
+      ],
+      [
+        1797784665.9607291,
+        158
+      ],
+      [
+        1797784686.962402,
+        167
+      ],
+      [
+        1797784708.0709548,
+        182
+      ],
+      [
+        1797784729.3270833,
+        197
+      ],
+      [
+        1797784750.6195233,
+        216
+      ],
+      [
+        1797784771.903312,
+        229
+      ],
+      [
+        1797784793.068261,
+        240
+      ],
+      [
+        1797784815.8789241,
+        251
+      ],
+      [
+        1797784837.0285494,
+        269
+      ],
+      [
+        1797784858.534841,
+        283
+      ],
+      [
+        1797784880.0728033,
+        300
+      ]
+    ],
+    "K12B_DEV300_ddpg_ep2500": [
+      [
+        1797784581.768647,
+        0
+      ],
+      [
+        1797784602.8559391,
+        1
+      ],
+      [
+        1797784623.897911,
+        14
+      ],
+      [
+        1797784644.8468432,
+        24
+      ],
+      [
+        1797784665.9607291,
+        31
+      ],
+      [
+        1797784686.962402,
+        37
+      ],
+      [
+        1797784708.0709548,
+        45
+      ],
+      [
+        1797784729.3270833,
+        61
+      ],
+      [
+        1797784750.6195233,
+        71
+      ],
+      [
+        1797784771.903312,
+        87
+      ],
+      [
+        1797784793.068261,
+        110
+      ],
+      [
+        1797784815.8789241,
+        124
+      ],
+      [
+        1797784837.0285494,
+        137
+      ],
+      [
+        1797784858.534841,
+        149
+      ],
+      [
+        1797784880.0728033,
+        158
+      ],
+      [
+        1797784901.9464123,
+        171
+      ],
+      [
+        1797784923.6374116,
+        187
+      ],
+      [
+        1797784945.3646436,
+        196
+      ],
+      [
+        1797784966.9935372,
+        214
+      ],
+      [
+        1797784988.7314944,
+        228
+      ],
+      [
+        1797785010.5220482,
+        240
+      ],
+      [
+        1797785032.409905,
+        252
+      ],
+      [
+        1797785054.120207,
+        267
+      ],
+      [
+        1797785075.9448285,
+        276
+      ],
+      [
+        1797785097.6725383,
+        283
+      ],
+      [
+        1797785121.0737557,
+        298
+      ]
+    ],
+    "K12B_DEV300_dqn_ep2500": [
+      [
+        1797784750.6195233,
+        0
+      ],
+      [
+        1797784771.903312,
+        2
+      ],
+      [
+        1797784793.068261,
+        12
+      ],
+      [
+        1797784815.8789241,
+        23
+      ],
+      [
+        1797784837.0285494,
+        32
+      ],
+      [
+        1797784858.534841,
+        39
+      ],
+      [
+        1797784880.0728033,
+        57
+      ],
+      [
+        1797784901.9464123,
+        69
+      ],
+      [
+        1797784923.6374116,
+        81
+      ],
+      [
+        1797784945.3646436,
+        99
+      ],
+      [
+        1797784966.9935372,
+        115
+      ],
+      [
+        1797784988.7314944,
+        129
+      ],
+      [
+        1797785010.5220482,
+        137
+      ],
+      [
+        1797785032.409905,
+        144
+      ],
+      [
+        1797785054.120207,
+        154
+      ],
+      [
+        1797785075.9448285,
+        163
+      ],
+      [
+        1797785097.6725383,
+        169
+      ],
+      [
+        1797785121.0737557,
+        176
+      ],
+      [
+        1797785143.0921583,
+        191
+      ],
+      [
+        1797785165.0417564,
+        208
+      ],
+      [
+        1797785186.9196718,
+        223
+      ],
+      [
+        1797785208.7962675,
+        234
+      ],
+      [
+        1797785230.7622495,
+        240
+      ],
+      [
+        1797785252.6055038,
+        247
+      ],
+      [
+        1797785274.5947592,
+        258
+      ],
+      [
+        1797785296.7363126,
+        275
+      ],
+      [
+        1797785318.845553,
+        279
+      ],
+      [
+        1797785341.0153706,
+        290
+      ],
+      [
+        1797785363.171333,
+        298
+      ]
+    ],
+    "K12B_DEV300_ppo_ep2500": [
+      [
+        1797784858.534841,
+        0
+      ],
+      [
+        1797784880.0728033,
+        2
+      ],
+      [
+        1797784901.9464123,
+        16
+      ],
+      [
+        1797784923.6374116,
+        24
+      ],
+      [
+        1797784945.3646436,
+        36
+      ],
+      [
+        1797784966.9935372,
+        54
+      ],
+      [
+        1797784988.7314944,
+        71
+      ],
+      [
+        1797785010.5220482,
+        86
+      ],
+      [
+        1797785032.409905,
+        106
+      ],
+      [
+        1797785054.120207,
+        124
+      ],
+      [
+        1797785075.9448285,
+        134
+      ],
+      [
+        1797785097.6725383,
+        142
+      ],
+      [
+        1797785121.0737557,
+        156
+      ],
+      [
+        1797785143.0921583,
+        165
+      ],
+      [
+        1797785165.0417564,
+        180
+      ],
+      [
+        1797785186.9196718,
+        195
+      ],
+      [
+        1797785208.7962675,
+        214
+      ],
+      [
+        1797785230.7622495,
+        229
+      ],
+      [
+        1797785252.6055038,
+        240
+      ],
+      [
+        1797785274.5947592,
+        252
+      ],
+      [
+        1797785296.7363126,
+        269
+      ],
+      [
+        1797785318.845553,
+        284
+      ],
+      [
+        1797785341.0153706,
+        299
+      ]
+    ],
+    "K12B_DEV300_ddpg_ep3000": [
+      [
+        1797784901.9464123,
+        0
+      ],
+      [
+        1797784923.6374116,
+        0
+      ],
+      [
+        1797784945.3646436,
+        8
+      ],
+      [
+        1797784966.9935372,
+        20
+      ],
+      [
+        1797784988.7314944,
+        29
+      ],
+      [
+        1797785010.5220482,
+        34
+      ],
+      [
+        1797785032.409905,
+        46
+      ],
+      [
+        1797785054.120207,
+        63
+      ],
+      [
+        1797785075.9448285,
+        72
+      ],
+      [
+        1797785097.6725383,
+        89
+      ],
+      [
+        1797785121.0737557,
+        110
+      ],
+      [
+        1797785143.0921583,
+        125
+      ],
+      [
+        1797785165.0417564,
+        138
+      ],
+      [
+        1797785186.9196718,
+        146
+      ],
+      [
+        1797785208.7962675,
+        155
+      ],
+      [
+        1797785230.7622495,
+        163
+      ],
+      [
+        1797785252.6055038,
+        170
+      ],
+      [
+        1797785274.5947592,
+        176
+      ],
+      [
+        1797785296.7363126,
+        190
+      ],
+      [
+        1797785318.845553,
+        209
+      ],
+      [
+        1797785341.0153706,
+        225
+      ],
+      [
+        1797785363.171333,
+        239
+      ],
+      [
+        1797785385.5423994,
+        247
+      ],
+      [
+        1797785407.76385,
+        258
+      ],
+      [
+        1797785431.71402,
+        270
+      ],
+      [
+        1797785454.1092527,
+        278
+      ],
+      [
+        1797785476.5735888,
+        290
+      ],
+      [
+        1797785499.1614459,
+        299
+      ]
+    ],
+    "K12B_DEV300_dqn_ep3000": [
+      [
+        1797785143.0921583,
+        0
+      ],
+      [
+        1797785165.0417564,
+        3
+      ],
+      [
+        1797785186.9196718,
+        16
+      ],
+      [
+        1797785208.7962675,
+        27
+      ],
+      [
+        1797785230.7622495,
+        32
+      ],
+      [
+        1797785252.6055038,
+        37
+      ],
+      [
+        1797785274.5947592,
+        45
+      ],
+      [
+        1797785296.7363126,
+        62
+      ],
+      [
+        1797785318.845553,
+        70
+      ],
+      [
+        1797785341.0153706,
+        85
+      ],
+      [
+        1797785363.171333,
+        97
+      ],
+      [
+        1797785385.5423994,
+        114
+      ],
+      [
+        1797785407.76385,
+        127
+      ],
+      [
+        1797785431.71402,
+        138
+      ],
+      [
+        1797785454.1092527,
+        144
+      ],
+      [
+        1797785476.5735888,
+        154
+      ],
+      [
+        1797785499.1614459,
+        161
+      ],
+      [
+        1797785522.035058,
+        166
+      ],
+      [
+        1797785544.6096048,
+        175
+      ],
+      [
+        1797785567.1851034,
+        189
+      ],
+      [
+        1797785589.6812315,
+        200
+      ],
+      [
+        1797785612.2570288,
+        217
+      ],
+      [
+        1797785634.9707382,
+        228
+      ],
+      [
+        1797785657.6476429,
+        237
+      ],
+      [
+        1797785680.1792262,
+        241
+      ],
+      [
+        1797785702.7440724,
+        252
+      ],
+      [
+        1797785725.262231,
+        268
+      ],
+      [
+        1797785749.619208,
+        277
+      ],
+      [
+        1797785772.1471672,
+        284
+      ]
+    ],
+    "K12B_DEV300_dqn_ep3500": [
+      [
+        1797785363.171333,
+        0
+      ],
+      [
+        1797785385.5423994,
+        1
+      ],
+      [
+        1797785407.76385,
+        12
+      ],
+      [
+        1797785431.71402,
+        24
+      ],
+      [
+        1797785454.1092527,
+        31
+      ],
+      [
+        1797785476.5735888,
+        37
+      ],
+      [
+        1797785499.1614459,
+        50
+      ],
+      [
+        1797785522.035058,
+        69
+      ],
+      [
+        1797785544.6096048,
+        83
+      ],
+      [
+        1797785567.1851034,
+        105
+      ],
+      [
+        1797785589.6812315,
+        120
+      ],
+      [
+        1797785612.2570288,
+        136
+      ],
+      [
+        1797785634.9707382,
+        143
+      ],
+      [
+        1797785657.6476429,
+        156
+      ],
+      [
+        1797785680.1792262,
+        166
+      ],
+      [
+        1797785702.7440724,
+        174
+      ],
+      [
+        1797785725.262231,
+        189
+      ],
+      [
+        1797785749.619208,
+        207
+      ],
+      [
+        1797785772.1471672,
+        223
+      ],
+      [
+        1797785794.7914772,
+        234
+      ],
+      [
+        1797785817.701453,
+        242
+      ],
+      [
+        1797785840.523331,
+        253
+      ],
+      [
+        1797785863.175907,
+        272
+      ],
+      [
+        1797785885.9746099,
+        279
+      ],
+      [
+        1797785908.736071,
+        292
+      ]
+    ],
+    "K12B_DEV300_ppo_ep3000": [
+      [
+        1797785385.5423994,
+        0
+      ],
+      [
+        1797785407.76385,
+        2
+      ],
+      [
+        1797785431.71402,
+        13
+      ],
+      [
+        1797785454.1092527,
+        24
+      ],
+      [
+        1797785476.5735888,
+        32
+      ],
+      [
+        1797785499.1614459,
+        45
+      ],
+      [
+        1797785522.035058,
+        67
+      ],
+      [
+        1797785544.6096048,
+        76
+      ],
+      [
+        1797785567.1851034,
+        96
+      ],
+      [
+        1797785589.6812315,
+        118
+      ],
+      [
+        1797785612.2570288,
+        129
+      ],
+      [
+        1797785634.9707382,
+        138
+      ],
+      [
+        1797785657.6476429,
+        146
+      ],
+      [
+        1797785680.1792262,
+        160
+      ],
+      [
+        1797785702.7440724,
+        167
+      ],
+      [
+        1797785725.262231,
+        184
+      ],
+      [
+        1797785749.619208,
+        198
+      ],
+      [
+        1797785772.1471672,
+        216
+      ],
+      [
+        1797785794.7914772,
+        230
+      ],
+      [
+        1797785817.701453,
+        241
+      ],
+      [
+        1797785840.523331,
+        252
+      ],
+      [
+        1797785863.175907,
+        269
+      ],
+      [
+        1797785885.9746099,
+        281
+      ],
+      [
+        1797785908.736071,
+        294
+      ]
+    ],
+    "K12B_DEV300_sac_ep3000": [
+      [
+        1797785522.035058,
+        0
+      ],
+      [
+        1797785544.6096048,
+        2
+      ],
+      [
+        1797785567.1851034,
+        16
+      ],
+      [
+        1797785589.6812315,
+        30
+      ],
+      [
+        1797785612.2570288,
+        38
+      ],
+      [
+        1797785634.9707382,
+        58
+      ],
+      [
+        1797785657.6476429,
+        76
+      ],
+      [
+        1797785680.1792262,
+        97
+      ],
+      [
+        1797785702.7440724,
+        120
+      ],
+      [
+        1797785725.262231,
+        136
+      ],
+      [
+        1797785749.619208,
+        144
+      ],
+      [
+        1797785772.1471672,
+        158
+      ],
+      [
+        1797785794.7914772,
+        169
+      ],
+      [
+        1797785817.701453,
+        179
+      ],
+      [
+        1797785840.523331,
+        198
+      ],
+      [
+        1797785863.175907,
+        218
+      ],
+      [
+        1797785885.9746099,
+        234
+      ],
+      [
+        1797785908.736071,
+        243
+      ],
+      [
+        1797785931.6540897,
+        256
+      ],
+      [
+        1797785954.6145377,
+        280
+      ],
+      [
+        1797785977.4565113,
+        296
+      ]
+    ],
+    "K12B_DEV300_td3_ep3000": [
+      [
+        1797785817.701453,
+        0
+      ],
+      [
+        1797785840.523331,
+        2
+      ],
+      [
+        1797785863.175907,
+        19
+      ],
+      [
+        1797785885.9746099,
+        31
+      ],
+      [
+        1797785908.736071,
+        38
+      ],
+      [
+        1797785931.6540897,
+        59
+      ],
+      [
+        1797785954.6145377,
+        79
+      ],
+      [
+        1797785977.4565113,
+        99
+      ],
+      [
+        1797786000.557662,
+        121
+      ],
+      [
+        1797786023.5681796,
+        134
+      ],
+      [
+        1797786046.5757084,
+        144
+      ],
+      [
+        1797786071.2632225,
+        159
+      ],
+      [
+        1797786094.3347986,
+        173
+      ],
+      [
+        1797786117.3843768,
+        190
+      ],
+      [
+        1797786140.408806,
+        206
+      ],
+      [
+        1797786163.4291704,
+        223
+      ],
+      [
+        1797786186.59898,
+        238
+      ],
+      [
+        1797786209.6225445,
+        249
+      ],
+      [
+        1797786232.6892076,
+        268
+      ],
+      [
+        1797786255.7906718,
+        281
+      ],
+      [
+        1797786278.9030318,
+        297
+      ]
+    ],
+    "K12B_DEV300_sac_ep3500": [
+      [
+        1797785931.6540897,
+        0
+      ],
+      [
+        1797785954.6145377,
+        2
+      ],
+      [
+        1797785977.4565113,
+        16
+      ],
+      [
+        1797786000.557662,
+        31
+      ],
+      [
+        1797786023.5681796,
+        39
+      ],
+      [
+        1797786046.5757084,
+        59
+      ],
+      [
+        1797786071.2632225,
+        77
+      ],
+      [
+        1797786094.3347986,
+        99
+      ],
+      [
+        1797786117.3843768,
+        121
+      ],
+      [
+        1797786140.408806,
+        138
+      ],
+      [
+        1797786163.4291704,
+        148
+      ],
+      [
+        1797786186.59898,
+        160
+      ],
+      [
+        1797786209.6225445,
+        170
+      ],
+      [
+        1797786232.6892076,
+        182
+      ],
+      [
+        1797786255.7906718,
+        200
+      ],
+      [
+        1797786278.9030318,
+        220
+      ],
+      [
+        1797786302.1900275,
+        237
+      ],
+      [
+        1797786325.3896081,
+        250
+      ],
+      [
+        1797786348.6394475,
+        265
+      ],
+      [
+        1797786373.5744567,
+        282
+      ]
+    ],
+    "K12B_DEV300_td3_ep3500": [
+      [
+        1797785954.6145377,
+        0
+      ],
+      [
+        1797785977.4565113,
+        2
+      ],
+      [
+        1797786000.557662,
+        19
+      ],
+      [
+        1797786023.5681796,
+        31
+      ],
+      [
+        1797786046.5757084,
+        39
+      ],
+      [
+        1797786071.2632225,
+        62
+      ],
+      [
+        1797786094.3347986,
+        78
+      ],
+      [
+        1797786117.3843768,
+        96
+      ],
+      [
+        1797786140.408806,
+        115
+      ],
+      [
+        1797786163.4291704,
+        130
+      ],
+      [
+        1797786186.59898,
+        140
+      ],
+      [
+        1797786209.6225445,
+        152
+      ],
+      [
+        1797786232.6892076,
+        163
+      ],
+      [
+        1797786255.7906718,
+        176
+      ],
+      [
+        1797786278.9030318,
+        191
+      ],
+      [
+        1797786302.1900275,
+        210
+      ],
+      [
+        1797786325.3896081,
+        226
+      ],
+      [
+        1797786348.6394475,
+        240
+      ],
+      [
+        1797786373.5744567,
+        252
+      ],
+      [
+        1797786396.6632082,
+        269
+      ],
+      [
+        1797786420.1138515,
+        282
+      ],
+      [
+        1797786443.929909,
+        298
+      ]
+    ],
+    "K12B_DEV300_td3_ep4000": [
+      [
+        1797786000.557662,
+        0
+      ],
+      [
+        1797786023.5681796,
+        2
+      ],
+      [
+        1797786046.5757084,
+        16
+      ],
+      [
+        1797786071.2632225,
+        30
+      ],
+      [
+        1797786094.3347986,
+        41
+      ],
+      [
+        1797786117.3843768,
+        64
+      ],
+      [
+        1797786140.408806,
+        80
+      ],
+      [
+        1797786163.4291704,
+        104
+      ],
+      [
+        1797786186.59898,
+        125
+      ],
+      [
+        1797786209.6225445,
+        138
+      ],
+      [
+        1797786232.6892076,
+        151
+      ],
+      [
+        1797786255.7906718,
+        163
+      ],
+      [
+        1797786278.9030318,
+        177
+      ],
+      [
+        1797786302.1900275,
+        198
+      ],
+      [
+        1797786325.3896081,
+        219
+      ],
+      [
+        1797786348.6394475,
+        235
+      ],
+      [
+        1797786373.5744567,
+        243
+      ],
+      [
+        1797786396.6632082,
+        257
+      ],
+      [
+        1797786420.1138515,
+        277
+      ],
+      [
+        1797786443.929909,
+        295
+      ]
+    ],
+    "K12B_DEV300_ddpg_ep3500": [
+      [
+        1797786302.1900275,
+        0
+      ],
+      [
+        1797786325.3896081,
+        1
+      ],
+      [
+        1797786348.6394475,
+        17
+      ],
+      [
+        1797786373.5744567,
+        25
+      ],
+      [
+        1797786396.6632082,
+        34
+      ],
+      [
+        1797786420.1138515,
+        45
+      ],
+      [
+        1797786443.929909,
+        67
+      ],
+      [
+        1797786468.0963874,
+        76
+      ],
+      [
+        1797786492.1903157,
+        96
+      ],
+      [
+        1797786516.2563362,
+        117
+      ],
+      [
+        1797786540.6500945,
+        132
+      ],
+      [
+        1797786565.4184885,
+        141
+      ],
+      [
+        1797786590.1232548,
+        154
+      ],
+      [
+        1797786614.7119226,
+        162
+      ],
+      [
+        1797786639.2333148,
+        167
+      ],
+      [
+        1797786663.7331634,
+        174
+      ],
+      [
+        1797786689.9268582,
+        191
+      ],
+      [
+        1797786714.6333945,
+        209
+      ],
+      [
+        1797786739.245879,
+        226
+      ],
+      [
+        1797786763.7897327,
+        237
+      ],
+      [
+        1797786788.4988775,
+        243
+      ],
+      [
+        1797786813.1746488,
+        254
+      ],
+      [
+        1797786837.83144,
+        269
+      ],
+      [
+        1797786862.501847,
+        279
+      ],
+      [
+        1797786887.1483548,
+        290
+      ]
+    ],
+    "K12B_DEV300_ppo_ep3500": [
+      [
+        1797786420.1138515,
+        0
+      ],
+      [
+        1797786443.929909,
+        3
+      ],
+      [
+        1797786468.0963874,
+        16
+      ],
+      [
+        1797786492.1903157,
+        24
+      ],
+      [
+        1797786516.2563362,
+        36
+      ],
+      [
+        1797786540.6500945,
+        54
+      ],
+      [
+        1797786565.4184885,
+        69
+      ],
+      [
+        1797786590.1232548,
+        86
+      ],
+      [
+        1797786614.7119226,
+        112
+      ],
+      [
+        1797786639.2333148,
+        125
+      ],
+      [
+        1797786663.7331634,
+        137
+      ],
+      [
+        1797786689.9268582,
+        149
+      ],
+      [
+        1797786714.6333945,
+        160
+      ],
+      [
+        1797786739.245879,
+        173
+      ],
+      [
+        1797786763.7897327,
+        190
+      ],
+      [
+        1797786788.4988775,
+        208
+      ],
+      [
+        1797786813.1746488,
+        225
+      ],
+      [
+        1797786837.83144,
+        238
+      ],
+      [
+        1797786862.501847,
+        249
+      ],
+      [
+        1797786887.1483548,
+        269
+      ],
+      [
+        1797786911.7530887,
+        284
+      ],
+      [
+        1797786936.5710242,
+        299
+      ]
+    ],
+    "K12B_DEV300_ddpg_ep4000": [
+      [
+        1797786443.929909,
+        0
+      ],
+      [
+        1797786468.0963874,
+        2
+      ],
+      [
+        1797786492.1903157,
+        15
+      ],
+      [
+        1797786516.2563362,
+        27
+      ],
+      [
+        1797786540.6500945,
+        35
+      ],
+      [
+        1797786565.4184885,
+        46
+      ],
+      [
+        1797786590.1232548,
+        67
+      ],
+      [
+        1797786614.7119226,
+        78
+      ],
+      [
+        1797786639.2333148,
+        97
+      ],
+      [
+        1797786663.7331634,
+        118
+      ],
+      [
+        1797786689.9268582,
+        129
+      ],
+      [
+        1797786714.6333945,
+        140
+      ],
+      [
+        1797786739.245879,
+        154
+      ],
+      [
+        1797786763.7897327,
+        160
+      ],
+      [
+        1797786788.4988775,
+        168
+      ],
+      [
+        1797786813.1746488,
+        176
+      ],
+      [
+        1797786837.83144,
+        189
+      ],
+      [
+        1797786862.501847,
+        202
+      ],
+      [
+        1797786887.1483548,
+        220
+      ],
+      [
+        1797786911.7530887,
+        236
+      ],
+      [
+        1797786936.5710242,
+        243
+      ],
+      [
+        1797786961.50539,
+        255
+      ],
+      [
+        1797786986.318666,
+        275
+      ],
+      [
+        1797787012.7244525,
+        282
+      ],
+      [
+        1797787037.3781872,
+        293
+      ]
+    ],
+    "K12B_DEV300_ppo_ep4000": [
+      [
+        1797786468.0963874,
+        0
+      ],
+      [
+        1797786492.1903157,
+        3
+      ],
+      [
+        1797786516.2563362,
+        19
+      ],
+      [
+        1797786540.6500945,
+        25
+      ],
+      [
+        1797786565.4184885,
+        37
+      ],
+      [
+        1797786590.1232548,
+        60
+      ],
+      [
+        1797786614.7119226,
+        73
+      ],
+      [
+        1797786639.2333148,
+        90
+      ],
+      [
+        1797786663.7331634,
+        116
+      ],
+      [
+        1797786689.9268582,
+        129
+      ],
+      [
+        1797786714.6333945,
+        141
+      ],
+      [
+        1797786739.245879,
+        155
+      ],
+      [
+        1797786763.7897327,
+        165
+      ],
+      [
+        1797786788.4988775,
+        184
+      ],
+      [
+        1797786813.1746488,
+        198
+      ],
+      [
+        1797786837.83144,
+        218
+      ],
+      [
+        1797786862.501847,
+        231
+      ],
+      [
+        1797786887.1483548,
+        243
+      ],
+      [
+        1797786911.7530887,
+        259
+      ],
+      [
+        1797786936.5710242,
+        277
+      ],
+      [
+        1797786961.50539,
+        293
+      ]
+    ],
+    "K12B_DEV300_ddpg_ep4500": [
+      [
+        1797786492.1903157,
+        0
+      ],
+      [
+        1797786516.2563362,
+        4
+      ],
+      [
+        1797786540.6500945,
+        18
+      ],
+      [
+        1797786565.4184885,
+        25
+      ],
+      [
+        1797786590.1232548,
+        34
+      ],
+      [
+        1797786614.7119226,
+        44
+      ],
+      [
+        1797786639.2333148,
+        63
+      ],
+      [
+        1797786663.7331634,
+        71
+      ],
+      [
+        1797786689.9268582,
+        91
+      ],
+      [
+        1797786714.6333945,
+        113
+      ],
+      [
+        1797786739.245879,
+        130
+      ],
+      [
+        1797786763.7897327,
+        138
+      ],
+      [
+        1797786788.4988775,
+        154
+      ],
+      [
+        1797786813.1746488,
+        163
+      ],
+      [
+        1797786837.83144,
+        172
+      ],
+      [
+        1797786862.501847,
+        181
+      ],
+      [
+        1797786887.1483548,
+        198
+      ],
+      [
+        1797786911.7530887,
+        217
+      ],
+      [
+        1797786936.5710242,
+        235
+      ],
+      [
+        1797786961.50539,
+        242
+      ],
+      [
+        1797786986.318666,
+        252
+      ],
+      [
+        1797787012.7244525,
+        273
+      ],
+      [
+        1797787037.3781872,
+        281
+      ],
+      [
+        1797787062.0233781,
+        296
+      ]
+    ],
+    "K12B_DEV300_ppo_ep4500": [
+      [
+        1797786540.6500945,
+        0
+      ],
+      [
+        1797786565.4184885,
+        3
+      ],
+      [
+        1797786590.1232548,
+        14
+      ],
+      [
+        1797786614.7119226,
+        24
+      ],
+      [
+        1797786639.2333148,
+        36
+      ],
+      [
+        1797786663.7331634,
+        56
+      ],
+      [
+        1797786689.9268582,
+        69
+      ],
+      [
+        1797786714.6333945,
+        85
+      ],
+      [
+        1797786739.245879,
+        109
+      ],
+      [
+        1797786763.7897327,
+        124
+      ],
+      [
+        1797786788.4988775,
+        136
+      ],
+      [
+        1797786813.1746488,
+        147
+      ],
+      [
+        1797786837.83144,
+        160
+      ],
+      [
+        1797786862.501847,
+        173
+      ],
+      [
+        1797786887.1483548,
+        191
+      ],
+      [
+        1797786911.7530887,
+        211
+      ],
+      [
+        1797786936.5710242,
+        229
+      ],
+      [
+        1797786961.50539,
+        240
+      ],
+      [
+        1797786986.318666,
+        253
+      ],
+      [
+        1797787012.7244525,
+        271
+      ],
+      [
+        1797787037.3781872,
+        283
+      ],
+      [
+        1797787062.0233781,
+        298
+      ]
+    ],
+    "K12B_DEV300_ppo_ep5000": [
+      [
+        1797786936.5710242,
+        0
+      ],
+      [
+        1797786961.50539,
+        3
+      ],
+      [
+        1797786986.318666,
+        19
+      ],
+      [
+        1797787012.7244525,
+        28
+      ],
+      [
+        1797787037.3781872,
+        39
+      ],
+      [
+        1797787062.0233781,
+        58
+      ],
+      [
+        1797787087.1231625,
+        71
+      ],
+      [
+        1797787112.1525323,
+        86
+      ],
+      [
+        1797787137.1873994,
+        110
+      ],
+      [
+        1797787162.0719955,
+        124
+      ],
+      [
+        1797787186.9057033,
+        133
+      ],
+      [
+        1797787211.9710305,
+        142
+      ],
+      [
+        1797787236.88662,
+        156
+      ],
+      [
+        1797787262.0003703,
+        165
+      ],
+      [
+        1797787286.9726048,
+        181
+      ],
+      [
+        1797787313.467922,
+        199
+      ],
+      [
+        1797787338.3933244,
+        219
+      ],
+      [
+        1797787363.5629363,
+        231
+      ],
+      [
+        1797787388.6661327,
+        243
+      ],
+      [
+        1797787413.7655277,
+        256
+      ],
+      [
+        1797787438.8713424,
+        275
+      ],
+      [
+        1797787463.995205,
+        290
+      ]
+    ],
+    "K12B_DEV300_dqn_ep4000": [
+      [
+        1797786961.50539,
+        0
+      ],
+      [
+        1797786986.318666,
+        2
+      ],
+      [
+        1797787012.7244525,
+        19
+      ],
+      [
+        1797787037.3781872,
+        28
+      ],
+      [
+        1797787062.0233781,
+        36
+      ],
+      [
+        1797787087.1231625,
+        49
+      ],
+      [
+        1797787112.1525323,
+        68
+      ],
+      [
+        1797787137.1873994,
+        78
+      ],
+      [
+        1797787162.0719955,
+        97
+      ],
+      [
+        1797787186.9057033,
+        113
+      ],
+      [
+        1797787211.9710305,
+        131
+      ],
+      [
+        1797787236.88662,
+        141
+      ],
+      [
+        1797787262.0003703,
+        153
+      ],
+      [
+        1797787286.9726048,
+        164
+      ],
+      [
+        1797787313.467922,
+        174
+      ],
+      [
+        1797787338.3933244,
+        189
+      ],
+      [
+        1797787363.5629363,
+        206
+      ],
+      [
+        1797787388.6661327,
+        223
+      ],
+      [
+        1797787413.7655277,
+        237
+      ],
+      [
+        1797787438.8713424,
+        247
+      ],
+      [
+        1797787463.995205,
+        262
+      ],
+      [
+        1797787489.2061005,
+        277
+      ],
+      [
+        1797787516.308749,
+        290
+      ]
+    ],
+    "K12B_DEV300_sac_ep4000": [
+      [
+        1797786986.318666,
+        0
+      ],
+      [
+        1797787012.7244525,
+        3
+      ],
+      [
+        1797787037.3781872,
+        20
+      ],
+      [
+        1797787062.0233781,
+        34
+      ],
+      [
+        1797787087.1231625,
+        53
+      ],
+      [
+        1797787112.1525323,
+        77
+      ],
+      [
+        1797787137.1873994,
+        102
+      ],
+      [
+        1797787162.0719955,
+        125
+      ],
+      [
+        1797787186.9057033,
+        140
+      ],
+      [
+        1797787211.9710305,
+        153
+      ],
+      [
+        1797787236.88662,
+        164
+      ],
+      [
+        1797787262.0003703,
+        177
+      ],
+      [
+        1797787286.9726048,
+        194
+      ],
+      [
+        1797787313.467922,
+        216
+      ],
+      [
+        1797787338.3933244,
+        231
+      ],
+      [
+        1797787363.5629363,
+        243
+      ],
+      [
+        1797787388.6661327,
+        257
+      ],
+      [
+        1797787413.7655277,
+        280
+      ],
+      [
+        1797787438.8713424,
+        298
+      ]
+    ],
+    "K12B_DEV300_dqn_ep4500": [
+      [
+        1797787087.1231625,
+        0
+      ],
+      [
+        1797787112.1525323,
+        3
+      ],
+      [
+        1797787137.1873994,
+        19
+      ],
+      [
+        1797787162.0719955,
+        28
+      ],
+      [
+        1797787186.9057033,
+        34
+      ],
+      [
+        1797787211.9710305,
+        47
+      ],
+      [
+        1797787236.88662,
+        67
+      ],
+      [
+        1797787262.0003703,
+        77
+      ],
+      [
+        1797787286.9726048,
+        100
+      ],
+      [
+        1797787313.467922,
+        119
+      ],
+      [
+        1797787338.3933244,
+        133
+      ],
+      [
+        1797787363.5629363,
+        141
+      ],
+      [
+        1797787388.6661327,
+        154
+      ],
+      [
+        1797787413.7655277,
+        163
+      ],
+      [
+        1797787438.8713424,
+        168
+      ],
+      [
+        1797787463.995205,
+        180
+      ],
+      [
+        1797787489.2061005,
+        195
+      ],
+      [
+        1797787516.308749,
+        214
+      ],
+      [
+        1797787541.5865748,
+        228
+      ],
+      [
+        1797787566.9720368,
+        238
+      ],
+      [
+        1797787592.260915,
+        247
+      ],
+      [
+        1797787619.4814541,
+        268
+      ],
+      [
+        1797787644.82243,
+        279
+      ],
+      [
+        1797787670.1958995,
+        289
+      ]
+    ],
+    "K12B_DEV300_sac_ep4500": [
+      [
+        1797787112.1525323,
+        0
+      ],
+      [
+        1797787137.1873994,
+        2
+      ],
+      [
+        1797787162.0719955,
+        16
+      ],
+      [
+        1797787186.9057033,
+        30
+      ],
+      [
+        1797787211.9710305,
+        39
+      ],
+      [
+        1797787236.88662,
+        63
+      ],
+      [
+        1797787262.0003703,
+        81
+      ],
+      [
+        1797787286.9726048,
+        106
+      ],
+      [
+        1797787313.467922,
+        125
+      ],
+      [
+        1797787338.3933244,
+        139
+      ],
+      [
+        1797787363.5629363,
+        152
+      ],
+      [
+        1797787388.6661327,
+        163
+      ],
+      [
+        1797787413.7655277,
+        175
+      ],
+      [
+        1797787438.8713424,
+        190
+      ],
+      [
+        1797787463.995205,
+        210
+      ],
+      [
+        1797787489.2061005,
+        229
+      ],
+      [
+        1797787516.308749,
+        243
+      ],
+      [
+        1797787541.5865748,
+        257
+      ],
+      [
+        1797787566.9720368,
+        280
+      ],
+      [
+        1797787592.260915,
+        297
+      ]
+    ],
+    "K12B_DEV300_dqn_ep5000": [
+      [
+        1797787137.1873994,
+        0
+      ],
+      [
+        1797787162.0719955,
+        4
+      ],
+      [
+        1797787186.9057033,
+        20
+      ],
+      [
+        1797787211.9710305,
+        28
+      ],
+      [
+        1797787236.88662,
+        34
+      ],
+      [
+        1797787262.0003703,
+        46
+      ],
+      [
+        1797787286.9726048,
+        64
+      ],
+      [
+        1797787313.467922,
+        72
+      ],
+      [
+        1797787338.3933244,
+        90
+      ],
+      [
+        1797787363.5629363,
+        110
+      ],
+      [
+        1797787388.6661327,
+        129
+      ],
+      [
+        1797787413.7655277,
+        138
+      ],
+      [
+        1797787438.8713424,
+        146
+      ],
+      [
+        1797787463.995205,
+        158
+      ],
+      [
+        1797787489.2061005,
+        165
+      ],
+      [
+        1797787516.308749,
+        174
+      ],
+      [
+        1797787541.5865748,
+        187
+      ],
+      [
+        1797787566.9720368,
+        200
+      ],
+      [
+        1797787592.260915,
+        220
+      ],
+      [
+        1797787619.4814541,
+        236
+      ],
+      [
+        1797787644.82243,
+        246
+      ],
+      [
+        1797787670.1958995,
+        263
+      ],
+      [
+        1797787695.7646425,
+        276
+      ],
+      [
+        1797787721.3261492,
+        284
+      ],
+      [
+        1797787746.768744,
+        298
+      ]
+    ],
+    "K12B_DEV300_td3_ep4500": [
+      [
+        1797787463.995205,
+        0
+      ],
+      [
+        1797787489.2061005,
+        5
+      ],
+      [
+        1797787516.308749,
+        23
+      ],
+      [
+        1797787541.5865748,
+        36
+      ],
+      [
+        1797787566.9720368,
+        56
+      ],
+      [
+        1797787592.260915,
+        77
+      ],
+      [
+        1797787619.4814541,
+        103
+      ],
+      [
+        1797787644.82243,
+        127
+      ],
+      [
+        1797787670.1958995,
+        140
+      ],
+      [
+        1797787695.7646425,
+        155
+      ],
+      [
+        1797787721.3261492,
+        168
+      ],
+      [
+        1797787746.768744,
+        184
+      ],
+      [
+        1797787775.1880736,
+        212
+      ],
+      [
+        1797787800.484275,
+        230
+      ],
+      [
+        1797787825.7880287,
+        243
+      ],
+      [
+        1797787851.2589831,
+        256
+      ],
+      [
+        1797787876.283539,
+        278
+      ],
+      [
+        1797787901.5901847,
+        296
+      ]
+    ],
+    "K12B_VAL_SEEN_ppo_ep5000": [
+      [
+        1797791099.8672624,
+        2032
+      ],
+      [
+        1797791124.3911085,
+        2043
+      ],
+      [
+        1797791148.9061816,
+        2051
+      ],
+      [
+        1797791173.4770005,
+        2063
+      ],
+      [
+        1797791198.1087434,
+        2073
+      ],
+      [
+        1797791222.6216362,
+        2083
+      ],
+      [
+        1797791247.2818327,
+        2092
+      ],
+      [
+        1797791271.95016,
+        2100
+      ],
+      [
+        1797791296.573742,
+        2108
+      ],
+      [
+        1797791321.2012084,
+        2120
+      ],
+      [
+        1797791345.70006,
+        2130
+      ],
+      [
+        1797791370.2610111,
+        2140
+      ],
+      [
+        1797791395.0227296,
+        2151
+      ],
+      [
+        1797791421.274138,
+        2163
+      ],
+      [
+        1797791445.888423,
+        2174
+      ],
+      [
+        1797791470.4327211,
+        2183
+      ],
+      [
+        1797791495.0162644,
+        2195
+      ],
+      [
+        1797791519.6570134,
+        2206
+      ],
+      [
+        1797791544.4027047,
+        2216
+      ],
+      [
+        1797791569.0505698,
+        2227
+      ],
+      [
+        1797791593.6405485,
+        2237
+      ],
+      [
+        1797791618.2026856,
+        2246
+      ],
+      [
+        1797791642.809186,
+        2255
+      ],
+      [
+        1797791667.4046926,
+        2264
+      ],
+      [
+        1797791692.0380754,
+        2274
+      ],
+      [
+        1797791716.7975402,
+        2282
+      ],
+      [
+        1797791743.1812708,
+        2289
+      ],
+      [
+        1797791767.7588189,
+        2299
+      ],
+      [
+        1797791792.5347774,
+        2310
+      ],
+      [
+        1797791817.1924179,
+        2319
+      ],
+      [
+        1797791841.8687024,
+        2329
+      ],
+      [
+        1797791866.4759035,
+        2335
+      ],
+      [
+        1797791891.0759664,
+        2343
+      ],
+      [
+        1797791915.7127173,
+        2353
+      ],
+      [
+        1797791940.3389091,
+        2364
+      ],
+      [
+        1797791964.9477348,
+        2371
+      ],
+      [
+        1797791989.5551631,
+        2381
+      ],
+      [
+        1797792014.1356583,
+        2391
+      ],
+      [
+        1797792038.9103158,
+        2401
+      ],
+      [
+        1797792065.2946477,
+        2411
+      ],
+      [
+        1797792089.903462,
+        2422
+      ],
+      [
+        1797792114.4567735,
+        2431
+      ],
+      [
+        1797792139.0425441,
+        2440
+      ],
+      [
+        1797792163.6297112,
+        2450
+      ],
+      [
+        1797792188.3787057,
+        2459
+      ],
+      [
+        1797792212.9797401,
+        2469
+      ],
+      [
+        1797792237.572738,
+        2477
+      ],
+      [
+        1797792262.1576464,
+        2485
+      ],
+      [
+        1797792286.8819146,
+        2497
+      ]
+    ],
+    "K12B_DEV300_sac_ep5000": [
+      [
+        1797787566.9720368,
+        0
+      ],
+      [
+        1797787592.260915,
+        3
+      ],
+      [
+        1797787619.4814541,
+        21
+      ],
+      [
+        1797787644.82243,
+        36
+      ],
+      [
+        1797787670.1958995,
+        56
+      ],
+      [
+        1797787695.7646425,
+        78
+      ],
+      [
+        1797787721.3261492,
+        104
+      ],
+      [
+        1797787746.768744,
+        127
+      ],
+      [
+        1797787775.1880736,
+        143
+      ],
+      [
+        1797787800.484275,
+        157
+      ],
+      [
+        1797787825.7880287,
+        169
+      ],
+      [
+        1797787851.2589831,
+        181
+      ],
+      [
+        1797787876.283539,
+        203
+      ],
+      [
+        1797787901.5901847,
+        223
+      ],
+      [
+        1797787928.7639353,
+        240
+      ],
+      [
+        1797787954.034824,
+        253
+      ],
+      [
+        1797787979.38644,
+        273
+      ],
+      [
+        1797788004.7434232,
+        292
+      ]
+    ],
+    "K12B_DEV300_td3_ep5000": [
+      [
+        1797787619.4814541,
+        0
+      ],
+      [
+        1797787644.82243,
+        5
+      ],
+      [
+        1797787670.1958995,
+        21
+      ],
+      [
+        1797787695.7646425,
+        34
+      ],
+      [
+        1797787721.3261492,
+        55
+      ],
+      [
+        1797787746.768744,
+        77
+      ],
+      [
+        1797787775.1880736,
+        106
+      ],
+      [
+        1797787800.484275,
+        126
+      ],
+      [
+        1797787825.7880287,
+        140
+      ],
+      [
+        1797787851.2589831,
+        155
+      ],
+      [
+        1797787876.283539,
+        168
+      ],
+      [
+        1797787901.5901847,
+        181
+      ],
+      [
+        1797787928.7639353,
+        206
+      ],
+      [
+        1797787954.034824,
+        225
+      ],
+      [
+        1797787979.38644,
+        241
+      ],
+      [
+        1797788004.7434232,
+        254
+      ],
+      [
+        1797788032.9709895,
+        278
+      ],
+      [
+        1797788058.028572,
+        296
+      ]
+    ],
+    "K12B_DEV300_ddpg_ep5000": [
+      [
+        1797787721.3261492,
+        0
+      ],
+      [
+        1797787746.768744,
+        3
+      ],
+      [
+        1797787775.1880736,
+        19
+      ],
+      [
+        1797787800.484275,
+        28
+      ],
+      [
+        1797787825.7880287,
+        34
+      ],
+      [
+        1797787851.2589831,
+        45
+      ],
+      [
+        1797787876.283539,
+        66
+      ],
+      [
+        1797787901.5901847,
+        76
+      ],
+      [
+        1797787928.7639353,
+        97
+      ],
+      [
+        1797787954.034824,
+        114
+      ],
+      [
+        1797787979.38644,
+        126
+      ],
+      [
+        1797788004.7434232,
+        138
+      ],
+      [
+        1797788032.9709895,
+        151
+      ],
+      [
+        1797788058.028572,
+        157
+      ],
+      [
+        1797788086.025765,
+        168
+      ],
+      [
+        1797788110.967248,
+        176
+      ],
+      [
+        1797788135.8419783,
+        189
+      ],
+      [
+        1797788160.59468,
+        207
+      ],
+      [
+        1797788185.422464,
+        224
+      ],
+      [
+        1797788210.2415702,
+        238
+      ],
+      [
+        1797788236.5816226,
+        243
+      ],
+      [
+        1797788261.293257,
+        257
+      ],
+      [
+        1797788285.9797473,
+        273
+      ],
+      [
+        1797788310.718294,
+        279
+      ],
+      [
+        1797788335.4682522,
+        296
+      ]
+    ],
+    "K12B_VAL_SEEN_dqn_ep4500": [
+      [
+        1797792139.0425441,
+        2099
+      ],
+      [
+        1797792163.6297112,
+        2105
+      ],
+      [
+        1797792188.3787057,
+        2115
+      ],
+      [
+        1797792212.9797401,
+        2124
+      ],
+      [
+        1797792237.572738,
+        2131
+      ],
+      [
+        1797792262.1576464,
+        2141
+      ],
+      [
+        1797792286.8819146,
+        2149
+      ],
+      [
+        1797792311.5485513,
+        2156
+      ],
+      [
+        1797792336.2442224,
+        2165
+      ],
+      [
+        1797792361.0339901,
+        2174
+      ],
+      [
+        1797792387.379428,
+        2182
+      ],
+      [
+        1797792412.1510096,
+        2191
+      ],
+      [
+        1797792437.3088934,
+        2200
+      ],
+      [
+        1797792462.2598095,
+        2207
+      ],
+      [
+        1797792487.2121022,
+        2216
+      ],
+      [
+        1797792512.0015507,
+        2226
+      ],
+      [
+        1797792536.8667333,
+        2234
+      ],
+      [
+        1797792561.6309838,
+        2240
+      ],
+      [
+        1797792586.7135675,
+        2249
+      ],
+      [
+        1797792611.7505105,
+        2257
+      ],
+      [
+        1797792636.8804212,
+        2267
+      ],
+      [
+        1797792661.9127522,
+        2275
+      ],
+      [
+        1797792688.687823,
+        2285
+      ],
+      [
+        1797792713.4191146,
+        2292
+      ],
+      [
+        1797792738.2089086,
+        2302
+      ],
+      [
+        1797792762.99112,
+        2312
+      ],
+      [
+        1797792788.0010114,
+        2318
+      ],
+      [
+        1797792813.0322483,
+        2327
+      ],
+      [
+        1797792838.0646698,
+        2334
+      ],
+      [
+        1797792863.0784402,
+        2341
+      ],
+      [
+        1797792887.9803772,
+        2352
+      ],
+      [
+        1797792913.0149333,
+        2361
+      ],
+      [
+        1797792938.0469441,
+        2370
+      ],
+      [
+        1797792963.1465216,
+        2377
+      ],
+      [
+        1797792990.184371,
+        2387
+      ],
+      [
+        1797793015.3761246,
+        2394
+      ],
+      [
+        1797793040.4880655,
+        2404
+      ],
+      [
+        1797793065.617332,
+        2413
+      ],
+      [
+        1797793090.639737,
+        2423
+      ],
+      [
+        1797793115.7445884,
+        2429
+      ],
+      [
+        1797793140.8071005,
+        2436
+      ],
+      [
+        1797793165.5750997,
+        2441
+      ],
+      [
+        1797793190.3938208,
+        2448
+      ],
+      [
+        1797793215.1925576,
+        2457
+      ],
+      [
+        1797793240.2155786,
+        2467
+      ],
+      [
+        1797793265.2322452,
+        2474
+      ],
+      [
+        1797793292.1041512,
+        2484
+      ],
+      [
+        1797793317.111058,
+        2492
+      ]
+    ],
+    "K12B_VAL_SEEN_sac_ep1000": [
+      [
+        1797791073.5379655,
+        1977
+      ],
+      [
+        1797791099.8672624,
+        1989
+      ],
+      [
+        1797791124.3911085,
+        1997
+      ],
+      [
+        1797791148.9061816,
+        2007
+      ],
+      [
+        1797791173.4770005,
+        2019
+      ],
+      [
+        1797791198.1087434,
+        2029
+      ],
+      [
+        1797791222.6216362,
+        2041
+      ],
+      [
+        1797791247.2818327,
+        2053
+      ],
+      [
+        1797791271.95016,
+        2065
+      ],
+      [
+        1797791296.573742,
+        2074
+      ],
+      [
+        1797791321.2012084,
+        2086
+      ],
+      [
+        1797791345.70006,
+        2095
+      ],
+      [
+        1797791370.2610111,
+        2104
+      ],
+      [
+        1797791395.0227296,
+        2115
+      ],
+      [
+        1797791421.274138,
+        2126
+      ],
+      [
+        1797791445.888423,
+        2136
+      ],
+      [
+        1797791470.4327211,
+        2146
+      ],
+      [
+        1797791495.0162644,
+        2155
+      ],
+      [
+        1797791519.6570134,
+        2167
+      ],
+      [
+        1797791544.4027047,
+        2178
+      ],
+      [
+        1797791569.0505698,
+        2190
+      ],
+      [
+        1797791593.6405485,
+        2203
+      ],
+      [
+        1797791618.2026856,
+        2215
+      ],
+      [
+        1797791642.809186,
+        2225
+      ],
+      [
+        1797791667.4046926,
+        2235
+      ],
+      [
+        1797791692.0380754,
+        2245
+      ],
+      [
+        1797791716.7975402,
+        2256
+      ],
+      [
+        1797791743.1812708,
+        2266
+      ],
+      [
+        1797791767.7588189,
+        2278
+      ],
+      [
+        1797791792.5347774,
+        2289
+      ],
+      [
+        1797791817.1924179,
+        2301
+      ],
+      [
+        1797791841.8687024,
+        2314
+      ],
+      [
+        1797791866.4759035,
+        2324
+      ],
+      [
+        1797791891.0759664,
+        2336
+      ],
+      [
+        1797791915.7127173,
+        2348
+      ],
+      [
+        1797791940.3389091,
+        2359
+      ],
+      [
+        1797791964.9477348,
+        2369
+      ],
+      [
+        1797791989.5551631,
+        2377
+      ],
+      [
+        1797792014.1356583,
+        2388
+      ],
+      [
+        1797792038.9103158,
+        2399
+      ],
+      [
+        1797792065.2946477,
+        2411
+      ],
+      [
+        1797792089.903462,
+        2423
+      ],
+      [
+        1797792114.4567735,
+        2430
+      ],
+      [
+        1797792139.0425441,
+        2438
+      ],
+      [
+        1797792163.6297112,
+        2448
+      ],
+      [
+        1797792188.3787057,
+        2460
+      ],
+      [
+        1797792212.9797401,
+        2470
+      ],
+      [
+        1797792237.572738,
+        2480
+      ],
+      [
+        1797792262.1576464,
+        2492
+      ]
+    ],
+    "K12B_VAL_SEEN_td3_ep5000": [
+      [
+        1797791148.9061816,
+        2002
+      ],
+      [
+        1797791173.4770005,
+        2013
+      ],
+      [
+        1797791198.1087434,
+        2023
+      ],
+      [
+        1797791222.6216362,
+        2034
+      ],
+      [
+        1797791247.2818327,
+        2046
+      ],
+      [
+        1797791271.95016,
+        2056
+      ],
+      [
+        1797791296.573742,
+        2066
+      ],
+      [
+        1797791321.2012084,
+        2076
+      ],
+      [
+        1797791345.70006,
+        2087
+      ],
+      [
+        1797791370.2610111,
+        2095
+      ],
+      [
+        1797791395.0227296,
+        2104
+      ],
+      [
+        1797791421.274138,
+        2116
+      ],
+      [
+        1797791445.888423,
+        2127
+      ],
+      [
+        1797791470.4327211,
+        2137
+      ],
+      [
+        1797791495.0162644,
+        2148
+      ],
+      [
+        1797791519.6570134,
+        2159
+      ],
+      [
+        1797791544.4027047,
+        2167
+      ],
+      [
+        1797791569.0505698,
+        2178
+      ],
+      [
+        1797791593.6405485,
+        2187
+      ],
+      [
+        1797791618.2026856,
+        2199
+      ],
+      [
+        1797791642.809186,
+        2211
+      ],
+      [
+        1797791667.4046926,
+        2221
+      ],
+      [
+        1797791692.0380754,
+        2231
+      ],
+      [
+        1797791716.7975402,
+        2243
+      ],
+      [
+        1797791743.1812708,
+        2254
+      ],
+      [
+        1797791767.7588189,
+        2265
+      ],
+      [
+        1797791792.5347774,
+        2277
+      ],
+      [
+        1797791817.1924179,
+        2287
+      ],
+      [
+        1797791841.8687024,
+        2296
+      ],
+      [
+        1797791866.4759035,
+        2307
+      ],
+      [
+        1797791891.0759664,
+        2316
+      ],
+      [
+        1797791915.7127173,
+        2326
+      ],
+      [
+        1797791940.3389091,
+        2334
+      ],
+      [
+        1797791964.9477348,
+        2343
+      ],
+      [
+        1797791989.5551631,
+        2354
+      ],
+      [
+        1797792014.1356583,
+        2364
+      ],
+      [
+        1797792038.9103158,
+        2374
+      ],
+      [
+        1797792065.2946477,
+        2385
+      ],
+      [
+        1797792089.903462,
+        2393
+      ],
+      [
+        1797792114.4567735,
+        2405
+      ],
+      [
+        1797792139.0425441,
+        2416
+      ],
+      [
+        1797792163.6297112,
+        2425
+      ],
+      [
+        1797792188.3787057,
+        2434
+      ],
+      [
+        1797792212.9797401,
+        2443
+      ],
+      [
+        1797792237.572738,
+        2453
+      ],
+      [
+        1797792262.1576464,
+        2463
+      ],
+      [
+        1797792286.8819146,
+        2474
+      ],
+      [
+        1797792311.5485513,
+        2483
+      ],
+      [
+        1797792336.2442224,
+        2495
+      ]
+    ],
+    "K12B_VAL_SEEN_ddpg_ep1500": [
+      [
+        1797793065.617332,
+        2073
+      ],
+      [
+        1797793090.639737,
+        2082
+      ],
+      [
+        1797793115.7445884,
+        2090
+      ],
+      [
+        1797793140.8071005,
+        2098
+      ],
+      [
+        1797793165.5750997,
+        2104
+      ],
+      [
+        1797793190.3938208,
+        2115
+      ],
+      [
+        1797793215.1925576,
+        2125
+      ],
+      [
+        1797793240.2155786,
+        2134
+      ],
+      [
+        1797793265.2322452,
+        2145
+      ],
+      [
+        1797793292.1041512,
+        2153
+      ],
+      [
+        1797793317.111058,
+        2161
+      ],
+      [
+        1797793342.090028,
+        2170
+      ],
+      [
+        1797793367.133664,
+        2179
+      ],
+      [
+        1797793392.2203994,
+        2187
+      ],
+      [
+        1797793417.2456703,
+        2199
+      ],
+      [
+        1797793442.1726747,
+        2207
+      ],
+      [
+        1797793467.0762696,
+        2216
+      ],
+      [
+        1797793492.174364,
+        2227
+      ],
+      [
+        1797793517.27557,
+        2236
+      ],
+      [
+        1797793542.2447143,
+        2243
+      ],
+      [
+        1797793567.186631,
+        2252
+      ],
+      [
+        1797793593.913325,
+        2263
+      ],
+      [
+        1797793618.866521,
+        2271
+      ],
+      [
+        1797793644.0245922,
+        2277
+      ],
+      [
+        1797793669.250971,
+        2285
+      ],
+      [
+        1797793694.2808084,
+        2293
+      ],
+      [
+        1797793719.3011308,
+        2303
+      ],
+      [
+        1797793744.482768,
+        2315
+      ],
+      [
+        1797793769.4661891,
+        2323
+      ],
+      [
+        1797793794.532644,
+        2333
+      ],
+      [
+        1797793819.6049428,
+        2339
+      ],
+      [
+        1797793844.717197,
+        2351
+      ],
+      [
+        1797793869.7174222,
+        2361
+      ],
+      [
+        1797793896.3868256,
+        2370
+      ],
+      [
+        1797793921.2761047,
+        2379
+      ],
+      [
+        1797793946.2536871,
+        2391
+      ],
+      [
+        1797793971.2032564,
+        2400
+      ],
+      [
+        1797793996.196514,
+        2408
+      ],
+      [
+        1797794021.1199741,
+        2417
+      ],
+      [
+        1797794046.0592868,
+        2426
+      ],
+      [
+        1797794070.9749465,
+        2434
+      ],
+      [
+        1797794095.9506888,
+        2441
+      ],
+      [
+        1797794120.8567014,
+        2451
+      ],
+      [
+        1797794145.9231718,
+        2458
+      ],
+      [
+        1797794170.9095995,
+        2466
+      ],
+      [
+        1797794197.4712708,
+        2475
+      ],
+      [
+        1797794222.4075696,
+        2483
+      ],
+      [
+        1797794247.3304336,
+        2491
+      ]
+    ]
+  },
+  "last_report_epoch": 1797795925.739777,
+  "last_watchdog_epoch": 1797795998.1512246,
+  "milestones": {},
+  "selections": {
+    "ppo": {
+      "time": "2026-12-21 01:25:03",
+      "selected": 5000
+    },
+    "dqn": {
+      "time": "2026-12-21 01:29:20",
+      "selected": 4500
+    },
+    "sac": {
+      "time": "2026-12-21 01:33:39",
+      "selected": 1000
+    },
+    "td3": {
+      "time": "2026-12-21 01:34:32",
+      "selected": 5000
+    },
+    "ddpg": {
+      "time": "2026-12-21 01:39:09",
+      "selected": 1500
+    }
+  },
+  "stage_state": {},
+  "ops_started_at": "2026-12-20 22:00:26",
+  "last_report_file": "/data/citynav_mec/logs/p9_k12b/reports/K12B_PROGRESS_REPORT_20261221_034525.md"
+}
