@@ -1,0 +1,244 @@
+{
+  "task_id": "K10-A-DQN_standard",
+  "experiment": "K10-A-DQN",
+  "state_variant": "K10-A",
+  "dqn_variant": "standard",
+  "algorithm": "Standard DQN",
+  "status": "verified",
+  "verified": true,
+  "checks": {
+    "DONE_exists": true,
+    "history_exists": true,
+    "history_6000_rows": true,
+    "episodes_contiguous_1_6000": true,
+    "reward_identity_small": true,
+    "reward_recompute_match": true,
+    "history_live_6000_rows": true,
+    "training_state_episode_6000": true,
+    "training_summary_final_episode_6000": true,
+    "formal_stages_500_to_6000_present": true,
+    "milestones_1000_to_6000_present_and_equal_stage": true,
+    "last_and_prev_present": true,
+    "last_logically_equals_stage_6000": true,
+    "final_ckpt_episode_6000": true,
+    "final_ckpt_identity": true,
+    "final_ckpt_full_state": true,
+    "final_ckpt_reward_params": true
+  },
+  "errors": [],
+  "reward_consistency": {
+    "rows_checked": 6000,
+    "zero_service_task_rows": 0,
+    "max_abs_reward_identity_field_err": 7.771561172376096e-16,
+    "max_abs_recomp_err": 7.771561172376096e-16
+  },
+  "training_summary": {
+    "experiment": "K10-A-DQN",
+    "experiment_id": "K10-A-DQN_standard",
+    "algorithm": "dqn",
+    "dqn_variant": "standard",
+    "network": "QNet17",
+    "target_mode": "standard",
+    "dueling_double": false,
+    "episodes": 6000,
+    "final_episode": 6000,
+    "state_dim": 159,
+    "seed": 42,
+    "n_updates": 104410,
+    "num_params_online": 109322,
+    "zero_service_count": 0,
+    "max_reward_identity_diff": 7.771561172376096e-16
+  },
+  "final_ckpt_info": {
+    "episode": 6000,
+    "algorithm": "dqn",
+    "dqn_variant": "standard",
+    "network": "QNet17",
+    "target_mode": "standard",
+    "dueling_double": false,
+    "state_dim": 159,
+    "alpha": 0.1,
+    "beta": 0.9,
+    "lambda_hist": 0.0,
+    "d_ref_ms": 400.0,
+    "gamma": 1.0,
+    "has_q": true,
+    "has_qt": true,
+    "has_opt": true,
+    "has_opt_state": true,
+    "has_replay": true,
+    "replay_size": 50000,
+    "has_nstep": true,
+    "has_rng": true,
+    "has_state_perm": true,
+    "has_hist_sr": true
+  },
+  "history_1_6000_rows": 6000,
+  "history_1_6000_sha256": "d76c08751891832c6711ab91891476c2c6ebf34a55c86c931a641ed414b9f47f",
+  "artifacts": [
+    {
+      "name": "last.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/last.pt",
+      "size_bytes": 96066179,
+      "sha256": "f4f402da586178a17702554ed02fb2dd0f21ed61527a780286d08891bf37a536"
+    },
+    {
+      "name": "prev.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/prev.pt",
+      "size_bytes": 96077187,
+      "sha256": "ec149274d689de3b2cea2f9743b2fcb2c959808774448ae02df2313cf2de5718"
+    },
+    {
+      "name": "stage_6000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/stage_6000.pt",
+      "size_bytes": 96066919,
+      "sha256": "40d3de873e2f3d19e00e6198f73543abdfa75be1d2d6552327301592f1e0d80d"
+    },
+    {
+      "name": "history_1_6000.jsonl",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/history_1_6000.jsonl",
+      "size_bytes": 30893198,
+      "sha256": "d76c08751891832c6711ab91891476c2c6ebf34a55c86c931a641ed414b9f47f"
+    },
+    {
+      "name": "history.jsonl",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/history.jsonl",
+      "size_bytes": 30893198,
+      "sha256": "d76c08751891832c6711ab91891476c2c6ebf34a55c86c931a641ed414b9f47f"
+    },
+    {
+      "name": "effective_config.json",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/effective_config.json",
+      "size_bytes": 4153,
+      "sha256": "9ab9ea353876fea6b00ee5135c7b1544326fbd94db680efdf58bf62bbd6e62d9"
+    },
+    {
+      "name": "training_summary.json",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/training_summary.json",
+      "size_bytes": 935,
+      "sha256": "d52cf4802419a3729e4a44cf6a0c7769d41b7462320f998e5b1e4cb8c2effee1"
+    },
+    {
+      "name": "training_state.json",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/training_state.json",
+      "size_bytes": 580,
+      "sha256": "7b232be87b0408ea0c1a2e24272e9caf32d544a17574aff8d3ba5748dbd8a1f7"
+    },
+    {
+      "name": "final_buffer_audit.json",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/final_buffer_audit.json",
+      "size_bytes": 182,
+      "sha256": "f1d93b2ba9a2943cfae0c6a58d8edd656f3fe7a98dd795e46259ee732b6d794f"
+    },
+    {
+      "name": "stage_500.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/stage_500.pt",
+      "size_bytes": 68036289,
+      "sha256": "a31015e29428b0cfe36ebbfb7af3c28543e19e87878f57fcf2fad6079718b65f"
+    },
+    {
+      "name": "stage_1000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/stage_1000.pt",
+      "size_bytes": 96072487,
+      "sha256": "4193e66441b859ad31f452153369a31d557507e03079f168cb62d70412247eb2"
+    },
+    {
+      "name": "checkpoints/milestone_1000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/checkpoints/milestone_1000.pt",
+      "size_bytes": 96072487,
+      "sha256": "4193e66441b859ad31f452153369a31d557507e03079f168cb62d70412247eb2"
+    },
+    {
+      "name": "stage_1500.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/stage_1500.pt",
+      "size_bytes": 96138087,
+      "sha256": "daa779520c9abad39d4908211b036bddb4dda0229a497a5221790231aaca0f79"
+    },
+    {
+      "name": "stage_2000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/stage_2000.pt",
+      "size_bytes": 96120103,
+      "sha256": "4c8ce6d29c7053bd1168cd7d2e475888a7a6721bf3a20076fbd1833b8e185ec6"
+    },
+    {
+      "name": "checkpoints/milestone_2000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/checkpoints/milestone_2000.pt",
+      "size_bytes": 96120103,
+      "sha256": "4c8ce6d29c7053bd1168cd7d2e475888a7a6721bf3a20076fbd1833b8e185ec6"
+    },
+    {
+      "name": "stage_2500.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/stage_2500.pt",
+      "size_bytes": 96075751,
+      "sha256": "ed2dcb02e3ab86d447f3413aff900028aa2dbda3eed9baf95e5af5f0a2c37321"
+    },
+    {
+      "name": "stage_3000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/stage_3000.pt",
+      "size_bytes": 96080295,
+      "sha256": "509b9ee33738f00a4cb6754236fe9e860d216c36a17c4964d81eee96665fc073"
+    },
+    {
+      "name": "checkpoints/milestone_3000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/checkpoints/milestone_3000.pt",
+      "size_bytes": 96080295,
+      "sha256": "509b9ee33738f00a4cb6754236fe9e860d216c36a17c4964d81eee96665fc073"
+    },
+    {
+      "name": "stage_3500.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/stage_3500.pt",
+      "size_bytes": 96170791,
+      "sha256": "0fa85ae2d6ab710ba5b1e4d8702fc501fe1d0d037b8d41fecf225a3150d5f314"
+    },
+    {
+      "name": "stage_4000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/stage_4000.pt",
+      "size_bytes": 96146087,
+      "sha256": "4cf94f5774e7e934be33a5cb0eb74ee40250df8606f667e2277a5d992307ac46"
+    },
+    {
+      "name": "checkpoints/milestone_4000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/checkpoints/milestone_4000.pt",
+      "size_bytes": 96146087,
+      "sha256": "4cf94f5774e7e934be33a5cb0eb74ee40250df8606f667e2277a5d992307ac46"
+    },
+    {
+      "name": "stage_4500.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/stage_4500.pt",
+      "size_bytes": 96121511,
+      "sha256": "30fd6feeff9932075a46cb73875c7091c3b39f99ea55bf23e6accd19b3b2f0cc"
+    },
+    {
+      "name": "stage_5000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/stage_5000.pt",
+      "size_bytes": 96132519,
+      "sha256": "37f3e5607f10dbd80425aab4b575d4cdca2e39c51ce1818ef5ccee1d7588c529"
+    },
+    {
+      "name": "checkpoints/milestone_5000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/checkpoints/milestone_5000.pt",
+      "size_bytes": 96132519,
+      "sha256": "37f3e5607f10dbd80425aab4b575d4cdca2e39c51ce1818ef5ccee1d7588c529"
+    },
+    {
+      "name": "stage_5500.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/stage_5500.pt",
+      "size_bytes": 96134503,
+      "sha256": "311715851cf2cf74319a0601ea04751bf79065cf813e2e7f4998404bf29aecc1"
+    },
+    {
+      "name": "stage_6000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/stage_6000.pt",
+      "size_bytes": 96066919,
+      "sha256": "40d3de873e2f3d19e00e6198f73543abdfa75be1d2d6552327301592f1e0d80d"
+    },
+    {
+      "name": "checkpoints/milestone_6000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/checkpoints/milestone_6000.pt",
+      "size_bytes": 96066919,
+      "sha256": "40d3de873e2f3d19e00e6198f73543abdfa75be1d2d6552327301592f1e0d80d"
+    }
+  ],
+  "generated_at": "2026-12-21 19:08:23",
+  "note": "Large checkpoints remain on server; only path/SHA256 listed. Fresh random initialization from Episode 0; no historical weights loaded."
+}
