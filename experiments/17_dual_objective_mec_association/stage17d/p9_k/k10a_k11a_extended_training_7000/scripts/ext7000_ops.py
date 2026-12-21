@@ -21,6 +21,9 @@ LOCK_P = LOGD / "ext7000_ops.lock"; FORCE_REPORT = LOGD / "FORCE_REPORT"; STOP_P
 PY = "/home/zhangty/envs/citynav-mec/bin/python"; TZ = timezone(timedelta(hours=8))
 REPORT_INTERVAL = 1800; WD_INTERVAL = 300
 MAX_PER_GPU = 2; MIN_FREE_MIB = 9000.0; RESERVE_MIB = 8500.0
+# Reserve one GPU card free per user instruction ("空余一卡出来，保存断点方便续训"): never schedule new
+# training processes on GPU0; keep max 4 own training processes on the other two GPUs.
+RESERVED_GPUS = {0}
 SYS_IGNORE = ("gnome-remote-desktop-daemon",)
 
 def now_epoch(): return time.time()
@@ -133,7 +136,7 @@ def gpu_info(state):
 
 def choose_gpu(state, prefer_gpu=None):
     gi = gpu_info(state)
-    avail = [g for g in gi if g["launch_ok"]]
+    avail = [g for g in gi if g["launch_ok"] and g["index"] not in RESERVED_GPUS]
     if not avail: return None, gi
     if prefer_gpu is not None:
         m = [g for g in avail if g["index"] == prefer_gpu]
@@ -473,7 +476,7 @@ def compute_progress(state):
     running = [t for t in tp.values() if t["status"] == "running"]
     queued = [t for t in tp.values() if t["status"] == "queued"]
     gi = gpu_info(state)
-    total_slots = sum(2 if not g["blocked_by_foreign"] else 0 for g in gi)
+    total_slots = sum(MAX_PER_GPU if (not g["blocked_by_foreign"] and g["index"] not in RESERVED_GPUS) else 0 for g in gi)
     active_rate = sum((t["rate_eps_per_sec"] or 0.0) for t in running)
     rates = [t["rate_eps_per_sec"] for t in running if t["rate_eps_per_sec"]]
     avg_rate = (sum(rates)/len(rates)) if rates else None
