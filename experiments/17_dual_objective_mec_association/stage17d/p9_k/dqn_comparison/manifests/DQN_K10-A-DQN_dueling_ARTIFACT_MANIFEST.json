@@ -1,0 +1,244 @@
+{
+  "task_id": "K10-A-DQN_dueling",
+  "experiment": "K10-A-DQN",
+  "state_variant": "K10-A",
+  "dqn_variant": "dueling",
+  "algorithm": "Dueling DQN",
+  "status": "verified",
+  "verified": true,
+  "checks": {
+    "DONE_exists": true,
+    "history_exists": true,
+    "history_6000_rows": true,
+    "episodes_contiguous_1_6000": true,
+    "reward_identity_small": true,
+    "reward_recompute_match": true,
+    "history_live_6000_rows": true,
+    "training_state_episode_6000": true,
+    "training_summary_final_episode_6000": true,
+    "formal_stages_500_to_6000_present": true,
+    "milestones_1000_to_6000_present_and_equal_stage": true,
+    "last_and_prev_present": true,
+    "last_logically_equals_stage_6000": true,
+    "final_ckpt_episode_6000": true,
+    "final_ckpt_identity": true,
+    "final_ckpt_full_state": true,
+    "final_ckpt_reward_params": true
+  },
+  "errors": [],
+  "reward_consistency": {
+    "rows_checked": 6000,
+    "zero_service_task_rows": 0,
+    "max_abs_reward_identity_field_err": 7.771561172376096e-16,
+    "max_abs_recomp_err": 7.771561172376096e-16
+  },
+  "training_summary": {
+    "experiment": "K10-A-DQN",
+    "experiment_id": "K10-A-DQN_dueling",
+    "algorithm": "dqn",
+    "dqn_variant": "dueling",
+    "network": "DuelingQNet17",
+    "target_mode": "standard",
+    "dueling_double": false,
+    "episodes": 6000,
+    "final_episode": 6000,
+    "state_dim": 159,
+    "seed": 42,
+    "n_updates": 104453,
+    "num_params_online": 109579,
+    "zero_service_count": 0,
+    "max_reward_identity_diff": 7.771561172376096e-16
+  },
+  "final_ckpt_info": {
+    "episode": 6000,
+    "algorithm": "dqn",
+    "dqn_variant": "dueling",
+    "network": "DuelingQNet17",
+    "target_mode": "standard",
+    "dueling_double": false,
+    "state_dim": 159,
+    "alpha": 0.1,
+    "beta": 0.9,
+    "lambda_hist": 0.0,
+    "d_ref_ms": 400.0,
+    "gamma": 1.0,
+    "has_q": true,
+    "has_qt": true,
+    "has_opt": true,
+    "has_opt_state": true,
+    "has_replay": true,
+    "replay_size": 50000,
+    "has_nstep": true,
+    "has_rng": true,
+    "has_state_perm": true,
+    "has_hist_sr": true
+  },
+  "history_1_6000_rows": 6000,
+  "history_1_6000_sha256": "fc9ed8814d5281bc1f006ae55823e39d8edc7e82d34878def08a715b4c50e153",
+  "artifacts": [
+    {
+      "name": "last.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/last.pt",
+      "size_bytes": 96082277,
+      "sha256": "74e5d550afdf86a1659cb9d6be039add95e60d9f3711611b9a7786effc05a27c"
+    },
+    {
+      "name": "prev.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/prev.pt",
+      "size_bytes": 96119269,
+      "sha256": "7ef64a258ceec7233a9bd6b61c179afd5e1a352b20a955f2b47264e8d70ad634"
+    },
+    {
+      "name": "stage_6000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/stage_6000.pt",
+      "size_bytes": 96083077,
+      "sha256": "340e9caf4631efc0ef16dc06554b2881a859d556f4416301ecd278369e4f1f84"
+    },
+    {
+      "name": "history_1_6000.jsonl",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/history_1_6000.jsonl",
+      "size_bytes": 31813665,
+      "sha256": "fc9ed8814d5281bc1f006ae55823e39d8edc7e82d34878def08a715b4c50e153"
+    },
+    {
+      "name": "history.jsonl",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/history.jsonl",
+      "size_bytes": 31813665,
+      "sha256": "fc9ed8814d5281bc1f006ae55823e39d8edc7e82d34878def08a715b4c50e153"
+    },
+    {
+      "name": "effective_config.json",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/effective_config.json",
+      "size_bytes": 4158,
+      "sha256": "ed7cc30017d58f00cf7e1fa3947d9a1dc9b9e3b0fccf464485a6c175aaa03bc5"
+    },
+    {
+      "name": "training_summary.json",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/training_summary.json",
+      "size_bytes": 940,
+      "sha256": "e372d8f8cda20aeaed27aad0276bcf2d615758e1e7b8a360c639c3538b8563c3"
+    },
+    {
+      "name": "training_state.json",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/training_state.json",
+      "size_bytes": 578,
+      "sha256": "6dc62da3c9b4b72b6ce6299f34b6cc9fd1c99b8c17a06b98bd2ab61c0e841d05"
+    },
+    {
+      "name": "final_buffer_audit.json",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/final_buffer_audit.json",
+      "size_bytes": 182,
+      "sha256": "f1d93b2ba9a2943cfae0c6a58d8edd656f3fe7a98dd795e46259ee732b6d794f"
+    },
+    {
+      "name": "stage_500.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/stage_500.pt",
+      "size_bytes": 66325525,
+      "sha256": "7162bb0185f380896723f071cf365d1ddb87b3a6e67e397ba4d5808f67f68b05"
+    },
+    {
+      "name": "stage_1000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/stage_1000.pt",
+      "size_bytes": 96115397,
+      "sha256": "d645128db5acc391e08785afde0c2c6de95d8f53ac79db06b8eafc73ce80c2d8"
+    },
+    {
+      "name": "checkpoints/milestone_1000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/checkpoints/milestone_1000.pt",
+      "size_bytes": 96115397,
+      "sha256": "d645128db5acc391e08785afde0c2c6de95d8f53ac79db06b8eafc73ce80c2d8"
+    },
+    {
+      "name": "stage_1500.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/stage_1500.pt",
+      "size_bytes": 96146309,
+      "sha256": "631bed7908f9b446a419be32502db87719a22d9c5e93910b6c1ea06c7f2a98da"
+    },
+    {
+      "name": "stage_2000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/stage_2000.pt",
+      "size_bytes": 96167237,
+      "sha256": "80080aab4672ebea95b493281f313da4795ade2b0e87b94fc6fff22148112612"
+    },
+    {
+      "name": "checkpoints/milestone_2000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/checkpoints/milestone_2000.pt",
+      "size_bytes": 96167237,
+      "sha256": "80080aab4672ebea95b493281f313da4795ade2b0e87b94fc6fff22148112612"
+    },
+    {
+      "name": "stage_2500.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/stage_2500.pt",
+      "size_bytes": 96127237,
+      "sha256": "4affb33ee2c9289d113b2060916efc63f1bee63e689269db253bd9e8b47c64d1"
+    },
+    {
+      "name": "stage_3000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/stage_3000.pt",
+      "size_bytes": 96079877,
+      "sha256": "43a04ad0e170ecdc2cd789ab37903adf63342926856a9df55a0cba145f892c6b"
+    },
+    {
+      "name": "checkpoints/milestone_3000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/checkpoints/milestone_3000.pt",
+      "size_bytes": 96079877,
+      "sha256": "43a04ad0e170ecdc2cd789ab37903adf63342926856a9df55a0cba145f892c6b"
+    },
+    {
+      "name": "stage_3500.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/stage_3500.pt",
+      "size_bytes": 96193989,
+      "sha256": "0ac857497a331eb49d5083ffc1eea0edc6186a094e9e507f945eaa723de5091d"
+    },
+    {
+      "name": "stage_4000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/stage_4000.pt",
+      "size_bytes": 96219141,
+      "sha256": "067b1f43b3f1ad377cc81aaf56392af91987c2d34639fcd680cb6736606600e7"
+    },
+    {
+      "name": "checkpoints/milestone_4000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/checkpoints/milestone_4000.pt",
+      "size_bytes": 96219141,
+      "sha256": "067b1f43b3f1ad377cc81aaf56392af91987c2d34639fcd680cb6736606600e7"
+    },
+    {
+      "name": "stage_4500.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/stage_4500.pt",
+      "size_bytes": 96150213,
+      "sha256": "31c4fec5fcac91ad1274be3d90feabea5cee283ff1ba7f734a0d336db47713a3"
+    },
+    {
+      "name": "stage_5000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/stage_5000.pt",
+      "size_bytes": 96133189,
+      "sha256": "c8549d9a2c354825b0c91682578c58a4b104371a47e89baa779ccfffa24e4c62"
+    },
+    {
+      "name": "checkpoints/milestone_5000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/checkpoints/milestone_5000.pt",
+      "size_bytes": 96133189,
+      "sha256": "c8549d9a2c354825b0c91682578c58a4b104371a47e89baa779ccfffa24e4c62"
+    },
+    {
+      "name": "stage_5500.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/stage_5500.pt",
+      "size_bytes": 96190149,
+      "sha256": "6a68b54380a9dd062ba8848e3ef0212ffc83ebe00135d94f6ae084e95b8947b8"
+    },
+    {
+      "name": "stage_6000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/stage_6000.pt",
+      "size_bytes": 96083077,
+      "sha256": "340e9caf4631efc0ef16dc06554b2881a859d556f4416301ecd278369e4f1f84"
+    },
+    {
+      "name": "checkpoints/milestone_6000.pt",
+      "path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/checkpoints/milestone_6000.pt",
+      "size_bytes": 96083077,
+      "sha256": "340e9caf4631efc0ef16dc06554b2881a859d556f4416301ecd278369e4f1f84"
+    }
+  ],
+  "generated_at": "2026-12-21 19:08:35",
+  "note": "Large checkpoints remain on server; only path/SHA256 listed. Fresh random initialization from Episode 0; no historical weights loaded."
+}
