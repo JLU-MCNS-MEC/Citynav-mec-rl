@@ -1,0 +1,931 @@
+{
+  "generated_at": "2026-12-21 10:30:17",
+  "visible_cuda_devices": 1,
+  "tasks": [
+    {
+      "experiment": "K10-A",
+      "variant": "K10-A-7000",
+      "algorithm": "dqn",
+      "task_id": "K10-A-7000_dqn",
+      "checks": {
+        "policy_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "log_alpha": null
+        },
+        "fixed_input_output_exact": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "n_nets": 2
+        },
+        "optimizer_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "optimizer_lrs": {
+            "opt": 2.9999999999999997e-05
+          }
+        },
+        "state_order_continuity": {
+          "pass": true,
+          "perm_len": 1000,
+          "ptr": 1000,
+          "episode_5001_round_pos": 0,
+          "episode_5001_order_pos": 438,
+          "episode_5001_task_index": 17441
+        },
+        "replay_restore": {
+          "pass": true,
+          "size": 50000,
+          "ptr": 46035,
+          "cap": 50000,
+          "max_array_diff": 0.0,
+          "audit": {
+            "size": 50000,
+            "max_abs_reward_identity_diff": 0.0,
+            "nonterminal_terminal_bad": 0,
+            "bad_terminal_comp": 0,
+            "bad_zero_service_rows": 0,
+            "finite": true,
+            "pass": true
+          }
+        },
+        "rng_restore": {
+          "pass": true,
+          "torch_cpu": true,
+          "numpy": true,
+          "python": true,
+          "cuda_logical0_vs_expected": true,
+          "cuda_expected_index": 0,
+          "cuda_byte_mismatch": 0
+        },
+        "hist_sr_restore": {
+          "pass": true,
+          "len": 100,
+          "last10": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        "original_checkpoint_unchanged": {
+          "pass": true,
+          "sha256": "30bf8ca3a5e8cb675833cd3d494d793d5a856c1e3dcb3a91944e7e9a4e3c812c"
+        }
+      },
+      "schedule": {
+        "lr_ep5000_formula": 2.9999999999999997e-05,
+        "lr_ep5001_formula": 2.9999999999999997e-05,
+        "lr_checkpoint_saved_main_optimizers": {
+          "opt": 2.9999999999999997e-05
+        },
+        "epsilon_ep5000": 0.05,
+        "epsilon_ep5001": 0.05,
+        "sac_alpha_restored": null,
+        "ppo_entropy_coef": null,
+        "ppo_clip": null
+      },
+      "all_checks_pass": true
+    },
+    {
+      "experiment": "K10-A",
+      "variant": "K10-A-7000",
+      "algorithm": "ddpg",
+      "task_id": "K10-A-7000_ddpg",
+      "checks": {
+        "policy_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "log_alpha": null
+        },
+        "fixed_input_output_exact": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "n_nets": 4
+        },
+        "optimizer_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "optimizer_lrs": {
+            "opt_q": 9.999999999999999e-05,
+            "opt_pi": 9.999999999999999e-05
+          }
+        },
+        "state_order_continuity": {
+          "pass": true,
+          "perm_len": 1000,
+          "ptr": 1000,
+          "episode_5001_round_pos": 0,
+          "episode_5001_order_pos": 438,
+          "episode_5001_task_index": 17441
+        },
+        "replay_restore": {
+          "pass": true,
+          "size": 50000,
+          "ptr": 48055,
+          "cap": 50000,
+          "max_array_diff": 0.0,
+          "audit": {
+            "size": 50000,
+            "max_abs_reward_identity_diff": 0.0,
+            "nonterminal_terminal_bad": 0,
+            "bad_terminal_comp": 0,
+            "bad_zero_service_rows": 0,
+            "finite": true,
+            "pass": true
+          }
+        },
+        "rng_restore": {
+          "pass": true,
+          "torch_cpu": true,
+          "numpy": true,
+          "python": true,
+          "cuda_logical0_vs_expected": true,
+          "cuda_expected_index": 1,
+          "cuda_byte_mismatch": 0
+        },
+        "hist_sr_restore": {
+          "pass": true,
+          "len": 100,
+          "last10": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "original_checkpoint_unchanged": {
+          "pass": true,
+          "sha256": "f43ec6058366d7f00df12b921ff638b0236e449f1fda40503c8666cc64462aeb"
+        }
+      },
+      "schedule": {
+        "lr_ep5000_formula": 9.999999999999999e-05,
+        "lr_ep5001_formula": 9.999999999999999e-05,
+        "lr_checkpoint_saved_main_optimizers": {
+          "opt_q": 9.999999999999999e-05,
+          "opt_pi": 9.999999999999999e-05
+        },
+        "epsilon_ep5000": 0.05,
+        "epsilon_ep5001": 0.05,
+        "sac_alpha_restored": null,
+        "ppo_entropy_coef": null,
+        "ppo_clip": null
+      },
+      "all_checks_pass": true
+    },
+    {
+      "experiment": "K10-A",
+      "variant": "K10-A-7000",
+      "algorithm": "td3",
+      "task_id": "K10-A-7000_td3",
+      "checks": {
+        "policy_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "log_alpha": null
+        },
+        "fixed_input_output_exact": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "n_nets": 6
+        },
+        "optimizer_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "optimizer_lrs": {
+            "opt_q": 9.999999999999999e-05,
+            "opt_pi": 9.999999999999999e-05
+          }
+        },
+        "state_order_continuity": {
+          "pass": true,
+          "perm_len": 1000,
+          "ptr": 1000,
+          "episode_5001_round_pos": 0,
+          "episode_5001_order_pos": 438,
+          "episode_5001_task_index": 17441
+        },
+        "replay_restore": {
+          "pass": true,
+          "size": 50000,
+          "ptr": 36191,
+          "cap": 50000,
+          "max_array_diff": 0.0,
+          "audit": {
+            "size": 50000,
+            "max_abs_reward_identity_diff": 0.0,
+            "nonterminal_terminal_bad": 0,
+            "bad_terminal_comp": 0,
+            "bad_zero_service_rows": 0,
+            "finite": true,
+            "pass": true
+          }
+        },
+        "rng_restore": {
+          "pass": true,
+          "torch_cpu": true,
+          "numpy": true,
+          "python": true,
+          "cuda_logical0_vs_expected": true,
+          "cuda_expected_index": 1,
+          "cuda_byte_mismatch": 0
+        },
+        "hist_sr_restore": {
+          "pass": true,
+          "len": 100,
+          "last10": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        "original_checkpoint_unchanged": {
+          "pass": true,
+          "sha256": "6cdee5a2edf4a08ae26da7049547aa6d3d44b57b582359d0054ce8f716b4074d"
+        }
+      },
+      "schedule": {
+        "lr_ep5000_formula": 9.999999999999999e-05,
+        "lr_ep5001_formula": 9.999999999999999e-05,
+        "lr_checkpoint_saved_main_optimizers": {
+          "opt_q": 9.999999999999999e-05,
+          "opt_pi": 9.999999999999999e-05
+        },
+        "epsilon_ep5000": 0.05,
+        "epsilon_ep5001": 0.05,
+        "sac_alpha_restored": null,
+        "ppo_entropy_coef": null,
+        "ppo_clip": null
+      },
+      "all_checks_pass": true
+    },
+    {
+      "experiment": "K10-A",
+      "variant": "K10-A-7000",
+      "algorithm": "sac",
+      "task_id": "K10-A-7000_sac",
+      "checks": {
+        "policy_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "log_alpha": 0.0009999999310821295
+        },
+        "fixed_input_output_exact": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "n_nets": 5
+        },
+        "optimizer_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "optimizer_lrs": {
+            "opt_q": 9.999999999999999e-05,
+            "opt_pi": 9.999999999999999e-05,
+            "opt_alpha": 0.0003
+          }
+        },
+        "state_order_continuity": {
+          "pass": true,
+          "perm_len": 1000,
+          "ptr": 1000,
+          "episode_5001_round_pos": 0,
+          "episode_5001_order_pos": 438,
+          "episode_5001_task_index": 17441
+        },
+        "replay_restore": {
+          "pass": true,
+          "size": 50000,
+          "ptr": 20183,
+          "cap": 50000,
+          "max_array_diff": 0.0,
+          "audit": {
+            "size": 50000,
+            "max_abs_reward_identity_diff": 0.0,
+            "nonterminal_terminal_bad": 0,
+            "bad_terminal_comp": 0,
+            "bad_zero_service_rows": 0,
+            "finite": true,
+            "pass": true
+          }
+        },
+        "rng_restore": {
+          "pass": true,
+          "torch_cpu": true,
+          "numpy": true,
+          "python": true,
+          "cuda_logical0_vs_expected": true,
+          "cuda_expected_index": 2,
+          "cuda_byte_mismatch": 0
+        },
+        "hist_sr_restore": {
+          "pass": true,
+          "len": 100,
+          "last10": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        "original_checkpoint_unchanged": {
+          "pass": true,
+          "sha256": "36acde0c5d5c47bc16210ef99f7957ef94da1911cf60025e857545241bc9d94f"
+        }
+      },
+      "schedule": {
+        "lr_ep5000_formula": 9.999999999999999e-05,
+        "lr_ep5001_formula": 9.999999999999999e-05,
+        "lr_checkpoint_saved_main_optimizers": {
+          "opt_q": 9.999999999999999e-05,
+          "opt_pi": 9.999999999999999e-05
+        },
+        "epsilon_ep5000": null,
+        "epsilon_ep5001": null,
+        "sac_alpha_restored": 0.0009999999310821295,
+        "ppo_entropy_coef": null,
+        "ppo_clip": null
+      },
+      "all_checks_pass": true
+    },
+    {
+      "experiment": "K10-A",
+      "variant": "K10-A-7000",
+      "algorithm": "ppo",
+      "task_id": "K10-A-7000_ppo",
+      "checks": {
+        "policy_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "log_alpha": null
+        },
+        "fixed_input_output_exact": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "n_nets": 1
+        },
+        "optimizer_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "optimizer_lrs": {
+            "opt": 9.999999999999999e-05
+          }
+        },
+        "state_order_continuity": {
+          "pass": true,
+          "perm_len": 1000,
+          "ptr": 1000,
+          "episode_5001_round_pos": 0,
+          "episode_5001_order_pos": 438,
+          "episode_5001_task_index": 17441
+        },
+        "ppo_buffer_restore": {
+          "pass": true,
+          "rows_raw_len": 0,
+          "audit": {
+            "n": 0,
+            "size": 0,
+            "max_abs_reward_identity_diff": 0.0,
+            "nonterminal_comp_nonzero": 0,
+            "bad_terminal_comp": 0,
+            "bad_zero_service_rows": 0,
+            "positive_r_latency": 0,
+            "finite": true,
+            "pass": true
+          },
+          "note": "Episode 5000 final residual update completed and cleared rollout buffer; empty buffer is consistent state boundary"
+        },
+        "rng_restore": {
+          "pass": true,
+          "torch_cpu": true,
+          "numpy": true,
+          "python": true,
+          "cuda_logical0_vs_expected": true,
+          "cuda_expected_index": 2,
+          "cuda_byte_mismatch": 0
+        },
+        "hist_sr_restore": {
+          "pass": true,
+          "len": 100,
+          "last10": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        "original_checkpoint_unchanged": {
+          "pass": true,
+          "sha256": "81d40075ec7e71bf5bd02ca1ce5abc822cd7337096b384d129c65e46bc8e2ae0"
+        }
+      },
+      "schedule": {
+        "lr_ep5000_formula": 9.999999999999999e-05,
+        "lr_ep5001_formula": 9.999999999999999e-05,
+        "lr_checkpoint_saved_main_optimizers": {
+          "opt": 9.999999999999999e-05
+        },
+        "epsilon_ep5000": null,
+        "epsilon_ep5001": null,
+        "sac_alpha_restored": null,
+        "ppo_entropy_coef": 0.001,
+        "ppo_clip": 0.2
+      },
+      "all_checks_pass": true
+    },
+    {
+      "experiment": "K11-A",
+      "variant": "K11-A-7000",
+      "algorithm": "dqn",
+      "task_id": "K11-A-7000_dqn",
+      "checks": {
+        "policy_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "log_alpha": null
+        },
+        "fixed_input_output_exact": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "n_nets": 2
+        },
+        "optimizer_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "optimizer_lrs": {
+            "opt": 2.9999999999999997e-05
+          }
+        },
+        "state_order_continuity": {
+          "pass": true,
+          "perm_len": 1000,
+          "ptr": 1000,
+          "episode_5001_round_pos": 0,
+          "episode_5001_order_pos": 438,
+          "episode_5001_task_index": 17441
+        },
+        "replay_restore": {
+          "pass": true,
+          "size": 50000,
+          "ptr": 1048,
+          "cap": 50000,
+          "max_array_diff": 0.0,
+          "audit": {
+            "size": 50000,
+            "max_abs_reward_identity_diff": 0.0,
+            "nonterminal_terminal_bad": 0,
+            "bad_terminal_comp": 0,
+            "bad_zero_service_rows": 0,
+            "finite": true,
+            "pass": true
+          }
+        },
+        "rng_restore": {
+          "pass": true,
+          "torch_cpu": true,
+          "numpy": true,
+          "python": true,
+          "cuda_logical0_vs_expected": true,
+          "cuda_expected_index": 0,
+          "cuda_byte_mismatch": 0
+        },
+        "hist_sr_restore": {
+          "pass": true,
+          "len": 100,
+          "last10": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        "original_checkpoint_unchanged": {
+          "pass": true,
+          "sha256": "420a8e5df0360bb2d27660c82e0c3ef455fe6dd576ed4533c34c764600ecc381"
+        }
+      },
+      "schedule": {
+        "lr_ep5000_formula": 2.9999999999999997e-05,
+        "lr_ep5001_formula": 2.9999999999999997e-05,
+        "lr_checkpoint_saved_main_optimizers": {
+          "opt": 2.9999999999999997e-05
+        },
+        "epsilon_ep5000": 0.05,
+        "epsilon_ep5001": 0.05,
+        "sac_alpha_restored": null,
+        "ppo_entropy_coef": null,
+        "ppo_clip": null
+      },
+      "all_checks_pass": true
+    },
+    {
+      "experiment": "K11-A",
+      "variant": "K11-A-7000",
+      "algorithm": "ddpg",
+      "task_id": "K11-A-7000_ddpg",
+      "checks": {
+        "policy_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "log_alpha": null
+        },
+        "fixed_input_output_exact": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "n_nets": 4
+        },
+        "optimizer_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "optimizer_lrs": {
+            "opt_q": 9.999999999999999e-05,
+            "opt_pi": 9.999999999999999e-05
+          }
+        },
+        "state_order_continuity": {
+          "pass": true,
+          "perm_len": 1000,
+          "ptr": 1000,
+          "episode_5001_round_pos": 0,
+          "episode_5001_order_pos": 438,
+          "episode_5001_task_index": 17441
+        },
+        "replay_restore": {
+          "pass": true,
+          "size": 50000,
+          "ptr": 48323,
+          "cap": 50000,
+          "max_array_diff": 0.0,
+          "audit": {
+            "size": 50000,
+            "max_abs_reward_identity_diff": 0.0,
+            "nonterminal_terminal_bad": 0,
+            "bad_terminal_comp": 0,
+            "bad_zero_service_rows": 0,
+            "finite": true,
+            "pass": true
+          }
+        },
+        "rng_restore": {
+          "pass": true,
+          "torch_cpu": true,
+          "numpy": true,
+          "python": true,
+          "cuda_logical0_vs_expected": true,
+          "cuda_expected_index": 0,
+          "cuda_byte_mismatch": 0
+        },
+        "hist_sr_restore": {
+          "pass": true,
+          "len": 100,
+          "last10": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        "original_checkpoint_unchanged": {
+          "pass": true,
+          "sha256": "9db4920142ba140eb2263648ceeb32448923b4bc79baeb90c8eb44246e6076cf"
+        }
+      },
+      "schedule": {
+        "lr_ep5000_formula": 9.999999999999999e-05,
+        "lr_ep5001_formula": 9.999999999999999e-05,
+        "lr_checkpoint_saved_main_optimizers": {
+          "opt_q": 9.999999999999999e-05,
+          "opt_pi": 9.999999999999999e-05
+        },
+        "epsilon_ep5000": 0.05,
+        "epsilon_ep5001": 0.05,
+        "sac_alpha_restored": null,
+        "ppo_entropy_coef": null,
+        "ppo_clip": null
+      },
+      "all_checks_pass": true
+    },
+    {
+      "experiment": "K11-A",
+      "variant": "K11-A-7000",
+      "algorithm": "td3",
+      "task_id": "K11-A-7000_td3",
+      "checks": {
+        "policy_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "log_alpha": null
+        },
+        "fixed_input_output_exact": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "n_nets": 6
+        },
+        "optimizer_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "optimizer_lrs": {
+            "opt_q": 9.999999999999999e-05,
+            "opt_pi": 9.999999999999999e-05
+          }
+        },
+        "state_order_continuity": {
+          "pass": true,
+          "perm_len": 1000,
+          "ptr": 1000,
+          "episode_5001_round_pos": 0,
+          "episode_5001_order_pos": 438,
+          "episode_5001_task_index": 17441
+        },
+        "replay_restore": {
+          "pass": true,
+          "size": 50000,
+          "ptr": 33755,
+          "cap": 50000,
+          "max_array_diff": 0.0,
+          "audit": {
+            "size": 50000,
+            "max_abs_reward_identity_diff": 0.0,
+            "nonterminal_terminal_bad": 0,
+            "bad_terminal_comp": 0,
+            "bad_zero_service_rows": 0,
+            "finite": true,
+            "pass": true
+          }
+        },
+        "rng_restore": {
+          "pass": true,
+          "torch_cpu": true,
+          "numpy": true,
+          "python": true,
+          "cuda_logical0_vs_expected": true,
+          "cuda_expected_index": 0,
+          "cuda_byte_mismatch": 0
+        },
+        "hist_sr_restore": {
+          "pass": true,
+          "len": 100,
+          "last10": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        "original_checkpoint_unchanged": {
+          "pass": true,
+          "sha256": "c392d4723354f4426f037ed9d1251f3b767ce20cb4c056f93bb081d25414cb9e"
+        }
+      },
+      "schedule": {
+        "lr_ep5000_formula": 9.999999999999999e-05,
+        "lr_ep5001_formula": 9.999999999999999e-05,
+        "lr_checkpoint_saved_main_optimizers": {
+          "opt_q": 9.999999999999999e-05,
+          "opt_pi": 9.999999999999999e-05
+        },
+        "epsilon_ep5000": 0.05,
+        "epsilon_ep5001": 0.05,
+        "sac_alpha_restored": null,
+        "ppo_entropy_coef": null,
+        "ppo_clip": null
+      },
+      "all_checks_pass": true
+    },
+    {
+      "experiment": "K11-A",
+      "variant": "K11-A-7000",
+      "algorithm": "sac",
+      "task_id": "K11-A-7000_sac",
+      "checks": {
+        "policy_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "log_alpha": 0.0009999999310821295
+        },
+        "fixed_input_output_exact": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "n_nets": 5
+        },
+        "optimizer_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "optimizer_lrs": {
+            "opt_q": 9.999999999999999e-05,
+            "opt_pi": 9.999999999999999e-05,
+            "opt_alpha": 0.0003
+          }
+        },
+        "state_order_continuity": {
+          "pass": true,
+          "perm_len": 1000,
+          "ptr": 1000,
+          "episode_5001_round_pos": 0,
+          "episode_5001_order_pos": 438,
+          "episode_5001_task_index": 17441
+        },
+        "replay_restore": {
+          "pass": true,
+          "size": 50000,
+          "ptr": 21116,
+          "cap": 50000,
+          "max_array_diff": 0.0,
+          "audit": {
+            "size": 50000,
+            "max_abs_reward_identity_diff": 0.0,
+            "nonterminal_terminal_bad": 0,
+            "bad_terminal_comp": 0,
+            "bad_zero_service_rows": 0,
+            "finite": true,
+            "pass": true
+          }
+        },
+        "rng_restore": {
+          "pass": true,
+          "torch_cpu": true,
+          "numpy": true,
+          "python": true,
+          "cuda_logical0_vs_expected": true,
+          "cuda_expected_index": 0,
+          "cuda_byte_mismatch": 0
+        },
+        "hist_sr_restore": {
+          "pass": true,
+          "len": 100,
+          "last10": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        "original_checkpoint_unchanged": {
+          "pass": true,
+          "sha256": "2fcb30eeeaae8aabfb2ef2139f5b6dd4d02c98b9a2650a8b8165de2a53027315"
+        }
+      },
+      "schedule": {
+        "lr_ep5000_formula": 9.999999999999999e-05,
+        "lr_ep5001_formula": 9.999999999999999e-05,
+        "lr_checkpoint_saved_main_optimizers": {
+          "opt_q": 9.999999999999999e-05,
+          "opt_pi": 9.999999999999999e-05
+        },
+        "epsilon_ep5000": null,
+        "epsilon_ep5001": null,
+        "sac_alpha_restored": 0.0009999999310821295,
+        "ppo_entropy_coef": null,
+        "ppo_clip": null
+      },
+      "all_checks_pass": true
+    },
+    {
+      "experiment": "K11-A",
+      "variant": "K11-A-7000",
+      "algorithm": "ppo",
+      "task_id": "K11-A-7000_ppo",
+      "checks": {
+        "policy_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "log_alpha": null
+        },
+        "fixed_input_output_exact": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "n_nets": 1
+        },
+        "optimizer_exact_restore": {
+          "pass": true,
+          "max_abs_diff": 0.0,
+          "optimizer_lrs": {
+            "opt": 9.999999999999999e-05
+          }
+        },
+        "state_order_continuity": {
+          "pass": true,
+          "perm_len": 1000,
+          "ptr": 1000,
+          "episode_5001_round_pos": 0,
+          "episode_5001_order_pos": 438,
+          "episode_5001_task_index": 17441
+        },
+        "ppo_buffer_restore": {
+          "pass": true,
+          "rows_raw_len": 0,
+          "audit": {
+            "n": 0,
+            "size": 0,
+            "max_abs_reward_identity_diff": 0.0,
+            "nonterminal_comp_nonzero": 0,
+            "bad_terminal_comp": 0,
+            "bad_zero_service_rows": 0,
+            "positive_r_latency": 0,
+            "finite": true,
+            "pass": true
+          },
+          "note": "Episode 5000 final residual update completed and cleared rollout buffer; empty buffer is consistent state boundary"
+        },
+        "rng_restore": {
+          "pass": true,
+          "torch_cpu": true,
+          "numpy": true,
+          "python": true,
+          "cuda_logical0_vs_expected": true,
+          "cuda_expected_index": 0,
+          "cuda_byte_mismatch": 0
+        },
+        "hist_sr_restore": {
+          "pass": true,
+          "len": 100,
+          "last10": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        "original_checkpoint_unchanged": {
+          "pass": true,
+          "sha256": "e06f4e95fcf23004623bec7f44f65052767c560d49f1b7b54cd3d970ec661ba7"
+        }
+      },
+      "schedule": {
+        "lr_ep5000_formula": 9.999999999999999e-05,
+        "lr_ep5001_formula": 9.999999999999999e-05,
+        "lr_checkpoint_saved_main_optimizers": {
+          "opt": 9.999999999999999e-05
+        },
+        "epsilon_ep5000": null,
+        "epsilon_ep5001": null,
+        "sac_alpha_restored": null,
+        "ppo_entropy_coef": 0.001,
+        "ppo_clip": 0.2
+      },
+      "all_checks_pass": true
+    }
+  ],
+  "all_pass": true
+}

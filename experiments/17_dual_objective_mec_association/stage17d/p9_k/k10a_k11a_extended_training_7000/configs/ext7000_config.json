@@ -1,0 +1,31 @@
+{
+  "schema": "ext7000_config_v1",
+  "experiment": "P9-K10-A / K11-A Extended Training 5000 -> 7000 Episode",
+  "variants": ["K10-A-7000", "K11-A-7000"],
+  "algorithms": ["dqn", "ddpg", "td3", "sac", "ppo"],
+  "total_tasks": 10,
+  "target_episode": 7000,
+  "original_episode": 5000,
+  "new_episodes_per_task": 2000,
+  "total_new_episodes": 20000,
+  "state_dim": 159,
+  "action_dim": 10,
+  "seed": 42,
+  "schedule_episodes_for_lr_and_epsilon": 4000,
+  "reward": {"config_name": "K10-A", "alpha": 0.1, "beta": 0.9, "lambda_hist": 0.0, "d_ref_ms": 400.0, "gamma": 1.0, "unchanged": true},
+  "state_spaces": {
+    "K10-A-7000": "K10-A 159-d state with pool Macro-F1 expert quality feature (original K10-A trainer)",
+    "K11-A-7000": "K11-A 159-d state with frozen expert closed-loop SR replacing Macro-F1 at indices 154:159 (original K11-A trainer)"
+  },
+  "original_run_dirs": {
+    "K10-A": {"dqn": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_dqn", "ddpg": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_ddpg", "td3": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_td3", "sac": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_sac", "ppo": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_ppo"},
+    "K11-A": {"dqn": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_dqn", "ddpg": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ddpg", "ppo": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo", "td3": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_td3", "sac": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_sac"}
+  },
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000",
+  "server_log_dir": "/data/citynav_mec/logs/ext7000",
+  "milestone_episodes": [5500, 6000, 6500, 7000],
+  "save_every": 100,
+  "gpu_policy": {"max_own_processes_per_gpu": 2, "respect_foreign_processes": true, "never_touch_other_users": true},
+  "closed_loop_evals": false,
+  "forbidden": ["val_seen", "val_unseen", "test_unseen", "dev300", "fixed_policy", "seml", "reward_ablation", "weight_ablation", "extra_experiments", "k12_modifications"]
+}

@@ -1,0 +1,516 @@
+{
+  "generated_at": "2026-12-21 10:38:42",
+  "n_tasks": 10,
+  "pending_actual_extension_config": [
+    "K10-A-7000_td3",
+    "K10-A-7000_sac",
+    "K10-A-7000_ppo",
+    "K11-A-7000_td3",
+    "K11-A-7000_sac",
+    "K11-A-7000_ppo"
+  ],
+  "all_identity_checks_pass_for_available": true,
+  "tasks": [
+    {
+      "task_id": "K10-A-7000_dqn",
+      "experiment": "K10-A",
+      "algorithm": "dqn",
+      "variant": "K10-A-7000",
+      "original_effective_config": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_dqn/effective_config.json",
+      "original_effective_config_sha256": "ae95acb5cb682b79375d1246570424bcb48395f6e2ee0d0b5712290e320687a7",
+      "original_checkpoint_sha256": "30bf8ca3a5e8cb675833cd3d494d793d5a856c1e3dcb3a91944e7e9a4e3c812c",
+      "original_state_mechanism": "K10-A-Fixed-Additive-Single-Step-Latency",
+      "original_reward": {
+        "alpha": 0.1,
+        "beta": 0.9,
+        "lambda_hist": 0.0,
+        "d_ref_ms": 400.0,
+        "gamma": 1.0
+      },
+      "original_episodes": 5000,
+      "original_schedule": 4000,
+      "original_seed": 42,
+      "original_state_dim": 159,
+      "original_state_mode": "pred",
+      "original_tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "original_orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "original_predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "hyperparam_diff_effective_vs_checkpoint": {},
+      "extension_effective_config": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K10-A-7000/dqn/effective_config.json",
+      "extension_effective_config_present": true,
+      "extension_diff_vs_original": [
+        {
+          "path": "/config/episodes",
+          "orig": 5000,
+          "ext": 7000
+        },
+        {
+          "path": "/episodes",
+          "orig": 5000,
+          "ext": 7000
+        }
+      ],
+      "extension_diff_only_target_episodes": true,
+      "lr_ep5000_formula": 2.9999999999999997e-05,
+      "lr_ep5001_formula": 2.9999999999999997e-05,
+      "epsilon_ep5000": 0.05,
+      "epsilon_ep5001": 0.05,
+      "sac_alpha_restored": null,
+      "ppo_entropy_coef": null,
+      "optimizer_lrs": {
+        "opt": 2.9999999999999997e-05
+      },
+      "resume_verify_pass": true,
+      "trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_extended_training_7000/scripts/ext7000_k10_base_train.py",
+      "trainer_script_sha256": "b5241dfe32676c99b8cf58f074b325da078cecd1af8e551e579fddbc861eda25"
+    },
+    {
+      "task_id": "K10-A-7000_ddpg",
+      "experiment": "K10-A",
+      "algorithm": "ddpg",
+      "variant": "K10-A-7000",
+      "original_effective_config": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_ddpg/effective_config.json",
+      "original_effective_config_sha256": "83eee67af9e2373c4a4263c7fba50745b8861ca393667de0d8f75886e4b96298",
+      "original_checkpoint_sha256": "f43ec6058366d7f00df12b921ff638b0236e449f1fda40503c8666cc64462aeb",
+      "original_state_mechanism": "K10-A-Fixed-Additive-Single-Step-Latency",
+      "original_reward": {
+        "alpha": 0.1,
+        "beta": 0.9,
+        "lambda_hist": 0.0,
+        "d_ref_ms": 400.0,
+        "gamma": 1.0
+      },
+      "original_episodes": 5000,
+      "original_schedule": 4000,
+      "original_seed": 42,
+      "original_state_dim": 159,
+      "original_state_mode": "pred",
+      "original_tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "original_orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "original_predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "hyperparam_diff_effective_vs_checkpoint": {},
+      "extension_effective_config": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K10-A-7000/ddpg/effective_config.json",
+      "extension_effective_config_present": true,
+      "extension_diff_vs_original": [
+        {
+          "path": "/config/episodes",
+          "orig": 5000,
+          "ext": 7000
+        },
+        {
+          "path": "/episodes",
+          "orig": 5000,
+          "ext": 7000
+        }
+      ],
+      "extension_diff_only_target_episodes": true,
+      "lr_ep5000_formula": 9.999999999999999e-05,
+      "lr_ep5001_formula": 9.999999999999999e-05,
+      "epsilon_ep5000": 0.05,
+      "epsilon_ep5001": 0.05,
+      "sac_alpha_restored": null,
+      "ppo_entropy_coef": null,
+      "optimizer_lrs": {
+        "opt_q": 9.999999999999999e-05,
+        "opt_pi": 9.999999999999999e-05
+      },
+      "resume_verify_pass": true,
+      "trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_extended_training_7000/scripts/ext7000_k10_base_train.py",
+      "trainer_script_sha256": "b5241dfe32676c99b8cf58f074b325da078cecd1af8e551e579fddbc861eda25"
+    },
+    {
+      "task_id": "K10-A-7000_td3",
+      "experiment": "K10-A",
+      "algorithm": "td3",
+      "variant": "K10-A-7000",
+      "original_effective_config": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_td3/effective_config.json",
+      "original_effective_config_sha256": "0087af51aba93291167b9948c3879c9af75ade3bc49d1b0ba64b1cf2f4e56d79",
+      "original_checkpoint_sha256": "6cdee5a2edf4a08ae26da7049547aa6d3d44b57b582359d0054ce8f716b4074d",
+      "original_state_mechanism": "K10-A-Fixed-Additive-Single-Step-Latency",
+      "original_reward": {
+        "alpha": 0.1,
+        "beta": 0.9,
+        "lambda_hist": 0.0,
+        "d_ref_ms": 400.0,
+        "gamma": 1.0
+      },
+      "original_episodes": 5000,
+      "original_schedule": 4000,
+      "original_seed": 42,
+      "original_state_dim": 159,
+      "original_state_mode": "pred",
+      "original_tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "original_orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "original_predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "hyperparam_diff_effective_vs_checkpoint": {},
+      "extension_effective_config": null,
+      "extension_effective_config_present": false,
+      "extension_diff_vs_original": null,
+      "extension_diff_only_target_episodes": false,
+      "lr_ep5000_formula": 9.999999999999999e-05,
+      "lr_ep5001_formula": 9.999999999999999e-05,
+      "epsilon_ep5000": 0.05,
+      "epsilon_ep5001": 0.05,
+      "sac_alpha_restored": null,
+      "ppo_entropy_coef": null,
+      "optimizer_lrs": {
+        "opt_q": 9.999999999999999e-05,
+        "opt_pi": 9.999999999999999e-05
+      },
+      "resume_verify_pass": true,
+      "trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_extended_training_7000/scripts/ext7000_k10_ext_train.py",
+      "trainer_script_sha256": "98cfe71da86e59c26577a11ec2143471f6a05a4bae339a0faf797db27ffe99ef"
+    },
+    {
+      "task_id": "K10-A-7000_sac",
+      "experiment": "K10-A",
+      "algorithm": "sac",
+      "variant": "K10-A-7000",
+      "original_effective_config": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_sac/effective_config.json",
+      "original_effective_config_sha256": "7d4eddc1cec87a8ee2cd7506d23fa2ca5dae2e8077d3c45cc92f3f9cc889b8b3",
+      "original_checkpoint_sha256": "36acde0c5d5c47bc16210ef99f7957ef94da1911cf60025e857545241bc9d94f",
+      "original_state_mechanism": "K10-A-Fixed-Additive-Single-Step-Latency",
+      "original_reward": {
+        "alpha": 0.1,
+        "beta": 0.9,
+        "lambda_hist": 0.0,
+        "d_ref_ms": 400.0,
+        "gamma": 1.0
+      },
+      "original_episodes": 5000,
+      "original_schedule": 4000,
+      "original_seed": 42,
+      "original_state_dim": 159,
+      "original_state_mode": "pred",
+      "original_tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "original_orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "original_predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "hyperparam_diff_effective_vs_checkpoint": {},
+      "extension_effective_config": null,
+      "extension_effective_config_present": false,
+      "extension_diff_vs_original": null,
+      "extension_diff_only_target_episodes": false,
+      "lr_ep5000_formula": 9.999999999999999e-05,
+      "lr_ep5001_formula": 9.999999999999999e-05,
+      "epsilon_ep5000": null,
+      "epsilon_ep5001": null,
+      "sac_alpha_restored": 0.0009999999310821295,
+      "ppo_entropy_coef": null,
+      "optimizer_lrs": {
+        "opt_q": 9.999999999999999e-05,
+        "opt_pi": 9.999999999999999e-05
+      },
+      "resume_verify_pass": true,
+      "trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_extended_training_7000/scripts/ext7000_k10_base_train.py",
+      "trainer_script_sha256": "b5241dfe32676c99b8cf58f074b325da078cecd1af8e551e579fddbc861eda25"
+    },
+    {
+      "task_id": "K10-A-7000_ppo",
+      "experiment": "K10-A",
+      "algorithm": "ppo",
+      "variant": "K10-A-7000",
+      "original_effective_config": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_ppo/effective_config.json",
+      "original_effective_config_sha256": "48b9ff52e78799714f34beaf19b57c8053eb63a5f63284035b9cda5b3f39a53a",
+      "original_checkpoint_sha256": "81d40075ec7e71bf5bd02ca1ce5abc822cd7337096b384d129c65e46bc8e2ae0",
+      "original_state_mechanism": "K10-A-Fixed-Additive-Single-Step-Latency",
+      "original_reward": {
+        "alpha": 0.1,
+        "beta": 0.9,
+        "lambda_hist": 0.0,
+        "d_ref_ms": 400.0,
+        "gamma": 1.0
+      },
+      "original_episodes": 5000,
+      "original_schedule": 4000,
+      "original_seed": 42,
+      "original_state_dim": 159,
+      "original_state_mode": "pred",
+      "original_tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "original_orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "original_predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "hyperparam_diff_effective_vs_checkpoint": {},
+      "extension_effective_config": null,
+      "extension_effective_config_present": false,
+      "extension_diff_vs_original": null,
+      "extension_diff_only_target_episodes": false,
+      "lr_ep5000_formula": 9.999999999999999e-05,
+      "lr_ep5001_formula": 9.999999999999999e-05,
+      "epsilon_ep5000": null,
+      "epsilon_ep5001": null,
+      "sac_alpha_restored": null,
+      "ppo_entropy_coef": 0.001,
+      "optimizer_lrs": {
+        "opt": 9.999999999999999e-05
+      },
+      "resume_verify_pass": true,
+      "trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_extended_training_7000/scripts/ext7000_k10_ext_train.py",
+      "trainer_script_sha256": "98cfe71da86e59c26577a11ec2143471f6a05a4bae339a0faf797db27ffe99ef"
+    },
+    {
+      "task_id": "K11-A-7000_dqn",
+      "experiment": "K11-A",
+      "algorithm": "dqn",
+      "variant": "K11-A-7000",
+      "original_effective_config": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_dqn/effective_config.json",
+      "original_effective_config_sha256": "db8b81dee9dc4c986fbf2f10e2225f2d2520a00f24406cdf9e33584868178343",
+      "original_checkpoint_sha256": "420a8e5df0360bb2d27660c82e0c3ef455fe6dd576ed4533c34c764600ecc381",
+      "original_state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+      "original_reward": {
+        "alpha": 0.1,
+        "beta": 0.9,
+        "lambda_hist": 0.0,
+        "d_ref_ms": 400.0,
+        "gamma": 1.0
+      },
+      "original_episodes": 5000,
+      "original_schedule": 4000,
+      "original_seed": 42,
+      "original_state_dim": 159,
+      "original_state_mode": "pred",
+      "original_tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "original_orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "original_predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "hyperparam_diff_effective_vs_checkpoint": {},
+      "extension_effective_config": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/dqn/effective_config.json",
+      "extension_effective_config_present": true,
+      "extension_diff_vs_original": [
+        {
+          "path": "/config/episodes",
+          "orig": 5000,
+          "ext": 7000
+        },
+        {
+          "path": "/episodes",
+          "orig": 5000,
+          "ext": 7000
+        }
+      ],
+      "extension_diff_only_target_episodes": true,
+      "lr_ep5000_formula": 2.9999999999999997e-05,
+      "lr_ep5001_formula": 2.9999999999999997e-05,
+      "epsilon_ep5000": 0.05,
+      "epsilon_ep5001": 0.05,
+      "sac_alpha_restored": null,
+      "ppo_entropy_coef": null,
+      "optimizer_lrs": {
+        "opt": 2.9999999999999997e-05
+      },
+      "resume_verify_pass": true,
+      "trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/scripts/train_p9k11.py",
+      "trainer_script_sha256": "38d146bc6744df1e7af9bf7dbec98a4546a7f611c325c26a938140a4bbc9e06f"
+    },
+    {
+      "task_id": "K11-A-7000_ddpg",
+      "experiment": "K11-A",
+      "algorithm": "ddpg",
+      "variant": "K11-A-7000",
+      "original_effective_config": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ddpg/effective_config.json",
+      "original_effective_config_sha256": "49b3692cb5b511dd27a6df316fc78897d325e0a6a454f7c212b6052d61f1ff9f",
+      "original_checkpoint_sha256": "9db4920142ba140eb2263648ceeb32448923b4bc79baeb90c8eb44246e6076cf",
+      "original_state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+      "original_reward": {
+        "alpha": 0.1,
+        "beta": 0.9,
+        "lambda_hist": 0.0,
+        "d_ref_ms": 400.0,
+        "gamma": 1.0
+      },
+      "original_episodes": 5000,
+      "original_schedule": 4000,
+      "original_seed": 42,
+      "original_state_dim": 159,
+      "original_state_mode": "pred",
+      "original_tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "original_orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "original_predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "hyperparam_diff_effective_vs_checkpoint": {},
+      "extension_effective_config": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ddpg/effective_config.json",
+      "extension_effective_config_present": true,
+      "extension_diff_vs_original": [
+        {
+          "path": "/config/episodes",
+          "orig": 5000,
+          "ext": 7000
+        },
+        {
+          "path": "/episodes",
+          "orig": 5000,
+          "ext": 7000
+        }
+      ],
+      "extension_diff_only_target_episodes": true,
+      "lr_ep5000_formula": 9.999999999999999e-05,
+      "lr_ep5001_formula": 9.999999999999999e-05,
+      "epsilon_ep5000": 0.05,
+      "epsilon_ep5001": 0.05,
+      "sac_alpha_restored": null,
+      "ppo_entropy_coef": null,
+      "optimizer_lrs": {
+        "opt_q": 9.999999999999999e-05,
+        "opt_pi": 9.999999999999999e-05
+      },
+      "resume_verify_pass": true,
+      "trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/scripts/train_p9k11.py",
+      "trainer_script_sha256": "38d146bc6744df1e7af9bf7dbec98a4546a7f611c325c26a938140a4bbc9e06f"
+    },
+    {
+      "task_id": "K11-A-7000_td3",
+      "experiment": "K11-A",
+      "algorithm": "td3",
+      "variant": "K11-A-7000",
+      "original_effective_config": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_td3/effective_config.json",
+      "original_effective_config_sha256": "3acd511d39ad4e62c8aec33954fa97bd2931528a0a50407af1f64e614a39dccd",
+      "original_checkpoint_sha256": "c392d4723354f4426f037ed9d1251f3b767ce20cb4c056f93bb081d25414cb9e",
+      "original_state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+      "original_reward": {
+        "alpha": 0.1,
+        "beta": 0.9,
+        "lambda_hist": 0.0,
+        "d_ref_ms": 400.0,
+        "gamma": 1.0
+      },
+      "original_episodes": 5000,
+      "original_schedule": 4000,
+      "original_seed": 42,
+      "original_state_dim": 159,
+      "original_state_mode": "pred",
+      "original_tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "original_orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "original_predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "hyperparam_diff_effective_vs_checkpoint": {},
+      "extension_effective_config": null,
+      "extension_effective_config_present": false,
+      "extension_diff_vs_original": null,
+      "extension_diff_only_target_episodes": false,
+      "lr_ep5000_formula": 9.999999999999999e-05,
+      "lr_ep5001_formula": 9.999999999999999e-05,
+      "epsilon_ep5000": 0.05,
+      "epsilon_ep5001": 0.05,
+      "sac_alpha_restored": null,
+      "ppo_entropy_coef": null,
+      "optimizer_lrs": {
+        "opt_q": 9.999999999999999e-05,
+        "opt_pi": 9.999999999999999e-05
+      },
+      "resume_verify_pass": true,
+      "trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_extension/scripts/ext_train.py",
+      "trainer_script_sha256": "1d284779f1cc9fc0ab3033f2d3e674525ce2b353fcd67770cc4a3ca0c52d9543"
+    },
+    {
+      "task_id": "K11-A-7000_sac",
+      "experiment": "K11-A",
+      "algorithm": "sac",
+      "variant": "K11-A-7000",
+      "original_effective_config": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_sac/effective_config.json",
+      "original_effective_config_sha256": "bf12583cc813e4d9b7234508327a51fc797871be68cc972df11654445e0bea70",
+      "original_checkpoint_sha256": "2fcb30eeeaae8aabfb2ef2139f5b6dd4d02c98b9a2650a8b8165de2a53027315",
+      "original_state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+      "original_reward": {
+        "alpha": 0.1,
+        "beta": 0.9,
+        "lambda_hist": 0.0,
+        "d_ref_ms": 400.0,
+        "gamma": 1.0
+      },
+      "original_episodes": 5000,
+      "original_schedule": 4000,
+      "original_seed": 42,
+      "original_state_dim": 159,
+      "original_state_mode": "pred",
+      "original_tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "original_orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "original_predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "hyperparam_diff_effective_vs_checkpoint": {},
+      "extension_effective_config": null,
+      "extension_effective_config_present": false,
+      "extension_diff_vs_original": null,
+      "extension_diff_only_target_episodes": false,
+      "lr_ep5000_formula": 9.999999999999999e-05,
+      "lr_ep5001_formula": 9.999999999999999e-05,
+      "epsilon_ep5000": null,
+      "epsilon_ep5001": null,
+      "sac_alpha_restored": 0.0009999999310821295,
+      "ppo_entropy_coef": null,
+      "optimizer_lrs": {
+        "opt_q": 9.999999999999999e-05,
+        "opt_pi": 9.999999999999999e-05
+      },
+      "resume_verify_pass": true,
+      "trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_extended_training_7000/scripts/ext7000_k11a_sac_ext_train.py",
+      "trainer_script_sha256": "34e0c0f74051aa66a7ddfa110a3705a96ec1a3671341ba75bb19666cce8f93e8"
+    },
+    {
+      "task_id": "K11-A-7000_ppo",
+      "experiment": "K11-A",
+      "algorithm": "ppo",
+      "variant": "K11-A-7000",
+      "original_effective_config": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/effective_config.json",
+      "original_effective_config_sha256": "8b75707e8ffb87bf0b3d20be0aaf6df835ef665225afdc6029f49556a448f850",
+      "original_checkpoint_sha256": "e06f4e95fcf23004623bec7f44f65052767c560d49f1b7b54cd3d970ec661ba7",
+      "original_state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+      "original_reward": {
+        "alpha": 0.1,
+        "beta": 0.9,
+        "lambda_hist": 0.0,
+        "d_ref_ms": 400.0,
+        "gamma": 1.0
+      },
+      "original_episodes": 5000,
+      "original_schedule": 4000,
+      "original_seed": 42,
+      "original_state_dim": 159,
+      "original_state_mode": "pred",
+      "original_tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "original_orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "original_predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "hyperparam_diff_effective_vs_checkpoint": {},
+      "extension_effective_config": null,
+      "extension_effective_config_present": false,
+      "extension_diff_vs_original": null,
+      "extension_diff_only_target_episodes": false,
+      "lr_ep5000_formula": 9.999999999999999e-05,
+      "lr_ep5001_formula": 9.999999999999999e-05,
+      "epsilon_ep5000": null,
+      "epsilon_ep5001": null,
+      "sac_alpha_restored": null,
+      "ppo_entropy_coef": 0.001,
+      "optimizer_lrs": {
+        "opt": 9.999999999999999e-05
+      },
+      "resume_verify_pass": true,
+      "trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/scripts/train_p9k11.py",
+      "trainer_script_sha256": "38d146bc6744df1e7af9bf7dbec98a4546a7f611c325c26a938140a4bbc9e06f"
+    }
+  ],
+  "expected_only_difference": "episodes target 5000->7000 (top-level and config.episodes); all other training params/state/reward/schedule unchanged"
+}

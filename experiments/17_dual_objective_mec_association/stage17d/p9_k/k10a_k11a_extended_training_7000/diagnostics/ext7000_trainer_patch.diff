@@ -1,0 +1,176 @@
+--- original/train_p9k10.py
++++ extended/ext7000_k10_base_train.py
+@@ -1,14 +1,17 @@
+ #!/usr/bin/env python3
+-"""P9-K10 trainer: additive single-step latency rewards (K10-A fixed denominator,
+-K10-B moderated historical-SR denominator), DQN/DDPG/SAC from Episode 0."""
++"""K10-A extended-training 5000->7000 copy of original K10-A trainer train_p9k10.py.
++ONLY changes: (1) import paths point to original directory, (2) _restore_cuda_rng_7000
++compatibility for original 3-GPU CUDA RNG list when running with one visible GPU.
++MDP/state/action/reward/hyperparameters/schedules unchanged."""
+ from __future__ import annotations
+ import argparse, hashlib, json, math, os, random, shutil, sys, time
+ from pathlib import Path
+ import numpy as np
+ import torch
+ 
+-HERE = Path(__file__).resolve().parent; K10_ROOT = HERE.parent; P9K = K10_ROOT.parent; REPO = K10_ROOT.parents[4]
+-for p in [HERE, P9K / "scripts"]:
++ORIG_DIR = Path("/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/scripts")
++K10_ROOT = ORIG_DIR.parent; P9K = K10_ROOT.parent; REPO = K10_ROOT.parents[4]
++for p in [ORIG_DIR, P9K / "scripts"]:
+     if str(p) not in sys.path: sys.path.insert(0, str(p))
+ import k_common as kc
+ import train17c as base
+@@ -21,6 +24,22 @@
+ SCHEDULE = 4000; UPDATE_EVERY = 4
+ ALGOS = ["dqn", "ddpg", "sac"]; CONFIG_NAMES = ["K10-A", "K10-B"]
+ TYPES = kc.TYPES
++
++def _restore_cuda_rng_7000(states):
++    """Resume compatibility: original K10 checkpoints saved CUDA RNG states for all
++    three visible GPUs; this extension runs one visible logical GPU. If saved list
++    is longer than visible device count, restore the state of the original training
++    device index (EXT7000_ORIG_DEVICE_INDEX) onto logical device 0. No RNG sampling
++    occurs here; state is restored exactly."""
++    if not states:
++        return
++    n = torch.cuda.device_count()
++    if len(states) <= n:
++        torch.cuda.set_rng_state_all(states)
++    else:
++        idx = int(os.environ.get("EXT7000_ORIG_DEVICE_INDEX", "0"))
++        st = states[idx] if 0 <= idx < len(states) else states[0]
++        torch.cuda.set_rng_state(st, 0)
+ 
+ def load_norm_file(path):
+     raw = json.loads(Path(path).read_text(encoding="utf-8"))["standardized"]
+@@ -222,7 +241,7 @@
+         st = ck["state"]; perm = np.asarray(st["perm"], np.int64); ptr = int(st["ptr"])
+         rng.bit_generator.state = st["np_rng"]; perm_rng.bit_generator.state = st["perm_rng"]
+         torch.set_rng_state(ck["rng"]["torch"])
+-        if ck["rng"].get("cuda"): torch.cuda.set_rng_state_all(ck["rng"]["cuda"])
++        if ck["rng"].get("cuda"): _restore_cuda_rng_7000(ck["rng"]["cuda"])
+         np.random.set_state(ck["rng"]["numpy"]); random.setstate(ck["rng"]["python"])
+         global_step = int(ck.get("global_step", 0)); start_ep = int(ck.get("episode", 0)); updates = int(ck.get("updates", 0))
+         reward.hist.clear(); reward.hist.extend(ck.get("hist_sr", []))
+
+--- original/train_p9k10_ext.py
++++ extended/ext7000_k10_ext_train.py
+@@ -9,8 +9,9 @@
+ import numpy as np
+ import torch
+ 
+-HERE = Path(__file__).resolve().parent; K10_ROOT = HERE.parent; P9K = K10_ROOT.parent; REPO = K10_ROOT.parents[4]
+-for p in [HERE, P9K / "scripts", REPO / "experiments/17_dual_objective_mec_association/stage17c"]:
++ORIG_DIR = Path("/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/scripts")
++K10_ROOT = ORIG_DIR.parent; P9K = K10_ROOT.parent; REPO = K10_ROOT.parents[4]
++for p in [ORIG_DIR, P9K / "scripts", REPO / "experiments/17_dual_objective_mec_association/stage17c"]:
+     if str(p) not in sys.path: sys.path.insert(0, str(p))
+ import k_common as kc
+ import train17c as base
+@@ -23,6 +24,22 @@
+ SCHEDULE = 4000; UPDATE_EVERY = 4
+ ALGOS = ["td3", "ppo"]; CONFIG_NAMES = ["K10-A", "K10-B"]
+ TYPES = kc.TYPES
++
++def _restore_cuda_rng_7000(states):
++    """Resume compatibility: original K10 checkpoints saved CUDA RNG states for all
++    three visible GPUs; this extension runs one visible logical GPU. If saved list
++    is longer than visible device count, restore the state of the original training
++    device index (EXT7000_ORIG_DEVICE_INDEX) onto logical device 0. No RNG sampling
++    occurs here; state is restored exactly."""
++    if not states:
++        return
++    n = torch.cuda.device_count()
++    if len(states) <= n:
++        torch.cuda.set_rng_state_all(states)
++    else:
++        idx = int(os.environ.get("EXT7000_ORIG_DEVICE_INDEX", "0"))
++        st = states[idx] if 0 <= idx < len(states) else states[0]
++        torch.cuda.set_rng_state(st, 0)
+ 
+ def load_norm_file(path):
+     raw = json.loads(Path(path).read_text(encoding="utf-8"))["standardized"]
+@@ -234,7 +251,7 @@
+         st = ck["state"]; perm = np.asarray(st["perm"], np.int64); ptr = int(st["ptr"])
+         rng.bit_generator.state = st["np_rng"]; perm_rng.bit_generator.state = st["perm_rng"]
+         torch.set_rng_state(ck["rng"]["torch"])
+-        if ck["rng"].get("cuda"): torch.cuda.set_rng_state_all(ck["rng"]["cuda"])
++        if ck["rng"].get("cuda"): _restore_cuda_rng_7000(ck["rng"]["cuda"])
+         np.random.set_state(ck["rng"]["numpy"]); random.setstate(ck["rng"]["python"])
+         global_step = int(ck.get("global_step", 0)); start_ep = int(ck.get("episode", 0)); updates = int(ck.get("updates", 0))
+         reward.hist.clear(); reward.hist.extend(ck.get("hist_sr", []))
+
+--- original/ext_train.py
++++ extended/ext7000_k11a_sac_ext_train.py
+@@ -1,7 +1,8 @@
+ #!/usr/bin/env python3
+-"""Stage17D-P9-K11-A Extension trainer: K11-A (159-d, frozen expert closed-loop
+-SR replaces Macro-F1) for SAC and TD3, Episode 0 -> 5000, exact K10-A SAC/TD3
+-hyperparameters, unchanged K10-A reward, random initialization only.
++"""K11-A extended-training 5000->7000 copy of original ext_train.py (SAC).
++ONLY changes: import paths; load_ckpt restores tensor log_alpha via copy_ (original
++load_ckpt called .load_state_dict on tensor); _restore_cuda_rng_7000 compatibility.
++MDP/state/action/reward/hyperparameters/schedules unchanged.
+ 
+ Reward is strictly the unchanged K10-A reward implementation (K10Reward).
+ Networks always initialize from scratch at Episode 0; K10/K11 checkpoints are
+@@ -14,9 +15,10 @@
+ import numpy as np
+ import torch
+ 
+-HERE = Path(__file__).resolve().parent
+-sys.path.insert(0, str(HERE))
+-sys.path.insert(0, str(HERE.parent.parent / "scripts"))
++ORIG_DIR = Path("/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_extension/scripts")
++ORIG_K11_SCRIPTS = Path("/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/scripts")
++sys.path.insert(0, str(ORIG_DIR))
++sys.path.insert(0, str(ORIG_K11_SCRIPTS))
+ from k11_common import *  # noqa: E402,F403
+ import k_common as kc
+ import train17c as base
+@@ -30,6 +32,22 @@
+ UPDATE_EVERY = 4
+ TYPES = kc.TYPES
+ 
++
++def _restore_cuda_rng_7000(states):
++    """Resume compatibility: original K10 checkpoints saved CUDA RNG states for all
++    three visible GPUs; this extension runs one visible logical GPU. If saved list
++    is longer than visible device count, restore the state of the original training
++    device index (EXT7000_ORIG_DEVICE_INDEX) onto logical device 0. No RNG sampling
++    occurs here; state is restored exactly."""
++    if not states:
++        return
++    n = torch.cuda.device_count()
++    if len(states) <= n:
++        torch.cuda.set_rng_state_all(states)
++    else:
++        idx = int(os.environ.get("EXT7000_ORIG_DEVICE_INDEX", "0"))
++        st = states[idx] if 0 <= idx < len(states) else states[0]
++        torch.cuda.set_rng_state(st, 0)
+ 
+ def load_norm_file(path):
+     raw = json.loads(Path(path).read_text(encoding="utf-8"))["standardized"]
+@@ -88,7 +106,10 @@
+     if ck.get("state_mode") != "pred":
+         raise SystemExit("state_mode mismatch")
+     for k, v in ck["policy"].items():
+-        if k in ag:
++        if k == "log_alpha" and "log_alpha" in ag:
++            with torch.no_grad():
++                ag["log_alpha"].copy_(v.to(ag["log_alpha"].device))
++        elif k in ag:
+             ag[k].load_state_dict(v)
+     for k, v in ck["optimizers"].items():
+         if k in ag:
+@@ -283,7 +304,7 @@
+         st = ck["state"]; perm = np.asarray(st["perm"], np.int64); ptr = int(st["ptr"])
+         rng.bit_generator.state = st["np_rng"]; perm_rng.bit_generator.state = st["perm_rng"]
+         torch.set_rng_state(ck["rng"]["torch"])
+-        if ck["rng"].get("cuda"): torch.cuda.set_rng_state_all(ck["rng"]["cuda"])
++        if ck["rng"].get("cuda"): _restore_cuda_rng_7000(ck["rng"]["cuda"])
+         np.random.set_state(ck["rng"]["numpy"]); random.setstate(ck["rng"]["python"])
+         global_step = int(ck.get("global_step", 0)); start_ep = int(ck.get("episode", 0)); updates = int(ck.get("updates", 0))
+         reward.hist.clear(); reward.hist.extend(ck.get("hist_sr", []))

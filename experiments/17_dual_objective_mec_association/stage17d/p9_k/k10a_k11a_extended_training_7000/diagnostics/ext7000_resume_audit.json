@@ -1,0 +1,1231 @@
+{
+  "generated_at": "2026-12-21 10:38:30",
+  "experiment": "P10-K10-A/K11-A Extended Training 5000->7000",
+  "n_tasks": 10,
+  "n_ready": 10,
+  "all_10_resume_ready": true,
+  "tasks": [
+    {
+      "experiment": "K10-A",
+      "variant": "K10-A-7000",
+      "algorithm": "dqn",
+      "task_id": "K10-A-7000_dqn",
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_dqn/last.pt",
+      "checkpoint_sha256": "30bf8ca3a5e8cb675833cd3d494d793d5a856c1e3dcb3a91944e7e9a4e3c812c",
+      "checkpoint_internal_episode": 5000,
+      "global_step": 346035,
+      "updates": 86008,
+      "critic_updates": 86008,
+      "history_path": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_dqn/history.jsonl",
+      "history_sha256": "e6ef1f75b8155b4b5327b6a2f0c218a87b2def02ea80b1cdfd29a8f25b813bd2",
+      "history_rows": 5000,
+      "history_first_episode": 1,
+      "history_last_episode": 5000,
+      "history_contiguous_1_5000": true,
+      "history_first5000_lines_sha256": "e6ef1f75b8155b4b5327b6a2f0c218a87b2def02ea80b1cdfd29a8f25b813bd2",
+      "original_config_path": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_dqn/effective_config.json",
+      "original_config_sha256": "ae95acb5cb682b79375d1246570424bcb48395f6e2ee0d0b5712290e320687a7",
+      "original_git_commit": "0132cde59386756515de571f19c75b818b5c5fa2",
+      "original_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/scripts/train_p9k10.py",
+      "original_trainer_script_sha256": "7e634c97ea2fd53244ba134d538426a0d3ef37e7e676a4a4a2a245bdd432581b",
+      "extension_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_extended_training_7000/scripts/ext7000_k10_base_train.py",
+      "extension_trainer_kind": "k10_base",
+      "extension_trainer_sha256": "b5241dfe32676c99b8cf58f074b325da078cecd1af8e551e579fddbc861eda25",
+      "original_repo_head_at_audit": "4fbe152f9eedf4766d98fa43cb923480d9447cef",
+      "original_gpu_index_from_history": 0,
+      "history_gpu_values": [
+        "cuda:0"
+      ],
+      "original_visible_gpu_count_implied_by_cuda_rng": 3,
+      "cuda_rng_saved_len": 3,
+      "cuda_rng_state_hashes": [
+        "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263",
+        "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263",
+        "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263"
+      ],
+      "cuda_rng_state_hash_used_for_original_device": "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263",
+      "torch_rng_shape": [
+        5056
+      ],
+      "state_keys": [
+        "np_rng",
+        "perm",
+        "perm_rng",
+        "ptr"
+      ],
+      "policy_keys": [
+        "q",
+        "qt"
+      ],
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_info": {
+        "opt": {
+          "n_state_entries": 6,
+          "n_param_groups": 1,
+          "lr": 2.9999999999999997e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        }
+      },
+      "replay": {
+        "size": 50000,
+        "ptr": 46035,
+        "cap": 50000,
+        "s_shape": [
+          50000,
+          159
+        ],
+        "m_shape": [
+          50000,
+          10
+        ],
+        "dtype_s": "float32",
+        "has_rng": true,
+        "n_finite_reward": 50000
+      },
+      "ppo_buf": null,
+      "hist_sr_len": 100,
+      "hist_sr_matches_last100_success": true,
+      "reward_alpha": 0.1,
+      "reward_beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "config_seed": 42,
+      "config_episodes": 5000,
+      "schedule": 4000,
+      "state_dim": 159,
+      "state_mode": "pred",
+      "tasks_sha256_match": true,
+      "orders_sha256_match": true,
+      "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "state_mechanism": "K10-A-Fixed-Additive-Single-Step-Latency",
+      "q_meta_present": false,
+      "last_history_task_id": "cambridge_block_28:20689",
+      "last_history_success": true,
+      "missing_states": [],
+      "errors": [],
+      "resume_capability": "full_state_restore_complete",
+      "resume_ready": true
+    },
+    {
+      "experiment": "K10-A",
+      "variant": "K10-A-7000",
+      "algorithm": "ddpg",
+      "task_id": "K10-A-7000_ddpg",
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_ddpg/last.pt",
+      "checkpoint_sha256": "f43ec6058366d7f00df12b921ff638b0236e449f1fda40503c8666cc64462aeb",
+      "checkpoint_internal_episode": 5000,
+      "global_step": 348055,
+      "updates": 86514,
+      "critic_updates": 0,
+      "history_path": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_ddpg/history.jsonl",
+      "history_sha256": "ab0a911eeba64474cb6691b820335e2d251af7376d314325091542136c5cfa2d",
+      "history_rows": 5000,
+      "history_first_episode": 1,
+      "history_last_episode": 5000,
+      "history_contiguous_1_5000": true,
+      "history_first5000_lines_sha256": "ab0a911eeba64474cb6691b820335e2d251af7376d314325091542136c5cfa2d",
+      "original_config_path": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_ddpg/effective_config.json",
+      "original_config_sha256": "83eee67af9e2373c4a4263c7fba50745b8861ca393667de0d8f75886e4b96298",
+      "original_git_commit": "0132cde59386756515de571f19c75b818b5c5fa2",
+      "original_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/scripts/train_p9k10.py",
+      "original_trainer_script_sha256": "7e634c97ea2fd53244ba134d538426a0d3ef37e7e676a4a4a2a245bdd432581b",
+      "extension_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_extended_training_7000/scripts/ext7000_k10_base_train.py",
+      "extension_trainer_kind": "k10_base",
+      "extension_trainer_sha256": "b5241dfe32676c99b8cf58f074b325da078cecd1af8e551e579fddbc861eda25",
+      "original_repo_head_at_audit": "4fbe152f9eedf4766d98fa43cb923480d9447cef",
+      "original_gpu_index_from_history": 1,
+      "history_gpu_values": [
+        "cuda:1"
+      ],
+      "original_visible_gpu_count_implied_by_cuda_rng": 3,
+      "cuda_rng_saved_len": 3,
+      "cuda_rng_state_hashes": [
+        "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263",
+        "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263",
+        "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263"
+      ],
+      "cuda_rng_state_hash_used_for_original_device": "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263",
+      "torch_rng_shape": [
+        5056
+      ],
+      "state_keys": [
+        "np_rng",
+        "perm",
+        "perm_rng",
+        "ptr"
+      ],
+      "policy_keys": [
+        "pi",
+        "pit",
+        "q",
+        "qt"
+      ],
+      "optimizer_keys": [
+        "opt_pi",
+        "opt_q"
+      ],
+      "optimizer_info": {
+        "opt_q": {
+          "n_state_entries": 6,
+          "n_param_groups": 1,
+          "lr": 9.999999999999999e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        },
+        "opt_pi": {
+          "n_state_entries": 6,
+          "n_param_groups": 1,
+          "lr": 9.999999999999999e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        }
+      },
+      "replay": {
+        "size": 50000,
+        "ptr": 48055,
+        "cap": 50000,
+        "s_shape": [
+          50000,
+          159
+        ],
+        "m_shape": [
+          50000,
+          10
+        ],
+        "dtype_s": "float32",
+        "has_rng": true,
+        "n_finite_reward": 50000
+      },
+      "ppo_buf": null,
+      "hist_sr_len": 100,
+      "hist_sr_matches_last100_success": true,
+      "reward_alpha": 0.1,
+      "reward_beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "config_seed": 42,
+      "config_episodes": 5000,
+      "schedule": 4000,
+      "state_dim": 159,
+      "state_mode": "pred",
+      "tasks_sha256_match": true,
+      "orders_sha256_match": true,
+      "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "state_mechanism": "K10-A-Fixed-Additive-Single-Step-Latency",
+      "q_meta_present": false,
+      "last_history_task_id": "cambridge_block_28:20689",
+      "last_history_success": false,
+      "missing_states": [],
+      "errors": [],
+      "resume_capability": "full_state_restore_complete",
+      "resume_ready": true
+    },
+    {
+      "experiment": "K10-A",
+      "variant": "K10-A-7000",
+      "algorithm": "td3",
+      "task_id": "K10-A-7000_td3",
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_td3/last.pt",
+      "checkpoint_sha256": "6cdee5a2edf4a08ae26da7049547aa6d3d44b57b582359d0054ce8f716b4074d",
+      "checkpoint_internal_episode": 5000,
+      "global_step": 286191,
+      "updates": 71048,
+      "critic_updates": 71048,
+      "history_path": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_td3/history.jsonl",
+      "history_sha256": "445e0da91a0ff6b63c3e201558534ce52560564561e9e051202be7d224fd11b7",
+      "history_rows": 5000,
+      "history_first_episode": 1,
+      "history_last_episode": 5000,
+      "history_contiguous_1_5000": true,
+      "history_first5000_lines_sha256": "445e0da91a0ff6b63c3e201558534ce52560564561e9e051202be7d224fd11b7",
+      "original_config_path": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_td3/effective_config.json",
+      "original_config_sha256": "0087af51aba93291167b9948c3879c9af75ade3bc49d1b0ba64b1cf2f4e56d79",
+      "original_git_commit": "e4e56015903eae5278d13e192c51e10ca89426fd",
+      "original_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/scripts/train_p9k10_ext.py",
+      "original_trainer_script_sha256": "7be7595090b7a28a2592d461e590ec0f7edc7691aea8af2a1ea9d885ae8a96a2",
+      "extension_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_extended_training_7000/scripts/ext7000_k10_ext_train.py",
+      "extension_trainer_kind": "k10_ext",
+      "extension_trainer_sha256": "98cfe71da86e59c26577a11ec2143471f6a05a4bae339a0faf797db27ffe99ef",
+      "original_repo_head_at_audit": "4fbe152f9eedf4766d98fa43cb923480d9447cef",
+      "original_gpu_index_from_history": 1,
+      "history_gpu_values": [
+        "cuda:1"
+      ],
+      "original_visible_gpu_count_implied_by_cuda_rng": 3,
+      "cuda_rng_saved_len": 3,
+      "cuda_rng_state_hashes": [
+        "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263",
+        "1e410b37382e5e0059b615069ce591a51d5ec79bf82c94abde7e05e6ffa07fc1",
+        "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263"
+      ],
+      "cuda_rng_state_hash_used_for_original_device": "1e410b37382e5e0059b615069ce591a51d5ec79bf82c94abde7e05e6ffa07fc1",
+      "torch_rng_shape": [
+        5056
+      ],
+      "state_keys": [
+        "np_rng",
+        "perm",
+        "perm_rng",
+        "ptr"
+      ],
+      "policy_keys": [
+        "pi",
+        "pit",
+        "q1",
+        "q1t",
+        "q2",
+        "q2t"
+      ],
+      "optimizer_keys": [
+        "opt_pi",
+        "opt_q"
+      ],
+      "optimizer_info": {
+        "opt_q": {
+          "n_state_entries": 12,
+          "n_param_groups": 1,
+          "lr": 9.999999999999999e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        },
+        "opt_pi": {
+          "n_state_entries": 6,
+          "n_param_groups": 1,
+          "lr": 9.999999999999999e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        }
+      },
+      "replay": {
+        "size": 50000,
+        "ptr": 36191,
+        "cap": 50000,
+        "s_shape": [
+          50000,
+          159
+        ],
+        "m_shape": [
+          50000,
+          10
+        ],
+        "dtype_s": "float32",
+        "has_rng": true,
+        "n_finite_reward": 50000
+      },
+      "ppo_buf": null,
+      "hist_sr_len": 100,
+      "hist_sr_matches_last100_success": true,
+      "reward_alpha": 0.1,
+      "reward_beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "config_seed": 42,
+      "config_episodes": 5000,
+      "schedule": 4000,
+      "state_dim": 159,
+      "state_mode": "pred",
+      "tasks_sha256_match": true,
+      "orders_sha256_match": true,
+      "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "state_mechanism": "K10-A-Fixed-Additive-Single-Step-Latency",
+      "q_meta_present": false,
+      "last_history_task_id": "cambridge_block_28:20689",
+      "last_history_success": true,
+      "missing_states": [],
+      "errors": [],
+      "resume_capability": "full_state_restore_complete",
+      "resume_ready": true
+    },
+    {
+      "experiment": "K10-A",
+      "variant": "K10-A-7000",
+      "algorithm": "sac",
+      "task_id": "K10-A-7000_sac",
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_sac/last.pt",
+      "checkpoint_sha256": "36acde0c5d5c47bc16210ef99f7957ef94da1911cf60025e857545241bc9d94f",
+      "checkpoint_internal_episode": 5000,
+      "global_step": 270183,
+      "updates": 67046,
+      "critic_updates": 67046,
+      "history_path": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_sac/history.jsonl",
+      "history_sha256": "4bd294216cd403fb609d08fb6d8570c3482b66ddecd843e59b02a32284f9457b",
+      "history_rows": 5000,
+      "history_first_episode": 1,
+      "history_last_episode": 5000,
+      "history_contiguous_1_5000": true,
+      "history_first5000_lines_sha256": "4bd294216cd403fb609d08fb6d8570c3482b66ddecd843e59b02a32284f9457b",
+      "original_config_path": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_sac/effective_config.json",
+      "original_config_sha256": "7d4eddc1cec87a8ee2cd7506d23fa2ca5dae2e8077d3c45cc92f3f9cc889b8b3",
+      "original_git_commit": "0132cde59386756515de571f19c75b818b5c5fa2",
+      "original_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/scripts/train_p9k10.py",
+      "original_trainer_script_sha256": "7e634c97ea2fd53244ba134d538426a0d3ef37e7e676a4a4a2a245bdd432581b",
+      "extension_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_extended_training_7000/scripts/ext7000_k10_base_train.py",
+      "extension_trainer_kind": "k10_base",
+      "extension_trainer_sha256": "b5241dfe32676c99b8cf58f074b325da078cecd1af8e551e579fddbc861eda25",
+      "original_repo_head_at_audit": "4fbe152f9eedf4766d98fa43cb923480d9447cef",
+      "original_gpu_index_from_history": 2,
+      "history_gpu_values": [
+        "cuda:2"
+      ],
+      "original_visible_gpu_count_implied_by_cuda_rng": 3,
+      "cuda_rng_saved_len": 3,
+      "cuda_rng_state_hashes": [
+        "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263",
+        "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263",
+        "5171007710591e8623884d8595e227fcc68c614a7787b7632dc6a511700ac5ee"
+      ],
+      "cuda_rng_state_hash_used_for_original_device": "5171007710591e8623884d8595e227fcc68c614a7787b7632dc6a511700ac5ee",
+      "torch_rng_shape": [
+        5056
+      ],
+      "state_keys": [
+        "np_rng",
+        "perm",
+        "perm_rng",
+        "ptr"
+      ],
+      "policy_keys": [
+        "ac",
+        "log_alpha",
+        "q1",
+        "q1t",
+        "q2",
+        "q2t"
+      ],
+      "optimizer_keys": [
+        "opt_alpha",
+        "opt_pi",
+        "opt_q"
+      ],
+      "optimizer_info": {
+        "opt_q": {
+          "n_state_entries": 12,
+          "n_param_groups": 1,
+          "lr": 9.999999999999999e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        },
+        "opt_pi": {
+          "n_state_entries": 6,
+          "n_param_groups": 1,
+          "lr": 9.999999999999999e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        },
+        "opt_alpha": {
+          "n_state_entries": 1,
+          "n_param_groups": 1,
+          "lr": 0.0003,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        }
+      },
+      "replay": {
+        "size": 50000,
+        "ptr": 20183,
+        "cap": 50000,
+        "s_shape": [
+          50000,
+          159
+        ],
+        "m_shape": [
+          50000,
+          10
+        ],
+        "dtype_s": "float32",
+        "has_rng": true,
+        "n_finite_reward": 50000
+      },
+      "ppo_buf": null,
+      "hist_sr_len": 100,
+      "hist_sr_matches_last100_success": true,
+      "reward_alpha": 0.1,
+      "reward_beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "config_seed": 42,
+      "config_episodes": 5000,
+      "schedule": 4000,
+      "state_dim": 159,
+      "state_mode": "pred",
+      "tasks_sha256_match": true,
+      "orders_sha256_match": true,
+      "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "state_mechanism": "K10-A-Fixed-Additive-Single-Step-Latency",
+      "q_meta_present": false,
+      "last_history_task_id": "cambridge_block_28:20689",
+      "last_history_success": true,
+      "missing_states": [],
+      "errors": [],
+      "resume_capability": "full_state_restore_complete",
+      "resume_ready": true
+    },
+    {
+      "experiment": "K10-A",
+      "variant": "K10-A-7000",
+      "algorithm": "ppo",
+      "task_id": "K10-A-7000_ppo",
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_ppo/last.pt",
+      "checkpoint_sha256": "81d40075ec7e71bf5bd02ca1ce5abc822cd7337096b384d129c65e46bc8e2ae0",
+      "checkpoint_internal_episode": 5000,
+      "global_step": 351598,
+      "updates": 172,
+      "critic_updates": 0,
+      "history_path": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_ppo/history.jsonl",
+      "history_sha256": "fcf9a4925983c7f9071624d59bc7df9ce514922d72024982e2a0b948596a086e",
+      "history_rows": 5000,
+      "history_first_episode": 1,
+      "history_last_episode": 5000,
+      "history_contiguous_1_5000": true,
+      "history_first5000_lines_sha256": "fcf9a4925983c7f9071624d59bc7df9ce514922d72024982e2a0b948596a086e",
+      "original_config_path": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_ppo/effective_config.json",
+      "original_config_sha256": "48b9ff52e78799714f34beaf19b57c8053eb63a5f63284035b9cda5b3f39a53a",
+      "original_git_commit": "e4e56015903eae5278d13e192c51e10ca89426fd",
+      "original_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/scripts/train_p9k10_ext.py",
+      "original_trainer_script_sha256": "7be7595090b7a28a2592d461e590ec0f7edc7691aea8af2a1ea9d885ae8a96a2",
+      "extension_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_extended_training_7000/scripts/ext7000_k10_ext_train.py",
+      "extension_trainer_kind": "k10_ext",
+      "extension_trainer_sha256": "98cfe71da86e59c26577a11ec2143471f6a05a4bae339a0faf797db27ffe99ef",
+      "original_repo_head_at_audit": "4fbe152f9eedf4766d98fa43cb923480d9447cef",
+      "original_gpu_index_from_history": 2,
+      "history_gpu_values": [
+        "cuda:2"
+      ],
+      "original_visible_gpu_count_implied_by_cuda_rng": 3,
+      "cuda_rng_saved_len": 3,
+      "cuda_rng_state_hashes": [
+        "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263",
+        "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263",
+        "c5918932823637c6ae8c843b7691551b3d9d252659bafab7bdd80b6ebcf07ac0"
+      ],
+      "cuda_rng_state_hash_used_for_original_device": "c5918932823637c6ae8c843b7691551b3d9d252659bafab7bdd80b6ebcf07ac0",
+      "torch_rng_shape": [
+        5056
+      ],
+      "state_keys": [
+        "np_rng",
+        "perm",
+        "perm_rng",
+        "ptr"
+      ],
+      "policy_keys": [
+        "ac"
+      ],
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_info": {
+        "opt": {
+          "n_state_entries": 8,
+          "n_param_groups": 1,
+          "lr": 9.999999999999999e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        }
+      },
+      "replay": null,
+      "ppo_buf": {
+        "rows_raw_len": 0,
+        "config_name": "K10-A",
+        "alpha": 0.1,
+        "beta": 0.9,
+        "d_ref": 400.0,
+        "final_residual_update_exists": true,
+        "last_history_rollout_buffer_size": 1390
+      },
+      "hist_sr_len": 100,
+      "hist_sr_matches_last100_success": true,
+      "reward_alpha": 0.1,
+      "reward_beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "config_seed": 42,
+      "config_episodes": 5000,
+      "schedule": 4000,
+      "state_dim": 159,
+      "state_mode": "pred",
+      "tasks_sha256_match": true,
+      "orders_sha256_match": true,
+      "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "state_mechanism": "K10-A-Fixed-Additive-Single-Step-Latency",
+      "q_meta_present": false,
+      "last_history_task_id": "cambridge_block_28:20689",
+      "last_history_success": true,
+      "missing_states": [],
+      "errors": [],
+      "resume_capability": "full_state_restore_complete",
+      "resume_ready": true
+    },
+    {
+      "experiment": "K11-A",
+      "variant": "K11-A-7000",
+      "algorithm": "dqn",
+      "task_id": "K11-A-7000_dqn",
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_dqn/last.pt",
+      "checkpoint_sha256": "420a8e5df0360bb2d27660c82e0c3ef455fe6dd576ed4533c34c764600ecc381",
+      "checkpoint_internal_episode": 5000,
+      "global_step": 351048,
+      "updates": 87262,
+      "critic_updates": 87262,
+      "history_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_dqn/history.jsonl",
+      "history_sha256": "386195f2fa4ccced833b3376229ac5340eb77a7135bbc44c5a8fad941688d6c1",
+      "history_rows": 5000,
+      "history_first_episode": 1,
+      "history_last_episode": 5000,
+      "history_contiguous_1_5000": true,
+      "history_first5000_lines_sha256": "386195f2fa4ccced833b3376229ac5340eb77a7135bbc44c5a8fad941688d6c1",
+      "original_config_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_dqn/effective_config.json",
+      "original_config_sha256": "db8b81dee9dc4c986fbf2f10e2225f2d2520a00f24406cdf9e33584868178343",
+      "original_git_commit": "fe38ec56048f4184a0ea52724ca6ab6c4c68e0ac",
+      "original_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/scripts/train_p9k11.py",
+      "original_trainer_script_sha256": "38d146bc6744df1e7af9bf7dbec98a4546a7f611c325c26a938140a4bbc9e06f",
+      "extension_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/scripts/train_p9k11.py",
+      "extension_trainer_kind": "k11_base",
+      "extension_trainer_sha256": "38d146bc6744df1e7af9bf7dbec98a4546a7f611c325c26a938140a4bbc9e06f",
+      "original_repo_head_at_audit": "4fbe152f9eedf4766d98fa43cb923480d9447cef",
+      "original_gpu_index_from_history": 0,
+      "history_gpu_values": [
+        "cuda:0"
+      ],
+      "original_visible_gpu_count_implied_by_cuda_rng": 1,
+      "cuda_rng_saved_len": 1,
+      "cuda_rng_state_hashes": [
+        "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263"
+      ],
+      "cuda_rng_state_hash_used_for_original_device": "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263",
+      "torch_rng_shape": [
+        5056
+      ],
+      "state_keys": [
+        "np_rng",
+        "perm",
+        "perm_rng",
+        "ptr"
+      ],
+      "policy_keys": [
+        "q",
+        "qt"
+      ],
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_info": {
+        "opt": {
+          "n_state_entries": 6,
+          "n_param_groups": 1,
+          "lr": 2.9999999999999997e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        }
+      },
+      "replay": {
+        "size": 50000,
+        "ptr": 1048,
+        "cap": 50000,
+        "s_shape": [
+          50000,
+          159
+        ],
+        "m_shape": [
+          50000,
+          10
+        ],
+        "dtype_s": "float32",
+        "has_rng": true,
+        "n_finite_reward": 50000
+      },
+      "ppo_buf": null,
+      "hist_sr_len": 100,
+      "hist_sr_matches_last100_success": true,
+      "reward_alpha": 0.1,
+      "reward_beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "config_seed": 42,
+      "config_episodes": 5000,
+      "schedule": 4000,
+      "state_dim": 159,
+      "state_mode": "pred",
+      "tasks_sha256_match": true,
+      "orders_sha256_match": true,
+      "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+      "q_meta_present": true,
+      "last_history_task_id": "cambridge_block_28:20689",
+      "last_history_success": true,
+      "missing_states": [],
+      "errors": [],
+      "resume_capability": "full_state_restore_complete",
+      "resume_ready": true,
+      "q_sr_prior_matches_current": true,
+      "q_sr_prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914"
+    },
+    {
+      "experiment": "K11-A",
+      "variant": "K11-A-7000",
+      "algorithm": "ddpg",
+      "task_id": "K11-A-7000_ddpg",
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ddpg/last.pt",
+      "checkpoint_sha256": "9db4920142ba140eb2263648ceeb32448923b4bc79baeb90c8eb44246e6076cf",
+      "checkpoint_internal_episode": 5000,
+      "global_step": 348323,
+      "updates": 86581,
+      "critic_updates": 0,
+      "history_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ddpg/history.jsonl",
+      "history_sha256": "7a480e597c98d1e2e6ed96f3287c84a4bfa5e24827a5f8ba38647bf3d0d8bbcc",
+      "history_rows": 5000,
+      "history_first_episode": 1,
+      "history_last_episode": 5000,
+      "history_contiguous_1_5000": true,
+      "history_first5000_lines_sha256": "7a480e597c98d1e2e6ed96f3287c84a4bfa5e24827a5f8ba38647bf3d0d8bbcc",
+      "original_config_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ddpg/effective_config.json",
+      "original_config_sha256": "49b3692cb5b511dd27a6df316fc78897d325e0a6a454f7c212b6052d61f1ff9f",
+      "original_git_commit": "fe38ec56048f4184a0ea52724ca6ab6c4c68e0ac",
+      "original_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/scripts/train_p9k11.py",
+      "original_trainer_script_sha256": "38d146bc6744df1e7af9bf7dbec98a4546a7f611c325c26a938140a4bbc9e06f",
+      "extension_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/scripts/train_p9k11.py",
+      "extension_trainer_kind": "k11_base",
+      "extension_trainer_sha256": "38d146bc6744df1e7af9bf7dbec98a4546a7f611c325c26a938140a4bbc9e06f",
+      "original_repo_head_at_audit": "4fbe152f9eedf4766d98fa43cb923480d9447cef",
+      "original_gpu_index_from_history": 0,
+      "history_gpu_values": [
+        "cuda:0"
+      ],
+      "original_visible_gpu_count_implied_by_cuda_rng": 1,
+      "cuda_rng_saved_len": 1,
+      "cuda_rng_state_hashes": [
+        "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263"
+      ],
+      "cuda_rng_state_hash_used_for_original_device": "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263",
+      "torch_rng_shape": [
+        5056
+      ],
+      "state_keys": [
+        "np_rng",
+        "perm",
+        "perm_rng",
+        "ptr"
+      ],
+      "policy_keys": [
+        "pi",
+        "pit",
+        "q",
+        "qt"
+      ],
+      "optimizer_keys": [
+        "opt_pi",
+        "opt_q"
+      ],
+      "optimizer_info": {
+        "opt_q": {
+          "n_state_entries": 6,
+          "n_param_groups": 1,
+          "lr": 9.999999999999999e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        },
+        "opt_pi": {
+          "n_state_entries": 6,
+          "n_param_groups": 1,
+          "lr": 9.999999999999999e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        }
+      },
+      "replay": {
+        "size": 50000,
+        "ptr": 48323,
+        "cap": 50000,
+        "s_shape": [
+          50000,
+          159
+        ],
+        "m_shape": [
+          50000,
+          10
+        ],
+        "dtype_s": "float32",
+        "has_rng": true,
+        "n_finite_reward": 50000
+      },
+      "ppo_buf": null,
+      "hist_sr_len": 100,
+      "hist_sr_matches_last100_success": true,
+      "reward_alpha": 0.1,
+      "reward_beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "config_seed": 42,
+      "config_episodes": 5000,
+      "schedule": 4000,
+      "state_dim": 159,
+      "state_mode": "pred",
+      "tasks_sha256_match": true,
+      "orders_sha256_match": true,
+      "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+      "q_meta_present": true,
+      "last_history_task_id": "cambridge_block_28:20689",
+      "last_history_success": true,
+      "missing_states": [],
+      "errors": [],
+      "resume_capability": "full_state_restore_complete",
+      "resume_ready": true,
+      "q_sr_prior_matches_current": true,
+      "q_sr_prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914"
+    },
+    {
+      "experiment": "K11-A",
+      "variant": "K11-A-7000",
+      "algorithm": "td3",
+      "task_id": "K11-A-7000_td3",
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_td3/last.pt",
+      "checkpoint_sha256": "c392d4723354f4426f037ed9d1251f3b767ce20cb4c056f93bb081d25414cb9e",
+      "checkpoint_internal_episode": 5000,
+      "global_step": 283755,
+      "updates": 70439,
+      "critic_updates": 70439,
+      "history_path": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_td3/history.jsonl",
+      "history_sha256": "86d4dc5949165d88df02e092b7d5a4857e2f1f2ece3004dfdb6e57a2e1a844ef",
+      "history_rows": 5000,
+      "history_first_episode": 1,
+      "history_last_episode": 5000,
+      "history_contiguous_1_5000": true,
+      "history_first5000_lines_sha256": "86d4dc5949165d88df02e092b7d5a4857e2f1f2ece3004dfdb6e57a2e1a844ef",
+      "original_config_path": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_td3/effective_config.json",
+      "original_config_sha256": "3acd511d39ad4e62c8aec33954fa97bd2931528a0a50407af1f64e614a39dccd",
+      "original_git_commit": "fd1a79f7287a59a1f1a9513741bad0ae06b0268c",
+      "original_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_extension/scripts/ext_train.py",
+      "original_trainer_script_sha256": "1d284779f1cc9fc0ab3033f2d3e674525ce2b353fcd67770cc4a3ca0c52d9543",
+      "extension_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_extension/scripts/ext_train.py",
+      "extension_trainer_kind": "k11_ext_td3",
+      "extension_trainer_sha256": "1d284779f1cc9fc0ab3033f2d3e674525ce2b353fcd67770cc4a3ca0c52d9543",
+      "original_repo_head_at_audit": "4fbe152f9eedf4766d98fa43cb923480d9447cef",
+      "original_gpu_index_from_history": 0,
+      "history_gpu_values": [
+        "cuda:0"
+      ],
+      "original_visible_gpu_count_implied_by_cuda_rng": 1,
+      "cuda_rng_saved_len": 1,
+      "cuda_rng_state_hashes": [
+        "b45200df16fab2de5a432432d9d4d4bad0105d6d500d63c7a91f6d412899b6f9"
+      ],
+      "cuda_rng_state_hash_used_for_original_device": "b45200df16fab2de5a432432d9d4d4bad0105d6d500d63c7a91f6d412899b6f9",
+      "torch_rng_shape": [
+        5056
+      ],
+      "state_keys": [
+        "np_rng",
+        "perm",
+        "perm_rng",
+        "ptr"
+      ],
+      "policy_keys": [
+        "pi",
+        "pit",
+        "q1",
+        "q1t",
+        "q2",
+        "q2t"
+      ],
+      "optimizer_keys": [
+        "opt_pi",
+        "opt_q"
+      ],
+      "optimizer_info": {
+        "opt_q": {
+          "n_state_entries": 12,
+          "n_param_groups": 1,
+          "lr": 9.999999999999999e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        },
+        "opt_pi": {
+          "n_state_entries": 6,
+          "n_param_groups": 1,
+          "lr": 9.999999999999999e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        }
+      },
+      "replay": {
+        "size": 50000,
+        "ptr": 33755,
+        "cap": 50000,
+        "s_shape": [
+          50000,
+          159
+        ],
+        "m_shape": [
+          50000,
+          10
+        ],
+        "dtype_s": "float32",
+        "has_rng": true,
+        "n_finite_reward": 50000
+      },
+      "ppo_buf": null,
+      "hist_sr_len": 100,
+      "hist_sr_matches_last100_success": true,
+      "reward_alpha": 0.1,
+      "reward_beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "config_seed": 42,
+      "config_episodes": 5000,
+      "schedule": 4000,
+      "state_dim": 159,
+      "state_mode": "pred",
+      "tasks_sha256_match": true,
+      "orders_sha256_match": true,
+      "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+      "q_meta_present": true,
+      "last_history_task_id": "cambridge_block_28:20689",
+      "last_history_success": true,
+      "missing_states": [],
+      "errors": [],
+      "resume_capability": "full_state_restore_complete",
+      "resume_ready": true,
+      "q_sr_prior_matches_current": true,
+      "q_sr_prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914"
+    },
+    {
+      "experiment": "K11-A",
+      "variant": "K11-A-7000",
+      "algorithm": "sac",
+      "task_id": "K11-A-7000_sac",
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_sac/last.pt",
+      "checkpoint_sha256": "2fcb30eeeaae8aabfb2ef2139f5b6dd4d02c98b9a2650a8b8165de2a53027315",
+      "checkpoint_internal_episode": 5000,
+      "global_step": 271116,
+      "updates": 67280,
+      "critic_updates": 67280,
+      "history_path": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_sac/history.jsonl",
+      "history_sha256": "1485c50a336826ac9dd3a551eee3542030c0d0ba8ed377a145bfe85b37a65ea2",
+      "history_rows": 5000,
+      "history_first_episode": 1,
+      "history_last_episode": 5000,
+      "history_contiguous_1_5000": true,
+      "history_first5000_lines_sha256": "1485c50a336826ac9dd3a551eee3542030c0d0ba8ed377a145bfe85b37a65ea2",
+      "original_config_path": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_sac/effective_config.json",
+      "original_config_sha256": "bf12583cc813e4d9b7234508327a51fc797871be68cc972df11654445e0bea70",
+      "original_git_commit": "fd1a79f7287a59a1f1a9513741bad0ae06b0268c",
+      "original_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_extension/scripts/ext_train.py",
+      "original_trainer_script_sha256": "1d284779f1cc9fc0ab3033f2d3e674525ce2b353fcd67770cc4a3ca0c52d9543",
+      "extension_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_extended_training_7000/scripts/ext7000_k11a_sac_ext_train.py",
+      "extension_trainer_kind": "k11a_ext_sac_patched",
+      "extension_trainer_sha256": "34e0c0f74051aa66a7ddfa110a3705a96ec1a3671341ba75bb19666cce8f93e8",
+      "original_repo_head_at_audit": "4fbe152f9eedf4766d98fa43cb923480d9447cef",
+      "original_gpu_index_from_history": 0,
+      "history_gpu_values": [
+        "cuda:0"
+      ],
+      "original_visible_gpu_count_implied_by_cuda_rng": 1,
+      "cuda_rng_saved_len": 1,
+      "cuda_rng_state_hashes": [
+        "ec64e7468018bdc5328622941d2c88e8e69ef11a51d5144691fd91b682fceaf0"
+      ],
+      "cuda_rng_state_hash_used_for_original_device": "ec64e7468018bdc5328622941d2c88e8e69ef11a51d5144691fd91b682fceaf0",
+      "torch_rng_shape": [
+        5056
+      ],
+      "state_keys": [
+        "np_rng",
+        "perm",
+        "perm_rng",
+        "ptr"
+      ],
+      "policy_keys": [
+        "ac",
+        "log_alpha",
+        "q1",
+        "q1t",
+        "q2",
+        "q2t"
+      ],
+      "optimizer_keys": [
+        "opt_alpha",
+        "opt_pi",
+        "opt_q"
+      ],
+      "optimizer_info": {
+        "opt_q": {
+          "n_state_entries": 12,
+          "n_param_groups": 1,
+          "lr": 9.999999999999999e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        },
+        "opt_pi": {
+          "n_state_entries": 6,
+          "n_param_groups": 1,
+          "lr": 9.999999999999999e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        },
+        "opt_alpha": {
+          "n_state_entries": 1,
+          "n_param_groups": 1,
+          "lr": 0.0003,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        }
+      },
+      "replay": {
+        "size": 50000,
+        "ptr": 21116,
+        "cap": 50000,
+        "s_shape": [
+          50000,
+          159
+        ],
+        "m_shape": [
+          50000,
+          10
+        ],
+        "dtype_s": "float32",
+        "has_rng": true,
+        "n_finite_reward": 50000
+      },
+      "ppo_buf": null,
+      "hist_sr_len": 100,
+      "hist_sr_matches_last100_success": true,
+      "reward_alpha": 0.1,
+      "reward_beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "config_seed": 42,
+      "config_episodes": 5000,
+      "schedule": 4000,
+      "state_dim": 159,
+      "state_mode": "pred",
+      "tasks_sha256_match": true,
+      "orders_sha256_match": true,
+      "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+      "q_meta_present": true,
+      "last_history_task_id": "cambridge_block_28:20689",
+      "last_history_success": true,
+      "missing_states": [],
+      "errors": [],
+      "resume_capability": "full_state_restore_complete",
+      "resume_ready": true,
+      "q_sr_prior_matches_current": true,
+      "q_sr_prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914"
+    },
+    {
+      "experiment": "K11-A",
+      "variant": "K11-A-7000",
+      "algorithm": "ppo",
+      "task_id": "K11-A-7000_ppo",
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/last.pt",
+      "checkpoint_sha256": "e06f4e95fcf23004623bec7f44f65052767c560d49f1b7b54cd3d970ec661ba7",
+      "checkpoint_internal_episode": 5000,
+      "global_step": 358629,
+      "updates": 176,
+      "critic_updates": 0,
+      "history_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/history.jsonl",
+      "history_sha256": "2adf191ef6ba7f6fc6852e1bb57272e8259535b5f8d197df5d517608c0c687e1",
+      "history_rows": 5000,
+      "history_first_episode": 1,
+      "history_last_episode": 5000,
+      "history_contiguous_1_5000": true,
+      "history_first5000_lines_sha256": "2adf191ef6ba7f6fc6852e1bb57272e8259535b5f8d197df5d517608c0c687e1",
+      "original_config_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/effective_config.json",
+      "original_config_sha256": "8b75707e8ffb87bf0b3d20be0aaf6df835ef665225afdc6029f49556a448f850",
+      "original_git_commit": "fe38ec56048f4184a0ea52724ca6ab6c4c68e0ac",
+      "original_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/scripts/train_p9k11.py",
+      "original_trainer_script_sha256": "38d146bc6744df1e7af9bf7dbec98a4546a7f611c325c26a938140a4bbc9e06f",
+      "extension_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/scripts/train_p9k11.py",
+      "extension_trainer_kind": "k11_base",
+      "extension_trainer_sha256": "38d146bc6744df1e7af9bf7dbec98a4546a7f611c325c26a938140a4bbc9e06f",
+      "original_repo_head_at_audit": "4fbe152f9eedf4766d98fa43cb923480d9447cef",
+      "original_gpu_index_from_history": 0,
+      "history_gpu_values": [
+        "cuda:0"
+      ],
+      "original_visible_gpu_count_implied_by_cuda_rng": 1,
+      "cuda_rng_saved_len": 1,
+      "cuda_rng_state_hashes": [
+        "05d16644d3850f12460236126576e6b8503f06034f56e91d3c603fa6a72f12b4"
+      ],
+      "cuda_rng_state_hash_used_for_original_device": "05d16644d3850f12460236126576e6b8503f06034f56e91d3c603fa6a72f12b4",
+      "torch_rng_shape": [
+        5056
+      ],
+      "state_keys": [
+        "np_rng",
+        "perm",
+        "perm_rng",
+        "ptr"
+      ],
+      "policy_keys": [
+        "ac"
+      ],
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_info": {
+        "opt": {
+          "n_state_entries": 8,
+          "n_param_groups": 1,
+          "lr": 9.999999999999999e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        }
+      },
+      "replay": null,
+      "ppo_buf": {
+        "rows_raw_len": 0,
+        "config_name": "K10-A",
+        "alpha": 0.1,
+        "beta": 0.9,
+        "d_ref": 400.0,
+        "final_residual_update_exists": true,
+        "last_history_rollout_buffer_size": 229
+      },
+      "hist_sr_len": 100,
+      "hist_sr_matches_last100_success": true,
+      "reward_alpha": 0.1,
+      "reward_beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "config_seed": 42,
+      "config_episodes": 5000,
+      "schedule": 4000,
+      "state_dim": 159,
+      "state_mode": "pred",
+      "tasks_sha256_match": true,
+      "orders_sha256_match": true,
+      "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+      "q_meta_present": true,
+      "last_history_task_id": "cambridge_block_28:20689",
+      "last_history_success": true,
+      "missing_states": [],
+      "errors": [],
+      "resume_capability": "full_state_restore_complete",
+      "resume_ready": true,
+      "q_sr_prior_matches_current": true,
+      "q_sr_prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914"
+    }
+  ]
+}
