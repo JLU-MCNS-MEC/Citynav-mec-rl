@@ -1,0 +1,38 @@
+[2026-12-21 12:22:46] stage3_dqn: COMMITTED 8e4191c0a885b2cfad920a67100514c7af67451f files=14
+[2026-12-21 12:22:52] PUSH_OK 8e4191c0a885
+[2026-12-21 12:23:11] stage3_ddpg: COMMITTED 5bd1be0457299f3326df0c905c211c54f4b960e4 files=10
+[2026-12-21 12:23:18] push attempt failed rc=1: itynav-mec-fixed50m-topdown': is at 5bd1be0457299f3326df0c905c211c54f4b960e4 but expected 8e4191c0a885b2cfad920a67100514c7af67451f) error: failed to push some refs to 'https://github.com/JLU-MCNS-MEC/Citynav-mec-rl.git' 
+[2026-12-21 12:23:32] PUSH_OK 5bd1be045729
+[2026-12-21 12:45:16] stage3_ppo: COMMITTED d09b7b2572ff25db5b4cc1838e118951b2d83015 files=12
+[2026-12-21 12:46:46] push attempt failed rc=128: fatal: unable to access 'https://github.com/JLU-MCNS-MEC/Citynav-mec-rl.git/': GnuTLS recv error (-110): The TLS connection was non-properly terminated. 
+[2026-12-21 12:48:26] push attempt failed rc=128: fatal: unable to access 'https://github.com/JLU-MCNS-MEC/Citynav-mec-rl.git/': GnuTLS recv error (-110): The TLS connection was non-properly terminated. 
+[2026-12-21 12:50:49] push attempt failed rc=128: fatal: unable to access 'https://github.com/JLU-MCNS-MEC/Citynav-mec-rl.git/': Failed to connect to github.com port 443 after 132657 ms: Couldn't connect to server 
+[2026-12-21 12:50:59] PUSH_TIMEOUT d09b7b2572ff
+[2026-12-21 12:53:47] stage3_sac: COMMITTED a48ddb7873e6a18078e09b94744f9ca2214fa8e8 files=12
+[2026-12-21 12:55:18] push attempt failed rc=128: fatal: unable to access 'https://github.com/JLU-MCNS-MEC/Citynav-mec-rl.git/': GnuTLS recv error (-110): The TLS connection was non-properly terminated. 
+[2026-12-21 12:57:43] push attempt failed rc=128: fatal: unable to access 'https://github.com/JLU-MCNS-MEC/Citynav-mec-rl.git/': Failed to connect to github.com port 443 after 134977 ms: Couldn't connect to server 
+[2026-12-21 12:59:23] push attempt failed rc=128: fatal: unable to access 'https://github.com/JLU-MCNS-MEC/Citynav-mec-rl.git/': GnuTLS recv error (-110): The TLS connection was non-properly terminated. 
+[2026-12-21 12:59:33] PUSH_TIMEOUT a48ddb7873e6
+[2026-12-21 13:33:57] stage3 td3: verify failed K11-A-7000_td3: ['history_1_7000_exists: /data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/td3/history_1_7000.jsonl']
+[2026-12-21 13:34:24] stage3_td3: COMMITTED 33ed4a23b431b8df9844b283d92a8cbaf71727e2 files=12
+[2026-12-21 13:35:54] push attempt failed rc=128: fatal: unable to access 'https://github.com/JLU-MCNS-MEC/Citynav-mec-rl.git/': GnuTLS recv error (-110): The TLS connection was non-properly terminated. 
+[2026-12-21 13:38:20] push attempt failed rc=128: fatal: unable to access 'https://github.com/JLU-MCNS-MEC/Citynav-mec-rl.git/': Failed to connect to github.com port 443 after 135697 ms: Couldn't connect to server 
+[2026-12-21 13:38:38] PUSH_OK 33ed4a23b431
+[2026-12-21 13:38:38] stage4: verifying all 10 tasks artifacts/reward/checkpoints
+[2026-12-21 13:39:39] stage4: refreshing config identity audit
+[2026-12-21 13:39:45] config_audit rc=0 tail=config audit rows 10 pending [] available_ok True
+ err=
+[2026-12-21 13:39:45] stage4: running ext7000_analysis --require-full
+[2026-12-21 13:39:54] analysis rc=0 tail=_7000.jsonl
+  K11-A-7000_sac: rows=7000 complete=True path=/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/sac/history_1_7000.jsonl
+  K11-A-7000_ppo: rows=7000 complete=True path=/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/history_1_7000.jsonl
+ err=
+[2026-12-21 13:39:54] stage4: verifying M100 Episode-5001 boundary and 7000 series
+[2026-12-21 13:39:54] stage4: running ext7000_plots --require-full
+[2026-12-21 13:40:11] plots rc=0 tail=plots written: 7
+ err=
+[2026-12-21 13:40:11] stage4: running ext7000_reports
+[2026-12-21 13:40:11] reports rc=0 tail=reports written: EXT7000_CONVERGENCE_ANALYSIS.md EXT7000_K10A_VS_K11A_REPORT.md EXT7000_FINAL_REPORT.md
+ err=
+[2026-12-21 13:40:13] stage4: COMMITTED 4a6b12ad9799945fe1cdd89a56f0c5db2169766f files=38
+[2026-12-21 13:40:25] PUSH_OK 4a6b12ad9799
