@@ -612,7 +612,10 @@ def watchdog_checks(state, prog):
     for tid in all_tids():
         j = state["tasks"][tid]
         if j["status"] == "running" and not proc_alive(j.get("pid")): bad_alive.append(tid)
-        elif j["status"] == "running" and "ext7000" not in pid_cmdline(j.get("pid")) and pid_cmdline(j.get("pid")).strip(): bad_alive.append(tid + ":cmd")
+        elif j["status"] == "running":
+            cmd = pid_cmdline(j.get("pid")); outstr = str(ec.task_dir(j["experiment"], j["algorithm"]))
+            ok_cmd = (outstr in cmd) and any(x in cmd for x in ("ext7000_k10", "train_p9k11.py", "ext_train.py"))
+            if cmd.strip() and not ok_cmd: bad_alive.append(tid + ":cmd")
     chk("3_running_processes_alive", not bad_alive, bad_alive)
     stalled = []
     for tid, t in prog["tasks"].items():
