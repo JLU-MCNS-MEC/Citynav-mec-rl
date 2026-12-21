@@ -1,0 +1,139 @@
+{
+  "generated_at": "2026-12-21 15:04:08",
+  "test_dir": "/tmp/dqn_comparison_unit_tests_cf9aujwx",
+  "n_tests": 26,
+  "n_pass": 26,
+  "all_pass": true,
+  "results": [
+    {
+      "test": "01_runtime_import_paths",
+      "pass": true,
+      "detail": "QNet17 file=/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17c/nets17.py; updates=/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/dqn_comparison/scripts/dqn_updates.py"
+    },
+    {
+      "test": "02_historical_qnet_has_no_dueling_heads",
+      "pass": true,
+      "detail": "plain QNet17 has only net.0/net.2/net.4"
+    },
+    {
+      "test": "03_standard_network_params",
+      "pass": true,
+      "detail": "standard total=109322 keys=['net.0.weight', 'net.0.bias', 'net.2.weight', 'net.2.bias', 'net.4.weight', 'net.4.bias']"
+    },
+    {
+      "test": "04_dueling_network_params_and_diff",
+      "pass": true,
+      "detail": "dueling total=109579, shared=106752, value=257, adv=2570, diff=257"
+    },
+    {
+      "test": "05_dueling_value_advantage_shapes",
+      "pass": true,
+      "detail": "V=(4, 1), A=(4, 10), Q=(4, 10)"
+    },
+    {
+      "test": "06_dueling_aggregation_formula",
+      "pass": true,
+      "detail": "max_err=0.000e+00"
+    },
+    {
+      "test": "07_standard_and_dueling_forward_10_actions",
+      "pass": true,
+      "detail": "standard=(4, 10), dueling=(4, 10)"
+    },
+    {
+      "test": "08_standard_vs_double_requested_example",
+      "pass": true,
+      "detail": "Q_online=[1,5,2], Q_target=[4,2,3] feasible=[1,1,1] => standard=4.0, DDQN=2.0"
+    },
+    {
+      "test": "09_infeasible_action_excluded_in_target",
+      "pass": true,
+      "detail": "target feasible actions [0,2] -> standard=max(4,3)=4; DDQN online feasible picks a=2 -> target[2]=3; got std=4.0, ddqn=3.0"
+    },
+    {
+      "test": "10_no_feasible_and_terminal_no_bootstrap",
+      "pass": true,
+      "detail": "reward=0.7; no_feasible standard=0.699999988079071, ddqn=0.699999988079071; terminal standard=0.699999988079071, ddqn=0.699999988079071"
+    },
+    {
+      "test": "11_shared_body_initialization_alignment",
+      "pass": true,
+      "detail": "same seed -> QNet17 net.0/net.2/net.4 equal Dueling body.0/body.2/advantage_head"
+    },
+    {
+      "test": "12a_nstep_5_nonterminal_window",
+      "pass": true,
+      "detail": "size=1, d=0.0, reward=0.5"
+    },
+    {
+      "test": "12b_nstep_terminal_suffix_flush_and_reward_identity",
+      "pass": true,
+      "detail": "size=8, buf=0, audit={'size': 8, 'max_abs_reward_identity_diff': 0.0, 'nonterminal_terminal_bad': 0, 'bad_terminal_comp': 0, 'bad_zero_service_rows': 0, 'finite': True, 'pass': True}, emitted_nonterminal_rows=3, terminal_suffix_rows=5"
+    },
+    {
+      "test": "13_reward_identity_and_zero_service",
+      "pass": true,
+      "detail": "success=0.820000, fail=0.720000, zero_service=0.000000"
+    },
+    {
+      "test": "14_historical_reward_formula_unchanged",
+      "pass": true,
+      "detail": "hist ep1=0.4790369364, recomputed=0.4790369364"
+    },
+    {
+      "test": "15_standard_gradient_update_and_target_sync",
+      "pass": true,
+      "detail": "loss=0.221628, td=0.592466, critic_updates=1, synced=True"
+    },
+    {
+      "test": "16_standard_has_no_dueling_component_stats",
+      "pass": true,
+      "detail": "standard diagnostics omit dueling-only stats"
+    },
+    {
+      "test": "15_dueling_gradient_update_and_target_sync",
+      "pass": true,
+      "detail": "loss=0.216319, td=0.594837, critic_updates=1, synced=True"
+    },
+    {
+      "test": "16_dueling_diagnostics_present",
+      "pass": true,
+      "detail": "value_mean=0.0709, adv_std=0.0914, adv_range=0.2983"
+    },
+    {
+      "test": "17_standard_checkpoint_atomic_and_full_state",
+      "pass": true,
+      "detail": "size=1777149"
+    },
+    {
+      "test": "18_standard_checkpoint_restore_resume_state",
+      "pass": true,
+      "detail": "policy=True, opt=True, replay=True, rng=True, nstep_buf=0"
+    },
+    {
+      "test": "17_dueling_checkpoint_atomic_and_full_state",
+      "pass": true,
+      "detail": "size=1784223"
+    },
+    {
+      "test": "18_dueling_checkpoint_restore_resume_state",
+      "pass": true,
+      "detail": "policy=True, opt=True, replay=True, rng=True, nstep_buf=0"
+    },
+    {
+      "test": "19_state_space_159_and_quality_feature_slots",
+      "pass": true,
+      "detail": "K10 last5=[6.0, 7.0, 8.0, 9.0, 10.0], K11 last5=[1.0, 2.0, 3.0, 4.0, 5.0]"
+    },
+    {
+      "test": "20_epsilon_lr_schedule_4000_unchanged_to_6000",
+      "pass": true,
+      "detail": "epsilon@1/4000/4001/6000=[1.0, 0.050000000000000044, 0.05, 0.05]; lr=[0.0001, 2.9999999999999997e-05, 2.9999999999999997e-05, 2.9999999999999997e-05]"
+    },
+    {
+      "test": "21_no_dueling_double_path",
+      "pass": true,
+      "detail": "trainer uses standard target for both; dueling_double=False; double target not invoked in new trainer"
+    }
+  ]
+}

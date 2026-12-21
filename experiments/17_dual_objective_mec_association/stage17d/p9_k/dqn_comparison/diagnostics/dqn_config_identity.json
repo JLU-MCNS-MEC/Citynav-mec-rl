@@ -1,0 +1,307 @@
+{
+  "generated_at": "2026-12-21 15:08:59",
+  "repo_head": "80bb40e1a7f70d53c2098565360b496a6b1a6570",
+  "tasks": {
+    "K10-A-DQN_standard": {
+      "effective_config": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard/effective_config.json",
+      "sha256": "9ab9ea353876fea6b00ee5135c7b1544326fbd94db680efdf58bf62bbd6e62d9",
+      "variant": "K10-A",
+      "dqn_variant": "standard",
+      "network": "QNet17",
+      "target_mode": "standard",
+      "dueling_double": false,
+      "core_top_diff": {},
+      "metadata_wording_diff": {
+        "reward_formula_wording": [
+          "K10-A fixed additive single-step latency reward: G_i=0.1*S_i+0.9*(1-L_i/400), L_i=D_i/T_i, T_i>0; zero-service T_i=0 failure -> G_i=0; c_t=C_t/(N_t*400); r_latency,t=-0.9*(c_t-c_{t-1}); nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t+0.9+0.1*S_i; gamma=1; no success gating, no failure refund, no clipping, no history SR denominator",
+          "K10-A fixed additive single-step latency reward: G_i=0.1*S_i+0.9*(1-L_i/400), L_i=D_i/T_i, T_i>0; zero-service T_i=0 failure -> G_i=0; c_t=C_t/(N_t*400); r_latency,t=-0.9*(c_t-c_{t-1}); nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t+0.9+0.1*S_i; gamma=1; unchanged"
+        ],
+        "state_mechanism_wording": [
+          "",
+          "K10-A pool Macro-F1 quality replaces indices 154:159"
+        ]
+      },
+      "config_diff_ignoring_metadata_and_episodes": {},
+      "episodes_diff": {
+        "orig_episodes": 5000,
+        "new_episodes": 6000,
+        "orig_config_episodes": 5000,
+        "new_config_episodes": 6000
+      },
+      "k11_k10_meta_ok": true,
+      "k11_k10_meta_mismatch": [],
+      "pool_cfg_equal": true,
+      "only_target_episodes_and_identity_difference": true,
+      "lr_ep1_4000_6000": [
+        0.0001,
+        3e-05,
+        3e-05
+      ],
+      "epsilon_ep1_4000_6000": [
+        1.0,
+        0.05,
+        0.05
+      ],
+      "original_effective_config": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_dqn/effective_config.json",
+      "original_effective_config_sha256": "ae95acb5cb682b79375d1246570424bcb48395f6e2ee0d0b5712290e320687a7",
+      "original_checkpoint_sha256": "30bf8ca3a5e8cb675833cd3d494d793d5a856c1e3dcb3a91944e7e9a4e3c812c",
+      "reward": {
+        "alpha": 0.1,
+        "beta": 0.9,
+        "lambda_hist": 0.0,
+        "d_ref_ms": 400.0,
+        "gamma": 1.0
+      }
+    },
+    "K10-A-DQN_dueling": {
+      "effective_config": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/effective_config.json",
+      "sha256": "ed7cc30017d58f00cf7e1fa3947d9a1dc9b9e3b0fccf464485a6c175aaa03bc5",
+      "variant": "K10-A",
+      "dqn_variant": "dueling",
+      "network": "DuelingQNet17",
+      "target_mode": "standard",
+      "dueling_double": false,
+      "core_top_diff": {},
+      "metadata_wording_diff": {
+        "reward_formula_wording": [
+          "K10-A fixed additive single-step latency reward: G_i=0.1*S_i+0.9*(1-L_i/400), L_i=D_i/T_i, T_i>0; zero-service T_i=0 failure -> G_i=0; c_t=C_t/(N_t*400); r_latency,t=-0.9*(c_t-c_{t-1}); nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t+0.9+0.1*S_i; gamma=1; no success gating, no failure refund, no clipping, no history SR denominator",
+          "K10-A fixed additive single-step latency reward: G_i=0.1*S_i+0.9*(1-L_i/400), L_i=D_i/T_i, T_i>0; zero-service T_i=0 failure -> G_i=0; c_t=C_t/(N_t*400); r_latency,t=-0.9*(c_t-c_{t-1}); nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t+0.9+0.1*S_i; gamma=1; unchanged"
+        ],
+        "state_mechanism_wording": [
+          "",
+          "K10-A pool Macro-F1 quality replaces indices 154:159"
+        ]
+      },
+      "config_diff_ignoring_metadata_and_episodes": {},
+      "episodes_diff": {
+        "orig_episodes": 5000,
+        "new_episodes": 6000,
+        "orig_config_episodes": 5000,
+        "new_config_episodes": 6000
+      },
+      "k11_k10_meta_ok": true,
+      "k11_k10_meta_mismatch": [],
+      "pool_cfg_equal": true,
+      "only_target_episodes_and_identity_difference": true,
+      "lr_ep1_4000_6000": [
+        0.0001,
+        3e-05,
+        3e-05
+      ],
+      "epsilon_ep1_4000_6000": [
+        1.0,
+        0.05,
+        0.05
+      ],
+      "original_effective_config": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_dqn/effective_config.json",
+      "original_effective_config_sha256": "ae95acb5cb682b79375d1246570424bcb48395f6e2ee0d0b5712290e320687a7",
+      "original_checkpoint_sha256": "30bf8ca3a5e8cb675833cd3d494d793d5a856c1e3dcb3a91944e7e9a4e3c812c",
+      "reward": {
+        "alpha": 0.1,
+        "beta": 0.9,
+        "lambda_hist": 0.0,
+        "d_ref_ms": 400.0,
+        "gamma": 1.0
+      }
+    },
+    "K11-A-DQN_standard": {
+      "effective_config": "/data/citynav_mec/runs/p9_k/dqn_comparison/K11-A-DQN/standard/effective_config.json",
+      "sha256": "6257e50e14ac71ac153f3c8c888b65b5e49fa06faacdfcd355e6bda562925b3c",
+      "variant": "K11-A",
+      "dqn_variant": "standard",
+      "network": "QNet17",
+      "target_mode": "standard",
+      "dueling_double": false,
+      "core_top_diff": {},
+      "metadata_wording_diff": {
+        "reward_formula_wording": [
+          "K10-A fixed additive single-step latency reward: G_i=0.1*S_i+0.9*(1-L_i/400), L_i=D_i/T_i, T_i>0; zero-service T_i=0 failure -> G_i=0; c_t=C_t/(N_t*400); r_latency,t=-0.9*(c_t-c_{t-1}); nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t+0.9+0.1*S_i; gamma=1; unchanged in K11",
+          "K10-A fixed additive single-step latency reward: G_i=0.1*S_i+0.9*(1-L_i/400), L_i=D_i/T_i, T_i>0; zero-service T_i=0 failure -> G_i=0; c_t=C_t/(N_t*400); r_latency,t=-0.9*(c_t-c_{t-1}); nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t+0.9+0.1*S_i; gamma=1; unchanged"
+        ],
+        "state_mechanism_wording": [
+          "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+          "K11-A frozen expert closed-loop SR replaces Macro-F1 at indices 154:159"
+        ]
+      },
+      "config_diff_ignoring_metadata_and_episodes": {},
+      "episodes_diff": {
+        "orig_episodes": 5000,
+        "new_episodes": 6000,
+        "orig_config_episodes": 5000,
+        "new_config_episodes": 6000
+      },
+      "k11_k10_meta_ok": true,
+      "k11_k10_meta_mismatch": [],
+      "pool_cfg_equal": true,
+      "only_target_episodes_and_identity_difference": true,
+      "lr_ep1_4000_6000": [
+        0.0001,
+        3e-05,
+        3e-05
+      ],
+      "epsilon_ep1_4000_6000": [
+        1.0,
+        0.05,
+        0.05
+      ],
+      "original_effective_config": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_dqn/effective_config.json",
+      "original_effective_config_sha256": "db8b81dee9dc4c986fbf2f10e2225f2d2520a00f24406cdf9e33584868178343",
+      "original_checkpoint_sha256": "420a8e5df0360bb2d27660c82e0c3ef455fe6dd576ed4533c34c764600ecc381",
+      "reward": {
+        "alpha": 0.1,
+        "beta": 0.9,
+        "lambda_hist": 0.0,
+        "d_ref_ms": 400.0,
+        "gamma": 1.0
+      }
+    },
+    "K11-A-DQN_dueling": {
+      "effective_config": "/data/citynav_mec/runs/p9_k/dqn_comparison/K11-A-DQN/dueling/effective_config.json",
+      "sha256": "291125064da67bf29a41744c1b259e5242d54ddd77e3248f9500dd6d12d40219",
+      "variant": "K11-A",
+      "dqn_variant": "dueling",
+      "network": "DuelingQNet17",
+      "target_mode": "standard",
+      "dueling_double": false,
+      "core_top_diff": {},
+      "metadata_wording_diff": {
+        "reward_formula_wording": [
+          "K10-A fixed additive single-step latency reward: G_i=0.1*S_i+0.9*(1-L_i/400), L_i=D_i/T_i, T_i>0; zero-service T_i=0 failure -> G_i=0; c_t=C_t/(N_t*400); r_latency,t=-0.9*(c_t-c_{t-1}); nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t+0.9+0.1*S_i; gamma=1; unchanged in K11",
+          "K10-A fixed additive single-step latency reward: G_i=0.1*S_i+0.9*(1-L_i/400), L_i=D_i/T_i, T_i>0; zero-service T_i=0 failure -> G_i=0; c_t=C_t/(N_t*400); r_latency,t=-0.9*(c_t-c_{t-1}); nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t+0.9+0.1*S_i; gamma=1; unchanged"
+        ],
+        "state_mechanism_wording": [
+          "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+          "K11-A frozen expert closed-loop SR replaces Macro-F1 at indices 154:159"
+        ]
+      },
+      "config_diff_ignoring_metadata_and_episodes": {},
+      "episodes_diff": {
+        "orig_episodes": 5000,
+        "new_episodes": 6000,
+        "orig_config_episodes": 5000,
+        "new_config_episodes": 6000
+      },
+      "k11_k10_meta_ok": true,
+      "k11_k10_meta_mismatch": [],
+      "pool_cfg_equal": true,
+      "only_target_episodes_and_identity_difference": true,
+      "lr_ep1_4000_6000": [
+        0.0001,
+        3e-05,
+        3e-05
+      ],
+      "epsilon_ep1_4000_6000": [
+        1.0,
+        0.05,
+        0.05
+      ],
+      "original_effective_config": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_dqn/effective_config.json",
+      "original_effective_config_sha256": "db8b81dee9dc4c986fbf2f10e2225f2d2520a00f24406cdf9e33584868178343",
+      "original_checkpoint_sha256": "420a8e5df0360bb2d27660c82e0c3ef455fe6dd576ed4533c34c764600ecc381",
+      "reward": {
+        "alpha": 0.1,
+        "beta": 0.9,
+        "lambda_hist": 0.0,
+        "d_ref_ms": 400.0,
+        "gamma": 1.0
+      }
+    }
+  },
+  "all_pass": true,
+  "historical_reused_ddqn": {
+    "K10-A-DQN_ddqn": {
+      "variant": "K10-A",
+      "original_effective_config": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_dqn/effective_config.json",
+      "original_effective_config_sha256": "ae95acb5cb682b79375d1246570424bcb48395f6e2ee0d0b5712290e320687a7",
+      "original_checkpoint_sha256": "30bf8ca3a5e8cb675833cd3d494d793d5a856c1e3dcb3a91944e7e9a4e3c812c",
+      "first6000_sha256": "cdc65eecc7e4cc9dbb02242dd917a3bdc0ab6aeec8d6ec04be4a5896db20d6fa",
+      "extended_7000_history": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K10-A-7000/dqn/history_1_7000.jsonl",
+      "first6000_matches_audit": true,
+      "git_commits": {
+        "original_trainer": "0132cde59386756515de571f19c75b818b5c5fa2",
+        "ext7000_result": "b3f5da045697185db2bea3e57400e48587a944ce",
+        "ext7000_metadata": "80bb40e1a7f70d53c2098565360b496a6b1a6570"
+      }
+    },
+    "K11-A-DQN_ddqn": {
+      "variant": "K11-A",
+      "original_effective_config": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_dqn/effective_config.json",
+      "original_effective_config_sha256": "db8b81dee9dc4c986fbf2f10e2225f2d2520a00f24406cdf9e33584868178343",
+      "original_checkpoint_sha256": "420a8e5df0360bb2d27660c82e0c3ef455fe6dd576ed4533c34c764600ecc381",
+      "first6000_sha256": "51626d1f84ce744496073de87c81b90d5ddac556cb2e67ade615f6c78a6c120c",
+      "extended_7000_history": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/dqn/history_1_7000.jsonl",
+      "first6000_matches_audit": true,
+      "git_commits": {
+        "original_trainer": "fe38ec56048f4184a0ea52724ca6ab6c4c68e0ac",
+        "ext7000_result": "b3f5da045697185db2bea3e57400e48587a944ce",
+        "ext7000_metadata": "80bb40e1a7f70d53c2098565360b496a6b1a6570"
+      }
+    }
+  },
+  "param_counts": {
+    "standard": 109322,
+    "dueling": 109579,
+    "difference": 257,
+    "dueling_breakdown": {
+      "network": "DuelingQNet17",
+      "total": 109579,
+      "shared_body": 106752,
+      "value_head": 257,
+      "advantage_head": 2570,
+      "layers": {
+        "body.0.weight": {
+          "shape": [
+            256,
+            159
+          ],
+          "params": 40704
+        },
+        "body.0.bias": {
+          "shape": [
+            256
+          ],
+          "params": 256
+        },
+        "body.2.weight": {
+          "shape": [
+            256,
+            256
+          ],
+          "params": 65536
+        },
+        "body.2.bias": {
+          "shape": [
+            256
+          ],
+          "params": 256
+        },
+        "advantage_head.weight": {
+          "shape": [
+            10,
+            256
+          ],
+          "params": 2560
+        },
+        "advantage_head.bias": {
+          "shape": [
+            10
+          ],
+          "params": 10
+        },
+        "value_head.weight": {
+          "shape": [
+            1,
+            256
+          ],
+          "params": 256
+        },
+        "value_head.bias": {
+          "shape": [
+            1
+          ],
+          "params": 1
+        }
+      }
+    }
+  }
+}
