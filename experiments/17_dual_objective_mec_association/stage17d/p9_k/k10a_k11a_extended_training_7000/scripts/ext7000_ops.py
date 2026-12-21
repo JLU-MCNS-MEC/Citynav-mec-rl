@@ -165,9 +165,27 @@ def check_original_integrity():
             if p.exists() and exp and ec.sha256_file(p) != exp: bad.append((t["task_id"], key, path))
     return len(bad) == 0, bad
 
+def _is_pristine_prepared(out, exp, algo):
+    """True if out only contains our untouched prepared fresh-resume files (original history 5000 lines, no new rows)."""
+    try:
+        hp = out / "history.jsonl"
+        if not (out / "resume_source.json").exists() or not (out / "original_effective_config.json").exists(): return False
+        if not hp.exists(): return False
+        orig_b = ec.original_history(exp, algo).read_bytes()
+        cur_b = hp.read_bytes()
+        if cur_b != orig_b: return False
+        allowed = {"history.jsonl", "original_effective_config.json", "resume_source.json"}
+        extra = [p.name for p in out.iterdir() if p.name not in allowed]
+        return len(extra) == 0
+    except Exception:
+        return False
+
+
 def prepare_fresh_output(task):
     exp, algo = task["experiment"], task["algorithm"]; out = ec.task_dir(exp, algo)
     if out.exists() and any(out.iterdir()):
+        if _is_pristine_prepared(out, exp, algo):
+            return
         arch = archive_dir(out, task["task_id"] + "_fresh")
         recovery(f"{task['task_id']} archive non-empty output before fresh resume: {arch}")
     out.mkdir(parents=True, exist_ok=True)
@@ -202,11 +220,7 @@ def launch_task(state, tid, gpu=None, force_gpu=None):
             else: recovery(f"{tid} own last.pt invalid episode/algo; fallback original"); resume_ck = None
         except Exception as e:
             recovery(f"{tid} own last.pt unreadable ({type(e).__name__}); fallback original"); resume_ck = None
-    if resume_ck is None:
-        prepare_fresh_output(j); resume_ck = ec.original_checkpoint(exp, algo); mode = "original_5000"
-        if histogram_history(out) != 5000:
-            raise RuntimeError(f"{tid} fresh history copy not 5000 rows")
-    # choose GPU
+    # choose GPU first (so queued tasks without slot do not touch/prepare output dirs)
     if gpu is None:
         # partner symmetry preference: nearest earlier/next task of same algo (other experiment)
         partner = None; idx = ec.QUEUE_ORDER.index((exp, algo))
@@ -221,6 +235,10 @@ def launch_task(state, tid, gpu=None, force_gpu=None):
         if g is None: return False, gi
     else:
         g = int(gpu); gi = gpu_info(state)
+    if resume_ck is None:
+        prepare_fresh_output(j); resume_ck = ec.original_checkpoint(exp, algo); mode = "original_5000"
+        if histogram_history(out) != 5000:
+            raise RuntimeError(f"{tid} fresh history copy not 5000 rows")
     args = ec.trainer_args(exp, algo, out, resume_ck)
     env = ec.trainer_env(exp, g, ec.ORIG_GPU_INDEX[(exp, algo)])
     logp = task_log_path(tid); pidp = task_pid_path(tid)
