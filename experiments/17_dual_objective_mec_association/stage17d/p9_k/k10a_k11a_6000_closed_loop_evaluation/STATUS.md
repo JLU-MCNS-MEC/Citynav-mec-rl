@@ -1,12 +1,12 @@
 # K10-A / K11-A 6000-Episode 统一闭环评估自动进展报告
 
-- 生成时间（北京时间）：2026-12-22 19:42:58（Asia/Shanghai）；触发：scheduler_loop
+- 生成时间（北京时间）：2026-12-22 19:46:43（Asia/Shanghai）；触发：scheduler_loop
 - 实验整体进度：96/172 units（55.81%），已完成=96（其中新完成=3，历史复用=93），运行中=6，等待中=70；154 Dev300 candidate checkpoints (14 strategies x 11) + 14 DRL Val-Seen policies + 4 fixed Val-Seen policies = 172 units; reused historical results count as completed
 
 ## 一、Dev-300 逐组逐算法进度（11候选/算法，Ep1000–6000）
 ### K10-A
-- **DQN**：已完成候选 1/11（历史复用 0，新完成 1）；已完成最高 Dev avg_reward=0.585810334918（ep1000），已完成平均=0.585810；当前评估：ep1500 running 57/300 (pid 1496114); ep2000 running 51/300 (pid 1496115)；C1状态：pending
-- **DDQN**：已完成候选 9/11（历史复用 9，新完成 0）；已完成最高 Dev avg_reward=0.700594661745（ep4000），已完成平均=0.645789；当前评估：ep5500 running 56/300 (pid 1496112); ep6000 running 46/300 (pid 1496113)；C1状态：pending
+- **DQN**：已完成候选 1/11（历史复用 0，新完成 1）；已完成最高 Dev avg_reward=0.585810334918（ep1000），已完成平均=0.585810；当前评估：ep1500 running 179/300 (pid 1496114); ep2000 running 163/300 (pid 1496115)；C1状态：pending
+- **DDQN**：已完成候选 9/11（历史复用 9，新完成 0）；已完成最高 Dev avg_reward=0.700594661745（ep4000），已完成平均=0.645789；当前评估：ep5500 running 170/300 (pid 1496112); ep6000 running 165/300 (pid 1496113)；C1状态：pending
 - **Dueling DQN**：已完成候选 0/11（历史复用 0，新完成 0）；已完成最高 Dev avg_reward=N/A，已完成平均=N/A；当前评估：无活动；C1状态：pending
 - **PPO**：已完成候选 9/11（历史复用 9，新完成 0）；已完成最高 Dev avg_reward=0.661975312868（ep5000），已完成平均=0.644286；当前评估：无活动；C1状态：pending
 - **SAC**：已完成候选 9/11（历史复用 9，新完成 0）；已完成最高 Dev avg_reward=0.711985816579（ep5000），已完成平均=0.694198；当前评估：无活动；C1状态：pending
@@ -28,7 +28,7 @@
 - K10-A / PPO：尚未C1选择（等待全部11 Dev-300候选）
 - K10-A / SAC：尚未C1选择（等待全部11 Dev-300候选）
 - K10-A / TD3：尚未C1选择（等待全部11 Dev-300候选）
-- K10-A / DDPG（选中 ep6000）：307/2498，状态=running 【临时值，未完成】 SR=59.93%, avg_reward=0.716635, L_succ=106.66ms, SWSE=0.455508, pid=1486224
+- K10-A / DDPG（选中 ep6000）：464/2498，状态=running 【临时值，未完成】 SR=60.78%, avg_reward=0.719279, L_succ=105.39ms, SWSE=0.463640, pid=1486224
 - K11-A / DQN：尚未C1选择（等待全部11 Dev-300候选）
 - K11-A / DDQN：尚未C1选择（等待全部11 Dev-300候选）
 - K11-A / Dueling DQN：尚未C1选择（等待全部11 Dev-300候选）
@@ -39,12 +39,12 @@
 - 固定策略 / Min-Latency：历史复用完整2498（两实验组共享同一环境/任务）；avg_reward=0.745031, SR=48.24%, L_succ=91.03ms, SWSE=0.383583
 - 固定策略 / Max-Quality-SR：历史复用完整2498（两实验组共享同一环境/任务）；avg_reward=0.567215, SR=58.33%, L_succ=171.99ms, SWSE=0.357556
 - 固定策略 / RAGA-SR：历史复用完整2498（两实验组共享同一环境/任务）；avg_reward=0.744879, SR=49.04%, L_succ=91.07ms, SWSE=0.389910
-- 固定策略 / RAGA-F1：1195/2498，状态=running 【临时值，未完成】 SR=54.73%, avg_reward=0.752709, L_succ=91.02ms, SWSE=0.435202, pid=1444381
+- 固定策略 / RAGA-F1：1301/2498，状态=running 【临时值，未完成】 SR=54.19%, avg_reward=0.752596, L_succ=90.77ms, SWSE=0.431214, pid=1444381
 
 ## 三、GPU 状态与进程
-- GPU0 NVIDIA GeForce RTX 5090：利用率 37%，显存 已用 16806 / 总 32607 / 剩余 15306 MiB；本实验进程：PID 1496112 DEV300_K10-A_ddqn_ep5500 8392MiB; PID 1496113 DEV300_K10-A_ddqn_ep6000 8392MiB；其他用户进程：无
+- GPU0 NVIDIA GeForce RTX 5090：利用率 64%，显存 已用 16806 / 总 32607 / 剩余 15306 MiB；本实验进程：PID 1496112 DEV300_K10-A_ddqn_ep5500 8392MiB; PID 1496113 DEV300_K10-A_ddqn_ep6000 8392MiB；其他用户进程：无
 - GPU1 NVIDIA GeForce RTX 5090：利用率 73%，显存 已用 16805 / 总 32607 / 剩余 15307 MiB；本实验进程：PID 1496115 DEV300_K10-A_dqn_ep2000 8392MiB; PID 1496114 DEV300_K10-A_dqn_ep1500 8392MiB；其他用户进程：无
-- GPU2 NVIDIA GeForce RTX 5090：利用率 38%，显存 已用 22767 / 总 32607 / 剩余 9345 MiB；本实验进程：PID 1444381 VAL_SEEN_SHARED_raga_f1 13720MiB; PID 1486224 VAL_SEEN_K10-A_ddpg 8394MiB；其他用户进程：PID 859489 /usr/libexec/gnome-remote-desktop-daemon 506MiB
+- GPU2 NVIDIA GeForce RTX 5090：利用率 68%，显存 已用 22767 / 总 32607 / 剩余 9345 MiB；本实验进程：PID 1444381 VAL_SEEN_SHARED_raga_f1 13720MiB; PID 1486224 VAL_SEEN_K10-A_ddpg 8394MiB；其他用户进程：PID 859489 /usr/libexec/gnome-remote-desktop-daemon 506MiB
 
 ## 四、异常与自动修复记录
 - [2026-12-22 19:14:02] raga_f1_restart_exact_qf1: Restarted RAGA-F1 Val-Seen from task 0 with exact raw JSON double Q_F1 values instead of float32-truncated table; previous partial output preserved in diagnostics/raga_f1_float32_aborted_20261222_191235 (no completed result overwritten).（原因: Strict provenance requirement: Q_F1 must be exact dev_macro_f1 values read from original expert_pool_stage14r.json (float32 difference <=1.8e-8)；修复: Evaluator now reads exact JSON doubles for RAGA-F1 prior; complete previous partial dir moved to diagnostics; full job restarted (not resumed with changed prior).；恢复: True）
@@ -53,15 +53,15 @@
 - 最新监控摘要：{"time": "2026-12-22 19:41:47", "anomalies": []}
 
 ## 五、动态 ETA（基于实测吞吐量）
-- 实测单槽中位吞吐量：27.68 tasks/min；观测 Dev-300 速率=['26.93', '24.04', '27.68', '22.13'] tasks/min；Val-Seen 速率=['39.96', '39.74'] tasks/min
-- 已知剩余任务动态 ETA：约 131.2 min（约 2.19 h）；若尚未C1选择的 13 个DRL策略全部需新跑Val-Seen，上限约 326.7 min（约 5.45 h）；未选Val-Seen任务上限=32474。
+- 实测单槽中位吞吐量：30.42 tasks/min；观测 Dev-300 速率=['30.42', '27.82', '29.50', '28.46'] tasks/min；Val-Seen 速率=['40.54', '38.48'] tasks/min
+- 已知剩余任务动态 ETA：约 117.9 min（约 1.97 h）；若尚未C1选择的 13 个DRL策略全部需新跑Val-Seen，上限约 295.8 min（约 4.93 h）；未选Val-Seen任务上限=32474。
 - 当前活动任务 ETA：
-  - Val-Seen:K10-A:DDPG:ep6000: 307/2498，rate=39.96/min，剩余 2191 tasks，ETA≈54.8 min
-  - Val-Seen-Fixed:SHARED:RAGA-F1:epNone: 1195/2498，rate=39.74/min，剩余 1303 tasks，ETA≈32.8 min
-  - Dev-300:K10-A:DQN:ep1500: 58/300，rate=26.93/min，剩余 242 tasks，ETA≈9.0 min
-  - Dev-300:K10-A:DQN:ep2000: 51/300，rate=24.04/min，剩余 249 tasks，ETA≈10.4 min
-  - Dev-300:K10-A:DDQN:ep5500: 56/300，rate=27.68/min，剩余 244 tasks，ETA≈8.8 min
-  - Dev-300:K10-A:DDQN:ep6000: 46/300，rate=22.13/min，剩余 254 tasks，ETA≈11.5 min
+  - Val-Seen:K10-A:DDPG:ep6000: 464/2498，rate=40.54/min，剩余 2034 tasks，ETA≈50.2 min
+  - Val-Seen-Fixed:SHARED:RAGA-F1:epNone: 1301/2498，rate=38.48/min，剩余 1197 tasks，ETA≈31.1 min
+  - Dev-300:K10-A:DQN:ep1500: 179/300，rate=30.42/min，剩余 121 tasks，ETA≈4.0 min
+  - Dev-300:K10-A:DQN:ep2000: 164/300，rate=27.82/min，剩余 136 tasks，ETA≈4.9 min
+  - Dev-300:K10-A:DDQN:ep5500: 170/300，rate=29.50/min，剩余 130 tasks，ETA≈4.4 min
+  - Dev-300:K10-A:DDQN:ep6000: 165/300，rate=28.46/min，剩余 135 tasks，ETA≈4.7 min
 
 ## 六、GitHub 同步状态
 - 最近成功时间：2026-12-22 19:13:08；commit：3a3024257ab7d271e825aaa643eab17e18ee7f12；已同步阶段：[1]；最近错误：None
