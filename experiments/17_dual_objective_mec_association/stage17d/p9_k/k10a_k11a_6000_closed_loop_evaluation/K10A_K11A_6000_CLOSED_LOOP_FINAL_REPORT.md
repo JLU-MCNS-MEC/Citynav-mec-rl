@@ -558,10 +558,19 @@
 8. **最优 DRL 及与固定策略差距**：K10-A 最优 DRL=Dueling DQN（SWSE=0.387315），最佳固定=RAGA-SR（SWSE=0.389910），gap=-0.002595；K11-A 最优 DRL=PPO（SWSE=0.399928），最佳固定=RAGA-SR（SWSE=0.389910），gap=+0.010018。
 9. **下一轮推荐状态空间+DRL**：**K11-A + PPO**（依据见第17节Q12）。
 10. **实际总耗时**：从本实验任务开始（首次配置创建 2026-12-22 18:57:30）至报告生成约 5.92 小时；正式评估任务首次启动（2026-12-22 19:03:49）起约 5.82 小时（以最终完成时间在完成清单更新）。
-11. **最终 GitHub commit hash 与链接**：将在 stage6 推送及远端核验后写入 `K10A_K11A_6000_COMPLETION_MANIFEST.json` / `final_status/FINAL_VERIFICATION.json`（stage6 结果提交 + metadata 核验提交；不使用 force push）。固定链接结构：
+11. **最终 GitHub commit hash 与链接**：已推送并远端核验 stage6 结果提交 `17dc431a161c9c840f19c275fe1aba404275b7f0`；metadata 核验提交随后；详见 `K10A_K11A_6000_COMPLETION_MANIFEST.json` / `final_status/FINAL_VERIFICATION.json`（stage6 结果提交 + metadata 核验提交；不使用 force push）。固定链接结构：
     - 报告：`https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/<commit>/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/K10A_K11A_6000_CLOSED_LOOP_FINAL_REPORT.md`
     - 数据目录：`https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/<commit>/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/data`
     - 图表目录：`https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/<commit>/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/plots`
 12. **验收清单**：`final_status/ACCEPTANCE_CHECKLIST.md/json` 逐项核验：7 DRL 命名/实现审计；K10-A/K11-A 各7 C1；全部候选≤6000；14 DRL 全量2498；3历史固定+新RAGA-F1各2498；无分片；每策略2498行对齐；奖励一致；基础指标/SWSE/LCSR/分解/Pareto/混合边界/Bootstrap；7图 PNG≥300dpi+PDF+源CSV+脚本；中文报告≥18节；GitHub全部推送并核验；无残留异常自有进程。
+
+
+### GitHub 结果提交（stage6，已远端核验）
+
+- 结果提交 commit：`17dc431a161c9c840f19c275fe1aba404275b7f0`（远端核验通过）
+- 最终报告：`https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/17dc431a161c9c840f19c275fe1aba404275b7f0/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/K10A_K11A_6000_CLOSED_LOOP_FINAL_REPORT.md`
+- 数据目录：`https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/17dc431a161c9c840f19c275fe1aba404275b7f0/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/data`
+- 图表目录：`https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/17dc431a161c9c840f19c275fe1aba404275b7f0/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/plots`
+- metadata 核验提交（含最终链接与远端核验记录）见 `final_status/FINAL_VERIFICATION.json` / 最终汇报。
 
 _本报告由自动流水线生成；最终远端提交与验收结果以完成清单及 GitHub 远端核验为准。_

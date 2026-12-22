@@ -1,6 +1,6 @@
 # ACCEPTANCE_CHECKLIST — 最终验收清单
 
-生成时间：2026-12-23 00:52:59
+生成时间：2026-12-23 00:53:22
 
 - 总检查项：15；通过：15；全部通过：YES
 
@@ -16,7 +16,7 @@
 | all_metrics_analysis_csv_present | PASS |  |
 | bootstrap_10000_fixed_seed_map_cluster | PASS | reps=10000, seed=20261222, maps=24 |
 | 7_figures_png300dpi_pdf_sources_scripts | PASS | n_figs=7, dpi=320, source_csv=9 |
-| chinese_report_ge_18_sections_and_12_answers | PASS | chars=52750, sections=19 |
+| chinese_report_ge_18_sections_and_12_answers | PASS | chars=53642, sections=19 |
 | per_strategy_raw_journal_jsonl_and_csv | PASS | missing=[] |
 | no_multi_region_sharding | PASS | all 18 datasets exact manifest order 0..2497, unique tasks, no shard merge |
 | no_active_own_eval_workers_at_finalize | PASS | active=[] |
