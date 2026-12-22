@@ -1,0 +1,673 @@
+{
+  "schema": "k10a_k11a_6000_closed_loop_evaluation_config_v1",
+  "repo_root": "/home/zhangty/workspaces/Citynav-mec-rl",
+  "experiment_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation",
+  "p9k_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k",
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k10a_k11a_6000_closed_loop_evaluation",
+  "server_log_dir": "/data/citynav_mec/logs/k10a_k11a_6000_closed_loop_evaluation",
+  "reports_dir": "/data/citynav_mec/logs/k10a_k11a_6000_closed_loop_evaluation/reports",
+  "candidate_episodes": [
+    1000,
+    1500,
+    2000,
+    2500,
+    3000,
+    3500,
+    4000,
+    4500,
+    5000,
+    5500,
+    6000
+  ],
+  "experiments": [
+    "K10-A",
+    "K11-A"
+  ],
+  "algorithms": [
+    "dqn",
+    "ddqn",
+    "dueling_dqn",
+    "ppo",
+    "sac",
+    "td3",
+    "ddpg"
+  ],
+  "algorithm_display": {
+    "dqn": "DQN",
+    "ddqn": "DDQN",
+    "dueling_dqn": "Dueling DQN",
+    "ppo": "PPO",
+    "sac": "SAC",
+    "td3": "TD3",
+    "ddpg": "DDPG"
+  },
+  "fixed_policies": [
+    "min_latency",
+    "max_quality_sr",
+    "raga_sr",
+    "raga_f1"
+  ],
+  "fixed_display": {
+    "min_latency": "Min-Latency",
+    "max_quality_sr": "Max-Quality-SR",
+    "raga_sr": "RAGA-SR",
+    "raga_f1": "RAGA-F1"
+  },
+  "seeds": {
+    "closed_loop": 42,
+    "bootstrap": 20261222,
+    "max_quality_tie": 42
+  },
+  "dev300": {
+    "manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k6_reward_weight_ablation/diagnostics/configs/dev300_manifest.json",
+    "manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+    "task_ids_sha256": "177618dc50923d2fce93b6e693d8fdc6eb2addff706d22c040194d6f82b9983a",
+    "n_tasks": 300
+  },
+  "val_seen": {
+    "manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/06_closed_loop_success_rate/results/seed42/manifest.json",
+    "manifest_sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+    "task_ids_sha256": "6dad0740bad5f6b796d91d894bd6e7cc70e468b5f7d389df323389410967acfa",
+    "n_tasks": 2498
+  },
+  "env": {
+    "config_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+    "pool_version": "stage14r",
+    "pool_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/configs/expert_pool_stage14r.json",
+    "deployment_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json"
+  },
+  "reward": {
+    "name": "K10-A",
+    "formula": "0.1*S_i + 0.9*(1-L_i/400)",
+    "alpha": 0.1,
+    "beta": 0.9,
+    "d_ref_ms": 400.0,
+    "gamma": 1.0,
+    "lambda_hist": 0.0,
+    "zero_service_reward": 0.0,
+    "source": "k10_common.K10Reward / ref_k10a",
+    "unchanged_from_training": true
+  },
+  "checkpoint_sources": {
+    "K10-A": {
+      "dqn": {
+        "kind": "dqn_comparison_standard",
+        "base": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/standard",
+        "episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000
+        ]
+      },
+      "ddqn": {
+        "kind": "historical_ddqn_ext",
+        "base": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_dqn",
+        "base_episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "ext_base": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K10-A-7000/dqn",
+        "ext_episodes": [
+          5500,
+          6000
+        ]
+      },
+      "dueling_dqn": {
+        "kind": "dqn_comparison_dueling",
+        "base": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling",
+        "episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000
+        ]
+      },
+      "ppo": {
+        "kind": "historical_ext",
+        "base": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_ppo",
+        "base_episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "ext_base": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K10-A-7000/ppo",
+        "ext_episodes": [
+          5500,
+          6000
+        ]
+      },
+      "sac": {
+        "kind": "historical_ext",
+        "base": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_sac",
+        "base_episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "ext_base": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K10-A-7000/sac",
+        "ext_episodes": [
+          5500,
+          6000
+        ]
+      },
+      "td3": {
+        "kind": "historical_ext",
+        "base": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_td3",
+        "base_episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "ext_base": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K10-A-7000/td3",
+        "ext_episodes": [
+          5500,
+          6000
+        ]
+      },
+      "ddpg": {
+        "kind": "historical_ext",
+        "base": "/data/citynav_mec/runs/p9_k/k10/K10-A/D_ddpg",
+        "base_episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "ext_base": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K10-A-7000/ddpg",
+        "ext_episodes": [
+          5500,
+          6000
+        ]
+      }
+    },
+    "K11-A": {
+      "dqn": {
+        "kind": "dqn_comparison_standard",
+        "base": "/data/citynav_mec/runs/p9_k/dqn_comparison/K11-A-DQN/standard",
+        "episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000
+        ]
+      },
+      "ddqn": {
+        "kind": "historical_ext",
+        "base": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_dqn",
+        "base_episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "ext_base": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/dqn",
+        "ext_episodes": [
+          5500,
+          6000
+        ]
+      },
+      "dueling_dqn": {
+        "kind": "dqn_comparison_dueling",
+        "base": "/data/citynav_mec/runs/p9_k/dqn_comparison/K11-A-DQN/dueling",
+        "episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000
+        ]
+      },
+      "ppo": {
+        "kind": "historical_ext",
+        "base": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo",
+        "base_episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "ext_base": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo",
+        "ext_episodes": [
+          5500,
+          6000
+        ]
+      },
+      "sac": {
+        "kind": "historical_ext",
+        "base": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_sac",
+        "base_episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "ext_base": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/sac",
+        "ext_episodes": [
+          5500,
+          6000
+        ]
+      },
+      "td3": {
+        "kind": "historical_ext",
+        "base": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_td3",
+        "base_episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "ext_base": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/td3",
+        "ext_episodes": [
+          5500,
+          6000
+        ]
+      },
+      "ddpg": {
+        "kind": "historical_ext",
+        "base": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ddpg",
+        "base_episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "ext_base": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ddpg",
+        "ext_episodes": [
+          5500,
+          6000
+        ]
+      }
+    }
+  },
+  "historical_dev300": {
+    "K10-A": {
+      "dqn": {
+        "base": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/dev300/dqn",
+        "episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "strategy": "dqn",
+        "name": "DQN(historical,now DDQN)"
+      },
+      "ddqn": {
+        "base": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/dev300/dqn",
+        "episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "strategy": "dqn",
+        "name": "DQN(historical,now DDQN)"
+      },
+      "ppo": {
+        "base": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/dev300/ppo",
+        "episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "strategy": "ppo"
+      },
+      "sac": {
+        "base": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/dev300/sac",
+        "episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "strategy": "sac"
+      },
+      "td3": {
+        "base": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/dev300/td3",
+        "episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "strategy": "td3"
+      },
+      "ddpg": {
+        "base": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/dev300/ddpg",
+        "episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "strategy": "ddpg"
+      }
+    },
+    "K11-A": {
+      "dqn": {
+        "base": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_sr_replace/dev300/dqn",
+        "episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "strategy": "dqn"
+      },
+      "ddqn": {
+        "base": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_sr_replace/dev300/dqn",
+        "episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "strategy": "dqn"
+      },
+      "ppo": {
+        "base": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_sr_replace/dev300/ppo",
+        "episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "strategy": "ppo"
+      },
+      "ddpg": {
+        "base": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_sr_replace/dev300/ddpg",
+        "episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "strategy": "ddpg"
+      },
+      "td3": {
+        "base": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_extension/dev300/td3",
+        "episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "strategy": "td3"
+      },
+      "sac": {
+        "base": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_extension/dev300/sac",
+        "episodes": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000
+        ],
+        "strategy": "sac"
+      }
+    }
+  },
+  "historical_val_seen": {
+    "K10-A": {
+      "ddqn": {
+        "dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/val_seen/dqn",
+        "episode": 4000
+      },
+      "ddpg": {
+        "dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/val_seen/ddpg",
+        "episode": 1500
+      },
+      "ppo": {
+        "dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/val_seen/ppo",
+        "episode": 5000
+      },
+      "sac": {
+        "dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/val_seen/sac",
+        "episode": 5000
+      },
+      "td3": {
+        "dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/val_seen/td3",
+        "episode": 3000
+      }
+    },
+    "K11-A": {
+      "ddqn": {
+        "dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_sr_replace/val_seen/dqn",
+        "episode": 5000
+      },
+      "ddpg": {
+        "dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_sr_replace/val_seen/ddpg",
+        "episode": 5000
+      },
+      "ppo": {
+        "dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_sr_replace/val_seen/ppo",
+        "episode": 5000
+      },
+      "td3": {
+        "dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_extension/val_seen/td3",
+        "episode": 4000
+      },
+      "sac": {
+        "dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_extension/val_seen/sac",
+        "episode": 5000
+      }
+    }
+  },
+  "fixed_sources": {
+    "min_latency": {
+      "dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/val_seen/min_latency",
+      "status": "historical_reuse_verify",
+      "display": "Min-Latency",
+      "rule": "argmin feasible d_coll_ms; first index tie"
+    },
+    "max_quality_sr": {
+      "dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/val_seen/max_quality_sr",
+      "status": "historical_reuse_verify",
+      "display": "Max-Quality-SR",
+      "rule": "argmax Q_SR with pure sha256(seed|task_id|step) uniform random tie, no latency tie-break"
+    },
+    "raga_sr": {
+      "dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_extension/raga/val_seen",
+      "status": "historical_reuse_verify",
+      "display": "RAGA-SR",
+      "rule": "argmax 0.1*Q_SR+0.9*(1-d_coll_ms/400), raw values, deterministic first feasible tie"
+    },
+    "raga_f1": {
+      "dir": "/data/citynav_mec/runs/p9_k/k10a_k11a_6000_closed_loop_evaluation/val_seen/fixed/raga_f1",
+      "status": "new_required",
+      "display": "RAGA-F1",
+      "rule": "argmax 0.1*Q_F1+0.9*(1-d_coll_ms/400), raw values, deterministic first feasible tie"
+    }
+  },
+  "quality": {
+    "sr_prior": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+    "pool_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/configs/expert_pool_stage14r.json",
+    "expert_order": [
+      "small",
+      "medium",
+      "ts",
+      "tm",
+      "large"
+    ]
+  },
+  "historical_paths": {
+    "k10a_dev300_val_seen": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen",
+    "k11_expert_quality_prior": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior",
+    "k10_selected": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/k10a_dev300_val_seen/manifests/K10A_SELECTED_CHECKPOINTS.json",
+    "k11_c1_summary": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_extension/data/k11a_c1_selection_summary.json",
+    "ext7000_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_extended_training_7000",
+    "dqn_comparison_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/dqn_comparison"
+  },
+  "unified_c1_tie_rule": {
+    "primary": "maximize full-precision Dev-300 mean original K10-A reward J_C1 over all 300 tasks",
+    "tie_break_order": [
+      "higher SR",
+      "lower successful mean single-step latency ms",
+      "lower candidate episode",
+      "fixed algorithm display order"
+    ],
+    "fixed_algorithm_order": [
+      "DQN",
+      "DDQN",
+      "Dueling DQN",
+      "PPO",
+      "SAC",
+      "TD3",
+      "DDPG"
+    ],
+    "historical_conflict_note": "K10-A original code used lower episode on exact avg-reward tie; K11-A documented higher SR -> lower latency -> lower episode. Pre-registered unified rule combines these; exact avg-reward tie is checked and documented before evaluation; no post-hoc choice."
+  },
+  "device_policy": {
+    "preferred_gpus": [
+      2
+    ],
+    "dynamic_expand_if_idle": true,
+    "max_workers_per_gpu": 2,
+    "respect_other_users": true,
+    "min_free_mem_mib_for_new_gpu": 12000
+  }
+}
