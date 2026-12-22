@@ -1,0 +1,295 @@
+{
+  "generated_at": "2026-12-23 00:52:31",
+  "n_tasks": 2498,
+  "n_datasets": 18,
+  "alignment_all_pass": true,
+  "bootstrap": {
+    "seed": 20261222,
+    "reps": 10000,
+    "n_maps": 24,
+    "best_drl": {
+      "K10-A": "dueling_dqn",
+      "K11-A": "ppo"
+    },
+    "top3": {
+      "K10-A": [
+        "dueling_dqn",
+        "ddpg",
+        "dqn"
+      ],
+      "K11-A": [
+        "ppo",
+        "dqn",
+        "dueling_dqn"
+      ]
+    }
+  },
+  "fig7_bounds": {
+    "reward_m100_min": 0.4752582067161407,
+    "reward_m100_max": 0.7214897297495724,
+    "latency_m100_ms_min": 94.98421070398157,
+    "latency_m100_ms_max": 190.97874412047375,
+    "sr_m100_pct_min": 0.0,
+    "sr_m100_pct_max": 73.0
+  },
+  "K10-A_swse_ranking_all": [
+    {
+      "rank": 1,
+      "strategy_key": "raga_sr",
+      "algorithm": "RAGA-SR",
+      "swse": 0.3899098122960442,
+      "swse_x100": 38.99098122960442,
+      "sr": 0.49039231385108084,
+      "l_succ_ms": 91.06767850684157
+    },
+    {
+      "rank": 2,
+      "strategy_key": "dueling_dqn",
+      "algorithm": "Dueling DQN",
+      "swse": 0.3873150495203258,
+      "swse_x100": 38.73150495203258,
+      "sr": 0.5244195356285029,
+      "l_succ_ms": 116.19576125469955
+    },
+    {
+      "rank": 3,
+      "strategy_key": "ddpg",
+      "algorithm": "DDPG",
+      "swse": 0.38617420266078945,
+      "swse_x100": 38.617420266078945,
+      "sr": 0.5068054443554844,
+      "l_succ_ms": 105.78790302030781
+    },
+    {
+      "rank": 4,
+      "strategy_key": "raga_f1",
+      "algorithm": "RAGA-F1",
+      "swse": 0.3852181743176085,
+      "swse_x100": 38.52181743176085,
+      "sr": 0.4843875100080064,
+      "l_succ_ms": 90.9917357409053
+    },
+    {
+      "rank": 5,
+      "strategy_key": "min_latency",
+      "algorithm": "Min-Latency",
+      "swse": 0.38358326543336374,
+      "swse_x100": 38.358326543336375,
+      "sr": 0.48238590872698156,
+      "l_succ_ms": 91.03144414844016
+    },
+    {
+      "rank": 6,
+      "strategy_key": "dqn",
+      "algorithm": "DQN",
+      "swse": 0.38305264093179214,
+      "swse_x100": 38.30526409317921,
+      "sr": 0.5172137710168134,
+      "l_succ_ms": 115.28534673284624
+    },
+    {
+      "rank": 7,
+      "strategy_key": "ddqn",
+      "algorithm": "DDQN",
+      "swse": 0.3740379334171552,
+      "swse_x100": 37.40379334171552,
+      "sr": 0.5096076861489192,
+      "l_succ_ms": 118.2345264288895
+    },
+    {
+      "rank": 8,
+      "strategy_key": "ppo",
+      "algorithm": "PPO",
+      "swse": 0.3581260689293964,
+      "swse_x100": 35.81260689293964,
+      "sr": 0.5012009607686149,
+      "l_succ_ms": 126.87294278110343
+    },
+    {
+      "rank": 9,
+      "strategy_key": "max_quality_sr",
+      "algorithm": "Max-Quality-SR",
+      "swse": 0.35755577134030786,
+      "swse_x100": 35.75557713403079,
+      "sr": 0.5832666132906325,
+      "l_succ_ms": 171.98983701423293
+    },
+    {
+      "rank": 10,
+      "strategy_key": "sac",
+      "algorithm": "SAC",
+      "swse": 0.3240887326213369,
+      "swse_x100": 32.40887326213369,
+      "sr": 0.4211369095276221,
+      "l_succ_ms": 102.41924204136072
+    },
+    {
+      "rank": 11,
+      "strategy_key": "td3",
+      "algorithm": "TD3",
+      "swse": 0.28770494094561977,
+      "swse_x100": 28.770494094561975,
+      "sr": 0.3875100080064051,
+      "l_succ_ms": 114.46880510461057
+    }
+  ],
+  "K10-A_best_swse_drl": "dueling_dqn",
+  "K10-A_best_swse_fixed": "raga_sr",
+  "K10-A_swse_ranking_drl": [
+    "dueling_dqn",
+    "ddpg",
+    "dqn",
+    "ddqn",
+    "ppo",
+    "sac",
+    "td3"
+  ],
+  "K10-A_sr_ranking_drl": [
+    "dueling_dqn",
+    "dqn",
+    "ddqn",
+    "ddpg",
+    "ppo",
+    "sac",
+    "td3"
+  ],
+  "K10-A_latency_ranking_drl": [
+    "sac",
+    "ddpg",
+    "td3",
+    "dqn",
+    "dueling_dqn",
+    "ddqn",
+    "ppo"
+  ],
+  "K11-A_swse_ranking_all": [
+    {
+      "rank": 1,
+      "strategy_key": "ppo",
+      "algorithm": "PPO",
+      "swse": 0.39992810348631525,
+      "swse_x100": 39.99281034863152,
+      "sr": 0.5424339471577262,
+      "l_succ_ms": 116.76247560186458
+    },
+    {
+      "rank": 2,
+      "strategy_key": "dqn",
+      "algorithm": "DQN",
+      "swse": 0.3978355045855012,
+      "swse_x100": 39.783550458550124,
+      "sr": 0.5372297838270617,
+      "l_succ_ms": 115.3193937888454
+    },
+    {
+      "rank": 3,
+      "strategy_key": "dueling_dqn",
+      "algorithm": "Dueling DQN",
+      "swse": 0.39716073660253126,
+      "swse_x100": 39.71607366025312,
+      "sr": 0.5352281825460369,
+      "l_succ_ms": 114.64887558111103
+    },
+    {
+      "rank": 4,
+      "strategy_key": "raga_sr",
+      "algorithm": "RAGA-SR",
+      "swse": 0.3899098122960442,
+      "swse_x100": 38.99098122960442,
+      "sr": 0.49039231385108084,
+      "l_succ_ms": 91.06767850684157
+    },
+    {
+      "rank": 5,
+      "strategy_key": "ddpg",
+      "algorithm": "DDPG",
+      "swse": 0.38541207053698684,
+      "swse_x100": 38.541207053698685,
+      "sr": 0.5140112089671738,
+      "l_succ_ms": 111.1944090683998
+    },
+    {
+      "rank": 6,
+      "strategy_key": "raga_f1",
+      "algorithm": "RAGA-F1",
+      "swse": 0.3852181743176085,
+      "swse_x100": 38.52181743176085,
+      "sr": 0.4843875100080064,
+      "l_succ_ms": 90.9917357409053
+    },
+    {
+      "rank": 7,
+      "strategy_key": "ddqn",
+      "algorithm": "DDQN",
+      "swse": 0.38404447839967903,
+      "swse_x100": 38.4044478399679,
+      "sr": 0.5164131305044035,
+      "l_succ_ms": 113.92141014904438
+    },
+    {
+      "rank": 8,
+      "strategy_key": "min_latency",
+      "algorithm": "Min-Latency",
+      "swse": 0.38358326543336374,
+      "swse_x100": 38.358326543336375,
+      "sr": 0.48238590872698156,
+      "l_succ_ms": 91.03144414844016
+    },
+    {
+      "rank": 9,
+      "strategy_key": "max_quality_sr",
+      "algorithm": "Max-Quality-SR",
+      "swse": 0.35755577134030786,
+      "swse_x100": 35.75557713403079,
+      "sr": 0.5832666132906325,
+      "l_succ_ms": 171.98983701423293
+    },
+    {
+      "rank": 10,
+      "strategy_key": "sac",
+      "algorithm": "SAC",
+      "swse": 0.3299386562904156,
+      "swse_x100": 32.99386562904156,
+      "sr": 0.42834267413931143,
+      "l_succ_ms": 102.10310969326774
+    },
+    {
+      "rank": 11,
+      "strategy_key": "td3",
+      "algorithm": "TD3",
+      "swse": 0.2931203039733458,
+      "swse_x100": 29.31203039733458,
+      "sr": 0.39751801441152923,
+      "l_succ_ms": 116.72171004792803
+    }
+  ],
+  "K11-A_best_swse_drl": "ppo",
+  "K11-A_best_swse_fixed": "raga_sr",
+  "K11-A_swse_ranking_drl": [
+    "ppo",
+    "dqn",
+    "dueling_dqn",
+    "ddpg",
+    "ddqn",
+    "sac",
+    "td3"
+  ],
+  "K11-A_sr_ranking_drl": [
+    "ppo",
+    "dqn",
+    "dueling_dqn",
+    "ddqn",
+    "ddpg",
+    "sac",
+    "td3"
+  ],
+  "K11-A_latency_ranking_drl": [
+    "sac",
+    "ddpg",
+    "ddqn",
+    "dueling_dqn",
+    "dqn",
+    "td3",
+    "ppo"
+  ]
+}

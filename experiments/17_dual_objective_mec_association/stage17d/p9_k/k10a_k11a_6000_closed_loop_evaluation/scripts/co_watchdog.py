@@ -134,6 +134,27 @@ def kill_own_worker(pid, reason):
         return False
 
 
+def ensure_final_pipeline():
+    if (ROOT / "final_status/FINAL_ALL_DONE").exists():
+        return {"ok": True, "skipped": "final_done"}
+    pid_file = st.SERVER_LOG_ROOT / "final_pipeline.pid"
+    pid = read_pid(pid_file)
+    if pid_alive(pid, "co_finalize.py"):
+        return {"ok": True, "pid": pid, "restarted": False}
+    logp = st.SERVER_LOG_ROOT / "final_pipeline_restart.log"
+    env = os.environ.copy(); env["PYTHONUNBUFFERED"] = "1"
+    with open(logp, "ab") as lf:
+        p = subprocess.Popen([PY_BIN, "-I", str(HERE / "co_finalize.py"), "--wait-run"],
+                             cwd=str(ROOT), env=env, stdin=subprocess.DEVNULL,
+                             stdout=lf, stderr=subprocess.STDOUT, start_new_session=True, close_fds=True)
+    pid_file.write_text(str(p.pid) + "\n")
+    st.log_recovery("watchdog_restart_final_pipeline", f"pid={p.pid} log={logp}",
+                    cause="final pipeline waiter not alive", fix="relaunch co_finalize.py --wait-run",
+                    recovered=True)
+    log_event("restart_final_pipeline", f"pid={p.pid}")
+    return {"ok": True, "pid": p.pid, "restarted": True}
+
+
 def check_report():
     last = None
     if LAST_REPORT.exists():
@@ -256,13 +277,14 @@ def main():
             sched = ensure_daemon("scheduler", "co_scheduler.py", SCHED_PID, SCHED_HB, "scheduler_restart.log",
                                   max_hb_age=180)
             push = ensure_daemon("push_daemon", "co_push_daemon.py", PUSH_PID, PUSH_HB, "push_restart.log",
-                                 max_hb_age=180)
+                                 max_hb_age=900)
+            final_pipe = ensure_final_pipeline()
             prog = check_progress(prev)
             rep = check_report()
             logs = check_logs_and_disk()
             # optional stop scheduler/push when final STOP_ALL exists
-            result.update({"scheduler": sched, "push_daemon": push, "progress": prog,
-                           "report": rep, "logs_disk": logs})
+            result.update({"scheduler": sched, "push_daemon": push, "final_pipeline": final_pipe,
+                           "progress": prog, "report": rep, "logs_disk": logs})
             anomalies = logs.get("anomalies", []) + [f"stall worker {s}" for s in prog.get("stalls", [])]
             if anomalies:
                 st.write_json_atomic(OPS / "anomaly_latest.json", {

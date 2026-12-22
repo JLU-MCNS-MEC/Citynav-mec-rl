@@ -249,12 +249,18 @@ def _prepare_fixed():
               "- 质量来源与泄露风险详见 `QUALITY_PROVENANCE.md`；历史固定 journal 缺少 `selected_mec_counts` 的字段在统一 CSV 中显式标记 UNAVAILABLE，不伪造。", ""]
     _atomic_write(ROOT / "reports/FIXED_POLICIES_REPORT.md", "\n".join(lines) + "\n")
     # manifest
+    mf_files = []
+    for bp in [ROOT / "fixed_policies", DATA / "fixed_policy_recomputed_metrics.csv",
+               DATA / "fixed_policy_recomputed_metrics.json", ROOT / "reports/FIXED_POLICIES_REPORT.md"]:
+        if bp.is_dir():
+            for q in sorted(bp.rglob("*")):
+                if q.is_file():
+                    mf_files.append({"path": str(q.relative_to(ROOT)), "bytes": q.stat().st_size, "sha256": sha256_file(q)})
+        elif bp.exists():
+            mf_files.append({"path": str(bp.relative_to(ROOT)), "bytes": bp.stat().st_size, "sha256": sha256_file(bp)})
     manifest = {
         "stage": 3, "generated_at": now_bjt(),
-        "files": [{"path": str(p.relative_to(ROOT)), "bytes": p.stat().st_size, "sha256": sha256_file(p)}
-                  for p in [ROOT / "fixed_policies", DATA / "fixed_policy_recomputed_metrics.csv",
-                            DATA / "fixed_policy_recomputed_metrics.json", ROOT / "reports/FIXED_POLICIES_REPORT.md"]
-                  if p.exists()],
+        "files": mf_files,
         "metrics_file_sha256": sha256_file(DATA / "fixed_policy_recomputed_metrics.csv"),
     }
     _atomic_write(ROOT / "manifests/STAGE3_MANIFEST.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")

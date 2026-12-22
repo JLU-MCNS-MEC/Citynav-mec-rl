@@ -1,0 +1,81 @@
+{
+  "job_id": "smoke_k11_ddqn_ep5000",
+  "split": "val_seen",
+  "kind": "drl",
+  "experiment": "K11-A",
+  "variant": "K11-A",
+  "strategy_key": "ddqn",
+  "strategy": "ddqn",
+  "strategy_name": "DDQN",
+  "algorithm": "ddqn",
+  "checkpoint_episode": 5000,
+  "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_dqn/stage_5000.pt",
+  "checkpoint_sha256": "420a8e5df0360bb2d27660c82e0c3ef455fe6dd576ed4533c34c764600ecc381",
+  "device": "cuda:2",
+  "seed": 42,
+  "manifest_sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+  "task_ids_sha256": "6dad0740bad5f6b796d91d894bd6e7cc70e468b5f7d389df323389410967acfa",
+  "n_tasks_expected": 2,
+  "max_tasks_smoke": 2,
+  "env_config_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+  "env_config_sha256": "251e71b36eb063e5aecfb82addfffd106c81f569afd89f1c214dbef9616c2ac5",
+  "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+  "norm_file_sha256": "e69d30a88319a4b138629e9af945ec21c4fca613161eaa244f4ec3ae4b919932",
+  "pool_config_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/configs/expert_pool_stage14r.json",
+  "pool_config_sha256": "13b7055dd03142ae872f9f2e7eba1d2d2287d652023d7039cdcd1a4faac417f7",
+  "deployment_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json",
+  "deployment_sha256": "19441011d609b4f2f4bca3f245fbc0ed280e36c80a3b3a13fe72c5fb95008ff2",
+  "reward": {
+    "config_name": "K10-A",
+    "alpha": 0.1,
+    "beta": 0.9,
+    "lambda_hist": 0.0,
+    "d_ref_ms": 400.0,
+    "gamma": 1.0,
+    "implementation": "k10_common.K10Reward/ref_k10a (unchanged)"
+  },
+  "started_or_resumed_at": "2026-12-22 19:02:32",
+  "quality": {
+    "state_last5": "Q_SR from frozen prior via k11_common.load_expert_quality_tables",
+    "prior_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+    "prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914",
+    "expert_order": [
+      "small",
+      "medium",
+      "ts",
+      "tm",
+      "large"
+    ],
+    "q_sr": [
+      0.4633333384990692,
+      0.3166666626930237,
+      0.6033333539962769,
+      0.5,
+      0.5533333420753479
+    ],
+    "q_f1_reference": [
+      0.61324542760849,
+      0.5994740128517151,
+      0.6459113955497742,
+      0.6421293020248413,
+      0.6394591927528381
+    ]
+  },
+  "checkpoint_validation": {
+    "episode": 5000,
+    "algorithm": "dqn",
+    "experiment": "K11-A",
+    "network": null,
+    "dqn_variant": null,
+    "target_mode": null,
+    "dueling_double": null,
+    "policy_keys": [
+      "q",
+      "qt"
+    ],
+    "has_predictor_sha": true,
+    "ck10": false,
+    "ck11": true,
+    "ck11_variant": "K11-A"
+  }
+}

@@ -152,6 +152,7 @@ def build_group_metrics(ds, tasks):
         raise RuntimeError(f"prepared vs recomputed metric drift: {prep_checks}")
     write_csv(DATA / "recompute_consistency_check.csv", prep_checks)
     # group-view rows
+    sel_all = (load_json(DATA / "c1_selected_checkpoints.json", {}) or {}).get("selected", {})
     group_rows = []
     for exp in EXPERIMENTS:
         for strat in [a for a in ALGOS] + FIXED:
@@ -160,6 +161,10 @@ def build_group_metrics(ds, tasks):
             obj = ds[did]
             m = dataset_metrics[did]
             meta = obj["meta"]
+            if is_fixed:
+                reused_flag = bool(strat != "raga_f1")
+            else:
+                reused_flag = bool(((sel_all.get(exp) or {}).get(strat) or {}).get("val_seen_mode") == "historical_reuse")
             rec = {
                 "experiment": exp, "strategy_key": strat,
                 "algorithm": FIXED_DISPLAY[strat] if is_fixed else ALGO_DISPLAY[strat],
@@ -171,7 +176,7 @@ def build_group_metrics(ds, tasks):
                 "checkpoint_sha256": obj["rows"][0].get("checkpoint_sha256") if not is_fixed else None,
                 "source_journal_path": meta["source_path"],
                 "source_journal_sha256": sha256_file(meta["source_path"]),
-                "reused_historical": bool("reused_from" in obj["rows"][0] and obj["rows"][0].get("reused_from") is not None) if not is_fixed else None,
+                "reused_historical": reused_flag,
             }
             rec.update(m)
             group_rows.append(rec)

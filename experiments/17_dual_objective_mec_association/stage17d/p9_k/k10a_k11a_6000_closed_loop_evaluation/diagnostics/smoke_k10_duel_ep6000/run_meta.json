@@ -1,0 +1,73 @@
+{
+  "job_id": "smoke_k10_duel_ep6000",
+  "split": "dev300",
+  "kind": "drl",
+  "experiment": "K10-A",
+  "variant": "K10-A",
+  "strategy_key": "dueling_dqn",
+  "strategy": "dueling_dqn",
+  "strategy_name": "Dueling DQN",
+  "algorithm": "dueling_dqn",
+  "checkpoint_episode": 6000,
+  "checkpoint_path": "/data/citynav_mec/runs/p9_k/dqn_comparison/K10-A-DQN/dueling/stage_6000.pt",
+  "checkpoint_sha256": "340e9caf4631efc0ef16dc06554b2881a859d556f4416301ecd278369e4f1f84",
+  "device": "cuda:2",
+  "seed": 42,
+  "manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+  "task_ids_sha256": "177618dc50923d2fce93b6e693d8fdc6eb2addff706d22c040194d6f82b9983a",
+  "n_tasks_expected": 1,
+  "max_tasks_smoke": 1,
+  "env_config_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+  "env_config_sha256": "251e71b36eb063e5aecfb82addfffd106c81f569afd89f1c214dbef9616c2ac5",
+  "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+  "norm_file_sha256": "e69d30a88319a4b138629e9af945ec21c4fca613161eaa244f4ec3ae4b919932",
+  "pool_config_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/configs/expert_pool_stage14r.json",
+  "pool_config_sha256": "13b7055dd03142ae872f9f2e7eba1d2d2287d652023d7039cdcd1a4faac417f7",
+  "deployment_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json",
+  "deployment_sha256": "19441011d609b4f2f4bca3f245fbc0ed280e36c80a3b3a13fe72c5fb95008ff2",
+  "reward": {
+    "config_name": "K10-A",
+    "alpha": 0.1,
+    "beta": 0.9,
+    "lambda_hist": 0.0,
+    "d_ref_ms": 400.0,
+    "gamma": 1.0,
+    "implementation": "k10_common.K10Reward/ref_k10a (unchanged)"
+  },
+  "started_or_resumed_at": "2026-12-22 19:01:42",
+  "quality": {
+    "state_last5": "pool Macro-F1 via k_common build_state (unchanged K10-A)",
+    "pool_config_sha256": "13b7055dd03142ae872f9f2e7eba1d2d2287d652023d7039cdcd1a4faac417f7",
+    "q_f1": [
+      0.61324542760849,
+      0.5994740128517151,
+      0.6459113955497742,
+      0.6421293020248413,
+      0.6394591927528381
+    ],
+    "q_sr_reference": [
+      0.4633333384990692,
+      0.3166666626930237,
+      0.6033333539962769,
+      0.5,
+      0.5533333420753479
+    ]
+  },
+  "checkpoint_validation": {
+    "episode": 6000,
+    "algorithm": "dqn",
+    "experiment": "K10-A-DQN",
+    "network": "DuelingQNet17",
+    "dqn_variant": "dueling",
+    "target_mode": "standard",
+    "dueling_double": false,
+    "policy_keys": [
+      "q",
+      "qt"
+    ],
+    "has_predictor_sha": true,
+    "ck10": null,
+    "ck11": null,
+    "ck11_variant": null
+  }
+}

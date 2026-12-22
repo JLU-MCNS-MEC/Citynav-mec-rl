@@ -1,0 +1,75 @@
+{
+  "fixed_points": [
+    {
+      "strategy_key": "min_latency",
+      "algorithm": "Min-Latency",
+      "sr": 0.48238590872698156,
+      "l_succ_ms": 91.03144414844016,
+      "y": 43.912285908274775
+    },
+    {
+      "strategy_key": "max_quality_sr",
+      "algorithm": "Max-Quality-SR",
+      "sr": 0.5832666132906325,
+      "l_succ_ms": 171.98983701423293,
+      "y": 100.3159297556995
+    },
+    {
+      "strategy_key": "raga_sr",
+      "algorithm": "RAGA-SR",
+      "sr": 0.49039231385108084,
+      "l_succ_ms": 91.06767850684157,
+      "y": 44.658889580016385
+    },
+    {
+      "strategy_key": "raga_f1",
+      "algorithm": "RAGA-F1",
+      "sr": 0.4843875100080064,
+      "l_succ_ms": 90.9917357409053,
+      "y": 44.07526030684364
+    }
+  ],
+  "lower_convex_hull": [
+    {
+      "strategy_key": "min_latency",
+      "algorithm": "Min-Latency",
+      "sr": 0.48238590872698156,
+      "l_succ_ms": 91.03144414844016,
+      "y": 43.912285908274775
+    },
+    {
+      "strategy_key": "raga_f1",
+      "algorithm": "RAGA-F1",
+      "sr": 0.4843875100080064,
+      "l_succ_ms": 90.9917357409053,
+      "y": 44.07526030684364
+    },
+    {
+      "strategy_key": "raga_sr",
+      "algorithm": "RAGA-SR",
+      "sr": 0.49039231385108084,
+      "l_succ_ms": 91.06767850684157,
+      "y": 44.658889580016385
+    },
+    {
+      "strategy_key": "max_quality_sr",
+      "algorithm": "Max-Quality-SR",
+      "sr": 0.5832666132906325,
+      "l_succ_ms": 171.98983701423293,
+      "y": 100.3159297556995
+    }
+  ],
+  "formula": "p_mix=sum_j w_j SR_j; L_mix=sum_j(w_j SR_j L_succ,j)/p_mix; sum_j w_j=1,w_j>=0",
+  "method": "Lower convex hull in (SR, SR*L_succ) over all four fixed policies; equal-SR boundary solves min Y at p; equal-latency boundary solves max p with L_boundary(p)<=L_target. No extrapolation outside [min fixed SR, max fixed SR].",
+  "fixed_policy_keys": [
+    "min_latency",
+    "max_quality_sr",
+    "raga_sr",
+    "raga_f1"
+  ],
+  "sr_range_fixed": [
+    0.48238590872698156,
+    0.5832666132906325
+  ],
+  "generated_at": "2026-12-23 00:52:20"
+}

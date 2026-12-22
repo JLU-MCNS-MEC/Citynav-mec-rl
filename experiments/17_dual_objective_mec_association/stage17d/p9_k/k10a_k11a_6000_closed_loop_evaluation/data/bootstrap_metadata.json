@@ -1,0 +1,93 @@
+{
+  "schema": "map_cluster_paired_bootstrap_v1",
+  "generated_at": "2026-12-23 00:52:20",
+  "seed": 20261222,
+  "replicates": 10000,
+  "method": "Nonparametric paired map-cluster bootstrap: sample 24 maps with replacement (equal probability per unique map); all policies share identical resampled maps/tasks; metrics recomputed from raw per-task rows",
+  "cluster_unit": "map_id",
+  "n_unique_maps": 24,
+  "unique_maps": [
+    "birmingham_block_1",
+    "birmingham_block_10",
+    "birmingham_block_11",
+    "birmingham_block_12",
+    "birmingham_block_13",
+    "birmingham_block_3",
+    "birmingham_block_4",
+    "birmingham_block_7",
+    "birmingham_block_9",
+    "cambridge_block_12",
+    "cambridge_block_13",
+    "cambridge_block_17",
+    "cambridge_block_18",
+    "cambridge_block_19",
+    "cambridge_block_20",
+    "cambridge_block_21",
+    "cambridge_block_23",
+    "cambridge_block_25",
+    "cambridge_block_28",
+    "cambridge_block_33",
+    "cambridge_block_4",
+    "cambridge_block_6",
+    "cambridge_block_7",
+    "cambridge_block_9"
+  ],
+  "map_task_counts": {
+    "birmingham_block_1": 326,
+    "birmingham_block_10": 37,
+    "birmingham_block_11": 5,
+    "birmingham_block_12": 88,
+    "birmingham_block_13": 6,
+    "birmingham_block_3": 161,
+    "birmingham_block_4": 101,
+    "birmingham_block_7": 40,
+    "birmingham_block_9": 105,
+    "cambridge_block_12": 157,
+    "cambridge_block_13": 190,
+    "cambridge_block_17": 45,
+    "cambridge_block_18": 60,
+    "cambridge_block_19": 47,
+    "cambridge_block_20": 208,
+    "cambridge_block_21": 190,
+    "cambridge_block_23": 33,
+    "cambridge_block_25": 24,
+    "cambridge_block_28": 170,
+    "cambridge_block_33": 99,
+    "cambridge_block_4": 31,
+    "cambridge_block_6": 33,
+    "cambridge_block_7": 162,
+    "cambridge_block_9": 180
+  },
+  "metrics": [
+    "swse",
+    "sr",
+    "lcsr_120",
+    "l_succ_ms"
+  ],
+  "primary_tau_ms": 120,
+  "confidence_interval": "95% percentile interval",
+  "multiple_comparison": "Holm-Bonferroni and Benjamini-Hochberg within each (comparison scope, metric) family; significance_holm_0.05 requires adjusted p<0.05 and 95% CI excluding 0",
+  "p_value_definition": "two-sided bootstrap tail p=min(1,2*min(P(diff<=0),P(diff>=0))) (coarse Monte Carlo resolution 1e-4)",
+  "limitations": [
+    "Single training seed per algorithm/experiment; bootstrap quantifies task-sampling uncertainty only, not training-seed/random-initialization uncertainty.",
+    "Val-Seen tasks are finite sample (2498) from 24 maps; map-cluster bootstrap preserves within-map task correlation but may still understate between-map generalization uncertainty.",
+    "DRL policies are evaluated deterministically; no action-sampling uncertainty is included.",
+    "Fixed-policy mixture boundary is a supplemental analytic reference, not a checkpoint selection scheme."
+  ],
+  "best_swse_drl": {
+    "K10-A": "dueling_dqn",
+    "K11-A": "ppo"
+  },
+  "top3_swse_drl": {
+    "K10-A": [
+      "dueling_dqn",
+      "ddpg",
+      "dqn"
+    ],
+    "K11-A": [
+      "ppo",
+      "dqn",
+      "dueling_dqn"
+    ]
+  }
+}

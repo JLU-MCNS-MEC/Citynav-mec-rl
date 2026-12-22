@@ -368,8 +368,10 @@ def lcsr_full_curve(rows, tau_max=400, step=1):
     n = len(rows)
     ls = []
     for r in rows:
-        if bool(r["success"]) and int(r["valid_mec_service_count"]) > 0:
-            ls.append(float(r["cumulative_e2e_ms"]) / int(r["valid_mec_service_count"]))
+        T = int(r.get("valid_mec_service_count", r.get("valid_service_steps", 0)))
+        if bool(r["success"]) and T > 0:
+            D = float(r.get("cumulative_e2e_ms", r.get("cumulative_e2e_latency_ms", 0.0)))
+            ls.append(D / T)
     taus = list(range(0, int(tau_max) + 1, int(step)))
     arr = np.asarray(ls, np.float64)
     vals = [float(np.sum(arr <= t) / n) if n else None for t in taus]
