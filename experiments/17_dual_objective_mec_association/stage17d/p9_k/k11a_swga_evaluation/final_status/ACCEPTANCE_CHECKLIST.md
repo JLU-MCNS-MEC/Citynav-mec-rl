@@ -1,6 +1,8 @@
 # ACCEPTANCE_CHECKLIST — K11-A SWGA 最终验收
 
-生成时间：2026-12-23 12:52:33
+生成时间：2026-12-23 12:52:51
+
+- 总检查项：14；通过：14；全部通过：YES
 
 | 检查项 | 结果 | 说明 |
 |---|---|---|
@@ -16,5 +18,5 @@
 | fixed_boundary_updated | PASS | 3-fixed and 4-fixed boundaries, exact/at-least/budget, breakthrough comparison |
 | bootstrap_done | PASS | reps=10000, seed=20261222, focus rows=24 |
 | figures_and_sources_complete | PASS | n_figs=4, dpi=320, source_csv=9 |
-| final_report_complete | PASS | chars=20865, sections=15 |
-| github_push_and_remote_verified | PENDING/FAIL |  |
+| final_report_complete | PASS | chars=22122, sections=16 |
+| github_push_and_remote_verified | PASS | result_commit=9bbca7d14baccd2433ea23c5c4b815334bfaf1ae remote_verified=True |

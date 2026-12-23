@@ -1,6 +1,6 @@
 # K11-A SWGA 固定启发式 Val-Seen 完整闭环测试自动进展报告
 
-- 当前时间（北京时间）：2026-12-23 12:52:33（Asia/Shanghai）；触发：pre_commit
+- 当前时间（北京时间）：2026-12-23 12:52:51（Asia/Shanghai）；触发：final_complete
 - 实验阶段：结果统计/绘图/GitHub推送
 - 整体进度：SWGA 2498/2498（100.00%）；运行状态=completed
 
@@ -16,8 +16,8 @@
 - 当前临时 SLE：0.417603（SLE×100=41.7603）
 
 ## GPU 状态
-- GPU0 NVIDIA GeForce RTX 5090：利用率 99%，显存 已用 28689/32607 MiB（剩余 3423 MiB）；本实验进程：无；其他用户进程：PID 2736598 VLLM::Worker_TP0 28672MiB
-- GPU1 NVIDIA GeForce RTX 5090：利用率 99%，显存 已用 28688/32607 MiB（剩余 3424 MiB）；本实验进程：无；其他用户进程：PID 2736599 VLLM::Worker_TP1 28672MiB
+- GPU0 NVIDIA GeForce RTX 5090：利用率 0%，显存 已用 28689/32607 MiB（剩余 3423 MiB）；本实验进程：无；其他用户进程：PID 2736598 VLLM::Worker_TP0 28672MiB
+- GPU1 NVIDIA GeForce RTX 5090：利用率 0%，显存 已用 28688/32607 MiB（剩余 3424 MiB）；本实验进程：无；其他用户进程：PID 2736599 VLLM::Worker_TP1 28672MiB
 - GPU2 NVIDIA GeForce RTX 5090：利用率 0%，显存 已用 642/32607 MiB（剩余 31470 MiB）；本实验进程：无；其他用户进程：PID 859489 /usr/libexec/gnome-remote-desktop-daemon 506MiB
 
 ## 预计完成时间（动态）

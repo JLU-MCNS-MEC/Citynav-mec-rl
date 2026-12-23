@@ -1,6 +1,6 @@
 # K11-A SWGA（Success-Weighted Greedy Association）固定启发式 Val-Seen 完整闭环测试最终实验报告
 
-- 生成时间（北京时间）：2026-12-23 12:52:33
+- 生成时间（北京时间）：2026-12-23 12:52:51
 - 实验目录：`/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_swga_evaluation`；历史参考提交：`3684842259cc51de4b4c054333909c3f79333f69`
 - 范围：仅新增 SWGA 一个固定启发式策略的完整 Val-Seen 2498 任务连续闭环测试；不新增 DRL 训练、不重新筛选 checkpoint、不修改奖励/状态/动作/评价指标；复用已完成 K11-A 七种 DRL 与三种固定策略（Min-Latency、Max-Quality-SR、RAGA-SR）的逐任务原始结果。
 - 评价展示：SLE 与历史 SWSE 为同一指标；CSV 同时保留 `sle` 字段与兼容 `swse` 字段，报告/图统一称 SLE。RAGA-F1 不纳入本次 K11-A 11 策略主对比。
@@ -230,8 +230,8 @@
 
 ## 13. 复现文件、GitHub 链接与最终 12 项汇报
 
-- 实际实验耗时：从正式测试启动 2026-12-23 10:58:52 到最终生成约 **1.89 h**（正式 SWGA 闭环测试 105.16 min）。
-- 最终 GitHub commit 与链接：见 `final_status/FINAL_GITHUB_STATE.json` 与 `K11A_SWGA_COMPLETION_MANIFEST.json`（result commit=__RESULT_COMMIT_TBD__；metadata 核验提交见最终汇报）。
+- 实际实验耗时：从正式测试启动 2026-12-23 10:58:52 到最终生成约 **1.90 h**（正式 SWGA 闭环测试 105.16 min）。
+- 最终 GitHub commit 与链接：见 `final_status/FINAL_GITHUB_STATE.json` 与 `K11A_SWGA_COMPLETION_MANIFEST.json`（result commit=`9bbca7d14baccd2433ea23c5c4b815334bfaf1ae`（stage/result commit，远端核验通过）；metadata 核验提交见最终汇报）。
 - 12 项数据：
   1. SWGA 平均原始奖励：**0.710155**。
   2. SWGA 成功率：**55.2042%**，成功任务数 **1379**，失败 1119。
@@ -245,7 +245,7 @@
      - Dueling DQN：ΔSLE=-0.020443，ΔSR=-1.681pp，ΔL_succ=+6.414ms，ΔR_avg=-0.024127。
   8. 加入 SWGA 后仍突破固定策略随机混合参考边界的 DRL 数量：exact-SR=0/7；at-least-SR=0/7；latency-budget=0/7；any=0/7；primary(at-least或budget)=0/7；名单：[]。
   9. 是否建议保留 SWGA 作为论文正式基线：建议保留为正式启发式基线之一（配合 RAGA-SR/Min-Latency 等并列）（详见问题8客观依据）。
-  10. 实际实验耗时：约 **1.89 h**（正式 SWGA 闭环 105.16 min）。
+  10. 实际实验耗时：约 **1.90 h**（正式 SWGA 闭环 105.16 min）。
   11. 最终 GitHub commit hash 与 12. 报告/CSV/图片固定链接：见以下远端核验块（metadata 提交链接）。
 
 ## 14. 局限性与诚实性说明
@@ -255,3 +255,14 @@
 - 本次未展示 K10-A、未展示 RAGA-F1；所有结论仅针对 K11-A 11 策略。
 - 参考边界为固定策略按任务独立随机混合的凸包理论参考，不是部署策略；exact equal SR 与 at-least SR 定义已明确区分，超出可行域均如实标注未外推。
 - SWGA 与 DRL 的优劣按实际结果客观报告，未调整 SWGA 公式/Q/环境/奖励/评价方式。
+
+## 15. GitHub 提交与远端核验
+
+- 结果提交（result commit，已推送并远端核验）：`9bbca7d14baccd2433ea23c5c4b815334bfaf1ae`
+- 固定链接（result commit）：
+  - 报告：`https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/9bbca7d14baccd2433ea23c5c4b815334bfaf1ae/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_swga_evaluation/K11A_SWGA_FINAL_REPORT.md`
+  - 数据/CSV 目录：`https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/9bbca7d14baccd2433ea23c5c4b815334bfaf1ae/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_swga_evaluation/data`
+  - SWGA 逐任务 CSV：`https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/9bbca7d14baccd2433ea23c5c4b815334bfaf1ae/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_swga_evaluation/val_seen/swga/tasks.csv`
+  - 指标 CSV：`https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/9bbca7d14baccd2433ea23c5c4b815334bfaf1ae/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_swga_evaluation/data/K11A_11POLICY_METRICS.csv`
+  - 图表目录：`https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/9bbca7d14baccd2433ea23c5c4b815334bfaf1ae/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_swga_evaluation/plots`
+- metadata 核验提交随后包含本链接块及最终远端核验记录，最终汇报使用 metadata 提交固定链接。
