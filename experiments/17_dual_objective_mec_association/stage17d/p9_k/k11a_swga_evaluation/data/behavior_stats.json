@@ -1,0 +1,418 @@
+{
+  "schema": "K11A_SWGA_BEHAVIOR_STATS_v1",
+  "generated_at": "2026-12-23 12:52:24",
+  "swga": {
+    "total_service_steps": 192555,
+    "expert_counts": {
+      "small": 5189,
+      "medium": 0,
+      "ts": 113542,
+      "tm": 6793,
+      "large": 67031
+    },
+    "expert_shares": {
+      "small": 0.02694814468593389,
+      "medium": 0.0,
+      "ts": 0.5896600971151099,
+      "tm": 0.03527823219339929,
+      "large": 0.34811352600555684
+    },
+    "mec_node_counts": {
+      "mec_0": 1658,
+      "mec_1": 0,
+      "mec_2": 44434,
+      "mec_3": 1010,
+      "mec_4": 25140,
+      "mec_5": 3531,
+      "mec_6": 0,
+      "mec_7": 69108,
+      "mec_8": 5783,
+      "mec_9": 41891
+    },
+    "mec_node_shares": {
+      "mec_0": 0.008610526862454884,
+      "mec_1": 0.0,
+      "mec_2": 0.2307600425852354,
+      "mec_3": 0.005245254602581081,
+      "mec_4": 0.13056009971177066,
+      "mec_5": 0.018337617823479008,
+      "mec_6": 0.0,
+      "mec_7": 0.35890005452987456,
+      "mec_8": 0.03003297759081821,
+      "mec_9": 0.21755342629378618
+    },
+    "success_expert_counts": {
+      "small": 1181,
+      "medium": 0,
+      "ts": 41870,
+      "tm": 2471,
+      "large": 22719
+    },
+    "failure_expert_counts": {
+      "small": 4008,
+      "medium": 0,
+      "ts": 71672,
+      "tm": 4322,
+      "large": 44312
+    },
+    "success_task_expert_presence": {
+      "small": 128,
+      "medium": 0,
+      "ts": 1177,
+      "tm": 272,
+      "large": 797
+    },
+    "failure_task_expert_presence": {
+      "small": 296,
+      "medium": 0,
+      "ts": 1034,
+      "tm": 398,
+      "large": 877
+    },
+    "n_success": 1379,
+    "n_failure": 1119,
+    "decision_steps_sum": 192555,
+    "decision_steps_success_sum": 68241,
+    "decision_steps_failure_sum": 124314,
+    "service_steps_success_sum": 68241,
+    "service_steps_failure_sum": 124314,
+    "mec_switch_total": 4483,
+    "tasks_with_switch": 1885,
+    "mec_transition_pairs": 190057,
+    "no_feasible_mec_count_total": 0,
+    "tasks_with_no_feasible": 0,
+    "termination_reasons": {
+      "premature_stop": 238,
+      "success": 1379,
+      "out_of_bounds": 585,
+      "step_cap": 296
+    },
+    "candidate_feasible_hist": {
+      "9": 6116,
+      "10": 186439
+    },
+    "swga_decisions_total": 192555,
+    "same_expert_comparable_steps": 191955,
+    "same_expert_min_latency_steps": 191955,
+    "same_expert_regret_sum": 0.0,
+    "chosen_q_sr_sum": 111394.89962556958,
+    "chosen_d_coll_ms_sum": 21292103.650368027,
+    "chosen_utility_sum": 83619.95070806821,
+    "tie_utility_decisions": 0,
+    "success_expert_shares": {
+      "small": 0.0173063114549904,
+      "medium": 0.0,
+      "ts": 0.613560762591404,
+      "tm": 0.036209903137410064,
+      "large": 0.33292302281619557
+    },
+    "failure_expert_shares": {
+      "small": 0.03224093826922149,
+      "medium": 0.0,
+      "ts": 0.576540051804302,
+      "tm": 0.03476680019949483,
+      "large": 0.35645220972698166
+    },
+    "avg_decision_steps_overall": 77.08366693354684,
+    "avg_decision_steps_success": 49.48585931834663,
+    "avg_decision_steps_failure": 111.09383378016086,
+    "avg_service_steps_overall": 77.08366693354684,
+    "avg_service_steps_success": 49.48585931834663,
+    "avg_service_steps_failure": 111.09383378016086,
+    "mec_switch_frequency_per_transition": 0.023587660543942082,
+    "mec_switch_frequency_per_task": 1.7946357085668534,
+    "tasks_with_switch_share": 0.754603682946357,
+    "candidate_feasible_count_mean": 9.968237646386747,
+    "candidate_feasible_count_min": 9,
+    "candidate_feasible_count_max": 10,
+    "same_expert_min_latency_ratio": 1.0
+  },
+  "policy_expert_shares": [
+    {
+      "strategy_key": "min_latency",
+      "algorithm": "Min-Latency",
+      "strategy_type": "fixed",
+      "total_service_steps": 173962,
+      "top1_expert": "tm",
+      "top1_share": 0.25093411204745864,
+      "expert_entropy_nat": 1.5972929945190844,
+      "expert_entropy_norm": 0.9924539382220418,
+      "expert_HHI": 0.20485733219536806,
+      "effective_num_experts": 4.93964266972131,
+      "mec_counts_available": false,
+      "expert_share_small": 0.19380669341580345,
+      "expert_count_small": 33715,
+      "expert_share_medium": 0.15304491785562363,
+      "expert_count_medium": 26624,
+      "expert_share_ts": 0.19815247007967257,
+      "expert_count_ts": 34471,
+      "expert_share_tm": 0.25093411204745864,
+      "expert_count_tm": 43653,
+      "expert_share_large": 0.2040618066014417,
+      "expert_count_large": 35499
+    },
+    {
+      "strategy_key": "max_quality_sr",
+      "algorithm": "Max-Quality-SR",
+      "strategy_type": "fixed",
+      "total_service_steps": 192467,
+      "top1_expert": "ts",
+      "top1_share": 1.0,
+      "expert_entropy_nat": -0.0,
+      "expert_entropy_norm": -0.0,
+      "expert_HHI": 1.0,
+      "effective_num_experts": 1.0,
+      "mec_counts_available": false,
+      "expert_share_small": 0.0,
+      "expert_count_small": 0,
+      "expert_share_medium": 0.0,
+      "expert_count_medium": 0,
+      "expert_share_ts": 1.0,
+      "expert_count_ts": 192467,
+      "expert_share_tm": 0.0,
+      "expert_count_tm": 0,
+      "expert_share_large": 0.0,
+      "expert_count_large": 0
+    },
+    {
+      "strategy_key": "raga_sr",
+      "algorithm": "RAGA-SR",
+      "strategy_type": "fixed",
+      "total_service_steps": 176485,
+      "top1_expert": "ts",
+      "top1_share": 0.2400827265773295,
+      "expert_entropy_nat": 1.5774296551592561,
+      "expert_entropy_norm": 0.9801121515607675,
+      "expert_HHI": 0.21140098425142292,
+      "effective_num_experts": 4.842492924435892,
+      "mec_counts_available": false,
+      "expert_share_small": 0.1925206108167833,
+      "expert_count_small": 33977,
+      "expert_share_medium": 0.11027566082103295,
+      "expert_count_medium": 19462,
+      "expert_share_ts": 0.2400827265773295,
+      "expert_count_ts": 42371,
+      "expert_share_tm": 0.23387823327761567,
+      "expert_count_tm": 41276,
+      "expert_share_large": 0.22324276850723856,
+      "expert_count_large": 39399
+    },
+    {
+      "strategy_key": "swga",
+      "algorithm": "SWGA",
+      "strategy_type": "fixed",
+      "total_service_steps": 192555,
+      "top1_expert": "ts",
+      "top1_share": 0.5896600971151099,
+      "expert_entropy_nat": 0.8941764117114189,
+      "expert_entropy_norm": 0.5555830422554631,
+      "expert_HHI": 0.4708528132865278,
+      "effective_num_experts": 2.4453210221511497,
+      "mec_counts_available": true,
+      "expert_share_small": 0.02694814468593389,
+      "expert_count_small": 5189,
+      "expert_share_medium": 0.0,
+      "expert_count_medium": 0,
+      "expert_share_ts": 0.5896600971151099,
+      "expert_count_ts": 113542,
+      "expert_share_tm": 0.03527823219339929,
+      "expert_count_tm": 6793,
+      "expert_share_large": 0.34811352600555684,
+      "expert_count_large": 67031
+    },
+    {
+      "strategy_key": "ppo",
+      "algorithm": "PPO",
+      "strategy_type": "drl",
+      "total_service_steps": 194002,
+      "top1_expert": "tm",
+      "top1_share": 0.3789754744796445,
+      "expert_entropy_nat": 1.0931246188632107,
+      "expert_entropy_norm": 0.6791965135268736,
+      "expert_HHI": 0.3388464661969084,
+      "effective_num_experts": 2.9835820798491,
+      "mec_counts_available": true,
+      "expert_share_small": 0.3468211667920949,
+      "expert_count_small": 67284,
+      "expert_share_medium": 0.0,
+      "expert_count_medium": 0,
+      "expert_share_ts": 0.2737497551571633,
+      "expert_count_ts": 53108,
+      "expert_share_tm": 0.3789754744796445,
+      "expert_count_tm": 73522,
+      "expert_share_large": 0.0004536035710972052,
+      "expert_count_large": 88
+    },
+    {
+      "strategy_key": "dqn",
+      "algorithm": "DQN",
+      "strategy_type": "drl",
+      "total_service_steps": 192277,
+      "top1_expert": "tm",
+      "top1_share": 0.2572590585457439,
+      "expert_entropy_nat": 1.5754764214714998,
+      "expert_entropy_norm": 0.9788985392352058,
+      "expert_HHI": 0.2130826882052788,
+      "effective_num_experts": 4.833043635462119,
+      "mec_counts_available": true,
+      "expert_share_small": 0.13649578472724247,
+      "expert_count_small": 26245,
+      "expert_share_medium": 0.14120773675478607,
+      "expert_count_medium": 27151,
+      "expert_share_ts": 0.2225227146252542,
+      "expert_count_ts": 42786,
+      "expert_share_tm": 0.2572590585457439,
+      "expert_count_tm": 49465,
+      "expert_share_large": 0.24251470534697336,
+      "expert_count_large": 46630
+    },
+    {
+      "strategy_key": "dueling_dqn",
+      "algorithm": "Dueling DQN",
+      "strategy_type": "drl",
+      "total_service_steps": 190459,
+      "top1_expert": "tm",
+      "top1_share": 0.24636798471062013,
+      "expert_entropy_nat": 1.5966546496085072,
+      "expert_entropy_norm": 0.9920573122288018,
+      "expert_HHI": 0.20517757725644808,
+      "effective_num_experts": 4.936490480162144,
+      "mec_counts_available": true,
+      "expert_share_small": 0.18842900571776602,
+      "expert_count_small": 35888,
+      "expert_share_medium": 0.17059314603142933,
+      "expert_count_medium": 32491,
+      "expert_share_ts": 0.22904142098824418,
+      "expert_count_ts": 43623,
+      "expert_share_tm": 0.24636798471062013,
+      "expert_count_tm": 46923,
+      "expert_share_large": 0.1655684425519403,
+      "expert_count_large": 31534
+    }
+  ],
+  "mec_counts_available_by_policy": {
+    "min_latency": false,
+    "max_quality_sr": false,
+    "raga_sr": false,
+    "swga": true,
+    "ppo": true,
+    "dqn": true,
+    "dueling_dqn": true
+  },
+  "missing_historical_behavior_note": "Min-Latency, Max-Quality-SR and RAGA-SR historical journals lack per-node selected_mec_counts (marked unavailable, not fabricated). PPO, DQN(Standard) and Dueling DQN prior new jobs include per-node counts. Expert selection counts exist for all compared policies.",
+  "swga_expert_distance_to_others": {
+    "min_latency": {
+      "total_variation_distance": 0.5355593464395525,
+      "expert_share_diff_swga_minus_other": {
+        "small": -0.16685854872986955,
+        "medium": -0.15304491785562363,
+        "ts": 0.39150762703543734,
+        "tm": -0.21565587985405935,
+        "large": 0.14405171940411515
+      }
+    },
+    "max_quality_sr": {
+      "total_variation_distance": 0.41033990288489003,
+      "expert_share_diff_swga_minus_other": {
+        "small": 0.02694814468593389,
+        "medium": 0.0,
+        "ts": -0.4103399028848901,
+        "tm": 0.03527823219339929,
+        "large": 0.34811352600555684
+      }
+    },
+    "raga_sr": {
+      "total_variation_distance": 0.4744481280360987,
+      "expert_share_diff_swga_minus_other": {
+        "small": -0.1655724661308494,
+        "medium": -0.11027566082103295,
+        "ts": 0.3495773705377804,
+        "tm": -0.19860000108421638,
+        "large": 0.12487075749831827
+      }
+    },
+    "ppo": {
+      "total_variation_distance": 0.6635702643924062,
+      "expert_share_diff_swga_minus_other": {
+        "small": -0.31987302210616103,
+        "medium": 0.0,
+        "ts": 0.3159103419579466,
+        "tm": -0.3436972422862452,
+        "large": 0.34765992243445965
+      }
+    },
+    "dqn": {
+      "total_variation_distance": 0.4727362031484392,
+      "expert_share_diff_swga_minus_other": {
+        "small": -0.10954764004130858,
+        "medium": -0.14120773675478607,
+        "ts": 0.3671373824898557,
+        "tm": -0.2219808263523446,
+        "large": 0.10559882065858348
+      }
+    },
+    "dueling_dqn": {
+      "total_variation_distance": 0.5431637595804822,
+      "expert_share_diff_swga_minus_other": {
+        "small": -0.16148086103183212,
+        "medium": -0.17059314603142933,
+        "ts": 0.3606186761268657,
+        "tm": -0.21108975251722084,
+        "large": 0.18254508345361653
+      }
+    }
+  },
+  "mec_counts": {
+    "min_latency": "UNAVAILABLE",
+    "max_quality_sr": "UNAVAILABLE",
+    "raga_sr": "UNAVAILABLE",
+    "swga": [
+      1658,
+      0,
+      44434,
+      1010,
+      25140,
+      3531,
+      0,
+      69108,
+      5783,
+      41891
+    ],
+    "ppo": [
+      0,
+      0,
+      31646,
+      0,
+      0,
+      67284,
+      0,
+      21462,
+      73522,
+      88
+    ],
+    "dqn": [
+      9962,
+      4653,
+      23684,
+      16388,
+      17327,
+      16283,
+      22498,
+      19102,
+      33077,
+      29303
+    ],
+    "dueling_dqn": [
+      12389,
+      15090,
+      30582,
+      11758,
+      14812,
+      23499,
+      17401,
+      13041,
+      35165,
+      16722
+    ]
+  }
+}

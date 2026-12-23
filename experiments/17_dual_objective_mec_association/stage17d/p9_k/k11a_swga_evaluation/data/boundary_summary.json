@@ -1,0 +1,315 @@
+{
+  "generated_at": "2026-12-23 12:52:24",
+  "definitions": {
+    "exact_sr": "fixed mixture must match DRL SR exactly (p_mix = SR_DRL); latency saving = L_fixed_min(exact) - L_DRL",
+    "at_least_sr": "fixed mixture must satisfy p_mix >= SR_DRL; min L_mix over that set; latency saving = L_fixed_min(at least) - L_DRL",
+    "latency_budget": "fixed mixture must satisfy L_mix <= L_DRL; max SR; SR gain pp = SR_DRL - max_fixed_SR",
+    "breakthrough_exact": "exact_sr_feasible and exact_sr_latency_saving_ms > 0",
+    "breakthrough_at_least": "at_least_sr_feasible and at_least_sr_latency_saving_ms > 0",
+    "breakthrough_budget": "latency_budget_feasible and latency_budget_sr_gain_pp > 0",
+    "breakthrough_any": "any of exact/at-least/budget breakthrough",
+    "breakthrough_primary": "at-least-SR latency breakthrough OR latency-budget SR breakthrough (less extrapolative; exact-SR out_of_range is not treated as breakthrough)"
+  },
+  "old3_hull_vertices": [
+    {
+      "strategy_key": "min_latency",
+      "sr": 0.48238590872698156,
+      "l_succ_ms": 91.03144414844016
+    },
+    {
+      "strategy_key": "raga_sr",
+      "sr": 0.49039231385108084,
+      "l_succ_ms": 91.06767850684157
+    },
+    {
+      "strategy_key": "max_quality_sr",
+      "sr": 0.5832666132906325,
+      "l_succ_ms": 171.98983701423293
+    }
+  ],
+  "new4_hull_vertices": [
+    {
+      "strategy_key": "min_latency",
+      "sr": 0.48238590872698156,
+      "l_succ_ms": 91.03144414844016
+    },
+    {
+      "strategy_key": "raga_sr",
+      "sr": 0.49039231385108084,
+      "l_succ_ms": 91.06767850684157
+    },
+    {
+      "strategy_key": "swga",
+      "sr": 0.5520416333066454,
+      "l_succ_ms": 108.23516066547926
+    },
+    {
+      "strategy_key": "max_quality_sr",
+      "sr": 0.5832666132906325,
+      "l_succ_ms": 171.98983701423293
+    }
+  ],
+  "old3_sr_range": [
+    0.48238590872698156,
+    0.5832666132906325
+  ],
+  "new4_sr_range": [
+    0.48238590872698156,
+    0.5832666132906325
+  ],
+  "counts_old3": {
+    "breakthrough_exact_sr_latency": 5,
+    "breakthrough_at_least_sr_latency": 5,
+    "breakthrough_latency_budget_sr": 5,
+    "breakthrough_any_definition": 5,
+    "breakthrough_primary_atleast_or_budget": 5
+  },
+  "counts_new4": {
+    "breakthrough_exact_sr_latency": 0,
+    "breakthrough_at_least_sr_latency": 0,
+    "breakthrough_latency_budget_sr": 0,
+    "breakthrough_any_definition": 0,
+    "breakthrough_primary_atleast_or_budget": 0
+  },
+  "drl_breakthrough_new4": {
+    "dqn": {
+      "exact": false,
+      "at_least": false,
+      "budget": false,
+      "any": false,
+      "primary": false
+    },
+    "ddqn": {
+      "exact": false,
+      "at_least": false,
+      "budget": false,
+      "any": false,
+      "primary": false
+    },
+    "dueling_dqn": {
+      "exact": false,
+      "at_least": false,
+      "budget": false,
+      "any": false,
+      "primary": false
+    },
+    "ppo": {
+      "exact": false,
+      "at_least": false,
+      "budget": false,
+      "any": false,
+      "primary": false
+    },
+    "sac": {
+      "exact": false,
+      "at_least": false,
+      "budget": false,
+      "any": false,
+      "primary": false
+    },
+    "td3": {
+      "exact": false,
+      "at_least": false,
+      "budget": false,
+      "any": false,
+      "primary": false
+    },
+    "ddpg": {
+      "exact": false,
+      "at_least": false,
+      "budget": false,
+      "any": false,
+      "primary": false
+    }
+  },
+  "drl_breakthrough_old3": {
+    "dqn": {
+      "exact": true,
+      "at_least": true,
+      "budget": true,
+      "any": true,
+      "primary": true
+    },
+    "ddqn": {
+      "exact": true,
+      "at_least": true,
+      "budget": true,
+      "any": true,
+      "primary": true
+    },
+    "dueling_dqn": {
+      "exact": true,
+      "at_least": true,
+      "budget": true,
+      "any": true,
+      "primary": true
+    },
+    "ppo": {
+      "exact": true,
+      "at_least": true,
+      "budget": true,
+      "any": true,
+      "primary": true
+    },
+    "sac": {
+      "exact": false,
+      "at_least": false,
+      "budget": false,
+      "any": false,
+      "primary": false
+    },
+    "td3": {
+      "exact": false,
+      "at_least": false,
+      "budget": false,
+      "any": false,
+      "primary": false
+    },
+    "ddpg": {
+      "exact": true,
+      "at_least": true,
+      "budget": true,
+      "any": true,
+      "primary": true
+    }
+  },
+  "boundary_meta": {
+    "old3": {
+      "set": "old3",
+      "fixed_policies": [
+        "min_latency",
+        "max_quality_sr",
+        "raga_sr"
+      ],
+      "fixed_points": [
+        {
+          "strategy_key": "min_latency",
+          "algorithm": "Min-Latency",
+          "sr": 0.48238590872698156,
+          "l_succ_ms": 91.03144414844016,
+          "y": 43.912285908274775
+        },
+        {
+          "strategy_key": "max_quality_sr",
+          "algorithm": "Max-Quality-SR",
+          "sr": 0.5832666132906325,
+          "l_succ_ms": 171.98983701423293,
+          "y": 100.3159297556995
+        },
+        {
+          "strategy_key": "raga_sr",
+          "algorithm": "RAGA-SR",
+          "sr": 0.49039231385108084,
+          "l_succ_ms": 91.06767850684157,
+          "y": 44.658889580016385
+        }
+      ],
+      "lower_convex_hull": [
+        {
+          "strategy_key": "min_latency",
+          "algorithm": "Min-Latency",
+          "sr": 0.48238590872698156,
+          "l_succ_ms": 91.03144414844016,
+          "y": 43.912285908274775
+        },
+        {
+          "strategy_key": "raga_sr",
+          "algorithm": "RAGA-SR",
+          "sr": 0.49039231385108084,
+          "l_succ_ms": 91.06767850684157,
+          "y": 44.658889580016385
+        },
+        {
+          "strategy_key": "max_quality_sr",
+          "algorithm": "Max-Quality-SR",
+          "sr": 0.5832666132906325,
+          "l_succ_ms": 171.98983701423293,
+          "y": 100.3159297556995
+        }
+      ],
+      "sr_range_fixed": [
+        0.48238590872698156,
+        0.5832666132906325
+      ],
+      "formula": "p_mix=sum_j w_j SR_j; L_mix=sum_j(w_j SR_j L_succ,j)/p_mix; sum w=1,w>=0",
+      "definition_note": "Exact SR constraint requires p_mix=SR_target within [min,max]; at-least SR minimizes L_mix over p_mix>=SR_target; latency-budget maximizes p_mix with L_mix<=L_target. No extrapolation outside feasible range.",
+      "generated_at": "2026-12-23 12:52:24"
+    },
+    "new4": {
+      "set": "new4",
+      "fixed_policies": [
+        "min_latency",
+        "max_quality_sr",
+        "raga_sr",
+        "swga"
+      ],
+      "fixed_points": [
+        {
+          "strategy_key": "min_latency",
+          "algorithm": "Min-Latency",
+          "sr": 0.48238590872698156,
+          "l_succ_ms": 91.03144414844016,
+          "y": 43.912285908274775
+        },
+        {
+          "strategy_key": "max_quality_sr",
+          "algorithm": "Max-Quality-SR",
+          "sr": 0.5832666132906325,
+          "l_succ_ms": 171.98983701423293,
+          "y": 100.3159297556995
+        },
+        {
+          "strategy_key": "raga_sr",
+          "algorithm": "RAGA-SR",
+          "sr": 0.49039231385108084,
+          "l_succ_ms": 91.06767850684157,
+          "y": 44.658889580016385
+        },
+        {
+          "strategy_key": "swga",
+          "algorithm": "SWGA",
+          "sr": 0.5520416333066454,
+          "l_succ_ms": 108.23516066547926,
+          "y": 59.75031487497834
+        }
+      ],
+      "lower_convex_hull": [
+        {
+          "strategy_key": "min_latency",
+          "algorithm": "Min-Latency",
+          "sr": 0.48238590872698156,
+          "l_succ_ms": 91.03144414844016,
+          "y": 43.912285908274775
+        },
+        {
+          "strategy_key": "raga_sr",
+          "algorithm": "RAGA-SR",
+          "sr": 0.49039231385108084,
+          "l_succ_ms": 91.06767850684157,
+          "y": 44.658889580016385
+        },
+        {
+          "strategy_key": "swga",
+          "algorithm": "SWGA",
+          "sr": 0.5520416333066454,
+          "l_succ_ms": 108.23516066547926,
+          "y": 59.75031487497834
+        },
+        {
+          "strategy_key": "max_quality_sr",
+          "algorithm": "Max-Quality-SR",
+          "sr": 0.5832666132906325,
+          "l_succ_ms": 171.98983701423293,
+          "y": 100.3159297556995
+        }
+      ],
+      "sr_range_fixed": [
+        0.48238590872698156,
+        0.5832666132906325
+      ],
+      "formula": "p_mix=sum_j w_j SR_j; L_mix=sum_j(w_j SR_j L_succ,j)/p_mix; sum w=1,w>=0",
+      "definition_note": "Exact SR constraint requires p_mix=SR_target within [min,max]; at-least SR minimizes L_mix over p_mix>=SR_target; latency-budget maximizes p_mix with L_mix<=L_target. No extrapolation outside feasible range.",
+      "generated_at": "2026-12-23 12:52:24"
+    }
+  }
+}

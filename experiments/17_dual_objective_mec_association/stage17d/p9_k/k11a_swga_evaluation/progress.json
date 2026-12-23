@@ -1,0 +1,104 @@
+{
+  "generated_at": "2026-12-23 12:52:33",
+  "generated_epoch": 1798001553.4144258,
+  "experiment": "k11a_swga_evaluation",
+  "stage": "结果统计/绘图/GitHub推送",
+  "swga": {
+    "status": "completed",
+    "completed_tasks": 2498,
+    "total_tasks": 2498,
+    "progress_pct": 100.0,
+    "n_success": 1379,
+    "n_failure": 1119,
+    "temp_sr": 0.5520416333066454,
+    "temp_avg_reward": 0.7101545365012331,
+    "temp_l_succ_ms": 108.23516066547926,
+    "temp_c_succ_ms": 5384.746424111295,
+    "temp_sle": 0.4176034248379446,
+    "temp_sle_x100": 41.76034248379446,
+    "metrics_complete": true,
+    "rate_per_min": 23.75186066362964,
+    "avg_sec_per_task": 2.5261178839717524,
+    "elapsed_from_first_row_sec": 6307.716356277466,
+    "last_update_time": 1798001062.692395,
+    "last_completed_task_id": "val_seen:02052",
+    "active_pids": []
+  },
+  "gpu": {
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 5090",
+        "uuid": "GPU-0b98f1bf-f036-f0ae-f100-c2a7c6cdd55d",
+        "utilization_gpu_pct": 99.0,
+        "memory_used_mib": 28689.0,
+        "memory_total_mib": 32607.0,
+        "memory_free_mib": 3423.0,
+        "own_procs": [],
+        "other_procs": [
+          {
+            "pid": 2736598,
+            "process_name": "VLLM::Worker_TP0",
+            "used_memory_mib": 28672.0
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 5090",
+        "uuid": "GPU-4c6f16c8-9ac9-6f41-8b62-6a8824068cba",
+        "utilization_gpu_pct": 99.0,
+        "memory_used_mib": 28688.0,
+        "memory_total_mib": 32607.0,
+        "memory_free_mib": 3424.0,
+        "own_procs": [],
+        "other_procs": [
+          {
+            "pid": 2736599,
+            "process_name": "VLLM::Worker_TP1",
+            "used_memory_mib": 28672.0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "name": "NVIDIA GeForce RTX 5090",
+        "uuid": "GPU-0fc51669-72c9-7486-2236-b2f5b48514cb",
+        "utilization_gpu_pct": 0.0,
+        "memory_used_mib": 642.0,
+        "memory_total_mib": 32607.0,
+        "memory_free_mib": 31470.0,
+        "own_procs": [],
+        "other_procs": [
+          {
+            "pid": 859489,
+            "process_name": "/usr/libexec/gnome-remote-desktop-daemon",
+            "used_memory_mib": 506.0
+          }
+        ]
+      }
+    ]
+  },
+  "eta": {
+    "eta_current_job_min": 0.0,
+    "eta_analysis_done_min": 25.0,
+    "eta_final_github_min": 40.0,
+    "rate_source": "current_measured",
+    "historical_reference": {
+      "job": "historical K11-A RAGA-SR Val-Seen",
+      "elapsed_sec": 4896.8035,
+      "n_tasks": 2498,
+      "rate_per_min": 30.6077
+    },
+    "note": "动态 ETA；任务完成前临时指标明确未完成"
+  },
+  "start": {
+    "experiment": "k11a_swga_evaluation",
+    "start_bjt": "2026-12-23 10:58:52",
+    "start_epoch": 1797994732.503016,
+    "formal_job_id": "VAL_SEEN_K11-A_swga",
+    "device": "cuda:2",
+    "pid_file": "/data/citynav_mec/logs/p9_k/k11a_swga_evaluation/pids/swga_val_seen.pid",
+    "note": "smoke run completed separately in diagnostics/smoke_swga_env; formal fresh env/RNG/out dir"
+  }
+}

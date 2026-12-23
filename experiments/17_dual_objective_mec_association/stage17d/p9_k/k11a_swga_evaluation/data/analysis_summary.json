@@ -1,0 +1,190 @@
+{
+  "generated_at": "2026-12-23 12:52:25",
+  "n_tasks": 2498,
+  "strategies": [
+    "dqn",
+    "ddqn",
+    "dueling_dqn",
+    "ppo",
+    "sac",
+    "td3",
+    "ddpg",
+    "min_latency",
+    "max_quality_sr",
+    "raga_sr",
+    "swga"
+  ],
+  "best_sle_overall": {
+    "strategy_key": "swga",
+    "algorithm": "SWGA",
+    "sle": 0.4176034248379446
+  },
+  "best_drl_sle": {
+    "strategy_key": "ppo",
+    "algorithm": "PPO",
+    "sle": 0.39992810348631525
+  },
+  "best_fixed_sle": {
+    "strategy_key": "swga",
+    "algorithm": "SWGA",
+    "sle": 0.4176034248379446
+  },
+  "n_drl_sle_above_swga": 0,
+  "sle_ranking": [
+    {
+      "rank": 1,
+      "strategy_key": "swga",
+      "algorithm": "SWGA",
+      "sle": 0.4176034248379446,
+      "sle_x100": 41.76034248379446
+    },
+    {
+      "rank": 2,
+      "strategy_key": "ppo",
+      "algorithm": "PPO",
+      "sle": 0.39992810348631525,
+      "sle_x100": 39.99281034863152
+    },
+    {
+      "rank": 3,
+      "strategy_key": "dqn",
+      "algorithm": "DQN",
+      "sle": 0.3978355045855012,
+      "sle_x100": 39.783550458550124
+    },
+    {
+      "rank": 4,
+      "strategy_key": "dueling_dqn",
+      "algorithm": "Dueling DQN",
+      "sle": 0.39716073660253126,
+      "sle_x100": 39.71607366025312
+    },
+    {
+      "rank": 5,
+      "strategy_key": "raga_sr",
+      "algorithm": "RAGA-SR",
+      "sle": 0.3899098122960442,
+      "sle_x100": 38.99098122960442
+    },
+    {
+      "rank": 6,
+      "strategy_key": "ddpg",
+      "algorithm": "DDPG",
+      "sle": 0.38541207053698684,
+      "sle_x100": 38.541207053698685
+    },
+    {
+      "rank": 7,
+      "strategy_key": "ddqn",
+      "algorithm": "DDQN",
+      "sle": 0.38404447839967903,
+      "sle_x100": 38.4044478399679
+    },
+    {
+      "rank": 8,
+      "strategy_key": "min_latency",
+      "algorithm": "Min-Latency",
+      "sle": 0.38358326543336374,
+      "sle_x100": 38.358326543336375
+    },
+    {
+      "rank": 9,
+      "strategy_key": "max_quality_sr",
+      "algorithm": "Max-Quality-SR",
+      "sle": 0.35755577134030786,
+      "sle_x100": 35.75557713403079
+    },
+    {
+      "rank": 10,
+      "strategy_key": "sac",
+      "algorithm": "SAC",
+      "sle": 0.3299386562904156,
+      "sle_x100": 32.99386562904156
+    },
+    {
+      "rank": 11,
+      "strategy_key": "td3",
+      "algorithm": "TD3",
+      "sle": 0.2931203039733458,
+      "sle_x100": 29.31203039733458
+    }
+  ],
+  "swga": {
+    "sle": 0.4176034248379446,
+    "sle_x100": 41.76034248379446,
+    "sr": 0.5520416333066454,
+    "avg_reward": 0.7101545365012331,
+    "success_avg_single_step_latency_ms": 108.23516066547926,
+    "success_avg_cumulative_latency_ms": 5384.746424111295,
+    "n_success": 1379,
+    "n_failure": 1119
+  },
+  "swga_sle_rank": 1,
+  "boundary_summary_counts": {
+    "old3": {
+      "breakthrough_exact_sr_latency": 5,
+      "breakthrough_at_least_sr_latency": 5,
+      "breakthrough_latency_budget_sr": 5,
+      "breakthrough_any_definition": 5,
+      "breakthrough_primary_atleast_or_budget": 5
+    },
+    "new4": {
+      "breakthrough_exact_sr_latency": 0,
+      "breakthrough_at_least_sr_latency": 0,
+      "breakthrough_latency_budget_sr": 0,
+      "breakthrough_any_definition": 0,
+      "breakthrough_primary_atleast_or_budget": 0
+    }
+  },
+  "boundary_breakthrough_new4": {
+    "dqn": {
+      "exact": false,
+      "at_least": false,
+      "budget": false,
+      "any": false,
+      "primary": false
+    },
+    "ddqn": {
+      "exact": false,
+      "at_least": false,
+      "budget": false,
+      "any": false,
+      "primary": false
+    },
+    "dueling_dqn": {
+      "exact": false,
+      "at_least": false,
+      "budget": false,
+      "any": false,
+      "primary": false
+    },
+    "ppo": {
+      "exact": false,
+      "at_least": false,
+      "budget": false,
+      "any": false,
+      "primary": false
+    },
+    "sac": {
+      "exact": false,
+      "at_least": false,
+      "budget": false,
+      "any": false,
+      "primary": false
+    },
+    "td3": {
+      "exact": false,
+      "at_least": false,
+      "budget": false,
+      "any": false,
+      "primary": false
+    },
+    "ddpg": {
+      "exact": false,
+      "at_least": false,
+      "budget": false,
+      "any": false,
+      "primary": false
+    }
+  }
+}

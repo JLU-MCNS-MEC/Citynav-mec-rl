@@ -1,0 +1,64 @@
+{
+  "all_pass": false,
+  "n_checks": 14,
+  "n_pass": 13,
+  "checks": {
+    "swga_formula_correct": {
+      "pass": true,
+      "detail": "implemented Q*(1-0.9*D/400); unit tests distinguish wrong formulas; smoke trace independent recompute 0 mismatch"
+    },
+    "expert_quality_same_as_K11A": {
+      "pass": true,
+      "detail": "same Q_SR loader/table as K11-A/RAGA-SR; prior SHA matched"
+    },
+    "per_step_mec_reselect": {
+      "pass": true,
+      "detail": "total decision steps=192555; candidate table recomputed every step"
+    },
+    "val_seen_2498_complete": {
+      "pass": true,
+      "detail": "n=2498, audit=True"
+    },
+    "no_missing_or_duplicate_tasks": {
+      "pass": true,
+      "detail": "11 datasets exact manifest order, unique tasks"
+    },
+    "no_sharding": {
+      "pass": true,
+      "detail": "single continuous non-sharded 2498-task job"
+    },
+    "reward_formula_unchanged": {
+      "pass": true,
+      "detail": "max reward formula err=5.551e-16, decomp diff=8.882e-16"
+    },
+    "sle_consistency": {
+      "pass": true,
+      "detail": "|SLE-SR*(1-0.9L/400)|=5.551e-16, |SLE-R_success_contrib|=0.000e+00"
+    },
+    "7drl_plus_4fixed_11_unified": {
+      "pass": true,
+      "detail": "11 strategies metrics recomputed from raw; RAGA-F1 excluded; historical reused files SHA verified vs prior manifest"
+    },
+    "fixed_boundary_updated": {
+      "pass": true,
+      "detail": "3-fixed and 4-fixed boundaries, exact/at-least/budget, breakthrough comparison"
+    },
+    "bootstrap_done": {
+      "pass": true,
+      "detail": "reps=10000, seed=20261222, focus rows=24"
+    },
+    "figures_and_sources_complete": {
+      "pass": true,
+      "detail": "n_figs=4, dpi=320, source_csv=9"
+    },
+    "final_report_complete": {
+      "pass": true,
+      "detail": "chars=20865, sections=15"
+    },
+    "github_push_and_remote_verified": {
+      "pass": false,
+      "detail": ""
+    }
+  },
+  "generated_at": "2026-12-23 12:52:33"
+}
