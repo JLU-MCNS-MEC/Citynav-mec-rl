@@ -1,0 +1,851 @@
+{
+  "schema": "k11a_ppo_abc_closed_loop_completion_manifest_v1",
+  "experiment": "K11-A-PPO-ABC-ClosedLoop",
+  "generated_at": "2026-12-26 00:22:16",
+  "status": "finalizing",
+  "final_report": "K11A_PPO_ABC_CLOSED_LOOP_FINAL_REPORT.md",
+  "final_report_sha256": "7e8aa3107b759f020a013a52ca07efa8a41fd9c5acc9ae71646c1698e5c1cf7e",
+  "c1_report": "reports/C1_SELECTION_REPORT.md",
+  "scope": {
+    "strategies_7": [
+      "orig_ppo",
+      "A",
+      "B",
+      "C",
+      "min_latency",
+      "max_quality_sr",
+      "raga_sr"
+    ],
+    "dev300_n": 300,
+    "val_seen_n": 2498,
+    "val_seen_n_maps": 24,
+    "bootstrap_reps": 10000,
+    "bootstrap_seed": 20261222,
+    "cluster_unit": "map_id",
+    "reused_resample_indices_across_pairs": true,
+    "c1_candidates_per_group": 11,
+    "new_dev300_tasks": 9900,
+    "new_val_seen_tasks": 7494
+  },
+  "strategies_7": [
+    "orig_ppo",
+    "A",
+    "B",
+    "C",
+    "min_latency",
+    "max_quality_sr",
+    "raga_sr"
+  ],
+  "c1_selected_checkpoints": [
+    {
+      "variant_key": "orig_ppo",
+      "algorithm": "Original PPO",
+      "episode": 6000,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/stage_6000.pt",
+      "checkpoint_sha256": "2a195f1a4f3db90651be1378b08a6344f2262b48bc8bba9b25359021c719ad35",
+      "dev300_avg_reward": 0.6906692179480423,
+      "dev300_SR": 0.5533333333333333,
+      "L_success_ms": 114.5069677164069,
+      "C_success_ms": 5649.349404040297,
+      "SLE": 0.4107721585264065
+    },
+    {
+      "variant_key": "A",
+      "algorithm": "K11-A-PPO-A",
+      "episode": 6000,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/A/stage_6000.pt",
+      "checkpoint_sha256": "c4f655c155e64079bb0812b36732c330defd1999b3066d0130b42f2c6dfa3b3b",
+      "dev300_avg_reward": 0.6891959547867587,
+      "dev300_SR": 0.5066666666666667,
+      "L_success_ms": 111.0757548157132,
+      "C_success_ms": 5171.168171987437,
+      "SLE": 0.3800403061767536
+    },
+    {
+      "variant_key": "B",
+      "algorithm": "K11-A-PPO-B",
+      "episode": 1000,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/B/stage_1000.pt",
+      "checkpoint_sha256": "e924c384f7d5d6c0a9e6e5ffe86a2710bd102cf6ad0e149b028447ccf6a53514",
+      "dev300_avg_reward": 0.7322398819103241,
+      "dev300_SR": 0.4766666666666667,
+      "L_success_ms": 95.823407664016,
+      "C_success_ms": 4156.554816156678,
+      "SLE": 0.3738960619470095
+    },
+    {
+      "variant_key": "C",
+      "algorithm": "K11-A-PPO-C",
+      "episode": 6000,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/C/stage_6000.pt",
+      "checkpoint_sha256": "b287861e60d88069a420177eb2a7ba771ed14abc57c0f991ae4e68e236d4c46b",
+      "dev300_avg_reward": 0.6643749225350697,
+      "dev300_SR": 0.49333333333333335,
+      "L_success_ms": 124.96959903530085,
+      "C_success_ms": 5502.787466811583,
+      "SLE": 0.3546170784041495
+    }
+  ],
+  "val_seen_metrics_7": [
+    {
+      "strategy_key": "orig_ppo",
+      "strategy_label": "Original PPO",
+      "algorithm": "PPO",
+      "group": "DRL",
+      "checkpoint_episode": 6000,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/stage_6000.pt",
+      "checkpoint_sha256": "2a195f1a4f3db90651be1378b08a6344f2262b48bc8bba9b25359021c719ad35",
+      "n": 2498,
+      "n_tasks": 2498,
+      "n_success": 1355,
+      "n_failure": 1143,
+      "n_zero_service": 0,
+      "avg_reward": 0.6890989199595631,
+      "sr": 0.5424339471577262,
+      "sr_pct": 54.24339471577262,
+      "success_avg_single_step_latency_ms": 116.76247560186458,
+      "success_avg_cumulative_latency_ms": 5883.610463123037,
+      "L_success_ms": 116.76247560186458,
+      "C_success_ms": 5883.610463123037,
+      "swse": 0.3999281034863152,
+      "sle_swse": 0.3999281034863152,
+      "SLE": 0.3999281034863152,
+      "swse_sr_times_latency_formula": 0.3999281034863152,
+      "swse_formula_max_abs_diff": 0.0,
+      "lcsr_120": 0.3378702962369896,
+      "lcsr_120_pct": 33.78702962369896,
+      "reward_success_contrib": 0.3999281034863152,
+      "reward_failure_contrib": 0.2891708164732478,
+      "recompute_vs_original_impl_max_abs_diff": 0.0,
+      "baseline_vs_historical_csv_max_abs_diff": 5.551115123125783e-17,
+      "source_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/val_seen/K11-A/ppo/tasks.csv",
+      "source_sha256": "0e64692f7c8a8c6f818246be5ada33ced4974a3c43b4fe198c1b860a7d2db69b"
+    },
+    {
+      "strategy_key": "A",
+      "strategy_label": "PPO-A",
+      "algorithm": "PPO-A",
+      "group": "DRL",
+      "checkpoint_episode": 6000,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/A/stage_6000.pt",
+      "checkpoint_sha256": "c4f655c155e64079bb0812b36732c330defd1999b3066d0130b42f2c6dfa3b3b",
+      "n": 2498,
+      "n_tasks": 2498,
+      "n_success": 1219,
+      "n_failure": 1279,
+      "n_zero_service": 0,
+      "avg_reward": 0.6923108910876229,
+      "sr": 0.4879903923138511,
+      "sr_pct": 48.79903923138511,
+      "success_avg_single_step_latency_ms": 113.47573491378796,
+      "success_avg_cumulative_latency_ms": 5312.572708214239,
+      "L_success_ms": 113.47573491378796,
+      "C_success_ms": 5312.572708214239,
+      "swse": 0.36339648841681665,
+      "sle_swse": 0.36339648841681665,
+      "SLE": 0.36339648841681665,
+      "swse_sr_times_latency_formula": 0.3633964884168167,
+      "swse_formula_max_abs_diff": 5.551115123125783e-17,
+      "lcsr_120": 0.3422738190552442,
+      "lcsr_120_pct": 34.22738190552442,
+      "reward_success_contrib": 0.36339648841681665,
+      "reward_failure_contrib": 0.3289144026708062,
+      "recompute_vs_original_impl_max_abs_diff": 7.216449660063518e-16,
+      "baseline_vs_historical_csv_max_abs_diff": 0.0,
+      "source_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_abc_closed_loop/val_seen/A/journal.jsonl",
+      "source_sha256": "91a726ff12e7d747b07f63b77b3dff3c52c5e0f1be63af8a121a32122e3c23c9"
+    },
+    {
+      "strategy_key": "B",
+      "strategy_label": "PPO-B",
+      "algorithm": "PPO-B",
+      "group": "DRL",
+      "checkpoint_episode": 1000,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/B/stage_1000.pt",
+      "checkpoint_sha256": "e924c384f7d5d6c0a9e6e5ffe86a2710bd102cf6ad0e149b028447ccf6a53514",
+      "n": 2498,
+      "n_tasks": 2498,
+      "n_success": 1189,
+      "n_failure": 1309,
+      "n_zero_service": 0,
+      "avg_reward": 0.7325062537160809,
+      "sr": 0.47598078462770216,
+      "sr_pct": 47.59807846277022,
+      "success_avg_single_step_latency_ms": 96.57644029443486,
+      "success_avg_cumulative_latency_ms": 4458.2871835332,
+      "L_success_ms": 96.57644029443486,
+      "C_success_ms": 4458.2871835332,
+      "swse": 0.3725515925149372,
+      "sle_swse": 0.3725515925149372,
+      "SLE": 0.3725515925149372,
+      "swse_sr_times_latency_formula": 0.3725515925149372,
+      "swse_formula_max_abs_diff": 0.0,
+      "lcsr_120": 0.41713370696557245,
+      "lcsr_120_pct": 41.71337069655724,
+      "reward_success_contrib": 0.3725515925149372,
+      "reward_failure_contrib": 0.3599546612011438,
+      "recompute_vs_original_impl_max_abs_diff": 1.1102230246251565e-16,
+      "baseline_vs_historical_csv_max_abs_diff": 0.0,
+      "source_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_abc_closed_loop/val_seen/B/journal.jsonl",
+      "source_sha256": "d34d72e1e33ebec3d20299d4e62bc90dde263fe838f335c649c0d6ee7999e3e8"
+    },
+    {
+      "strategy_key": "C",
+      "strategy_label": "PPO-C",
+      "algorithm": "PPO-C",
+      "group": "DRL",
+      "checkpoint_episode": 6000,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/C/stage_6000.pt",
+      "checkpoint_sha256": "b287861e60d88069a420177eb2a7ba771ed14abc57c0f991ae4e68e236d4c46b",
+      "n": 2498,
+      "n_tasks": 2498,
+      "n_success": 1217,
+      "n_failure": 1281,
+      "n_zero_service": 0,
+      "avg_reward": 0.6666924492748463,
+      "sr": 0.48718975180144114,
+      "sr_pct": 48.71897518014411,
+      "success_avg_single_step_latency_ms": 124.15625022333127,
+      "success_avg_cumulative_latency_ms": 5862.594645569534,
+      "L_success_ms": 124.15625022333127,
+      "C_success_ms": 5862.594645569534,
+      "swse": 0.3510925331569108,
+      "sle_swse": 0.3510925331569108,
+      "SLE": 0.3510925331569108,
+      "swse_sr_times_latency_formula": 0.35109253315691075,
+      "swse_formula_max_abs_diff": 5.551115123125783e-17,
+      "lcsr_120": 0.24139311449159329,
+      "lcsr_120_pct": 24.13931144915933,
+      "reward_success_contrib": 0.3510925331569108,
+      "reward_failure_contrib": 0.3155999161179356,
+      "recompute_vs_original_impl_max_abs_diff": 3.885780586188048e-16,
+      "baseline_vs_historical_csv_max_abs_diff": 0.0,
+      "source_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_abc_closed_loop/val_seen/C/journal.jsonl",
+      "source_sha256": "3f1086691e5d6e50f46efb729d3a21e2b03975e9b92e8d175ccb285e74be510f"
+    },
+    {
+      "strategy_key": "min_latency",
+      "strategy_label": "Min-Latency",
+      "algorithm": "Min-Latency",
+      "group": "Fixed",
+      "checkpoint_episode": null,
+      "checkpoint_path": "N/A (fixed policy; no checkpoint)",
+      "checkpoint_sha256": "N/A",
+      "n": 2498,
+      "n_tasks": 2498,
+      "n_success": 1205,
+      "n_failure": 1293,
+      "n_zero_service": 0,
+      "avg_reward": 0.7450308631622701,
+      "sr": 0.48238590872698156,
+      "sr_pct": 48.238590872698154,
+      "success_avg_single_step_latency_ms": 91.03144414844016,
+      "success_avg_cumulative_latency_ms": 4265.801808364822,
+      "L_success_ms": 91.03144414844016,
+      "C_success_ms": 4265.801808364822,
+      "swse": 0.38358326543336335,
+      "sle_swse": 0.38358326543336335,
+      "SLE": 0.38358326543336335,
+      "swse_sr_times_latency_formula": 0.3835832654333633,
+      "swse_formula_max_abs_diff": 5.551115123125783e-17,
+      "lcsr_120": 0.4371497197758207,
+      "lcsr_120_pct": 43.71497197758207,
+      "reward_success_contrib": 0.38358326543336335,
+      "reward_failure_contrib": 0.36144759772890667,
+      "recompute_vs_original_impl_max_abs_diff": 0.0,
+      "baseline_vs_historical_csv_max_abs_diff": 3.885780586188048e-16,
+      "source_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/fixed_policies/min_latency/tasks.csv",
+      "source_sha256": "bd88f45cc4e02039155d76269a2633724edac330e7f85ecb6ec505269774fe43"
+    },
+    {
+      "strategy_key": "max_quality_sr",
+      "strategy_label": "Max-Quality-SR",
+      "algorithm": "Max-Quality-SR",
+      "group": "Fixed",
+      "checkpoint_episode": null,
+      "checkpoint_path": "N/A (fixed policy; no checkpoint)",
+      "checkpoint_sha256": "N/A",
+      "n": 2498,
+      "n_tasks": 2498,
+      "n_success": 1457,
+      "n_failure": 1041,
+      "n_zero_service": 0,
+      "avg_reward": 0.5672150726216132,
+      "sr": 0.5832666132906325,
+      "sr_pct": 58.32666132906324,
+      "success_avg_single_step_latency_ms": 171.98983701423293,
+      "success_avg_cumulative_latency_ms": 8887.206871784561,
+      "L_success_ms": 171.98983701423293,
+      "C_success_ms": 8887.206871784561,
+      "swse": 0.35755577134030864,
+      "sle_swse": 0.35755577134030864,
+      "SLE": 0.35755577134030864,
+      "swse_sr_times_latency_formula": 0.3575557713403086,
+      "swse_formula_max_abs_diff": 5.551115123125783e-17,
+      "lcsr_120": 0.07205764611689351,
+      "lcsr_120_pct": 7.205764611689351,
+      "reward_success_contrib": 0.3575557713403086,
+      "reward_failure_contrib": 0.2096593012813046,
+      "recompute_vs_original_impl_max_abs_diff": 0.0,
+      "baseline_vs_historical_csv_max_abs_diff": 7.771561172376096e-16,
+      "source_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/fixed_policies/max_quality_sr/tasks.csv",
+      "source_sha256": "6d02cd46304ce82e754f6fbb174503dc736532d17cd2647c111308bd352436e4"
+    },
+    {
+      "strategy_key": "raga_sr",
+      "strategy_label": "RAGA-SR",
+      "algorithm": "RAGA-SR",
+      "group": "Fixed",
+      "checkpoint_episode": null,
+      "checkpoint_path": "N/A (fixed policy; no checkpoint)",
+      "checkpoint_sha256": "N/A",
+      "n": 2498,
+      "n_tasks": 2498,
+      "n_success": 1225,
+      "n_failure": 1273,
+      "n_zero_service": 0,
+      "avg_reward": 0.744879345922876,
+      "sr": 0.49039231385108084,
+      "sr_pct": 49.03923138510808,
+      "success_avg_single_step_latency_ms": 91.06767850684157,
+      "success_avg_cumulative_latency_ms": 4256.592028314856,
+      "L_success_ms": 91.06767850684157,
+      "C_success_ms": 4256.592028314856,
+      "swse": 0.389909812296044,
+      "sle_swse": 0.389909812296044,
+      "SLE": 0.389909812296044,
+      "swse_sr_times_latency_formula": 0.38990981229604393,
+      "swse_formula_max_abs_diff": 5.551115123125783e-17,
+      "lcsr_120": 0.44435548438751,
+      "lcsr_120_pct": 44.435548438751,
+      "reward_success_contrib": 0.389909812296044,
+      "reward_failure_contrib": 0.3549695336268319,
+      "recompute_vs_original_impl_max_abs_diff": 0.0,
+      "baseline_vs_historical_csv_max_abs_diff": 2.220446049250313e-16,
+      "source_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/fixed_policies/raga_sr/tasks.csv",
+      "source_sha256": "94353ec9889d6bfe578652dc0600ae3453deede398456c65c1690267f91a8010"
+    }
+  ],
+  "acceptance_24": {
+    "all_pass": false,
+    "n_checks": 24,
+    "n_pass": 23,
+    "checks": [
+      {
+        "id": 1,
+        "name": "scope_7_strategies_and_no_excluded_results",
+        "ok": true,
+        "evidence": {
+          "metrics_rows_keys": [
+            "orig_ppo",
+            "A",
+            "B",
+            "C",
+            "min_latency",
+            "max_quality_sr",
+            "raga_sr"
+          ],
+          "n_metrics_csv": 7
+        }
+      },
+      {
+        "id": 2,
+        "name": "checkpoint_integrity_33_candidates",
+        "ok": true,
+        "evidence": {
+          "n_checked": 33,
+          "n_ok": 33,
+          "inventory_rows": 33,
+          "episodes_by_variant": {
+            "A": [
+              1000,
+              1500,
+              2000,
+              2500,
+              3000,
+              3500,
+              4000,
+              4500,
+              5000,
+              5500,
+              6000
+            ],
+            "B": [
+              1000,
+              1500,
+              2000,
+              2500,
+              3000,
+              3500,
+              4000,
+              4500,
+              5000,
+              5500,
+              6000
+            ],
+            "C": [
+              1000,
+              1500,
+              2000,
+              2500,
+              3000,
+              3500,
+              4000,
+              4500,
+              5000,
+              5500,
+              6000
+            ]
+          }
+        }
+      },
+      {
+        "id": 3,
+        "name": "dev300_c1_9900_new_tasks_and_audit",
+        "ok": true,
+        "evidence": {
+          "n_candidates": 33,
+          "new_journal_rows": 9900,
+          "bad": [],
+          "dev_all_rows": 44,
+          "c1_selected_rows": 4
+        }
+      },
+      {
+        "id": 4,
+        "name": "c1_rule_locked_reproduced_and_matches_val_selected",
+        "ok": true,
+        "evidence": {
+          "orig_ppo": {
+            "ep": 6000,
+            "reward": 0.6906692179480423
+          },
+          "A": {
+            "ep": 6000,
+            "reward": 0.6891959547867587
+          },
+          "B": {
+            "ep": 1000,
+            "reward": 0.7322398819103241
+          },
+          "C": {
+            "ep": 6000,
+            "reward": 0.6643749225350697
+          }
+        }
+      },
+      {
+        "id": 5,
+        "name": "ppo_inference_consistency_A_B_C_and_smoke",
+        "ok": true,
+        "evidence": {
+          "inference_all_ok": true,
+          "states_checked": 15,
+          "smoke_report": true
+        }
+      },
+      {
+        "id": 6,
+        "name": "baseline_reuse_audit_original_ppo_and_fixed",
+        "ok": true,
+        "evidence": {
+          "baseline_all_ok": true,
+          "manifest_rows": 4,
+          "sources": [
+            "orig_ppo",
+            "min_latency",
+            "max_quality_sr",
+            "raga_sr"
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "name": "c1_candidate_and_selected_tables_complete",
+        "ok": true,
+        "evidence": {
+          "dev_all_rows": 44,
+          "selected_rows": 4,
+          "new_eval_rows": 33,
+          "historical_reuse_rows": 11,
+          "reward_new_eval_all_pass": true,
+          "historical_reward_formula_recheck": "not_applicable_historical_reuse_audited_in_check6"
+        }
+      },
+      {
+        "id": 8,
+        "name": "val_seen_7494_new_tasks_full_sequential",
+        "ok": true,
+        "evidence": {
+          "new_val_rows": 7494,
+          "bad": [],
+          "all_eval_done": {
+            "time": "2026-12-26 00:05:37",
+            "all_done": true,
+            "dev300_tasks": 9900,
+            "val_seen_tasks": 7494
+          }
+        }
+      },
+      {
+        "id": 9,
+        "name": "val_seen_task_alignment_audit",
+        "ok": true,
+        "evidence": {
+          "rows": 7,
+          "strategies": [
+            "orig_ppo",
+            "A",
+            "B",
+            "C",
+            "min_latency",
+            "max_quality_sr",
+            "raga_sr"
+          ],
+          "all_pass": true
+        }
+      },
+      {
+        "id": 10,
+        "name": "metrics_reward_history_sle_consistency_audit",
+        "ok": true,
+        "evidence": {
+          "reward_rows": 7,
+          "audits": {
+            "reward_history_all_pass": true,
+            "metrics_consistency_all_pass": true,
+            "sle_identity_all_pass": true
+          }
+        }
+      },
+      {
+        "id": 11,
+        "name": "per_task_logs_required_fields_and_completeness",
+        "ok": true,
+        "evidence": {
+          "new_per_variant": {
+            "A": {
+              "rows": 2498,
+              "cols_ok": true,
+              "missing_vals": 0
+            },
+            "B": {
+              "rows": 2498,
+              "cols_ok": true,
+              "missing_vals": 0
+            },
+            "C": {
+              "rows": 2498,
+              "cols_ok": true,
+              "missing_vals": 0
+            }
+          },
+          "all_strategy_rows": 17486,
+          "missing_required_audit_rows": 0
+        }
+      },
+      {
+        "id": 12,
+        "name": "ppo_a_physical_dominance_statistics_and_baseline_or_unavailable_note",
+        "ok": true,
+        "evidence": {
+          "n_rows": 4,
+          "val_hit": "0.9350787643089459",
+          "val_regret": "2.2677670031310724"
+        }
+      },
+      {
+        "id": 13,
+        "name": "ppo_b_prior_correction_behavior_stats_with_caution",
+        "ok": true,
+        "evidence": {
+          "groups": [
+            "overall",
+            "success",
+            "failure"
+          ],
+          "overall_correction_rate": "0.2852132089858643"
+        }
+      },
+      {
+        "id": 14,
+        "name": "ppo_c_critic_action_concentration_and_training_ev_context",
+        "ok": true,
+        "evidence": {
+          "critic_rows": 1,
+          "action_rows": 7,
+          "training_window": "1000"
+        }
+      },
+      {
+        "id": 15,
+        "name": "unified_7_strategy_val_seen_table_and_dev300_merged",
+        "ok": true,
+        "evidence": {
+          "rows": 7,
+          "cols_missing": [],
+          "fixed_checkpoint_na": true
+        }
+      },
+      {
+        "id": 16,
+        "name": "comparisons_abc_vs_original_ppo_and_raga_sr_abs_rel",
+        "ok": true,
+        "evidence": {
+          "rows": 72,
+          "required_present": true
+        }
+      },
+      {
+        "id": 17,
+        "name": "ten_key_questions_answered_in_report",
+        "ok": true,
+        "evidence": {
+          "report_exists": true,
+          "report_chars": 25929
+        }
+      },
+      {
+        "id": 18,
+        "name": "pareto_7_and_4ppo_nondominated_analysis",
+        "ok": true,
+        "evidence": {
+          "rows": 7,
+          "front7": [
+            "orig_ppo",
+            "min_latency",
+            "max_quality_sr",
+            "raga_sr"
+          ],
+          "front4ppo": [
+            "orig_ppo",
+            "A",
+            "B"
+          ]
+        }
+      },
+      {
+        "id": 19,
+        "name": "paired_bootstrap_same_indices_and_common_success_latency",
+        "ok": true,
+        "evidence": {
+          "bootstrap_rows": 72,
+          "common_rows": 12
+        }
+      },
+      {
+        "id": 20,
+        "name": "six_figures_png_ge300dpi_pdf_source_csv",
+        "ok": true,
+        "evidence": {
+          "figures": {
+            "fig1": {
+              "files_ok": true,
+              "binary_ok": true,
+              "source_file_ok": true,
+              "dpi_ok": true,
+              "png": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig1_four_ppo_training_m100_curves.png"
+            },
+            "fig2": {
+              "files_ok": true,
+              "binary_ok": true,
+              "source_file_ok": true,
+              "dpi_ok": true,
+              "png": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig2_dev300_c1_curves.png"
+            },
+            "fig3": {
+              "files_ok": true,
+              "binary_ok": true,
+              "source_file_ok": true,
+              "dpi_ok": true,
+              "png": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig3_val_seen_7strategies_2x2_bars.png"
+            },
+            "fig4": {
+              "files_ok": true,
+              "binary_ok": true,
+              "source_file_ok": true,
+              "dpi_ok": true,
+              "png": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig4_val_seen_sle.png"
+            },
+            "fig5": {
+              "files_ok": true,
+              "binary_ok": true,
+              "source_file_ok": true,
+              "dpi_ok": true,
+              "png": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig5_val_seen_pareto_sr_vs_latency.png"
+            },
+            "fig6": {
+              "files_ok": true,
+              "binary_ok": true,
+              "source_file_ok": true,
+              "dpi_ok": true,
+              "png": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig6_ppo_b_prior_correction_behavior.png"
+            }
+          },
+          "source_counts_ok": true
+        }
+      },
+      {
+        "id": 21,
+        "name": "final_report_15_items_and_c1_report",
+        "ok": true,
+        "evidence": {
+          "report": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/K11A_PPO_ABC_CLOSED_LOOP_FINAL_REPORT.md",
+          "chars": 25929,
+          "c1_report": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/reports/C1_SELECTION_REPORT.md"
+        }
+      },
+      {
+        "id": 22,
+        "name": "runtime_3gpu_ops_watchdog_progress_and_recovery_evidence",
+        "ok": true,
+        "evidence": {
+          "started_at": "2026-12-25 19:52:22",
+          "all_eval_done": true,
+          "progress_files": 2,
+          "watchdog_pid": 623989,
+          "recovery_log": true
+        }
+      },
+      {
+        "id": 23,
+        "name": "staged_git_pushes_verified_remote",
+        "ok": true,
+        "evidence": {
+          "stages_present": [
+            "1",
+            "1b",
+            "2A",
+            "2C",
+            "2B",
+            "3A",
+            "3C",
+            "3B"
+          ],
+          "required": [
+            "1",
+            "2A",
+            "2B",
+            "2C",
+            "3A",
+            "3B",
+            "3C"
+          ],
+          "last_commit": "d1782007ec68c94c459c9e6132fb5caa6009f6ad"
+        }
+      },
+      {
+        "id": 24,
+        "name": "completion_manifest_and_clean_stop_only_own_services",
+        "ok": false,
+        "evidence": {
+          "stop_info": null,
+          "manifest_written": false
+        }
+      }
+    ],
+    "path": "final_status/acceptance_24.json"
+  },
+  "audits": {
+    "checkpoint_integrity": "reports/CHECKPOINT_INTEGRITY_AUDIT.md",
+    "inference_consistency": "reports/PPO_INFERENCE_CONSISTENCY_AUDIT.md",
+    "baseline_reuse": "reports/BASELINE_REUSE_AUDIT.md",
+    "c1_selection": "reports/C1_SELECTION_REPORT.md",
+    "metrics_consistency": "audit/METRICS_CONSISTENCY_AUDIT.md",
+    "task_alignment": "audit/task_alignment_audit.csv",
+    "reward_recompute": "audit/reward_recompute_audit.csv"
+  },
+  "figures": [
+    "plots/fig1_four_ppo_training_m100_curves.png",
+    "plots/fig2_dev300_c1_curves.png",
+    "plots/fig3_val_seen_7strategies_2x2_bars.png",
+    "plots/fig4_val_seen_sle.png",
+    "plots/fig5_val_seen_pareto_sr_vs_latency.png",
+    "plots/fig6_ppo_b_prior_correction_behavior.png"
+  ],
+  "plots_manifest": "plots/plots_manifest.json",
+  "data_artifacts": {
+    "dev300_all_checkpoints": "dev300/dev300_all_checkpoints.csv",
+    "c1_selected_checkpoints": "dev300/c1_selected_checkpoints.csv",
+    "val_seen_7strategies_metrics": "data/val_seen_7strategies_metrics.csv",
+    "val_seen_task_rows_all": "data/val_seen_task_rows.csv.gz",
+    "comparison_abs_rel": "data/comparison_abs_rel.csv",
+    "bootstrap_vs_baselines": "data/bootstrap_paired_vs_baselines.csv",
+    "bootstrap_vs_original_ppo": "data/bootstrap_paired_vs_original_ppo.csv",
+    "bootstrap_vs_raga_sr": "data/bootstrap_paired_vs_raga_sr.csv",
+    "common_success_latency": "data/common_success_latency.csv",
+    "pareto_7": "data/pareto_7.csv",
+    "ppo_a_physical_stats": "data/ppo_a_physical_stats.csv",
+    "ppo_b_prior_correction_stats": "data/ppo_b_prior_correction_stats.csv",
+    "ppo_c_critic_stats": "data/ppo_c_critic_stats.csv",
+    "action_concentration": "data/action_concentration_val_seen.csv",
+    "analysis_summary": "data/analysis_summary.json",
+    "per_task_logs_dir": "val_seen/"
+  },
+  "evidence_hashes": {
+    "dev300/dev300_all_checkpoints.csv": "37008f2b4824e8a6c84fd3cdddaae61308c28adc1d0ec731147207dc0a70547b",
+    "dev300/c1_selected_checkpoints.csv": "537845011d2acceb78453ac285c80cb4754def2fddbdc56db496c6f14bad92ad",
+    "data/val_seen_7strategies_metrics.csv": "553fbfa27284e0f6327e09350754c7c907b989f2bea1c7a0c73122caedc6ad4f",
+    "data/val_seen_task_rows.csv.gz": "25dffb995f24b2c6d87fc4908198bcb52e97223bd8d5413de44e9f89b5fdfb5d",
+    "data/comparison_abs_rel.csv": "fa2c715a095a4cd0f132ea9fb7fda06950f2ffbbe5cd683bb4dbfe90b1aebf2b",
+    "data/bootstrap_paired_vs_baselines.csv": "9c86366527d511b3a214eacfc88f49f3ab5edcae70d721773208bbe2cbb93afc",
+    "data/common_success_latency.csv": "158318053fd3828cc761c77d0dd43395eac840f17a23495e2103f3e3d0887f2d",
+    "data/pareto_7.csv": "059113d707b3a57699d6488dc51c32b17e24d3769216ea56d24745acedfdbd04",
+    "audit/task_alignment_audit.csv": "03dc7b7bd0b1dade5c0868b5f98fc1cf162d83e6a6301bb6b3582f12acdb9cb3",
+    "audit/reward_recompute_audit.csv": "060a7de0d97cef1a49fd49b796f9578972ef1bf2a9ccb3c52701303ee179bad6",
+    "audit/METRICS_CONSISTENCY_AUDIT.md": "63ad25ccff2a02321aea46fffd5a6b98181abd3e83306cacffe5ead373b9a0af",
+    "reports/CHECKPOINT_INTEGRITY_AUDIT.md": "a9f5cd4bf8ee831db05e8a602c4af705a52e0038c02255d39639424678b175cc",
+    "reports/PPO_INFERENCE_CONSISTENCY_AUDIT.md": "b183c1409dc046a1029991f09d3f022d24b4b5aea8ea50e2be0b47c880986146",
+    "reports/BASELINE_REUSE_AUDIT.md": "af57aa58c9646e5c6909c1e8752140166d032a9ff5743a1f3c7f64eca5a7edc4",
+    "reports/C1_SELECTION_REPORT.md": "84aa21cc2347cc93c3d2df39efed058fdaf58a1476d338142462088c7d98131b",
+    "plots/plots_manifest.json": "238dd9c5f5afd8e6bfbb9c0bdc70fb5a81ed8cde38b6cd0e11c958ff1d04882e"
+  },
+  "git": {
+    "branch": "exp/citynav-mec-fixed50m-topdown",
+    "stage4_results_commit": null,
+    "stage4_results_remote_verified": null,
+    "staged_pushes": {
+      "1": {
+        "commit": "dbb5a7909f87f3ab5592439c70f96e715c4568d5",
+        "remote_verified": true
+      },
+      "1b": {
+        "commit": "0ddbb8e9413243416c9a4c2183fc36d8d8aefda0",
+        "remote_verified": true
+      },
+      "2A": {
+        "commit": "065ca1917819c08167cb883e08ea0c3f61bd2a41",
+        "remote_verified": true
+      },
+      "2C": {
+        "commit": "26f28bd1ef012aed7c368680c1a8a6796c6a277a",
+        "remote_verified": true
+      },
+      "2B": {
+        "commit": "24088f30277d70b339d8eb0b46a6e28f48209f03",
+        "remote_verified": true
+      },
+      "3A": {
+        "commit": "ac104256787379be26ed1848eb2cf939e342cd13",
+        "remote_verified": true
+      },
+      "3C": {
+        "commit": "d1782007ec68c94c459c9e6132fb5caa6009f6ad",
+        "remote_verified": true
+      },
+      "3B": {
+        "commit": "ba11b4acf568fbb75fbdb0e0ed39a05dc0dad8ad",
+        "remote_verified": true
+      }
+    }
+  },
+  "stop_status": null,
+  "final_meta": {},
+  "server_root": "/data/citynav_mec/runs/p9_k/k11a_ppo_abc_closed_loop",
+  "exclusions": "Only 7 strategies; no excluded algorithms; no retraining; no Val-Unseen/Test; reward/weights unchanged; no historical diagnostic LCSR fix; no historical experiment modifications.",
+  "notes": [
+    "All new results saved independently; historical K11-A PPO/fixed results reused after audit; training checkpoints/logs untouched.",
+    "Final figures PNG>=300dpi + PDF + source CSV; analysis and bootstrap reproducible with seed 20261222, 10000 reps.",
+    "Single training seed limitation; bootstrap captures task/map sampling uncertainty only."
+  ]
+}

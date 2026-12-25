@@ -402,9 +402,11 @@ def build_c1():
     hist_sel_ep = hist_sel[0]
     # verify C1 rule on historical rows
     def c1_key(row):
-        lsucc = fnum(row.get("success_avg_single_step_latency_ms"), float("inf"))
-        return (-float(row["avg_reward"]), -float(row["sr"]), float(lsucc), int(row["episode"]))
-    if min(hist_rows, key=c1_key)["episode"] != hist_sel_ep:
+        ar = row.get("avg_reward", row.get("dev300_avg_reward"))
+        sr = row.get("sr", row.get("SR", row.get("dev300_sr")))
+        lsucc = fnum(row.get("success_avg_single_step_latency_ms", row.get("dev300_success_avg_single_step_latency_ms")), float("inf"))
+        return (-float(ar), -float(sr), float(lsucc), int(row["episode"]))
+    if int(min(hist_rows, key=c1_key)["episode"]) != hist_sel_ep:
         raise RuntimeError("historical C1 selection does not match C1 rule")
     for r in hist_rows:
         ep = int(r["episode"])
@@ -454,7 +456,7 @@ def build_c1():
                 "checkpoint_sha256": comp.get("checkpoint_sha256", ""),
                 "n_tasks": int(comp.get("n_rows", met.get("n", 0))),
                 "n_success": int(met["n_success"]), "n_failure": int(met["n_failure"]),
-                "avg_reward": float(met["avg_reward"]), "SR": float(met["sr"]),
+                "avg_reward": float(met["avg_reward"]), "SR": float(met["sr"]), "sr": float(met["sr"]),
                 "L_success_ms": fnum(met.get("success_avg_single_step_latency_ms")),
                 "C_success_ms": fnum(met.get("success_avg_cumulative_latency_ms")),
                 "SLE": fnum(met.get("swse")), "LCSR_120": fnum(met.get("lcsr_120")),

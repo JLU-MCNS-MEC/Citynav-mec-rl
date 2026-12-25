@@ -1,0 +1,89 @@
+{
+  "schema": "k11a_ppo_abc_closed_loop_plots_manifest_v1",
+  "generated_at": "2026-12-26 00:22:10",
+  "dpi": 320,
+  "format": [
+    "png>=300dpi",
+    "pdf",
+    "source_csv"
+  ],
+  "colors": {
+    "orig_ppo": "#1f77b4",
+    "A": "#ff7f0e",
+    "B": "#2ca02c",
+    "C": "#9467bd",
+    "min_latency": "#9ecae1",
+    "max_quality_sr": "#6baed6",
+    "raga_sr": "#2171b5"
+  },
+  "figures": {
+    "fig1": {
+      "figure": "Fig1",
+      "title": "Training-only M100 curves (4 PPO, 1x3)",
+      "png": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig1_four_ppo_training_m100_curves.png",
+      "pdf": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig1_four_ppo_training_m100_curves.pdf",
+      "source_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/source/fig1_training_m100_curves.csv",
+      "source_original": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_improvement/data/training_m100_curves.csv",
+      "dpi": 320,
+      "n_rows": 24000,
+      "notes": "Training data only; Reward M100 y-axis zoomed and not forced 0-1; no extra smoothing; distinct line styles."
+    },
+    "fig2": {
+      "figure": "Fig2",
+      "title": "Dev-300 C1 curves (4 PPO, 1x2)",
+      "png": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig2_dev300_c1_curves.png",
+      "pdf": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig2_dev300_c1_curves.pdf",
+      "source_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/source/fig2_dev300_c1.csv",
+      "dpi": 320,
+      "n_rows": 44,
+      "notes": "C1 selected markers; Original PPO 11 candidates historical reuse after baseline audit."
+    },
+    "fig3": {
+      "figure": "Fig3",
+      "title": "Val-Seen 7-strategy 2x2 bars",
+      "png": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig3_val_seen_7strategies_2x2_bars.png",
+      "pdf": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig3_val_seen_7strategies_2x2_bars.pdf",
+      "source_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/source/fig3_val_seen_7strategies_bars.csv",
+      "dpi": 320,
+      "n_rows": 7
+    },
+    "fig4": {
+      "figure": "Fig4",
+      "title": "Val-Seen SLE bars with highlights",
+      "png": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig4_val_seen_sle.png",
+      "pdf": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig4_val_seen_sle.pdf",
+      "source_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/source/fig4_val_seen_sle.csv",
+      "dpi": 320,
+      "highlights": {
+        "overall_highest": "orig_ppo",
+        "sle_highest_ppo": "orig_ppo",
+        "sle_highest_fixed": "raga_sr"
+      }
+    },
+    "fig5": {
+      "figure": "Fig5",
+      "title": "Val-Seen SR vs L_success Pareto scatter",
+      "png": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig5_val_seen_pareto_sr_vs_latency.png",
+      "pdf": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig5_val_seen_pareto_sr_vs_latency.pdf",
+      "source_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/source/fig5_val_seen_pareto_sr_latency.csv",
+      "dpi": 320,
+      "pareto_front": [
+        "min_latency",
+        "raga_sr",
+        "orig_ppo",
+        "max_quality_sr"
+      ]
+    },
+    "fig6": {
+      "figure": "Fig6",
+      "title": "PPO-B prior correction behavior",
+      "png": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig6_ppo_b_prior_correction_behavior.png",
+      "pdf": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/fig6_ppo_b_prior_correction_behavior.pdf",
+      "source_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/plots/source/fig6_ppo_b_prior_correction.csv",
+      "dpi": 320,
+      "notes": "Descriptive association; no causal interpretation; no excluded algorithms."
+    }
+  },
+  "script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/scripts/abc_plot.py",
+  "scope_note": "Only 7 strategies (Original PPO, PPO-A, PPO-B, PPO-C, Min-Latency, Max-Quality-SR, RAGA-SR); no excluded algorithms."
+}

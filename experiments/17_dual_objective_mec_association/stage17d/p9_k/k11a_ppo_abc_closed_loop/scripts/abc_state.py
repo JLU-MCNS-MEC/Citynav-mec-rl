@@ -29,6 +29,19 @@ EPISODES = list(ic.CONFIG["evaluation"]["checkpoint_episodes"])
 VNAME = ic.VARIANT_MAP
 
 
+def pid_alive(pid, marker=None):
+    """Return True if pid is alive, owned by current uid, and optionally cmdline contains marker."""
+    try:
+        pid = int(pid)
+        p = Path(f"/proc/{pid}")
+        if not p.exists() or p.stat().st_uid != __import__("os").getuid():
+            return False
+        raw = (p / "cmdline").read_bytes().decode("utf-8", "replace").replace("\x00", " ")
+        return True if marker is None else (marker in raw)
+    except Exception:
+        return False
+
+
 def read_json(p, default=None):
     try:
         return json.loads(Path(p).read_text())

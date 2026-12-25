@@ -32,8 +32,13 @@ BRANCH = fc.CONFIG["branch"]
 
 
 def git(args, timeout=300):
-    r = subprocess.run(["git"] + args, cwd=str(REPO), capture_output=True, text=True, timeout=timeout)
-    return r.returncode, r.stdout, r.stderr
+    try:
+        r = subprocess.run(["git"] + args, cwd=str(REPO), capture_output=True, text=True, timeout=timeout)
+        return r.returncode, r.stdout, r.stderr
+    except subprocess.TimeoutExpired as e:
+        out = e.stdout.decode("utf-8", "replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
+        err = e.stderr.decode("utf-8", "replace") if isinstance(e.stderr, bytes) else (e.stderr or "")
+        return 124, out, (err + f"\nGIT_TIMEOUT after {timeout}s: git " + " ".join(args))[-1500:]
 
 
 def current_head():
@@ -42,7 +47,7 @@ def current_head():
 
 
 def fetch_remote_head():
-    rc, out, err = git(["fetch", "origin", f"refs/heads/{BRANCH}"], 180)
+    rc, out, err = git(["fetch", "origin", f"refs/heads/{BRANCH}"], 300)
     if rc != 0:
         raise RuntimeError(f"fetch failed: {(err or out)[-800:]}")
     rc, out, _ = git(["rev-parse", "FETCH_HEAD"], 30)
@@ -114,6 +119,8 @@ def expand_key_files(key_files):
         if lp.is_dir():
             for p in sorted(lp.rglob("*")):
                 if p.is_file():
+                    if "__pycache__" in p.parts or p.suffix in (".pyc", ".pyo"):
+                        continue
                     rel_p = str(p.relative_to(REPO)).replace("\\", "/")
                     if rel_p not in seen:
                         seen.add(rel_p); out.append(rel_p)
@@ -165,7 +172,7 @@ def commit_and_push(message, key_files, max_attempts=5, verify_files=None):
         for pa in range(4):
             rc, out, err = git(["-c", "http.version=HTTP/1.1", "-c", "http.lowSpeedLimit=1000",
                                 "-c", "http.lowSpeedTime=60", "-c", "http.postBuffer=524288000",
-                                "push", "origin", f"HEAD:{BRANCH}"], 180)
+                                "push", "origin", f"HEAD:{BRANCH}"], 900)
             if rc == 0:
                 push_ok = True; break
             push_err = ((err or out) or "")[-1000:]

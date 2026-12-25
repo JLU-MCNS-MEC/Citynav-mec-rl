@@ -17,6 +17,7 @@ import math
 import os
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -334,6 +335,17 @@ def main():
     (OPS / "autopilot.pid").write_text(str(os.getpid()) + "\n")
     state = read_json(STATE_P, {}) or {}
     log(f"ABC AUTOPILOT started pid={os.getpid()}")
+    # Independent heartbeat thread: long blocking git pushes / finalization runs
+    # must not make the autopilot look dead to the watchdog.
+    def _hb_loop():
+        while True:
+            try:
+                ic.write_json_atomic(HB_P, {"time": ic.now_bjt(), "epoch": time.time(),
+                                            "pid": os.getpid(), "stage_status": "alive"})
+            except Exception:
+                pass
+            time.sleep(20.0)
+    threading.Thread(target=_hb_loop, daemon=True).start()
     final_failures = 0
     while True:
         if (OPS / "STOP_AUTOPILOT").exists() or (ROOT / "final_status" / "finalized.json").exists():

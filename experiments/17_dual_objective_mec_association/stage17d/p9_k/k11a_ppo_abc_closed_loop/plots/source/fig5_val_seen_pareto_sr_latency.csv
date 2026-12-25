@@ -1,0 +1,8 @@
+strategy_key,strategy_label,group,SR_pct,L_success_ms,on_pareto_front_7,on_pareto_front_4ppo,dominated_by_7,dominated_by_4ppo
+orig_ppo,Original PPO,DRL,54.24339471577262,116.76247560186458,True,True,,
+A,PPO-A,DRL,48.79903923138511,113.47573491378796,False,True,raga_sr,
+B,PPO-B,DRL,47.59807846277022,96.57644029443486,False,True,min_latency;raga_sr,
+C,PPO-C,DRL,48.71897518014411,124.15625022333127,False,False,orig_ppo;A;raga_sr,orig_ppo;A
+min_latency,Min-Latency,Fixed,48.238590872698154,91.03144414844016,True,False,,
+max_quality_sr,Max-Quality-SR,Fixed,58.32666132906324,171.98983701423293,True,False,,
+raga_sr,RAGA-SR,Fixed,49.03923138510808,91.06767850684157,True,False,,
