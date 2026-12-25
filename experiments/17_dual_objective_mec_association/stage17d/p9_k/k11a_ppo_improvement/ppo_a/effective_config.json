@@ -1,0 +1,112 @@
+{
+  "experiment": "K11-A-PPO-A",
+  "variant": "K11-A-PPO-A",
+  "variant_key": "A",
+  "algorithm": "ppo",
+  "state_mode": "pred",
+  "state_dim": 159,
+  "action_dim": 10,
+  "episodes": 6000,
+  "schedule": 4000,
+  "seed": 42,
+  "reward_family": "K10",
+  "k10_config": "K10-A",
+  "alpha": 0.1,
+  "beta": 0.9,
+  "lambda_hist": 0.0,
+  "d_ref_ms": 400.0,
+  "gamma": 1.0,
+  "state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+  "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+  "orders_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+  "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+  "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+  "predictor_sha": {
+    "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+    "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+  },
+  "config": {
+    "gamma": 1.0,
+    "episodes": 6000,
+    "seed": 42,
+    "batch": 128,
+    "warmup": 0,
+    "replay_cap": 50000,
+    "hidden": 256,
+    "lr_dqn": 0.0001,
+    "lr_actor": 0.0003,
+    "tau": 0.005,
+    "target_sync_steps": 200,
+    "ppo_epochs": 4,
+    "ppo_clip": 0.2,
+    "gae_lambda": 0.95,
+    "eval_every": 500,
+    "sac_eta": 0.5,
+    "policy_delay": 2,
+    "sac_critic_clip": 1.0,
+    "lambda_quality": 1.0,
+    "lambda_latency": 0.5,
+    "ppo_minibatch": 128,
+    "ppo_entropy": 0.001,
+    "ppo_target_kl": 0.02,
+    "ppo_gae_lambda": 0.99,
+    "sac_alpha_init": 0.0003,
+    "sac_alpha_min": 1e-05,
+    "sac_alpha_max": 0.001,
+    "sac_auto_alpha": true,
+    "update_every": 4,
+    "gradient_clip": 1.0,
+    "value_loss_coef": 0.5,
+    "lr_schedule_episodes": 4000,
+    "lr_final": 0.0001,
+    "_pool": {
+      "version": "stage14r",
+      "sha256": {
+        "small": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+        "medium": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+        "ts": "92f7e9caf135ee8c2a5cc19b219b19ec3e619730abb3a764b85dde88eb37e938",
+        "tm": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+        "large": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b"
+      },
+      "checkpoints": {
+        "small": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt",
+        "medium": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt",
+        "ts": "/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt",
+        "tm": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt",
+        "large": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt"
+      }
+    },
+    "improvement_variant": "K11-A-PPO-A"
+  },
+  "ppo_rollout": 2048,
+  "method": {
+    "eta_phy": 0.1,
+    "latency_tie_tol_ms": 1e-09,
+    "energy_tie_tol_j": 1e-12
+  },
+  "q_meta": {
+    "order": [
+      "small",
+      "medium",
+      "ts",
+      "tm",
+      "large"
+    ],
+    "q_sr": [
+      0.4633333384990692,
+      0.3166666626930237,
+      0.6033333539962769,
+      0.5,
+      0.5533333420753479
+    ],
+    "q_f1": [
+      0.61324542760849,
+      0.5994740128517151,
+      0.6459113955497742,
+      0.6421293020248413,
+      0.6394591927528381
+    ],
+    "prior_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+    "prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914"
+  }
+}
