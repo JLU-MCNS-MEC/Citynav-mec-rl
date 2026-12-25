@@ -1,6 +1,6 @@
 # K11-A PPO 改进实验最终状态（Training-Only）
 
-- 生成时间：2026-12-25 17:25:07
+- 生成时间：2026-12-25 17:26:00
 - 累计运行时间：5.445 h (19604 s)
 - **范围**：按用户 2026-12-25 指令，仅完成训练；Dev-300 C1 筛选与 Val-Seen 2498 闭环验证已跳过；不包含任何闭环性能声称。
 - 验收检查：32/32 通过；all_passed=True
@@ -39,6 +39,21 @@
 - [x] no_checkpoint_binaries_in_repo_dir: hits=[]
 - [x] historical_diagnostic_tracked_files_untouched: git tracked status output=
 - [x] tracked_no_heavy_binaries: hits=[]
+
+## GitHub 推送核验
+
+```json
+{
+  "result_commit": "049d1761b3a054b6edc908256355c8be578baa1b",
+  "result_pushed": true,
+  "result_remote_verified": true,
+  "time": "2026-12-25 17:25:39",
+  "final_commit": "e69af11f96308aba66e8539d56f657f6c4570c4c",
+  "final_remote_verified": true,
+  "marker_commit": "b977979cb07b90bc8df16a4b70c09597d365ab2a",
+  "marker_remote_verified": true
+}
+```
 
 ## 训练窗口摘要（last50 / last10）
 
