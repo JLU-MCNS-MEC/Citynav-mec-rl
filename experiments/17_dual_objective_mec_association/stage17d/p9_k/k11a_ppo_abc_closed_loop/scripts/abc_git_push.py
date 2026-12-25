@@ -101,11 +101,40 @@ def verify_remote_files(commit, key_files):
             "errors": errs, "checked_files": checked, "checked_at": fc.now_bjt()}
 
 
-def commit_and_push(message, key_files, max_attempts=5):
+def expand_key_files(key_files):
+    """Expand local key file/dir paths to repo-relative file paths (for git add + verification)."""
+    out = []
+    seen = set()
+    for k in key_files:
+        rk = str(k).replace("\\", "/")
+        if rk.startswith(REL + "/"):
+            lp = REPO / rk
+        else:
+            lp = REPO / rk if (REPO / rk).exists() else (ROOT / rk)
+        if lp.is_dir():
+            for p in sorted(lp.rglob("*")):
+                if p.is_file():
+                    rel_p = str(p.relative_to(REPO)).replace("\\", "/")
+                    if rel_p not in seen:
+                        seen.add(rel_p); out.append(rel_p)
+        elif lp.exists():
+            rel_p = str(lp.relative_to(REPO)).replace("\\", "/")
+            if rel_p not in seen:
+                seen.add(rel_p); out.append(rel_p)
+    if not out:
+        raise RuntimeError(f"no existing key files to stage: {key_files}")
+    bad_keys = [p for p in out if not p.startswith(REL + "/")]
+    if bad_keys:
+        raise RuntimeError(f"refuse key path outside experiment dir: {bad_keys[:10]}")
+    return out
+
+
+def commit_and_push(message, key_files, max_attempts=5, verify_files=None):
     rc, out, _ = git(["branch", "--show-current"], 30)
     if rc != 0 or out.strip() != BRANCH:
         raise RuntimeError(f"not on branch {BRANCH}: {out.strip()}")
-    paths = [REL]
+    paths = expand_key_files(key_files)
+    verify_paths = expand_key_files(verify_files) if verify_files else paths
     for attempt in range(max_attempts):
         rc, out, err = git(["add", "--"] + paths, 600)
         if rc != 0:
@@ -114,11 +143,16 @@ def commit_and_push(message, key_files, max_attempts=5):
             raise RuntimeError(f"git add failed: {(err or out)[-1000:]}")
         rc, staged, _ = git(["diff", "--cached", "--name-only"], 60)
         staged_files = [x.strip() for x in staged.splitlines() if x.strip()]
-        bad = [f for f in staged_files if not f.startswith(REL + "/")]
-        if bad:
-            # unstage only our paths
-            git(["restore", "--staged", "--"] + paths, 60)
-            raise RuntimeError(f"refuse commit outside experiment dir: {bad[:10]}")
+        if staged_files:
+            bad = [f for f in staged_files if not f.startswith(REL + "/")]
+            if bad:
+                # unstage only our paths
+                git(["restore", "--staged", "--"] + paths, 60)
+                raise RuntimeError(f"refuse commit outside experiment dir (pre-staged): {bad[:10]}")
+            bad_sel = [f for f in staged_files if f not in set(paths)]
+            if bad_sel:
+                git(["restore", "--staged", "--"] + paths, 60)
+                raise RuntimeError(f"non-selected files staged under experiment dir: {bad_sel[:10]}")
         if staged_files:
             rc, out, err = git(["commit", "-m", message + "\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>"], 300)
             if rc != 0:
@@ -139,7 +173,7 @@ def commit_and_push(message, key_files, max_attempts=5):
         if not push_ok:
             # might be non-fast-forward because another own experiment pushed after our local commit;
             # verify our commit is in remote history and contents match
-            ver0 = verify_remote_files(commit, key_files)
+            ver0 = verify_remote_files(commit, verify_paths)
             if ver0["remote_verified"]:
                 return {"commit": commit, "pushed": True, "remote_verified": True,
                         "files_count": len(staged_files), "message": message,
@@ -147,7 +181,7 @@ def commit_and_push(message, key_files, max_attempts=5):
                         "note": "push rejected but commit/content verified in remote history via ancestry+API",
                         "push_error": push_err, "time": fc.now_bjt()}
             time.sleep(5 + attempt * 5); continue
-        ver = verify_remote_files(commit, key_files)
+        ver = verify_remote_files(commit, verify_paths)
         if ver["remote_verified"]:
             return {"commit": commit, "pushed": True, "remote_verified": True,
                     "files_count": len(staged_files), "message": message,
@@ -162,17 +196,27 @@ def main():
     ap.add_argument("--stage", required=True)
     ap.add_argument("--message", required=True)
     ap.add_argument("--key", action="append", default=[])
+    ap.add_argument("--verify-key", action="append", default=[])
     args = ap.parse_args()
-    keys = [f"{REL}/{k.lstrip('/')}" for k in args.key] if args.key else [
-        f"{REL}/configs/config.json", f"{REL}/README.md"]
-    res = commit_and_push(args.message, keys)
+    def fmt(k):
+        k = str(k).lstrip("/")
+        return k if k.startswith(REL + "/") else f"{REL}/{k}"
+    keys = [fmt(k) for k in args.key] if args.key else [
+        fmt("configs/config.json"), fmt("README.md")]
+    vkeys = [fmt(k) for k in args.verify_key] if args.verify_key else None
+    res = commit_and_push(args.message, keys, verify_files=vkeys)
     res["stage"] = args.stage
-    fc.write_json_atomic(fc.OPS / "push_status.json", {"last_stage": args.stage, "last_commit": res["commit"],
-                                                        "remote_verified": True, "time": fc.now_bjt(),
-                                                        "stages": {str(args.stage): res}})
-    fc.write_json_atomic(ROOT / "logs" / "git_push_status.json", {"last_stage": args.stage, "last_commit": res["commit"],
-                                                                   "remote_verified": True, "time": fc.now_bjt(),
-                                                                   "stages": {str(args.stage): res}})
+    for sp in (Path(fc.CONFIG["server_root"]) / "ops" / "push_status.json", ROOT / "logs" / "git_push_status.json"):
+        prev = {}
+        try:
+            prev = json.loads(sp.read_text())
+        except Exception:
+            prev = {}
+        stages = dict(prev.get("stages") or {})
+        stages[str(args.stage)] = res
+        fc.write_json_atomic(sp, {"last_stage": args.stage, "last_commit": res["commit"],
+                                  "remote_verified": True, "time": fc.now_bjt(),
+                                  "stages": stages})
     print(json.dumps(res, ensure_ascii=False, indent=2))
 
 

@@ -93,6 +93,37 @@ def check_ops_report():
             subprocess.run([PY, "-I", str(HERE / "abc_state.py"), "--report", "--trigger", "watchdog_recovery"], timeout=300)
 
 
+def restart_autopilot(reason):
+    if (ROOT / "final_status" / "finalized.json").exists() or (OPS / "STOP_AUTOPILOT").exists() or (OPS / "STOP_WATCHDOG").exists():
+        return None
+    try:
+        old = int((OPS / "autopilot.pid").read_text().strip())
+        if _own_pid_alive(old, "abc_autopilot.py"):
+            os.kill(old, signal.SIGTERM); time.sleep(2)
+    except Exception:
+        pass
+    lf = open(LOG_ROOT / "autopilot_console.log", "ab")
+    env = os.environ.copy(); env["PYTHONUNBUFFERED"] = "1"
+    env.pop("CUDA_VISIBLE_DEVICES", None)
+    p = subprocess.Popen([PY, "-I", str(HERE / "abc_autopilot.py")], cwd=str(ROOT), env=env,
+                         stdout=lf, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+    lf.close()
+    anomaly("autopilot_restart", reason, f"new_autopilot_pid={p.pid}")
+    return p.pid
+
+
+def check_autopilot():
+    if (ROOT / "final_status" / "finalized.json").exists() or (OPS / "STOP_AUTOPILOT").exists() or (OPS / "STOP_WATCHDOG").exists():
+        return
+    hb = st.read_json(OPS / "autopilot_heartbeat.json", {}) or {}
+    pid = hb.get("pid"); age = time.time() - float(hb.get("epoch", 0))
+    alive = bool(pid and _own_pid_alive(pid, "abc_autopilot.py"))
+    if not alive:
+        restart_autopilot(f"autopilot process dead pid={pid}")
+    elif age > 300:
+        restart_autopilot(f"autopilot heartbeat stale {age:.0f}s")
+
+
 def _scan_formal():
     out = {"screen": {}, "val": {}}
     for o in st.own_proc_scan():
@@ -233,6 +264,7 @@ def main():
         try:
             now = time.time()
             check_ops_report()
+            check_autopilot()
             if now - last_full >= args.full_every or last_full == 0.0:
                 procs = check_duplicates_and_progress()
                 snap = check_resources()
