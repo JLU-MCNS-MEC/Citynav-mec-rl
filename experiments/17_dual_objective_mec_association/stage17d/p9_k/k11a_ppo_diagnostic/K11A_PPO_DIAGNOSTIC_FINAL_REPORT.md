@@ -222,3 +222,13 @@ ep6000 确定性 Dev-300 全部 19801 步中，PPO 与先验 A/B 的动作一致
 - 优先级 P3/P4：差异化 GAE（D）目前只有离线 λ 敏感性，缺少双 Critic/训练证据，暂缓；组合方案（F）应在 B/C/E 单因素验证后再考虑。
 - 后续训练建议保持原始奖励与评价协议、分别做单因素消融、报告多 seed 与配对地图聚类置信区间，不把未训练过的双 Critic/残差 Actor 当作已有效。
 
+
+## 附录：GitHub提交与最终链接
+
+- 结果提交（stage4）：`cfad117b9ccad7fc859860b26adc6cab3a2600ca`
+- 报告固定链接：`https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/blob/cfad117b9ccad7fc859860b26adc6cab3a2600ca/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_diagnostic/K11A_PPO_DIAGNOSTIC_FINAL_REPORT.md`
+- 图表目录：`https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/cfad117b9ccad7fc859860b26adc6cab3a2600ca/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_diagnostic/plots`
+- 源数据目录：`https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/cfad117b9ccad7fc859860b26adc6cab3a2600ca/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_diagnostic/data`
+- 指标Bootstrap/诊断表：`https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/tree/cfad117b9ccad7fc859860b26adc6cab3a2600ca/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_diagnostic/data`
+
+注：metadata 核验提交随后记录最终远端核验与验收清单；最终汇报使用 metadata 提交固定链接。

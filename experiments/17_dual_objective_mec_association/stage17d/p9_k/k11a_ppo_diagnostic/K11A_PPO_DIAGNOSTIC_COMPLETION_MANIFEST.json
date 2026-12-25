@@ -1,6 +1,6 @@
 {
   "schema": "K11A_PPO_DIAGNOSTIC_COMPLETION_MANIFEST_v1",
-  "generated_at": "2026-12-25 11:07:44",
+  "generated_at": "2026-12-25 11:08:08",
   "experiment": "K11-A-PPO-Diagnostic",
   "branch": "exp/citynav-mec-fixed50m-topdown",
   "prior_reference_commit": "3684842259cc51de4b4c054333909c3f79333f69",
@@ -165,9 +165,9 @@
     "reports/quality_source_audit.json"
   ],
   "acceptance": {
-    "all_pass": false,
+    "all_pass": true,
     "n_checks": 19,
-    "n_pass": 17,
+    "n_pass": 19,
     "checks": {
       "01_original_ppo_implementation_and_params_audited": {
         "pass": true,
@@ -238,22 +238,27 @@
         "detail": "all 6 checkpoints SHA256 unchanged vs pre-run snapshot"
       },
       "18_github_push_and_remote_verified": {
-        "pass": false,
+        "pass": true,
         "detail": "result/metadata commits pushed non-force and remote files SHA verified"
       },
       "19_no_residual_experiment_processes": {
-        "pass": false,
+        "pass": true,
         "detail": "ops/watchdog/workers stopped; GPU released"
       }
     },
-    "generated_at": "2026-12-25 11:07:44"
+    "generated_at": "2026-12-25 11:08:07"
   },
   "github_links": null,
   "files": [
     {
+      "path": "K11A_PPO_DIAGNOSTIC_COMPLETION_MANIFEST.json",
+      "bytes": 37253,
+      "sha256": "f38dec68652261be080872bc4cb65ac6d9ffa1e6895566b7f65ff549e9c218b4"
+    },
+    {
       "path": "K11A_PPO_DIAGNOSTIC_FINAL_REPORT.md",
-      "bytes": 53813,
-      "sha256": "86b3855de20566890e7a0a1d76cb2b7d04064c13338d54679b0f60e15f7b2949"
+      "bytes": 54895,
+      "sha256": "5e871daec7020990b082e45b4d9df8ae629c1cf7da0310d7722a17772e734268"
     },
     {
       "path": "K11A_PPO_DIAGNOSTIC_START_REPORT.md",
@@ -267,8 +272,8 @@
     },
     {
       "path": "STATUS.md",
-      "bytes": 2750,
-      "sha256": "865dc0ad89b34e6357187f8284bcc7d58b534551af42bf88332791b176399b86"
+      "bytes": 2554,
+      "sha256": "42574ec8cdc7e7cac580a40f23279ce9f9e3d6cf01948398df46422b4f38e6ea"
     },
     {
       "path": "configs/config.json",
@@ -343,7 +348,7 @@
     {
       "path": "data/checkpoint_sha_after.json",
       "bytes": 2539,
-      "sha256": "1e83d0ea369d191d80085cabe34cd50acf2a061d2c042678164da88023b00f54"
+      "sha256": "ad8ab24d305f8ca7461622dd389de2d69b1e6fb108c3f9ea10c08604866c59dc"
     },
     {
       "path": "data/checkpoint_sha_before.json",
@@ -597,8 +602,8 @@
     },
     {
       "path": "data/status_runtime.json",
-      "bytes": 29536,
-      "sha256": "9114070bf5ed71ba08cad206fd3f4decce30c2033773614a2860fa161acdba0e"
+      "bytes": 28649,
+      "sha256": "37c3d566f7f2f7c53102b742c1675559970628cab54fbde0a548e8c0c3f62ea4"
     },
     {
       "path": "data/step_data_manifest.json",
@@ -637,13 +642,18 @@
     },
     {
       "path": "final_status/ACCEPTANCE_CHECKLIST.json",
-      "bytes": 3047,
-      "sha256": "3b7328f193f7706bad97342a8967d35b768c10b7f57efcc9982116f6422ad0e4"
+      "bytes": 3044,
+      "sha256": "33486399f7d65bbb4ab59baf427ae6d2a6c00fe5431b618019aace6475b66052"
     },
     {
       "path": "final_status/ACCEPTANCE_CHECKLIST.md",
-      "bytes": 2330,
-      "sha256": "583a01b1204dbcddc23a4d5785b0ddc8ac3af7913203261765c20cb535dacfac"
+      "bytes": 2331,
+      "sha256": "f54c6bdc0e38e76aff34eaaae3cf2493d109150af4adbb04d342832ac523d64f"
+    },
+    {
+      "path": "final_status/FINAL_VERIFICATION.json",
+      "bytes": 3660,
+      "sha256": "672f888f57f686f72b7441633d378e762930591942a83356191daa8a34e4fdfe"
     },
     {
       "path": "plots/fig1_dual_objective_reward_return.pdf",
@@ -882,8 +892,8 @@
     },
     {
       "path": "progress.json",
-      "bytes": 29536,
-      "sha256": "9114070bf5ed71ba08cad206fd3f4decce30c2033773614a2860fa161acdba0e"
+      "bytes": 28649,
+      "sha256": "37c3d566f7f2f7c53102b742c1675559970628cab54fbde0a548e8c0c3f62ea4"
     },
     {
       "path": "reports/BRANCH_SMOKE_REPORT.md",
@@ -1036,5 +1046,5 @@
       "sha256": "aa75172018951ea49784b5d9d9c2f3da7e9599871ddf69a6ad18de156bf20eee"
     }
   ],
-  "n_files": 157
+  "n_files": 159
 }

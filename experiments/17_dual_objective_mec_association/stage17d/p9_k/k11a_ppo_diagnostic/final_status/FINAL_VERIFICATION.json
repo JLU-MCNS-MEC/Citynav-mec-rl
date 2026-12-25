@@ -1,0 +1,100 @@
+{
+  "schema": "K11A_PPO_DIAGNOSTIC_FINAL_VERIFICATION_v1",
+  "generated_at": "2026-12-25 11:08:07",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "result_commit": "cfad117b9ccad7fc859860b26adc6cab3a2600ca",
+  "result_remote_verified": true,
+  "acceptance": {
+    "all_pass": true,
+    "n_checks": 19,
+    "n_pass": 19,
+    "checks": {
+      "01_original_ppo_implementation_and_params_audited": {
+        "pass": true,
+        "detail": "ActorCritic17/PPO/rollout buffer/GAE/optimizer audited from code and checkpoint config"
+      },
+      "02_episode6000_formal_checkpoint_verified": {
+        "pass": true,
+        "detail": "selected ep=6000, sha=2a195f1a4f3db906..."
+      },
+      "03_reward_decomposition_numeric_consistency_pass": {
+        "pass": true,
+        "detail": "17 checks all pass; see reward_decomposition_check.csv"
+      },
+      "04_dual_objective_return_distribution_done": {
+        "pass": true,
+        "detail": "det/stoch distributions, correlations, progress/task-length groups saved"
+      },
+      "05_original_gae_recomputed": {
+        "pass": true,
+        "detail": "recomputed per-step GAE; recompute vs stored max err=0.0; buffer audit rows=6211"
+      },
+      "06_same_state_counterfactual_advantage_estimation_done": {
+        "pass": true,
+        "detail": "states=100, branches=2997, state-actions=999; MC estimate labeled"
+      },
+      "07_policy_gradient_conflict_done": {
+        "pass": true,
+        "detail": "states=100, conflict rate=0.5"
+      },
+      "08_critic_value_error_analysis_done": {
+        "pass": true,
+        "detail": "checkpoint rows=35; calibration and progress tables present"
+      },
+      "09_gae_lambda_offline_analysis_done": {
+        "pass": true,
+        "detail": "lambdas=[0.9, 0.95, 0.97, 0.99, 1.0]; rows=210"
+      },
+      "10_same_expert_latency_law_utilization_done": {
+        "pass": true,
+        "detail": "regret groups=109, dominance groups=77, perturbation rows=24000"
+      },
+      "11_ep6000_ppo_seml_paired_test_done": {
+        "pass": true,
+        "detail": "baseline SR=0.5533333333333333, SEML SR=0.5533333333333333"
+      },
+      "12_basic_association_prior_utilization_done": {
+        "pass": true,
+        "detail": "prior A/B action/expert agreement and MC counterfactual comparison present"
+      },
+      "13_all_main_csv_and_stats_reproducible": {
+        "pass": true,
+        "detail": "18/18 required main files present; scripts deterministic"
+      },
+      "14_all_figures_complete": {
+        "pass": true,
+        "detail": "figures=7, dpi=320, source_csv=32"
+      },
+      "15_final_research_direction_recommendations_done": {
+        "pass": true,
+        "detail": "FINAL_REPORT with 15 sections, Q1-Q12 and candidate method evidence table"
+      },
+      "16_no_model_training_confirmed": {
+        "pass": true,
+        "detail": "no optimizer.step in diagnostic scripts; frozen inference/autograd-grad only"
+      },
+      "17_original_checkpoint_checksums_unchanged": {
+        "pass": true,
+        "detail": "all 6 checkpoints SHA256 unchanged vs pre-run snapshot"
+      },
+      "18_github_push_and_remote_verified": {
+        "pass": true,
+        "detail": "result/metadata commits pushed non-force and remote files SHA verified"
+      },
+      "19_no_residual_experiment_processes": {
+        "pass": true,
+        "detail": "ops/watchdog/workers stopped; GPU released"
+      }
+    },
+    "generated_at": "2026-12-25 11:08:07"
+  },
+  "manifest_summary": {
+    "n_files": 159
+  },
+  "checkpoint_immutable": true,
+  "no_training": true,
+  "residual_clear": true,
+  "residual_processes": [],
+  "swga_dir_restored": false,
+  "status_build_error": null
+}
