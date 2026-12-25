@@ -1,0 +1,123 @@
+{
+  "schema": "k11a_ppo_latency_perturbation_sensitivity_v1",
+  "generated_at": "2026-12-25 10:18:22",
+  "n_sampled_eligible_states_total": 19631,
+  "n_sampled_states_used": 2000,
+  "n_delta_perturbations_valid": 24000,
+  "n_order_flip_valid": 482,
+  "skipped_due_feasibility_change": 0,
+  "skipped_due_nonpositive_latency_or_field": 1518,
+  "baseline_state_field_consistency_mismatches": 0,
+  "delta_ms_list": [
+    -20,
+    -10,
+    -5,
+    5,
+    10,
+    20
+  ],
+  "state_sync_fields": "base comm/100, base e2e/100, candidate latency/400, candidate energy/360000, deadline mask, feasible mask; predictor/Q_SR/past cumulative latency/energy unchanged",
+  "aggregate_rates": {
+    "action_change_rate": 0.020416666666666666,
+    "prob_changed_rate": 0.9997916666666666,
+    "expected_direction_rate": 0.899375,
+    "monotonicity_violation_rate": 0.10041666666666667
+  },
+  "bootstrap_map_cluster_10000_seed_20261222": {
+    "action_changed": {
+      "point": 0.020416666666666666,
+      "ci_low_95": 0.015745192307692307,
+      "ci_high_95": 0.026190870588806363
+    },
+    "monotonicity_violation": {
+      "point": 0.10041666666666667,
+      "ci_low_95": 0.07217773280773553,
+      "ci_high_95": 0.13198663512365144
+    },
+    "direction_expected": {
+      "point": 0.899375,
+      "ci_low_95": 0.8678883210874003,
+      "ci_high_95": 0.9275209979098779
+    }
+  },
+  "by_delta": [
+    {
+      "delta_ms": -20,
+      "n": 4000,
+      "mean_prob_delta_target": 0.025734059543060024,
+      "expected_direction_rate": 0.90025,
+      "monotonicity_violation_rate": 0.0995,
+      "action_change_rate": 0.0075
+    },
+    {
+      "delta_ms": -10,
+      "n": 4000,
+      "mean_prob_delta_target": 0.013317680728041497,
+      "expected_direction_rate": 0.90125,
+      "monotonicity_violation_rate": 0.09875,
+      "action_change_rate": 0.00425
+    },
+    {
+      "delta_ms": -5,
+      "n": 4000,
+      "mean_prob_delta_target": 0.006769547293755477,
+      "expected_direction_rate": 0.89975,
+      "monotonicity_violation_rate": 0.1,
+      "action_change_rate": 0.00225
+    },
+    {
+      "delta_ms": 5,
+      "n": 4000,
+      "mean_prob_delta_target": -0.006986426177658827,
+      "expected_direction_rate": 0.8985,
+      "monotonicity_violation_rate": 0.10075,
+      "action_change_rate": 0.016
+    },
+    {
+      "delta_ms": 10,
+      "n": 4000,
+      "mean_prob_delta_target": -0.014179288440883332,
+      "expected_direction_rate": 0.899,
+      "monotonicity_violation_rate": 0.101,
+      "action_change_rate": 0.0305
+    },
+    {
+      "delta_ms": 20,
+      "n": 4000,
+      "mean_prob_delta_target": -0.0291409175650434,
+      "expected_direction_rate": 0.8975,
+      "monotonicity_violation_rate": 0.1025,
+      "action_change_rate": 0.062
+    }
+  ],
+  "order_flip_summary": {
+    "condition": "order_flip_to_5ms_faster",
+    "stratum": "all",
+    "stratum_value": "all",
+    "n_perturbations": 482,
+    "action_change_rate": 0.022821576763485476,
+    "expert_change_rate": 0.016597510373443983,
+    "prob_changed_rate": 1.0,
+    "expected_direction_rate": 0.8692946058091287,
+    "monotonicity_violation_rate": 0.13070539419087138,
+    "mean_prob_delta_target": 0.02342776240448751,
+    "mean_abs_prob_delta_target": 0.023432708702065323,
+    "switched_to_target_rate": 0.006224066390041493,
+    "mean_base_prob_target": 0.18356406061879532,
+    "mean_new_prob_target": 0.20699182302328287
+  },
+  "local_sensitivity": {
+    "n_pairs": 4000,
+    "mean_dprob_dms": -0.0013755973471414305,
+    "median_dprob_dms": -0.00039620697498321533,
+    "share_nonpositive_sensitivity_violation": 0.10025,
+    "note": "local sensitivity = (p(prob at +5ms) - p(prob at -5ms))/10ms; positive expected when lowering latency raises probability; violation if > +1e-11 (prob higher for higher latency)."
+  },
+  "limitations": "Offline counterfactual state perturbation of frozen actor only; no closed-loop environment transition, no retraining; only feasibility-preserving perturbations with synchronized latency/energy/mask fields; policy may legitimately ignore latency if other features dominate.",
+  "data_files": {
+    "detail_rows": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_diagnostic/data/latency_perturbation_sensitivity.csv",
+    "summary": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_diagnostic/data/latency_perturbation_summary.csv",
+    "order_flip": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_diagnostic/data/latency_order_flip_results.csv",
+    "local_sensitivity": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_diagnostic/data/latency_local_sensitivity.csv"
+  }
+}

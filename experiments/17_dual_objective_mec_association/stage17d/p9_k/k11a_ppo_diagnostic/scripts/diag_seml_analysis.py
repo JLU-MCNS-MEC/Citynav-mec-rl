@@ -51,7 +51,7 @@ def main():
             "baseline_termination_reason": b.get("termination_reason"), "seml_termination_reason": s.get("termination_reason"),
         })
     dc.write_csv(dc.DATA / "ppo_seml_dev300_paired_tasks.csv", paired_rows)
-    boot = dc.paired_map_cluster_bootstrap(base_rows, seml_rows, replicates=10000, seed=20261222,
+    boot = dc.paired_map_cluster_bootstrap(seml_rows, base_rows, replicates=10000, seed=20261222,
                                            metrics=["avg_reward", "sr", "success_single_step_latency_ms",
                                                     "success_cumulative_latency_ms", "sle", "lcsr_120ms",
                                                     "avg_decision_steps", "energy_j"])
@@ -70,7 +70,7 @@ def main():
     rows = []
     for metric, r in boot_by.items():
         rows.append({
-            "metric": metric, "baseline_value": r["point_A"], "seml_value": r["point_B"],
+            "metric": metric, "baseline_value": r["point_B"], "seml_value": r["point_A"],
             "delta_seml_minus_baseline": r["diff_A_minus_B"],
             "delta_abs": abs(float(r["diff_A_minus_B"])) if r["diff_A_minus_B"] is not None else None,
             "ci95_low": r["ci95_low"], "ci95_high": r["ci95_high"], "p_boot_two_sided": r["p_boot_two_sided"],
