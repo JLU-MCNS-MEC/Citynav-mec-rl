@@ -1,11 +1,11 @@
 {
   "schema": "k11a_ppo_improvement_status_v1",
-  "generated_at": "2026-12-25 17:24:53",
-  "generated_epoch": 1798190693.694758,
+  "generated_at": "2026-12-25 17:25:34",
+  "generated_epoch": 1798190734.4250247,
   "trigger": "ops_tick",
   "started_at": "2026-12-25 11:58:24",
-  "elapsed_sec": 19589.501839876175,
-  "elapsed_h": 5.441528288854493,
+  "elapsed_sec": 19630.232113838196,
+  "elapsed_h": 5.452842253843944,
   "stage": "training_complete_closed_loop_skipped",
   "progress_pct": 33.3,
   "n_train_done": 3,
@@ -410,37 +410,37 @@
     }
   },
   "gpu": {
-    "time": "2026-12-25 17:24:53",
+    "time": "2026-12-25 17:25:34",
     "gpus": [
       {
         "index": 0,
         "name": "NVIDIA GeForce RTX 5090",
         "uuid": "GPU-0b98f1bf-f036-f0ae-f100-c2a7c6cdd55d",
-        "util_pct": 64.0,
-        "mem_used_mib": 17012.0,
+        "util_pct": 93.0,
+        "mem_used_mib": 24189.0,
         "mem_total_mib": 32607.0,
-        "mem_free_mib": 15100.0,
-        "temp_c": 42.0
+        "mem_free_mib": 7923.0,
+        "temp_c": 43.0
       },
       {
         "index": 1,
         "name": "NVIDIA GeForce RTX 5090",
         "uuid": "GPU-4c6f16c8-9ac9-6f41-8b62-6a8824068cba",
-        "util_pct": 75.0,
+        "util_pct": 72.0,
         "mem_used_mib": 22891.0,
         "mem_total_mib": 32607.0,
         "mem_free_mib": 9221.0,
-        "temp_c": 55.0
+        "temp_c": 59.0
       },
       {
         "index": 2,
         "name": "NVIDIA GeForce RTX 5090",
         "uuid": "GPU-0fc51669-72c9-7486-2236-b2f5b48514cb",
-        "util_pct": 93.0,
-        "mem_used_mib": 28528.0,
+        "util_pct": 98.0,
+        "mem_used_mib": 27206.0,
         "mem_total_mib": 32607.0,
-        "mem_free_mib": 3584.0,
-        "temp_c": 56.0
+        "mem_free_mib": 4906.0,
+        "temp_c": 59.0
       }
     ],
     "compute_apps": [
@@ -461,6 +461,18 @@
         "pid": 86459,
         "process_name": "/home/zhangty/envs/citynav-mec/bin/python",
         "used_memory_mib": 8214.0
+      },
+      {
+        "gpu_index": 0,
+        "pid": 312543,
+        "process_name": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/dapeng/Linux/dapeng/Binaries/Linux/dapeng-Linux-Shipping",
+        "used_memory_mib": 5600.0
+      },
+      {
+        "gpu_index": 0,
+        "pid": 312365,
+        "process_name": "/home/qiuyh/miniconda3/envs/r015-qwen35/bin/python",
+        "used_memory_mib": 1494.0
       },
       {
         "gpu_index": 1,
@@ -490,13 +502,13 @@
         "gpu_index": 2,
         "pid": 216902,
         "process_name": "/home/qiuyh/miniconda3/envs/r015-qwen35/bin/python",
-        "used_memory_mib": 4342.0
+        "used_memory_mib": 3002.0
       },
       {
         "gpu_index": 2,
         "pid": 305479,
         "process_name": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/lopnur/Linux/lopnur/Binaries/Linux/lopnur-Linux-Shipping",
-        "used_memory_mib": 5451.0
+        "used_memory_mib": 5453.0
       },
       {
         "gpu_index": 2,
@@ -532,8 +544,8 @@
     "last_full_check_epoch": 1798190683.2182567
   },
   "ops": {
-    "time": "2026-12-25 17:24:53",
-    "epoch": 1798190693.44893,
+    "time": "2026-12-25 17:25:34",
+    "epoch": 1798190734.1743646,
     "pid": 4029951,
     "stage_status": "alive"
   },
@@ -650,6 +662,16 @@
         ],
         "time": "2026-12-25 17:22:38",
         "stage": 3
+      },
+      "4": {
+        "skipped": true,
+        "reason": "user instruction 2026-12-25: training only; closed-loop validation skipped",
+        "time": "2026-12-25 17:25:07"
+      },
+      "5": {
+        "skipped": true,
+        "reason": "user instruction 2026-12-25: training only; closed-loop validation skipped",
+        "time": "2026-12-25 17:25:07"
       }
     }
   },

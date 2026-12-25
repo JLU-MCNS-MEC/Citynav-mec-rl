@@ -1,7 +1,7 @@
 # K11-A-PPO-Improvement STATUS
 
-- 生成时间：2026-12-25 17:24:53
-- 累计运行：5.44 h；当前阶段：training_complete_closed_loop_skipped；阶段计数：train 3/3, dev300 0/3, val_seen 0/3
+- 生成时间：2026-12-25 17:25:34
+- 累计运行：5.45 h；当前阶段：training_complete_closed_loop_skipped；阶段计数：train 3/3, dev300 0/3, val_seen 0/3
 
 ## K11-A-PPO-A
 - train: status=done ep=6000/6000 pid=None M100 reward=0.674544287668175 SR=0.54 L_succ=126.51631813584682 ETA=0.0
@@ -18,9 +18,9 @@
 
 ## GPU
 
-- GPU0 NVIDIA GeForce RTX 5090: util=64.0% mem=17012/32607MiB free=15100MiB temp=42.0C
-- GPU1 NVIDIA GeForce RTX 5090: util=75.0% mem=22891/32607MiB free=9221MiB temp=55.0C
-- GPU2 NVIDIA GeForce RTX 5090: util=93.0% mem=28528/32607MiB free=3584MiB temp=56.0C
+- GPU0 NVIDIA GeForce RTX 5090: util=93.0% mem=24189/32607MiB free=7923MiB temp=43.0C
+- GPU1 NVIDIA GeForce RTX 5090: util=72.0% mem=22891/32607MiB free=9221MiB temp=59.0C
+- GPU2 NVIDIA GeForce RTX 5090: util=98.0% mem=27206/32607MiB free=4906MiB temp=59.0C
 
 ## Own experiment processes
 
