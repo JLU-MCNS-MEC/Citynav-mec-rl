@@ -1,0 +1,458 @@
+{
+  "generated_at": "2026-12-25 11:49:59",
+  "baseline_checkpoint": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/stage_6000.pt",
+  "baseline_checkpoint_sha256": "2a195f1a4f3db90651be1378b08a6344f2262b48bc8bba9b25359021c719ad35",
+  "baseline_c1_row": {
+    "experiment": "K11-A",
+    "algorithm_key": "ppo",
+    "algorithm": "PPO",
+    "old_selected_episode": "5000",
+    "selected_episode": "6000",
+    "changed_checkpoint": "True",
+    "changed_checkpoint_note": "changed_episode_or_checkpoint",
+    "checkpoint_path": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/stage_6000.pt",
+    "checkpoint_sha256": "2a195f1a4f3db90651be1378b08a6344f2262b48bc8bba9b25359021c719ad35",
+    "dev300_avg_reward": "0.6906692179480423",
+    "dev300_sr": "0.5533333333333333",
+    "dev300_n_success": "166",
+    "dev300_n_failure": "134",
+    "dev300_success_avg_single_step_latency_ms": "114.5069677164069",
+    "dev300_success_avg_cumulative_latency_ms": "5649.349404040297",
+    "historical_valseen_audit_eligible": "True",
+    "historical_valseen_reuse": "False",
+    "val_seen_mode": "new_full_val_seen_required",
+    "selection_criterion": "C1 max full-precision Dev-300 mean original K10-A reward; tie: higher SR -> lower L_succ -> lower episode -> fixed algorithm order",
+    "selected_at": "2026-12-22 23:12:31"
+  },
+  "baseline_ckpt_config_ppo": {
+    "gamma": 1.0,
+    "hidden": 256,
+    "lr_actor": 0.0003,
+    "ppo_epochs": 4,
+    "ppo_clip": 0.2,
+    "ppo_minibatch": 128,
+    "ppo_entropy": 0.001,
+    "ppo_target_kl": 0.02,
+    "ppo_gae_lambda": 0.99,
+    "seed": 42,
+    "episodes": 7000
+  },
+  "historical_effective_ppo": {
+    "state_dim": 159,
+    "state_mode": "pred",
+    "episodes": 7000,
+    "seed": 42,
+    "reward_family": "K10",
+    "k10_config": "K10-A",
+    "alpha": 0.1,
+    "beta": 0.9,
+    "lambda_hist": 0.0,
+    "d_ref_ms": 400.0,
+    "gamma": 1.0,
+    "ppo_rollout": 2048
+  },
+  "discrepancy_notes": [
+    "Historical checkpoint config generic gae_lambda=0.95 is present but unused; actual ppo_update_p9 call passes cfg['ppo_gae_lambda']=0.99.",
+    "Checkpoint config episodes reflects 7000 total for extended run; this experiment trains fresh 0->6000 as instructed and audits <=6000 records.",
+    "Original training code triggers PPO update when len(ppo_buf)>=2048 inside on_transition; implementation mirrors this exact code path.",
+    "Original parameter_count=109579 matches nets17.ActorCritic17(state_dim=159,hidden=256,n_act=10)."
+  ],
+  "controlled_variables_rows": [
+    {
+      "variable": "state_dim",
+      "baseline_K11A_PPO": 159,
+      "K11A_PPO_A": 159,
+      "K11A_PPO_B": 159,
+      "K11A_PPO_C": 159,
+      "all_same": true,
+      "note": "K11-A 159-d state s_t=[x_t,P_hat_t,B_hat_t,q_SR]; unchanged"
+    },
+    {
+      "variable": "action_dim",
+      "baseline_K11A_PPO": 10,
+      "K11A_PPO_A": 10,
+      "K11A_PPO_B": 10,
+      "K11A_PPO_C": 10,
+      "all_same": true,
+      "note": "10 feasible-masked MEC nodes; unchanged"
+    },
+    {
+      "variable": "train_tasks_sha256",
+      "baseline_K11A_PPO": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "K11A_PPO_A": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "K11A_PPO_B": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "K11A_PPO_C": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "all_same": true,
+      "note": "train1000_tasks.json identical"
+    },
+    {
+      "variable": "round_orders_sha256",
+      "baseline_K11A_PPO": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "K11A_PPO_A": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "K11A_PPO_B": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "K11A_PPO_C": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+      "all_same": true,
+      "note": "sampling order identical"
+    },
+    {
+      "variable": "seed",
+      "baseline_K11A_PPO": 42,
+      "K11A_PPO_A": 42,
+      "K11A_PPO_B": 42,
+      "K11A_PPO_C": 42,
+      "all_same": true,
+      "note": "random seed; all start from Episode 0 random init"
+    },
+    {
+      "variable": "episodes",
+      "baseline_K11A_PPO": 6000,
+      "K11A_PPO_A": 6000,
+      "K11A_PPO_B": 6000,
+      "K11A_PPO_C": 6000,
+      "all_same": true,
+      "note": "trained 0->6000; C1 candidates 1000..6000 step500"
+    },
+    {
+      "variable": "state_mode",
+      "baseline_K11A_PPO": "pred",
+      "K11A_PPO_A": "pred",
+      "K11A_PPO_B": "pred",
+      "K11A_PPO_C": "pred",
+      "all_same": true,
+      "note": "frozen predictors J1A_M/J1BC_M used for 25 predictor dims"
+    },
+    {
+      "variable": "predictor_sha",
+      "baseline_K11A_PPO": "{\"J1A_M\": \"a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe\", \"J1BC_M\": \"2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6\"}",
+      "K11A_PPO_A": "{\"J1A_M\": \"a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe\", \"J1BC_M\": \"2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6\"}",
+      "K11A_PPO_B": "{\"J1A_M\": \"a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe\", \"J1BC_M\": \"2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6\"}",
+      "K11A_PPO_C": "{\"J1A_M\": \"a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe\", \"J1BC_M\": \"2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6\"}",
+      "all_same": true,
+      "note": "frozen weights unchanged"
+    },
+    {
+      "variable": "frozen_expert_pool",
+      "baseline_K11A_PPO": "stage14r (5 experts, same checkpoints/SHA)",
+      "K11A_PPO_A": "stage14r (5 experts, same checkpoints/SHA)",
+      "K11A_PPO_B": "stage14r (5 experts, same checkpoints/SHA)",
+      "K11A_PPO_C": "stage14r (5 experts, same checkpoints/SHA)",
+      "all_same": true,
+      "note": "no expert retraining/change"
+    },
+    {
+      "variable": "expert_closed_loop_sr_prior",
+      "baseline_K11A_PPO": "K7D_EXPERT_SR_PRIOR.json / q_SR",
+      "K11A_PPO_A": "K7D_EXPERT_SR_PRIOR.json / q_SR",
+      "K11A_PPO_B": "K7D_EXPERT_SR_PRIOR.json / q_SR",
+      "K11A_PPO_C": "K7D_EXPERT_SR_PRIOR.json / q_SR",
+      "all_same": true,
+      "note": "state last5 unchanged"
+    },
+    {
+      "variable": "reward",
+      "baseline_K11A_PPO": "K10-A: G=0.1*S+0.9*(1-L/400), T>0 else 0",
+      "K11A_PPO_A": "K10-A: G=0.1*S+0.9*(1-L/400), T>0 else 0",
+      "K11A_PPO_B": "K10-A: G=0.1*S+0.9*(1-L/400), T>0 else 0",
+      "K11A_PPO_C": "K10-A: G=0.1*S+0.9*(1-L/400), T>0 else 0",
+      "all_same": true,
+      "note": "raw environment reward unchanged for all groups"
+    },
+    {
+      "variable": "reward_alpha_beta_dref_gamma",
+      "baseline_K11A_PPO": "0.1/0.9/400/1.0",
+      "K11A_PPO_A": "0.1/0.9/400/1.0",
+      "K11A_PPO_B": "0.1/0.9/400/1.0",
+      "K11A_PPO_C": "0.1/0.9/400/1.0",
+      "all_same": true,
+      "note": "unchanged"
+    },
+    {
+      "variable": "history_sr_window_prior",
+      "baseline_K11A_PPO": "window100 prior0.5 weight20",
+      "K11A_PPO_A": "window100 prior0.5 weight20",
+      "K11A_PPO_B": "window100 prior0.5 weight20",
+      "K11A_PPO_C": "window100 prior0.5 weight20",
+      "all_same": true,
+      "note": "unchanged; reward.sr_base state feature unchanged"
+    },
+    {
+      "variable": "max_steps",
+      "baseline_K11A_PPO": 200,
+      "K11A_PPO_A": 200,
+      "K11A_PPO_B": 200,
+      "K11A_PPO_C": 200,
+      "all_same": true,
+      "note": "env500.json max_steps=200 unchanged"
+    },
+    {
+      "variable": "hidden",
+      "baseline_K11A_PPO": 256,
+      "K11A_PPO_A": 256,
+      "K11A_PPO_B": 256,
+      "K11A_PPO_C": 256,
+      "all_same": true,
+      "note": "shared backbone Linear(159,256)-ReLU-Linear(256,256)-ReLU; unchanged"
+    },
+    {
+      "variable": "parameter_count",
+      "baseline_K11A_PPO": 109579,
+      "K11A_PPO_A": 109579,
+      "K11A_PPO_B": 109579,
+      "K11A_PPO_C": 109836,
+      "all_same": false,
+      "note": "A/B identical ActorCritic17 109579; C adds one independent critic head 257 params"
+    },
+    {
+      "variable": "gamma",
+      "baseline_K11A_PPO": 1.0,
+      "K11A_PPO_A": 1.0,
+      "K11A_PPO_B": 1.0,
+      "K11A_PPO_C": 1.0,
+      "all_same": true,
+      "note": "unchanged"
+    },
+    {
+      "variable": "ppo_gae_lambda",
+      "baseline_K11A_PPO": 0.99,
+      "K11A_PPO_A": 0.99,
+      "K11A_PPO_B": 0.99,
+      "K11A_PPO_C": 0.99,
+      "all_same": true,
+      "note": "actual ppo_gae_lambda=0.99; unused generic gae_lambda=0.95 not read"
+    },
+    {
+      "variable": "ppo_clip",
+      "baseline_K11A_PPO": 0.2,
+      "K11A_PPO_A": 0.2,
+      "K11A_PPO_B": 0.2,
+      "K11A_PPO_C": 0.2,
+      "all_same": true,
+      "note": "unchanged"
+    },
+    {
+      "variable": "ppo_rollout",
+      "baseline_K11A_PPO": 2048,
+      "K11A_PPO_A": 2048,
+      "K11A_PPO_B": 2048,
+      "K11A_PPO_C": 2048,
+      "all_same": true,
+      "note": "unchanged; update triggered when buffer>=2048 at transitions (same code path)"
+    },
+    {
+      "variable": "ppo_minibatch",
+      "baseline_K11A_PPO": 128,
+      "K11A_PPO_A": 128,
+      "K11A_PPO_B": 128,
+      "K11A_PPO_C": 128,
+      "all_same": true,
+      "note": "unchanged"
+    },
+    {
+      "variable": "ppo_epochs",
+      "baseline_K11A_PPO": 4,
+      "K11A_PPO_A": 4,
+      "K11A_PPO_B": 4,
+      "K11A_PPO_C": 4,
+      "all_same": true,
+      "note": "unchanged"
+    },
+    {
+      "variable": "lr_actor",
+      "baseline_K11A_PPO": 0.0003,
+      "K11A_PPO_A": 0.0003,
+      "K11A_PPO_B": 0.0003,
+      "K11A_PPO_C": 0.0003,
+      "all_same": true,
+      "note": "linear 3e-4->1e-4 over episodes 1..4000 (same schedule)"
+    },
+    {
+      "variable": "lr_schedule_episodes",
+      "baseline_K11A_PPO": 4000,
+      "K11A_PPO_A": 4000,
+      "K11A_PPO_B": 4000,
+      "K11A_PPO_C": 4000,
+      "all_same": true,
+      "note": "unchanged"
+    },
+    {
+      "variable": "ppo_entropy",
+      "baseline_K11A_PPO": 0.001,
+      "K11A_PPO_A": 0.001,
+      "K11A_PPO_B": 0.001,
+      "K11A_PPO_C": 0.001,
+      "all_same": true,
+      "note": "unchanged"
+    },
+    {
+      "variable": "ppo_target_kl",
+      "baseline_K11A_PPO": 0.02,
+      "K11A_PPO_A": 0.02,
+      "K11A_PPO_B": 0.02,
+      "K11A_PPO_C": 0.02,
+      "all_same": true,
+      "note": "early-stop threshold 1.5*target_kl=0.03 unchanged"
+    },
+    {
+      "variable": "value_loss_coef",
+      "baseline_K11A_PPO": 0.5,
+      "K11A_PPO_A": 0.5,
+      "K11A_PPO_B": 0.5,
+      "K11A_PPO_C": 0.5,
+      "all_same": true,
+      "note": "unchanged; C applies 0.5*average(MSE_VS,MSE_VL)"
+    },
+    {
+      "variable": "gradient_clip",
+      "baseline_K11A_PPO": 1.0,
+      "K11A_PPO_A": 1.0,
+      "K11A_PPO_B": 1.0,
+      "K11A_PPO_C": 1.0,
+      "all_same": true,
+      "note": "global grad clip unchanged"
+    },
+    {
+      "variable": "advantage_processing",
+      "baseline_K11A_PPO": "global buffer standardize + clamp[-10,10]",
+      "K11A_PPO_A": "global buffer standardize + clamp[-10,10]",
+      "K11A_PPO_B": "global buffer standardize + clamp[-10,10]",
+      "K11A_PPO_C": "0.1*A_S+0.9*A_L then global standardize + clamp[-10,10]",
+      "all_same": false,
+      "note": "only C changes advantage composition"
+    },
+    {
+      "variable": "optimizer",
+      "baseline_K11A_PPO": "Adam(ac.parameters(), lr=lr_actor)",
+      "K11A_PPO_A": "same",
+      "K11A_PPO_B": "same",
+      "K11A_PPO_C": "same (body+pi+v_s+v_l)",
+      "all_same": false,
+      "note": "unchanged optimizer class/weight decay"
+    },
+    {
+      "variable": "init",
+      "baseline_K11A_PPO": "random from Episode 0",
+      "K11A_PPO_A": "random from Episode 0 (ActorCritic17)",
+      "K11A_PPO_B": "random backbone/critic; residual pi last layer zero",
+      "K11A_PPO_C": "random body/pi/v_s/v_l from Episode 0",
+      "all_same": false,
+      "note": "no historical DRL weights loaded for initialization"
+    },
+    {
+      "variable": "dev300_manifest_sha256",
+      "baseline_K11A_PPO": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+      "K11A_PPO_A": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+      "K11A_PPO_B": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+      "K11A_PPO_C": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+      "all_same": true,
+      "note": "same 300 tasks"
+    },
+    {
+      "variable": "c1_candidates",
+      "baseline_K11A_PPO": "[1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000]",
+      "K11A_PPO_A": "same",
+      "K11A_PPO_B": "same",
+      "K11A_PPO_C": "same",
+      "all_same": false,
+      "note": "original C1 candidate episodes"
+    },
+    {
+      "variable": "c1_rule",
+      "baseline_K11A_PPO": "max Dev-300 mean original K10-A reward; tie higher SR->lower L_succ->lower episode",
+      "K11A_PPO_A": "same",
+      "K11A_PPO_B": "same",
+      "K11A_PPO_C": "same",
+      "all_same": false,
+      "note": "unchanged"
+    },
+    {
+      "variable": "val_seen_manifest_sha256",
+      "baseline_K11A_PPO": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+      "K11A_PPO_A": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+      "K11A_PPO_B": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+      "K11A_PPO_C": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+      "all_same": true,
+      "note": "same 2498 tasks"
+    },
+    {
+      "variable": "eval_protocol",
+      "baseline_K11A_PPO": "deterministic argmax masked policy; task order manifest; empty history SR per run",
+      "K11A_PPO_A": "same",
+      "K11A_PPO_B": "same",
+      "K11A_PPO_C": "same",
+      "all_same": false,
+      "note": "original formal closed-loop protocol"
+    },
+    {
+      "variable": "metric_formulas",
+      "baseline_K11A_PPO": "original co_common.compute_extended_metrics: R,SR,L_succ,C_succ,SLE=SWSE,LCSR@120 uses task mean step latency",
+      "K11A_PPO_A": "same",
+      "K11A_PPO_B": "same",
+      "K11A_PPO_C": "same",
+      "all_same": false,
+      "note": "diagnostic LCSR code not used; not modified"
+    },
+    {
+      "variable": "DIFF_actor_loss",
+      "baseline_K11A_PPO": "standard PPO clip+entropy",
+      "K11A_PPO_A": "+ eta_phy * L_phy (eta_phy=0.1; dominance pairs same-expert, d_i<d_j-1e-9ms, E_i<=E_j+1e-12J; weight (d_j-d_i)/400; softplus raw logits)",
+      "K11A_PPO_B": "unchanged",
+      "K11A_PPO_C": "unchanged",
+      "all_same": false,
+      "note": "A only modifies Actor training loss"
+    },
+    {
+      "variable": "DIFF_policy_parameterization",
+      "baseline_K11A_PPO": "logits=pi(head); masked softmax",
+      "K11A_PPO_A": "unchanged",
+      "K11A_PPO_B": "logits=beta_prior*U_prior + Delta_theta(s); beta_prior=10.0; U=0.1*Q_SR+0.9*(1-d/400); zero-init residual pi; full fused policy for rollout/PPO/eval",
+      "K11A_PPO_C": "unchanged",
+      "all_same": false,
+      "note": "B only modifies Actor parameterization"
+    },
+    {
+      "variable": "DIFF_critic_and_advantage",
+      "baseline_K11A_PPO": "single V=Linear(256,1); GAE(r,V); returns=AE+V",
+      "K11A_PPO_A": "unchanged",
+      "K11A_PPO_B": "unchanged",
+      "K11A_PPO_C": "V_S and V_L two independent Linear(256,1) heads sharing body; r_S/r_L decomposition; separate GAE(lambda=.99) per head; A=0.1*A_S+0.9*A_L; value loss 0.5*(MSE_VS+MSE_VL)",
+      "all_same": false,
+      "note": "C only modifies Critic and advantage estimation"
+    },
+    {
+      "variable": "DIFF_auxiliary_loss_eta",
+      "baseline_K11A_PPO": "None",
+      "K11A_PPO_A": "eta_phy=0.1 fixed (preset, not tuned)",
+      "K11A_PPO_B": "None",
+      "K11A_PPO_C": "None",
+      "all_same": false,
+      "note": "no tuning/search"
+    },
+    {
+      "variable": "DIFF_beta_prior",
+      "baseline_K11A_PPO": "None",
+      "K11A_PPO_A": "None",
+      "K11A_PPO_B": "10.0 fixed (preset, not tuned)",
+      "K11A_PPO_C": "None",
+      "all_same": false,
+      "note": "not adjusted from Val-Seen"
+    },
+    {
+      "variable": "DIFF_seml_at_deploy",
+      "baseline_K11A_PPO": "None",
+      "K11A_PPO_A": "None (no forced node replacement)",
+      "K11A_PPO_B": "None",
+      "K11A_PPO_C": "None",
+      "all_same": false,
+      "note": "SEML not deployed in A/B/C or Val-Seen"
+    },
+    {
+      "variable": "extra_impl_metadata",
+      "baseline_K11A_PPO": "base K11-A",
+      "K11A_PPO_A": "candidate buffer stores pair mask/weight/candidate lat/energy/expert/feasible per transition",
+      "K11A_PPO_B": "buffer stores prior_logits/prior_u/candidate arrays per transition",
+      "K11A_PPO_C": "buffer stores r_S,r_L,val_s,val_l per transition",
+      "all_same": false,
+      "note": "no current-state recomputation during minibatch updates"
+    }
+  ]
+}

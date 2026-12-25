@@ -1,0 +1,45 @@
+variable,baseline_K11A_PPO,K11A_PPO_A,K11A_PPO_B,K11A_PPO_C,all_same,note
+state_dim,159,159,159,159,True,"K11-A 159-d state s_t=[x_t,P_hat_t,B_hat_t,q_SR]; unchanged"
+action_dim,10,10,10,10,True,10 feasible-masked MEC nodes; unchanged
+train_tasks_sha256,651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af,651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af,651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af,651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af,True,train1000_tasks.json identical
+round_orders_sha256,83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d,83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d,83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d,83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d,True,sampling order identical
+seed,42,42,42,42,True,random seed; all start from Episode 0 random init
+episodes,6000,6000,6000,6000,True,trained 0->6000; C1 candidates 1000..6000 step500
+state_mode,pred,pred,pred,pred,True,frozen predictors J1A_M/J1BC_M used for 25 predictor dims
+predictor_sha,"{""J1A_M"": ""a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe"", ""J1BC_M"": ""2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6""}","{""J1A_M"": ""a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe"", ""J1BC_M"": ""2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6""}","{""J1A_M"": ""a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe"", ""J1BC_M"": ""2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6""}","{""J1A_M"": ""a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe"", ""J1BC_M"": ""2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6""}",True,frozen weights unchanged
+frozen_expert_pool,"stage14r (5 experts, same checkpoints/SHA)","stage14r (5 experts, same checkpoints/SHA)","stage14r (5 experts, same checkpoints/SHA)","stage14r (5 experts, same checkpoints/SHA)",True,no expert retraining/change
+expert_closed_loop_sr_prior,K7D_EXPERT_SR_PRIOR.json / q_SR,K7D_EXPERT_SR_PRIOR.json / q_SR,K7D_EXPERT_SR_PRIOR.json / q_SR,K7D_EXPERT_SR_PRIOR.json / q_SR,True,state last5 unchanged
+reward,"K10-A: G=0.1*S+0.9*(1-L/400), T>0 else 0","K10-A: G=0.1*S+0.9*(1-L/400), T>0 else 0","K10-A: G=0.1*S+0.9*(1-L/400), T>0 else 0","K10-A: G=0.1*S+0.9*(1-L/400), T>0 else 0",True,raw environment reward unchanged for all groups
+reward_alpha_beta_dref_gamma,0.1/0.9/400/1.0,0.1/0.9/400/1.0,0.1/0.9/400/1.0,0.1/0.9/400/1.0,True,unchanged
+history_sr_window_prior,window100 prior0.5 weight20,window100 prior0.5 weight20,window100 prior0.5 weight20,window100 prior0.5 weight20,True,unchanged; reward.sr_base state feature unchanged
+max_steps,200,200,200,200,True,env500.json max_steps=200 unchanged
+hidden,256,256,256,256,True,"shared backbone Linear(159,256)-ReLU-Linear(256,256)-ReLU; unchanged"
+parameter_count,109579,109579,109579,109836,False,A/B identical ActorCritic17 109579; C adds one independent critic head 257 params
+gamma,1.0,1.0,1.0,1.0,True,unchanged
+ppo_gae_lambda,0.99,0.99,0.99,0.99,True,actual ppo_gae_lambda=0.99; unused generic gae_lambda=0.95 not read
+ppo_clip,0.2,0.2,0.2,0.2,True,unchanged
+ppo_rollout,2048,2048,2048,2048,True,unchanged; update triggered when buffer>=2048 at transitions (same code path)
+ppo_minibatch,128,128,128,128,True,unchanged
+ppo_epochs,4,4,4,4,True,unchanged
+lr_actor,0.0003,0.0003,0.0003,0.0003,True,linear 3e-4->1e-4 over episodes 1..4000 (same schedule)
+lr_schedule_episodes,4000,4000,4000,4000,True,unchanged
+ppo_entropy,0.001,0.001,0.001,0.001,True,unchanged
+ppo_target_kl,0.02,0.02,0.02,0.02,True,early-stop threshold 1.5*target_kl=0.03 unchanged
+value_loss_coef,0.5,0.5,0.5,0.5,True,"unchanged; C applies 0.5*average(MSE_VS,MSE_VL)"
+gradient_clip,1.0,1.0,1.0,1.0,True,global grad clip unchanged
+advantage_processing,"global buffer standardize + clamp[-10,10]","global buffer standardize + clamp[-10,10]","global buffer standardize + clamp[-10,10]","0.1*A_S+0.9*A_L then global standardize + clamp[-10,10]",False,only C changes advantage composition
+optimizer,"Adam(ac.parameters(), lr=lr_actor)",same,same,same (body+pi+v_s+v_l),False,unchanged optimizer class/weight decay
+init,random from Episode 0,random from Episode 0 (ActorCritic17),random backbone/critic; residual pi last layer zero,random body/pi/v_s/v_l from Episode 0,False,no historical DRL weights loaded for initialization
+dev300_manifest_sha256,a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239,a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239,a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239,a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239,True,same 300 tasks
+c1_candidates,"[1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000]",same,same,same,False,original C1 candidate episodes
+c1_rule,max Dev-300 mean original K10-A reward; tie higher SR->lower L_succ->lower episode,same,same,same,False,unchanged
+val_seen_manifest_sha256,2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446,2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446,2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446,2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446,True,same 2498 tasks
+eval_protocol,deterministic argmax masked policy; task order manifest; empty history SR per run,same,same,same,False,original formal closed-loop protocol
+metric_formulas,"original co_common.compute_extended_metrics: R,SR,L_succ,C_succ,SLE=SWSE,LCSR@120 uses task mean step latency",same,same,same,False,diagnostic LCSR code not used; not modified
+DIFF_actor_loss,standard PPO clip+entropy,"+ eta_phy * L_phy (eta_phy=0.1; dominance pairs same-expert, d_i<d_j-1e-9ms, E_i<=E_j+1e-12J; weight (d_j-d_i)/400; softplus raw logits)",unchanged,unchanged,False,A only modifies Actor training loss
+DIFF_policy_parameterization,logits=pi(head); masked softmax,unchanged,logits=beta_prior*U_prior + Delta_theta(s); beta_prior=10.0; U=0.1*Q_SR+0.9*(1-d/400); zero-init residual pi; full fused policy for rollout/PPO/eval,unchanged,False,B only modifies Actor parameterization
+DIFF_critic_and_advantage,"single V=Linear(256,1); GAE(r,V); returns=AE+V",unchanged,unchanged,"V_S and V_L two independent Linear(256,1) heads sharing body; r_S/r_L decomposition; separate GAE(lambda=.99) per head; A=0.1*A_S+0.9*A_L; value loss 0.5*(MSE_VS+MSE_VL)",False,C only modifies Critic and advantage estimation
+DIFF_auxiliary_loss_eta,None,"eta_phy=0.1 fixed (preset, not tuned)",None,None,False,no tuning/search
+DIFF_beta_prior,None,None,"10.0 fixed (preset, not tuned)",None,False,not adjusted from Val-Seen
+DIFF_seml_at_deploy,None,None (no forced node replacement),None,None,False,SEML not deployed in A/B/C or Val-Seen
+extra_impl_metadata,base K11-A,candidate buffer stores pair mask/weight/candidate lat/energy/expert/feasible per transition,buffer stores prior_logits/prior_u/candidate arrays per transition,"buffer stores r_S,r_L,val_s,val_l per transition",False,no current-state recomputation during minibatch updates
