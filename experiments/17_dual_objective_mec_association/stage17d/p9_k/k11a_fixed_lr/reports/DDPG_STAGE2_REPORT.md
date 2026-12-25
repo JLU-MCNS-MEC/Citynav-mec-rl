@@ -1,6 +1,6 @@
 # K11-A-FixedLR 阶段二报告：K11-A-FixedLR-DDPG
 
-- 生成时间：2026-12-25 18:58:48
+- 生成时间：2026-12-25 19:12:12
 - 算法：DDPG（5000 Episode 已完成）；FixedLR Actor/Critic LR 全程 1e-4，SAC alpha LR=3e-4（如适用）。
 - 学习率审计：{"algo": "ddpg", "expected_actor_lr": 0.0001, "expected_critic_lr": 0.0001, "expected_alpha_lr": null, "actor_lr_stats": {"min": 0.0001, "max": 0.0001, "mean": 0.0001, "n": 5000}, "critic_lr_stats": {"min": 0.0001, "max": 0.0001, "mean": 0.0001, "n": 5000}, "alpha_lr_stats": null, "abnormal_episode_count": 0, "abnormal_episodes_first20": [], "all_ok": true}
 

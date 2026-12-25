@@ -1,10 +1,10 @@
 {
   "schema": "k11a_fixed_lr_status_v1",
-  "generated_at": "2026-12-25 19:07:29",
-  "generated_epoch": 1798196849.7716477,
+  "generated_at": "2026-12-25 19:11:31",
+  "generated_epoch": 1798197091.3041058,
   "trigger": "minute",
-  "elapsed_sec": 12974.635833501816,
-  "elapsed_h": 3.60406550930606,
+  "elapsed_sec": 13216.172113656998,
+  "elapsed_h": 3.671158920460277,
   "started_at": "2026-12-25 15:31:14",
   "tasks": {
     "ddpg": {
@@ -82,14 +82,14 @@
     "sac": {
       "algo": "sac",
       "label": "K11-A-FixedLR-SAC",
-      "status": "running",
-      "done": false,
-      "episode": 4985,
+      "status": "done",
+      "done": true,
+      "episode": 5000,
       "total": 5000,
-      "pct": 99.7,
-      "m100_reward": 0.6793328185778944,
-      "m100_sr": 0.36,
-      "m100_l_succ_ms": 110.30582969044745,
+      "pct": 100.0,
+      "m100_reward": 0.6778879102867151,
+      "m100_sr": 0.38,
+      "m100_l_succ_ms": 114.30252619074436,
       "m100_window_n": 100,
       "actor_lr": 0.0001,
       "critic_lr": 0.0001,
@@ -97,17 +97,17 @@
       "lr_window_bad_episodes": 0,
       "lr_ok": true,
       "alpha": 0.0009999999310821295,
-      "entropy": 0.711457371711731,
-      "target_entropy": 1.1492347717285156,
+      "entropy": 0.7702820301055908,
+      "target_entropy": 1.1500577926635742,
       "epsilon": null,
-      "episodes_per_min": 24.553474428205362,
-      "eta_sec": 36.65469026111194,
+      "episodes_per_min": 24.548643013801374,
+      "eta_sec": 0.0,
       "replay_buffer_size": 50000,
-      "environment_steps": 291730,
-      "actor_loss": -0.8917321562767029,
-      "critic_loss": 8.469284512102604e-05,
-      "gradient_norm": 0.01525483695055386,
-      "pid": 93155,
+      "environment_steps": 292562,
+      "actor_loss": -0.893608570098877,
+      "critic_loss": 6.48035784251988e-05,
+      "gradient_norm": 0.009913668718183211,
+      "pid": null,
       "gpu": 2,
       "waiting_free_mib": 7788.0,
       "last_updated": null,
@@ -138,11 +138,11 @@
     {
       "index": 1,
       "name": "NVIDIA GeForce RTX 5090",
-      "util_pct": 41.0,
+      "util_pct": 69.0,
       "mem_used_mib": 9894.0,
       "mem_total_mib": 32607.0,
       "mem_free_mib": 22218.0,
-      "temp_c": 56.0,
+      "temp_c": 57.0,
       "fixedlr_mib": 0.0,
       "fixedlr_pids": [],
       "ppo_mib": 0.0,
@@ -156,15 +156,13 @@
     {
       "index": 2,
       "name": "NVIDIA GeForce RTX 5090",
-      "util_pct": 97.0,
-      "mem_used_mib": 18663.0,
+      "util_pct": 75.0,
+      "mem_used_mib": 10442.0,
       "mem_total_mib": 32607.0,
-      "mem_free_mib": 13448.0,
-      "temp_c": 59.0,
-      "fixedlr_mib": 8216.0,
-      "fixedlr_pids": [
-        93155
-      ],
+      "mem_free_mib": 21670.0,
+      "temp_c": 56.0,
+      "fixedlr_mib": 0.0,
+      "fixedlr_pids": [],
       "ppo_mib": 0.0,
       "ppo_pids": [],
       "other_mib": 10264.0,
@@ -175,16 +173,15 @@
       "can_start_waiting": true
     }
   ],
-  "running": [
-    "sac"
-  ],
+  "running": [],
   "waiting": [],
   "done": [
     "ddpg",
-    "td3"
+    "td3",
+    "sac"
   ],
   "errors": [],
-  "all_done": false,
+  "all_done": true,
   "ops_state": {
     "tasks": {
       "ddpg": {
@@ -211,24 +208,26 @@
         "eta_sec": 0
       },
       "sac": {
-        "status": "running",
+        "status": "done",
         "attempts": 1,
         "waiting_free_mib": 7788.0,
-        "pid": 93155,
+        "pid": null,
         "gpu": 2,
         "mode": "fresh",
         "started_at": "2026-12-25 15:44:04",
         "started_epoch": 1798184644.4842346,
-        "last_error": null
+        "last_error": null,
+        "done_at": "2026-12-25 19:08:29",
+        "eta_sec": 0
       }
     },
     "started": "2026-12-25 15:31:14"
   },
   "required_free_mib": 10000.0,
-  "avg_rate_ep_min": 25.598790009217854,
+  "avg_rate_ep_min": 25.597179537749863,
   "eta_secs": {
     "ddpg": 0.0,
     "td3": 0.0,
-    "sac": 36.65469026111194
+    "sac": 0.0
   }
 }
