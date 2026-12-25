@@ -1,7 +1,8 @@
 {
-  "time": "2026-12-26 00:23:26",
-  "ok": false,
-  "status": "precheck_passed_stage4_pending",
+  "time": "2026-12-26 00:23:45",
+  "ok": true,
+  "n_checks": 24,
+  "n_pass": 24,
   "checks": [
     {
       "id": 1,
@@ -402,18 +403,29 @@
           "2C",
           "3A",
           "3B",
-          "3C"
+          "3C",
+          "4"
         ],
-        "last_commit": "d1782007ec68c94c459c9e6132fb5caa6009f6ad"
+        "last_commit": "a80ab06f93d477ceedbe09b880375cc9a3a86fe2"
       }
     },
     {
       "id": 24,
       "name": "completion_manifest_and_clean_stop_only_own_services",
-      "ok": false,
+      "ok": true,
       "evidence": {
-        "stop_info": null,
-        "manifest_written": false
+        "stop_info": {
+          "time": "2026-12-26 00:23:42",
+          "signals": [],
+          "still_alive": [],
+          "eval_procs": [],
+          "autopilot_pid": 1150095,
+          "ops_stopped": true,
+          "watchdog_stopped": true,
+          "autopilot_stop_flag": true,
+          "no_own_eval_procs": true
+        },
+        "manifest_written": true
       }
     }
   ]

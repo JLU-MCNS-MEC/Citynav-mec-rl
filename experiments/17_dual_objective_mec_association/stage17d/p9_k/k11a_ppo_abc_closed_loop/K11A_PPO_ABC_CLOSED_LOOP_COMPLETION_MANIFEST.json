@@ -1,10 +1,10 @@
 {
   "schema": "k11a_ppo_abc_closed_loop_completion_manifest_v1",
   "experiment": "K11-A-PPO-ABC-ClosedLoop",
-  "generated_at": "2026-12-26 00:23:26",
-  "status": "finalizing",
+  "generated_at": "2026-12-26 00:23:45",
+  "status": "complete",
   "final_report": "K11A_PPO_ABC_CLOSED_LOOP_FINAL_REPORT.md",
-  "final_report_sha256": "bce2d170815b107b34f6ae0163960bf7fca3dc8772c7c54e3edf56c78de42bb6",
+  "final_report_sha256": "8a053ac59d63c62eb24844982faa30a1cf0b0d89feb9044812a3b4067b8ea37f",
   "c1_report": "reports/C1_SELECTION_REPORT.md",
   "scope": {
     "strategies_7": [
@@ -327,9 +327,9 @@
     }
   ],
   "acceptance_24": {
-    "all_pass": false,
+    "all_pass": true,
     "n_checks": 24,
-    "n_pass": 23,
+    "n_pass": 24,
     "checks": [
       {
         "id": 1,
@@ -730,18 +730,29 @@
             "2C",
             "3A",
             "3B",
-            "3C"
+            "3C",
+            "4"
           ],
-          "last_commit": "d1782007ec68c94c459c9e6132fb5caa6009f6ad"
+          "last_commit": "a80ab06f93d477ceedbe09b880375cc9a3a86fe2"
         }
       },
       {
         "id": 24,
         "name": "completion_manifest_and_clean_stop_only_own_services",
-        "ok": false,
+        "ok": true,
         "evidence": {
-          "stop_info": null,
-          "manifest_written": false
+          "stop_info": {
+            "time": "2026-12-26 00:23:42",
+            "signals": [],
+            "still_alive": [],
+            "eval_procs": [],
+            "autopilot_pid": 1150095,
+            "ops_stopped": true,
+            "watchdog_stopped": true,
+            "autopilot_stop_flag": true,
+            "no_own_eval_procs": true
+          },
+          "manifest_written": true
         }
       }
     ],
@@ -803,8 +814,8 @@
   },
   "git": {
     "branch": "exp/citynav-mec-fixed50m-topdown",
-    "stage4_results_commit": null,
-    "stage4_results_remote_verified": null,
+    "stage4_results_commit": "a80ab06f93d477ceedbe09b880375cc9a3a86fe2",
+    "stage4_results_remote_verified": true,
     "staged_pushes": {
       "1": {
         "commit": "dbb5a7909f87f3ab5592439c70f96e715c4568d5",
@@ -839,12 +850,22 @@
         "remote_verified": true
       },
       "4": {
-        "commit": "868cd1a238ffd6bbf506378b0c2ff1a51a1c2a3b",
+        "commit": "a80ab06f93d477ceedbe09b880375cc9a3a86fe2",
         "remote_verified": true
       }
     }
   },
-  "stop_status": null,
+  "stop_status": {
+    "time": "2026-12-26 00:23:42",
+    "signals": [],
+    "still_alive": [],
+    "eval_procs": [],
+    "autopilot_pid": 1150095,
+    "ops_stopped": true,
+    "watchdog_stopped": true,
+    "autopilot_stop_flag": true,
+    "no_own_eval_procs": true
+  },
   "final_meta": {},
   "server_root": "/data/citynav_mec/runs/p9_k/k11a_ppo_abc_closed_loop",
   "exclusions": "Only 7 strategies; no excluded algorithms; no retraining; no Val-Unseen/Test; reward/weights unchanged; no historical diagnostic LCSR fix; no historical experiment modifications.",
