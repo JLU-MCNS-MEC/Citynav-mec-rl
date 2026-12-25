@@ -377,7 +377,8 @@ def main():
         pass
     res = {"generated_at": dc.now_bjt()}
     ck = checkpoint_immutability()
-    nt = no_training_audit()
+    nt_ok = no_training_audit()
+    nt = dc.load_json(dc.DATA / "no_training_audit.json", {}) or {}
     write_readme()
     ok_req, req_rows = required_outputs_audit()
     # report + figures must exist; if plot not done, run plot script
