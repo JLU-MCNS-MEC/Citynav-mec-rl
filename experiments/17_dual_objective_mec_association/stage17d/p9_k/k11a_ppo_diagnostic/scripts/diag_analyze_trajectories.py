@@ -205,7 +205,7 @@ def main():
 
     total_steps_all = 0
     for jid, ep, mode, seed in JOB_META:
-        job_kind = "seml" if mode == "seml" else ("ep6000_stoch" if (mode == "stochastic" and ep == 6000) else ("ep6000_det" if (mode == "deterministic" and ep == 6000) else f"det_ep{ep}"))
+        job_kind = "seml" if mode == "seml" else ("ep6000_stoch" if (mode == "stochastic" and ep == 6000) else f"det_ep{ep}")
         V_list, G_list, prog_list, succ_list, rem_list, tlen_list, feas_list, lat_list, en_list = [], [], [], [], [], [], [], [], []
         for task, rows in iter_job_steps(jid, ep, mode, seed):
             if not rows:
@@ -278,8 +278,8 @@ def main():
                 if float(r["r_L"]) < -1e-12: cnt["r_L_negative"] += 1
                 cnt["r_L_abs_sum"] += abs(float(r["r_L"]))
                 # critic arrays / distribution main ep6000
-                if job_kind in ("ep6000_det", "ep6000_stoch"):
-                    key = "ep6000_det" if job_kind == "ep6000_det" else "ep6000_stoch"
+                if job_kind in ("det_ep6000", "ep6000_stoch"):
+                    key = "ep6000_det" if job_kind == "det_ep6000" else "ep6000_stoch"
                     ret_dist[key].append((float(r["remaining_return"]), float(r["value_prediction"])))
                     rS_all[key].append(float(r["r_S"])); rL_all[key].append(float(r["r_L"]))
                     GS_all[key].append(float(r["G_S_remaining"])); GL_all[key].append(float(r["G_L_remaining"]))
@@ -681,6 +681,26 @@ def main():
     # also copy key 'all' rows to same_expert_regret_summary.csv
     dc.write_csv(dc.DATA / "same_expert_regret_summary.csv", [r for r in regret_rows if r["stratum"] == "all"])
 
+    # ---------------- per-task cumulative same-expert extra latency ----------------
+    task_extra_rows = []
+    task_extra_by_job = defaultdict(list)
+    for (jk, tid), val in sorted(regret_task_extra.items()):
+        ncomp = int(regret_task_count.get((jk, tid), 0))
+        # include tasks even if zero regret? regret_task_extra lacks zero tasks; reconstruct from journals not needed; report comparable-step tasks
+        row = {"job_kind": jk, "task_id": tid, "total_same_expert_extra_latency_ms": float(val),
+               "n_comparable_steps": ncomp,
+               "mean_extra_latency_ms_per_comparable_step": float(val / ncomp) if ncomp else None}
+        task_extra_rows.append(row)
+        task_extra_by_job[jk].append(float(val))
+    dc.write_csv(dc.DATA / "same_expert_task_extra_latency.csv", task_extra_rows)
+    task_extra_summary = {jk: {"n_tasks_with_comparable_steps": len(v),
+                               "mean_task_cumulative_extra_latency_ms": float(np.mean(v)) if v else None,
+                               "p50_task_cumulative_extra_latency_ms": float(np.median(v)) if v else None,
+                               "p95_task_cumulative_extra_latency_ms": float(np.percentile(v, 95)) if v else None,
+                               "max_task_cumulative_extra_latency_ms": float(np.max(v)) if v else None,
+                               "total_extra_latency_ms": float(np.sum(v)) if v else None}
+                           for jk, v in sorted(task_extra_by_job.items())}
+    dc.write_json_atomic(dc.DATA / "same_expert_task_extra_latency_summary.json", task_extra_summary)
     # ---------------- dominance summary CSV ----------------
     dom_rows = []
     for (kind, strat, val), da in sorted(dom_acc.items(), key=lambda x: str(x[0])):
@@ -759,8 +779,9 @@ def main():
         }
     prior_summary = {}
     for r in prior_rows:
-        if r["stratum"] == "all" and r["job_kind"] in ("ep6000_det", "ep6000_stoch"):
-            prior_summary[r["job_kind"]] = r
+        if r["stratum"] == "all" and r["job_kind"] in ("det_ep6000", "ep6000_stoch"):
+            jk = "ep6000_det" if r["job_kind"] == "det_ep6000" else r["job_kind"]
+            prior_summary[jk] = r
     stats_all = {
         "schema": "k11a_ppo_dual_objective_statistics_v1", "generated_at": dc.now_bjt(),
         "definitions": {
@@ -861,10 +882,13 @@ def main():
                                                "success_rate": float(np.mean(succ[mask])),
                                                "std_G": float(np.std(G[mask]))})
             add_group("task_length_quartile", [("Q1_short" if x <= qcuts[0] else "Q2" if x <= qcuts[1] else "Q3" if x <= qcuts[2] else "Q4_long") for x in tlen])
-            add_group("remaining_steps_quartile", [("R1_0_25" if x <= np.percentile(rem, 25) else "R2_25_50" if x <= np.percentile(rem, 50) else "R3_50_75" if x <= np.percentile(rem, 75) else "R4_75_100") for x in rem])
+            rq = np.percentile(rem, [25, 50, 75]) if len(rem) else [0, 0, 0]
+            lq = np.percentile(lat, [25, 50, 75]) if len(lat) else [0, 0, 0]
+            eq = np.percentile(en, [25, 50, 75]) if len(en) else [0, 0, 0]
+            add_group("remaining_steps_quartile", [("R1_0_25" if x <= rq[0] else "R2_25_50" if x <= rq[1] else "R3_50_75" if x <= rq[2] else "R4_75_100") for x in rem])
             add_group("feasible_count", [int(x) for x in feas])
-            add_group("current_latency_quartile", [("L1" if x <= np.percentile(lat, 25) else "L2" if x <= np.percentile(lat, 50) else "L3" if x <= np.percentile(lat, 75) else "L4") for x in lat])
-            add_group("energy_consumed_quartile", [("E1" if x <= np.percentile(en, 25) else "E2" if x <= np.percentile(en, 50) else "E3" if x <= np.percentile(en, 75) else "E4") for x in en])
+            add_group("current_latency_quartile", [("L1" if x <= lq[0] else "L2" if x <= lq[1] else "L3" if x <= lq[2] else "L4") for x in lat])
+            add_group("energy_consumed_quartile", [("E1" if x <= eq[0] else "E2" if x <= eq[1] else "E3" if x <= eq[2] else "E4") for x in en])
             add_group("progress_bin", [progress_bin(float(x)) for x in prog])
     # combined ep6000 stochastic 3 seeds critic row summary + progress rows combined
     stoch_jobs = ["stoch_ep6000_s101", "stoch_ep6000_s102", "stoch_ep6000_s103"]
@@ -941,6 +965,36 @@ def main():
                 "mean_remaining_steps": float(np.mean(remc[mask])),
             })
         dc.write_csv(dc.DATA / "critic_calibration.csv", cal_rows)
+        # compact per-step summary for reproducible scatter/distribution figures (ep6000 stochastic 3 seeds)
+        sc_path = dc.DATA / "critic_ep6000_stochastic_steps_summary.csv.gz"
+        with gzip.open(sc_path, "wt", encoding="utf-8", newline="") as f:
+            import csv as _csv
+            w = _csv.DictWriter(f, fieldnames=["V","G","progress","progress_bin","task_success","remaining_steps","task_length","feasible_count","current_latency_ms","energy_consumed_frac"])
+            w.writeheader()
+            for i in range(len(Vc)):
+                w.writerow({"V": float(Vc[i]), "G": float(Gc[i]), "progress": float(progc[i]),
+                            "progress_bin": progress_bin(float(progc[i])), "task_success": bool(succc[i]),
+                            "remaining_steps": int(remc[i]), "task_length": int(tlenc[i]),
+                            "feasible_count": int(feasc[i]), "current_latency_ms": float(latc[i]),
+                            "energy_consumed_frac": float(enc[i])})
+        # combined 3-seed grouped critic metrics
+        def add_group_combined(group_type, labels):
+            uniq = sorted(set(labels))
+            for u in uniq:
+                mask = np.asarray([x == u for x in labels])
+                if not mask.any(): continue
+                m = metrics_basic(Vc[mask], Gc[mask])
+                critic_groups_rows.append({"job_id": "stoch_ep6000_all3seeds", "checkpoint_episode": 6000,
+                                           "mode": "stochastic_3seeds", "group_type": group_type,
+                                           "group_value": str(u), **m,
+                                           "success_rate": float(np.mean(succc[mask])), "std_G": float(np.std(Gc[mask]))})
+        add_group_combined("task_length_quartile", [("Q1_short" if x <= qcuts[0] else "Q2" if x <= qcuts[1] else "Q3" if x <= qcuts[2] else "Q4_long") for x in tlenc])
+        rqc = np.percentile(remc, [25, 50, 75]); lqc = np.percentile(latc, [25, 50, 75]); eqc = np.percentile(enc, [25, 50, 75])
+        add_group_combined("remaining_steps_quartile", [("R1_0_25" if x <= rqc[0] else "R2_25_50" if x <= rqc[1] else "R3_50_75" if x <= rqc[2] else "R4_75_100") for x in remc])
+        add_group_combined("feasible_count", [int(x) for x in feasc])
+        add_group_combined("current_latency_quartile", [("L1" if x <= lqc[0] else "L2" if x <= lqc[1] else "L3" if x <= lqc[2] else "L4") for x in latc])
+        add_group_combined("energy_consumed_quartile", [("E1" if x <= eqc[0] else "E2" if x <= eqc[1] else "E3" if x <= eqc[2] else "E4") for x in enc])
+        add_group_combined("progress_bin", [progress_bin(float(x)) for x in progc])
         # high-latency success vs low-latency failure value overlap diagnostics
         task_succ_lat_high = succc & (latc >= np.percentile(latc[succc], 50)) if succc.any() else np.zeros_like(succc)
         task_fail_lat_low = (~succc) & (latc <= np.percentile(latc[~succc], 50)) if (~succc).any() else np.zeros_like(succc)
@@ -988,10 +1042,11 @@ def main():
         "critic_det6000_all": find_summary(critic_ckpt_rows, job_id="det_ep6000_s42", outcome="all"),
         "critic_historical_buffer_ep6000": find_summary(critic_ckpt_rows, job_id="historical_ppo_buf_ep6000", outcome="all"),
         "critic_value_overlap_stats": overlap_stats,
-        "same_expert_ep6000_det": next((r for r in regret_rows if r["job_kind"] == "ep6000_det" and r["stratum"] == "all"), None),
+        "same_expert_ep6000_det": next((r for r in regret_rows if r["job_kind"] == "det_ep6000" and r["stratum"] == "all"), None),
         "same_expert_ep6000_stoch": next((r for r in regret_rows if r["job_kind"] == "ep6000_stoch" and r["stratum"] == "all"), None),
         "same_expert_checkpoint_trend": [r for r in regret_rows if r["stratum"] == "all" and r["job_kind"].startswith("det_ep")],
-        "dominance_ep6000_det": next((r for r in dom_rows if r["job_kind"] == "ep6000_det" and r["stratum"] == "all"), None),
+        "same_expert_task_extra_latency_summary": task_extra_summary,
+        "dominance_ep6000_det": next((r for r in dom_rows if r["job_kind"] == "det_ep6000" and r["stratum"] == "all"), None),
         "dominance_ep6000_stoch": next((r for r in dom_rows if r["job_kind"] == "ep6000_stoch" and r["stratum"] == "all"), None),
         "prior_agreement_ep6000": prior_summary,
         "gae_recompute_max_abs_error_vs_stored": gae_recompute_max_err,
