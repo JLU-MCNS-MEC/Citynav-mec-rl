@@ -690,7 +690,7 @@ def main():
         "final_metadata_commit": None, "status": "stage4b_pending"})
     keys_b = ["K11A_PPO_ABC_CLOSED_LOOP_FINAL_REPORT.md", "K11A_PPO_ABC_CLOSED_LOOP_COMPLETION_MANIFEST.json",
               "final_status/acceptance_24.json", "final_status/final_commit.json", "data/final_report_meta.json",
-              "data/analysis_summary.json", "logs/git_push_status.json"]
+              "data/analysis_summary.json"]
     verify_b = ["K11A_PPO_ABC_CLOSED_LOOP_FINAL_REPORT.md", "K11A_PPO_ABC_CLOSED_LOOP_COMPLETION_MANIFEST.json",
                 "final_status/acceptance_24.json"]
     cmd_b = [PY, "-I", str(HERE / "abc_git_push.py"), "--stage", "4b",

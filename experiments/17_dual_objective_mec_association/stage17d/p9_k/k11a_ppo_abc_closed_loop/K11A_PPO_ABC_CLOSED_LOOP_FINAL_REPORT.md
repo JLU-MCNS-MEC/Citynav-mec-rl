@@ -1,13 +1,13 @@
 # K11-A-PPO-ABC-ClosedLoop — 最终实验报告（Final Report）
 
 - 实验名称：**K11-A-PPO-ABC-ClosedLoop**
-- 生成时间：2026-12-26 00:22:13（BJT，UTC+8）
+- 生成时间：2026-12-26 00:22:36（BJT，UTC+8）
 - 范围：在已训练完成的 K11-A-PPO-A / B / C（各 6000 Episode）基础上，补齐 Dev-300 C1 checkpoint 筛选与 Val-Seen 完整闭环测试；**不重新训练任何算法**。
 - 对比策略严格限定为 7 个：**Original PPO、PPO-A、PPO-B、PPO-C、Min-Latency、Max-Quality-SR、RAGA-SR**。其他算法（固定排除清单）未运行、未展示；未执行 Val-Unseen/Test；未修改奖励函数/权重；未修复历史 diagnostic LCSR bug；所有新结果独立保存，未覆盖历史结果或 A/B/C 训练日志/checkpoint/报告。
 
 ## 0. 最终回复摘要（15 项）
 
-1. **实际总耗时**：4.62 小时（约 276.9 分钟；从实验目录建立/准备审计开始到全部实验完成并完成结果分析、绘图、报告与推送）。
+1. **实际总耗时**：4.62 小时（约 277.3 分钟；从实验目录建立/准备审计开始到全部实验完成并完成结果分析、绘图、报告与推送）。
 2. **各算法 C1 锁定 checkpoint Episode**：Original PPO = Episode 6000；PPO-A = Episode 6000；PPO-B = Episode 1000；PPO-C = Episode 6000。
 3. **Dev-300 选中 checkpoint 的平均奖励与 SR**：Original PPO ep6000: Dev-300 Avg Reward 0.6907 / SR 55.33%；PPO-A ep6000: Dev-300 Avg Reward 0.6892 / SR 50.67%；PPO-B ep1000: Dev-300 Avg Reward 0.7322 / SR 47.67%；PPO-C ep6000: Dev-300 Avg Reward 0.6644 / SR 49.33%。
 4. **7 策略 Val-Seen 完整指标（见下表）**：
@@ -51,7 +51,7 @@
    - 从本轮 7 策略完整闭环结果看，建议优先将 **Original PPO** 作为下一阶段主线候选（其 Val-Seen SLE=0.3999、SR=54.24%、L_success=116.76 ms、Avg Reward=0.6891），并结合 Pareto 前沿与固定策略对比决定是否引入混合/约束策略；PPO-B 的 prior-residual 机制与 PPO-A 的物理支配统计值得作为消融/稳健性验证的机制线索。下一阶段应使用多随机种子并在独立 Test 集上验证，避免将单 seed 结果外推。
 
 11. **GPU 使用、异常与恢复**：3×RTX 5090 并行，三算法流水线分别绑定 GPU0/1/2（实际按空闲显存调度），每进程约 8.1 GB 显存；运行期间未终止其他用户进程；watchdog 独立巡检与恢复记录见 `ops/RECOVERY_LOG.md`（记录 19 行）与 `ops/watchdog_anomalies.jsonl`（3 条）；详见第 6 节。
-12. **最终 Git 提交 SHA**：`ba11b4acf568fbb75fbdb0e0ed39a05dc0dad8ad`（以最终推送后记录为准）。
+12. **最终 Git 提交 SHA**：`868cd1a238ffd6bbf506378b0c2ff1a51a1c2a3b`（以最终推送后记录为准）。
 13. **最终报告链接**：`/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/K11A_PPO_ABC_CLOSED_LOOP_FINAL_REPORT.md`（相对仓库：`experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/K11A_PPO_ABC_CLOSED_LOOP_FINAL_REPORT.md`）。
 14. **全部图链接**（PNG≥300dpi + PDF + source CSV，均位于本实验目录）：
    - Fig.1 训练 M100 曲线：`plots/fig1_four_ppo_training_m100_curves.png` / `plots/fig1_four_ppo_training_m100_curves.pdf` / `plots/source/fig1_training_m100_curves.csv`
