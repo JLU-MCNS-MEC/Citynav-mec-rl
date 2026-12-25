@@ -103,6 +103,8 @@ def own_proc_scan(markers=("imp_train.py", "imp_dev300_screen.py", "imp_eval_wor
             raw = (p / "cmdline").read_bytes().decode("utf-8", "replace").replace("\x00", " ")
             if not raw:
                 continue
+            if raw.lstrip().startswith("/bin/bash") or "shell-snapshots" in raw:
+                continue
             if any(m in raw for m in markers) and "k11a_ppo_improvement" in raw:
                 out.append({"pid": int(p.name), "cmd": raw.strip()[:500]})
             elif any(m in raw for m in ("imp_train.py", "imp_dev300_screen.py", "imp_eval_worker.py", "imp_ops.py", "imp_watchdog.py")):
@@ -220,6 +222,13 @@ def training_group_state(v: str):
             out["status"] = "running"
         elif tm:
             out["status"] = "exited_or_waiting"
+        # reflect explicit ops waiting/error states (e.g., group A waiting for safe GPU0 memory)
+        ost = read_json(OPS_DIR / "state.json", {}) or {}
+        ot = (ost.get("train") or {}).get(v) or {}
+        if ot.get("status") in ("waiting_gpu_memory", "code_error", "blocked_error", "numeric_failure") and pid is None:
+            out["status"] = ot.get("status")
+            out["waiting_free_mib"] = ot.get("waiting_free_mib")
+            out["last_error"] = ot.get("last_error")
     return out
 
 
@@ -336,6 +345,8 @@ def build_status(trigger="manual", report_text=False):
     n_val_done = sum(1 for v in groups if groups[v]["val_seen"]["done"])
     if n_val_done == 3:
         stage = "all_val_seen_done_analysis_pending"
+    elif n_train_done == 3 and (OPS_DIR / "ALL_TRAINING_DONE.json").exists():
+        stage = "training_complete_closed_loop_skipped"
     elif n_train_done == 3 and n_dev_done == 3:
         stage = "val_seen_running_or_done"
     elif n_train_done >= 1:
@@ -407,7 +418,8 @@ def build_report(status=None):
         "# K11-A PPO 改进实验自动进展报告", "",
         f"【当前时间】{ic.now_bjt()}",
         f"【累计运行时间】{status['elapsed_h']:.2f} h（{status['elapsed_sec']/60.0:.1f} min）",
-        f"【当前实验阶段】{status['stage']}；阶段完成计数 train {status['n_train_done']}/3, dev300 {status['n_dev_done']}/3, val_seen {status['n_val_done']}/3", "",
+        f"【当前实验阶段】{status['stage']}；阶段完成计数 train {status['n_train_done']}/3, dev300 {status['n_dev_done']}/3, val_seen {status['n_val_done']}/3",
+        "- 用户最新指令（2026-12-25）：仅需完成训练，不开展 Dev-300 C1 / Val-Seen 闭环验证；ops/autopilot 已按 training-only 模式跳过闭环评测。", "",
         "【训练进度】",
     ]
     for v in ("A", "B", "C"):

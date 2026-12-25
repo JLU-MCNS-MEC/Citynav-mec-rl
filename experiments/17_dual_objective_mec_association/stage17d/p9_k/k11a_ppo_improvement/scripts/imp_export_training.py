@@ -221,6 +221,15 @@ def main():
         for k in ("BASE", "A", "B", "C"):
             g = interim["groups"][k]; m = g["m100"] or {}
             L.append(f"- **{LABEL[k]}**: episodes={g['episodes']} (last={g['last_episode']}); M100 reward={m.get('avg_reward')}, SR={m.get('sr')}, L_succ={m.get('success_single_step_latency_ms')}, SLE={m.get('sle_swse')}, critic/aux diagnostics available={[x for x in ('physical_ranking_loss_mean','prior_raga_action_agreement_rate_mean','combined_explained_variance_mean') if x in m]}")
+        try:
+            ost = json.loads((ic.SERVER_ROOT / "ops" / "state.json").read_text())
+            op_parts = []
+            for k in ("A", "B", "C"):
+                ts = (ost.get("train") or {}).get(k) or {}
+                op_parts.append(f"{LABEL[k]}: status={ts.get('status')} ep={interim['groups'][k]['last_episode']} waiting_free_mib={ts.get('waiting_free_mib')} gpu={ts.get('gpu')}")
+            L += ["", "调度器实际状态（服务器 ops/state.json，不伪造进度）：", ""] + [f"- {x}" for x in op_parts]
+        except Exception:
+            pass
         ic.write_text_atomic(ic.ROOT / "reports" / "INTERIM_TRAINING_REPORT.md", "\n".join(L) + "\n")
         print(json.dumps({"ok": True, "mode": "interim", "episodes": {k: len(rows_all[k]) for k in rows_all}}, ensure_ascii=False))
         return

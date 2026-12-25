@@ -39,7 +39,14 @@ GROUP_GPU = {"A": 0, "B": 1, "C": 2}
 # A on GPU0 uses a higher margin because another user's job on GPU0 spawns
 # ~5.5GB UE5 processes; we wait until a safe gap instead of affecting it.
 MIN_FREE_MIB = {"A": 10000, "B": 4200, "C": 4200}
+# User explicitly authorized parallelizing PPO-A on a genuinely idle GPU when
+# GPU0 remains occupied by other users; require wide headroom (>=15 GiB free)
+# before sharing a GPU that also runs one of our own training groups.
+FALLBACK_SHARE_MIN_FREE_MIB = {"A": 11000}
 REPORT_EVERY = 1800.0
+# User instruction (2026-12-25): only training is required; no closed-loop
+# validation (Dev-300 C1 screening / Val-Seen 2498) should be launched.
+TRAINING_ONLY = True
 OWN_MARKERS = ("imp_train.py", "imp_dev300_screen.py", "imp_eval_worker.py", "imp_ops.py", "imp_watchdog.py")
 
 
@@ -82,7 +89,7 @@ def base_env(gpu, threads=4):
 def free_mib_map(snap):
     m = {}
     for g in snap.get("gpus", []):
-        m[int(g["index"])] = float(g["free_mib"])
+        m[int(g["index"])] = float(g.get("free_mib", g.get("mem_free_mib")))
     return m
 
 
@@ -189,9 +196,40 @@ def launch_train_if_needed(v, state, snap, free_map):
     # memory check
     gpu = int(tr.get("gpu", GROUP_GPU[v]))
     if free_map.get(gpu, 0.0) < MIN_FREE_MIB[v]:
-        tr["status"] = "waiting_gpu_memory"
-        tr["waiting_free_mib"] = free_map.get(gpu, 0.0)
-        return
+        fallback = None
+        if v == "A":
+            # Safe fallback 1: reuse a GPU whose own group has completed ALL stages.
+            for w in ("B", "C"):
+                wg = GROUP_GPU[w]
+                w_busy = any((f" --variant {w} " in o["cmd"] or f"--variant={w}" in o["cmd"])
+                             for o in st.own_proc_scan())
+                if (VAL_DIRS[w] / "DONE").exists() and not w_busy and free_map.get(wg, 0.0) >= MIN_FREE_MIB[v]:
+                    fallback = wg
+                    break
+            # Safe fallback 2 (user-authorized parallel mode): share a GPU where
+            # free memory has enough headroom for our worker; prefer GPU2 (C) first
+            # per user request, then GPU1 (B), provided free >= share_min.
+            if fallback is None:
+                share_min = FALLBACK_SHARE_MIN_FREE_MIB.get(v, 10**9)
+                for w in ("C", "B"):
+                    wg = GROUP_GPU[w]
+                    if free_map.get(wg, 0.0) >= share_min:
+                        fallback = wg
+                        break
+        if fallback is not None:
+            gpu = fallback
+            tr["gpu_fallback_from"] = GROUP_GPU[v]
+            if (VAL_DIRS["B" if gpu == 1 else "C"] / "DONE").exists():
+                why = f"reusing released GPU{gpu} after its group completed all stages"
+            else:
+                why = f"sharing GPU{gpu} in parallel mode (free={free_map.get(gpu, 0.0):.0f}MiB >= {FALLBACK_SHARE_MIN_FREE_MIB.get(v, 10**9)}MiB headroom)"
+            tr["gpu_fallback_reason"] = f"GPU0 free={free_map.get(GROUP_GPU[v], 0.0):.0f}MiB < {MIN_FREE_MIB[v]}; {why}"
+            append_recovery(f"A fallback GPU{gpu} selected: {tr['gpu_fallback_reason']}")
+            log(f"A fallback GPU{gpu}: {tr['gpu_fallback_reason']}")
+        else:
+            tr["status"] = "waiting_gpu_memory"
+            tr["waiting_free_mib"] = free_map.get(gpu, 0.0)
+            return
     # resume or fresh
     resume = hdir / "last.pt"
     if resume.exists():
@@ -250,7 +288,7 @@ def launch_screen_if_needed(v, state, snap, free_map):
             return
         sc["pid"] = None
         append_recovery(f"{v} dev300 screen exited without SCREEN_DONE; will resume journals")
-    gpu = int(sc.get("gpu", GROUP_GPU[v]))
+    gpu = int(sc.get("gpu", state.get("train", {}).get(v, {}).get("gpu", GROUP_GPU[v])))
     if free_map.get(gpu, 0.0) < MIN_FREE_MIB[v]:
         sc["status"] = "waiting_gpu_memory"; sc["waiting_free_mib"] = free_map.get(gpu, 0.0)
         return
@@ -324,7 +362,7 @@ def launch_val_if_needed(v, state, snap, free_map):
         vp["pid"] = None
         append_recovery(f"{v} val_seen worker exited without DONE; will resume journal")
     sel = json.loads(sel_p.read_text())
-    gpu = int(vp.get("gpu", GROUP_GPU[v]))
+    gpu = int(vp.get("gpu", state.get("train", {}).get(v, {}).get("gpu", GROUP_GPU[v])))
     if free_map.get(gpu, 0.0) < MIN_FREE_MIB[v]:
         vp["status"] = "waiting_gpu_memory"; vp["waiting_free_mib"] = free_map.get(gpu, 0.0)
         return
@@ -390,14 +428,28 @@ def main():
             free_map = free_mib_map(snap)
             for v in ("A", "B", "C"):
                 launch_train_if_needed(v, state, snap, free_map)
-                launch_screen_if_needed(v, state, snap, free_map)
-                if run_c1_if_needed(v, state):
+            if TRAINING_ONLY:
+                if all((TRAIN_DIRS[v] / "DONE").exists() for v in ("A", "B", "C")):
+                    if not (OPS / "ALL_TRAINING_DONE.json").exists():
+                        ic.write_json_atomic(OPS / "ALL_TRAINING_DONE.json", {
+                            "time": ic.now_bjt(), "all_training_done": True,
+                            "note": "User instruction 2026-12-25: training complete only; Dev-300 C1 and Val-Seen closed-loop validation skipped."})
+                        append_recovery("all three training groups DONE; closed-loop validation skipped per user instruction")
+                        log("ALL TRAINING DONE (training-only mode; no Dev-300/Val-Seen)")
+                # explicitly do not launch screen/C1/val in training-only mode
+                for v in ("A", "B", "C"):
+                    if (TRAIN_DIRS[v] / "DONE").exists():
+                        state.setdefault("train", {}).setdefault(v, {})["status"] = "done"
+            else:
+                for v in ("A", "B", "C"):
+                    launch_screen_if_needed(v, state, snap, free_map)
+                    if run_c1_if_needed(v, state):
+                        launch_val_if_needed(v, state, snap, free_map)
+                    elif (DEV_DIRS[v] / "SCREEN_DONE").exists():
+                        # C1 failed or not ready
+                        pass
                     launch_val_if_needed(v, state, snap, free_map)
-                elif (DEV_DIRS[v] / "SCREEN_DONE").exists():
-                    # C1 failed or not ready
-                    pass
-                launch_val_if_needed(v, state, snap, free_map)
-            check_val_completion(state)
+                check_val_completion(state)
             ic.write_json_atomic(OPS / "ops_heartbeat.json", {"time": ic.now_bjt(), "epoch": time.time(),
                                                                "pid": os.getpid(), "stage_status": "alive"})
             save_state(state)

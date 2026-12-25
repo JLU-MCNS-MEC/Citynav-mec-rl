@@ -9,6 +9,7 @@ fluctuation or poor performance, and never touches other users' processes.
 """
 from __future__ import annotations
 
+import argparse
 import fcntl
 import json
 import os

@@ -109,17 +109,40 @@ def commit_and_push(rel_paths, message, key_files=()):
         git(["restore", "--staged", "--"] + existing, 60)
         raise RuntimeError(f"refuse commit outside new experiment dir: {bad[:10]}")
     if not staged_files:
-        return {"commit": current_head(), "skipped": "no staged changes", "files_count": 0,
-                "remote_verified": False}
+        head = current_head()
+        rsha, _ = remote_sha()
+        if rsha == head and head:
+            ver = verify_remote_files(head, key_files)
+            if ver.get("remote_verified"):
+                return {"commit": head, "pushed": True, "remote_verified": True, "files_count": 0,
+                        "skipped": "no staged changes; remote already at HEAD", "remote_commit": ver["remote_commit"],
+                        "checked_files": ver["checked_files"], "time": ic.now_bjt()}
+        push_err = ""
+        for attempt in range(4):
+            rc, out, err = git(["-c", "http.version=HTTP/1.1", "-c", "http.lowSpeedLimit=1000",
+                                "-c", "http.lowSpeedTime=60", "-c", "http.postBuffer=524288000",
+                                "push", "origin", f"HEAD:{BRANCH}"], 180)
+            if rc == 0:
+                break
+            push_err = ((err or out) or "")[-1000:]
+            time.sleep(5 + attempt * 5)
+        else:
+            raise RuntimeError(f"git push (retry existing commit) failed non-force: {push_err}")
+        ver = verify_remote_files(head, key_files)
+        if not ver.get("remote_verified"):
+            raise RuntimeError(f"remote verify failed: {ver['errors'][:5]}")
+        return {"commit": head, "pushed": True, "remote_verified": True, "files_count": 0,
+                "skipped": "no staged changes; pushed existing HEAD", "remote_commit": ver["remote_commit"],
+                "checked_files": ver["checked_files"], "time": ic.now_bjt()}
     rc, out, err = git(["commit", "-m", message, "-m", "Co-Authored-By: Claude Code <noreply@anthropic.com>"], 300)
     if rc != 0:
         raise RuntimeError(f"git commit failed: {(err or out)[-1500:]}")
     commit = current_head()
     push_err = ""
     for attempt in range(4):
-        rc, out, err = git(["-c", "http.version=HTTP/1.1", "-c", "http.lowSpeedLimit=0",
-                            "-c", "http.lowSpeedTime=999999", "-c", "http.postBuffer=524288000",
-                            "push", "origin", f"HEAD:{BRANCH}"], 600)
+        rc, out, err = git(["-c", "http.version=HTTP/1.1", "-c", "http.lowSpeedLimit=1000",
+                            "-c", "http.lowSpeedTime=60", "-c", "http.postBuffer=524288000",
+                            "push", "origin", f"HEAD:{BRANCH}"], 180)
         if rc == 0:
             break
         push_err = ((err or out) or "")[-1000:]
@@ -168,9 +191,13 @@ def stage_plan(stage: int):
     else:
         paths = ["configs", "scripts", "tests", "ppo_a", "ppo_b", "ppo_c", "dev300", "val_seen", "data", "plots",
                  "reports", "final_status", "K11A_PPO_ABC_FINAL_REPORT.md", "README.md", "STATUS.md", "progress.json"]
-        msg = "stage6: K11-A PPO improvement full analysis, figures, final report and acceptance"
-        keys = [f"{REL}/K11A_PPO_ABC_FINAL_REPORT.md", f"{REL}/data/val_seen_all_metrics.csv",
-                f"{REL}/plots/fig1_four_ppo_training_curves.png"]
+        msg = "stage6: K11-A PPO improvement final report, figures and acceptance"
+        keys = [f"{REL}/K11A_PPO_ABC_FINAL_REPORT.md"]
+        for extra in ("data/training_full_summary.json", "data/val_seen_all_metrics.csv",
+                      "plots/fig1_four_ppo_training_curves.png", "plots/fig2_four_ppo_grouped_training_curves.png",
+                      "plots/fig6_method_specific_diagnostics.png", "final_status/FINAL_STATUS.md"):
+            if (REPO / REL / extra).exists():
+                keys.append(f"{REL}/{extra}")
     return paths, msg, keys
 
 
