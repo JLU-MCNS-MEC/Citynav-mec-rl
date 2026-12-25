@@ -144,7 +144,8 @@ def try_stage3_structure(sname, state):
         state[key] = {"done": False, "last_try": ns.now_bjt(), "error": err or out}
         log(f"stage3 {sname} summary FAILED: {(err or out)[-500:]}")
         return False
-    keys = [f"data/stage3_{sname}_summary.csv", f"plots/group_{sname}_m100.csv"]
+    keys = [f"data/stage3_{sname}_summary.csv", f"plots/group_{sname}_m100.csv",
+            f"plots/group_{sname}_m100_curves.png", f"plots/group_{sname}_m100_curves.pdf"]
     keys = [k for k in keys if (ROOT / k).exists()]
     if not keys:
         state[key] = {"done": False, "last_try": ns.now_bjt(), "error": "no stage3 outputs"}
@@ -174,6 +175,18 @@ def main():
         return 3
     (OPS / "autopilot.pid").write_text(str(os.getpid()) + "\n")
     state = read_json(STATE_P, {}) or {}
+    # independent heartbeat thread so slow git pushes never look like a dead autopilot
+    import threading
+    def _hb_loop():
+        while True:
+            try:
+                ns.write_json_atomic(HB_P, {"time": ns.now_bjt(), "epoch": time.time(), "pid": os.getpid(),
+                                            "stage_status": "alive"})
+            except Exception:
+                pass
+            time.sleep(20.0)
+    _hb_thread = threading.Thread(target=_hb_loop, daemon=True)
+    _hb_thread.start()
     log(f"NETSIZE AUTOPILOT started pid={os.getpid()}")
     final_failures = 0
     while True:

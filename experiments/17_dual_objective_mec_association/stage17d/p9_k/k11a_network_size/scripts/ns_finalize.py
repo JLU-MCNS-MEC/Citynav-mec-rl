@@ -451,7 +451,7 @@ def main():
         "final_metadata_commit": None, "status": "stage4b_pending"})
     keys_b = ["K11A_NETSIZE_FINAL_REPORT.md", "K11A_NETSIZE_COMPLETION_MANIFEST.json",
               "final_status/acceptance_checklist.json", "final_status/final_commit.json",
-              "data/final_report_meta.json", "data/analysis_summary.json", "logs/git_push_status.json"]
+              "data/final_report_meta.json", "data/analysis_summary.json"]
     verify_b = ["K11A_NETSIZE_FINAL_REPORT.md", "K11A_NETSIZE_COMPLETION_MANIFEST.json",
                 "final_status/acceptance_checklist.json"]
     cmd_b = [PY, "-I", str(HERE / "ns_git_push.py"), "--stage", "4b",

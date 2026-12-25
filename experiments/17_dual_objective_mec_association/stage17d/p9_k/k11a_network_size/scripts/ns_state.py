@@ -113,12 +113,28 @@ def task_card(t, z, now, speeds):
     started = z.get("started_epoch")
     updated = z.get("last_check_epoch")
     speed_ep_min = None; eta_sec = None; finish_str = "N/A"
-    if st == "running" and started and done_ep > 0:
-        elapsed = max(1e-6, now - float(started))
-        rate = done_ep / elapsed
-        speed_ep_min = rate * 60.0
+    speed_basis = ""
+    if st == "running" and done_ep > 0:
         rem = max(0, 4000 - done_ep)
-        eta_sec = rem / rate if rate > 0 else None
+        ep_times = []
+        for r in tail[-20:]:
+            try:
+                x = float(r.get("episode_time_sec"))
+                if math.isfinite(x) and x > 0:
+                    ep_times.append(x)
+            except Exception:
+                pass
+        if ep_times:
+            avg_t = sum(ep_times) / len(ep_times)
+            speed_ep_min = 60.0 / avg_t
+            eta_sec = rem * avg_t
+            speed_basis = f"近{len(ep_times)}个Episode均值{avg_t:.2f}s/ep"
+        elif started:
+            elapsed = max(1e-6, now - float(started))
+            rate = done_ep / elapsed
+            speed_ep_min = rate * 60.0
+            eta_sec = rem / rate if rate > 0 else None
+            speed_basis = "启动以来平均"
         if eta_sec is not None:
             finish_str = time.strftime("%Y-%m-%d %H:%M", time.localtime(now + eta_sec))
     elif st == "done":
@@ -135,7 +151,7 @@ def task_card(t, z, now, speeds):
     lines.append(f"- 当前学习率：{fmt_num(lr, 8)}" + (f"；epsilon：{fmt_num(eps, 4)}" if t["algorithm"] in ("ddqn", "ddpg", "td3") else ""))
     if t["algorithm"] == "sac":
         lines.append(f"- 实时温度系数 alpha：{fmt_num(alpha, 6)}")
-    lines.append(f"- 训练速度：{fmt_num(speed_ep_min, 2)} ep/min（实测）" if st == "running" else
+    lines.append(f"- 训练速度：{fmt_num(speed_ep_min, 2)} ep/min（实测，{speed_basis}）" if st == "running" and speed_ep_min is not None else
                  ("- 训练速度：已完成" if st == "done" else
                   f"- 训练速度：尚未启动；按原始 K11-A 同算法历史估算 {speeds.get(t['algorithm'], {}).get('seconds_per_episode', 2.0):.4f} s/ep"))
     if st == "running":
@@ -243,9 +259,14 @@ def build_status(report_text=True, trigger="manual"):
         running_slots[0] = finished
         running_slots.sort()
         finish_by_task[tid] = finished
-    train_finish = max(finish_by_task.values()) if finish_by_task else None
-    post_est = 0.5 * 3600.0
-    overall_finish = (train_finish + post_est) if train_finish else None
+    if not running and waiting:
+        # PPO priority waiting: no safe GPU currently; do not fabricate a sequential ETA
+        train_finish = None
+        overall_finish = None
+    else:
+        train_finish = max(finish_by_task.values()) if finish_by_task else None
+        post_est = 0.5 * 3600.0
+        overall_finish = (train_finish + post_est) if train_finish else None
     # push status
     push = read_json(OPS / "push_status.json", {}) or {}
     stages = push.get("stages") or {}
@@ -312,7 +333,7 @@ def build_status(report_text=True, trigger="manual"):
         L.append(f"- 已完成正式 Episode：{total_ep} / 32000（{100.0*total_ep/32000.0:.2f}%）")
         L.append(f"- 已完成算法数量：{done_tasks} / 8")
         L.append(f"- 当前总体完成百分比（按 Episode）：{100.0*total_ep/32000.0:.2f}%")
-        L.append(f"- 预计全部训练完成时间：{time.strftime('%Y-%m-%d %H:%M', time.localtime(train_finish)) if train_finish else 'N/A'}（按当前实测速度+排队历史同算法估算，动态更新）")
+        L.append(f"- 预计全部训练完成时间：{time.strftime('%Y-%m-%d %H:%M', time.localtime(train_finish)) if train_finish else 'N/A（当前无可安全共享的GPU计算资源，PPO闭环优先；待安全GPU释放后按实测速度动态更新）'}（按当前实测速度+排队历史同算法估算，动态更新）")
         L.append(f"- 预计绘图、分析及 GitHub 推送完成时间：{status['estimated_overall_finish']}（训练完成后约 0.4–0.6 h；动态更新）")
         L.append(f"- 是否影响现有 PPO 闭环测试：当前 PPO 评测进程存活且未被修改；{'检测到 PPO waiting_gpu，需关注' if ppo['waiting_gpu'] else '无等待GPU阻塞；持续监控'}")
         L.append(f"- 最新 GitHub 推送进度：{push_txt}")

@@ -246,12 +246,17 @@ def check_tasks(full=True):
                             anomaly("lr_check_false", f"{tid} ep{ep} lr_check_ok=False", "investigate")
                 except Exception as e:
                     anomaly("history_tail_read_error", f"{tid}: {e}", "monitor")
-        if z.get("status") == "waiting_gpu" and full:
-            snap = ns.gpu_snapshot()
-            if not snap.get("error"):
-                maxfree = max((g["mem_free_mib"] for g in snap.get("gpus", [])), default=0.0)
-                if maxfree >= float(GS.get("required_free_mib", 10000)):
-                    anomaly("idle_gpu_with_waiting_task", f"{tid} waiting, max_free={maxfree:.0f}MiB", "ops will launch next cycle")
+        if z.get("status") in ("waiting_gpu", "waiting_retry") and full:
+            try:
+                ppo_act = st.ppo_status().get("active", False)
+            except Exception:
+                ppo_act = True
+            if not ppo_act:
+                snap = ns.gpu_snapshot()
+                if not snap.get("error"):
+                    maxfree = max((g["mem_free_mib"] for g in snap.get("gpus", [])), default=0.0)
+                    if maxfree >= float(GS.get("required_free_mib", 10000)):
+                        anomaly("idle_gpu_with_waiting_task", f"{tid} waiting, max_free={maxfree:.0f}MiB", "ops will launch next cycle")
     return state, by_task
 
 

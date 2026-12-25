@@ -258,6 +258,44 @@ def ppo_active():
     return st.ppo_status().get("active", False)
 
 
+GPU_UTIL_HIST = OPS / "gpu_util_history.json"
+
+
+def update_util_history(snapshot):
+    hist = ns.read_json(GPU_UTIL_HIST, {}) or {}
+    now = time.time()
+    for g in snapshot.get("gpus", []):
+        k = str(g["index"])
+        arr = hist.get(k, [])
+        arr.append({"epoch": now, "util": float(g.get("util_pct", 0.0))})
+        arr = [x for x in arr if now - float(x.get("epoch", 0)) <= 900][-30:]
+        hist[k] = arr
+    ns.write_json_atomic(GPU_UTIL_HIST, hist)
+    return hist
+
+
+def ppo_gpu_set(snapshot):
+    s = set()
+    for a in (snapshot.get("apps") or []):
+        cmd = a.get("cmdline", "") or ""
+        if "k11a_ppo_abc_closed_loop" in cmd and ("abc_dev300_screen.py" in cmd or "abc_eval_worker.py" in cmd):
+            if a.get("gpu_index") is not None:
+                s.add(int(a["gpu_index"]))
+    return s
+
+
+def gpu_other_user_mem(snapshot, gi):
+    tot = 0.0
+    for a in (snapshot.get("apps") or []):
+        if a.get("gpu_index") != gi:
+            continue
+        cmd = a.get("cmdline", "") or ""
+        if "netsize_train.py" in cmd or ("k11a_ppo_abc_closed_loop" in cmd and ("abc_dev300_screen.py" in cmd or "abc_eval_worker.py" in cmd)):
+            continue
+        tot += float(a.get("used_memory_mib", 0.0))
+    return tot
+
+
 def select_gpu(snapshot, own_counts, ppo_act, free_override=None):
     """Return (gpu_index, free_mib) satisfying NetSize memory + PPO reserve; else None."""
     gpus = snapshot.get("gpus") or []
@@ -267,12 +305,30 @@ def select_gpu(snapshot, own_counts, ppo_act, free_override=None):
     for g in gpus:
         gi = int(g["index"])
         free[gi] = float(free_override[gi]) if free_override and gi in free_override else float(g["mem_free_mib"])
+    ppo_gpus = ppo_gpu_set(snapshot)
+    util_hist = ns.read_json(GPU_UTIL_HIST, {}) or {}
+    nowt = time.time()
     cands = sorted(free.keys(), key=lambda gi: free[gi], reverse=True)
     for gi in cands:
         if own_counts.get(gi, 0) >= MAX_PER_GPU:
             continue
         if free[gi] < REQUIRED_FREE_MIB:
             continue
+        if ppo_act and gi in ppo_gpus:
+            # PPO-priority sharing gate (sustained, not single snapshot):
+            # 1) after launching our task this GPU must STILL keep >= PPO reserve free (and >=10000 for PPO scheduling)
+            post_this = free[gi] - EST_TASK_MIB
+            if post_this < RESERVE_FREE_MIB:
+                continue
+            # 2) no heavy other-user process competing on same GPU (<=2000 MiB non-PPO/non-ours)
+            if gpu_other_user_mem(snapshot, gi) > 2000.0:
+                continue
+            # 3) sustained GPU utilization (last <=900s samples incl current) must be <=60% and at least 2 samples
+            recent = [x for x in util_hist.get(str(gi), []) if nowt - float(x.get("epoch", 0)) <= 900]
+            samples = [float(x.get("util", 100.0)) for x in recent]
+            span = (max(float(x.get("epoch", 0)) for x in recent) - min(float(x.get("epoch", 0)) for x in recent)) if len(recent) >= 2 else 0.0
+            if len(samples) < 2 or span < 60.0 or (sum(samples) / len(samples)) > 60.0:
+                continue
         if ppo_act:
             post = dict(free)
             post[gi] = post[gi] - EST_TASK_MIB
@@ -330,6 +386,7 @@ def launch_available(state):
     if snap.get("error"):
         log(f"gpu snapshot error: {snap['error']}")
         return []
+    update_util_history(snap)
     own_counts = {}
     running_ids = set()
     for t in TASKS:

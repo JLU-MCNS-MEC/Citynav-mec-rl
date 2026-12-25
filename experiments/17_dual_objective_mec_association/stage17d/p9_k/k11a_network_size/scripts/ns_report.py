@@ -76,7 +76,16 @@ def main():
     act = summary["action_concentration"]
     act_by = {(r["structure"], r["algorithm"], r["window"]): r for r in act}
     caps = summary["network_capacity_performance"]
-    cap_by = {(r["structure"], r["algorithm"]): r for r in caps}
+    cap_by = {(r["structure"], r["algorithm"]): dict(r) for r in caps}
+    # Merge full parameter/complexity fields from the audited network parameter table;
+    # analysis_summary's capacity rows only retain the performance/reduction subset.
+    _audit_struct_map = {"[256,256]": "baseline_256_256", "[128,128]": "hidden_128_128", "[256,128]": "hidden_256_128"}
+    _np_path = AUDIT / "network_parameter_comparison.csv"
+    if _np_path.exists():
+        for _row in read_csv(_np_path):
+            _s = _audit_struct_map.get(_row.get("hidden_dims"))
+            if _s and _row.get("algorithm") in ALGOS:
+                cap_by.setdefault((_s, _row["algorithm"]), {}).update(_row)
     wm = summary["window_metrics"]
     wm_by = {(r["structure"], r["algorithm"], r["window"]): r for r in wm}
     late = summary["late_m100_stats"]

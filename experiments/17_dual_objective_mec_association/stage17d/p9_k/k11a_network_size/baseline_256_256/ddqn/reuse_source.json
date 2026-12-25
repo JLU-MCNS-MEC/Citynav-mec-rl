@@ -1,0 +1,18 @@
+{
+  "algorithm": "ddqn",
+  "structure": "baseline_256_256",
+  "hidden_dims": [
+    256,
+    256
+  ],
+  "source_history_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_dqn/history.jsonl",
+  "source_history_sha256": "386195f2fa4ccced833b3376229ac5340eb77a7135bbc44c5a8fad941688d6c1",
+  "source_effective_config_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_dqn/effective_config.json",
+  "source_effective_config_sha256": "db8b81dee9dc4c986fbf2f10e2225f2d2520a00f24406cdf9e33584868178343",
+  "used_episode_range": "1-4000 of original 5000-row history",
+  "n_used_rows": 4000,
+  "fixed_lr_data_used": false,
+  "historical_algorithm_key": "dqn",
+  "actual_implementation": "DDQN (updates_p9.dqn_target: online q selects argmax next action, target qt evaluates; historical name DQN)",
+  "note": "No retraining of [256,256]; first 4000 rows only; 5000-row tail excluded from all comparisons."
+}

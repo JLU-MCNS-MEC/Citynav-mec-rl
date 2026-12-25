@@ -1,0 +1,551 @@
+{
+  "time": "2026-12-26 04:04:02",
+  "ok": false,
+  "stage": "stage4_pending",
+  "checks": [
+    {
+      "id": 1,
+      "name": "training_complete_K11-A-NetSize-128-128-DDQN_4000episodes",
+      "ok": true,
+      "evidence": {
+        "task_id": "N1",
+        "history_rows": 4000,
+        "DONE": true,
+        "export_audit_pass": true
+      }
+    },
+    {
+      "id": 2,
+      "name": "training_complete_K11-A-NetSize-128-128-DDPG_4000episodes",
+      "ok": true,
+      "evidence": {
+        "task_id": "N2",
+        "history_rows": 4000,
+        "DONE": true,
+        "export_audit_pass": true
+      }
+    },
+    {
+      "id": 3,
+      "name": "training_complete_K11-A-NetSize-128-128-TD3_4000episodes",
+      "ok": true,
+      "evidence": {
+        "task_id": "N3",
+        "history_rows": 4000,
+        "DONE": true,
+        "export_audit_pass": true
+      }
+    },
+    {
+      "id": 4,
+      "name": "training_complete_K11-A-NetSize-128-128-SAC_4000episodes",
+      "ok": true,
+      "evidence": {
+        "task_id": "N4",
+        "history_rows": 4000,
+        "DONE": true,
+        "export_audit_pass": true
+      }
+    },
+    {
+      "id": 5,
+      "name": "training_complete_K11-A-NetSize-256-128-DDQN_4000episodes",
+      "ok": true,
+      "evidence": {
+        "task_id": "N5",
+        "history_rows": 4000,
+        "DONE": true,
+        "export_audit_pass": true
+      }
+    },
+    {
+      "id": 6,
+      "name": "training_complete_K11-A-NetSize-256-128-DDPG_4000episodes",
+      "ok": true,
+      "evidence": {
+        "task_id": "N6",
+        "history_rows": 4000,
+        "DONE": true,
+        "export_audit_pass": true
+      }
+    },
+    {
+      "id": 7,
+      "name": "training_complete_K11-A-NetSize-256-128-TD3_4000episodes",
+      "ok": true,
+      "evidence": {
+        "task_id": "N7",
+        "history_rows": 4000,
+        "DONE": true,
+        "export_audit_pass": true
+      }
+    },
+    {
+      "id": 8,
+      "name": "training_complete_K11-A-NetSize-256-128-SAC_4000episodes",
+      "ok": true,
+      "evidence": {
+        "task_id": "N8",
+        "history_rows": 4000,
+        "DONE": true,
+        "export_audit_pass": true
+      }
+    },
+    {
+      "id": 9,
+      "name": "8_tasks_32000_episodes_total",
+      "ok": true,
+      "evidence": {
+        "total_history_rows": 32000,
+        "tasks_done": 8
+      }
+    },
+    {
+      "id": 10,
+      "name": "each_task_history_4000_valid_records",
+      "ok": true,
+      "evidence": {
+        "n_tasks": 8
+      }
+    },
+    {
+      "id": 11,
+      "name": "all_original_logs_no_duplicates_no_missing_and_aligned",
+      "ok": true,
+      "evidence": {
+        "n_validated_groups": 12,
+        "task_order_aligned_12groups": true
+      }
+    },
+    {
+      "id": 12,
+      "name": "all_training_fresh_random_init_no_historical_weights_or_replay",
+      "ok": true,
+      "evidence": {
+        "N1": {
+          "fresh_origin": true,
+          "init": "random from Episode 0; no historical/K10/K11/FixedLR/other-task weights or replay loaded"
+        },
+        "N2": {
+          "fresh_origin": true,
+          "init": "random from Episode 0; no historical/K10/K11/FixedLR/other-task weights or replay loaded"
+        },
+        "N3": {
+          "fresh_origin": true,
+          "init": "random from Episode 0; no historical/K10/K11/FixedLR/other-task weights or replay loaded"
+        },
+        "N4": {
+          "fresh_origin": true,
+          "init": "random from Episode 0; no historical/K10/K11/FixedLR/other-task weights or replay loaded"
+        },
+        "N5": {
+          "fresh_origin": true,
+          "init": "random from Episode 0; no historical/K10/K11/FixedLR/other-task weights or replay loaded"
+        },
+        "N6": {
+          "fresh_origin": true,
+          "init": "random from Episode 0; no historical/K10/K11/FixedLR/other-task weights or replay loaded"
+        },
+        "N7": {
+          "fresh_origin": true,
+          "init": "random from Episode 0; no historical/K10/K11/FixedLR/other-task weights or replay loaded"
+        },
+        "N8": {
+          "fresh_origin": true,
+          "init": "random from Episode 0; no historical/K10/K11/FixedLR/other-task weights or replay loaded"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "actual_network_structures_8_tasks_correct",
+      "ok": true,
+      "evidence": {
+        "N1": {
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "algorithm": "ddqn",
+          "ok": true
+        },
+        "N2": {
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "algorithm": "ddpg",
+          "ok": true
+        },
+        "N3": {
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "algorithm": "td3",
+          "ok": true
+        },
+        "N4": {
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "algorithm": "sac",
+          "ok": true
+        },
+        "N5": {
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "algorithm": "ddqn",
+          "ok": true
+        },
+        "N6": {
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "algorithm": "ddpg",
+          "ok": true
+        },
+        "N7": {
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "algorithm": "td3",
+          "ok": true
+        },
+        "N8": {
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "algorithm": "sac",
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": 14,
+      "name": "original_lr_and_epsilon_schedules_correct",
+      "ok": true,
+      "evidence": {
+        "max_lr_err_all": 0.0,
+        "max_eps_err_all": 0.0
+      }
+    },
+    {
+      "id": 15,
+      "name": "other_hyperparams_equal_original_k11a_config_audit",
+      "ok": true,
+      "evidence": {
+        "config_audit_all_ok": true,
+        "n_rows": 432,
+        "failures": 0
+      }
+    },
+    {
+      "id": 16,
+      "name": "final_episode_4000_checkpoints_complete_and_saved",
+      "ok": true,
+      "evidence": {
+        "N1": {
+          "stage_files_exist": true,
+          "last_pt_episode": 4000,
+          "n_manifest_ckpt": 9
+        },
+        "N2": {
+          "stage_files_exist": true,
+          "last_pt_episode": 4000,
+          "n_manifest_ckpt": 9
+        },
+        "N3": {
+          "stage_files_exist": true,
+          "last_pt_episode": 4000,
+          "n_manifest_ckpt": 9
+        },
+        "N4": {
+          "stage_files_exist": true,
+          "last_pt_episode": 4000,
+          "n_manifest_ckpt": 9
+        },
+        "N5": {
+          "stage_files_exist": true,
+          "last_pt_episode": 4000,
+          "n_manifest_ckpt": 9
+        },
+        "N6": {
+          "stage_files_exist": true,
+          "last_pt_episode": 4000,
+          "n_manifest_ckpt": 9
+        },
+        "N7": {
+          "stage_files_exist": true,
+          "last_pt_episode": 4000,
+          "n_manifest_ckpt": 9
+        },
+        "N8": {
+          "stage_files_exist": true,
+          "last_pt_episode": 4000,
+          "n_manifest_ckpt": 9
+        }
+      }
+    },
+    {
+      "id": 17,
+      "name": "original_256_256_first_4000_baseline_reuse_verified",
+      "ok": true,
+      "evidence": {
+        "baseline_audit_all_ok": true,
+        "sources": [
+          "ddqn",
+          "ddpg",
+          "td3",
+          "sac"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "name": "12_group_statistics_all_windows_and_improvements_complete",
+      "ok": true,
+      "evidence": {
+        "window_rows": 84,
+        "improvement_rows": 12
+      }
+    },
+    {
+      "id": 19,
+      "name": "network_parameters_and_theoretical_complexity_analysis",
+      "ok": true,
+      "evidence": {
+        "network_rows": 12,
+        "architecture_audit": true
+      }
+    },
+    {
+      "id": 20,
+      "name": "all_required_training_curves_and_figures_png300_pdf_source",
+      "ok": true,
+      "evidence": {
+        "figures": {
+          "fig1": {
+            "files_ok": true,
+            "dpi_ok": true
+          },
+          "fig2": {
+            "files_ok": true,
+            "dpi_ok": true
+          },
+          "fig3": {
+            "files_ok": true,
+            "dpi_ok": true
+          },
+          "fig4": {
+            "files_ok": true,
+            "dpi_ok": true
+          },
+          "fig5": {
+            "files_ok": true,
+            "dpi_ok": true
+          },
+          "fig6a": {
+            "files_ok": true,
+            "dpi_ok": true
+          },
+          "fig6b": {
+            "files_ok": true,
+            "dpi_ok": true
+          },
+          "fig6c": {
+            "files_ok": true,
+            "dpi_ok": true
+          },
+          "fig7": {
+            "files_ok": true,
+            "dpi_ok": true
+          },
+          "fig8": {
+            "files_ok": true,
+            "dpi_ok": true
+          }
+        },
+        "reward_outside_0.5_1.0": false,
+        "full_range_extras": []
+      }
+    },
+    {
+      "id": 21,
+      "name": "action_concentration_and_policy_collapse_analysis_data_supported",
+      "ok": true,
+      "evidence": {
+        "action_rows": 36,
+        "windows": [
+          "1-500",
+          "3501-4000",
+          "1-4000"
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "name": "final_report_complete",
+      "ok": true,
+      "evidence": {
+        "report": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_network_size/K11A_NETSIZE_FINAL_REPORT.md",
+        "chars": 34418
+      }
+    },
+    {
+      "id": 23,
+      "name": "all_git_commits_and_remote_verification",
+      "ok": true,
+      "evidence": {
+        "stages_present": [
+          "1",
+          "2_N4",
+          "2_N3",
+          "2_N1",
+          "2_N7",
+          "2_N2",
+          "3_hidden_128_128",
+          "2_N8",
+          "2_N5",
+          "2_N6",
+          "3_hidden_256_128"
+        ],
+        "required": [
+          "1",
+          "2_N1",
+          "2_N2",
+          "2_N3",
+          "2_N4",
+          "2_N5",
+          "2_N6",
+          "2_N7",
+          "2_N8",
+          "3_hidden_128_128",
+          "3_hidden_256_128"
+        ],
+        "last_commit": "dfca3ae3207691ce338f9654005e0b642c4b034a"
+      }
+    },
+    {
+      "id": 24,
+      "name": "no_interference_with_ppo_closed_loop_experiment",
+      "ok": true,
+      "evidence": {
+        "ok": true,
+        "ppo_finalized": true,
+        "ppo_all_eval_done": true,
+        "ppo_eval_procs": 0,
+        "ppo_pipeline_state": {
+          "pipeline": {
+            "A": {
+              "status": "done",
+              "screen_attempts": 1,
+              "val_attempts": 1,
+              "screen_pid": null,
+              "gpu": 0,
+              "screen_started_at": "2026-12-25 19:52:22",
+              "screen_started_epoch": 1798199542.6611655,
+              "c1_done": true,
+              "selected_episode": 6000,
+              "selected_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/A/stage_6000.pt",
+              "selected_checkpoint_sha256": "c4f655c155e64079bb0812b36732c330defd1999b3066d0130b42f2c6dfa3b3b",
+              "c1_done_at": "2026-12-25 21:46:35",
+              "waiting_free_mib": 15127.0,
+              "val_pid": null,
+              "val_started_at": "2026-12-25 21:51:06",
+              "val_started_epoch": 1798206666.3523018,
+              "done_at": "2026-12-25 23:30:18"
+            },
+            "B": {
+              "status": "done",
+              "screen_attempts": 1,
+              "val_attempts": 1,
+              "screen_pid": null,
+              "gpu": 1,
+              "screen_started_at": "2026-12-25 19:52:22",
+              "screen_started_epoch": 1798199542.6726198,
+              "c1_done": true,
+              "selected_episode": 1000,
+              "selected_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/B/stage_1000.pt",
+              "selected_checkpoint_sha256": "e924c384f7d5d6c0a9e6e5ffe86a2710bd102cf6ad0e149b028447ccf6a53514",
+              "c1_done_at": "2026-12-25 22:04:44",
+              "val_pid": null,
+              "val_started_at": "2026-12-25 22:06:14",
+              "val_started_epoch": 1798207574.82146,
+              "done_at": "2026-12-26 00:05:37"
+            },
+            "C": {
+              "status": "done",
+              "screen_attempts": 1,
+              "val_attempts": 1,
+              "screen_pid": null,
+              "gpu": 2,
+              "screen_started_at": "2026-12-25 19:52:22",
+              "screen_started_epoch": 1798199542.6816258,
+              "c1_done": true,
+              "selected_episode": 6000,
+              "selected_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/C/stage_6000.pt",
+              "selected_checkpoint_sha256": "b287861e60d88069a420177eb2a7ba771ed14abc57c0f991ae4e68e236d4c46b",
+              "c1_done_at": "2026-12-25 21:55:39",
+              "val_pid": null,
+              "val_started_at": "2026-12-25 21:57:10",
+              "val_started_epoch": 1798207030.2014215,
+              "done_at": "2026-12-25 23:40:53"
+            }
+          },
+          "started": "2026-12-25 19:52:22"
+        },
+        "netsize_training_procs_remaining": 0
+      }
+    },
+    {
+      "id": 25,
+      "name": "no_interference_with_other_users_processes",
+      "ok": true,
+      "evidence": {
+        "note": "All signals/terminations restricted to own ns_* / netsize_train processes; no other-user process manipulated."
+      }
+    },
+    {
+      "id": 26,
+      "name": "no_extra_closed_loop_evaluations_executed",
+      "ok": true,
+      "evidence": {
+        "forbidden_dirs_found": []
+      }
+    },
+    {
+      "id": 27,
+      "name": "no_other_algorithms_or_extra_hidden_structures_trained",
+      "ok": true,
+      "evidence": {
+        "run_dirs": [
+          "K11-A-NetSize-128-128-DDPG",
+          "K11-A-NetSize-128-128-DDQN",
+          "K11-A-NetSize-128-128-SAC",
+          "K11-A-NetSize-128-128-TD3",
+          "K11-A-NetSize-256-128-DDPG",
+          "K11-A-NetSize-256-128-DDQN",
+          "K11-A-NetSize-256-128-SAC",
+          "K11-A-NetSize-256-128-TD3"
+        ],
+        "expected": [
+          "K11-A-NetSize-128-128-DDPG",
+          "K11-A-NetSize-128-128-DDQN",
+          "K11-A-NetSize-128-128-SAC",
+          "K11-A-NetSize-128-128-TD3",
+          "K11-A-NetSize-256-128-DDPG",
+          "K11-A-NetSize-256-128-DDQN",
+          "K11-A-NetSize-256-128-SAC",
+          "K11-A-NetSize-256-128-TD3"
+        ]
+      }
+    }
+  ]
+}
