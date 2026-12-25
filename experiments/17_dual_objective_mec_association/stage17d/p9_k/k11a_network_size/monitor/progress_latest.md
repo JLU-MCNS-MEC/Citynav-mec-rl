@@ -1,7 +1,7 @@
 # 【K11-A-NetSize 实验进展】
 
-北京时间：2026-12-26 04:02:24
-累计运行时间：7.49 h（449.5 min）
+北京时间：2026-12-26 04:06:40
+累计运行时间：7.56 h（453.8 min）
 
 ## 一、128-128网络
 
@@ -107,9 +107,9 @@
 
 ## 三、GPU 使用情况
 
-- GPU0 NVIDIA GeForce RTX 5090：util=0%；显存 23374/32607 MiB（free 8738 MiB）；本次任务：无；PPO 闭环占用：无；其他用户：23343 MiB；是否允许继续调度（单次资源条件）：否
-- GPU1 NVIDIA GeForce RTX 5090：util=72%；显存 5597/32607 MiB（free 26515 MiB）；本次任务：无；PPO 闭环占用：无；其他用户：5509 MiB；是否允许继续调度（单次资源条件）：是
-- GPU2 NVIDIA GeForce RTX 5090：util=66%；显存 6248/32607 MiB（free 25864 MiB）；本次任务：无；PPO 闭环占用：无；其他用户：5973 MiB；是否允许继续调度（单次资源条件）：是
+- GPU0 NVIDIA GeForce RTX 5090：util=16%；显存 16146/32607 MiB（free 15966 MiB）；本次任务：无；PPO 闭环占用：无；其他用户：16115 MiB；是否允许继续调度（单次资源条件）：是
+- GPU1 NVIDIA GeForce RTX 5090：util=74%；显存 5598/32607 MiB（free 26514 MiB）；本次任务：无；PPO 闭环占用：无；其他用户：5510 MiB；是否允许继续调度（单次资源条件）：是
+- GPU2 NVIDIA GeForce RTX 5090：util=69%；显存 6250/32607 MiB（free 25862 MiB）；本次任务：无；PPO 闭环占用：无；其他用户：5975 MiB；是否允许继续调度（单次资源条件）：是
 - PPO 闭环评测状态：active=False，运行中评测进程数=0，pipeline={"A": "done", "B": "done", "C": "done"}，是否等待GPU=False
 - 优先级说明：PPO 闭环评测优先；本次仅在有可用安全显存且保留 PPO 后续 Val-Seen 调度余量时启动/接续训练；不终止/不干扰任何 PPO 或其他用户进程。
 
