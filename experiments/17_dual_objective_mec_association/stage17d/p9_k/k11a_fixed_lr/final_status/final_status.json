@@ -1,0 +1,204 @@
+{
+  "schema": "k11a_fixed_lr_final_status_v1",
+  "generated_at": "2026-12-25 19:13:37",
+  "experiment_name": "K11-A-FixedLR",
+  "scope": "training-only; no closed-loop validation",
+  "all_checks_passed": true,
+  "n_checks": 38,
+  "n_failed": 0,
+  "total_runtime_sec": 13342.686335086823,
+  "total_runtime_hours": 3.7063017597463395,
+  "checks": [
+    {
+      "check": "ddpg_DONE",
+      "ok": true,
+      "detail": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/ddpg/DONE"
+    },
+    {
+      "check": "ddpg_5000_contiguous_unique",
+      "ok": true,
+      "detail": "rows=5000 unique=5000 first=[1] last=[5000]"
+    },
+    {
+      "check": "ddpg_final_checkpoint_stage5000",
+      "ok": true,
+      "detail": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/ddpg/stage_5000.pt bytes=98212637"
+    },
+    {
+      "check": "ddpg_no_failure_flags",
+      "ok": true,
+      "detail": "flags=[]"
+    },
+    {
+      "check": "ddpg_required_log_fields_all_rows",
+      "ok": true,
+      "detail": "missing_counts={}"
+    },
+    {
+      "check": "td3_DONE",
+      "ok": true,
+      "detail": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/td3/DONE"
+    },
+    {
+      "check": "td3_5000_contiguous_unique",
+      "ok": true,
+      "detail": "rows=5000 unique=5000 first=[1] last=[5000]"
+    },
+    {
+      "check": "td3_final_checkpoint_stage5000",
+      "ok": true,
+      "detail": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/td3/stage_5000.pt bytes=99944387"
+    },
+    {
+      "check": "td3_no_failure_flags",
+      "ok": true,
+      "detail": "flags=[]"
+    },
+    {
+      "check": "td3_required_log_fields_all_rows",
+      "ok": true,
+      "detail": "missing_counts={}"
+    },
+    {
+      "check": "sac_DONE",
+      "ok": true,
+      "detail": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/sac/DONE"
+    },
+    {
+      "check": "sac_5000_contiguous_unique",
+      "ok": true,
+      "detail": "rows=5000 unique=5000 first=[1] last=[5000]"
+    },
+    {
+      "check": "sac_final_checkpoint_stage5000",
+      "ok": true,
+      "detail": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/sac/stage_5000.pt bytes=99529679"
+    },
+    {
+      "check": "sac_no_failure_flags",
+      "ok": true,
+      "detail": "flags=[]"
+    },
+    {
+      "check": "sac_required_log_fields_all_rows",
+      "ok": true,
+      "detail": "missing_counts={}"
+    },
+    {
+      "check": "ops_ALL_TRAINING_DONE",
+      "ok": true,
+      "detail": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/ops/ALL_TRAINING_DONE.json"
+    },
+    {
+      "check": "lr_consistency_csv_3_rows",
+      "ok": true,
+      "detail": "rows=3"
+    },
+    {
+      "check": "lr_fixed_ddpg_1e-4_all_5000",
+      "ok": true,
+      "detail": "{\"algorithm\": \"ddpg\", \"expected_actor_lr\": \"0.0001\", \"actual_actor_min\": \"0.0001\", \"actual_actor_max\": \"0.0001\", \"actual_actor_mean\": \"0.0001\", \"expected_critic_lr\": \"0.0001\", \"actual_critic_min\": \"0.0001\", \"actual_critic_max\": \"0.0001\", \"actual_critic_mean\": \"0.0001\", \"expected_alpha_lr\": \"\", \"actual_alpha_min\": \"\", \"actual_alpha_max\": \"\", \"actual_alpha_mean\": \"\", \"abnormal_episode_count\": \"0\", \""
+    },
+    {
+      "check": "lr_fixed_td3_1e-4_all_5000",
+      "ok": true,
+      "detail": "{\"algorithm\": \"td3\", \"expected_actor_lr\": \"0.0001\", \"actual_actor_min\": \"0.0001\", \"actual_actor_max\": \"0.0001\", \"actual_actor_mean\": \"0.0001\", \"expected_critic_lr\": \"0.0001\", \"actual_critic_min\": \"0.0001\", \"actual_critic_max\": \"0.0001\", \"actual_critic_mean\": \"0.0001\", \"expected_alpha_lr\": \"\", \"actual_alpha_min\": \"\", \"actual_alpha_max\": \"\", \"actual_alpha_mean\": \"\", \"abnormal_episode_count\": \"0\", \"a"
+    },
+    {
+      "check": "lr_fixed_sac_1e-4_all_5000",
+      "ok": true,
+      "detail": "{\"algorithm\": \"sac\", \"expected_actor_lr\": \"0.0001\", \"actual_actor_min\": \"0.0001\", \"actual_actor_max\": \"0.0001\", \"actual_actor_mean\": \"0.0001\", \"expected_critic_lr\": \"0.0001\", \"actual_critic_min\": \"0.0001\", \"actual_critic_max\": \"0.0001\", \"actual_critic_mean\": \"0.0001\", \"expected_alpha_lr\": \"0.0003\", \"actual_alpha_min\": \"0.0003\", \"actual_alpha_max\": \"0.0003\", \"actual_alpha_mean\": \"0.0003\", \"abnormal"
+    },
+    {
+      "check": "required_analysis_data_files",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "check": "ddpg_repo_snapshot_files",
+      "ok": true,
+      "detail": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_fixed_lr/ddpg"
+    },
+    {
+      "check": "ddpg_snapshot_stage5000_sha",
+      "ok": true,
+      "detail": "manifest rows=16"
+    },
+    {
+      "check": "td3_repo_snapshot_files",
+      "ok": true,
+      "detail": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_fixed_lr/td3"
+    },
+    {
+      "check": "td3_snapshot_stage5000_sha",
+      "ok": true,
+      "detail": "manifest rows=16"
+    },
+    {
+      "check": "sac_repo_snapshot_files",
+      "ok": true,
+      "detail": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_fixed_lr/sac"
+    },
+    {
+      "check": "sac_snapshot_stage5000_sha",
+      "ok": true,
+      "detail": "manifest rows=16"
+    },
+    {
+      "check": "plots_4_figures_manifest",
+      "ok": true,
+      "detail": "n=4"
+    },
+    {
+      "check": "plots_4_png_320dpi_pdf_source",
+      "ok": true,
+      "detail": "{\"dpi\": 320, \"details\": [{\"stem\": \"fig1_original_vs_fixedlr_2x3_training_curves\", \"png\": true, \"pdf\": true, \"source\": true, \"ok\": true}, {\"stem\": \"fig2_per_algorithm_original_vs_fixedlr_3x3\", \"png\": true, \"pdf\": true, \"source\": true, \"ok\": true}, {\"stem\": \"fig3_reward_convergence_zoom\", \"png\": true, \"pdf\": true, \"source\": true, \"ok\": true}, {\"stem\": \"fig4_mec_action_heatmap\", \"png\": true, \"pdf\": true, \"source\": true, \"ok\": true}]}"
+    },
+    {
+      "check": "plots_reproducible_script",
+      "ok": true,
+      "detail": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_fixed_lr/scripts/fixedlr_plot.py"
+    },
+    {
+      "check": "required_reports_and_manifest",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "check": "unit_smoke_16_of_16",
+      "ok": true,
+      "detail": "unit smoke report"
+    },
+    {
+      "check": "actual_smoke_passed",
+      "ok": true,
+      "detail": "actual smoke report"
+    },
+    {
+      "check": "no_closed_loop_or_test_artifacts",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "check": "no_closed_loop_jobs_started",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "check": "no_heavy_binaries_in_repo_dir",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "check": "previous_ppo_runs_present_untouched_by_fixedlr",
+      "ok": true,
+      "detail": "{\"A\": {\"DONE\": true, \"history_lines\": 6000}, \"B\": {\"DONE\": true, \"history_lines\": 6000}, \"C\": {\"DONE\": true, \"history_lines\": 6000}}"
+    },
+    {
+      "check": "fixedlr_logs_no_ppo_interference",
+      "ok": true,
+      "detail": "no PPO markers in FixedLR recovery log"
+    }
+  ],
+  "push": {}
+}

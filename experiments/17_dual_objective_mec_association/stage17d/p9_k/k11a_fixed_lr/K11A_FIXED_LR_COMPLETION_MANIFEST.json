@@ -1,0 +1,152 @@
+{
+  "schema": "k11a_fixed_lr_completion_manifest_v1",
+  "generated_at": "2026-12-25 19:13:36",
+  "experiment_name": "K11-A-FixedLR",
+  "scope": "training-only (no Dev-300/C1/Val-Seen/Val-Unseen/Test)",
+  "algorithms": [
+    "ddpg",
+    "td3",
+    "sac"
+  ],
+  "episodes_per_algorithm": 5000,
+  "seed": 42,
+  "fixed_lr": {
+    "actor_lr": 0.0001,
+    "critic_lr": 0.0001,
+    "sac_alpha_optimizer_lr": 0.0003,
+    "lr_schedule": "none (fixed 1e-4 entire 5000 episodes)",
+    "sac_alpha_init": 0.0003,
+    "sac_alpha_min": 1e-05,
+    "sac_alpha_max": 0.001,
+    "sac_target_entropy_coef": 0.5,
+    "sac_auto_alpha": true
+  },
+  "run_meta": {
+    "ddpg": {
+      "started_at": "2026-12-25 15:31:14",
+      "done_at": "2026-12-25 18:58:25",
+      "attempts": 0,
+      "duration_sec_from_history": 12480.94667506218,
+      "duration_hours": 3.4669296319617167
+    },
+    "td3": {
+      "started_at": "2026-12-25 15:41:02",
+      "done_at": "2026-12-25 18:38:48",
+      "attempts": 1,
+      "duration_sec_from_history": 10624.685662269592,
+      "duration_hours": 2.9513015728526644
+    },
+    "sac": {
+      "started_at": "2026-12-25 15:44:04",
+      "done_at": "2026-12-25 19:08:29",
+      "attempts": 1,
+      "duration_sec_from_history": 12213.22667145729,
+      "duration_hours": 3.392562964293692
+    }
+  },
+  "training": {
+    "ddpg": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/ddpg",
+      "history": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/ddpg/history.jsonl",
+      "final_checkpoint": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/ddpg/stage_5000.pt",
+      "repo_snapshot_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_fixed_lr/ddpg",
+      "effective_config": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/ddpg/effective_config.json"
+    },
+    "td3": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/td3",
+      "history": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/td3/history.jsonl",
+      "final_checkpoint": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/td3/stage_5000.pt",
+      "repo_snapshot_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_fixed_lr/td3",
+      "effective_config": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/td3/effective_config.json"
+    },
+    "sac": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/sac",
+      "history": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/sac/history.jsonl",
+      "final_checkpoint": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/sac/stage_5000.pt",
+      "repo_snapshot_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_fixed_lr/sac",
+      "effective_config": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr/runs/sac/effective_config.json"
+    }
+  },
+  "lr_consistency": [
+    {
+      "algorithm": "ddpg",
+      "expected_actor_lr": 0.0001,
+      "actual_actor_min": 0.0001,
+      "actual_actor_max": 0.0001,
+      "actual_actor_mean": 0.0001,
+      "expected_critic_lr": 0.0001,
+      "actual_critic_min": 0.0001,
+      "actual_critic_max": 0.0001,
+      "actual_critic_mean": 0.0001,
+      "expected_alpha_lr": null,
+      "actual_alpha_min": null,
+      "actual_alpha_max": null,
+      "actual_alpha_mean": null,
+      "abnormal_episode_count": 0,
+      "all_ok": true
+    },
+    {
+      "algorithm": "td3",
+      "expected_actor_lr": 0.0001,
+      "actual_actor_min": 0.0001,
+      "actual_actor_max": 0.0001,
+      "actual_actor_mean": 0.0001,
+      "expected_critic_lr": 0.0001,
+      "actual_critic_min": 0.0001,
+      "actual_critic_max": 0.0001,
+      "actual_critic_mean": 0.0001,
+      "expected_alpha_lr": null,
+      "actual_alpha_min": null,
+      "actual_alpha_max": null,
+      "actual_alpha_mean": null,
+      "abnormal_episode_count": 0,
+      "all_ok": true
+    },
+    {
+      "algorithm": "sac",
+      "expected_actor_lr": 0.0001,
+      "actual_actor_min": 0.0001,
+      "actual_actor_max": 0.0001,
+      "actual_actor_mean": 0.0001,
+      "expected_critic_lr": 0.0001,
+      "actual_critic_min": 0.0001,
+      "actual_critic_max": 0.0001,
+      "actual_critic_mean": 0.0001,
+      "expected_alpha_lr": 0.0003,
+      "actual_alpha_min": 0.0003,
+      "actual_alpha_max": 0.0003,
+      "actual_alpha_mean": 0.0003,
+      "abnormal_episode_count": 0,
+      "all_ok": true
+    }
+  ],
+  "reports": [
+    "K11A_FIXED_LR_FINAL_REPORT.md",
+    "reports/SMOKE_TEST_REPORT.md",
+    "reports/ACTUAL_SMOKE_TEST_REPORT.md",
+    "reports/config_consistency_audit.json",
+    "reports/LR_CONSISTENCY_REPORT.md"
+  ],
+  "data": [
+    "data/window_metrics.csv",
+    "data/window_improvements.csv",
+    "data/m100_curves_long.csv",
+    "data/action_concentration.csv",
+    "data/action_distribution_by_bin.csv",
+    "data/lr_consistency_summary.csv",
+    "data/analysis_summary.json"
+  ],
+  "plots_manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_fixed_lr/plots/plots_manifest.json",
+  "completion_manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_fixed_lr/K11A_FIXED_LR_COMPLETION_MANIFEST.json",
+  "no_closed_loop_executed": true,
+  "acceptance": {
+    "all_checks_passed": true,
+    "n_checks": 38,
+    "n_failed": 0,
+    "checked_at": "2026-12-25 19:13:37",
+    "acceptance_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_fixed_lr/final_status/acceptance_checklist.json"
+  },
+  "final_status_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_fixed_lr/final_status/FINAL_STATUS.md",
+  "total_runtime_sec": 13342.686335086823,
+  "total_runtime_hours": 3.7063017597463395
+}
