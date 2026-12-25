@@ -1,6 +1,6 @@
 # K11-A-FixedLR 学习率一致性检查报告
 
-- 生成时间：2026-12-25 19:13:36
+- 生成时间：2026-12-25 19:15:21
 - 检查对象：三个算法全部 5000 Episode 的训练日志与实际优化器 param_groups 逐 Episode 检查记录。
 - 预期：DDPG/TD3 Actor=1e-4, Critic=1e-4；SAC Actor=1e-4, Critic=1e-4, Alpha optimizer=3e-4；无任何衰减。
 

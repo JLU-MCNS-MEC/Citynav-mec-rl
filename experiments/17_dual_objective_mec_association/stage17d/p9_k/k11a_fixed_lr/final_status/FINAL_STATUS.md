@@ -1,6 +1,6 @@
 # K11-A-FixedLR 最终状态
 
-- 生成时间：2026-12-25 19:14:34
+- 生成时间：2026-12-25 19:14:41
 - 累计运行时间：3.706 h (13343 s)
 - 范围：仅训练与训练分析；未执行 Dev-300/C1/Val-Seen/Val-Unseen/Test 闭环验证。
 - 验收检查：38/38 通过；all_passed=True
@@ -57,6 +57,8 @@
   "final_commit": "fd1eade622573865287f671c9affe6b93b3f155f",
   "final_remote_verified": true,
   "marker_commit": "4a5384d42300d9a793f2d695c4582ab7f3603059",
-  "marker_remote_verified": true
+  "marker_remote_verified": true,
+  "cleanup_commit": "c6816b94d23f0331cc68387fabcec3f878189ee5",
+  "cleanup_remote_verified": true
 }
 ```

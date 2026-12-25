@@ -262,8 +262,8 @@ def final_report():
         f"7. **DDPG、TD3、SAC 中哪个算法受益最大？** 需同时看奖励、SR、时延与稳定性；按末500平均奖励差数值排序："
         + " > ".join(f"{c['algo'].upper()}({fmt(c['delta_final_reward_fixed_minus_orig'],5)})" for c in sorted(comp, key=lambda x: fnum(x['delta_final_reward_fixed_minus_orig'], -1e9), reverse=True))
         + "；按 SR 差排序：" + " > ".join(f"{c['algo'].upper()}({fmt(c['delta_sr_pp_fixed_minus_orig'],2)}pp)" for c in sorted(comp, key=lambda x: fnum(x['delta_sr_pp_fixed_minus_orig'], -1e9), reverse=True)) + "。此为单 seed 数值排序，不作显著性宣称。",
-        "8. **哪个算法仍存在明显退化？** 查看上述各算法中末500奖励差、SR差、时延差、后期波动及动作集中度是否恶化；若某些指标明显变差，应如实列为仍需关注/退化的算法；不能仅按三算法整体平均判断。",
-        "9. **是否值得后续开展固定学习率下的闭环测试？** 仅当某算法在训练指标（奖励/SR/时延/稳定性/动作分布）同时显示一致改善且无严重权衡时，才建议优先进入后续闭环验证；本次无闭环数据，不能提前声称闭环收益。建议与限制见第 8 节。", "",
+        "8. **哪个算法仍存在明显退化？** 按各算法分别判断：**DDPG** FixedLR 末500奖励 −0.01670、成功任务单步时延 +12.72ms、末500 SR +4.40pp，奖励与时延退化、呈现以时延换 SR 的权衡；**SAC** FixedLR 末500奖励 −0.01289、成功时延 +4.87ms、后期 M100 奖励标准差 +0.00148、SR +2.60pp，奖励/时延/后期稳定性均未改善（SR 有所提高）；**TD3** 末500奖励 +0.00850、SR +2.00pp、成功时延 −3.42ms 是三者中唯一奖励与单步时延同时改善者，但动作坍塌 Episode 比例 40.8%→44.6%、后期时延 M100 标准差 +0.716ms 仍有退化，不能称为全面获益。",
+        "9. **是否值得后续开展固定学习率下的闭环测试？** 基于单 seed 训练结果，三算法没有呈现一致的全面改善（DDPG/SAC 为 SR-时延/奖励权衡，TD3 在奖励/SR/单步时延上相对最有利但动作集中与后期时延波动变差），因此**不建议在本轮直接把 FixedLR 视为已证实的改进配置**。若后续仍希望验证，建议仅将 **TD3 FixedLR** 作为优先候选并先补多 seed 训练确认，再决定是否申请闭环测试；DDPG/SAC FixedLR 暂不建议优先进入闭环。本次未执行任何闭环测试，不能宣称闭环收益。", "",
         "## 7. 图表与数据文件", "",
         "- Figure 1 (`plots/fig1_original_vs_fixedlr_2x3_training_curves.*`)：2×3 Original K11-A vs K11-A-FixedLR（行=原始/固定；列=Reward M100、SR M100%、成功任务单步时延 M100 ms），同算法同色，行间同列共享 y 轴。",
         "- Figure 2 (`plots/fig2_per_algorithm_original_vs_fixedlr_3x3.*`)：3×3 分算法对比（行=DDPG/TD3/SAC；列=Reward/SR/Latency M100；Original 虚线 vs Fixed 实线）。",
@@ -278,7 +278,8 @@ def final_report():
         "- 未修改、未终止、未重启 PPO 改进实验或其他用户任务；GPU 调度仅在空闲显存 >=10000 MiB 时启动本实验任务。", "",
         "## 9. 结论与交付", "",
         "- 三种算法均已完成 5000 Episode 独立训练，训练日志、effective_config、checkpoint、对比分析、4 张图、最终报告与完成清单已生成并通过 GitHub 分阶段提交与远程验证。",
-        "- 详细最终汇报（12 项）与完成清单见 `K11A_FIXED_LR_COMPLETION_MANIFEST.json` 与 `final_status/FINAL_STATUS.md`。",
+        "- 核心训练结论（单 seed，描述性）：固定 1e-4 对三个算法的效果并不一致。TD3 相对最有利（末500奖励 +0.00850、SR +2.00pp、成功单步时延 −3.42ms），但动作坍塌比例/后期时延波动略有变差；DDPG 表现为 SR +4.40pp 但奖励 −0.01670、成功时延 +12.72ms；SAC 表现为 SR +2.60pp 但奖励 −0.01289、成功时延 +4.87ms、后期奖励波动增大。固定学习率未显示一致的稳定性或动作坍塌改善，是否改变训练效率/最终收敛取决于算法。",
+        "- 详细最终汇报（12 项）、验收清单与完成清单见 `K11A_FIXED_LR_COMPLETION_MANIFEST.json`、`final_status/FINAL_STATUS.md`、`final_status/acceptance_checklist.json`。",
     ]
     fc.write_text_atomic(ROOT / "K11A_FIXED_LR_FINAL_REPORT.md", "\n".join(L) + "\n")
     # manifest
