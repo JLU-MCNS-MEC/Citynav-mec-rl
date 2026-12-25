@@ -96,12 +96,15 @@ def main():
         # normalize feasible probs just in case
         totp = sum(pi.values())
         pi = {a: (v / totp if totp > 0 else 1.0 / len(fa)) for a, v in pi.items()}
-        means_S = {}; means_L = {}; means_T = {}; stds = {}; reps = {}
+        means_S = {}; means_L = {}; means_T = {}; stds = {}; reps = {}; means_lat = {}; means_steps = {}; means_final_L = {}
         for a in fa:
             grp = grouped[(sid, a)]
             qs = np.asarray([float(x["Q_S"]) for x in grp]); ql = np.asarray([float(x["Q_L"]) for x in grp])
             qt = np.asarray([float(x["Q_total"]) for x in grp])
             means_S[a] = float(qs.mean()); means_L[a] = float(ql.mean()); means_T[a] = float(qt.mean())
+            means_lat[a] = float(np.mean([float(x["branch_latency_delta_ms"]) for x in grp]))
+            means_steps[a] = float(np.mean([float(x["steps_from_state"]) for x in grp]))
+            means_final_L[a] = float(np.mean([float(x["final_cumulative_latency_ms"]) / max(int(x["final_valid_service_count"]), 1) for x in grp]))
             stds[a] = (float(qs.std(ddof=1)) if len(qs) > 1 else 0.0,
                        float(ql.std(ddof=1)) if len(ql) > 1 else 0.0,
                        float(qt.std(ddof=1)) if len(qt) > 1 else 0.0)
@@ -109,7 +112,8 @@ def main():
         V_S = sum(pi[a] * means_S[a] for a in fa); V_L = sum(pi[a] * means_L[a] for a in fa)
         V_T = sum(pi[a] * means_T[a] for a in fa)
         state_info[sid] = {"to": to, "fa": fa, "pi": pi, "means_S": means_S, "means_L": means_L,
-                           "means_T": means_T, "V_S": V_S, "V_L": V_L, "V_T": V_T, "reps": reps, "stds": stds}
+                           "means_T": means_T, "V_S": V_S, "V_L": V_L, "V_T": V_T, "reps": reps, "stds": stds,
+                           "means_lat": means_lat, "means_steps": means_steps, "means_final_L": means_final_L}
         for a in fa:
             A_S = means_S[a] - V_S; A_L = means_L[a] - V_L; A_T = 0.1 * A_S + 0.9 * A_L
             # repeat sign consistency relative to V_S/V_L estimated mean
@@ -234,6 +238,13 @@ def main():
                 "Q_S_ppo_hat": info["means_S"][sel], "Q_S_prior_hat": info["means_S"][pri_a], "delta_Q_S_ppo_minus_prior": dS,
                 "Q_L_ppo_hat": info["means_L"][sel], "Q_L_prior_hat": info["means_L"][pri_a], "delta_Q_L_ppo_minus_prior": dL,
                 "Q_total_ppo_hat": info["means_T"][sel], "Q_total_prior_hat": info["means_T"][pri_a], "delta_Q_total_ppo_minus_prior": dT,
+                "branch_remaining_latency_ms_ppo": info["means_lat"][sel], "branch_remaining_latency_ms_prior": info["means_lat"][pri_a],
+                "delta_branch_remaining_latency_ms_ppo_minus_prior": info["means_lat"][sel] - info["means_lat"][pri_a],
+                "branch_steps_ppo": info["means_steps"][sel], "branch_steps_prior": info["means_steps"][pri_a],
+                "delta_branch_steps_ppo_minus_prior": info["means_steps"][sel] - info["means_steps"][pri_a],
+                "branch_final_avg_single_step_latency_ms_ppo": info["means_final_L"][sel],
+                "branch_final_avg_single_step_latency_ms_prior": info["means_final_L"][pri_a],
+                "delta_branch_final_avg_single_step_latency_ms_ppo_minus_prior": info["means_final_L"][sel] - info["means_final_L"][pri_a],
                 "prior_action_policy_probability": info["pi"][pri_a], "selected_action_policy_probability": info["pi"][sel],
                 "classification": cls,
                 "effective_strict_A": int(cls.startswith("A_")),
@@ -245,6 +256,18 @@ def main():
         n = len(recs)
         devs = [r for r in recs if r["deviated"]]
         nd = len(devs)
+        class_counts_dev = {c: sum(1 for r in devs if r["classification"] == c) for c in
+                            ["A_improve_success_and_latency", "B_success_gain_latency_cost", "C_success_loss_latency_gain",
+                             "D_both_worse", "uncertain_or_near_zero"]}
+        sign_counts_dev = {"A_sign_both_improve": 0, "B_sign_success_gain_latency_cost": 0,
+                           "C_sign_success_loss_latency_gain": 0, "D_sign_both_worse": 0, "zero_component": 0}
+        for r in devs:
+            dS = float(r["delta_Q_S_ppo_minus_prior"]); dL = float(r["delta_Q_L_ppo_minus_prior"])
+            if dS > 0 and dL > 0: sign_counts_dev["A_sign_both_improve"] += 1
+            elif dS > 0 and dL < 0: sign_counts_dev["B_sign_success_gain_latency_cost"] += 1
+            elif dS < 0 and dL > 0: sign_counts_dev["C_sign_success_loss_latency_gain"] += 1
+            elif dS < 0 and dL < 0: sign_counts_dev["D_sign_both_worse"] += 1
+            else: sign_counts_dev["zero_component"] += 1
         s = {
             "prior_kind": kind, "n_states": n, "n_deviated": nd, "deviation_rate": nd / n if n else None,
             "agreement_rate": 1.0 - nd / n if n else None,
@@ -252,13 +275,22 @@ def main():
             "delta_Q_S_mean": float(np.mean([r["delta_Q_S_ppo_minus_prior"] for r in recs])) if recs else None,
             "delta_Q_L_mean": float(np.mean([r["delta_Q_L_ppo_minus_prior"] for r in recs])) if recs else None,
             "delta_Q_total_mean": float(np.mean([r["delta_Q_total_ppo_minus_prior"] for r in recs])) if recs else None,
-            "class_counts": {c: sum(1 for r in recs if r["classification"] == c) for c in
+            "delta_Q_S_mean_dev_states": float(np.mean([r["delta_Q_S_ppo_minus_prior"] for r in devs])) if devs else None,
+            "delta_Q_L_mean_dev_states": float(np.mean([r["delta_Q_L_ppo_minus_prior"] for r in devs])) if devs else None,
+            "delta_Q_total_mean_dev_states": float(np.mean([r["delta_Q_total_ppo_minus_prior"] for r in devs])) if devs else None,
+            "delta_branch_remaining_latency_ms_mean_dev_states": float(np.mean([r["delta_branch_remaining_latency_ms_ppo_minus_prior"] for r in devs])) if devs else None,
+            "delta_branch_final_avg_single_step_latency_ms_mean_dev_states": float(np.mean([r["delta_branch_final_avg_single_step_latency_ms_ppo_minus_prior"] for r in devs])) if devs else None,
+            "class_counts_among_all_states": {c: sum(1 for r in recs if r["classification"] == c) for c in
                              ["A_improve_success_and_latency", "B_success_gain_latency_cost", "C_success_loss_latency_gain",
                               "D_both_worse", "uncertain_or_near_zero"]},
+            "class_counts": class_counts_dev,
+            "sign_case_counts_among_deviated": sign_counts_dev,
         }
         for c in s["class_counts"]:
             s["deviation_share_" + c] = (s["class_counts"][c] / nd) if nd else None
             s["all_state_share_" + c] = (s["class_counts"][c] / n) if n else None
+        for c in sign_counts_dev:
+            s["sign_share_of_all_deviations_" + c] = (sign_counts_dev[c] / nd) if nd else None
         s["effective_strict_share_of_all_deviations"] = s["deviation_share_A_improve_success_and_latency"]
         s["ineffective_share_of_all_deviations"] = s["deviation_share_D_both_worse"]
         s["net_total_beneficial_share_of_deviations"] = (sum(1 for r in devs if r["net_total_beneficial"]) / nd) if nd else None
@@ -500,6 +532,14 @@ def main():
         if devs:
             map_ids2 = sorted({r["map_id"] for r in pr}); mi2 = {m: i for i, m in enumerate(map_ids2)}; MM2 = len(map_ids2)
             rngp2 = np.random.default_rng(seed); idxp2 = rngp2.integers(0, MM2, size=(reps, MM2))
+            for field in ("delta_Q_total_ppo_minus_prior", "delta_Q_S_ppo_minus_prior", "delta_Q_L_ppo_minus_prior", "delta_branch_final_avg_single_step_latency_ms_ppo_minus_prior"):
+                vals = np.zeros(MM2); cnts = np.zeros(MM2)
+                for r in devs:
+                    vals[mi2[r["map_id"]]] += float(r[field]); cnts[mi2[r["map_id"]]] += 1.0
+                bmean = np.divide(vals[idxp2].sum(1), cnts[idxp2].sum(1), out=np.full(reps, np.nan), where=cnts[idxp2].sum(1) > 0)
+                boot_rows.append({"metric": f"prior_{kind}::deviated::{field}_mean", "point": float(np.mean([float(r[field]) for r in devs])),
+                                  "ci_low_95": float(np.nanpercentile(bmean, 2.5)), "ci_high_95": float(np.nanpercentile(bmean, 97.5)),
+                                  "n_units": len(devs), "n_maps": MM2, "bootstrap_reps": reps, "seed": seed, "cluster_unit": "map_id"})
             for field in ("effective_strict_A", "ineffective_D", "net_total_beneficial"):
                 vals = np.zeros(MM2); cnts = np.zeros(MM2)
                 for r in devs:
@@ -512,6 +552,26 @@ def main():
 
     # ---------------- summary ----------------
     selected_class_counts = {c: sum(1 for r in adv_rows if r["is_deterministic_selected"] and r["classification"] == c) for c in classes}
+    # sensitivity: sign-only quadrants and alternative thresholds
+    sign_only = {"I": 0, "II": 0, "III": 0, "IV": 0, "zero_component": 0}
+    for r in adv_rows:
+        a = float(r["A_S_hat"]); b = float(r["A_L_hat"])
+        if a > 1e-12 and b > 1e-12: sign_only["I"] += 1
+        elif a > 1e-12 and b < -1e-12: sign_only["II"] += 1
+        elif a < -1e-12 and b > 1e-12: sign_only["III"] += 1
+        elif a < -1e-12 and b < -1e-12: sign_only["IV"] += 1
+        else: sign_only["zero_component"] += 1
+    threshold_sensitivity = {}
+    for ts, tl in [(0.05, 0.01), (0.01, 0.005), (0.02, 0.005)]:
+        cc = {"I": 0, "II": 0, "III": 0, "IV": 0, "near_zero": 0}
+        for r in adv_rows:
+            a = float(r["A_S_hat"]); b = float(r["A_L_hat"])
+            if abs(a) <= ts or abs(b) <= tl: cc["near_zero"] += 1
+            elif a > 0 and b > 0: cc["I"] += 1
+            elif a > 0 and b < 0: cc["II"] += 1
+            elif a < 0 and b > 0: cc["III"] += 1
+            else: cc["IV"] += 1
+        threshold_sensitivity[f"AS<={ts}_AL<={tl}"] = cc
     summary = {
         "schema": "k11a_ppo_branch_analysis_v1", "generated_at": dc.now_bjt(),
         "n_states": n_states, "n_branches": len(rows), "branches_per_state_action": int(dc.CONFIG["branch"]["repeats_per_action"]),
@@ -539,6 +599,9 @@ def main():
             "selected_typeIII_enrichment_vs_uniform": ((selected_class_counts["III_latency_gain_success_loss"] / n_states) /
                                                         max(cnt_all["III_latency_gain_success_loss"] / total_actions, 1e-12)),
             "selected_typeIII_prob_mass_share": next((x["policy_probability_weighted_share"] for x in proportion_rows if x["class"] == "III_latency_gain_success_loss"), None),
+            "sign_only_quadrant_counts_all_actions": sign_only,
+            "sign_only_quadrant_shares_all_actions": {k: (v / total_actions) for k, v in sign_only.items()},
+            "threshold_sensitivity_all_actions": threshold_sensitivity,
             "n_states_with_better_unselected_typeI_action": len(missed_I),
             "share_states_with_better_unselected_typeI_action": len(missed_I) / n_states,
             "missed_typeI_mean_delta_Q_total": float(np.mean([r["delta_Q_total"] for r in missed_I])) if missed_I else None,

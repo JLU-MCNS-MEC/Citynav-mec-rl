@@ -50,9 +50,26 @@ def gpu_snapshot():
 
 def proc_scan():
     own = []
+    # Exclude the current process and its ancestor chain (e.g. invoking shell/finalizer)
+    # so self/launcher command lines containing the experiment path are never reported.
+    anc = set()
+    try:
+        pid = os.getpid()
+        while pid and pid > 1:
+            anc.add(pid)
+            try:
+                stat_txt = Path(f"/proc/{pid}/stat").read_text()
+                after = stat_txt.rsplit(")", 1)[1].split()
+                pid = int(after[1])
+            except Exception:
+                break
+    except Exception:
+        pass
     try:
         for p in Path("/proc").iterdir():
             if not p.name.isdigit():
+                continue
+            if int(p.name) in anc:
                 continue
             try:
                 raw = (p / "cmdline").read_bytes().decode("utf-8", "replace").replace("\x00", " ")
@@ -118,9 +135,9 @@ def build_status(report_text=False, trigger=""):
         "S1_audit": bool((dc.DATA / "ppo_implementation_audit.json").exists()),
         "S2_trajectories": done_tasks >= traj_total,
         "S3_branch": bool((dc.DATA / "branch_analysis_done.json").exists()),
-        "S4_analysis": bool((dc.DATA / "analysis_done.json").exists()),
+        "S4_analysis": bool((dc.DATA / "analysis_done.json").exists() or (dc.DATA / "report_done.json").exists()),
         "S5_plots": bool((dc.PLOTS / "plots_manifest.json").exists()),
-        "S6_final_report_push": bool((dc.FINAL / "FINAL_ALL_DONE").exists()),
+        "S6_final_report_push": bool((dc.FINAL / "FINAL_ALL_DONE").exists() or (dc.FINAL / "FINAL_VERIFICATION.json").exists()),
     }
     done_stages = sum(1 for v in stage_items.values() if v)
     overall_pct = 100.0 * (done_stages / len(stage_items))

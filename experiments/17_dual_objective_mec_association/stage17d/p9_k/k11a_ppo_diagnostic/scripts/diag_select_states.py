@@ -75,6 +75,7 @@ def main():
             if not chosen:
                 break
             ti, task_row, T, row = chosen
+            task_rows = all_data[ti][1]
             used_tasks.add(ti)
             selected.append({
                 "state_id": len(selected), "split_name": "formal", "progress_bin": bi,
@@ -87,7 +88,7 @@ def main():
                 "entropy": float(row["entropy"]), "top1_prob": float(row["top1_prob"]),
                 "raw_action": int(row["raw_action"]), "raw_expert": row["raw_selected_expert"],
                 "state_sha256": row.get("state_sha256"),
-                "prefix_actions": [int(r["executed_action"]) for r in rows[: int(row["step_id"])]],
+                "prefix_actions": [int(r["executed_action"]) for r in task_rows[: int(row["step_id"])]],
                 "target_action_history_success_prefix": [int(bool(r["success"])) for r in rows[: int(row["step_id"])] if r["terminal"]],
                 "candidate_latency": row["candidate_latency"],
                 "candidate_model_type": row["candidate_model_type"],
@@ -126,6 +127,7 @@ def main():
                         chosen = cand_tasks[j]; break
                 if chosen: break
             ti, task_row, T, row = chosen
+            task_rows = all_data[ti][1]
             used_tasks.add(ti)
             smoke.append({
                 "state_id": len(smoke), "split_name": "smoke", "progress_bin": bi,
@@ -137,7 +139,7 @@ def main():
                 "feasible_count": int(sum(row["feasible_mask"])), "entropy": float(row["entropy"]),
                 "top1_prob": float(row["top1_prob"]), "raw_action": int(row["raw_action"]),
                 "raw_expert": row["raw_selected_expert"], "state_sha256": row.get("state_sha256"),
-                "prefix_actions": [int(r["executed_action"]) for r in rows[: int(row["step_id"])]],
+                "prefix_actions": [int(r["executed_action"]) for r in task_rows[: int(row["step_id"])]],
                 "candidate_latency": row["candidate_latency"],
                 "candidate_model_type": row["candidate_model_type"],
                 "candidate_feasible": row["candidate_feasible"],

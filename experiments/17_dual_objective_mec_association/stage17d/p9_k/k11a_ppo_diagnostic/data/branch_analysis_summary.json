@@ -1,0 +1,427 @@
+{
+  "schema": "k11a_ppo_branch_analysis_v1",
+  "generated_at": "2026-12-25 10:38:32",
+  "n_states": 100,
+  "n_branches": 2997,
+  "branches_per_state_action": 3,
+  "n_feasible_actions_total": 999,
+  "audit": {
+    "max_decomp_identity_error": 4.440892098500626e-16,
+    "max_step_decomp_error": 2.220446049250313e-16,
+    "restore_max_abs_state_max": 0.0,
+    "restore_max_abs_latency_max_ms": 0.0,
+    "prob_autograd_vs_stored_max_abs_diff": 3.5762786865234375e-07
+  },
+  "advantage_estimates": {
+    "estimate_type": "Monte Carlo counterfactual advantage estimate (not an existing dual-Critic output)",
+    "definitions": {
+      "V_S_hat": "sum_a pi(a|s) mean_r Q_S_hat",
+      "V_L_hat": "sum_a pi(a|s) mean_r Q_L_hat",
+      "A_S_hat": "Q_S_hat - V_S_hat",
+      "A_L_hat": "Q_L_hat - V_L_hat",
+      "A_total_hat": "0.1*A_S_hat + 0.9*A_L_hat",
+      "near_zero_thresholds": {
+        "A_S": 0.05,
+        "A_L": 0.01
+      },
+      "classification_order": [
+        "near_zero_or_uncertain",
+        "repeat_uncertain",
+        "I_both_improve",
+        "II_success_gain_latency_cost",
+        "III_latency_gain_success_loss",
+        "IV_both_worse"
+      ]
+    },
+    "class_proportions": [
+      {
+        "class": "I_both_improve",
+        "all_feasible_action_count": 0,
+        "all_feasible_action_share": 0.0,
+        "policy_probability_weighted_share": 0.0,
+        "deterministic_selected_state_count": 0,
+        "deterministic_selected_state_share": 0.0
+      },
+      {
+        "class": "II_success_gain_latency_cost",
+        "all_feasible_action_count": 0,
+        "all_feasible_action_share": 0.0,
+        "policy_probability_weighted_share": 0.0,
+        "deterministic_selected_state_count": 0,
+        "deterministic_selected_state_share": 0.0
+      },
+      {
+        "class": "III_latency_gain_success_loss",
+        "all_feasible_action_count": 0,
+        "all_feasible_action_share": 0.0,
+        "policy_probability_weighted_share": 0.0,
+        "deterministic_selected_state_count": 0,
+        "deterministic_selected_state_share": 0.0
+      },
+      {
+        "class": "IV_both_worse",
+        "all_feasible_action_count": 0,
+        "all_feasible_action_share": 0.0,
+        "policy_probability_weighted_share": 0.0,
+        "deterministic_selected_state_count": 0,
+        "deterministic_selected_state_share": 0.0
+      },
+      {
+        "class": "near_zero_or_uncertain",
+        "all_feasible_action_count": 991,
+        "all_feasible_action_share": 0.991991991991992,
+        "policy_probability_weighted_share": 0.9998812449489745,
+        "deterministic_selected_state_count": 100,
+        "deterministic_selected_state_share": 1.0
+      },
+      {
+        "class": "repeat_uncertain",
+        "all_feasible_action_count": 8,
+        "all_feasible_action_share": 0.008008008008008008,
+        "policy_probability_weighted_share": 0.0001187550510254468,
+        "deterministic_selected_state_count": 0,
+        "deterministic_selected_state_share": 0.0
+      }
+    ],
+    "A_S_A_L_pearson": -0.02073234637270104,
+    "A_S_A_L_spearman": 0.037552097191325025,
+    "weighted_abs_ratio_0.1AS_over_0.9AL_mean": 0.07369429716369691,
+    "cancel_metric_mean": 0.9924477347233285,
+    "cancel_metric_median": 0.9999999995172426,
+    "cancel_metric_p90": 0.9999999999082084,
+    "conflict_action_count": 0,
+    "conflict_action_cancel_mean": null,
+    "deterministic_selected_class_counts": {
+      "I_both_improve": 0,
+      "II_success_gain_latency_cost": 0,
+      "III_latency_gain_success_loss": 0,
+      "IV_both_worse": 0,
+      "near_zero_or_uncertain": 100,
+      "repeat_uncertain": 0
+    },
+    "selected_typeIII_enrichment_vs_uniform": 0.0,
+    "selected_typeIII_prob_mass_share": 0.0,
+    "sign_only_quadrant_counts_all_actions": {
+      "I": 2,
+      "II": 12,
+      "III": 1,
+      "IV": 5,
+      "zero_component": 979
+    },
+    "sign_only_quadrant_shares_all_actions": {
+      "I": 0.002002002002002002,
+      "II": 0.012012012012012012,
+      "III": 0.001001001001001001,
+      "IV": 0.005005005005005005,
+      "zero_component": 0.97997997997998
+    },
+    "threshold_sensitivity_all_actions": {
+      "AS<=0.05_AL<=0.01": {
+        "I": 0,
+        "II": 4,
+        "III": 0,
+        "IV": 4,
+        "near_zero": 991
+      },
+      "AS<=0.01_AL<=0.005": {
+        "I": 0,
+        "II": 6,
+        "III": 0,
+        "IV": 4,
+        "near_zero": 989
+      },
+      "AS<=0.02_AL<=0.005": {
+        "I": 0,
+        "II": 6,
+        "III": 0,
+        "IV": 4,
+        "near_zero": 989
+      }
+    },
+    "n_states_with_better_unselected_typeI_action": 0,
+    "share_states_with_better_unselected_typeI_action": 0.0,
+    "missed_typeI_mean_delta_Q_total": null
+  },
+  "gradient_proxy": {
+    "note": "Frozen-policy expected-action objective gradient proxy over all feasible actions weighted by pi(a|s); NOT full historical PPO-Clip update gradient.",
+    "n_states": 100,
+    "cos_gS_gL_mean": -0.03690788469539413,
+    "cos_gS_gL_median": -0.03690788469539413,
+    "conflict_proportion_defined": 0.5,
+    "n_defined": 2,
+    "n_zero_norm": 98,
+    "all_sample_aggregate": {
+      "batch_id": -1,
+      "n_states": 100,
+      "state_ids": "all",
+      "norm_gS": 0.018024577874808448,
+      "norm_gL": 0.0037586383705813567,
+      "norm_combined_0.1gS_plus_0.9gL": 0.004189912276463365,
+      "cos_gS_gL": 0.23480428746672635,
+      "angle_deg": 76.4199135251375,
+      "conflict_cos_negative": 0,
+      "gradient_scope": "all_100_states_aggregate"
+    },
+    "by_progress": [
+      {
+        "progress_bin": 0,
+        "n_states": 20,
+        "n_defined": 2,
+        "n_zero_norm": 18,
+        "conflict_cos_negative_count": 1,
+        "conflict_cos_negative_rate_among_defined": 0.5,
+        "cos_gS_gL_mean": -0.03690788469539413,
+        "cos_gS_gL_median": -0.03690788469539413,
+        "cos_gS_gL_p10": -0.7952898059698396,
+        "cos_gS_gL_p90": 0.7214740365790513,
+        "norm_gS_mean": 0.09466687346782385,
+        "norm_gL_mean": 0.030463517152085944,
+        "norm_combined_mean": 0.03162536450620636,
+        "weighted_norm_ratio_0.9gL_over_0.1gS": 24558977884.352524
+      },
+      {
+        "progress_bin": 1,
+        "n_states": 20,
+        "n_defined": 0,
+        "n_zero_norm": 20,
+        "conflict_cos_negative_count": 0,
+        "conflict_cos_negative_rate_among_defined": null,
+        "cos_gS_gL_mean": null,
+        "cos_gS_gL_median": null,
+        "cos_gS_gL_p10": null,
+        "cos_gS_gL_p90": null,
+        "norm_gS_mean": 0.0,
+        "norm_gL_mean": 0.01720817950240287,
+        "norm_combined_mean": 0.015487360902502837,
+        "weighted_norm_ratio_0.9gL_over_0.1gS": 15487361552.162582
+      },
+      {
+        "progress_bin": 2,
+        "n_states": 20,
+        "n_defined": 0,
+        "n_zero_norm": 20,
+        "conflict_cos_negative_count": 0,
+        "conflict_cos_negative_rate_among_defined": null,
+        "cos_gS_gL_mean": null,
+        "cos_gS_gL_median": null,
+        "cos_gS_gL_p10": null,
+        "cos_gS_gL_p90": null,
+        "norm_gS_mean": 0.0,
+        "norm_gL_mean": 0.011833461453483036,
+        "norm_combined_mean": 0.010650115160279642,
+        "weighted_norm_ratio_0.9gL_over_0.1gS": 10650115308.134733
+      },
+      {
+        "progress_bin": 3,
+        "n_states": 20,
+        "n_defined": 0,
+        "n_zero_norm": 20,
+        "conflict_cos_negative_count": 0,
+        "conflict_cos_negative_rate_among_defined": null,
+        "cos_gS_gL_mean": null,
+        "cos_gS_gL_median": null,
+        "cos_gS_gL_p10": null,
+        "cos_gS_gL_p90": null,
+        "norm_gS_mean": 0.0,
+        "norm_gL_mean": 0.011237743253864096,
+        "norm_combined_mean": 0.010113968903512374,
+        "weighted_norm_ratio_0.9gL_over_0.1gS": 10113968928.477688
+      },
+      {
+        "progress_bin": 4,
+        "n_states": 20,
+        "n_defined": 0,
+        "n_zero_norm": 20,
+        "conflict_cos_negative_count": 0,
+        "conflict_cos_negative_rate_among_defined": null,
+        "cos_gS_gL_mean": null,
+        "cos_gS_gL_median": null,
+        "cos_gS_gL_p10": null,
+        "cos_gS_gL_p90": null,
+        "norm_gS_mean": 0.0,
+        "norm_gL_mean": 0.011219875199385223,
+        "norm_combined_mean": 0.010097887390600826,
+        "weighted_norm_ratio_0.9gL_over_0.1gS": 10097887679.446701
+      }
+    ],
+    "layer_summary": [
+      {
+        "param_name": "body.0.weight",
+        "parameter_group": "shared_body",
+        "n_states": 100,
+        "mean_grad_norm_S": 0.01041843980550766,
+        "mean_grad_norm_L": 0.009649435562896541,
+        "mean_grad_norm_combined": 0.009158435694262152
+      },
+      {
+        "param_name": "body.0.bias",
+        "parameter_group": "shared_body",
+        "n_states": 100,
+        "mean_grad_norm_S": 0.0011819470487535,
+        "mean_grad_norm_L": 0.0010685282734084467,
+        "mean_grad_norm_combined": 0.0010156333171835285
+      },
+      {
+        "param_name": "body.2.weight",
+        "parameter_group": "shared_body",
+        "n_states": 100,
+        "mean_grad_norm_S": 0.004942259266972542,
+        "mean_grad_norm_L": 0.004460355358605739,
+        "mean_grad_norm_combined": 0.004238508821363212
+      },
+      {
+        "param_name": "body.2.bias",
+        "parameter_group": "shared_body",
+        "n_states": 100,
+        "mean_grad_norm_S": 0.0005326989945024251,
+        "mean_grad_norm_L": 0.0004914703377562546,
+        "mean_grad_norm_combined": 0.0004668473468518641
+      },
+      {
+        "param_name": "pi.weight",
+        "parameter_group": "actor_head",
+        "n_states": 100,
+        "mean_grad_norm_S": 0.014926728680729867,
+        "mean_grad_norm_L": 0.012080796157824807,
+        "mean_grad_norm_combined": 0.01152654194709612
+      },
+      {
+        "param_name": "pi.bias",
+        "parameter_group": "actor_head",
+        "n_states": 100,
+        "mean_grad_norm_S": 0.0008702618209645152,
+        "mean_grad_norm_L": 0.0007615722883747367,
+        "mean_grad_norm_combined": 0.0007244398865987023
+      }
+    ]
+  },
+  "branch_conditional_critic": {
+    "n_states": 100,
+    "mae_V_vs_Vhat": 0.058407865940042554,
+    "bias_V_minus_Vhat_mean": 0.00010011786305652915,
+    "rmse_V_vs_Vhat": 0.0696466390464493,
+    "mean_within_action_repeat_var": 0.00027402180468429733,
+    "mean_between_action_var": 1.1389231905982955e-05,
+    "note": "Multi-rollout Monte Carlo conditional mean isolates repeat stochasticity (within-action) from action-induced between-action variation; still 3 repeats only."
+  },
+  "prior_counterfactual": {
+    "A": {
+      "prior_kind": "A",
+      "n_states": 100,
+      "n_deviated": 67,
+      "deviation_rate": 0.67,
+      "agreement_rate": 0.32999999999999996,
+      "expert_agreement_rate": 0.35,
+      "delta_Q_S_mean": 0.0,
+      "delta_Q_L_mean": -0.002686692254296015,
+      "delta_Q_total_mean": -0.0024180230288663993,
+      "delta_Q_S_mean_dev_states": 0.0,
+      "delta_Q_L_mean_dev_states": -0.004009988439247783,
+      "delta_Q_total_mean_dev_states": -0.0036089895953229844,
+      "delta_branch_remaining_latency_ms_mean_dev_states": -88.43674193565474,
+      "delta_branch_final_avg_single_step_latency_ms_mean_dev_states": 1.6039953756991114,
+      "class_counts_among_all_states": {
+        "A_improve_success_and_latency": 0,
+        "B_success_gain_latency_cost": 0,
+        "C_success_loss_latency_gain": 0,
+        "D_both_worse": 0,
+        "uncertain_or_near_zero": 100
+      },
+      "class_counts": {
+        "A_improve_success_and_latency": 0,
+        "B_success_gain_latency_cost": 0,
+        "C_success_loss_latency_gain": 0,
+        "D_both_worse": 0,
+        "uncertain_or_near_zero": 67
+      },
+      "sign_case_counts_among_deviated": {
+        "A_sign_both_improve": 0,
+        "B_sign_success_gain_latency_cost": 0,
+        "C_sign_success_loss_latency_gain": 0,
+        "D_sign_both_worse": 0,
+        "zero_component": 67
+      },
+      "deviation_share_A_improve_success_and_latency": 0.0,
+      "all_state_share_A_improve_success_and_latency": 0.0,
+      "deviation_share_B_success_gain_latency_cost": 0.0,
+      "all_state_share_B_success_gain_latency_cost": 0.0,
+      "deviation_share_C_success_loss_latency_gain": 0.0,
+      "all_state_share_C_success_loss_latency_gain": 0.0,
+      "deviation_share_D_both_worse": 0.0,
+      "all_state_share_D_both_worse": 0.0,
+      "deviation_share_uncertain_or_near_zero": 1.0,
+      "all_state_share_uncertain_or_near_zero": 0.67,
+      "sign_share_of_all_deviations_A_sign_both_improve": 0.0,
+      "sign_share_of_all_deviations_B_sign_success_gain_latency_cost": 0.0,
+      "sign_share_of_all_deviations_C_sign_success_loss_latency_gain": 0.0,
+      "sign_share_of_all_deviations_D_sign_both_worse": 0.0,
+      "sign_share_of_all_deviations_zero_component": 1.0,
+      "effective_strict_share_of_all_deviations": 0.0,
+      "ineffective_share_of_all_deviations": 0.0,
+      "net_total_beneficial_share_of_deviations": 0.0,
+      "net_total_harmful_share_of_deviations": 1.0
+    },
+    "B": {
+      "prior_kind": "B",
+      "n_states": 100,
+      "n_deviated": 64,
+      "deviation_rate": 0.64,
+      "agreement_rate": 0.36,
+      "expert_agreement_rate": 0.38,
+      "delta_Q_S_mean": 0.0,
+      "delta_Q_L_mean": -0.0026211122964053214,
+      "delta_Q_total_mean": -0.002359001066764781,
+      "delta_Q_S_mean_dev_states": 0.0,
+      "delta_Q_L_mean_dev_states": -0.0040954879631333145,
+      "delta_Q_total_mean_dev_states": -0.0036859391668199702,
+      "delta_branch_remaining_latency_ms_mean_dev_states": -93.56106954167099,
+      "delta_branch_final_avg_single_step_latency_ms_mean_dev_states": 1.638195185253331,
+      "class_counts_among_all_states": {
+        "A_improve_success_and_latency": 0,
+        "B_success_gain_latency_cost": 0,
+        "C_success_loss_latency_gain": 0,
+        "D_both_worse": 0,
+        "uncertain_or_near_zero": 100
+      },
+      "class_counts": {
+        "A_improve_success_and_latency": 0,
+        "B_success_gain_latency_cost": 0,
+        "C_success_loss_latency_gain": 0,
+        "D_both_worse": 0,
+        "uncertain_or_near_zero": 64
+      },
+      "sign_case_counts_among_deviated": {
+        "A_sign_both_improve": 0,
+        "B_sign_success_gain_latency_cost": 0,
+        "C_sign_success_loss_latency_gain": 0,
+        "D_sign_both_worse": 0,
+        "zero_component": 64
+      },
+      "deviation_share_A_improve_success_and_latency": 0.0,
+      "all_state_share_A_improve_success_and_latency": 0.0,
+      "deviation_share_B_success_gain_latency_cost": 0.0,
+      "all_state_share_B_success_gain_latency_cost": 0.0,
+      "deviation_share_C_success_loss_latency_gain": 0.0,
+      "all_state_share_C_success_loss_latency_gain": 0.0,
+      "deviation_share_D_both_worse": 0.0,
+      "all_state_share_D_both_worse": 0.0,
+      "deviation_share_uncertain_or_near_zero": 1.0,
+      "all_state_share_uncertain_or_near_zero": 0.64,
+      "sign_share_of_all_deviations_A_sign_both_improve": 0.0,
+      "sign_share_of_all_deviations_B_sign_success_gain_latency_cost": 0.0,
+      "sign_share_of_all_deviations_C_sign_success_loss_latency_gain": 0.0,
+      "sign_share_of_all_deviations_D_sign_both_worse": 0.0,
+      "sign_share_of_all_deviations_zero_component": 1.0,
+      "effective_strict_share_of_all_deviations": 0.0,
+      "ineffective_share_of_all_deviations": 0.0,
+      "net_total_beneficial_share_of_deviations": 0.03125,
+      "net_total_harmful_share_of_deviations": 0.96875
+    }
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261222,
+    "cluster_unit": "map_id",
+    "file": "branch_bootstrap_summary.csv"
+  }
+}

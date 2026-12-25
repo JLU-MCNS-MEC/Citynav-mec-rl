@@ -22,7 +22,7 @@ import diag_common as dc
 import diag_state as st
 
 PY = "/home/zhangty/envs/citynav-mec/bin/python"
-MAX_CONCURRENT_TRAJ = 2
+MAX_CONCURRENT_TRAJ = 1
 MIN_FREE_MIB = 7000.0
 
 
