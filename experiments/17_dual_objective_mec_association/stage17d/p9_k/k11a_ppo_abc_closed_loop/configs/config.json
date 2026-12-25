@@ -1,0 +1,263 @@
+{
+  "schema": "k11a_ppo_abc_closed_loop_config_v1",
+  "experiment": "K11-A-PPO-ABC-ClosedLoop",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "historical_diagnostic_commit": "0e388b9dec2e7f9129770354d4580b2c30edb73b",
+  "historical_k11a_closed_loop_commit": "3684842259cc51de4b4c054333909c3f79333f69",
+  "groups": {
+    "A": {
+      "name": "K11-A-PPO-A",
+      "method": "Physical-Dominance-Guided PPO (PD-PPO)",
+      "variant": "K11-A-PPO-A",
+      "gpu": 0
+    },
+    "B": {
+      "name": "K11-A-PPO-B",
+      "method": "Prior-Guided Residual PPO (PGRPPO, RAGA-SR prior)",
+      "variant": "K11-A-PPO-B",
+      "gpu": 1
+    },
+    "C": {
+      "name": "K11-A-PPO-C",
+      "method": "Dual-Critic PPO (DC-PPO)",
+      "variant": "K11-A-PPO-C",
+      "gpu": 2
+    }
+  },
+  "baseline": {
+    "name": "K11-A-PPO",
+    "checkpoint_episode": 6000,
+    "checkpoint_path": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/stage_6000.pt",
+    "checkpoint_sha256": "2a195f1a4f3db90651be1378b08a6344f2262b48bc8bba9b25359021c719ad35"
+  },
+  "state_dim": 159,
+  "action_dim": 10,
+  "expert_order": [
+    "small",
+    "medium",
+    "ts",
+    "tm",
+    "large"
+  ],
+  "reward": {
+    "config_name": "K10-A",
+    "alpha": 0.1,
+    "beta": 0.9,
+    "lambda_hist": 0.0,
+    "d_ref_ms": 400.0,
+    "gamma": 1.0
+  },
+  "ppo": {
+    "gamma": 1.0,
+    "ppo_gae_lambda": 0.99,
+    "ppo_clip": 0.2,
+    "ppo_rollout": 2048,
+    "ppo_minibatch": 128,
+    "ppo_epochs": 4,
+    "lr_actor": 0.0003,
+    "lr_final": 0.0001,
+    "lr_schedule_episodes": 4000,
+    "ppo_entropy": 0.001,
+    "ppo_target_kl": 0.02,
+    "value_loss_coef": 0.5,
+    "gradient_clip": 1.0,
+    "advantage_standardization": "global over current rollout buffer mean/std(unbiased=False)+1e-8 then clamp[-10,10]",
+    "episodes": 6000,
+    "seed": 42,
+    "save_every": 100,
+    "stage_every": 500,
+    "milestone_every": 1000,
+    "checkpoint_episodes": [
+      1000,
+      1500,
+      2000,
+      2500,
+      3000,
+      3500,
+      4000,
+      4500,
+      5000,
+      5500,
+      6000
+    ]
+  },
+  "method_a": {
+    "eta_phy": 0.1,
+    "latency_tie_tol_ms": 1e-09,
+    "energy_tie_tol_j": 1e-12,
+    "loss": "L_phy,t = (1/|P_t|) * sum_{(i,j) in P_t} ((d_j,t-d_i,t)/400) * softplus(z_j,t - z_i,t); 0 if |P_t|=0; minibatch mean over t; Loss_A = Loss_original_PPO + eta_phy*L_phy"
+  },
+  "method_b": {
+    "beta_prior": 10.0,
+    "prior": "U_prior(m,t) = 0.1*Q_m + 0.9*(1 - d_m,t/400), Q_m=frozen K11-A expert closed-loop SR q_SR (float32 table), d_m,t=pre-decision candidate d_coll_ms including K2Env extra_uav_ms",
+    "prior_logits": "beta_prior * U_prior centered by subtracting max feasible U_prior (softmax-equivalent)",
+    "initialization": "shared backbone + critic random (seed 42, same construction order as original ActorCritic17); residual Actor last layer pi.weight/pi.bias set to 0"
+  },
+  "method_c": {
+    "network": "shared body Linear(159,256)-ReLU-Linear(256,256)-ReLU; pi Linear(256,10); v_s Linear(256,1); v_l Linear(256,1)",
+    "reward_decomposition": "r_S=1{terminal success}; r_L=r_latency/0.9+1{terminal and T>0}; check r=0.1*r_S+0.9*r_L",
+    "gae": {
+      "gamma": 1.0,
+      "lambda": 0.99,
+      "same_for_both_heads": true
+    },
+    "combined_advantage": "A_combined = 0.1*A_S + 0.9*A_L; standardized globally then clamp[-10,10]",
+    "value_loss": "L_VS=MSE(V_S,ret_S); L_VL=MSE(V_L,ret_L); L_V=0.5*(L_VS+L_VL); Loss_C = Loss_PPO(pi) + 0.5*L_V",
+    "value_heads_init": "from scratch (all parameters random at episode 0; no pretrained DRL weights)"
+  },
+  "evaluation": {
+    "c1_rule": "max full-precision Dev-300 mean original K10-A reward; tie: higher SR -> lower L_succ -> lower episode -> fixed algorithm order",
+    "checkpoint_episodes": [
+      1000,
+      1500,
+      2000,
+      2500,
+      3000,
+      3500,
+      4000,
+      4500,
+      5000,
+      5500,
+      6000
+    ],
+    "dev300_n": 300,
+    "val_seen_n": 2498,
+    "bootstrap_reps": 10000,
+    "bootstrap_seed": 20261222,
+    "cluster_unit": "map_id",
+    "task_manifests": {
+      "dev300": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k6_reward_weight_ablation/diagnostics/configs/dev300_manifest.json",
+      "dev300_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+      "val_seen": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/06_closed_loop_success_rate/results/seed42/manifest.json",
+      "val_seen_sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446"
+    }
+  },
+  "training_data": {
+    "train_tasks": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+    "train_tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+    "round_orders": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+    "round_orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+    "env_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+    "pool_version": "stage14r",
+    "deployment_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json",
+    "predictor_sha": {
+      "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+      "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+    }
+  },
+  "server_root": "/data/citynav_mec/runs/p9_k/k11a_ppo_abc_closed_loop",
+  "server_log_root": "/data/citynav_mec/logs/p9_k/k11a_ppo_abc_closed_loop",
+  "historical_reference": {
+    "k11a_ppo_ep6000": {
+      "dev300_avg_reward": 0.6906692179480423,
+      "dev300_sr": 0.5533333333333333,
+      "dev300_l_succ_ms": 114.5069677164069,
+      "val_seen_avg_reward": 0.6890989199595631,
+      "val_seen_sr": 0.5424339471577262,
+      "val_seen_l_succ_ms": 116.76247560186458,
+      "val_seen_sle": 0.39992810348631525,
+      "val_seen_lcsr_120": 0.3378702962369896
+    },
+    "k11a_closed_loop_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation"
+  },
+  "scope": "Closed-loop Dev-300 C1 + Val-Seen 2498 for PPO-A/B/C, 7 strategies total; no retraining, no Val-Unseen/Test, no additional algorithms; no closed-loop full-task sharding.",
+  "strategies_7": [
+    "orig_ppo",
+    "A",
+    "B",
+    "C",
+    "min_latency",
+    "max_quality_sr",
+    "raga_sr"
+  ],
+  "excluded_strategies": [
+    "RAGA-F1",
+    "Weighted05",
+    "SWGA",
+    "DQN",
+    "DDQN",
+    "Dueling DQN",
+    "DDPG",
+    "TD3",
+    "SAC",
+    "FixedLR",
+    "PPO-SEML"
+  ],
+  "baseline_paths": {
+    "orig_ppo_tasks": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/val_seen/K11-A/ppo/tasks.csv",
+    "orig_ppo_journal": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/val_seen/K11-A/ppo/journal.jsonl",
+    "fixed_tasks": {
+      "min_latency": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/fixed_policies/min_latency/tasks.csv",
+      "max_quality_sr": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/fixed_policies/max_quality_sr/tasks.csv",
+      "raga_sr": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/fixed_policies/raga_sr/tasks.csv"
+    },
+    "fixed_journals": {
+      "min_latency": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/fixed_policies/min_latency/journal.jsonl",
+      "max_quality_sr": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/fixed_policies/max_quality_sr/journal.jsonl",
+      "raga_sr": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/fixed_policies/raga_sr/journal.jsonl"
+    },
+    "all_strategy_metrics": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/data/all_strategy_val_seen_metrics.csv",
+    "historical_dev300_candidates": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/data/dev300_all_candidates.csv",
+    "historical_c1_selected": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/data/c1_selected_checkpoints.csv",
+    "historical_k11a_7drl_metrics": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/data/K11A_7DRL_VAL_SEEN_METRICS.csv",
+    "orig_ppo_tasks_sha256": "0e64692f7c8a8c6f818246be5ada33ced4974a3c43b4fe198c1b860a7d2db69b",
+    "orig_ppo_journal_sha256": "724f89497c215778a2310616b712c90063423b744c5797ebd788f230c319a144",
+    "fixed_tasks_sha256": {
+      "min_latency": "bd88f45cc4e02039155d76269a2633724edac330e7f85ecb6ec505269774fe43",
+      "max_quality_sr": "6d02cd46304ce82e754f6fbb174503dc736532d17cd2647c111308bd352436e4",
+      "raga_sr": "94353ec9889d6bfe578652dc0600ae3453deede398456c65c1690267f91a8010"
+    },
+    "fixed_journals_sha256": {
+      "min_latency": "4e8bcc04ada87162f4bd467cebdcc779a2f18ae5f7436118bb63cdd6acc8702e",
+      "max_quality_sr": "c66e5accbcaa6532a65b6530c6256abbdbb47f1eda0422d9bf8767176d06c7c3",
+      "raga_sr": "71c3c168e850e4a9506e8581e2db04183afaae06457e512c00bd4148c9e942e1"
+    },
+    "all_strategy_metrics_sha256": "eade00131eada746c07428029494d5da6404dd7a49267f08f77e06f85be23b31",
+    "historical_dev300_candidates_sha256": "9cb0fa4032774d1c14cdd9e1ba73268c90bacf09c752f305a8ca1c555601521a",
+    "historical_c1_selected_sha256": "485126607437a7367e63b5c71c444881e619c0668700c47457c394177f5d1faf",
+    "historical_k11a_7drl_metrics_sha256": "57e2845d31790e6d82a7deb3000bec5b08b4b549c22f8c3ed080fd2fc0672d55"
+  },
+  "training_runs": {
+    "A": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/A",
+      "selected_training_root": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/A",
+      "training_only_reports_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_improvement"
+    },
+    "B": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/B",
+      "selected_training_root": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/B",
+      "training_only_reports_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_improvement"
+    },
+    "C": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/C",
+      "selected_training_root": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/C",
+      "training_only_reports_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_improvement"
+    }
+  },
+  "gpu_assignment": {
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "gpu_eval": {
+    "required_free_mib": 10000,
+    "prefer_gpu_order": [
+      "0",
+      "1",
+      "2"
+    ],
+    "check_interval_sec": 180,
+    "report_every_sec": 1800,
+    "note": "One algorithm pipeline per GPU; eval worker loads frozen pool/env ~8.2GB GPU; do not touch other users."
+  },
+  "pipeline_status_values": [
+    "queued",
+    "waiting_gpu",
+    "dev300_running",
+    "c1_running",
+    "val_seen_running",
+    "done",
+    "error"
+  ]
+}
