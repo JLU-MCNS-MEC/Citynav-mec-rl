@@ -1,0 +1,33 @@
+variable,original_k11a_value,netsize_value,changed,note
+state_dim,159,159,False,K11-A 159-d state unchanged (includes expert closed-loop SR 154:159)
+action_dim,10,10,False,10 MEC nodes
+seed,42,42,False,
+episodes,5000,4000,True,explicit experiment change: train exactly 4000 episodes; baseline reuse first 4000 rows
+lr_schedule_episodes,4000,4000,False,original schedule=4000 kept; no resign of schedule for 4000 training
+gamma,1.0,1.0,False,
+batch,128,128,False,
+replay_cap,50000,50000,False,
+warmup,2000,2000,False,
+update_every,4,4,False,training updates per 4 env steps
+grad_clip,1.0,1.0,False,original code hard-coded clip_grad_norm 1.0
+tau,0.005,0.005,False,
+target_sync_steps,200,200,False,DDQN hard target sync every 200 updates
+policy_delay,2,2,False,TD3 actor update per 2 critic updates
+ddqn_n_step,5,5,False,K10NStep(5) for DDQN only
+ddpg_td3_sac_n_step,1,1,False,no n-step buffer for DDPG/TD3/SAC
+ddqn_lr,1e-4 -> 3e-5 linear over 4000 eps,1e-4 -> 3e-5 linear over 4000 eps,False,original decayed schedule
+ddpg_td3_sac_actor_lr,3e-4 -> 1e-4 linear over 4000 eps,3e-4 -> 1e-4 linear over 4000 eps,False,original decayed schedule
+ddpg_td3_sac_critic_lr,3e-4 -> 1e-4 linear over 4000 eps,3e-4 -> 1e-4 linear over 4000 eps,False,original decayed schedule
+sac_alpha_optimizer_lr,0.0003,0.0003,False,Adam lr fixed (opt_alpha excluded from decay) as original
+epsilon_schedule,1.0 -> 0.05 linear over 4000 eps (DDQN/DDPG/TD3),1.0 -> 0.05 linear over 4000 eps (DDQN/DDPG/TD3),False,train_p6.epsilon unchanged; SAC no epsilon
+sac_alpha_init_min_max,3e-4 / 1e-5 / 1e-3,3e-4 / 1e-5 / 1e-3,False,
+sac_auto_alpha,True,True,False,
+sac_eta_target_entropy_coef,0.5,0.5,False,"H_target = eta*log(K_feasible), original sac_update_p9"
+reward,"K10-A G=0.1*S+0.9*(1-L/400), T=0 failure G=0",same,False,unchanged make_k11_reward/K10Reward
+state_history_sr,"window 100, prior mean 0.5 weight 20",same,False,
+expert_pool_predictors,stage14r frozen 5 experts + 2 predictors,same,False,
+task_order,train1000_tasks + round_orders seed42 deterministic,same,False,
+hidden_dims,"[256,256] single hidden=256 reused twice","baseline [256,256]; new [128,128] and [256,128]",True,"ONLY structural change: two independent hidden widths; DDQN online+target, DDPG/TD3 actor+critic+targets, SAC actor+critics+target critics"
+network_activation_heads_extras,ReLU; ActorCritic pi+v; QNet linear output,same; no LayerNorm/BatchNorm/Dropout/Attention/Residual/Dueling/extra encoder,False,
+algorithm_name_ddqn,"historical algorithm key 'dqn' but actual Double DQN (online q argmax, target qt gather)","algorithm key ddqn, true Double DQN",False,verified in updates_p9.dqn_target and historical audit; not standard DQN/Dueling
+closed_loop_verification,historical K11-A had dev300/val-seen,none: training/analysis only (Dev-300/C1/Val-Unseen/Test/fixed policies forbidden),True,scope restriction for NetSize only

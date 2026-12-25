@@ -1,0 +1,1172 @@
+{
+  "schema": "k11a_netsize_smoke_report_v1",
+  "time": "2026-12-25 20:32:39",
+  "all_passed": true,
+  "n_tests": 19,
+  "n_failed": 0,
+  "unit_tests": [
+    {
+      "name": "1_2_3_8_9_10_11_networks_8_configs_forward_backward",
+      "ok": true,
+      "detail": [
+        {
+          "algorithm": "ddqn",
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 38282,
+          "actor_critic_params": 38411,
+          "ok": true
+        },
+        {
+          "algorithm": "ddqn",
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 75146,
+          "actor_critic_params": 75275,
+          "ok": true
+        },
+        {
+          "algorithm": "ddqn",
+          "hidden_dims": [
+            256,
+            256
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 109322,
+          "actor_critic_params": 109579,
+          "ok": true
+        },
+        {
+          "algorithm": "ddpg",
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 38282,
+          "actor_critic_params": 38411,
+          "ok": true
+        },
+        {
+          "algorithm": "ddpg",
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 75146,
+          "actor_critic_params": 75275,
+          "ok": true
+        },
+        {
+          "algorithm": "ddpg",
+          "hidden_dims": [
+            256,
+            256
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 109322,
+          "actor_critic_params": 109579,
+          "ok": true
+        },
+        {
+          "algorithm": "td3",
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 38282,
+          "actor_critic_params": 38411,
+          "ok": true
+        },
+        {
+          "algorithm": "td3",
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 75146,
+          "actor_critic_params": 75275,
+          "ok": true
+        },
+        {
+          "algorithm": "td3",
+          "hidden_dims": [
+            256,
+            256
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 109322,
+          "actor_critic_params": 109579,
+          "ok": true
+        },
+        {
+          "algorithm": "sac",
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 38282,
+          "actor_critic_params": 38411,
+          "ok": true
+        },
+        {
+          "algorithm": "sac",
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 75146,
+          "actor_critic_params": 75275,
+          "ok": true
+        },
+        {
+          "algorithm": "sac",
+          "hidden_dims": [
+            256,
+            256
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 109322,
+          "actor_critic_params": 109579,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "256_256_compatibility_original_network_outputs",
+      "ok": true,
+      "detail": {
+        "QNet17": {
+          "max_abs_forward_diff": 0.0,
+          "state_dict_keys_identical": true,
+          "params_equal": true,
+          "ok": true
+        },
+        "ActorCritic17": {
+          "max_abs_forward_diff": 0.0,
+          "state_dict_keys_identical": true,
+          "params_equal": true,
+          "ok": true
+        }
+      }
+    },
+    {
+      "name": "4_ddqn_double_target_online_selects_target_evaluates",
+      "ok": true,
+      "detail": {
+        "max_diff_vs_manual_double": 0.0,
+        "max_diff_vs_wrong_target_argmax": 0.7943291664123535,
+        "source_verified_online_q_argmax_target_qt_gather": true
+      }
+    },
+    {
+      "name": "5_ddpg_discrete_association_update_original_impl",
+      "ok": true,
+      "detail": {
+        "loss_q": 0.16955703496932983,
+        "loss_pi": -0.0075654094107449055,
+        "params_changed": true,
+        "action_logits_shape": [
+          4,
+          10
+        ],
+        "update_fn": "train17c.update_offpolicy('ddpg') unchanged"
+      }
+    },
+    {
+      "name": "6_td3_twin_critics_policy_delay_original_impl",
+      "ok": true,
+      "detail": {
+        "actor_updates_after_1st_critic": 0,
+        "after_2nd": 1,
+        "policy_delay": 2,
+        "critic_updates": 2,
+        "twin_critics": [
+          "QNetNetSize",
+          "QNetNetSize"
+        ]
+      }
+    },
+    {
+      "name": "7_sac_auto_temperature_update_and_alpha_lr",
+      "ok": true,
+      "detail": {
+        "alpha_before": 0.00030000010156072676,
+        "alpha_after": 0.0002999099961016327,
+        "alpha_lr": 0.0003,
+        "entropy": 2.148730754852295,
+        "target_entropy": 1.0760443210601807,
+        "entropy_bonus": 0.0006446194602176547
+      }
+    },
+    {
+      "name": "12_illegal_mec_masking_and_zero_mask",
+      "ok": true,
+      "detail": {
+        "illegal_prob_max": 0.0,
+        "row_sum_max_err": 0.0,
+        "orig_impl_match": true,
+        "zero_mask_all_zero": true
+      }
+    },
+    {
+      "name": "13_original_k10a_reward_function_consistency",
+      "ok": true,
+      "detail": {
+        "max_err": 0.0,
+        "cases": [
+          {
+            "success": true,
+            "D": 4000.0,
+            "T": 40,
+            "reward": 0.775,
+            "ref_k10a": 0.775,
+            "formula": 0.775,
+            "err": 0.0
+          },
+          {
+            "success": false,
+            "D": 6000.0,
+            "T": 50,
+            "reward": 0.63,
+            "ref_k10a": 0.63,
+            "formula": 0.63,
+            "err": 0.0
+          },
+          {
+            "success": false,
+            "D": 0.0,
+            "T": 0,
+            "reward": 0.0,
+            "ref_k10a": 0.0,
+            "formula": 0.0,
+            "err": 0.0
+          },
+          {
+            "success": true,
+            "D": 1234.5,
+            "T": 13,
+            "reward": 0.7863365384615385,
+            "ref_k10a": 0.7863365384615385,
+            "formula": 0.7863365384615385,
+            "err": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "2_3_10_11_14_config_schedules_lr_epsilon_at_1_1000_2000_3000_4000",
+      "ok": true,
+      "detail": [
+        {
+          "algorithm": "ddqn",
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "schedule_samples": [
+            {
+              "episode": 1,
+              "expected_lr": 0.0001,
+              "actor_lr": 0.0001,
+              "critic_lr": 0.0001,
+              "alpha_lr": null,
+              "epsilon": 1.0,
+              "ok": true
+            },
+            {
+              "episode": 1000,
+              "expected_lr": 8.251312828207053e-05,
+              "actor_lr": 8.251312828207053e-05,
+              "critic_lr": 8.251312828207053e-05,
+              "alpha_lr": null,
+              "epsilon": 0.7626781695423857,
+              "ok": true
+            },
+            {
+              "episode": 2000,
+              "expected_lr": 6.500875218804701e-05,
+              "actor_lr": 6.500875218804701e-05,
+              "critic_lr": 6.500875218804701e-05,
+              "alpha_lr": null,
+              "epsilon": 0.5251187796949237,
+              "ok": true
+            },
+            {
+              "episode": 3000,
+              "expected_lr": 4.750437609402351e-05,
+              "actor_lr": 4.750437609402351e-05,
+              "critic_lr": 4.750437609402351e-05,
+              "alpha_lr": null,
+              "epsilon": 0.287559389847462,
+              "ok": true
+            },
+            {
+              "episode": 4000,
+              "expected_lr": 2.9999999999999997e-05,
+              "actor_lr": 2.9999999999999997e-05,
+              "critic_lr": 2.9999999999999997e-05,
+              "alpha_lr": null,
+              "epsilon": 0.050000000000000044,
+              "ok": true
+            }
+          ],
+          "common_hyperparams_ok": true
+        },
+        {
+          "algorithm": "ddqn",
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "schedule_samples": [
+            {
+              "episode": 1,
+              "expected_lr": 0.0001,
+              "actor_lr": 0.0001,
+              "critic_lr": 0.0001,
+              "alpha_lr": null,
+              "epsilon": 1.0,
+              "ok": true
+            },
+            {
+              "episode": 1000,
+              "expected_lr": 8.251312828207053e-05,
+              "actor_lr": 8.251312828207053e-05,
+              "critic_lr": 8.251312828207053e-05,
+              "alpha_lr": null,
+              "epsilon": 0.7626781695423857,
+              "ok": true
+            },
+            {
+              "episode": 2000,
+              "expected_lr": 6.500875218804701e-05,
+              "actor_lr": 6.500875218804701e-05,
+              "critic_lr": 6.500875218804701e-05,
+              "alpha_lr": null,
+              "epsilon": 0.5251187796949237,
+              "ok": true
+            },
+            {
+              "episode": 3000,
+              "expected_lr": 4.750437609402351e-05,
+              "actor_lr": 4.750437609402351e-05,
+              "critic_lr": 4.750437609402351e-05,
+              "alpha_lr": null,
+              "epsilon": 0.287559389847462,
+              "ok": true
+            },
+            {
+              "episode": 4000,
+              "expected_lr": 2.9999999999999997e-05,
+              "actor_lr": 2.9999999999999997e-05,
+              "critic_lr": 2.9999999999999997e-05,
+              "alpha_lr": null,
+              "epsilon": 0.050000000000000044,
+              "ok": true
+            }
+          ],
+          "common_hyperparams_ok": true
+        },
+        {
+          "algorithm": "ddpg",
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "schedule_samples": [
+            {
+              "episode": 1,
+              "expected_lr": 0.0003,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.0003,
+              "alpha_lr": null,
+              "epsilon": 1.0,
+              "ok": true
+            },
+            {
+              "episode": 1000,
+              "expected_lr": 0.00025003750937734433,
+              "actor_lr": 0.00025003750937734433,
+              "critic_lr": 0.00025003750937734433,
+              "alpha_lr": null,
+              "epsilon": 0.7626781695423857,
+              "ok": true
+            },
+            {
+              "episode": 2000,
+              "expected_lr": 0.00020002500625156285,
+              "actor_lr": 0.00020002500625156285,
+              "critic_lr": 0.00020002500625156285,
+              "alpha_lr": null,
+              "epsilon": 0.5251187796949237,
+              "ok": true
+            },
+            {
+              "episode": 3000,
+              "expected_lr": 0.00015001250312578145,
+              "actor_lr": 0.00015001250312578145,
+              "critic_lr": 0.00015001250312578145,
+              "alpha_lr": null,
+              "epsilon": 0.287559389847462,
+              "ok": true
+            },
+            {
+              "episode": 4000,
+              "expected_lr": 9.999999999999999e-05,
+              "actor_lr": 9.999999999999999e-05,
+              "critic_lr": 9.999999999999999e-05,
+              "alpha_lr": null,
+              "epsilon": 0.050000000000000044,
+              "ok": true
+            }
+          ],
+          "common_hyperparams_ok": true
+        },
+        {
+          "algorithm": "ddpg",
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "schedule_samples": [
+            {
+              "episode": 1,
+              "expected_lr": 0.0003,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.0003,
+              "alpha_lr": null,
+              "epsilon": 1.0,
+              "ok": true
+            },
+            {
+              "episode": 1000,
+              "expected_lr": 0.00025003750937734433,
+              "actor_lr": 0.00025003750937734433,
+              "critic_lr": 0.00025003750937734433,
+              "alpha_lr": null,
+              "epsilon": 0.7626781695423857,
+              "ok": true
+            },
+            {
+              "episode": 2000,
+              "expected_lr": 0.00020002500625156285,
+              "actor_lr": 0.00020002500625156285,
+              "critic_lr": 0.00020002500625156285,
+              "alpha_lr": null,
+              "epsilon": 0.5251187796949237,
+              "ok": true
+            },
+            {
+              "episode": 3000,
+              "expected_lr": 0.00015001250312578145,
+              "actor_lr": 0.00015001250312578145,
+              "critic_lr": 0.00015001250312578145,
+              "alpha_lr": null,
+              "epsilon": 0.287559389847462,
+              "ok": true
+            },
+            {
+              "episode": 4000,
+              "expected_lr": 9.999999999999999e-05,
+              "actor_lr": 9.999999999999999e-05,
+              "critic_lr": 9.999999999999999e-05,
+              "alpha_lr": null,
+              "epsilon": 0.050000000000000044,
+              "ok": true
+            }
+          ],
+          "common_hyperparams_ok": true
+        },
+        {
+          "algorithm": "td3",
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "schedule_samples": [
+            {
+              "episode": 1,
+              "expected_lr": 0.0003,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.0003,
+              "alpha_lr": null,
+              "epsilon": 1.0,
+              "ok": true
+            },
+            {
+              "episode": 1000,
+              "expected_lr": 0.00025003750937734433,
+              "actor_lr": 0.00025003750937734433,
+              "critic_lr": 0.00025003750937734433,
+              "alpha_lr": null,
+              "epsilon": 0.7626781695423857,
+              "ok": true
+            },
+            {
+              "episode": 2000,
+              "expected_lr": 0.00020002500625156285,
+              "actor_lr": 0.00020002500625156285,
+              "critic_lr": 0.00020002500625156285,
+              "alpha_lr": null,
+              "epsilon": 0.5251187796949237,
+              "ok": true
+            },
+            {
+              "episode": 3000,
+              "expected_lr": 0.00015001250312578145,
+              "actor_lr": 0.00015001250312578145,
+              "critic_lr": 0.00015001250312578145,
+              "alpha_lr": null,
+              "epsilon": 0.287559389847462,
+              "ok": true
+            },
+            {
+              "episode": 4000,
+              "expected_lr": 9.999999999999999e-05,
+              "actor_lr": 9.999999999999999e-05,
+              "critic_lr": 9.999999999999999e-05,
+              "alpha_lr": null,
+              "epsilon": 0.050000000000000044,
+              "ok": true
+            }
+          ],
+          "common_hyperparams_ok": true
+        },
+        {
+          "algorithm": "td3",
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "schedule_samples": [
+            {
+              "episode": 1,
+              "expected_lr": 0.0003,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.0003,
+              "alpha_lr": null,
+              "epsilon": 1.0,
+              "ok": true
+            },
+            {
+              "episode": 1000,
+              "expected_lr": 0.00025003750937734433,
+              "actor_lr": 0.00025003750937734433,
+              "critic_lr": 0.00025003750937734433,
+              "alpha_lr": null,
+              "epsilon": 0.7626781695423857,
+              "ok": true
+            },
+            {
+              "episode": 2000,
+              "expected_lr": 0.00020002500625156285,
+              "actor_lr": 0.00020002500625156285,
+              "critic_lr": 0.00020002500625156285,
+              "alpha_lr": null,
+              "epsilon": 0.5251187796949237,
+              "ok": true
+            },
+            {
+              "episode": 3000,
+              "expected_lr": 0.00015001250312578145,
+              "actor_lr": 0.00015001250312578145,
+              "critic_lr": 0.00015001250312578145,
+              "alpha_lr": null,
+              "epsilon": 0.287559389847462,
+              "ok": true
+            },
+            {
+              "episode": 4000,
+              "expected_lr": 9.999999999999999e-05,
+              "actor_lr": 9.999999999999999e-05,
+              "critic_lr": 9.999999999999999e-05,
+              "alpha_lr": null,
+              "epsilon": 0.050000000000000044,
+              "ok": true
+            }
+          ],
+          "common_hyperparams_ok": true
+        },
+        {
+          "algorithm": "sac",
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "schedule_samples": [
+            {
+              "episode": 1,
+              "expected_lr": 0.0003,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.0003,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            },
+            {
+              "episode": 1000,
+              "expected_lr": 0.00025003750937734433,
+              "actor_lr": 0.00025003750937734433,
+              "critic_lr": 0.00025003750937734433,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            },
+            {
+              "episode": 2000,
+              "expected_lr": 0.00020002500625156285,
+              "actor_lr": 0.00020002500625156285,
+              "critic_lr": 0.00020002500625156285,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            },
+            {
+              "episode": 3000,
+              "expected_lr": 0.00015001250312578145,
+              "actor_lr": 0.00015001250312578145,
+              "critic_lr": 0.00015001250312578145,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            },
+            {
+              "episode": 4000,
+              "expected_lr": 9.999999999999999e-05,
+              "actor_lr": 9.999999999999999e-05,
+              "critic_lr": 9.999999999999999e-05,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            }
+          ],
+          "common_hyperparams_ok": true
+        },
+        {
+          "algorithm": "sac",
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "schedule_samples": [
+            {
+              "episode": 1,
+              "expected_lr": 0.0003,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.0003,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            },
+            {
+              "episode": 1000,
+              "expected_lr": 0.00025003750937734433,
+              "actor_lr": 0.00025003750937734433,
+              "critic_lr": 0.00025003750937734433,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            },
+            {
+              "episode": 2000,
+              "expected_lr": 0.00020002500625156285,
+              "actor_lr": 0.00020002500625156285,
+              "critic_lr": 0.00020002500625156285,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            },
+            {
+              "episode": 3000,
+              "expected_lr": 0.00015001250312578145,
+              "actor_lr": 0.00015001250312578145,
+              "critic_lr": 0.00015001250312578145,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            },
+            {
+              "episode": 4000,
+              "expected_lr": 9.999999999999999e-05,
+              "actor_lr": 9.999999999999999e-05,
+              "critic_lr": 9.999999999999999e-05,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            }
+          ],
+          "common_hyperparams_ok": true
+        }
+      ]
+    },
+    {
+      "name": "15_checkpoint_save_resume_roundtrip_replay_rng_state",
+      "ok": true,
+      "detail": {
+        "ddqn": {
+          "episode": 500,
+          "global_step": 1234,
+          "policy_params_equal": true,
+          "forward_equal": true,
+          "replay_size_roundtrip": {
+            "before": 5,
+            "after": 5
+          },
+          "hidden_dims_saved": [
+            128,
+            128
+          ],
+          "task_name_saved": "K11-A-NetSize-128-128-DDQN",
+          "ok": true
+        },
+        "mismatched_hidden_dims_rejected": true,
+        "ddpg": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "name": "16_17_isolation_and_ppo_noninterference",
+      "ok": true,
+      "detail": {
+        "checks": {
+          "experiment_root_is_netsize": true,
+          "server_root_is_netsize": true,
+          "server_log_is_netsize": true,
+          "all_run_dirs_under_netsize": true,
+          "no_fixed_lr_base": true,
+          "ppo_eval_processes_alive_untouched": true,
+          "no_netsize_training_processes_during_smoke": true
+        },
+        "ppo_eval_pids": [
+          595485,
+          595489,
+          595491
+        ],
+        "config_sha256": "1331df33ba4602bbb73be2aaeceee5f21ad6ae924d600c13a238eb11a0b3c014"
+      }
+    }
+  ],
+  "actual_env_smoke": [
+    {
+      "tag": "ddpg_128_128",
+      "algorithm": "ddpg",
+      "hidden_dims": [
+        128,
+        128
+      ],
+      "rc": 0,
+      "elapsed_sec": 151.78007245063782,
+      "out_dir": "/data/citynav_mec/runs/p9_k/k11a_network_size/smoke/netsize_smoke_cpu/ddpg_128_128",
+      "log": "/data/citynav_mec/logs/p9_k/k11a_network_size/smoke_ddpg_128_128.log",
+      "n_history": 1,
+      "required_fields_present": true,
+      "episode": 1,
+      "updates": 28,
+      "critic_updates": 28,
+      "reward_identity_abs_err": 5.551115123125783e-17,
+      "lr_ok": true,
+      "learning_rate": 0.0003,
+      "epsilon": 1.0,
+      "hidden_dims_history": [
+        128,
+        128
+      ],
+      "actor_updates": 28,
+      "target_updates": 0,
+      "sac_alpha": null,
+      "q_value": 0.1071719378232956,
+      "td_error": 0.029866507276892662,
+      "actor_entropy": 2.0954103469848633,
+      "all_finite": true,
+      "effective_hidden_dims": [
+        128,
+        128
+      ],
+      "effective_episodes": 1,
+      "effective_lr_schedule": "linear_decay_original_k11a",
+      "run_meta_status": "done",
+      "network_params": {
+        "q": 38282,
+        "qt": 38282,
+        "pi": 38411,
+        "pit": 38411
+      },
+      "ok": true
+    },
+    {
+      "tag": "ddpg_256_128",
+      "algorithm": "ddpg",
+      "hidden_dims": [
+        256,
+        128
+      ],
+      "rc": 0,
+      "elapsed_sec": 113.154536485672,
+      "out_dir": "/data/citynav_mec/runs/p9_k/k11a_network_size/smoke/netsize_smoke_cpu/ddpg_256_128",
+      "log": "/data/citynav_mec/logs/p9_k/k11a_network_size/smoke_ddpg_256_128.log",
+      "n_history": 1,
+      "required_fields_present": true,
+      "episode": 1,
+      "updates": 28,
+      "critic_updates": 28,
+      "reward_identity_abs_err": 5.551115123125783e-17,
+      "lr_ok": true,
+      "learning_rate": 0.0003,
+      "epsilon": 1.0,
+      "hidden_dims_history": [
+        256,
+        128
+      ],
+      "actor_updates": 28,
+      "target_updates": 0,
+      "sac_alpha": null,
+      "q_value": -0.09295416623353958,
+      "td_error": 0.028219075873494148,
+      "actor_entropy": 2.2427408695220947,
+      "all_finite": true,
+      "effective_hidden_dims": [
+        256,
+        128
+      ],
+      "effective_episodes": 1,
+      "effective_lr_schedule": "linear_decay_original_k11a",
+      "run_meta_status": "done",
+      "network_params": {
+        "q": 75146,
+        "qt": 75146,
+        "pi": 75275,
+        "pit": 75275
+      },
+      "ok": true
+    },
+    {
+      "tag": "ddqn_128_128",
+      "algorithm": "ddqn",
+      "hidden_dims": [
+        128,
+        128
+      ],
+      "rc": 0,
+      "elapsed_sec": 151.4298131465912,
+      "out_dir": "/data/citynav_mec/runs/p9_k/k11a_network_size/smoke/netsize_smoke_cpu/ddqn_128_128",
+      "log": "/data/citynav_mec/logs/p9_k/k11a_network_size/smoke_ddqn_128_128.log",
+      "n_history": 1,
+      "required_fields_present": true,
+      "episode": 1,
+      "updates": 27,
+      "critic_updates": 27.0,
+      "reward_identity_abs_err": 5.551115123125783e-17,
+      "lr_ok": true,
+      "learning_rate": 0.0001,
+      "epsilon": 1.0,
+      "hidden_dims_history": [
+        128,
+        128
+      ],
+      "actor_updates": 0,
+      "target_updates": 0.0,
+      "sac_alpha": null,
+      "q_value": 0.04628317803144455,
+      "td_error": 0.09336847066879272,
+      "actor_entropy": null,
+      "all_finite": true,
+      "effective_hidden_dims": [
+        128,
+        128
+      ],
+      "effective_episodes": 1,
+      "effective_lr_schedule": "linear_decay_original_k11a",
+      "run_meta_status": "done",
+      "network_params": {
+        "q": 38282,
+        "qt": 38282
+      },
+      "ok": true
+    },
+    {
+      "tag": "ddqn_256_128",
+      "algorithm": "ddqn",
+      "hidden_dims": [
+        256,
+        128
+      ],
+      "rc": 0,
+      "elapsed_sec": 113.09755110740662,
+      "out_dir": "/data/citynav_mec/runs/p9_k/k11a_network_size/smoke/netsize_smoke_cpu/ddqn_256_128",
+      "log": "/data/citynav_mec/logs/p9_k/k11a_network_size/smoke_ddqn_256_128.log",
+      "n_history": 1,
+      "required_fields_present": true,
+      "episode": 1,
+      "updates": 27,
+      "critic_updates": 27.0,
+      "reward_identity_abs_err": 5.551115123125783e-17,
+      "lr_ok": true,
+      "learning_rate": 0.0001,
+      "epsilon": 1.0,
+      "hidden_dims_history": [
+        256,
+        128
+      ],
+      "actor_updates": 0,
+      "target_updates": 0.0,
+      "sac_alpha": null,
+      "q_value": 0.1564299762248993,
+      "td_error": 0.08550126850605011,
+      "actor_entropy": null,
+      "all_finite": true,
+      "effective_hidden_dims": [
+        256,
+        128
+      ],
+      "effective_episodes": 1,
+      "effective_lr_schedule": "linear_decay_original_k11a",
+      "run_meta_status": "done",
+      "network_params": {
+        "q": 75146,
+        "qt": 75146
+      },
+      "ok": true
+    },
+    {
+      "tag": "sac_128_128",
+      "algorithm": "sac",
+      "hidden_dims": [
+        128,
+        128
+      ],
+      "rc": 0,
+      "elapsed_sec": 170.56053614616394,
+      "out_dir": "/data/citynav_mec/runs/p9_k/k11a_network_size/smoke/netsize_smoke_cpu/sac_128_128",
+      "log": "/data/citynav_mec/logs/p9_k/k11a_network_size/smoke_sac_128_128.log",
+      "n_history": 1,
+      "required_fields_present": true,
+      "episode": 1,
+      "updates": 39,
+      "critic_updates": 39.0,
+      "reward_identity_abs_err": 3.3306690738754696e-16,
+      "lr_ok": true,
+      "learning_rate": 0.0003,
+      "epsilon": null,
+      "hidden_dims_history": [
+        128,
+        128
+      ],
+      "actor_updates": 39,
+      "target_updates": 0,
+      "sac_alpha": 0.0002966152969747782,
+      "q_value": -0.029930319637060165,
+      "td_error": 0.009988654404878616,
+      "actor_entropy": 2.0078823566436768,
+      "all_finite": true,
+      "effective_hidden_dims": [
+        128,
+        128
+      ],
+      "effective_episodes": 1,
+      "effective_lr_schedule": "linear_decay_original_k11a",
+      "run_meta_status": "done",
+      "network_params": {
+        "q1": 38282,
+        "q2": 38282,
+        "q1t": 38282,
+        "q2t": 38282,
+        "ac": 38411
+      },
+      "ok": true
+    },
+    {
+      "tag": "sac_256_128",
+      "algorithm": "sac",
+      "hidden_dims": [
+        256,
+        128
+      ],
+      "rc": 0,
+      "elapsed_sec": 131.8169264793396,
+      "out_dir": "/data/citynav_mec/runs/p9_k/k11a_network_size/smoke/netsize_smoke_cpu/sac_256_128",
+      "log": "/data/citynav_mec/logs/p9_k/k11a_network_size/smoke_sac_256_128.log",
+      "n_history": 1,
+      "required_fields_present": true,
+      "episode": 1,
+      "updates": 39,
+      "critic_updates": 39.0,
+      "reward_identity_abs_err": 2.220446049250313e-16,
+      "lr_ok": true,
+      "learning_rate": 0.0003,
+      "epsilon": null,
+      "hidden_dims_history": [
+        256,
+        128
+      ],
+      "actor_updates": 39,
+      "target_updates": 0,
+      "sac_alpha": 0.0002966866013593972,
+      "q_value": -0.028129499405622482,
+      "td_error": 0.01226686593145132,
+      "actor_entropy": 1.7907756567001343,
+      "all_finite": true,
+      "effective_hidden_dims": [
+        256,
+        128
+      ],
+      "effective_episodes": 1,
+      "effective_lr_schedule": "linear_decay_original_k11a",
+      "run_meta_status": "done",
+      "network_params": {
+        "q1": 75146,
+        "q2": 75146,
+        "q1t": 75146,
+        "q2t": 75146,
+        "ac": 75275
+      },
+      "ok": true
+    },
+    {
+      "tag": "td3_128_128",
+      "algorithm": "td3",
+      "hidden_dims": [
+        128,
+        128
+      ],
+      "rc": 0,
+      "elapsed_sec": 152.02067232131958,
+      "out_dir": "/data/citynav_mec/runs/p9_k/k11a_network_size/smoke/netsize_smoke_cpu/td3_128_128",
+      "log": "/data/citynav_mec/logs/p9_k/k11a_network_size/smoke_td3_128_128.log",
+      "n_history": 1,
+      "required_fields_present": true,
+      "episode": 1,
+      "updates": 28,
+      "critic_updates": 28.0,
+      "reward_identity_abs_err": 5.551115123125783e-17,
+      "lr_ok": true,
+      "learning_rate": 0.0003,
+      "epsilon": 1.0,
+      "hidden_dims_history": [
+        128,
+        128
+      ],
+      "actor_updates": 14.0,
+      "target_updates": 14.0,
+      "sac_alpha": null,
+      "q_value": -0.08982494473457336,
+      "td_error": 0.00942033901810646,
+      "actor_entropy": 2.2664244174957275,
+      "all_finite": true,
+      "effective_hidden_dims": [
+        128,
+        128
+      ],
+      "effective_episodes": 1,
+      "effective_lr_schedule": "linear_decay_original_k11a",
+      "run_meta_status": "done",
+      "network_params": {
+        "q1": 38282,
+        "q2": 38282,
+        "q1t": 38282,
+        "q2t": 38282,
+        "pi": 38411,
+        "pit": 38411
+      },
+      "ok": true
+    },
+    {
+      "tag": "td3_256_128",
+      "algorithm": "td3",
+      "hidden_dims": [
+        256,
+        128
+      ],
+      "rc": 0,
+      "elapsed_sec": 114.71741485595703,
+      "out_dir": "/data/citynav_mec/runs/p9_k/k11a_network_size/smoke/netsize_smoke_cpu/td3_256_128",
+      "log": "/data/citynav_mec/logs/p9_k/k11a_network_size/smoke_td3_256_128.log",
+      "n_history": 1,
+      "required_fields_present": true,
+      "episode": 1,
+      "updates": 28,
+      "critic_updates": 28.0,
+      "reward_identity_abs_err": 5.551115123125783e-17,
+      "lr_ok": true,
+      "learning_rate": 0.0003,
+      "epsilon": 1.0,
+      "hidden_dims_history": [
+        256,
+        128
+      ],
+      "actor_updates": 14.0,
+      "target_updates": 14.0,
+      "sac_alpha": null,
+      "q_value": -0.06084706261754036,
+      "td_error": 0.005904998630285263,
+      "actor_entropy": 2.2597646713256836,
+      "all_finite": true,
+      "effective_hidden_dims": [
+        256,
+        128
+      ],
+      "effective_episodes": 1,
+      "effective_lr_schedule": "linear_decay_original_k11a",
+      "run_meta_status": "done",
+      "network_params": {
+        "q1": 75146,
+        "q2": 75146,
+        "q1t": 75146,
+        "q2t": 75146,
+        "pi": 75275,
+        "pit": 75275
+      },
+      "ok": true
+    }
+  ],
+  "actual_env_smoke_elapsed_sec": 302.38236474990845,
+  "note": "Unit tests + actual environment smoke (8 configs x 1 episode, warmup=8, batch=8 overrides, CPU, temporary smoke dirs). Smoke weights/replay/optimizer never mixed into formal runs."
+}

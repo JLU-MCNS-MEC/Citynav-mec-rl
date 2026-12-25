@@ -1,0 +1,795 @@
+{
+  "time": "2026-12-25 20:27:37",
+  "tests": [
+    {
+      "name": "1_2_3_8_9_10_11_networks_8_configs_forward_backward",
+      "ok": true,
+      "detail": [
+        {
+          "algorithm": "ddqn",
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 38282,
+          "actor_critic_params": 38411,
+          "ok": true
+        },
+        {
+          "algorithm": "ddqn",
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 75146,
+          "actor_critic_params": 75275,
+          "ok": true
+        },
+        {
+          "algorithm": "ddqn",
+          "hidden_dims": [
+            256,
+            256
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 109322,
+          "actor_critic_params": 109579,
+          "ok": true
+        },
+        {
+          "algorithm": "ddpg",
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 38282,
+          "actor_critic_params": 38411,
+          "ok": true
+        },
+        {
+          "algorithm": "ddpg",
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 75146,
+          "actor_critic_params": 75275,
+          "ok": true
+        },
+        {
+          "algorithm": "ddpg",
+          "hidden_dims": [
+            256,
+            256
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 109322,
+          "actor_critic_params": 109579,
+          "ok": true
+        },
+        {
+          "algorithm": "td3",
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 38282,
+          "actor_critic_params": 38411,
+          "ok": true
+        },
+        {
+          "algorithm": "td3",
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 75146,
+          "actor_critic_params": 75275,
+          "ok": true
+        },
+        {
+          "algorithm": "td3",
+          "hidden_dims": [
+            256,
+            256
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 109322,
+          "actor_critic_params": 109579,
+          "ok": true
+        },
+        {
+          "algorithm": "sac",
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 38282,
+          "actor_critic_params": 38411,
+          "ok": true
+        },
+        {
+          "algorithm": "sac",
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 75146,
+          "actor_critic_params": 75275,
+          "ok": true
+        },
+        {
+          "algorithm": "sac",
+          "hidden_dims": [
+            256,
+            256
+          ],
+          "shapes_10_ok": true,
+          "layer_shapes_match": true,
+          "online_target_match": true,
+          "backward_finite_grad": true,
+          "q_params": 109322,
+          "actor_critic_params": 109579,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "256_256_compatibility_original_network_outputs",
+      "ok": true,
+      "detail": {
+        "QNet17": {
+          "max_abs_forward_diff": 0.0,
+          "state_dict_keys_identical": true,
+          "params_equal": true,
+          "ok": true
+        },
+        "ActorCritic17": {
+          "max_abs_forward_diff": 0.0,
+          "state_dict_keys_identical": true,
+          "params_equal": true,
+          "ok": true
+        }
+      }
+    },
+    {
+      "name": "4_ddqn_double_target_online_selects_target_evaluates",
+      "ok": true,
+      "detail": {
+        "max_diff_vs_manual_double": 0.0,
+        "max_diff_vs_wrong_target_argmax": 0.7943291664123535,
+        "source_verified_online_q_argmax_target_qt_gather": true
+      }
+    },
+    {
+      "name": "5_ddpg_discrete_association_update_original_impl",
+      "ok": true,
+      "detail": {
+        "loss_q": 0.16955703496932983,
+        "loss_pi": -0.0075654094107449055,
+        "params_changed": true,
+        "action_logits_shape": [
+          4,
+          10
+        ],
+        "update_fn": "train17c.update_offpolicy('ddpg') unchanged"
+      }
+    },
+    {
+      "name": "6_td3_twin_critics_policy_delay_original_impl",
+      "ok": true,
+      "detail": {
+        "actor_updates_after_1st_critic": 0,
+        "after_2nd": 1,
+        "policy_delay": 2,
+        "critic_updates": 2,
+        "twin_critics": [
+          "QNetNetSize",
+          "QNetNetSize"
+        ]
+      }
+    },
+    {
+      "name": "7_sac_auto_temperature_update_and_alpha_lr",
+      "ok": true,
+      "detail": {
+        "alpha_before": 0.00030000010156072676,
+        "alpha_after": 0.0002999099961016327,
+        "alpha_lr": 0.0003,
+        "entropy": 2.148730754852295,
+        "target_entropy": 1.0760443210601807,
+        "entropy_bonus": 0.0006446194602176547
+      }
+    },
+    {
+      "name": "12_illegal_mec_masking_and_zero_mask",
+      "ok": true,
+      "detail": {
+        "illegal_prob_max": 0.0,
+        "row_sum_max_err": 0.0,
+        "orig_impl_match": true,
+        "zero_mask_all_zero": true
+      }
+    },
+    {
+      "name": "13_original_k10a_reward_function_consistency",
+      "ok": true,
+      "detail": {
+        "max_err": 0.0,
+        "cases": [
+          {
+            "success": true,
+            "D": 4000.0,
+            "T": 40,
+            "reward": 0.775,
+            "ref_k10a": 0.775,
+            "formula": 0.775,
+            "err": 0.0
+          },
+          {
+            "success": false,
+            "D": 6000.0,
+            "T": 50,
+            "reward": 0.63,
+            "ref_k10a": 0.63,
+            "formula": 0.63,
+            "err": 0.0
+          },
+          {
+            "success": false,
+            "D": 0.0,
+            "T": 0,
+            "reward": 0.0,
+            "ref_k10a": 0.0,
+            "formula": 0.0,
+            "err": 0.0
+          },
+          {
+            "success": true,
+            "D": 1234.5,
+            "T": 13,
+            "reward": 0.7863365384615385,
+            "ref_k10a": 0.7863365384615385,
+            "formula": 0.7863365384615385,
+            "err": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "2_3_10_11_14_config_schedules_lr_epsilon_at_1_1000_2000_3000_4000",
+      "ok": true,
+      "detail": [
+        {
+          "algorithm": "ddqn",
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "schedule_samples": [
+            {
+              "episode": 1,
+              "expected_lr": 0.0001,
+              "actor_lr": 0.0001,
+              "critic_lr": 0.0001,
+              "alpha_lr": null,
+              "epsilon": 1.0,
+              "ok": true
+            },
+            {
+              "episode": 1000,
+              "expected_lr": 8.251312828207053e-05,
+              "actor_lr": 8.251312828207053e-05,
+              "critic_lr": 8.251312828207053e-05,
+              "alpha_lr": null,
+              "epsilon": 0.7626781695423857,
+              "ok": true
+            },
+            {
+              "episode": 2000,
+              "expected_lr": 6.500875218804701e-05,
+              "actor_lr": 6.500875218804701e-05,
+              "critic_lr": 6.500875218804701e-05,
+              "alpha_lr": null,
+              "epsilon": 0.5251187796949237,
+              "ok": true
+            },
+            {
+              "episode": 3000,
+              "expected_lr": 4.750437609402351e-05,
+              "actor_lr": 4.750437609402351e-05,
+              "critic_lr": 4.750437609402351e-05,
+              "alpha_lr": null,
+              "epsilon": 0.287559389847462,
+              "ok": true
+            },
+            {
+              "episode": 4000,
+              "expected_lr": 2.9999999999999997e-05,
+              "actor_lr": 2.9999999999999997e-05,
+              "critic_lr": 2.9999999999999997e-05,
+              "alpha_lr": null,
+              "epsilon": 0.050000000000000044,
+              "ok": true
+            }
+          ],
+          "common_hyperparams_ok": true
+        },
+        {
+          "algorithm": "ddqn",
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "schedule_samples": [
+            {
+              "episode": 1,
+              "expected_lr": 0.0001,
+              "actor_lr": 0.0001,
+              "critic_lr": 0.0001,
+              "alpha_lr": null,
+              "epsilon": 1.0,
+              "ok": true
+            },
+            {
+              "episode": 1000,
+              "expected_lr": 8.251312828207053e-05,
+              "actor_lr": 8.251312828207053e-05,
+              "critic_lr": 8.251312828207053e-05,
+              "alpha_lr": null,
+              "epsilon": 0.7626781695423857,
+              "ok": true
+            },
+            {
+              "episode": 2000,
+              "expected_lr": 6.500875218804701e-05,
+              "actor_lr": 6.500875218804701e-05,
+              "critic_lr": 6.500875218804701e-05,
+              "alpha_lr": null,
+              "epsilon": 0.5251187796949237,
+              "ok": true
+            },
+            {
+              "episode": 3000,
+              "expected_lr": 4.750437609402351e-05,
+              "actor_lr": 4.750437609402351e-05,
+              "critic_lr": 4.750437609402351e-05,
+              "alpha_lr": null,
+              "epsilon": 0.287559389847462,
+              "ok": true
+            },
+            {
+              "episode": 4000,
+              "expected_lr": 2.9999999999999997e-05,
+              "actor_lr": 2.9999999999999997e-05,
+              "critic_lr": 2.9999999999999997e-05,
+              "alpha_lr": null,
+              "epsilon": 0.050000000000000044,
+              "ok": true
+            }
+          ],
+          "common_hyperparams_ok": true
+        },
+        {
+          "algorithm": "ddpg",
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "schedule_samples": [
+            {
+              "episode": 1,
+              "expected_lr": 0.0003,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.0003,
+              "alpha_lr": null,
+              "epsilon": 1.0,
+              "ok": true
+            },
+            {
+              "episode": 1000,
+              "expected_lr": 0.00025003750937734433,
+              "actor_lr": 0.00025003750937734433,
+              "critic_lr": 0.00025003750937734433,
+              "alpha_lr": null,
+              "epsilon": 0.7626781695423857,
+              "ok": true
+            },
+            {
+              "episode": 2000,
+              "expected_lr": 0.00020002500625156285,
+              "actor_lr": 0.00020002500625156285,
+              "critic_lr": 0.00020002500625156285,
+              "alpha_lr": null,
+              "epsilon": 0.5251187796949237,
+              "ok": true
+            },
+            {
+              "episode": 3000,
+              "expected_lr": 0.00015001250312578145,
+              "actor_lr": 0.00015001250312578145,
+              "critic_lr": 0.00015001250312578145,
+              "alpha_lr": null,
+              "epsilon": 0.287559389847462,
+              "ok": true
+            },
+            {
+              "episode": 4000,
+              "expected_lr": 9.999999999999999e-05,
+              "actor_lr": 9.999999999999999e-05,
+              "critic_lr": 9.999999999999999e-05,
+              "alpha_lr": null,
+              "epsilon": 0.050000000000000044,
+              "ok": true
+            }
+          ],
+          "common_hyperparams_ok": true
+        },
+        {
+          "algorithm": "ddpg",
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "schedule_samples": [
+            {
+              "episode": 1,
+              "expected_lr": 0.0003,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.0003,
+              "alpha_lr": null,
+              "epsilon": 1.0,
+              "ok": true
+            },
+            {
+              "episode": 1000,
+              "expected_lr": 0.00025003750937734433,
+              "actor_lr": 0.00025003750937734433,
+              "critic_lr": 0.00025003750937734433,
+              "alpha_lr": null,
+              "epsilon": 0.7626781695423857,
+              "ok": true
+            },
+            {
+              "episode": 2000,
+              "expected_lr": 0.00020002500625156285,
+              "actor_lr": 0.00020002500625156285,
+              "critic_lr": 0.00020002500625156285,
+              "alpha_lr": null,
+              "epsilon": 0.5251187796949237,
+              "ok": true
+            },
+            {
+              "episode": 3000,
+              "expected_lr": 0.00015001250312578145,
+              "actor_lr": 0.00015001250312578145,
+              "critic_lr": 0.00015001250312578145,
+              "alpha_lr": null,
+              "epsilon": 0.287559389847462,
+              "ok": true
+            },
+            {
+              "episode": 4000,
+              "expected_lr": 9.999999999999999e-05,
+              "actor_lr": 9.999999999999999e-05,
+              "critic_lr": 9.999999999999999e-05,
+              "alpha_lr": null,
+              "epsilon": 0.050000000000000044,
+              "ok": true
+            }
+          ],
+          "common_hyperparams_ok": true
+        },
+        {
+          "algorithm": "td3",
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "schedule_samples": [
+            {
+              "episode": 1,
+              "expected_lr": 0.0003,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.0003,
+              "alpha_lr": null,
+              "epsilon": 1.0,
+              "ok": true
+            },
+            {
+              "episode": 1000,
+              "expected_lr": 0.00025003750937734433,
+              "actor_lr": 0.00025003750937734433,
+              "critic_lr": 0.00025003750937734433,
+              "alpha_lr": null,
+              "epsilon": 0.7626781695423857,
+              "ok": true
+            },
+            {
+              "episode": 2000,
+              "expected_lr": 0.00020002500625156285,
+              "actor_lr": 0.00020002500625156285,
+              "critic_lr": 0.00020002500625156285,
+              "alpha_lr": null,
+              "epsilon": 0.5251187796949237,
+              "ok": true
+            },
+            {
+              "episode": 3000,
+              "expected_lr": 0.00015001250312578145,
+              "actor_lr": 0.00015001250312578145,
+              "critic_lr": 0.00015001250312578145,
+              "alpha_lr": null,
+              "epsilon": 0.287559389847462,
+              "ok": true
+            },
+            {
+              "episode": 4000,
+              "expected_lr": 9.999999999999999e-05,
+              "actor_lr": 9.999999999999999e-05,
+              "critic_lr": 9.999999999999999e-05,
+              "alpha_lr": null,
+              "epsilon": 0.050000000000000044,
+              "ok": true
+            }
+          ],
+          "common_hyperparams_ok": true
+        },
+        {
+          "algorithm": "td3",
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "schedule_samples": [
+            {
+              "episode": 1,
+              "expected_lr": 0.0003,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.0003,
+              "alpha_lr": null,
+              "epsilon": 1.0,
+              "ok": true
+            },
+            {
+              "episode": 1000,
+              "expected_lr": 0.00025003750937734433,
+              "actor_lr": 0.00025003750937734433,
+              "critic_lr": 0.00025003750937734433,
+              "alpha_lr": null,
+              "epsilon": 0.7626781695423857,
+              "ok": true
+            },
+            {
+              "episode": 2000,
+              "expected_lr": 0.00020002500625156285,
+              "actor_lr": 0.00020002500625156285,
+              "critic_lr": 0.00020002500625156285,
+              "alpha_lr": null,
+              "epsilon": 0.5251187796949237,
+              "ok": true
+            },
+            {
+              "episode": 3000,
+              "expected_lr": 0.00015001250312578145,
+              "actor_lr": 0.00015001250312578145,
+              "critic_lr": 0.00015001250312578145,
+              "alpha_lr": null,
+              "epsilon": 0.287559389847462,
+              "ok": true
+            },
+            {
+              "episode": 4000,
+              "expected_lr": 9.999999999999999e-05,
+              "actor_lr": 9.999999999999999e-05,
+              "critic_lr": 9.999999999999999e-05,
+              "alpha_lr": null,
+              "epsilon": 0.050000000000000044,
+              "ok": true
+            }
+          ],
+          "common_hyperparams_ok": true
+        },
+        {
+          "algorithm": "sac",
+          "hidden_dims": [
+            128,
+            128
+          ],
+          "schedule_samples": [
+            {
+              "episode": 1,
+              "expected_lr": 0.0003,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.0003,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            },
+            {
+              "episode": 1000,
+              "expected_lr": 0.00025003750937734433,
+              "actor_lr": 0.00025003750937734433,
+              "critic_lr": 0.00025003750937734433,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            },
+            {
+              "episode": 2000,
+              "expected_lr": 0.00020002500625156285,
+              "actor_lr": 0.00020002500625156285,
+              "critic_lr": 0.00020002500625156285,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            },
+            {
+              "episode": 3000,
+              "expected_lr": 0.00015001250312578145,
+              "actor_lr": 0.00015001250312578145,
+              "critic_lr": 0.00015001250312578145,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            },
+            {
+              "episode": 4000,
+              "expected_lr": 9.999999999999999e-05,
+              "actor_lr": 9.999999999999999e-05,
+              "critic_lr": 9.999999999999999e-05,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            }
+          ],
+          "common_hyperparams_ok": true
+        },
+        {
+          "algorithm": "sac",
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "schedule_samples": [
+            {
+              "episode": 1,
+              "expected_lr": 0.0003,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.0003,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            },
+            {
+              "episode": 1000,
+              "expected_lr": 0.00025003750937734433,
+              "actor_lr": 0.00025003750937734433,
+              "critic_lr": 0.00025003750937734433,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            },
+            {
+              "episode": 2000,
+              "expected_lr": 0.00020002500625156285,
+              "actor_lr": 0.00020002500625156285,
+              "critic_lr": 0.00020002500625156285,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            },
+            {
+              "episode": 3000,
+              "expected_lr": 0.00015001250312578145,
+              "actor_lr": 0.00015001250312578145,
+              "critic_lr": 0.00015001250312578145,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            },
+            {
+              "episode": 4000,
+              "expected_lr": 9.999999999999999e-05,
+              "actor_lr": 9.999999999999999e-05,
+              "critic_lr": 9.999999999999999e-05,
+              "alpha_lr": 0.0003,
+              "epsilon": null,
+              "ok": true
+            }
+          ],
+          "common_hyperparams_ok": true
+        }
+      ]
+    },
+    {
+      "name": "15_checkpoint_save_resume_roundtrip_replay_rng_state",
+      "ok": true,
+      "detail": {
+        "ddqn": {
+          "episode": 500,
+          "global_step": 1234,
+          "policy_params_equal": true,
+          "forward_equal": true,
+          "replay_size_roundtrip": {
+            "before": 5,
+            "after": 5
+          },
+          "hidden_dims_saved": [
+            128,
+            128
+          ],
+          "task_name_saved": "K11-A-NetSize-128-128-DDQN",
+          "ok": true
+        },
+        "mismatched_hidden_dims_rejected": true,
+        "ddpg": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "name": "16_17_isolation_and_ppo_noninterference",
+      "ok": true,
+      "detail": {
+        "checks": {
+          "experiment_root_is_netsize": true,
+          "server_root_is_netsize": true,
+          "server_log_is_netsize": true,
+          "all_run_dirs_under_netsize": true,
+          "no_fixed_lr_base": true,
+          "ppo_eval_processes_alive_untouched": true,
+          "no_netsize_training_processes_during_smoke": true
+        },
+        "ppo_eval_pids": [
+          595485,
+          595489,
+          595491
+        ],
+        "config_sha256": "1331df33ba4602bbb73be2aaeceee5f21ad6ae924d600c13a238eb11a0b3c014"
+      }
+    }
+  ],
+  "all_ok": true
+}

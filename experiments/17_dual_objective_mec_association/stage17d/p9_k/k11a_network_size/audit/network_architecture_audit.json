@@ -1,0 +1,1153 @@
+{
+  "detail": {
+    "schema": "k11a_netsize_network_architecture_v1",
+    "generated_at": "2026-12-25 20:25:14",
+    "theoretical_param_checks": {
+      "[256,256]_Q": {
+        "expected": 109322,
+        "actual": 109322
+      },
+      "[128,128]_Q": {
+        "expected": 38282,
+        "actual": 38282
+      },
+      "[256,128]_Q": {
+        "expected": 75146,
+        "actual": 75146
+      }
+    },
+    "models": {
+      "ddqn_128_128": {
+        "q_shapes": [
+          {
+            "name": "net.0",
+            "in_features": 159,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 20480
+          },
+          {
+            "name": "net.2",
+            "in_features": 128,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 16512
+          },
+          {
+            "name": "net.4",
+            "in_features": 128,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 1290
+          }
+        ],
+        "actor_critic_shapes": [
+          {
+            "name": "body.0",
+            "in_features": 159,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 20480
+          },
+          {
+            "name": "body.2",
+            "in_features": 128,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 16512
+          },
+          {
+            "name": "pi",
+            "in_features": 128,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 1290
+          },
+          {
+            "name": "v",
+            "in_features": 128,
+            "out_features": 1,
+            "bias": true,
+            "parameters": 129
+          }
+        ],
+        "q_params": 38282,
+        "actor_critic_params": 38411,
+        "actor_body_params": 36992,
+        "actor_pi_params": 1290,
+        "actor_v_params": 129,
+        "q_macs": 38016,
+        "actor_full_macs": 38144,
+        "actor_action_path_macs": 38016,
+        "activation": "ReLU",
+        "layer_order": "Linear-ReLU-Linear-ReLU-Linear(optional pi/v heads)"
+      },
+      "ddqn_256_128": {
+        "q_shapes": [
+          {
+            "name": "net.0",
+            "in_features": 159,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 40960
+          },
+          {
+            "name": "net.2",
+            "in_features": 256,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 32896
+          },
+          {
+            "name": "net.4",
+            "in_features": 128,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 1290
+          }
+        ],
+        "actor_critic_shapes": [
+          {
+            "name": "body.0",
+            "in_features": 159,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 40960
+          },
+          {
+            "name": "body.2",
+            "in_features": 256,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 32896
+          },
+          {
+            "name": "pi",
+            "in_features": 128,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 1290
+          },
+          {
+            "name": "v",
+            "in_features": 128,
+            "out_features": 1,
+            "bias": true,
+            "parameters": 129
+          }
+        ],
+        "q_params": 75146,
+        "actor_critic_params": 75275,
+        "actor_body_params": 73856,
+        "actor_pi_params": 1290,
+        "actor_v_params": 129,
+        "q_macs": 74752,
+        "actor_full_macs": 74880,
+        "actor_action_path_macs": 74752,
+        "activation": "ReLU",
+        "layer_order": "Linear-ReLU-Linear-ReLU-Linear(optional pi/v heads)"
+      },
+      "ddqn_256_256": {
+        "q_shapes": [
+          {
+            "name": "net.0",
+            "in_features": 159,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 40960
+          },
+          {
+            "name": "net.2",
+            "in_features": 256,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 65792
+          },
+          {
+            "name": "net.4",
+            "in_features": 256,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 2570
+          }
+        ],
+        "actor_critic_shapes": [
+          {
+            "name": "body.0",
+            "in_features": 159,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 40960
+          },
+          {
+            "name": "body.2",
+            "in_features": 256,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 65792
+          },
+          {
+            "name": "pi",
+            "in_features": 256,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 2570
+          },
+          {
+            "name": "v",
+            "in_features": 256,
+            "out_features": 1,
+            "bias": true,
+            "parameters": 257
+          }
+        ],
+        "q_params": 109322,
+        "actor_critic_params": 109579,
+        "actor_body_params": 106752,
+        "actor_pi_params": 2570,
+        "actor_v_params": 257,
+        "q_macs": 108800,
+        "actor_full_macs": 109056,
+        "actor_action_path_macs": 108800,
+        "activation": "ReLU",
+        "layer_order": "Linear-ReLU-Linear-ReLU-Linear(optional pi/v heads)"
+      },
+      "ddpg_128_128": {
+        "q_shapes": [
+          {
+            "name": "net.0",
+            "in_features": 159,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 20480
+          },
+          {
+            "name": "net.2",
+            "in_features": 128,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 16512
+          },
+          {
+            "name": "net.4",
+            "in_features": 128,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 1290
+          }
+        ],
+        "actor_critic_shapes": [
+          {
+            "name": "body.0",
+            "in_features": 159,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 20480
+          },
+          {
+            "name": "body.2",
+            "in_features": 128,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 16512
+          },
+          {
+            "name": "pi",
+            "in_features": 128,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 1290
+          },
+          {
+            "name": "v",
+            "in_features": 128,
+            "out_features": 1,
+            "bias": true,
+            "parameters": 129
+          }
+        ],
+        "q_params": 38282,
+        "actor_critic_params": 38411,
+        "actor_body_params": 36992,
+        "actor_pi_params": 1290,
+        "actor_v_params": 129,
+        "q_macs": 38016,
+        "actor_full_macs": 38144,
+        "actor_action_path_macs": 38016,
+        "activation": "ReLU",
+        "layer_order": "Linear-ReLU-Linear-ReLU-Linear(optional pi/v heads)"
+      },
+      "ddpg_256_128": {
+        "q_shapes": [
+          {
+            "name": "net.0",
+            "in_features": 159,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 40960
+          },
+          {
+            "name": "net.2",
+            "in_features": 256,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 32896
+          },
+          {
+            "name": "net.4",
+            "in_features": 128,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 1290
+          }
+        ],
+        "actor_critic_shapes": [
+          {
+            "name": "body.0",
+            "in_features": 159,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 40960
+          },
+          {
+            "name": "body.2",
+            "in_features": 256,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 32896
+          },
+          {
+            "name": "pi",
+            "in_features": 128,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 1290
+          },
+          {
+            "name": "v",
+            "in_features": 128,
+            "out_features": 1,
+            "bias": true,
+            "parameters": 129
+          }
+        ],
+        "q_params": 75146,
+        "actor_critic_params": 75275,
+        "actor_body_params": 73856,
+        "actor_pi_params": 1290,
+        "actor_v_params": 129,
+        "q_macs": 74752,
+        "actor_full_macs": 74880,
+        "actor_action_path_macs": 74752,
+        "activation": "ReLU",
+        "layer_order": "Linear-ReLU-Linear-ReLU-Linear(optional pi/v heads)"
+      },
+      "ddpg_256_256": {
+        "q_shapes": [
+          {
+            "name": "net.0",
+            "in_features": 159,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 40960
+          },
+          {
+            "name": "net.2",
+            "in_features": 256,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 65792
+          },
+          {
+            "name": "net.4",
+            "in_features": 256,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 2570
+          }
+        ],
+        "actor_critic_shapes": [
+          {
+            "name": "body.0",
+            "in_features": 159,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 40960
+          },
+          {
+            "name": "body.2",
+            "in_features": 256,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 65792
+          },
+          {
+            "name": "pi",
+            "in_features": 256,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 2570
+          },
+          {
+            "name": "v",
+            "in_features": 256,
+            "out_features": 1,
+            "bias": true,
+            "parameters": 257
+          }
+        ],
+        "q_params": 109322,
+        "actor_critic_params": 109579,
+        "actor_body_params": 106752,
+        "actor_pi_params": 2570,
+        "actor_v_params": 257,
+        "q_macs": 108800,
+        "actor_full_macs": 109056,
+        "actor_action_path_macs": 108800,
+        "activation": "ReLU",
+        "layer_order": "Linear-ReLU-Linear-ReLU-Linear(optional pi/v heads)"
+      },
+      "td3_128_128": {
+        "q_shapes": [
+          {
+            "name": "net.0",
+            "in_features": 159,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 20480
+          },
+          {
+            "name": "net.2",
+            "in_features": 128,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 16512
+          },
+          {
+            "name": "net.4",
+            "in_features": 128,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 1290
+          }
+        ],
+        "actor_critic_shapes": [
+          {
+            "name": "body.0",
+            "in_features": 159,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 20480
+          },
+          {
+            "name": "body.2",
+            "in_features": 128,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 16512
+          },
+          {
+            "name": "pi",
+            "in_features": 128,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 1290
+          },
+          {
+            "name": "v",
+            "in_features": 128,
+            "out_features": 1,
+            "bias": true,
+            "parameters": 129
+          }
+        ],
+        "q_params": 38282,
+        "actor_critic_params": 38411,
+        "actor_body_params": 36992,
+        "actor_pi_params": 1290,
+        "actor_v_params": 129,
+        "q_macs": 38016,
+        "actor_full_macs": 38144,
+        "actor_action_path_macs": 38016,
+        "activation": "ReLU",
+        "layer_order": "Linear-ReLU-Linear-ReLU-Linear(optional pi/v heads)"
+      },
+      "td3_256_128": {
+        "q_shapes": [
+          {
+            "name": "net.0",
+            "in_features": 159,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 40960
+          },
+          {
+            "name": "net.2",
+            "in_features": 256,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 32896
+          },
+          {
+            "name": "net.4",
+            "in_features": 128,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 1290
+          }
+        ],
+        "actor_critic_shapes": [
+          {
+            "name": "body.0",
+            "in_features": 159,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 40960
+          },
+          {
+            "name": "body.2",
+            "in_features": 256,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 32896
+          },
+          {
+            "name": "pi",
+            "in_features": 128,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 1290
+          },
+          {
+            "name": "v",
+            "in_features": 128,
+            "out_features": 1,
+            "bias": true,
+            "parameters": 129
+          }
+        ],
+        "q_params": 75146,
+        "actor_critic_params": 75275,
+        "actor_body_params": 73856,
+        "actor_pi_params": 1290,
+        "actor_v_params": 129,
+        "q_macs": 74752,
+        "actor_full_macs": 74880,
+        "actor_action_path_macs": 74752,
+        "activation": "ReLU",
+        "layer_order": "Linear-ReLU-Linear-ReLU-Linear(optional pi/v heads)"
+      },
+      "td3_256_256": {
+        "q_shapes": [
+          {
+            "name": "net.0",
+            "in_features": 159,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 40960
+          },
+          {
+            "name": "net.2",
+            "in_features": 256,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 65792
+          },
+          {
+            "name": "net.4",
+            "in_features": 256,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 2570
+          }
+        ],
+        "actor_critic_shapes": [
+          {
+            "name": "body.0",
+            "in_features": 159,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 40960
+          },
+          {
+            "name": "body.2",
+            "in_features": 256,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 65792
+          },
+          {
+            "name": "pi",
+            "in_features": 256,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 2570
+          },
+          {
+            "name": "v",
+            "in_features": 256,
+            "out_features": 1,
+            "bias": true,
+            "parameters": 257
+          }
+        ],
+        "q_params": 109322,
+        "actor_critic_params": 109579,
+        "actor_body_params": 106752,
+        "actor_pi_params": 2570,
+        "actor_v_params": 257,
+        "q_macs": 108800,
+        "actor_full_macs": 109056,
+        "actor_action_path_macs": 108800,
+        "activation": "ReLU",
+        "layer_order": "Linear-ReLU-Linear-ReLU-Linear(optional pi/v heads)"
+      },
+      "sac_128_128": {
+        "q_shapes": [
+          {
+            "name": "net.0",
+            "in_features": 159,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 20480
+          },
+          {
+            "name": "net.2",
+            "in_features": 128,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 16512
+          },
+          {
+            "name": "net.4",
+            "in_features": 128,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 1290
+          }
+        ],
+        "actor_critic_shapes": [
+          {
+            "name": "body.0",
+            "in_features": 159,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 20480
+          },
+          {
+            "name": "body.2",
+            "in_features": 128,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 16512
+          },
+          {
+            "name": "pi",
+            "in_features": 128,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 1290
+          },
+          {
+            "name": "v",
+            "in_features": 128,
+            "out_features": 1,
+            "bias": true,
+            "parameters": 129
+          }
+        ],
+        "q_params": 38282,
+        "actor_critic_params": 38411,
+        "actor_body_params": 36992,
+        "actor_pi_params": 1290,
+        "actor_v_params": 129,
+        "q_macs": 38016,
+        "actor_full_macs": 38144,
+        "actor_action_path_macs": 38016,
+        "activation": "ReLU",
+        "layer_order": "Linear-ReLU-Linear-ReLU-Linear(optional pi/v heads)"
+      },
+      "sac_256_128": {
+        "q_shapes": [
+          {
+            "name": "net.0",
+            "in_features": 159,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 40960
+          },
+          {
+            "name": "net.2",
+            "in_features": 256,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 32896
+          },
+          {
+            "name": "net.4",
+            "in_features": 128,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 1290
+          }
+        ],
+        "actor_critic_shapes": [
+          {
+            "name": "body.0",
+            "in_features": 159,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 40960
+          },
+          {
+            "name": "body.2",
+            "in_features": 256,
+            "out_features": 128,
+            "bias": true,
+            "parameters": 32896
+          },
+          {
+            "name": "pi",
+            "in_features": 128,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 1290
+          },
+          {
+            "name": "v",
+            "in_features": 128,
+            "out_features": 1,
+            "bias": true,
+            "parameters": 129
+          }
+        ],
+        "q_params": 75146,
+        "actor_critic_params": 75275,
+        "actor_body_params": 73856,
+        "actor_pi_params": 1290,
+        "actor_v_params": 129,
+        "q_macs": 74752,
+        "actor_full_macs": 74880,
+        "actor_action_path_macs": 74752,
+        "activation": "ReLU",
+        "layer_order": "Linear-ReLU-Linear-ReLU-Linear(optional pi/v heads)"
+      },
+      "sac_256_256": {
+        "q_shapes": [
+          {
+            "name": "net.0",
+            "in_features": 159,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 40960
+          },
+          {
+            "name": "net.2",
+            "in_features": 256,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 65792
+          },
+          {
+            "name": "net.4",
+            "in_features": 256,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 2570
+          }
+        ],
+        "actor_critic_shapes": [
+          {
+            "name": "body.0",
+            "in_features": 159,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 40960
+          },
+          {
+            "name": "body.2",
+            "in_features": 256,
+            "out_features": 256,
+            "bias": true,
+            "parameters": 65792
+          },
+          {
+            "name": "pi",
+            "in_features": 256,
+            "out_features": 10,
+            "bias": true,
+            "parameters": 2570
+          },
+          {
+            "name": "v",
+            "in_features": 256,
+            "out_features": 1,
+            "bias": true,
+            "parameters": 257
+          }
+        ],
+        "q_params": 109322,
+        "actor_critic_params": 109579,
+        "actor_body_params": 106752,
+        "actor_pi_params": 2570,
+        "actor_v_params": 257,
+        "q_macs": 108800,
+        "actor_full_macs": 109056,
+        "actor_action_path_macs": 108800,
+        "activation": "ReLU",
+        "layer_order": "Linear-ReLU-Linear-ReLU-Linear(optional pi/v heads)"
+      }
+    },
+    "theoretical_param_checks_ok": true
+  },
+  "rows": [
+    {
+      "algorithm": "ddqn",
+      "hidden_dims": "[128,128]",
+      "hidden1": 128,
+      "hidden2": 128,
+      "state_dim": 159,
+      "action_dim": 10,
+      "q_network_parameters": 38282,
+      "actor_network_parameters_full_with_v_head": null,
+      "actor_action_path_parameters_body_plus_pi": null,
+      "actor_aux_v_head_parameters": null,
+      "single_critic_parameters": null,
+      "online_trainable_network_parameters": 38282,
+      "online_other_trainable_scalars": 0,
+      "target_network_parameters": 38282,
+      "total_training_network_parameters": 76564,
+      "deployment_decision_parameters_action_path": 38282,
+      "deployment_forward_executed_parameters": 38282,
+      "single_decision_macs_action_path": 38016,
+      "single_decision_flops_action_path": 76032,
+      "actor_full_forward_macs_with_v_head": null,
+      "actor_full_forward_flops_with_v_head": null,
+      "online_parts": "{\"q\": 38282}",
+      "target_parts": "{\"qt\": 38282}",
+      "reduction_vs_256_256_online_pct": 64.9823457309599,
+      "reduction_vs_256_256_deployment_params_pct": 64.9823457309599,
+      "reduction_vs_256_256_decision_flops_pct": 65.05882352941177,
+      "param_reduction_vs_original": 64.9823457309599
+    },
+    {
+      "algorithm": "ddqn",
+      "hidden_dims": "[256,128]",
+      "hidden1": 256,
+      "hidden2": 128,
+      "state_dim": 159,
+      "action_dim": 10,
+      "q_network_parameters": 75146,
+      "actor_network_parameters_full_with_v_head": null,
+      "actor_action_path_parameters_body_plus_pi": null,
+      "actor_aux_v_head_parameters": null,
+      "single_critic_parameters": null,
+      "online_trainable_network_parameters": 75146,
+      "online_other_trainable_scalars": 0,
+      "target_network_parameters": 75146,
+      "total_training_network_parameters": 150292,
+      "deployment_decision_parameters_action_path": 75146,
+      "deployment_forward_executed_parameters": 75146,
+      "single_decision_macs_action_path": 74752,
+      "single_decision_flops_action_path": 149504,
+      "actor_full_forward_macs_with_v_head": null,
+      "actor_full_forward_flops_with_v_head": null,
+      "online_parts": "{\"q\": 75146}",
+      "target_parts": "{\"qt\": 75146}",
+      "reduction_vs_256_256_online_pct": 31.261777135434777,
+      "reduction_vs_256_256_deployment_params_pct": 31.261777135434777,
+      "reduction_vs_256_256_decision_flops_pct": 31.294117647058826,
+      "param_reduction_vs_original": 31.261777135434777
+    },
+    {
+      "algorithm": "ddqn",
+      "hidden_dims": "[256,256]",
+      "hidden1": 256,
+      "hidden2": 256,
+      "state_dim": 159,
+      "action_dim": 10,
+      "q_network_parameters": 109322,
+      "actor_network_parameters_full_with_v_head": null,
+      "actor_action_path_parameters_body_plus_pi": null,
+      "actor_aux_v_head_parameters": null,
+      "single_critic_parameters": null,
+      "online_trainable_network_parameters": 109322,
+      "online_other_trainable_scalars": 0,
+      "target_network_parameters": 109322,
+      "total_training_network_parameters": 218644,
+      "deployment_decision_parameters_action_path": 109322,
+      "deployment_forward_executed_parameters": 109322,
+      "single_decision_macs_action_path": 108800,
+      "single_decision_flops_action_path": 217600,
+      "actor_full_forward_macs_with_v_head": null,
+      "actor_full_forward_flops_with_v_head": null,
+      "online_parts": "{\"q\": 109322}",
+      "target_parts": "{\"qt\": 109322}",
+      "reduction_vs_256_256_online_pct": 0.0,
+      "reduction_vs_256_256_deployment_params_pct": 0.0,
+      "reduction_vs_256_256_decision_flops_pct": 0.0,
+      "param_reduction_vs_original": 0.0
+    },
+    {
+      "algorithm": "ddpg",
+      "hidden_dims": "[128,128]",
+      "hidden1": 128,
+      "hidden2": 128,
+      "state_dim": 159,
+      "action_dim": 10,
+      "q_network_parameters": 38282,
+      "actor_network_parameters_full_with_v_head": 38411,
+      "actor_action_path_parameters_body_plus_pi": 38282,
+      "actor_aux_v_head_parameters": 129,
+      "single_critic_parameters": 38282,
+      "online_trainable_network_parameters": 76693,
+      "online_other_trainable_scalars": 0,
+      "target_network_parameters": 76693,
+      "total_training_network_parameters": 153386,
+      "deployment_decision_parameters_action_path": 38282,
+      "deployment_forward_executed_parameters": 38411,
+      "single_decision_macs_action_path": 38016,
+      "single_decision_flops_action_path": 76032,
+      "actor_full_forward_macs_with_v_head": 38144,
+      "actor_full_forward_flops_with_v_head": 76288,
+      "online_parts": "{\"q\": 38282, \"pi\": 38411}",
+      "target_parts": "{\"qt\": 38282, \"pit\": 38411}",
+      "reduction_vs_256_256_online_pct": 64.96452734341095,
+      "reduction_vs_256_256_deployment_params_pct": 64.9823457309599,
+      "reduction_vs_256_256_decision_flops_pct": 65.05882352941177,
+      "param_reduction_vs_original": 64.9823457309599
+    },
+    {
+      "algorithm": "ddpg",
+      "hidden_dims": "[256,128]",
+      "hidden1": 256,
+      "hidden2": 128,
+      "state_dim": 159,
+      "action_dim": 10,
+      "q_network_parameters": 75146,
+      "actor_network_parameters_full_with_v_head": 75275,
+      "actor_action_path_parameters_body_plus_pi": 75146,
+      "actor_aux_v_head_parameters": 129,
+      "single_critic_parameters": 75146,
+      "online_trainable_network_parameters": 150421,
+      "online_other_trainable_scalars": 0,
+      "target_network_parameters": 150421,
+      "total_training_network_parameters": 300842,
+      "deployment_decision_parameters_action_path": 75146,
+      "deployment_forward_executed_parameters": 75275,
+      "single_decision_macs_action_path": 74752,
+      "single_decision_flops_action_path": 149504,
+      "actor_full_forward_macs_with_v_head": 74880,
+      "actor_full_forward_flops_with_v_head": 149760,
+      "online_parts": "{\"q\": 75146, \"pi\": 75275}",
+      "target_parts": "{\"qt\": 75146, \"pit\": 75275}",
+      "reduction_vs_256_256_online_pct": 31.28354827067944,
+      "reduction_vs_256_256_deployment_params_pct": 31.261777135434777,
+      "reduction_vs_256_256_decision_flops_pct": 31.294117647058826,
+      "param_reduction_vs_original": 31.261777135434777
+    },
+    {
+      "algorithm": "ddpg",
+      "hidden_dims": "[256,256]",
+      "hidden1": 256,
+      "hidden2": 256,
+      "state_dim": 159,
+      "action_dim": 10,
+      "q_network_parameters": 109322,
+      "actor_network_parameters_full_with_v_head": 109579,
+      "actor_action_path_parameters_body_plus_pi": 109322,
+      "actor_aux_v_head_parameters": 257,
+      "single_critic_parameters": 109322,
+      "online_trainable_network_parameters": 218901,
+      "online_other_trainable_scalars": 0,
+      "target_network_parameters": 218901,
+      "total_training_network_parameters": 437802,
+      "deployment_decision_parameters_action_path": 109322,
+      "deployment_forward_executed_parameters": 109579,
+      "single_decision_macs_action_path": 108800,
+      "single_decision_flops_action_path": 217600,
+      "actor_full_forward_macs_with_v_head": 109056,
+      "actor_full_forward_flops_with_v_head": 218112,
+      "online_parts": "{\"q\": 109322, \"pi\": 109579}",
+      "target_parts": "{\"qt\": 109322, \"pit\": 109579}",
+      "reduction_vs_256_256_online_pct": 0.0,
+      "reduction_vs_256_256_deployment_params_pct": 0.0,
+      "reduction_vs_256_256_decision_flops_pct": 0.0,
+      "param_reduction_vs_original": 0.0
+    },
+    {
+      "algorithm": "td3",
+      "hidden_dims": "[128,128]",
+      "hidden1": 128,
+      "hidden2": 128,
+      "state_dim": 159,
+      "action_dim": 10,
+      "q_network_parameters": 38282,
+      "actor_network_parameters_full_with_v_head": 38411,
+      "actor_action_path_parameters_body_plus_pi": 38282,
+      "actor_aux_v_head_parameters": 129,
+      "single_critic_parameters": 38282,
+      "online_trainable_network_parameters": 114975,
+      "online_other_trainable_scalars": 0,
+      "target_network_parameters": 114975,
+      "total_training_network_parameters": 229950,
+      "deployment_decision_parameters_action_path": 38282,
+      "deployment_forward_executed_parameters": 38411,
+      "single_decision_macs_action_path": 38016,
+      "single_decision_flops_action_path": 76032,
+      "actor_full_forward_macs_with_v_head": 38144,
+      "actor_full_forward_flops_with_v_head": 76288,
+      "online_parts": "{\"q1\": 38282, \"q2\": 38282, \"pi\": 38411}",
+      "target_parts": "{\"q1t\": 38282, \"q2t\": 38282, \"pit\": 38411}",
+      "reduction_vs_256_256_online_pct": 64.97046215530295,
+      "reduction_vs_256_256_deployment_params_pct": 64.9823457309599,
+      "reduction_vs_256_256_decision_flops_pct": 65.05882352941177,
+      "param_reduction_vs_original": 64.9823457309599
+    },
+    {
+      "algorithm": "td3",
+      "hidden_dims": "[256,128]",
+      "hidden1": 256,
+      "hidden2": 128,
+      "state_dim": 159,
+      "action_dim": 10,
+      "q_network_parameters": 75146,
+      "actor_network_parameters_full_with_v_head": 75275,
+      "actor_action_path_parameters_body_plus_pi": 75146,
+      "actor_aux_v_head_parameters": 129,
+      "single_critic_parameters": 75146,
+      "online_trainable_network_parameters": 225567,
+      "online_other_trainable_scalars": 0,
+      "target_network_parameters": 225567,
+      "total_training_network_parameters": 451134,
+      "deployment_decision_parameters_action_path": 75146,
+      "deployment_forward_executed_parameters": 75275,
+      "single_decision_macs_action_path": 74752,
+      "single_decision_flops_action_path": 149504,
+      "actor_full_forward_macs_with_v_head": 74880,
+      "actor_full_forward_flops_with_v_head": 149760,
+      "online_parts": "{\"q1\": 75146, \"q2\": 75146, \"pi\": 75275}",
+      "target_parts": "{\"q1t\": 75146, \"q2t\": 75146, \"pit\": 75275}",
+      "reduction_vs_256_256_online_pct": 31.27629690789494,
+      "reduction_vs_256_256_deployment_params_pct": 31.261777135434777,
+      "reduction_vs_256_256_decision_flops_pct": 31.294117647058826,
+      "param_reduction_vs_original": 31.261777135434777
+    },
+    {
+      "algorithm": "td3",
+      "hidden_dims": "[256,256]",
+      "hidden1": 256,
+      "hidden2": 256,
+      "state_dim": 159,
+      "action_dim": 10,
+      "q_network_parameters": 109322,
+      "actor_network_parameters_full_with_v_head": 109579,
+      "actor_action_path_parameters_body_plus_pi": 109322,
+      "actor_aux_v_head_parameters": 257,
+      "single_critic_parameters": 109322,
+      "online_trainable_network_parameters": 328223,
+      "online_other_trainable_scalars": 0,
+      "target_network_parameters": 328223,
+      "total_training_network_parameters": 656446,
+      "deployment_decision_parameters_action_path": 109322,
+      "deployment_forward_executed_parameters": 109579,
+      "single_decision_macs_action_path": 108800,
+      "single_decision_flops_action_path": 217600,
+      "actor_full_forward_macs_with_v_head": 109056,
+      "actor_full_forward_flops_with_v_head": 218112,
+      "online_parts": "{\"q1\": 109322, \"q2\": 109322, \"pi\": 109579}",
+      "target_parts": "{\"q1t\": 109322, \"q2t\": 109322, \"pit\": 109579}",
+      "reduction_vs_256_256_online_pct": 0.0,
+      "reduction_vs_256_256_deployment_params_pct": 0.0,
+      "reduction_vs_256_256_decision_flops_pct": 0.0,
+      "param_reduction_vs_original": 0.0
+    },
+    {
+      "algorithm": "sac",
+      "hidden_dims": "[128,128]",
+      "hidden1": 128,
+      "hidden2": 128,
+      "state_dim": 159,
+      "action_dim": 10,
+      "q_network_parameters": 38282,
+      "actor_network_parameters_full_with_v_head": 38411,
+      "actor_action_path_parameters_body_plus_pi": 38282,
+      "actor_aux_v_head_parameters": 129,
+      "single_critic_parameters": 38282,
+      "online_trainable_network_parameters": 114975,
+      "online_other_trainable_scalars": 1,
+      "target_network_parameters": 76564,
+      "total_training_network_parameters": 191539,
+      "deployment_decision_parameters_action_path": 38282,
+      "deployment_forward_executed_parameters": 38411,
+      "single_decision_macs_action_path": 38016,
+      "single_decision_flops_action_path": 76032,
+      "actor_full_forward_macs_with_v_head": 38144,
+      "actor_full_forward_flops_with_v_head": 76288,
+      "online_parts": "{\"q1\": 38282, \"q2\": 38282, \"ac\": 38411}",
+      "target_parts": "{\"q1t\": 38282, \"q2t\": 38282}",
+      "reduction_vs_256_256_online_pct": 64.97046215530295,
+      "reduction_vs_256_256_deployment_params_pct": 64.9823457309599,
+      "reduction_vs_256_256_decision_flops_pct": 65.05882352941177,
+      "param_reduction_vs_original": 64.9823457309599
+    },
+    {
+      "algorithm": "sac",
+      "hidden_dims": "[256,128]",
+      "hidden1": 256,
+      "hidden2": 128,
+      "state_dim": 159,
+      "action_dim": 10,
+      "q_network_parameters": 75146,
+      "actor_network_parameters_full_with_v_head": 75275,
+      "actor_action_path_parameters_body_plus_pi": 75146,
+      "actor_aux_v_head_parameters": 129,
+      "single_critic_parameters": 75146,
+      "online_trainable_network_parameters": 225567,
+      "online_other_trainable_scalars": 1,
+      "target_network_parameters": 150292,
+      "total_training_network_parameters": 375859,
+      "deployment_decision_parameters_action_path": 75146,
+      "deployment_forward_executed_parameters": 75275,
+      "single_decision_macs_action_path": 74752,
+      "single_decision_flops_action_path": 149504,
+      "actor_full_forward_macs_with_v_head": 74880,
+      "actor_full_forward_flops_with_v_head": 149760,
+      "online_parts": "{\"q1\": 75146, \"q2\": 75146, \"ac\": 75275}",
+      "target_parts": "{\"q1t\": 75146, \"q2t\": 75146}",
+      "reduction_vs_256_256_online_pct": 31.27629690789494,
+      "reduction_vs_256_256_deployment_params_pct": 31.261777135434777,
+      "reduction_vs_256_256_decision_flops_pct": 31.294117647058826,
+      "param_reduction_vs_original": 31.261777135434777
+    },
+    {
+      "algorithm": "sac",
+      "hidden_dims": "[256,256]",
+      "hidden1": 256,
+      "hidden2": 256,
+      "state_dim": 159,
+      "action_dim": 10,
+      "q_network_parameters": 109322,
+      "actor_network_parameters_full_with_v_head": 109579,
+      "actor_action_path_parameters_body_plus_pi": 109322,
+      "actor_aux_v_head_parameters": 257,
+      "single_critic_parameters": 109322,
+      "online_trainable_network_parameters": 328223,
+      "online_other_trainable_scalars": 1,
+      "target_network_parameters": 218644,
+      "total_training_network_parameters": 546867,
+      "deployment_decision_parameters_action_path": 109322,
+      "deployment_forward_executed_parameters": 109579,
+      "single_decision_macs_action_path": 108800,
+      "single_decision_flops_action_path": 217600,
+      "actor_full_forward_macs_with_v_head": 109056,
+      "actor_full_forward_flops_with_v_head": 218112,
+      "online_parts": "{\"q1\": 109322, \"q2\": 109322, \"ac\": 109579}",
+      "target_parts": "{\"q1t\": 109322, \"q2t\": 109322}",
+      "reduction_vs_256_256_online_pct": 0.0,
+      "reduction_vs_256_256_deployment_params_pct": 0.0,
+      "reduction_vs_256_256_decision_flops_pct": 0.0,
+      "param_reduction_vs_original": 0.0
+    }
+  ]
+}
