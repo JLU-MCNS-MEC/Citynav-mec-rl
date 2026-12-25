@@ -1,6 +1,6 @@
 # K11-A-FixedLR 最终状态
 
-- 生成时间：2026-12-25 19:13:37
+- 生成时间：2026-12-25 19:14:34
 - 累计运行时间：3.706 h (13343 s)
 - 范围：仅训练与训练分析；未执行 Dev-300/C1/Val-Seen/Val-Unseen/Test 闭环验证。
 - 验收检查：38/38 通过；all_passed=True
@@ -45,3 +45,18 @@
 - [x] no_heavy_binaries_in_repo_dir: hits=[]
 - [x] previous_ppo_runs_present_untouched_by_fixedlr: {"A": {"DONE": true, "history_lines": 6000}, "B": {"DONE": true, "history_lines": 6000}, "C": {"DONE": true, "history_lines": 6000}}
 - [x] fixedlr_logs_no_ppo_interference: no PPO markers in FixedLR recovery log
+
+## GitHub 推送核验
+
+```json
+{
+  "result_commit": "158108527efb522af43f232fcb1c8b27a6795030",
+  "result_pushed": true,
+  "result_remote_verified": true,
+  "time": "2026-12-25 19:14:11",
+  "final_commit": "fd1eade622573865287f671c9affe6b93b3f155f",
+  "final_remote_verified": true,
+  "marker_commit": "4a5384d42300d9a793f2d695c4582ab7f3603059",
+  "marker_remote_verified": true
+}
+```
