@@ -1,0 +1,484 @@
+{
+  "schema": "k11a_ppo_diagnostic_status_v1",
+  "generated_at": "2026-12-25 10:07:14",
+  "generated_epoch": 1798164434.0724816,
+  "trigger": "heartbeat",
+  "experiment_started_at": "2026-12-25 09:54:50",
+  "elapsed_sec": 743.5649437904358,
+  "elapsed_h": 0.2065458177195655,
+  "stage_items": {
+    "S1_audit": true,
+    "S2_trajectories": false,
+    "S3_branch": false,
+    "S4_analysis": false,
+    "S5_plots": false,
+    "S6_final_report_push": false
+  },
+  "completed_stages": 1,
+  "total_stages": 6,
+  "overall_progress_pct": 16.666666666666664,
+  "trajectory_progress": {
+    "completed_tasks": 566,
+    "planned_tasks": 3000,
+    "pct": 18.866666666666667,
+    "jobs": [
+      {
+        "job_id": "det_ep1000_s42",
+        "dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_diagnostic/jobs/det_ep1000_s42",
+        "completed": 168,
+        "total": 300,
+        "pct": 56.0,
+        "done": false,
+        "rate_tasks_per_min": 23.27000047605206,
+        "eta_sec": null
+      },
+      {
+        "job_id": "det_ep2000_s42",
+        "dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_diagnostic/jobs/det_ep2000_s42",
+        "completed": 0,
+        "total": 300,
+        "pct": 0.0,
+        "done": false,
+        "rate_tasks_per_min": null,
+        "eta_sec": null
+      },
+      {
+        "job_id": "det_ep3000_s42",
+        "dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_diagnostic/jobs/det_ep3000_s42",
+        "completed": 0,
+        "total": 300,
+        "pct": 0.0,
+        "done": false,
+        "rate_tasks_per_min": null,
+        "eta_sec": null
+      },
+      {
+        "job_id": "det_ep6000_s42",
+        "dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_diagnostic/jobs/det_ep6000_s42",
+        "completed": 217,
+        "total": 300,
+        "pct": 72.33333333333333,
+        "done": false,
+        "rate_tasks_per_min": 24.808937252180367,
+        "eta_sec": null
+      },
+      {
+        "job_id": "seml_ep6000_s42",
+        "dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_diagnostic/jobs/seml_ep6000_s42",
+        "completed": 181,
+        "total": 300,
+        "pct": 60.333333333333336,
+        "done": false,
+        "rate_tasks_per_min": 24.582710912033107,
+        "eta_sec": null
+      },
+      {
+        "job_id": "stoch_ep6000_s101",
+        "dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_diagnostic/jobs/stoch_ep6000_s101",
+        "completed": 0,
+        "total": 300,
+        "pct": 0.0,
+        "done": false,
+        "rate_tasks_per_min": null,
+        "eta_sec": null
+      },
+      {
+        "job_id": "stoch_ep6000_s102",
+        "dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_diagnostic/jobs/stoch_ep6000_s102",
+        "completed": 0,
+        "total": 300,
+        "pct": 0.0,
+        "done": false,
+        "rate_tasks_per_min": null,
+        "eta_sec": null
+      }
+    ],
+    "active_traj_workers": 3
+  },
+  "branch_progress": {},
+  "components_runtime": {
+    "smoke_det_ep6000": {
+      "status": "completed",
+      "completed": 3,
+      "total": 3,
+      "mode": "deterministic",
+      "checkpoint_episode": 6000,
+      "seed": 42,
+      "device": "cuda:0",
+      "pid": 3601781,
+      "updated_at": "2026-12-25 09:57:21",
+      "processed_this_run": 3,
+      "elapsed_sec": 6.670791149139404,
+      "seconds_per_task": 2.2235970497131348,
+      "tasks_per_min": 26.983306173994325,
+      "updated_epoch": 1798163841.0059931,
+      "metrics": {
+        "n": 3,
+        "n_success": 2,
+        "n_failure": 1,
+        "sr": 0.6666666666666666,
+        "sr_pct": 66.66666666666666,
+        "avg_reward": 0.7511274419004542,
+        "success_avg_single_step_latency_ms": 97.5134876592152,
+        "success_avg_cumulative_latency_ms": 6423.984714376803,
+        "sle": 0.5203964351778438,
+        "sle_x100": 52.039643517784384,
+        "swse": 0.5203964351778438,
+        "swse_x100": 52.039643517784384,
+        "sle_formula": 0.5203964351778438,
+        "lcsr_120": 0.0,
+        "success_mean_decision_steps": 61.5,
+        "failure_mean_decision_steps": 66.0,
+        "mean_decision_steps": 63.0,
+        "mean_energy_j": 16693.760907305674,
+        "mean_remaining_energy": 343306.23909269366,
+        "correction_total": 0,
+        "correction_tasks": 0,
+        "both_success": null
+      },
+      "audit_pass": true
+    },
+    "det_ep6000_s42": {
+      "status": "running",
+      "completed": 213,
+      "total": 300,
+      "mode": "deterministic",
+      "checkpoint_episode": 6000,
+      "seed": 42,
+      "device": "cuda:0",
+      "pid": 3610747,
+      "updated_at": "2026-12-25 10:07:06",
+      "processed_this_run": 180,
+      "elapsed_sec": 435.3269908428192,
+      "seconds_per_task": 2.4184832824601066,
+      "tasks_per_min": 24.808937252180367,
+      "updated_epoch": 1798164426.439561
+    },
+    "stoch_ep6000_s103": {
+      "status": "running",
+      "completed": 15,
+      "total": 300,
+      "mode": "stochastic",
+      "checkpoint_episode": 6000,
+      "seed": 103,
+      "device": "cuda:0",
+      "pid": 3605004,
+      "updated_at": "2026-12-25 09:59:01",
+      "processed_this_run": 15,
+      "elapsed_sec": 38.181506633758545,
+      "seconds_per_task": 2.545433775583903,
+      "tasks_per_min": 23.57162090623884,
+      "updated_epoch": 1798163941.142507
+    },
+    "det_ep1000_s42": {
+      "status": "running",
+      "completed": 165,
+      "total": 300,
+      "mode": "deterministic",
+      "checkpoint_episode": 1000,
+      "seed": 42,
+      "device": "cuda:0",
+      "pid": 3610877,
+      "updated_at": "2026-12-25 10:06:56",
+      "processed_this_run": 165,
+      "elapsed_sec": 425.44047260284424,
+      "seconds_per_task": 2.5784271066839044,
+      "tasks_per_min": 23.27000047605206,
+      "updated_epoch": 1798164416.1874247
+    },
+    "seml_ep6000_s42": {
+      "status": "running",
+      "completed": 180,
+      "total": 300,
+      "mode": "seml",
+      "checkpoint_episode": 6000,
+      "seed": 42,
+      "device": "cuda:0",
+      "pid": 3610813,
+      "updated_at": "2026-12-25 10:07:10",
+      "processed_this_run": 180,
+      "elapsed_sec": 439.3331573009491,
+      "seconds_per_task": 2.4407397627830507,
+      "tasks_per_min": 24.582710912033107,
+      "updated_epoch": 1798164430.3414397
+    }
+  },
+  "own_processes": [
+    {
+      "pid": 3610747,
+      "cmd": "/home/zhangty/envs/citynav-mec/bin/python -I /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_diagnostic/scripts/diag_traj_worker.py --mode deterministic --checkpoint 6000 --seed 42 --device cuda:0 --max-tasks 300 --out /data/citynav_mec/runs/p9_k/k11a_ppo_diagnostic/jobs/det_ep6000_s42 --job-id det_ep6000_s42 --store-state-full"
+    },
+    {
+      "pid": 3610813,
+      "cmd": "/home/zhangty/envs/citynav-mec/bin/python -I /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_diagnostic/scripts/diag_traj_worker.py --mode seml --checkpoint 6000 --seed 42 --device cuda:0 --max-tasks 300 --out /data/citynav_mec/runs/p9_k/k11a_ppo_diagnostic/jobs/seml_ep6000_s42 --job-id seml_ep6000_s42"
+    },
+    {
+      "pid": 3610877,
+      "cmd": "/home/zhangty/envs/citynav-mec/bin/python -I /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_diagnostic/scripts/diag_traj_worker.py --mode deterministic --checkpoint 1000 --seed 42 --device cuda:0 --max-tasks 300 --out /data/citynav_mec/runs/p9_k/k11a_ppo_diagnostic/jobs/det_ep1000_s42 --job-id det_ep1000_s42"
+    }
+  ],
+  "gpu": {
+    "time": "2026-12-25 10:07:13",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 5090",
+        "uuid": "GPU-0b98f1bf-f036-f0ae-f100-c2a7c6cdd55d",
+        "util_pct": 74.0,
+        "mem_used_mib": 25132.0,
+        "mem_total_mib": 32607.0,
+        "mem_free_mib": 6980.0,
+        "temp_c": 46.0
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 5090",
+        "uuid": "GPU-4c6f16c8-9ac9-6f41-8b62-6a8824068cba",
+        "util_pct": 45.0,
+        "mem_used_mib": 22064.0,
+        "mem_total_mib": 32607.0,
+        "mem_free_mib": 10048.0,
+        "temp_c": 52.0
+      },
+      {
+        "index": 2,
+        "name": "NVIDIA GeForce RTX 5090",
+        "uuid": "GPU-0fc51669-72c9-7486-2236-b2f5b48514cb",
+        "util_pct": 66.0,
+        "mem_used_mib": 22732.0,
+        "mem_total_mib": 32607.0,
+        "mem_free_mib": 9380.0,
+        "temp_c": 54.0
+      }
+    ],
+    "compute_apps": [
+      {
+        "gpu_index": 0,
+        "pid": 3486793,
+        "process_name": "/usr/share/rustdesk/rustdesk",
+        "used_memory_mib": 557.0
+      },
+      {
+        "gpu_index": 0,
+        "pid": 3610747,
+        "process_name": "/home/zhangty/envs/citynav-mec/bin/python",
+        "used_memory_mib": 8180.0
+      },
+      {
+        "gpu_index": 0,
+        "pid": 3610877,
+        "process_name": "/home/zhangty/envs/citynav-mec/bin/python",
+        "used_memory_mib": 8180.0
+      },
+      {
+        "gpu_index": 0,
+        "pid": 3610813,
+        "process_name": "/home/zhangty/envs/citynav-mec/bin/python",
+        "used_memory_mib": 8180.0
+      },
+      {
+        "gpu_index": 1,
+        "pid": 2737470,
+        "process_name": "/home/qiuyh/miniconda3/envs/openflyv2-eval/bin/python3.10",
+        "used_memory_mib": 22048.0
+      },
+      {
+        "gpu_index": 2,
+        "pid": 859489,
+        "process_name": "/usr/libexec/gnome-remote-desktop-daemon",
+        "used_memory_mib": 506.0
+      },
+      {
+        "gpu_index": 2,
+        "pid": 2737471,
+        "process_name": "/home/qiuyh/miniconda3/envs/openflyv2-eval/bin/python3.10",
+        "used_memory_mib": 22048.0
+      }
+    ],
+    "error": null
+  },
+  "compute_apps": [
+    {
+      "gpu_index": 0,
+      "pid": 3486793,
+      "process_name": "/usr/share/rustdesk/rustdesk",
+      "used_memory_mib": 557.0,
+      "is_our_experiment": false,
+      "job_id": null
+    },
+    {
+      "gpu_index": 0,
+      "pid": 3610747,
+      "process_name": "/home/zhangty/envs/citynav-mec/bin/python",
+      "used_memory_mib": 8180.0,
+      "is_our_experiment": true,
+      "job_id": "det_ep6000_s42"
+    },
+    {
+      "gpu_index": 0,
+      "pid": 3610877,
+      "process_name": "/home/zhangty/envs/citynav-mec/bin/python",
+      "used_memory_mib": 8180.0,
+      "is_our_experiment": true,
+      "job_id": "det_ep1000_s42"
+    },
+    {
+      "gpu_index": 0,
+      "pid": 3610813,
+      "process_name": "/home/zhangty/envs/citynav-mec/bin/python",
+      "used_memory_mib": 8180.0,
+      "is_our_experiment": true,
+      "job_id": "seml_ep6000_s42"
+    },
+    {
+      "gpu_index": 1,
+      "pid": 2737470,
+      "process_name": "/home/qiuyh/miniconda3/envs/openflyv2-eval/bin/python3.10",
+      "used_memory_mib": 22048.0,
+      "is_our_experiment": false,
+      "job_id": null
+    },
+    {
+      "gpu_index": 2,
+      "pid": 859489,
+      "process_name": "/usr/libexec/gnome-remote-desktop-daemon",
+      "used_memory_mib": 506.0,
+      "is_our_experiment": false,
+      "job_id": null
+    },
+    {
+      "gpu_index": 2,
+      "pid": 2737471,
+      "process_name": "/home/qiuyh/miniconda3/envs/openflyv2-eval/bin/python3.10",
+      "used_memory_mib": 22048.0,
+      "is_our_experiment": false,
+      "job_id": null
+    }
+  ],
+  "eta": {
+    "trajectory_eta_min": 33.49772604321554,
+    "total_eta_min_rough": 63.49772604321554
+  },
+  "anomalies": {
+    "time": "2026-12-25 10:06:45",
+    "epoch": 1798164404.974365,
+    "pid": 3625972,
+    "ops_pid": 3625736,
+    "ops_alive": true,
+    "ops_heartbeat_age_sec": 1.4402415752410889,
+    "report_age_sec": 437.07941150665283,
+    "anomalies": [
+      "log pattern 'CUDA out of memory' in seml_ep6000_s42.log tail",
+      "log pattern 'CUDA out of memory' in det_ep1000_s42.log tail",
+      "job det_ep2000_s42 inactive with journal age 29969406.7min",
+      "job det_ep3000_s42 inactive with journal age 29969406.7min",
+      "job det_ep4000_s42 inactive with journal age 29969406.7min",
+      "job det_ep5000_s42 inactive with journal age 29969406.7min",
+      "job stoch_ep6000_s101 inactive with journal age 29969406.7min",
+      "job stoch_ep6000_s102 inactive with journal age 29969406.7min",
+      "job stoch_ep6000_s103 inactive with journal age 29969406.7min"
+    ],
+    "fixes": [],
+    "own_procs": [
+      {
+        "pid": 3610747,
+        "cmd": "/home/zhangty/envs/citynav-mec/bin/python -I /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_diagnostic/scripts/diag_traj_worker.py --mode deterministic --chec"
+      },
+      {
+        "pid": 3610813,
+        "cmd": "/home/zhangty/envs/citynav-mec/bin/python -I /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_diagnostic/scripts/diag_traj_worker.py --mode seml --checkpoint 60"
+      },
+      {
+        "pid": 3610877,
+        "cmd": "/home/zhangty/envs/citynav-mec/bin/python -I /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_diagnostic/scripts/diag_traj_worker.py --mode deterministic --chec"
+      }
+    ],
+    "gpu": {
+      "time": "2026-12-25 10:06:45",
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 5090",
+          "uuid": "GPU-0b98f1bf-f036-f0ae-f100-c2a7c6cdd55d",
+          "util_pct": 86.0,
+          "mem_used_mib": 25132.0,
+          "mem_total_mib": 32607.0,
+          "mem_free_mib": 6980.0,
+          "temp_c": 45.0
+        },
+        {
+          "index": 1,
+          "name": "NVIDIA GeForce RTX 5090",
+          "uuid": "GPU-4c6f16c8-9ac9-6f41-8b62-6a8824068cba",
+          "util_pct": 50.0,
+          "mem_used_mib": 22064.0,
+          "mem_total_mib": 32607.0,
+          "mem_free_mib": 10048.0,
+          "temp_c": 51.0
+        },
+        {
+          "index": 2,
+          "name": "NVIDIA GeForce RTX 5090",
+          "uuid": "GPU-0fc51669-72c9-7486-2236-b2f5b48514cb",
+          "util_pct": 53.0,
+          "mem_used_mib": 22732.0,
+          "mem_total_mib": 32607.0,
+          "mem_free_mib": 9380.0,
+          "temp_c": 52.0
+        }
+      ],
+      "compute_apps": [
+        {
+          "gpu_index": 0,
+          "pid": 3486793,
+          "process_name": "/usr/share/rustdesk/rustdesk",
+          "used_memory_mib": 557.0
+        },
+        {
+          "gpu_index": 0,
+          "pid": 3610747,
+          "process_name": "/home/zhangty/envs/citynav-mec/bin/python",
+          "used_memory_mib": 8180.0
+        },
+        {
+          "gpu_index": 0,
+          "pid": 3610877,
+          "process_name": "/home/zhangty/envs/citynav-mec/bin/python",
+          "used_memory_mib": 8180.0
+        },
+        {
+          "gpu_index": 0,
+          "pid": 3610813,
+          "process_name": "/home/zhangty/envs/citynav-mec/bin/python",
+          "used_memory_mib": 8180.0
+        },
+        {
+          "gpu_index": 1,
+          "pid": 2737470,
+          "process_name": "/home/qiuyh/miniconda3/envs/openflyv2-eval/bin/python3.10",
+          "used_memory_mib": 22048.0
+        },
+        {
+          "gpu_index": 2,
+          "pid": 859489,
+          "process_name": "/usr/libexec/gnome-remote-desktop-daemon",
+          "used_memory_mib": 506.0
+        },
+        {
+          "gpu_index": 2,
+          "pid": 2737471,
+          "process_name": "/home/qiuyh/miniconda3/envs/openflyv2-eval/bin/python3.10",
+          "used_memory_mib": 22048.0
+        }
+      ],
+      "error": null
+    },
+    "meminfo": {
+      "MemTotal": 96364.8359375,
+      "MemAvailable": 73734.00390625,
+      "SwapTotal": 8191.99609375,
+      "SwapFree": 0.59765625
+    },
+    "disk_free_gb": 510.2663383483887
+  }
+}

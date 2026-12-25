@@ -1,0 +1,122 @@
+{
+  "schema": "k11a_ppo_diagnostic_config_v1",
+  "experiment": "K11-A-PPO-Diagnostic",
+  "description": "Frozen diagnostic analysis of K11-A PPO (deterministic/stochastic Dev-300 rollouts, real historical PPO rollout buffers, same-state counterfactual branch rollouts, critic/GAE/physical-prior diagnostics, PPO-SEML paired Dev-300 test). No training, no parameter updates, no checkpoint reselection.",
+  "repo_root": "/home/zhangty/workspaces/Citynav-mec-rl",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "prior_reference_commit": "3684842259cc51de4b4c054333909c3f79333f69",
+  "start_head_commit": "e75fbc11512a841dc9a4cc08bcb94e6f62d1bdda",
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k11a_ppo_diagnostic",
+  "server_log_root": "/data/citynav_mec/logs/p9_k/k11a_ppo_diagnostic",
+  "main_checkpoint_episode": 6000,
+  "checkpoint_episodes": [1000, 2000, 3000, 4000, 5000, 6000],
+  "checkpoint_paths": {
+    "1000": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/stage_1000.pt",
+    "2000": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/stage_2000.pt",
+    "3000": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/stage_3000.pt",
+    "4000": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/stage_4000.pt",
+    "5000": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/stage_5000.pt",
+    "6000": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/stage_6000.pt"
+  },
+  "main_checkpoint_expected_sha256": "2a195f1a4f3db90651be1378b08a6344f2262b48bc8bba9b25359021c719ad35",
+  "c1_selection_csv": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/data/c1_selected_checkpoints.csv",
+  "historical_val_seen_ppo_journal": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/val_seen/K11-A/ppo/journal.jsonl",
+  "historical_dev300_ep6000_journal": "/data/citynav_mec/runs/p9_k/k10a_k11a_6000_closed_loop_evaluation/dev300/K11-A/ppo/ep6000/journal.jsonl",
+  "historical_k11e_dir": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11e_decision_diagnostics",
+  "dev300_manifest": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k6_reward_weight_ablation/diagnostics/configs/dev300_manifest.json",
+  "dev300_manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+  "env500_config_sha256": "251e71b36eb063e5aecfb82addfffd106c81f569afd89f1c214dbef9616c2ac5",
+  "expert_pool_config_sha256": "13b7055dd03142ae872f9f2e7eba1d2d2287d652023d7039cdcd1a4faac417f7",
+  "state_dim": 159,
+  "action_dim": 10,
+  "reward": {
+    "class": "k10_common.K10Reward",
+    "config_name": "K10-A",
+    "alpha": 0.1,
+    "beta": 0.9,
+    "lambda_hist": 0.0,
+    "d_ref_ms": 400.0,
+    "gamma": 1.0,
+    "formula": "G_i=0.1*S_i+0.9*(1-L_i/400), L_i=D_i/T_i, T_i>0; zero-service T_i=0 failure -> G_i=0; r_latency,t=-0.9*(c_t-c_{t-1}); nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t+0.9+0.1*S_i"
+  },
+  "ppo_expected_reference": {
+    "gamma": 1.0,
+    "gae_lambda": 0.99,
+    "ppo_clip": 0.2,
+    "rollout": 2048,
+    "ppo_minibatch": 128,
+    "ppo_epochs": 4,
+    "lr_actor": 0.0003,
+    "ppo_entropy": 0.001,
+    "ppo_target_kl": 0.02,
+    "value_loss_coef": 0.5,
+    "grad_clip": 1.0,
+    "hidden": 256,
+    "actor_critic_shared_body": true,
+    "activation": "ReLU",
+    "layers": ["Linear(159,256)", "ReLU", "Linear(256,256)", "ReLU", "pi:Linear(256,10)", "v:Linear(256,1)"]
+  },
+  "historical_val_seen_reference": {
+    "avg_reward": 0.6890989199595631,
+    "sr": 0.5424339471577262,
+    "success_avg_single_step_latency_ms": 116.76247560186458,
+    "success_avg_cumulative_latency_ms": 5883.610463123037,
+    "swse": 0.39992810348631525
+  },
+  "historical_dev300_ep6000_reference": {
+    "avg_reward": 0.6906692179480423,
+    "sr": 0.5533333333333333,
+    "success_avg_single_step_latency_ms": 114.5069677164069
+  },
+  "historical_k11e_ep5000_ppo_seml": {
+    "baseline_sr": 0.5333333333333333,
+    "baseline_success_single_step_latency_ms": 115.92869003619913,
+    "seml_sr": 0.54,
+    "seml_success_single_step_latency_ms": 109.65673142687504
+  },
+  "dev300": {
+    "n_tasks": 300,
+    "task_order": "manifest order 0..299; each independent evaluation run starts with empty PPO history-SR deque (Beta prior 0.5/20, window 100) and updates after each task"
+  },
+  "deterministic_jobs": {
+    "episodes": [1000, 2000, 3000, 4000, 5000, 6000],
+    "note": "ep6000 deterministic also serves as PPO baseline for paired PPO-SEML comparison; historical ep6000 task-level journal reused for reproduction audit"
+  },
+  "ppo_seml": {
+    "rule": "PPO deterministic raw action -> preserve expert type -> among feasible same-expert nodes pick minimum d_coll_ms (tie tol 1e-9ms preserves raw node) -> execute corrected node in real env -> next PPO decision from real resulting state; independent history-SR sequence starting empty",
+    "tie_tol_ms": 1e-9
+  },
+  "stochastic_ep6000": {
+    "episode": 6000,
+    "seeds": [101, 102, 103],
+    "n_tasks_per_seed": 300,
+    "sampling": "categorical sample from exact PPO masked-softmax policy at each decision step replay; fixed RNG seed per rollout; inverse-CDF with numpy Generator(PCG64(seed)); no optimizer/param update"
+  },
+  "branch": {
+    "n_states_target": 100,
+    "smoke_states": 10,
+    "feasible_actions": "enumerate all feasible MEC nodes at each selected state",
+    "repeats_per_action": 3,
+    "repeats": 3,
+    "seed_base": 20260000,
+    "continuation_policy": "frozen ep6000 PPO stochastic masked-softmax continuation to termination with common random numbers (identical uniform stream per repeat across all action branches of a state)",
+    "state_selection": "ep6000 deterministic Dev-300 step trajectories: stratified 20 states per navigation-progress quintile [0-20,20-40,40-60,60-80,80-100]% across distinct tasks, covering feasible counts/entropy; target state before action at middle of each progress bin",
+    "prefix_replay": "replay stored deterministic prefix actions from env.start(task) with same task history_sr_before constant; verify replayed state159/candidate table/action match logged trajectory before branching"
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261222,
+    "cluster_unit": "map_id",
+    "metrics": ["avg_reward", "sr", "success_single_step_latency_ms", "success_cumulative_latency_ms", "sle", "lcsr_120ms", "avg_decision_steps", "energy_j"]
+  },
+  "analysis": {
+    "gae_lambdas": [0.90, 0.95, 0.97, 0.99, 1.00],
+    "gamma": 1.0,
+    "progress_bins": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0],
+    "near_zero_AS_threshold": 0.05,
+    "near_zero_AL_threshold": 0.01,
+    "branch_q_significance_rule": "near-zero if |A_S|<=0.05 or |A_L|<=0.01; statistics reported for all four quadrants plus separate near-zero/uncertain category; repeat-level std also reported",
+    "perturbation_deltas_ms": [-20, -10, -5, 5, 10, 20]
+  },
+  "gpu_policy": "prefer idle GPU0; GPU1/GPU2 currently host other user's jobs (about 9-10 GiB free each) and are only used for low-memory frozen inference if resources remain safe; never terminate or alter other users' processes"
+}

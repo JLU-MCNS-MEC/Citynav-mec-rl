@@ -1,0 +1,673 @@
+{
+  "schema": "k11a_ppo_implementation_audit_v1",
+  "generated_at": "2026-12-25 09:54:50",
+  "main_checkpoint": {
+    "episode": 6000,
+    "algorithm": "ppo",
+    "variant": "K11-A",
+    "state_dim": 159,
+    "state_mode": "pred",
+    "global_step": 430303,
+    "updates": 210,
+    "path": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/stage_6000.pt",
+    "sha256": "2a195f1a4f3db90651be1378b08a6344f2262b48bc8bba9b25359021c719ad35",
+    "bytes": 6111741,
+    "config": {
+      "gamma": 1.0,
+      "episodes": 7000,
+      "seed": 42,
+      "batch": 128,
+      "warmup": 2000,
+      "replay_cap": 50000,
+      "hidden": 256,
+      "lr_dqn": 0.0001,
+      "lr_actor": 0.0003,
+      "tau": 0.005,
+      "target_sync_steps": 200,
+      "ppo_epochs": 4,
+      "ppo_clip": 0.2,
+      "gae_lambda": 0.95,
+      "eval_every": 500,
+      "sac_eta": 0.5,
+      "policy_delay": 2,
+      "sac_critic_clip": 1.0,
+      "lambda_quality": 1.0,
+      "lambda_latency": 0.5,
+      "ppo_minibatch": 128,
+      "ppo_entropy": 0.001,
+      "ppo_target_kl": 0.02,
+      "ppo_gae_lambda": 0.99,
+      "sac_alpha_init": 0.0003,
+      "sac_alpha_min": 1e-05,
+      "sac_alpha_max": 0.001,
+      "sac_auto_alpha": true,
+      "update_every": 4,
+      "_pool": {
+        "version": "stage14r",
+        "sha256": {
+          "small": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+          "medium": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+          "ts": "92f7e9caf135ee8c2a5cc19b219b19ec3e619730abb3a764b85dde88eb37e938",
+          "tm": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+          "large": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b"
+        },
+        "checkpoints": {
+          "small": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt",
+          "medium": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt",
+          "ts": "/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt",
+          "tm": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt",
+          "large": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt"
+        }
+      },
+      "p11": {
+        "variant": "K11-A",
+        "state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+        "base_experiment": "K10-A",
+        "reward_formula": "K10-A fixed additive single-step latency reward: G_i=0.1*S_i+0.9*(1-L_i/400), L_i=D_i/T_i, T_i>0; zero-service T_i=0 failure -> G_i=0; c_t=C_t/(N_t*400); r_latency,t=-0.9*(c_t-c_{t-1}); nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t+0.9+0.1*S_i; gamma=1; unchanged in K11",
+        "reward_family": "K10",
+        "k10_reward_unchanged": true,
+        "alpha": 0.1,
+        "beta": 0.9,
+        "lambda_hist": 0.0,
+        "d_ref_ms": 400.0,
+        "gamma": 1.0,
+        "state_dim": 159,
+        "state_mode": "pred",
+        "predictor_sha": {
+          "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+          "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+        },
+        "expert_pool": "stage14r",
+        "expert_order": [
+          "small",
+          "medium",
+          "ts",
+          "tm",
+          "large"
+        ],
+        "expert_closed_loop_sr_prior": {
+          "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+          "sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914",
+          "frozen": true,
+          "no_val_seen_or_val_unseen_used": true,
+          "values": {
+            "small": 0.4633333384990692,
+            "medium": 0.3166666626930237,
+            "ts": 0.6033333539962769,
+            "tm": 0.5,
+            "large": 0.5533333420753479
+          }
+        },
+        "expert_macro_f1_values": {
+          "small": 0.61324542760849,
+          "medium": 0.5994740128517151,
+          "ts": 0.6459113955497742,
+          "tm": 0.6421293020248413,
+          "large": 0.6394591927528381
+        },
+        "expert_checks": {
+          "small": {
+            "expert_name": "Small",
+            "checkpoint": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt",
+            "checkpoint_sha256": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+            "closed_loop_success_count": 139,
+            "closed_loop_n_tasks": 300,
+            "Q_SR": 0.4633333333333333,
+            "dev_macro_f1": 0.6132454103678778,
+            "prior_journal_sha256": "91fe3e1e49404f3d373e853464982d2f8b082d13b008caa139658bd35c1c264f",
+            "prior_calibration_task_set": "fixed Dev-300 (training-side calibration; overlaps expert Stage14 training 294/300 and internal dev 6/300; NOT fully independent generalization)"
+          },
+          "medium": {
+            "expert_name": "Medium",
+            "checkpoint": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt",
+            "checkpoint_sha256": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+            "closed_loop_success_count": 95,
+            "closed_loop_n_tasks": 300,
+            "Q_SR": 0.31666666666666665,
+            "dev_macro_f1": 0.5994739901581578,
+            "prior_journal_sha256": "1f52755bf2cb7c3b330fd520bdbc5c22cfb6c3ffa857208dca5b3f791c812aa0",
+            "prior_calibration_task_set": "fixed Dev-300 (training-side calibration; overlaps expert Stage14 training 294/300 and internal dev 6/300; NOT fully independent generalization)"
+          },
+          "ts": {
+            "expert_name": "Transformer-S",
+            "checkpoint": "/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt",
+            "checkpoint_sha256": "92f7e9caf135ee8c2a5cc19b219b19ec3e619730abb3a764b85dde88eb37e938",
+            "closed_loop_success_count": 181,
+            "closed_loop_n_tasks": 300,
+            "Q_SR": 0.6033333333333334,
+            "dev_macro_f1": 0.6459113914100157,
+            "prior_journal_sha256": "c1ff7f7465f8ed7acd5418e0805f9d4ba0a13700fef91c38e8b661d55d9e012a",
+            "prior_calibration_task_set": "fixed Dev-300 (training-side calibration; overlaps expert Stage14 training 294/300 and internal dev 6/300; NOT fully independent generalization)"
+          },
+          "tm": {
+            "expert_name": "Transformer-M",
+            "checkpoint": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt",
+            "checkpoint_sha256": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+            "closed_loop_success_count": 150,
+            "closed_loop_n_tasks": 300,
+            "Q_SR": 0.5,
+            "dev_macro_f1": 0.6421292805855306,
+            "prior_journal_sha256": "873d1acdfa1e97a40c6d57baadbbe10e3887cf6e3db970e778da2253752dbf91",
+            "prior_calibration_task_set": "fixed Dev-300 (training-side calibration; overlaps expert Stage14 training 294/300 and internal dev 6/300; NOT fully independent generalization)"
+          },
+          "large": {
+            "expert_name": "Large",
+            "checkpoint": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt",
+            "checkpoint_sha256": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b",
+            "closed_loop_success_count": 166,
+            "closed_loop_n_tasks": 300,
+            "Q_SR": 0.5533333333333333,
+            "dev_macro_f1": 0.6394591636780703,
+            "prior_journal_sha256": "e3c0015dee60bfc61d4b834b8189d77ec4c8a944e739e8edcfe98f24626e7d33",
+            "prior_calibration_task_set": "fixed Dev-300 (training-side calibration; overlaps expert Stage14 training 294/300 and internal dev 6/300; NOT fully independent generalization)"
+          }
+        },
+        "history_sr_feature_in_state": "reward.sr_base = H_raw (unclipped, identical K10-A state index 128; independent of expert SR)",
+        "history_sr_window": 100,
+        "history_sr_prior_mean": 0.5,
+        "history_sr_prior_weight": 20.0,
+        "zero_service_rule": "T_i=0 failure -> G_i=0, L_i=null; included in mean reward/SR; excluded from avg single-step latency",
+        "schedule": 4000,
+        "extra_uav_ms": 0.00365,
+        "extra_energy_j": 5.475e-05,
+        "initialization": "from Episode 0 random initialization; no K10/K11/historical weights loaded",
+        "save_frequency": {
+          "last_every": 100,
+          "stage_every": 500,
+          "milestone_every": 1000
+        },
+        "seed": 42
+      },
+      "p9d": {
+        "state_dim": 159,
+        "train_tasks": 1000,
+        "rounds": 4,
+        "round_size": 1000,
+        "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+        "orders_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+        "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+        "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d"
+      }
+    }
+  },
+  "checkpoint_config": {
+    "gamma": 1.0,
+    "episodes": 7000,
+    "seed": 42,
+    "batch": 128,
+    "warmup": 2000,
+    "replay_cap": 50000,
+    "hidden": 256,
+    "lr_dqn": 0.0001,
+    "lr_actor": 0.0003,
+    "tau": 0.005,
+    "target_sync_steps": 200,
+    "ppo_epochs": 4,
+    "ppo_clip": 0.2,
+    "gae_lambda": 0.95,
+    "eval_every": 500,
+    "sac_eta": 0.5,
+    "policy_delay": 2,
+    "sac_critic_clip": 1.0,
+    "lambda_quality": 1.0,
+    "lambda_latency": 0.5,
+    "ppo_minibatch": 128,
+    "ppo_entropy": 0.001,
+    "ppo_target_kl": 0.02,
+    "ppo_gae_lambda": 0.99,
+    "sac_alpha_init": 0.0003,
+    "sac_alpha_min": 1e-05,
+    "sac_alpha_max": 0.001,
+    "sac_auto_alpha": true,
+    "update_every": 4,
+    "_pool": {
+      "version": "stage14r",
+      "sha256": {
+        "small": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+        "medium": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+        "ts": "92f7e9caf135ee8c2a5cc19b219b19ec3e619730abb3a764b85dde88eb37e938",
+        "tm": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+        "large": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b"
+      },
+      "checkpoints": {
+        "small": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt",
+        "medium": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt",
+        "ts": "/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt",
+        "tm": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt",
+        "large": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt"
+      }
+    },
+    "p11": {
+      "variant": "K11-A",
+      "state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+      "base_experiment": "K10-A",
+      "reward_formula": "K10-A fixed additive single-step latency reward: G_i=0.1*S_i+0.9*(1-L_i/400), L_i=D_i/T_i, T_i>0; zero-service T_i=0 failure -> G_i=0; c_t=C_t/(N_t*400); r_latency,t=-0.9*(c_t-c_{t-1}); nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t+0.9+0.1*S_i; gamma=1; unchanged in K11",
+      "reward_family": "K10",
+      "k10_reward_unchanged": true,
+      "alpha": 0.1,
+      "beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "state_dim": 159,
+      "state_mode": "pred",
+      "predictor_sha": {
+        "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+        "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+      },
+      "expert_pool": "stage14r",
+      "expert_order": [
+        "small",
+        "medium",
+        "ts",
+        "tm",
+        "large"
+      ],
+      "expert_closed_loop_sr_prior": {
+        "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+        "sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914",
+        "frozen": true,
+        "no_val_seen_or_val_unseen_used": true,
+        "values": {
+          "small": 0.4633333384990692,
+          "medium": 0.3166666626930237,
+          "ts": 0.6033333539962769,
+          "tm": 0.5,
+          "large": 0.5533333420753479
+        }
+      },
+      "expert_macro_f1_values": {
+        "small": 0.61324542760849,
+        "medium": 0.5994740128517151,
+        "ts": 0.6459113955497742,
+        "tm": 0.6421293020248413,
+        "large": 0.6394591927528381
+      },
+      "expert_checks": {
+        "small": {
+          "expert_name": "Small",
+          "checkpoint": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt",
+          "checkpoint_sha256": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+          "closed_loop_success_count": 139,
+          "closed_loop_n_tasks": 300,
+          "Q_SR": 0.4633333333333333,
+          "dev_macro_f1": 0.6132454103678778,
+          "prior_journal_sha256": "91fe3e1e49404f3d373e853464982d2f8b082d13b008caa139658bd35c1c264f",
+          "prior_calibration_task_set": "fixed Dev-300 (training-side calibration; overlaps expert Stage14 training 294/300 and internal dev 6/300; NOT fully independent generalization)"
+        },
+        "medium": {
+          "expert_name": "Medium",
+          "checkpoint": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt",
+          "checkpoint_sha256": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+          "closed_loop_success_count": 95,
+          "closed_loop_n_tasks": 300,
+          "Q_SR": 0.31666666666666665,
+          "dev_macro_f1": 0.5994739901581578,
+          "prior_journal_sha256": "1f52755bf2cb7c3b330fd520bdbc5c22cfb6c3ffa857208dca5b3f791c812aa0",
+          "prior_calibration_task_set": "fixed Dev-300 (training-side calibration; overlaps expert Stage14 training 294/300 and internal dev 6/300; NOT fully independent generalization)"
+        },
+        "ts": {
+          "expert_name": "Transformer-S",
+          "checkpoint": "/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt",
+          "checkpoint_sha256": "92f7e9caf135ee8c2a5cc19b219b19ec3e619730abb3a764b85dde88eb37e938",
+          "closed_loop_success_count": 181,
+          "closed_loop_n_tasks": 300,
+          "Q_SR": 0.6033333333333334,
+          "dev_macro_f1": 0.6459113914100157,
+          "prior_journal_sha256": "c1ff7f7465f8ed7acd5418e0805f9d4ba0a13700fef91c38e8b661d55d9e012a",
+          "prior_calibration_task_set": "fixed Dev-300 (training-side calibration; overlaps expert Stage14 training 294/300 and internal dev 6/300; NOT fully independent generalization)"
+        },
+        "tm": {
+          "expert_name": "Transformer-M",
+          "checkpoint": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt",
+          "checkpoint_sha256": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+          "closed_loop_success_count": 150,
+          "closed_loop_n_tasks": 300,
+          "Q_SR": 0.5,
+          "dev_macro_f1": 0.6421292805855306,
+          "prior_journal_sha256": "873d1acdfa1e97a40c6d57baadbbe10e3887cf6e3db970e778da2253752dbf91",
+          "prior_calibration_task_set": "fixed Dev-300 (training-side calibration; overlaps expert Stage14 training 294/300 and internal dev 6/300; NOT fully independent generalization)"
+        },
+        "large": {
+          "expert_name": "Large",
+          "checkpoint": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt",
+          "checkpoint_sha256": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b",
+          "closed_loop_success_count": 166,
+          "closed_loop_n_tasks": 300,
+          "Q_SR": 0.5533333333333333,
+          "dev_macro_f1": 0.6394591636780703,
+          "prior_journal_sha256": "e3c0015dee60bfc61d4b834b8189d77ec4c8a944e739e8edcfe98f24626e7d33",
+          "prior_calibration_task_set": "fixed Dev-300 (training-side calibration; overlaps expert Stage14 training 294/300 and internal dev 6/300; NOT fully independent generalization)"
+        }
+      },
+      "history_sr_feature_in_state": "reward.sr_base = H_raw (unclipped, identical K10-A state index 128; independent of expert SR)",
+      "history_sr_window": 100,
+      "history_sr_prior_mean": 0.5,
+      "history_sr_prior_weight": 20.0,
+      "zero_service_rule": "T_i=0 failure -> G_i=0, L_i=null; included in mean reward/SR; excluded from avg single-step latency",
+      "schedule": 4000,
+      "extra_uav_ms": 0.00365,
+      "extra_energy_j": 5.475e-05,
+      "initialization": "from Episode 0 random initialization; no K10/K11/historical weights loaded",
+      "save_frequency": {
+        "last_every": 100,
+        "stage_every": 500,
+        "milestone_every": 1000
+      },
+      "seed": 42
+    },
+    "p9d": {
+      "state_dim": 159,
+      "train_tasks": 1000,
+      "rounds": 4,
+      "round_size": 1000,
+      "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+      "orders_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+      "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d"
+    }
+  },
+  "verified_parameters": {
+    "gamma": 1.0,
+    "gae_lambda_used_by_ppo": 0.99,
+    "generic_gae_lambda_field_unused_for_ppo": 0.95,
+    "ppo_clip": 0.2,
+    "ppo_rollout_buffer_threshold": 2048,
+    "ppo_minibatch": 128,
+    "ppo_epochs": 4,
+    "lr_actor": 0.0003,
+    "optimizer": "Adam(ac.parameters(), lr=lr_actor) from train_p7.make_agents",
+    "ppo_entropy": 0.001,
+    "ppo_target_kl": 0.02,
+    "value_loss_coefficient": 0.5,
+    "gradient_clipping": 1.0,
+    "advantage_normalization": "global over current rollout buffer mean/std(unbiased=False), +1e-8, then clamp [-10,10]",
+    "return_construction": "returns = unnormalized_adv + stored_VAL; value target; gamma=1.0",
+    "terminal_truncation_handling": "chunks split at terminal flag; terminal rows use v_next=0 and (1-terminal)=0 bootstrap; step_cap is treated as terminal failure by env/reward (recorded truncation=True in diagnostics)",
+    "hidden": 256,
+    "state_dim": 159,
+    "action_dim": 10,
+    "feasibility_mask": "masked_softmax with NEG_INF on infeasible; all-zero mask -> no action -> env.step(None)",
+    "optimizer_step_only_in_training_update": true
+  },
+  "network": {
+    "class": "nets17.ActorCritic17",
+    "layers": [
+      "Linear(159,256)",
+      "ReLU",
+      "Linear(256,256)",
+      "ReLU",
+      "pi: Linear(256,10)",
+      "v: Linear(256,1)"
+    ],
+    "shared_body": true,
+    "shared_parameters": [
+      "body.0.weight",
+      "body.0.bias",
+      "body.2.weight",
+      "body.2.bias"
+    ],
+    "actor_specific_parameters": [
+      "pi.weight",
+      "pi.bias"
+    ],
+    "critic_specific_parameters": [
+      "v.weight",
+      "v.bias"
+    ],
+    "state_shapes": {
+      "body.0.weight": [
+        256,
+        159
+      ],
+      "body.0.bias": [
+        256
+      ],
+      "body.2.weight": [
+        256,
+        256
+      ],
+      "body.2.bias": [
+        256
+      ],
+      "pi.weight": [
+        10,
+        256
+      ],
+      "pi.bias": [
+        10
+      ],
+      "v.weight": [
+        1,
+        256
+      ],
+      "v.bias": [
+        1
+      ]
+    },
+    "parameter_count": 109579,
+    "checkpoint_state_keys": [
+      "ac"
+    ]
+  },
+  "implementation_checks": {
+    "uses_gamma_bootstrap": true,
+    "uses_gae_lambda": true,
+    "advantage_mean_zero_std_one": true,
+    "advantage_clip_10": true,
+    "returns_equal_adv_plus_val": true,
+    "value_loss_weight_0_5": true,
+    "grad_clip_1": true,
+    "early_stop_1_5x_target_kl": true,
+    "chunk_split_at_terminal": true,
+    "actor_critic_shared_body": true,
+    "zero_service_reward_0": true,
+    "terminal_comp_0_9_plus_0_1S": true,
+    "ppo_buffer_adds_terminal_comp_to_last_transition": true,
+    "deterministic_argmax_eval": true
+  },
+  "source_functions": {
+    "ppo_update_p9_signature": "(ag, buf, device, cfg, gamma=1.0, gae_lambda=0.99)",
+    "ppo_update_p9_sha256": "9dc29518aba4ea3582c45dbb29b49bd99eb84ac3f3cb887cfc8453017d593657",
+    "actor_critic_source_sha256": "dca91981875c5a57d76713130cea631074d65ff4795cc56d4648a925da1ff22c",
+    "k10_reward_step_sha256": "a727b81a7ce8e57cfd6614bb879b7c22b222e6472c92de73c7b388a4ceeba163",
+    "k10_ppo_buffer_add_sha256": "2bc493d3b0793d6a45bc7ca7041b390e348e1730200619d05a654ff4817c425e",
+    "run_episode_k10_ext_sha256": "784cec980076d0976422627f900c2154185444e815b0639519a1197274012c3d"
+  },
+  "reward_code": {
+    "class": "k10_common.K10Reward",
+    "config": "K10-A",
+    "alpha": 0.1,
+    "beta": 0.9,
+    "lambda_hist": 0.0,
+    "d_ref_ms": 400.0,
+    "gamma": 1.0,
+    "episode_formula": "G_i=0.1*S_i+0.9*(1-L_i/400) for T_i>0; zero-service T_i=0 failure -> 0",
+    "step_formula": "r_latency,t=-0.9*(c_t-c_{t-1}); terminal(T>0) terminal_comp=0.9+0.1*S_i; terminal zero-service(T=0)=0",
+    "special_cases_from_actual_code": {
+      "no_feasible_initial": "env.step(None), T=0 -> r=0,r_lat=0,term=0; no transition appended to PPO buffer",
+      "no_feasible_after_action": "second env.step(None) terminates; if T>0 reward step adds terminal_comp=0.9+0.1*S (S=0) and both step rewards are merged into the previous transition row in PPO buffer",
+      "energy_budget_exhausted": "env terminates with failure; reward.step(done=True,T>0,success=False) applies r_latency and terminal_comp=0.9",
+      "step_cap": "env.done=True failure='step_cap'; treated as terminal by PPO buffer/reward (no bootstrap); marked truncation in diagnostic rows",
+      "zero_service_terminal": "r=0,r_lat=0,term=0; decomposition r_S=0,r_L=0",
+      "success": "env.success=True only nav action stop within STOP_RADIUS; terminal_comp=1.0 (0.9+0.1)"
+    }
+  },
+  "key_terms": {
+    "uses_gamma_bootstrap": true,
+    "uses_gae_lambda": true,
+    "advantage_mean_zero_std_one": true,
+    "advantage_clip_10": true,
+    "returns_equal_adv_plus_val": true,
+    "value_loss_weight_0_5": true,
+    "grad_clip_1": true,
+    "early_stop_1_5x_target_kl": true,
+    "chunk_split_at_terminal": true,
+    "actor_critic_shared_body": true,
+    "zero_service_reward_0": true,
+    "terminal_comp_0_9_plus_0_1S": true,
+    "ppo_buffer_adds_terminal_comp_to_last_transition": true,
+    "deterministic_argmax_eval": true
+  },
+  "notes": [
+    "Config has both gae_lambda=0.95 (generic field) and ppo_gae_lambda=0.99; trainer and ppo_update_p9 actually pass cfg['ppo_gae_lambda'], so PPO lambda=0.99.",
+    "PPO update is invoked only when len(ppo_buf)>=2048 at episode boundary in trainer; residual buffer updated at training end.",
+    "ActorCritic17 has a shared body for pi and v heads; actor and critic are NOT separate networks.",
+    "No parameter update is performed in this diagnostic experiment; all analysis uses frozen checkpoints."
+  ],
+  "source_files": {
+    "train_p9k11.py": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/scripts/train_p9k11.py",
+      "exists": true,
+      "sha256": "38d146bc6744df1e7af9bf7dbec98a4546a7f611c325c26a938140a4bbc9e06f",
+      "bytes": 37837
+    },
+    "k11_common.py": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/scripts/k11_common.py",
+      "exists": true,
+      "sha256": "bad5e587f7a00b3978a0e5d9f06960053aaa9f242068f1b6304b8092e31fbfa0",
+      "bytes": 17499
+    },
+    "k10_common.py": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/scripts/k10_common.py",
+      "exists": true,
+      "sha256": "9405e4104af9b674897b68f7f01b69cf4e918c596d084803527e21a601a3d796",
+      "bytes": 24526
+    },
+    "k10_ext_common.py": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/scripts/k10_ext_common.py",
+      "exists": true,
+      "sha256": "ca164261a9ea6b6ec60492467acfba5b7db80f08d54981b28b8dd1b364f2e307",
+      "bytes": 14324
+    },
+    "updates_p9.py": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9/scripts/updates_p9.py",
+      "exists": true,
+      "sha256": "abd6df77351997dd86ae98718948d2c5758cb9b87fc589075ca3b5f1cf86ac9a",
+      "bytes": 9906
+    },
+    "train17c.py": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17c/train17c.py",
+      "exists": true,
+      "sha256": "b4172d5ea74f66e9ac303a600a903a73bdf322d4de19b4d89fe25bee4cc05926",
+      "bytes": 36297
+    },
+    "nets17.py": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17c/nets17.py",
+      "exists": true,
+      "sha256": "a49aca1ecd262ecdf8faa6e4398212820b769dfa701bd78b50f3303b073a99b9",
+      "bytes": 3038
+    },
+    "env17.py": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/src/env17.py",
+      "exists": true,
+      "sha256": "b72c39d66e0f01f49fce26c058ef1761a3c6714331bc9da4ca93800173def759",
+      "bytes": 23087
+    },
+    "env16.py": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/16_cumulative_e2e_association/p1/env16.py",
+      "exists": true,
+      "sha256": "ee8399a3c12d37a363851c720044b994607738d37d01f4bee7db224a3ad6911b",
+      "bytes": 15315
+    },
+    "ext_eval_worker.py": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_extension/scripts/ext_eval_worker.py",
+      "exists": true,
+      "sha256": "803e9b697fdb736719b9c7277021472c3bb0c38119f0433795c36a36286b0a44",
+      "bytes": 39505
+    },
+    "train_p7.py": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p7/train_p7.py",
+      "exists": true,
+      "sha256": "786cc18647e23f358e94b1308f8d4ed5260acf26f2fe2a50220e8714a49a3ba8",
+      "bytes": 14036
+    }
+  },
+  "quality_source": {
+    "generated_at": "2026-12-25 09:54:51",
+    "prior_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+    "prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914",
+    "pool_config_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/configs/expert_pool_stage14r.json",
+    "pool_config_sha256": "13b7055dd03142ae872f9f2e7eba1d2d2287d652023d7039cdcd1a4faac417f7",
+    "expert_order": [
+      "small",
+      "medium",
+      "ts",
+      "tm",
+      "large"
+    ],
+    "q_sr": {
+      "small": 0.4633333384990692,
+      "medium": 0.3166666626930237,
+      "ts": 0.6033333539962769,
+      "tm": 0.5,
+      "large": 0.5533333420753479
+    },
+    "q_f1": {
+      "small": 0.61324542760849,
+      "medium": 0.5994740128517151,
+      "ts": 0.6459113955497742,
+      "tm": 0.6421293020248413,
+      "large": 0.6394591927528381
+    },
+    "no_val_seen_or_val_unseen_used": true,
+    "frozen": true,
+    "expert_checks": {
+      "small": {
+        "expert_name": "Small",
+        "checkpoint": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt",
+        "checkpoint_sha256": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+        "closed_loop_success_count": 139,
+        "closed_loop_n_tasks": 300,
+        "Q_SR": 0.4633333333333333,
+        "dev_macro_f1": 0.6132454103678778,
+        "prior_journal_sha256": "91fe3e1e49404f3d373e853464982d2f8b082d13b008caa139658bd35c1c264f",
+        "prior_calibration_task_set": "fixed Dev-300 (training-side calibration; overlaps expert Stage14 training 294/300 and internal dev 6/300; NOT fully independent generalization)"
+      },
+      "medium": {
+        "expert_name": "Medium",
+        "checkpoint": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt",
+        "checkpoint_sha256": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+        "closed_loop_success_count": 95,
+        "closed_loop_n_tasks": 300,
+        "Q_SR": 0.31666666666666665,
+        "dev_macro_f1": 0.5994739901581578,
+        "prior_journal_sha256": "1f52755bf2cb7c3b330fd520bdbc5c22cfb6c3ffa857208dca5b3f791c812aa0",
+        "prior_calibration_task_set": "fixed Dev-300 (training-side calibration; overlaps expert Stage14 training 294/300 and internal dev 6/300; NOT fully independent generalization)"
+      },
+      "ts": {
+        "expert_name": "Transformer-S",
+        "checkpoint": "/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt",
+        "checkpoint_sha256": "92f7e9caf135ee8c2a5cc19b219b19ec3e619730abb3a764b85dde88eb37e938",
+        "closed_loop_success_count": 181,
+        "closed_loop_n_tasks": 300,
+        "Q_SR": 0.6033333333333334,
+        "dev_macro_f1": 0.6459113914100157,
+        "prior_journal_sha256": "c1ff7f7465f8ed7acd5418e0805f9d4ba0a13700fef91c38e8b661d55d9e012a",
+        "prior_calibration_task_set": "fixed Dev-300 (training-side calibration; overlaps expert Stage14 training 294/300 and internal dev 6/300; NOT fully independent generalization)"
+      },
+      "tm": {
+        "expert_name": "Transformer-M",
+        "checkpoint": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt",
+        "checkpoint_sha256": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+        "closed_loop_success_count": 150,
+        "closed_loop_n_tasks": 300,
+        "Q_SR": 0.5,
+        "dev_macro_f1": 0.6421292805855306,
+        "prior_journal_sha256": "873d1acdfa1e97a40c6d57baadbbe10e3887cf6e3db970e778da2253752dbf91",
+        "prior_calibration_task_set": "fixed Dev-300 (training-side calibration; overlaps expert Stage14 training 294/300 and internal dev 6/300; NOT fully independent generalization)"
+      },
+      "large": {
+        "expert_name": "Large",
+        "checkpoint": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt",
+        "checkpoint_sha256": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b",
+        "closed_loop_success_count": 166,
+        "closed_loop_n_tasks": 300,
+        "Q_SR": 0.5533333333333333,
+        "dev_macro_f1": 0.6394591636780703,
+        "prior_journal_sha256": "e3c0015dee60bfc61d4b834b8189d77ec4c8a944e739e8edcfe98f24626e7d33",
+        "prior_calibration_task_set": "fixed Dev-300 (training-side calibration; overlaps expert Stage14 training 294/300 and internal dev 6/300; NOT fully independent generalization)"
+      }
+    }
+  }
+}
