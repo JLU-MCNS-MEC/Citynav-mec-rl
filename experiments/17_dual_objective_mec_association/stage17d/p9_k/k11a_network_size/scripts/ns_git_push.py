@@ -29,9 +29,13 @@ ROOT = fc.ROOT
 REL = str(ROOT.relative_to(REPO))
 SLUG = "JLU-MCNS-MEC/Citynav-mec-rl"
 BRANCH = fc.CONFIG["branch"]
+# Local DNS may resolve github.com to an unreachable edge IP; pin a verified working
+# GitHub HTTPS edge IP for git transport commands only (REST API continues via api.github.com).
+GITHUB_RESOLVE = "github.com:443:20.205.243.166"
 
 
 def git(args, timeout=300):
+    args = ["-c", f"http.curloptResolve={GITHUB_RESOLVE}"] + list(args)
     try:
         r = subprocess.run(["git"] + args, cwd=str(REPO), capture_output=True, text=True, timeout=timeout)
         return r.returncode, r.stdout, r.stderr

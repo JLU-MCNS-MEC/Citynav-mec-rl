@@ -1,6 +1,6 @@
 # K11-A-NetSize — Training Consistency Audit
 
-Generated at: 2026-12-26 04:03:41
+Generated at: 2026-12-26 04:24:08
 
 - 12 groups × 4000 episodes = 48,000 episode rows; 8 new groups + 4 original baseline first-4000 reuse.
 - Task order aligned across all 12 groups: **True**.

@@ -1,7 +1,7 @@
 # K11-A-NetSize — 最终实验报告（Final Report）
 
 - 实验名称：**K11-A-NetSize**（网络容量及隐藏层结构敏感性对照实验）
-- 生成时间：2026-12-26 04:04:01（北京时间）
+- 生成时间：2026-12-26 04:24:28（北京时间）
 - 实验范围：严格训练型敏感性实验。仅改变隐藏层宽度（双隐藏层 [128,128]、[256,128]；原始 [256,256] 复用前 4000 Episode）与训练长度（统一 4000 Episode，LR/epsilon 调度周期仍为 4000）；**不开展任何闭环验证**（无 Dev-300/C1/Val-Seen/Val-Unseen/Test/固定策略测试），**不重新训练原始 256-256**，不训练其他算法/结构，不续训 >4000，不改奖励、状态、环境、冻结专家/预测器、任务顺序、batch/replay/warmup/gamma/n-step/policy delay/SAC 温度设置。
 - 基线来源：原 K11-A 衰减学习率版本 [256,256] 前 4000 Episode（历史 key dqn 实际为 Double DQN；DDQN 实现经 `updates_p9.dqn_target` 核实为在线 Q 选动作、目标 Q 估值；FixedLR 数据未使用）。
 
