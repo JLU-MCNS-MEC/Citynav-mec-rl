@@ -1,10 +1,10 @@
 {
   "schema": "k11a_netsize_completion_manifest_v1",
   "experiment": "K11-A-NetSize",
-  "generated_at": "2026-12-26 04:24:29",
+  "generated_at": "2026-12-26 04:24:49",
   "status": "complete",
   "final_report": "K11A_NETSIZE_FINAL_REPORT.md",
-  "final_report_sha256": "708c63f3cfeb83c244d47dc7b24638bde5eef117ebeae438859593eb6b819f7e",
+  "final_report_sha256": "7172c964de1976b005e7c8e72a3558b2179fda1d711fbba6afa50d00fefc0fd9",
   "scope": {
     "no_closed_loop": true,
     "no_dev300": true,
@@ -625,7 +625,8 @@
             "2_N8",
             "2_N5",
             "2_N6",
-            "3_hidden_256_128"
+            "3_hidden_256_128",
+            "4"
           ],
           "required": [
             "1",
@@ -638,9 +639,10 @@
             "2_N7",
             "2_N8",
             "3_hidden_128_128",
-            "3_hidden_256_128"
+            "3_hidden_256_128",
+            "4"
           ],
-          "last_commit": "dfca3ae3207691ce338f9654005e0b642c4b034a"
+          "last_commit": "e2be8aa2449a35dc49b6ce41a4e56650a7f668fd"
         }
       },
       {
@@ -797,8 +799,8 @@
   ],
   "git": {
     "branch": "exp/citynav-mec-fixed50m-topdown",
-    "stage4_results_commit": null,
-    "stage4_results_remote_verified": null,
+    "stage4_results_commit": "e2be8aa2449a35dc49b6ce41a4e56650a7f668fd",
+    "stage4_results_remote_verified": true,
     "staged_pushes": {
       "1": {
         "commit": "e94223b0a81cfb38ed030cbc8bb60ffa08cc45e7",
@@ -843,10 +845,100 @@
       "3_hidden_256_128": {
         "commit": "dfca3ae3207691ce338f9654005e0b642c4b034a",
         "remote_verified": true
+      },
+      "4": {
+        "commit": "e2be8aa2449a35dc49b6ce41a4e56650a7f668fd",
+        "remote_verified": true
       }
     }
   },
-  "stop_status": null,
+  "stop_status": {
+    "time": "2026-12-26 04:24:48",
+    "signals": [
+      {
+        "pid": 791303,
+        "marker": "ns_ops.py"
+      },
+      {
+        "pid": 735702,
+        "marker": "ns_watchdog.py"
+      }
+    ],
+    "still_alive": [],
+    "eval_procs": [],
+    "netsize_training_procs": [],
+    "autopilot_pid": 1631822,
+    "ops_stopped": true,
+    "watchdog_stopped": true,
+    "autopilot_stop_flag": true,
+    "no_netsize_training_procs": true,
+    "ppo_untouched": {
+      "ok": true,
+      "ppo_finalized": true,
+      "ppo_all_eval_done": true,
+      "ppo_eval_procs": 0,
+      "ppo_pipeline_state": {
+        "pipeline": {
+          "A": {
+            "status": "done",
+            "screen_attempts": 1,
+            "val_attempts": 1,
+            "screen_pid": null,
+            "gpu": 0,
+            "screen_started_at": "2026-12-25 19:52:22",
+            "screen_started_epoch": 1798199542.6611655,
+            "c1_done": true,
+            "selected_episode": 6000,
+            "selected_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/A/stage_6000.pt",
+            "selected_checkpoint_sha256": "c4f655c155e64079bb0812b36732c330defd1999b3066d0130b42f2c6dfa3b3b",
+            "c1_done_at": "2026-12-25 21:46:35",
+            "waiting_free_mib": 15127.0,
+            "val_pid": null,
+            "val_started_at": "2026-12-25 21:51:06",
+            "val_started_epoch": 1798206666.3523018,
+            "done_at": "2026-12-25 23:30:18"
+          },
+          "B": {
+            "status": "done",
+            "screen_attempts": 1,
+            "val_attempts": 1,
+            "screen_pid": null,
+            "gpu": 1,
+            "screen_started_at": "2026-12-25 19:52:22",
+            "screen_started_epoch": 1798199542.6726198,
+            "c1_done": true,
+            "selected_episode": 1000,
+            "selected_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/B/stage_1000.pt",
+            "selected_checkpoint_sha256": "e924c384f7d5d6c0a9e6e5ffe86a2710bd102cf6ad0e149b028447ccf6a53514",
+            "c1_done_at": "2026-12-25 22:04:44",
+            "val_pid": null,
+            "val_started_at": "2026-12-25 22:06:14",
+            "val_started_epoch": 1798207574.82146,
+            "done_at": "2026-12-26 00:05:37"
+          },
+          "C": {
+            "status": "done",
+            "screen_attempts": 1,
+            "val_attempts": 1,
+            "screen_pid": null,
+            "gpu": 2,
+            "screen_started_at": "2026-12-25 19:52:22",
+            "screen_started_epoch": 1798199542.6816258,
+            "c1_done": true,
+            "selected_episode": 6000,
+            "selected_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/C/stage_6000.pt",
+            "selected_checkpoint_sha256": "b287861e60d88069a420177eb2a7ba771ed14abc57c0f991ae4e68e236d4c46b",
+            "c1_done_at": "2026-12-25 21:55:39",
+            "val_pid": null,
+            "val_started_at": "2026-12-25 21:57:10",
+            "val_started_epoch": 1798207030.2014215,
+            "done_at": "2026-12-25 23:40:53"
+          }
+        },
+        "started": "2026-12-25 19:52:22"
+      }
+    }
+  },
   "server_root": "/data/citynav_mec/runs/p9_k/k11a_network_size",
   "exclusions": "Training/analysis only; no Dev-300/C1/Val-Seen/Val-Unseen/Test/fixed-policy evaluation; no PPO/other algorithm retraining; no other hidden shapes; no >4000 continuation; reward/state/environment unchanged; FixedLR not used.",
   "notes": [
