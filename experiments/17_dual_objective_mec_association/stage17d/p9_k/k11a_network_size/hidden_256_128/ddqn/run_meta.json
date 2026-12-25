@@ -1,0 +1,52 @@
+{
+  "experiment_name": "K11-A-NetSize",
+  "task_name": "K11-A-NetSize-256-128-DDQN",
+  "algorithm": "ddqn",
+  "base_algorithm": "dqn",
+  "hidden_dims": [
+    256,
+    128
+  ],
+  "episodes": 4000,
+  "schedule": 4000,
+  "seed": 42,
+  "device_arg": "cuda",
+  "argv": [
+    "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_network_size/scripts/netsize_train.py",
+    "--variant",
+    "K11-A",
+    "--algorithm",
+    "ddqn",
+    "--hidden-dims",
+    "256,128",
+    "--task-name",
+    "K11-A-NetSize-256-128-DDQN",
+    "--episodes",
+    "4000",
+    "--seed",
+    "42",
+    "--device",
+    "cuda",
+    "--out",
+    "/data/citynav_mec/runs/p9_k/k11a_network_size/runs/K11-A-NetSize-256-128-DDQN",
+    "--save-every",
+    "100",
+    "--schedule",
+    "4000"
+  ],
+  "started_at": "2026-12-26 00:30:57",
+  "started_epoch": 1798216257.6553457,
+  "gpu_visible": "1",
+  "gpu_name": "NVIDIA GeForce RTX 5090",
+  "network_params": {
+    "q": 75146,
+    "qt": 75146
+  },
+  "status": "done",
+  "finished_at": "2026-12-26 03:32:32",
+  "finished_epoch": 1798227152.8999205,
+  "total_training_time_sec": 10895.244575500488,
+  "final_episode": 4000,
+  "n_updates": 67606,
+  "n_history_rows": 4000
+}

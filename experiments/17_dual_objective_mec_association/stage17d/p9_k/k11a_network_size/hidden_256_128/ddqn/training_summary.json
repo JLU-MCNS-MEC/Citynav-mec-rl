@@ -1,0 +1,44 @@
+{
+  "experiment": "K11-A-NetSize",
+  "experiment_name": "K11-A-NetSize",
+  "task_name": "K11-A-NetSize-256-128-DDQN",
+  "base_experiment": "K11-A",
+  "config_name": "K11-A-NetSize",
+  "variant": "K11-A",
+  "algorithm": "ddqn",
+  "base_algorithm": "dqn",
+  "hidden_dims": [
+    256,
+    128
+  ],
+  "double_dqn": true,
+  "netsize": {
+    "only_structural_change": true,
+    "lr_schedule": "original K11-A linear decay over 4000 episodes",
+    "epsilon_schedule": "linear 1.0->0.05 over 4000 (unchanged)"
+  },
+  "episodes": 4000,
+  "final_episode": 4000,
+  "reward_family": "K10",
+  "alpha": 0.1,
+  "beta": 0.9,
+  "lambda_hist": 0.0,
+  "d_ref_ms": 400.0,
+  "gamma": 1.0,
+  "state_dim": 159,
+  "state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+  "max_reward_identity_diff": 7.771561172376096e-16,
+  "max_step_sum_identity_diff": 2.220446049250313e-16,
+  "zero_service_count": 0,
+  "seed": 42,
+  "n_updates": 67606,
+  "final_buffer_audit": {
+    "size": 50000,
+    "max_abs_reward_identity_diff": 0.0,
+    "nonterminal_terminal_bad": 0,
+    "bad_terminal_comp": 0,
+    "bad_zero_service_rows": 0,
+    "finite": true,
+    "pass": true
+  }
+}
