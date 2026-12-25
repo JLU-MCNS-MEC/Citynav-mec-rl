@@ -1,0 +1,129 @@
+{
+  "schema": "k11a_fixed_lr_config_v1",
+  "experiment_name": "K11-A-FixedLR",
+  "base_experiment": "K11-A",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "repo_root": "/home/zhangty/workspaces/Citynav-mec-rl",
+  "experiment_root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_fixed_lr",
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k11a_fixed_lr",
+  "server_log_root": "/data/citynav_mec/logs/p9_k/k11a_fixed_lr",
+  "algorithms": [
+    "ddpg",
+    "td3",
+    "sac"
+  ],
+  "algorithm_labels": {
+    "ddpg": "K11-A-FixedLR-DDPG",
+    "td3": "K11-A-FixedLR-TD3",
+    "sac": "K11-A-FixedLR-SAC"
+  },
+  "launch_priority": [
+    "ddpg",
+    "td3",
+    "sac"
+  ],
+  "episodes": 5000,
+  "seed": 42,
+  "state_dim": 159,
+  "action_dim": 10,
+  "schedule_epsilon": 4000,
+  "fixed_lr": {
+    "actor_lr": 0.0001,
+    "critic_lr": 0.0001,
+    "sac_alpha_optimizer_lr": 0.0003,
+    "lr_schedule": "none (fixed 1e-4 entire 5000 episodes)",
+    "sac_alpha_init": 0.0003,
+    "sac_alpha_min": 1e-05,
+    "sac_alpha_max": 0.001,
+    "sac_target_entropy_coef": 0.5,
+    "sac_auto_alpha": true
+  },
+  "original_k11a": {
+    "ddpg": {
+      "history_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ddpg/history.jsonl",
+      "history_sha256": "7a480e597c98d1e2e6ed96f3287c84a4bfa5e24827a5f8ba38647bf3d0d8bbcc",
+      "effective_config_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ddpg/effective_config.json",
+      "effective_config_sha256": "49b3692cb5b511dd27a6df316fc78897d325e0a6a454f7c212b6052d61f1ff9f",
+      "n_episodes": 5000
+    },
+    "td3": {
+      "history_path": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_td3/history.jsonl",
+      "history_sha256": "86d4dc5949165d88df02e092b7d5a4857e2f1f2ece3004dfdb6e57a2e1a844ef",
+      "effective_config_path": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_td3/effective_config.json",
+      "effective_config_sha256": "3acd511d39ad4e62c8aec33954fa97bd2931528a0a50407af1f64e614a39dccd",
+      "n_episodes": 5000
+    },
+    "sac": {
+      "history_path": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_sac/history.jsonl",
+      "history_sha256": "1485c50a336826ac9dd3a551eee3542030c0d0ba8ed377a145bfe85b37a65ea2",
+      "effective_config_path": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_sac/effective_config.json",
+      "effective_config_sha256": "bf12583cc813e4d9b7234508327a51fc797871be68cc972df11654445e0bea70",
+      "n_episodes": 5000
+    }
+  },
+  "training_config_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17c/train_config.json",
+  "training_config_sha256": "afd4860223e21ece9c2ef89532b6cb43a96e9423f53d771e6826da88f5f43a7a",
+  "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+  "orders_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+  "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+  "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+  "env_config_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+  "gpu_scheduler": {
+    "check_interval_sec": 180,
+    "report_every_sec": 1800,
+    "min_free_mib": {
+      "ddpg": 10000,
+      "td3": 10000,
+      "sac": 10000
+    },
+    "reserve_mib": 1800,
+    "prefer_gpu_order": [
+      "0",
+      "2",
+      "1"
+    ],
+    "notes": "Measured DDPG formal peak ~8180 MiB; scheduler requires >=10000 MiB free before launching each FixedLR training process; never touches PPO/other users.",
+    "measured_ddpg_peak_mib": 8180,
+    "required_free_mib": 10000
+  },
+  "expected_common_config": {
+    "state_dim": 159,
+    "action_dim": 10,
+    "hidden": [
+      256,
+      256
+    ],
+    "activation": "ReLU",
+    "optimizer": "Adam",
+    "gamma": 1.0,
+    "batch": 128,
+    "replay_cap": 50000,
+    "warmup": 2000,
+    "update_every": 4,
+    "grad_clip": 1.0,
+    "tau": 0.005,
+    "seed": 42,
+    "episodes": 5000,
+    "epsilon_init": 1.0,
+    "epsilon_final": 0.05,
+    "epsilon_decay_episodes": 4000,
+    "td3_policy_delay": 2,
+    "sac_alpha_init": 0.0003,
+    "sac_alpha_min": 1e-05,
+    "sac_alpha_max": 0.001,
+    "sac_eta": 0.5,
+    "sac_alpha_optimizer_lr": 0.0003
+  },
+  "baseline_history_episode_cap": 5000,
+  "smoke": {
+    "unit_tests_passed": 16,
+    "actual_environment_episodes": {
+      "ddpg": 1,
+      "td3": 1,
+      "sac": 1
+    },
+    "actual_environment_device": "cpu",
+    "actual_smoke_all_passed": true,
+    "note": "Actual smoke runs warmup=20,batch=8 overrides; not part of formal 5000-episode runs."
+  }
+}
