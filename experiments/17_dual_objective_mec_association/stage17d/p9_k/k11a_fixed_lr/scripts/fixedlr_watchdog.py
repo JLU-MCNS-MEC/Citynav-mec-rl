@@ -193,7 +193,7 @@ def check_resources():
     state = fc.read_json(OPS / "state.json", {}) or {}
     waiting = [a for a in fc.ALGOS if (state.get("tasks") or {}).get(a, {}).get("status") in ("waiting_gpu", "queued", "waiting_retry")
                and not (fc.RUNS[a] / "DONE").exists()]
-    max_free = max((d["mem_free_mib"] for d in info.values()), default=0.0)
+    max_free = max((d["free_mib"] for d in info.values()), default=0.0)
     if waiting and max_free >= 10000:
         anomaly("resource_available", f"waiting={waiting} max_free={max_free:.0f}MiB", "ops will launch on next check")
     return snap
