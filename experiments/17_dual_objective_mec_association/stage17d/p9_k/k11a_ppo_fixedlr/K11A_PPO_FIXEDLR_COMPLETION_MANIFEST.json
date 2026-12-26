@@ -1,0 +1,128 @@
+{
+  "schema": "k11a_ppo_fixedlr_completion_manifest_v1",
+  "experiment": "K11-A-PPO-FixedLR",
+  "generated_at": "2026-12-27 01:07:21",
+  "status": "final_results_commit_pending",
+  "scope": {
+    "training_only": true,
+    "exact_new_training_tasks": 2,
+    "total_episodes": 12000,
+    "no_fixed_1e4_ppo": true,
+    "no_original_ppo_retraining": true,
+    "no_non_ppo_retraining": true,
+    "no_ppo_d1_d3": true,
+    "no_ppo_e_f": true,
+    "no_dev300": true,
+    "no_c1": true,
+    "no_val_seen": true,
+    "no_val_unseen": true,
+    "no_test": true,
+    "no_historical_overwrite": true,
+    "no_reward_change": true,
+    "no_state_change": true,
+    "no_action_space_change": true,
+    "no_expert_predictor_change": true
+  },
+  "training": {
+    "formal_tasks": [
+      "K11-A-PPO-FixedLR-2",
+      "K11-A-PPO-FixedLR-3"
+    ],
+    "episodes_per_task": 6000,
+    "total_episodes": 12000,
+    "seed": 42,
+    "state_dim": 159,
+    "action_dim": 10,
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "reward": "K10-A G_i=0.1*S_i+0.9*(1-L_i/400), unchanged",
+    "variant_config": {
+      "fixedlr_2": {
+        "task_name": "K11-A-PPO-FixedLR-2",
+        "hidden_dims": [
+          256,
+          256
+        ],
+        "fixed_lr": 0.0002,
+        "lr_mode": "fixed_2e-4_all_optimizers_all_episodes",
+        "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_fixedlr/runs/K11-A-PPO-FixedLR-2",
+        "history_rows": 6000,
+        "history_sha256": "7fca480045d6cbb56d7f1c1034a60377d33bcf13d94b7f27e882032d9fefc0c2",
+        "ck_ok": true,
+        "stages_ok": true
+      },
+      "fixedlr_3": {
+        "task_name": "K11-A-PPO-FixedLR-3",
+        "hidden_dims": [
+          256,
+          256
+        ],
+        "fixed_lr": 0.0003,
+        "lr_mode": "fixed_3e-4_all_optimizers_all_episodes",
+        "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_fixedlr/runs/K11-A-PPO-FixedLR-3",
+        "history_rows": 6000,
+        "history_sha256": "ce2d63a748e4e51d066a1e14f3be2b175b5830f482c33a47bc2bbc6a10e6841d",
+        "ck_ok": true,
+        "stages_ok": true
+      }
+    },
+    "historical_original_ppo": {
+      "source_history": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/history.jsonl",
+      "rows_used": 6000,
+      "note": "first 6000 rows of same seed=42 Original K11-A PPO trajectory; rows1-5000 verified vs D_ppo and GD reproduction; rows5001-6000 resumed from D_ppo last.pt ep5000; LR 3e-4->1e-4 over4000 then constant1e-4",
+      "audit": "audit/HISTORICAL_PPO_REFERENCE_AUDIT.md"
+    },
+    "historical_netdepth_baselines": {
+      "ddqn": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/ddqn/history.jsonl.gz",
+      "ddpg": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/ddpg/history.jsonl.gz",
+      "td3": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/td3/history.jsonl.gz",
+      "sac": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/sac/history.jsonl.gz"
+    }
+  },
+  "metrics": {
+    "ppo_window_metrics": "data/ppo_window_metrics.csv",
+    "ppo_improvements_stability": "data/ppo_improvements_stability.csv",
+    "update_stability_by_phase": "data/update_stability_by_phase.csv",
+    "lr_consistency": "lr_consistency_summary.csv",
+    "seven_algorithms": "data/seven_algorithms_curves_first5000.csv",
+    "action_concentration": "data/action_concentration.csv",
+    "analysis_summary": "data/analysis_summary.json"
+  },
+  "artifacts": {
+    "final_report": "K11A_PPO_FIXEDLR_FINAL_REPORT.md",
+    "completion_manifest": "K11A_PPO_FIXEDLR_COMPLETION_MANIFEST.json",
+    "lr_audit": [
+      "LR_CONSISTENCY_AUDIT.md",
+      "lr_consistency_summary.csv"
+    ],
+    "audit_dir": "audit",
+    "reports_dir": "reports",
+    "data_dir": "data",
+    "plots_dir": "plots",
+    "plots_source_dir": "plots/source",
+    "plots_manifest": "plots/plots_manifest.json",
+    "exported_task_dirs": {
+      "fixedlr_2": "ppo_fixedlr_2",
+      "fixedlr_3": "ppo_fixedlr_3"
+    },
+    "large_checkpoints_server_only": {
+      "fixedlr_2": "/data/citynav_mec/runs/p9_k/k11a_ppo_fixedlr/runs/K11-A-PPO-FixedLR-2",
+      "fixedlr_3": "/data/citynav_mec/runs/p9_k/k11a_ppo_fixedlr/runs/K11-A-PPO-FixedLR-3"
+    },
+    "server_ops": "/data/citynav_mec/runs/p9_k/k11a_ppo_fixedlr/ops",
+    "server_logs": "/data/citynav_mec/logs/p9_k/k11a_ppo_fixedlr"
+  },
+  "acceptance_checklist": "final_status/acceptance_checklist.json",
+  "acceptance_summary": {
+    "items_total": 22,
+    "items_passed_before_push": 19
+  },
+  "git": {
+    "branch": "exp/citynav-mec-fixed50m-topdown",
+    "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
+    "results_commit": null,
+    "metadata_commit": null
+  }
+}

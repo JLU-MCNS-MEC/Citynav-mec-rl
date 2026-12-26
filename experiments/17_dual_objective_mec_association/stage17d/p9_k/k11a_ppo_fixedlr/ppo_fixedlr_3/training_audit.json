@@ -1,0 +1,67 @@
+{
+  "time": "2026-12-27 01:06:42",
+  "task_name": "K11-A-PPO-FixedLR-3",
+  "variant": "fixedlr_3",
+  "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_fixedlr/runs/K11-A-PPO-FixedLR-3",
+  "history_rows": 6000,
+  "episodes_contiguous": true,
+  "target_ok": true,
+  "done_file": true,
+  "hidden_dims_expected": [
+    256,
+    256
+  ],
+  "fixed_lr_configured": 0.0003,
+  "lr_min": 0.0003,
+  "lr_max": 0.0003,
+  "lr_distinct_values": [
+    0.0003
+  ],
+  "lr_deviation_episodes": 0,
+  "lr_abnormal_episodes": [],
+  "checkpoint_last": {
+    "episode": 6000,
+    "updates": 200,
+    "variant": "fixedlr_3",
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "fixed_lr": 0.0003,
+    "optimizer_lrs": [
+      0.0003
+    ],
+    "has_ppo_buf": true,
+    "lr_meta": {
+      "fixed_lr": 0.0003,
+      "lr_now": 0.0003,
+      "lr_mode": "fixed_3e-4_all_optimizers_all_episodes",
+      "lr_param_groups": [
+        0.0003
+      ],
+      "lr_schedule_disabled": true,
+      "scheduler": null,
+      "lr_anomalies": []
+    },
+    "rng_keys": [
+      "cuda",
+      "numpy",
+      "python",
+      "torch"
+    ]
+  },
+  "n_stage_checkpoints_found": 12,
+  "n_required_stage_checkpoints": 12,
+  "diagnostics": {
+    "n_update_files": 200,
+    "n_minibatches": 12772,
+    "minibatches_csv": "minibatches.csv.gz",
+    "updates_summary_csv": "updates_summary.csv.gz",
+    "minibatches_bytes": 1556384,
+    "updates_bytes": 38270,
+    "early_stop_updates": 0,
+    "mean_actual_ppo_epochs": 4.0
+  },
+  "errors": [],
+  "pass": true
+}

@@ -1,0 +1,43 @@
+{
+  "experiment": "K11-A-PPO-FixedLR",
+  "task_name": "K11-A-PPO-FixedLR-2",
+  "variant": "fixedlr_2",
+  "algorithm": "ppo",
+  "episodes": 6000,
+  "final_episode": 6000,
+  "state_dim": 159,
+  "hidden_dims": [
+    256,
+    256
+  ],
+  "fixed_lr": 0.0002,
+  "lr_mode": "fixed_2e-4_all_optimizers_all_episodes",
+  "reward_family": "K10",
+  "alpha": 0.1,
+  "beta": 0.9,
+  "lambda_hist": 0.0,
+  "d_ref_ms": 400.0,
+  "gamma": 1.0,
+  "seed": 42,
+  "max_reward_identity_diff": 8.326672684688674e-16,
+  "max_step_sum_identity_diff": 2.220446049250313e-16,
+  "zero_service_count": 0,
+  "n_updates": 213,
+  "final_buffer_audit": {
+    "n": 0,
+    "size": 0,
+    "max_abs_reward_identity_diff": 0.0,
+    "nonterminal_comp_nonzero": 0,
+    "bad_terminal_comp": 0,
+    "bad_zero_service_rows": 0,
+    "positive_r_latency": 0,
+    "finite": true,
+    "pass": true
+  },
+  "elapsed_sec": 14708.971442222595,
+  "elapsed_this_process_sec": 14708.971442222595,
+  "ep_per_min": 24.474858858356875,
+  "log_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_fixedlr/runs/K11-A-PPO-FixedLR-2/gradient_logs",
+  "lr_anomalies": [],
+  "lr_consistency_ok": true
+}
