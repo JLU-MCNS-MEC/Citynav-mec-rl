@@ -1,0 +1,378 @@
+{
+  "time": "2026-12-26 20:36:51",
+  "experiment": "K11-A-PPO-FixedLR",
+  "historical_reference": {
+    "time": "2026-12-26 20:36:53",
+    "original_5000_history": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/history.jsonl",
+    "original_5000_rows": 5000,
+    "original_5000_sha256": "2adf191ef6ba7f6fc6852e1bb57272e8259535b5f8d197df5d517608c0c687e1",
+    "extended_7000_history": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/history.jsonl",
+    "extended_7000_rows": 7000,
+    "extended_7000_sha256": "0abeb97f3109d43fca7fa2655252bc258a1d251b053710eee3ae848859422094",
+    "gradient_diagnostic_5000_history": "/data/citynav_mec/runs/p9_k/k11a_ppo_gradient_diagnostic/runs/K11-A-PPO-Gradient-Diagnostic/history.jsonl",
+    "gradient_diagnostic_5000_rows": 5000,
+    "gradient_diagnostic_5000_sha256": "1ecb7c7126b06c134bdeda038ba3149ec4d22ec57fe360f35f32d27430b9e9d8",
+    "d5000_vs_e7000_first5000_field_diffs": {},
+    "g5000_vs_d5000_field_diffs": {},
+    "g5000_vs_e7000_first5000_field_diffs": {},
+    "extended_contiguous_1_7000": true,
+    "first_6000_contiguous": true,
+    "resume_source": {
+      "task_id": "K11-A-7000_ppo",
+      "experiment": "K11-A",
+      "algorithm": "ppo",
+      "variant": "K11-A-7000",
+      "resume_source": "original_episode_5000_last_pt",
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/last.pt",
+      "checkpoint_sha256": "e06f4e95fcf23004623bec7f44f65052767c560d49f1b7b54cd3d970ec661ba7",
+      "checkpoint_internal_episode": 5000,
+      "original_history_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/history.jsonl",
+      "original_history_sha256": "2adf191ef6ba7f6fc6852e1bb57272e8259535b5f8d197df5d517608c0c687e1",
+      "original_history_rows": 5000,
+      "original_config_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/effective_config.json",
+      "original_config_sha256": "8b75707e8ffb87bf0b3d20be0aaf6df835ef665225afdc6029f49556a448f850",
+      "original_gpu_index": 0,
+      "original_visible_gpu_count": 1,
+      "extension_trainer_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/scripts/train_p9k11.py",
+      "extension_trainer_sha256": "38d146bc6744df1e7af9bf7dbec98a4546a7f611c325c26a938140a4bbc9e06f",
+      "original_trainer_script_sha256": "38d146bc6744df1e7af9bf7dbec98a4546a7f611c325c26a938140a4bbc9e06f",
+      "created_at": "2026-12-21 11:02:33",
+      "formal_fresh": true
+    },
+    "d_ppo_last_pt_sha256": "e06f4e95fcf23004623bec7f44f65052767c560d49f1b7b54cd3d970ec661ba7",
+    "extended_first6000_lr_deviation_episodes": 0,
+    "extended_first6000_lr_key": [
+      [
+        1,
+        0.0003
+      ],
+      [
+        100,
+        0.0002950487621905476
+      ],
+      [
+        4000,
+        9.999999999999999e-05
+      ],
+      [
+        4001,
+        9.999999999999999e-05
+      ],
+      [
+        5000,
+        9.999999999999999e-05
+      ],
+      [
+        5001,
+        9.999999999999999e-05
+      ],
+      [
+        5500,
+        9.999999999999999e-05
+      ],
+      [
+        6000,
+        9.999999999999999e-05
+      ]
+    ],
+    "original_ppo_reference_rule": "Original PPO first 6000 = k10a_k11a_extended_training_7000/K11-A-7000/ppo/history.jsonl rows 1..6000; rows 1..5000 exact match to verified Original PPO (D_ppo and GD reproduction); rows 5001..6000 continue same run from D_ppo last.pt episode 5000; LR schedule 3e-4->1e-4 over episodes 1..4000, then constant 1e-4; seed 42 only; no mixed seeds.",
+    "pass": true
+  },
+  "identity_update": [
+    {
+      "lr": 0.0002,
+      "buffer_rows": 1004,
+      "param_max_abs_err": 0.0,
+      "param_max_rel_err": 0.0,
+      "optimizer_state_max_abs_err": 0.0,
+      "optimizer_state_max_rel_err": 0.0,
+      "network_logits_after_max_abs_err": 0.0,
+      "network_value_after_max_abs_err": 0.0,
+      "last_metric_errors": {
+        "approx_kl": {
+          "orig": 0.010566562414169312,
+          "new": 0.010566562414169312,
+          "abs_err": 0.0
+        },
+        "clip_frac": {
+          "orig": 0.10185185074806213,
+          "new": 0.10185185074806213,
+          "abs_err": 0.0
+        },
+        "grad_pi": {
+          "orig": 0.41937163958298207,
+          "new": 0.41937163958298207,
+          "abs_err": 0.0
+        },
+        "loss_pi": {
+          "orig": 0.009022202342748642,
+          "new": 0.009022202342748642,
+          "abs_err": 0.0
+        },
+        "loss_v": {
+          "orig": 0.0013779307482764125,
+          "new": 0.0013779307482764125,
+          "abs_err": 0.0
+        },
+        "policy_entropy": {
+          "orig": 2.175067901611328,
+          "new": 2.175067901611328,
+          "abs_err": 0.0
+        },
+        "ppo_epochs_done": {
+          "orig": 4.0,
+          "new": 4.0,
+          "abs_err": 0.0
+        }
+      },
+      "new_logging_only_keys": {
+        "explained_variance": 0.7056878209114075,
+        "grad_norm_after_clip": 0.41937163958298207,
+        "grad_norm_before_clip": 0.41937163958298207,
+        "gradient_clipping_triggered": false,
+        "loss": 0.009711167775094509,
+        "target_kl_early_stop": false
+      },
+      "actual_ppo_epochs": 4,
+      "actual_minibatch_count": 32,
+      "target_kl_early_stop": false,
+      "update_lr": 0.0002,
+      "update_policy_loss": -0.0109566977553186,
+      "update_value_loss": 0.0023496349931519944,
+      "update_entropy": 2.1846500262618065,
+      "update_advantage_mean": 0.04934856295585632,
+      "update_advantage_std": 0.04811280965805054,
+      "update_gradient_norm_before_clip": 0.484388400658967,
+      "update_gradient_norm_after_clip": 0.484388400658967,
+      "update_explained_variance": 0.6411793101578951,
+      "pass": true
+    },
+    {
+      "lr": 0.0003,
+      "buffer_rows": 1004,
+      "param_max_abs_err": 0.0,
+      "param_max_rel_err": 0.0,
+      "optimizer_state_max_abs_err": 0.0,
+      "optimizer_state_max_rel_err": 0.0,
+      "network_logits_after_max_abs_err": 0.0,
+      "network_value_after_max_abs_err": 0.0,
+      "last_metric_errors": {
+        "approx_kl": {
+          "orig": 0.00915223266929388,
+          "new": 0.00915223266929388,
+          "abs_err": 0.0
+        },
+        "clip_frac": {
+          "orig": 0.09259258955717087,
+          "new": 0.09259258955717087,
+          "abs_err": 0.0
+        },
+        "grad_pi": {
+          "orig": 0.31987870731362017,
+          "new": 0.31987870731362017,
+          "abs_err": 0.0
+        },
+        "loss_pi": {
+          "orig": 0.006461892277002335,
+          "new": 0.006461892277002335,
+          "abs_err": 0.0
+        },
+        "loss_v": {
+          "orig": 0.001291296910494566,
+          "new": 0.001291296910494566,
+          "abs_err": 0.0
+        },
+        "policy_entropy": {
+          "orig": 2.1726319789886475,
+          "new": 2.1726319789886475,
+          "abs_err": 0.0
+        },
+        "ppo_epochs_done": {
+          "orig": 4.0,
+          "new": 4.0,
+          "abs_err": 0.0
+        }
+      },
+      "new_logging_only_keys": {
+        "explained_variance": 0.7376922369003296,
+        "grad_norm_after_clip": 0.31987870731362017,
+        "grad_norm_before_clip": 0.31987870731362017,
+        "gradient_clipping_triggered": false,
+        "loss": 0.007107540965080261,
+        "target_kl_early_stop": false
+      },
+      "actual_ppo_epochs": 4,
+      "actual_minibatch_count": 32,
+      "target_kl_early_stop": false,
+      "update_lr": 0.0003,
+      "update_policy_loss": -0.012445650369045325,
+      "update_value_loss": 0.0027599569912126753,
+      "update_entropy": 2.1824396178126335,
+      "update_advantage_mean": 0.04934856295585632,
+      "update_advantage_std": 0.04811280965805054,
+      "update_gradient_norm_before_clip": 0.48363522421564464,
+      "update_gradient_norm_after_clip": 0.48363522421564464,
+      "update_explained_variance": 0.6545083969831467,
+      "pass": true
+    }
+  ],
+  "checkpoint_roundtrip": [
+    {
+      "variant": "fixedlr_2",
+      "fixed_lr": 0.0002,
+      "param_err": 0.0,
+      "optimizer_err": 0.0,
+      "buffer_roundtrip": true,
+      "lr_restored": true,
+      "meta_roundtrip": true,
+      "pass": true
+    },
+    {
+      "variant": "fixedlr_3",
+      "fixed_lr": 0.0003,
+      "param_err": 0.0,
+      "optimizer_err": 0.0,
+      "buffer_roundtrip": true,
+      "lr_restored": true,
+      "meta_roundtrip": true,
+      "pass": true
+    }
+  ],
+  "task_order_files": {
+    "train_tasks": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+    "round_orders": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+    "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+    "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d"
+  },
+  "checks": [
+    {
+      "check": "fixedlr_2_Architecture_ActorCritic17_256_256",
+      "pass": true,
+      "detail": {
+        "params": 109579,
+        "hidden": [
+          256,
+          256
+        ]
+      }
+    },
+    {
+      "check": "fixedlr_2_Initial_Optimizer_LR_0.0002",
+      "pass": true,
+      "detail": {
+        "lr": [
+          0.0002
+        ],
+        "betas": "[(0.9, 0.999)]",
+        "eps": [
+          1e-08
+        ],
+        "wd": [
+          0.0
+        ]
+      }
+    },
+    {
+      "check": "fixedlr_3_Architecture_ActorCritic17_256_256",
+      "pass": true,
+      "detail": {
+        "params": 109579,
+        "hidden": [
+          256,
+          256
+        ]
+      }
+    },
+    {
+      "check": "fixedlr_3_Initial_Optimizer_LR_0.0003",
+      "pass": true,
+      "detail": {
+        "lr": [
+          0.0003
+        ],
+        "betas": "[(0.9, 0.999)]",
+        "eps": [
+          1e-08
+        ],
+        "wd": [
+          0.0
+        ]
+      }
+    },
+    {
+      "check": "Fixed_LR_6000_episode_simulation",
+      "pass": true,
+      "detail": {
+        "fixedlr_2": 0.0002,
+        "fixedlr_3": 0.0003
+      }
+    },
+    {
+      "check": "Historical_Original_PPO_6000_same_trajectory_contiguous",
+      "pass": true,
+      "detail": {
+        "diffs": {
+          "d_e": {},
+          "g_d": {},
+          "g_e": {}
+        },
+        "lr_dev": 0
+      }
+    },
+    {
+      "check": "Original_vs_new_update_identity_lr_0.0002",
+      "pass": true,
+      "detail": {
+        "param_err": 0.0,
+        "opt_err": 0.0,
+        "out_err": 0.0
+      }
+    },
+    {
+      "check": "Original_vs_new_update_identity_lr_0.0003",
+      "pass": true,
+      "detail": {
+        "param_err": 0.0,
+        "opt_err": 0.0,
+        "out_err": 0.0
+      }
+    },
+    {
+      "check": "checkpoint_save_load_roundtrip_both_variants",
+      "pass": true,
+      "detail": [
+        {
+          "variant": "fixedlr_2",
+          "fixed_lr": 0.0002,
+          "param_err": 0.0,
+          "optimizer_err": 0.0,
+          "buffer_roundtrip": true,
+          "lr_restored": true,
+          "meta_roundtrip": true,
+          "pass": true
+        },
+        {
+          "variant": "fixedlr_3",
+          "fixed_lr": 0.0003,
+          "param_err": 0.0,
+          "optimizer_err": 0.0,
+          "buffer_roundtrip": true,
+          "lr_restored": true,
+          "meta_roundtrip": true,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "check": "Config_and_scope_consistency",
+      "pass": true,
+      "detail": {
+        "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+        "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+        "cfg_ok": true,
+        "scope_ok": true
+      }
+    }
+  ],
+  "all_pass": true
+}

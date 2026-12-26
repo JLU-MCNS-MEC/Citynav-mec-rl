@@ -1,0 +1,120 @@
+{
+  "schema": "k11a_ppo_fixedlr_config_v1",
+  "experiment_name": "K11-A-PPO-FixedLR",
+  "repo": "/home/zhangty/workspaces/Citynav-mec-rl",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k11a_ppo_fixedlr",
+  "server_log_root": "/data/citynav_mec/logs/p9_k/k11a_ppo_fixedlr",
+  "repo_root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_fixedlr",
+  "historical": {
+    "original_ppo_5000_history": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/history.jsonl",
+    "original_ppo_7000_history": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/history.jsonl",
+    "original_ppo_7000_dir": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo",
+    "original_ppo_7000_effective_config": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/effective_config.json",
+    "original_ppo_7000_resume_source": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/resume_source.json",
+    "gradient_diagnostic_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_gradient_diagnostic",
+    "gradient_diagnostic_history": "/data/citynav_mec/runs/p9_k/k11a_ppo_gradient_diagnostic/runs/K11-A-PPO-Gradient-Diagnostic/history.jsonl",
+    "gradient_diagnostic_logs": "/data/citynav_mec/runs/p9_k/k11a_ppo_gradient_diagnostic/runs/K11-A-PPO-Gradient-Diagnostic/gradient_logs",
+    "reference_rollout_buffer_checkpoint": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/stage_500.pt",
+    "netdepth_histories": {
+      "ddqn": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/ddqn/history.jsonl.gz",
+      "ddpg": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/ddpg/history.jsonl.gz",
+      "td3": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/td3/history.jsonl.gz",
+      "sac": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/sac/history.jsonl.gz"
+    },
+    "ppo_d_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_d",
+    "ppo_d_report": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_d/K11A_PPO_D_FINAL_REPORT.md",
+    "ppo_d_window_metrics": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_d/data/ppo_window_metrics.csv",
+    "previous_reports": {
+      "ppo_diagnostic": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_diagnostic/K11A_PPO_DIAGNOSTIC_FINAL_REPORT.md",
+      "ppo_gradient_diagnostic": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_gradient_diagnostic/K11A_PPO_GRADIENT_DIAGNOSTIC_FINAL_REPORT.md",
+      "netdepth": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/K11A_NETDEPTH_FIXEDLR_FINAL_REPORT.md",
+      "ppo_d": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_d/K11A_PPO_D_FINAL_REPORT.md"
+    }
+  },
+  "training": {
+    "variant": "K11-A",
+    "state_dim": 159,
+    "action_dim": 10,
+    "seed": 42,
+    "episodes": 6000,
+    "lr_schedule_reference_episodes": 4000,
+    "hidden_dims": [256, 256],
+    "hidden": 256,
+    "activation": "ReLU",
+    "optimizer": "Adam",
+    "adam_betas": [0.9, 0.999],
+    "adam_eps": 1e-8,
+    "adam_weight_decay": 0.0,
+    "gamma": 1.0,
+    "ppo_gae_lambda": 0.99,
+    "ppo_clip": 0.2,
+    "ppo_rollout": 2048,
+    "ppo_minibatch": 128,
+    "ppo_epochs": 4,
+    "ppo_entropy": 0.001,
+    "value_loss_coef": 0.5,
+    "ppo_target_kl": 0.02,
+    "target_kl_stop_multiplier": 1.5,
+    "grad_clip_norm": 1.0,
+    "reward": "K10-A G_i=0.1*S_i+0.9*(1-L_i/400), L_i=D_i/T_i, T_i>0; zero-service T=0 failure G=0; unchanged",
+    "original_ppo_reference": {
+      "hidden_dims": [256, 256],
+      "lr_schedule": "linear 3e-4 -> 1e-4 over episodes 1..4000, constant 1e-4 after",
+      "comparison_episodes": 6000,
+      "source_history": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/history.jsonl",
+      "note": "first 5000 rows exact verified Original PPO (GD reproduction/audit); rows 5001-6000 from same continued run resumed from D_ppo last.pt episode 5000; no independent seed concatenation"
+    }
+  },
+  "tasks": [
+    {
+      "id": "PPO-FixedLR-2",
+      "tag": "fixedlr_2",
+      "task_name": "K11-A-PPO-FixedLR-2",
+      "variant": "fixedlr_2",
+      "hidden_dims": [256, 256],
+      "fixed_lr": 0.0002,
+      "lr_mode": "fixed_2e-4_all_optimizers_all_episodes",
+      "preferred_gpu": 0,
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_fixedlr/runs/K11-A-PPO-FixedLR-2",
+      "local_dir": "ppo_fixedlr_2"
+    },
+    {
+      "id": "PPO-FixedLR-3",
+      "tag": "fixedlr_3",
+      "task_name": "K11-A-PPO-FixedLR-3",
+      "variant": "fixedlr_3",
+      "hidden_dims": [256, 256],
+      "fixed_lr": 0.0003,
+      "lr_mode": "fixed_3e-4_all_optimizers_all_episodes",
+      "preferred_gpu": 1,
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_fixedlr/runs/K11-A-PPO-FixedLR-3",
+      "local_dir": "ppo_fixedlr_3"
+    }
+  ],
+  "reporting": {
+    "interval_minutes": 30,
+    "watchdog_interval_sec": 120,
+    "stale_report_seconds": 2700
+  },
+  "scope": {
+    "training_only": true,
+    "exact_new_training_tasks": 2,
+    "total_episodes": 12000,
+    "no_fixed_1e4_ppo": true,
+    "no_original_ppo_retraining": true,
+    "no_non_ppo_retraining": true,
+    "no_ppo_d1_d3": true,
+    "no_ppo_e_f": true,
+    "no_dev300": true,
+    "no_c1": true,
+    "no_val_seen": true,
+    "no_val_unseen": true,
+    "no_test": true,
+    "no_historical_overwrite": true,
+    "no_reward_change": true,
+    "no_state_change": true,
+    "no_action_space_change": true,
+    "no_expert_predictor_change": true
+  }
+}

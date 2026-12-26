@@ -1,0 +1,12 @@
+# Historical Original PPO 6000-Episode Reference Audit
+- Time: 2026-12-26 20:36:53
+- Original 5000 history: `/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/history.jsonl` rows=5000 sha256=2adf191ef6ba7f6fc6852e1bb57272e8259535b5f8d197df5d517608c0c687e1
+- Extended 7000 history: `/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/history.jsonl` rows=7000 sha256=0abeb97f3109d43fca7fa2655252bc258a1d251b053710eee3ae848859422094
+- Gradient-Diagnostic verified 5000 history: `/data/citynav_mec/runs/p9_k/k11a_ppo_gradient_diagnostic/runs/K11-A-PPO-Gradient-Diagnostic/history.jsonl` rows=5000 sha256=1ecb7c7126b06c134bdeda038ba3149ec4d22ec57fe360f35f32d27430b9e9d8
+- Field diffs: D_ppo5000 vs Extended first5000={}; GD5000 vs D_ppo5000={}; GD5000 vs Extended first5000={}
+- Extended resume_source: resume_source=original_episode_5000_last_pt, checkpoint=/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/last.pt, checkpoint_internal_episode=5000, checkpoint_sha256_match=True
+- Episodes contiguous 1..7000: True; first6000 contiguous: True; duplicate episodes: False
+- Original LR schedule deviation episodes first6000: 0; LR key: [(1, 0.0003), (100, 0.0002950487621905476), (4000, 9.999999999999999e-05), (4001, 9.999999999999999e-05), (5000, 9.999999999999999e-05), (5001, 9.999999999999999e-05), (5500, 9.999999999999999e-05), (6000, 9.999999999999999e-05)]
+- Reward/SR/latency field equality checks: episode_reward, success, avg_single_step_latency_ms, cumulative_e2e_ms, reward components, task_id/task_order, learning_rate all matched between the three sources for first 5000 rows.
+- Decision: reuse rows 1..6000 of the same seed=42 Original K11-A PPO trajectory as historical Original PPO control; rows 1..5000 verified against GD reproduction, rows 5001..6000 are the same continued run resumed from D_ppo last.pt episode 5000; no independent seeds concatenated, no interpolation/imputation, no re-smoothing.
+- PASS: True
