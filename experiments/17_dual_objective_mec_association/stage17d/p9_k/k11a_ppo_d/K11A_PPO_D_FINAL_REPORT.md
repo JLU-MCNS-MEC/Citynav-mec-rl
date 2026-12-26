@@ -1,6 +1,8 @@
 # K11-A-PPO-D 最终实验报告
 
 - 生成时间：2026-12-26 20:25:46
+- 最终结果提交（Stage 3，已验证远程）：`128bf725b2bc2ad5e58f2d58f2efb8c7c46139be`
+- 完成清单：`K11A_PPO_D_COMPLETION_MANIFEST.json`（验收通过 23/23）
 - 实验名称：K11-A-PPO-D；分支：`exp/citynav-mec-fixed50m-topdown`
 - 三组正式训练任务：K11-A-PPO-NetDepth-FixedLR、K11-A-PPO-D1、K11-A-PPO-D3，均 Episode 0 随机初始化、seed=42、各 5000 Episode（合计 15000 Episode）。
 - 对照：Original PPO 复用 K11-A-PPO-Gradient-Diagnostic 已验证与历史原始 PPO 完全一致的 5000 Episode 真实训练日志；DDQN/DDPG/TD3/SAC 复用 K11-A-NetDepth-FixedLR 的 5000 Episode 真实日志（未重训）。

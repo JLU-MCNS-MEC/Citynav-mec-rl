@@ -1,0 +1,489 @@
+{
+  "time": "2026-12-26 20:29:38",
+  "ok": true,
+  "items_total": 23,
+  "items_passed": 23,
+  "items": [
+    {
+      "id": 1,
+      "item": "PPO-NetDepth-FixedLR完成5000 Episode",
+      "pass": true,
+      "detail": 5000
+    },
+    {
+      "id": 2,
+      "item": "PPO-D1完成5000 Episode",
+      "pass": true,
+      "detail": 5000
+    },
+    {
+      "id": 3,
+      "item": "PPO-D3完成5000 Episode",
+      "pass": true,
+      "detail": 5000
+    },
+    {
+      "id": 4,
+      "item": "三组均从Episode 0独立初始化训练",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "id": 5,
+      "item": "网络结构及学习率实际核验通过",
+      "pass": true,
+      "detail": {
+        "arch_ok": true,
+        "audit": true
+      }
+    },
+    {
+      "id": 6,
+      "item": "D1原始梯度恢复测试通过",
+      "pass": true,
+      "detail": {
+        "projection_enabled": false,
+        "n_minibatches": 32,
+        "param_max_abs_err": 0.0,
+        "param_max_rel_err": 0.0,
+        "optimizer_state_max_abs_err": 0.0,
+        "optimizer_state_max_rel_err": 0.0,
+        "last_metric_errors": {
+          "approx_kl": {
+            "orig": 0.00915223266929388,
+            "d1": 0.00915223266929388,
+            "abs_err": 0.0
+          },
+          "clip_frac": {
+            "orig": 0.09259258955717087,
+            "d1": 0.09259258955717087,
+            "abs_err": 0.0
+          },
+          "grad_pi": {
+            "orig": 0.31987870731362017,
+            "d1": 0.31987870731362017,
+            "abs_err": 0.0
+          },
+          "loss_pi": {
+            "orig": 0.006461892277002335,
+            "d1": 0.006461892277002335,
+            "abs_err": 0.0
+          },
+          "loss_v": {
+            "orig": 0.001291296910494566,
+            "d1": 0.001291296910494566,
+            "abs_err": 0.0
+          },
+          "policy_entropy": {
+            "orig": 2.1726319789886475,
+            "d1": 2.1726319789886475,
+            "abs_err": 0.0
+          },
+          "ppo_epochs_done": {
+            "orig": 4.0,
+            "d1": 4.0,
+            "abs_err": 0.0
+          }
+        },
+        "grad_identity_max_abs_err": 1.3125720670359442e-06,
+        "grad_identity_max_rel_err": 3.90102904963545e-06,
+        "scalar_surrogate_identity_max_abs_err": 4.70131635663118e-07,
+        "reward_row_identity_max_err": 4.768371586472142e-08,
+        "val_pointwise_identity_max_err": 5.364418032005602e-08,
+        "adv_raw_identity_max_err": 2.585351467215835e-07,
+        "adv_used_identity_max_err": 4.76837158203125e-06,
+        "elapsed_original_sec": 0.2104358673095703,
+        "elapsed_d1_sec": 0.32843780517578125,
+        "pass": true
+      }
+    },
+    {
+      "id": 7,
+      "item": "D1真实投影更新验证通过",
+      "pass": true,
+      "detail": {
+        "projection_triggered_in_single_full_batch": true,
+        "update_n_projection_triggered": 1,
+        "update_n_projection_applied": 1,
+        "triggered_mb_actual_backward_source": [
+          "projected_policy_grad_plus_original_entropy_value"
+        ],
+        "non_triggered_actual_backward_source": [],
+        "max_applied_descent_grad_recon_err": 0.0,
+        "manual_reference_param_max_abs_err": 0.0,
+        "manual_reference_param_max_rel_err": 0.0,
+        "manual_reference_optimizer_max_abs_err": 0.0,
+        "manual_reference_optimizer_max_rel_err": 0.0,
+        "projection_unit_dot_negative": true,
+        "projection_unit_orthogonality_abs": 8.58306884765625e-06,
+        "pass": true
+      }
+    },
+    {
+      "id": 8,
+      "item": "D3相同lambda优势恢复测试通过",
+      "pass": true,
+      "detail": {
+        "full": {
+          "label": "full",
+          "n_rows": 1004,
+          "n_chunks": 19,
+          "n_minibatches": 32,
+          "param_max_abs_err": 1.1175870895385742e-07,
+          "param_max_rel_err": 7.402326304413267e-07,
+          "optimizer_state_max_abs_err": 3.4691765904426575e-08,
+          "optimizer_state_max_rel_err": 3.28520510458585e-11,
+          "instrumented_reference_vs_original_param_max_abs_err": 0.0,
+          "instrumented_reference_vs_original_opt_max_abs_err": 0.0,
+          "last_metric_errors": {
+            "approx_kl": {
+              "orig": 0.00915223266929388,
+              "d3": 0.009152223356068134,
+              "abs_err": 9.313225746154785e-09
+            },
+            "clip_frac": {
+              "orig": 0.09259258955717087,
+              "d3": 0.09259258955717087,
+              "abs_err": 0.0
+            },
+            "grad_pi": {
+              "orig": 0.31987870731362017,
+              "d3": 0.3198784214873925,
+              "abs_err": 2.8582622768613675e-07
+            },
+            "loss_pi": {
+              "orig": 0.006461892277002335,
+              "d3": 0.006461868993937969,
+              "abs_err": 2.3283064365386963e-08
+            },
+            "loss_v": {
+              "orig": 0.001291296910494566,
+              "d3": 0.001291296910494566,
+              "abs_err": 0.0
+            },
+            "policy_entropy": {
+              "orig": 2.1726319789886475,
+              "d3": 2.1726317405700684,
+              "abs_err": 2.384185791015625e-07
+            },
+            "ppo_epochs_done": {
+              "orig": 4.0,
+              "d3": 4.0,
+              "abs_err": 0.0
+            }
+          },
+          "minibatch_metric_errors": {
+            "policy_loss": {
+              "max_abs_err": 4.507601261138916e-07,
+              "max_rel_err": 3.4795643746440634e-06
+            },
+            "value_loss": {
+              "max_abs_err": 5.3551048040390015e-09,
+              "max_rel_err": 1.0590873098685018e-06
+            },
+            "entropy": {
+              "max_abs_err": 4.76837158203125e-07,
+              "max_rel_err": 2.1664878772545962e-07
+            },
+            "approx_kl": {
+              "max_abs_err": 4.284083843231201e-08,
+              "max_rel_err": 3.1064925220984735e-06
+            },
+            "clip_fraction": {
+              "max_abs_err": 0.0,
+              "max_rel_err": 0.0
+            },
+            "gradient_norm": {
+              "max_abs_err": 6.633557674828872e-07,
+              "max_rel_err": 9.398621218166006e-07
+            }
+          },
+          "reward_row_identity_max_err": 4.768371586472142e-08,
+          "val_pointwise_identity_max_err": 5.364418032005602e-08,
+          "adv_raw_identity_max_err_vs_original": 2.60770320892334e-07,
+          "adv_used_identity_max_err_vs_original": 4.887580871582031e-06,
+          "update_reported_adv_restore_identity_max_err": 2.60770320892334e-07,
+          "chunk_boundary_adv_raw_max_err": 2.2863969206809998e-07,
+          "interior_adv_raw_max_err": 2.60770320892334e-07,
+          "first_minibatch_policy_grad_cos": 1.0000004768371582,
+          "first_minibatch_policy_grad_norm_rel_err": 9.796589493706377e-08,
+          "single_adam_step_after_param_max_abs_err": 7.450580596923828e-09,
+          "single_adam_step_after_param_max_rel_err": 4.9331679077694926e-08,
+          "single_adam_step_loss_errors": {
+            "policy_loss_abs_err": 4.470348358154297e-08,
+            "value_loss_abs_err": 0.0,
+            "entropy_abs_err": 0.0
+          },
+          "pass": true
+        },
+        "truncated_prefix": {
+          "label": "truncated",
+          "n_rows": 900,
+          "n_chunks": 16,
+          "n_minibatches": 32,
+          "param_max_abs_err": 7.450580596923828e-08,
+          "param_max_rel_err": 4.982234348759195e-07,
+          "optimizer_state_max_abs_err": 4.423782229423523e-08,
+          "optimizer_state_max_rel_err": 4.189187717257124e-11,
+          "instrumented_reference_vs_original_param_max_abs_err": 0.0,
+          "instrumented_reference_vs_original_opt_max_abs_err": 0.0,
+          "last_metric_errors": {
+            "approx_kl": {
+              "orig": 0.013834760524332523,
+              "d3": 0.013834772631525993,
+              "abs_err": 1.210719347000122e-08
+            },
+            "clip_frac": {
+              "orig": 0.0,
+              "d3": 0.0,
+              "abs_err": 0.0
+            },
+            "grad_pi": {
+              "orig": 1.9762686319822051,
+              "d3": 1.9762686469297621,
+              "abs_err": 1.4947556969957532e-08
+            },
+            "loss_pi": {
+              "orig": -0.3882790803909302,
+              "d3": -0.38827770948410034,
+              "abs_err": 1.3709068298339844e-06
+            },
+            "loss_v": {
+              "orig": 0.0010380255989730358,
+              "d3": 0.0010380363091826439,
+              "abs_err": 1.0710209608078003e-08
+            },
+            "policy_entropy": {
+              "orig": 2.2192628383636475,
+              "d3": 2.2192623615264893,
+              "abs_err": 4.76837158203125e-07
+            },
+            "ppo_epochs_done": {
+              "orig": 4.0,
+              "d3": 4.0,
+              "abs_err": 0.0
+            }
+          },
+          "minibatch_metric_errors": {
+            "policy_loss": {
+              "max_abs_err": 1.4007091522216797e-06,
+              "max_rel_err": 1.5485304841075305e-06
+            },
+            "value_loss": {
+              "max_abs_err": 2.8870999813079834e-08,
+              "max_rel_err": 3.368837255601724e-06
+            },
+            "entropy": {
+              "max_abs_err": 4.76837158203125e-07,
+              "max_rel_err": 2.1486285894586348e-07
+            },
+            "approx_kl": {
+              "max_abs_err": 1.2479722499847412e-07,
+              "max_rel_err": 9.020547595707673e-06
+            },
+            "clip_fraction": {
+              "max_abs_err": 0.0,
+              "max_rel_err": 0.0
+            },
+            "gradient_norm": {
+              "max_abs_err": 3.1872974450841696e-06,
+              "max_rel_err": 6.897183424364029e-07
+            }
+          },
+          "reward_row_identity_max_err": 4.1723251298364517e-08,
+          "val_pointwise_identity_max_err": 5.364418032005602e-08,
+          "adv_raw_identity_max_err_vs_original": 2.644956111907959e-07,
+          "adv_used_identity_max_err_vs_original": 5.662441253662109e-06,
+          "update_reported_adv_restore_identity_max_err": 2.644956111907959e-07,
+          "chunk_boundary_adv_raw_max_err": 1.73225998878479e-07,
+          "interior_adv_raw_max_err": 2.644956111907959e-07,
+          "first_minibatch_policy_grad_cos": 1.0000009536743164,
+          "first_minibatch_policy_grad_norm_rel_err": 4.909543140499244e-07,
+          "single_adam_step_after_param_max_abs_err": 7.450580596923828e-09,
+          "single_adam_step_after_param_max_rel_err": 4.9790922935501536e-08,
+          "single_adam_step_loss_errors": {
+            "policy_loss_abs_err": 1.2665987014770508e-07,
+            "value_loss_abs_err": 0.0,
+            "entropy_abs_err": 0.0
+          },
+          "pass": true
+        }
+      }
+    },
+    {
+      "id": 9,
+      "item": "D3真实差异化GAE验证通过",
+      "pass": true,
+      "detail": {
+        "lambda_S": 1.0,
+        "lambda_L": 0.99,
+        "critic_gae_lambda_original": 0.99,
+        "adv_D3_raw_vs_original_total_max_abs_diff": 0.06820936501026154,
+        "adv_D3_used_vs_original_total_used_max_abs_diff": 1.0668716430664062,
+        "update_reported_adv_D3_vs_total_raw_max_err": 0.06820936501026154,
+        "critic_returns_original_total_max_abs_diff": 0.0,
+        "remaining_bin_success_advantage": [
+          {
+            "remaining_bin": "1-10",
+            "n": 185,
+            "mean_abs_advS_lambda099": 0.36568563792729086,
+            "mean_abs_advS_lambdaS1": 0.38135979851657476,
+            "delta": 0.015674160589283892
+          },
+          {
+            "remaining_bin": "11-25",
+            "n": 223,
+            "mean_abs_advS_lambda099": 0.3983055120960561,
+            "mean_abs_advS_lambdaS1": 0.46597817366433253,
+            "delta": 0.06767266156827645
+          },
+          {
+            "remaining_bin": "26-50",
+            "n": 254,
+            "mean_abs_advS_lambda099": 0.3257271696292744,
+            "mean_abs_advS_lambdaS1": 0.4514101728444963,
+            "delta": 0.1256830032152219
+          },
+          {
+            "remaining_bin": "51-100",
+            "n": 267,
+            "mean_abs_advS_lambda099": 0.1988524511397192,
+            "mean_abs_advS_lambdaS1": 0.4002837984079725,
+            "delta": 0.20143134726825332
+          },
+          {
+            "remaining_bin": "100+",
+            "n": 75,
+            "mean_abs_advS_lambda099": 0.1710560127099355,
+            "mean_abs_advS_lambdaS1": 0.5228937009970347,
+            "delta": 0.35183768828709916
+          }
+        ],
+        "param_max_abs_diff_vs_original_PPO": 0.026036381721496582,
+        "pass": true
+      }
+    },
+    {
+      "id": 10,
+      "item": "159维状态和10维动作保持不变",
+      "pass": true,
+      "detail": [
+        159,
+        10
+      ]
+    },
+    {
+      "id": 11,
+      "item": "原始奖励函数保持不变",
+      "pass": true,
+      "detail": "K10-A unchanged; trainer reward identity checks passed"
+    },
+    {
+      "id": 12,
+      "item": "三组连续完整5000条Episode记录",
+      "pass": true,
+      "detail": {
+        "netdepth_fixedlr": 5000,
+        "d1": 5000,
+        "d3": 5000
+      }
+    },
+    {
+      "id": 13,
+      "item": "Checkpoint完整保存",
+      "pass": true,
+      "detail": {
+        "netdepth_fixedlr": {
+          "ck_ok": true,
+          "stages_ok": true
+        },
+        "d1": {
+          "ck_ok": true,
+          "stages_ok": true
+        },
+        "d3": {
+          "ck_ok": true,
+          "stages_ok": true
+        }
+      }
+    },
+    {
+      "id": 14,
+      "item": "三组训练日志通过完整性检查",
+      "pass": true,
+      "detail": {
+        "d1": true,
+        "d3": true,
+        "netdepth": true
+      }
+    },
+    {
+      "id": 15,
+      "item": "完成与原始PPO的对照统计",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "id": 16,
+      "item": "完成与三层256四算法的对照统计",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "id": 17,
+      "item": "完成全部专项诊断分析",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "id": 18,
+      "item": "完成全部CSV统计",
+      "pass": true,
+      "detail": {
+        "stats": true,
+        "diag": true
+      }
+    },
+    {
+      "id": 19,
+      "item": "完成全部PNG、PDF及绘图源数据",
+      "pass": true,
+      "detail": {
+        "n_figs": 12,
+        "n_source_csv": 8
+      }
+    },
+    {
+      "id": 20,
+      "item": "完成最终实验报告",
+      "pass": true,
+      "detail": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_d/K11A_PPO_D_FINAL_REPORT.md"
+    },
+    {
+      "id": 21,
+      "item": "完成实验验收清单",
+      "pass": true,
+      "detail": "all pre-push items passed; final checklist written"
+    },
+    {
+      "id": 22,
+      "item": "GitHub推送成功",
+      "pass": true,
+      "detail": {
+        "results_commit": "128bf725b2bc2ad5e58f2d58f2efb8c7c46139be"
+      }
+    },
+    {
+      "id": 23,
+      "item": "远程commit及关键产物核对成功",
+      "pass": true,
+      "detail": {
+        "results_commit": "128bf725b2bc2ad5e58f2d58f2efb8c7c46139be",
+        "remote_head": "128bf725b2bc2ad5e58f2d58f2efb8c7c46139be",
+        "tree_match": true,
+        "checked_files": 22,
+        "prior_stage_remote_verified": true
+      }
+    }
+  ]
+}
