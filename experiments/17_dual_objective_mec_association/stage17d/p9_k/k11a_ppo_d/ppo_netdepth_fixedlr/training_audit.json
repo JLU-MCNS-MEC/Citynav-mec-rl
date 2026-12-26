@@ -1,0 +1,65 @@
+{
+  "time": "2026-12-26 20:21:53",
+  "task_name": "K11-A-PPO-NetDepth-FixedLR",
+  "variant": "netdepth_fixedlr",
+  "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_d/runs/K11-A-PPO-NetDepth-FixedLR",
+  "history_rows": 5000,
+  "episodes_contiguous": true,
+  "target_ok": true,
+  "done_file": true,
+  "lr_mode": "fixed_1e-4_all_optimizers_all_episodes",
+  "lr_min": 0.0001,
+  "lr_max": 0.0001,
+  "lr_deviation_episodes": 0,
+  "expected_lr_ep1": 0.0001,
+  "expected_lr_ep4000": 0.0001,
+  "expected_lr_ep4001": 0.0001,
+  "expected_lr_ep5000": 0.0001,
+  "hidden_dims_expected": [
+    256,
+    256,
+    256
+  ],
+  "checkpoint_last": {
+    "episode": 5000,
+    "updates": 160,
+    "variant": "netdepth_fixedlr",
+    "hidden_dims": [
+      256,
+      256,
+      256
+    ],
+    "optimizer_lrs": [
+      0.0001
+    ],
+    "has_ppo_buf": true,
+    "has_value_proxy": false,
+    "lr_meta": {
+      "lr_now": 0.0001,
+      "lr_mode": "fixed_1e-4_all_optimizers_all_episodes",
+      "lr_param_groups": [
+        0.0001
+      ],
+      "lr_anomalies": []
+    },
+    "rng_keys": [
+      "cuda",
+      "numpy",
+      "python",
+      "torch"
+    ]
+  },
+  "n_stage_checkpoints_found": 10,
+  "diagnostics": {
+    "n_update_files": 160,
+    "n_minibatches": 10224,
+    "minibatches_csv": "netdepth_fixedlr_minibatches.csv.gz",
+    "updates_summary_csv": "netdepth_fixedlr_updates_summary.csv.gz",
+    "transitions_csv": null,
+    "minibatches_bytes": 1054923,
+    "transitions_bytes": 0
+  },
+  "errors": [],
+  "warnings": [],
+  "pass": true
+}

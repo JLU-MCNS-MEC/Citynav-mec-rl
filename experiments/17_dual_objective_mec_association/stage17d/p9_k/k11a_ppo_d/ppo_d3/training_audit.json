@@ -1,0 +1,63 @@
+{
+  "time": "2026-12-26 20:22:17",
+  "task_name": "K11-A-PPO-D3",
+  "variant": "d3",
+  "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_d/runs/K11-A-PPO-D3",
+  "history_rows": 5000,
+  "episodes_contiguous": true,
+  "target_ok": true,
+  "done_file": true,
+  "lr_mode": "original_linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+  "lr_min": 9.999999999999999e-05,
+  "lr_max": 0.0003,
+  "lr_deviation_episodes": 0,
+  "expected_lr_ep1": 0.0003,
+  "expected_lr_ep4000": 9.999999999999999e-05,
+  "expected_lr_ep4001": 9.999999999999999e-05,
+  "expected_lr_ep5000": 9.999999999999999e-05,
+  "hidden_dims_expected": [
+    256,
+    256
+  ],
+  "checkpoint_last": {
+    "episode": 5000,
+    "updates": 178,
+    "variant": "d3",
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "optimizer_lrs": [
+      9.999999999999999e-05
+    ],
+    "has_ppo_buf": true,
+    "has_value_proxy": true,
+    "lr_meta": {
+      "lr_now": 9.999999999999999e-05,
+      "lr_mode": "original_linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+      "lr_param_groups": [
+        9.999999999999999e-05
+      ],
+      "lr_anomalies": []
+    },
+    "rng_keys": [
+      "cuda",
+      "numpy",
+      "python",
+      "torch"
+    ]
+  },
+  "n_stage_checkpoints_found": 10,
+  "diagnostics": {
+    "n_update_files": 178,
+    "n_minibatches": 11368,
+    "minibatches_csv": "d3_minibatches.csv.gz",
+    "updates_summary_csv": "d3_updates_summary.csv.gz",
+    "transitions_csv": "d3_transitions.csv.gz",
+    "minibatches_bytes": 2023941,
+    "transitions_bytes": 53636179
+  },
+  "errors": [],
+  "warnings": [],
+  "pass": true
+}

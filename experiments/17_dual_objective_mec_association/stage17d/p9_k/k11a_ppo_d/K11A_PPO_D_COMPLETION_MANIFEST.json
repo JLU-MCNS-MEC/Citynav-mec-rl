@@ -1,0 +1,168 @@
+{
+  "schema": "k11a_ppo_d_completion_manifest_v1",
+  "experiment": "K11-A-PPO-D",
+  "generated_at": "2026-12-26 20:25:49",
+  "status": "final_results_commit_pending",
+  "scope": {
+    "training_only": true,
+    "no_dev300": true,
+    "no_c1": true,
+    "no_val_seen": true,
+    "no_val_unseen": true,
+    "no_test": true,
+    "no_non_ppo_retraining": true,
+    "no_original_ppo_retraining": true,
+    "no_ppo_e": true,
+    "no_reward_change": true,
+    "no_state_change": true,
+    "no_action_space_change": true,
+    "no_expert_predictor_change": true,
+    "no_historical_overwrite": true,
+    "episodes_exact": 5000,
+    "formal_tasks_exact": 3,
+    "total_episodes": 15000
+  },
+  "training": {
+    "formal_tasks": [
+      "K11-A-PPO-NetDepth-FixedLR",
+      "K11-A-PPO-D1",
+      "K11-A-PPO-D3"
+    ],
+    "episodes_per_task": 5000,
+    "total_episodes": 15000,
+    "seed": 42,
+    "state_dim": 159,
+    "action_dim": 10,
+    "reward": "K10-A G_i=0.1*S_i+0.9*(1-L_i/400), unchanged",
+    "variant_config": {
+      "netdepth_fixedlr": {
+        "task_name": "K11-A-PPO-NetDepth-FixedLR",
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "lr_mode": "fixed_1e-4_all_optimizers_all_episodes",
+        "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_d/runs/K11-A-PPO-NetDepth-FixedLR",
+        "history_rows": 5000,
+        "history_sha256": "8025883b63e2b74881006e4c4a7a0f34e9b187273ac26856a38c86d5f95c21df",
+        "ck_ok": true,
+        "stages_ok": true
+      },
+      "d1": {
+        "task_name": "K11-A-PPO-D1",
+        "hidden_dims": [
+          256,
+          256
+        ],
+        "lr_mode": "original_linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+        "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_d/runs/K11-A-PPO-D1",
+        "history_rows": 5000,
+        "history_sha256": "0ecce36b07e16db6608880503021e66526d11cb7ecb7c65b72e8ad7c50c752ce",
+        "ck_ok": true,
+        "stages_ok": true
+      },
+      "d3": {
+        "task_name": "K11-A-PPO-D3",
+        "hidden_dims": [
+          256,
+          256
+        ],
+        "lr_mode": "original_linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+        "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_d/runs/K11-A-PPO-D3",
+        "history_rows": 5000,
+        "history_sha256": "a64c4a176bd331a8b478aacb781663224e6a06c6f5d589f10046047ce56a4b34",
+        "ck_ok": true,
+        "stages_ok": true
+      }
+    },
+    "d1": {
+      "method": "joint_branch_preserving_two_objective_gradient_asymmetric_projection",
+      "alpha": 0.1,
+      "beta": 0.9,
+      "protect": "success",
+      "eps": 1e-12,
+      "zero_grad_threshold": 1e-08,
+      "zero_grad_thresholds": [
+        1e-12,
+        1e-10,
+        1e-08,
+        1e-06
+      ],
+      "clip_branch": "same joint branch surr1<=surr2 for sub-objectives J_S,J_L",
+      "normalization": "same joint denominator and common clamp factor; never independent sub normalization"
+    },
+    "d3": {
+      "method": "differential_dual_objective_gae_actor_advantage_only",
+      "alpha": 0.1,
+      "beta": 0.9,
+      "gamma": 1.0,
+      "lambda_S": 1.0,
+      "lambda_L": 0.99,
+      "critic_gae_lambda": 0.99,
+      "critic_target": "unchanged original total reward GAE lambda=0.99 returns=adv_total_raw+VAL",
+      "value_proxy": "M1 causal cross-fitted task-fold ridge success value proxy + exact residual allocation (gd_core.SuccessValueProxy reused)",
+      "restore_test_lambda": {
+        "lambda_S": 0.99,
+        "lambda_L": 0.99
+      }
+    },
+    "comparison_baselines": {
+      "original_ppo_history": "/data/citynav_mec/runs/p9_k/k11a_ppo_gradient_diagnostic/runs/K11-A-PPO-Gradient-Diagnostic/history.jsonl",
+      "original_ppo_rows": 5000,
+      "original_ppo_note": "Reused K11-A-PPO-Gradient-Diagnostic verified 5000-episode real history; no retraining.",
+      "netdepth_nonppo_histories": {
+        "ddqn": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/ddqn/history.jsonl.gz",
+        "ddpg": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/ddpg/history.jsonl.gz",
+        "td3": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/td3/history.jsonl.gz",
+        "sac": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/sac/history.jsonl.gz"
+      },
+      "netdepth_nonppo_note": "Reused K11-A-NetDepth-FixedLR 5000-episode histories; no retraining."
+    }
+  },
+  "metrics": {
+    "ppo_window_metrics": "data/ppo_window_metrics.csv",
+    "ppo_improvements": "data/ppo_improvements_stability.csv",
+    "five_algorithms": "data/five_algorithms_netdepth_window_metrics.csv",
+    "action_concentration": "data/action_concentration.csv",
+    "analysis_summary": "data/analysis_summary.json"
+  },
+  "diagnostics": {
+    "d1": "data/d1_gradient_stats_by_phase.csv",
+    "d3": "data/d3_credit_summary.csv",
+    "figures_source": "plots/source"
+  },
+  "artifacts": {
+    "final_report": "K11A_PPO_D_FINAL_REPORT.md",
+    "completion_manifest": "K11A_PPO_D_COMPLETION_MANIFEST.json",
+    "audit_dir": "audit",
+    "reports_dir": "reports",
+    "data_dir": "data",
+    "plots_dir": "plots",
+    "plots_source_dir": "plots/source",
+    "plots_manifest": "plots/plots_manifest.json",
+    "exported_task_dirs": {
+      "netdepth_fixedlr": "ppo_netdepth_fixedlr",
+      "d1": "ppo_d1",
+      "d3": "ppo_d3"
+    },
+    "large_checkpoints_server_only": {
+      "netdepth_fixedlr": "/data/citynav_mec/runs/p9_k/k11a_ppo_d/runs/K11-A-PPO-NetDepth-FixedLR",
+      "d1": "/data/citynav_mec/runs/p9_k/k11a_ppo_d/runs/K11-A-PPO-D1",
+      "d3": "/data/citynav_mec/runs/p9_k/k11a_ppo_d/runs/K11-A-PPO-D3"
+    },
+    "server_ops": "/data/citynav_mec/runs/p9_k/k11a_ppo_d/ops",
+    "server_logs": "/data/citynav_mec/logs/p9_k/k11a_ppo_d"
+  },
+  "acceptance_checklist": "final_status/acceptance_checklist.json",
+  "acceptance_summary": {
+    "items_total": 23,
+    "items_passed_before_push": 20
+  },
+  "git": {
+    "branch": "exp/citynav-mec-fixed50m-topdown",
+    "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
+    "results_commit": null,
+    "metadata_commit": null
+  }
+}

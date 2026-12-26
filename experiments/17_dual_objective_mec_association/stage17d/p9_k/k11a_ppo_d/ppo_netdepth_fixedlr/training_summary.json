@@ -1,0 +1,42 @@
+{
+  "experiment": "K11-A-PPO-D",
+  "task_name": "K11-A-PPO-NetDepth-FixedLR",
+  "variant": "netdepth_fixedlr",
+  "algorithm": "ppo",
+  "episodes": 5000,
+  "final_episode": 5000,
+  "state_dim": 159,
+  "hidden_dims": [
+    256,
+    256,
+    256
+  ],
+  "lr_mode": "fixed_1e-4_all_optimizers_all_episodes",
+  "reward_family": "K10",
+  "alpha": 0.1,
+  "beta": 0.9,
+  "lambda_hist": 0.0,
+  "d_ref_ms": 400.0,
+  "gamma": 1.0,
+  "seed": 42,
+  "max_reward_identity_diff": 7.216449660063518e-16,
+  "max_step_sum_identity_diff": 2.220446049250313e-16,
+  "zero_service_count": 0,
+  "n_updates": 160,
+  "final_buffer_audit": {
+    "n": 0,
+    "size": 0,
+    "max_abs_reward_identity_diff": 0.0,
+    "nonterminal_comp_nonzero": 0,
+    "bad_terminal_comp": 0,
+    "bad_zero_service_rows": 0,
+    "positive_r_latency": 0,
+    "finite": true,
+    "pass": true
+  },
+  "elapsed_sec": 10004.640134096146,
+  "ep_per_min": 29.986086053969103,
+  "value_proxy_total_episodes": 0,
+  "log_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_d/runs/K11-A-PPO-NetDepth-FixedLR/gradient_logs",
+  "lr_anomalies": []
+}
