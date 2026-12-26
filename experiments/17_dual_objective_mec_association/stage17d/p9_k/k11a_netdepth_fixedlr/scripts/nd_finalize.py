@@ -304,12 +304,14 @@ def main():
         txt = "\n".join(lines) + "\n"
         nd.write_text_atomic(report_p, txt)
         nd.write_text_atomic(nd.REPORTS / "K11A_NETDEPTH_FIXEDLR_FINAL_REPORT.md", txt)
-    final_meta_files = ["K11A_NETDEPTH_FIXEDLR_FINAL_REPORT.md", "K11A_NETDEPTH_FIXEDLR_COMPLETION_MANIFEST.json",
+    final_meta_files = ["K11A_NETDEPTH_FIXEDLR_FINAL_REPORT.md", "reports/K11A_NETDEPTH_FIXEDLR_FINAL_REPORT.md",
+                        "K11A_NETDEPTH_FIXEDLR_COMPLETION_MANIFEST.json",
                         "final_status/acceptance_checklist.json", "final_status/final_commit.json"]
     ok2, res3b, out3b, err3b = call_push(
         "3b", f"stage3b: pin verified Stage3 results commit {results_commit[:12]} in K11-A-NetDepth-FixedLR final report, completion manifest, acceptance checklist and final_status",
         final_meta_files,
-        verify_keys=["K11A_NETDEPTH_FIXEDLR_FINAL_REPORT.md", "K11A_NETDEPTH_FIXEDLR_COMPLETION_MANIFEST.json",
+        verify_keys=["K11A_NETDEPTH_FIXEDLR_FINAL_REPORT.md", "reports/K11A_NETDEPTH_FIXEDLR_FINAL_REPORT.md",
+                     "K11A_NETDEPTH_FIXEDLR_COMPLETION_MANIFEST.json",
                      "final_status/acceptance_checklist.json", "final_status/final_commit.json"])
     if not ok2 or not (res3b and res3b.get("remote_verified")):
         nd.write_json_atomic(nd.FINAL / "finalize_error_stage3b.json",

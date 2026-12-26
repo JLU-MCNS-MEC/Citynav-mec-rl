@@ -1,6 +1,6 @@
 # 【K11-A-NetDepth-FixedLR实验进展】
 
-北京时间：2026-12-26 13:15:02；累计运行时间：3.40 h；trigger=ops30min
+北京时间：2026-12-26 13:41:18；累计运行时间：3.84 h；trigger=cron_30min
 当前阶段：全部训练完成
 
 ## 一、四算法训练进度
@@ -14,18 +14,18 @@
 
 ## 二、GPU 使用情况
 
-- GPU0 NVIDIA GeForce RTX 5090：利用率 1%；显存 576/32607 MiB（free 31536）；本次：无本次训练进程；PPO梯度诊断：无；其他占用约 557 MiB
-- GPU1 NVIDIA GeForce RTX 5090：利用率 0%；显存 11/32607 MiB（free 32101）；本次：无本次训练进程；PPO梯度诊断：无；其他占用约 0 MiB
-- GPU2 NVIDIA GeForce RTX 5090：利用率 0%；显存 679/32607 MiB（free 31433）；本次：无本次训练进程；PPO梯度诊断：无；其他占用约 506 MiB
-- 主机：可用内存 88443 MiB；loadavg [1.27978515625, 3.12109375, 5.4736328125]；/data 剩余 4598.861729792 GB；未触碰其他用户/实验。
+- GPU0 NVIDIA GeForce RTX 5090：利用率 73%；显存 7631/32607 MiB（free 24481）；本次：无本次训练进程；PPO梯度诊断：无；其他占用约 7530 MiB
+- GPU1 NVIDIA GeForce RTX 5090：利用率 75%；显存 7564/32607 MiB（free 24548）；本次：无本次训练进程；PPO梯度诊断：无；其他占用约 7470 MiB
+- GPU2 NVIDIA GeForce RTX 5090：利用率 76%；显存 8307/32607 MiB（free 23805）；本次：无本次训练进程；PPO梯度诊断：无；其他占用约 8010 MiB
+- 主机：可用内存 75752 MiB；loadavg [20.5673828125, 18.36181640625, 16.40576171875]；/data 剩余 4598.716841984 GB；未触碰其他用户/实验。
 
 ## 三、预计完成时间与整体状态
 
 - 整体进度：20000/20000 Episode（100.00%）；已完成任务 4/4；运行中 []；等待 []
-- 四任务全部训练完成预计：**2026-12-26 13:15:00**；统计/绘图/报告/GitHub 推送（估算约 0.6 h）后全部完成预计：**2026-12-26 13:51:00**（动态估算）
-- 异常记录（最近）：10 条；ops心跳：2026-12-26 13:15:00；watchdog心跳：2026-12-26 13:14:13；autopilot心跳：2026-12-26 13:14:53；GitHub 最新 stage=1b_extension5000 commit=b53de75c32f71796bcf0aeaf2daa5ec463cc0194 remote_verified=True
-  - 2026-12-26 10:14:52 network_config_mismatch: D2 eff hidden=[256, 256, 256] algo=ddpg eps=4000 fixed_lr=True lr_bad=False expected=[256, 256, 256]/ddpg/5000/fixed1e-4
-  - 2026-12-26 10:14:52 network_config_mismatch: D4 eff hidden=[256, 256, 256] algo=sac eps=4000 fixed_lr=True lr_bad=False expected=[256, 256, 256]/sac/5000/fixed1e-4
+- 四任务全部训练完成预计：**2026-12-26 13:41:15**；统计/绘图/报告/GitHub 推送（估算约 0.6 h）后全部完成预计：**2026-12-26 14:17:15**（动态估算）
+- 异常/恢复：真实异常 3 条；另有 7 条为5000延期过渡期旧effective_config临时不匹配（各任务从checkpoint以5000恢复后已自动消除，非训练故障）。ops心跳：2026-12-26 13:41:08；watchdog心跳：2026-12-26 13:41:17；autopilot心跳：2026-12-26 13:41:13；GitHub 最新 stage=2_D4 commit=a7af3f6e149ef829f05720c06798cf9d19bab322 remote_verified=True
+  - 2026-12-26 09:51:00 autopilot_restart: autopilot process dead pid=None
+  - 2026-12-26 10:11:52 autopilot_restart: autopilot process dead pid=2302755
   - 2026-12-26 13:12:13 autopilot_restart: autopilot process dead pid=2682319
 
 > ETA 按实际训练日志/实测速度动态更新；队列任务使用历史速度估算并已标注。

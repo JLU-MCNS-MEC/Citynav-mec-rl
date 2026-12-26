@@ -1,6 +1,6 @@
 # K11-A-NetDepth-FixedLR LR Consistency Audit
 
-- Time: 2026-12-26 13:23:34
+- Time: 2026-12-26 13:59:23
 - Requirement: every optimizer effective LR must be exactly 1e-4 for all formal episodes 1..5000 (actor, critic, SAC alpha optimizer; DDQN Q optimizer; initial design 4000 extended to 5000 by user instruction 2026-12-26). No LR scheduler.
 - Epsilon exploration decay remains the original linear schedule over 4000 episodes (independent of LR).
 
