@@ -1,0 +1,56 @@
+{
+  "experiment": "K11-A-NetDepth-FixedLR",
+  "experiment_name": "K11-A-NetDepth-FixedLR",
+  "task_name": "K11-A-NetDepth-FixedLR-SAC",
+  "base_experiment": "K11-A",
+  "config_name": "K11-A-NetDepth-FixedLR",
+  "variant": "K11-A",
+  "algorithm": "sac",
+  "base_algorithm": "sac",
+  "hidden_dims": [
+    256,
+    256,
+    256
+  ],
+  "double_dqn": false,
+  "netdepth_fixedlr": {
+    "hidden_dims": [
+      256,
+      256,
+      256
+    ],
+    "lr_schedule": "fixed_1e-4_all_optimizers",
+    "epsilon_schedule": "linear 1.0->0.05 over 4000 episodes (unchanged)",
+    "train_episodes": 5000,
+    "epsilon_schedule_post_4000": "constant 0.05 (unchanged)"
+  },
+  "episode_extension": {
+    "initial_design_episodes": 4000,
+    "official_training_episodes": 5000,
+    "all_other_config_unchanged": true
+  },
+  "episodes": 5000,
+  "final_episode": 5000,
+  "reward_family": "K10",
+  "alpha": 0.1,
+  "beta": 0.9,
+  "lambda_hist": 0.0,
+  "d_ref_ms": 400.0,
+  "gamma": 1.0,
+  "state_dim": 159,
+  "state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+  "max_reward_identity_diff": 6.661338147750939e-16,
+  "max_step_sum_identity_diff": 2.220446049250313e-16,
+  "zero_service_count": 0,
+  "seed": 42,
+  "n_updates": 70943,
+  "final_buffer_audit": {
+    "size": 50000,
+    "max_abs_reward_identity_diff": 0.0,
+    "nonterminal_terminal_bad": 0,
+    "bad_terminal_comp": 0,
+    "bad_zero_service_rows": 0,
+    "finite": true,
+    "pass": true
+  }
+}
