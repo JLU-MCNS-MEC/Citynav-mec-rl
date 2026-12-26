@@ -1,0 +1,180 @@
+{
+  "time": "2026-12-27 01:10:28",
+  "ok": true,
+  "items_total": 22,
+  "items_passed": 22,
+  "items": [
+    {
+      "id": 1,
+      "item": "PPO-FixedLR-2完成6000 Episode",
+      "pass": true,
+      "detail": 6000
+    },
+    {
+      "id": 2,
+      "item": "PPO-FixedLR-3完成6000 Episode",
+      "pass": true,
+      "detail": 6000
+    },
+    {
+      "id": 3,
+      "item": "两组均从Episode 0独立初始化",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "id": 4,
+      "item": "两组均为256–256隐藏层",
+      "pass": true,
+      "detail": {
+        "fixedlr_2": [
+          256,
+          256
+        ],
+        "fixedlr_3": [
+          256,
+          256
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "item": "两组固定学习率全程审计通过",
+      "pass": true,
+      "detail": {
+        "lr_all_ok": true,
+        "audit": true,
+        "identity": true
+      }
+    },
+    {
+      "id": 6,
+      "item": "159维状态空间保持不变",
+      "pass": true,
+      "detail": 159
+    },
+    {
+      "id": 7,
+      "item": "10维MEC动作空间保持不变",
+      "pass": true,
+      "detail": 10
+    },
+    {
+      "id": 8,
+      "item": "原始奖励函数保持不变",
+      "pass": true,
+      "detail": "K10-A unchanged; trainer reward identity checks passed"
+    },
+    {
+      "id": 9,
+      "item": "其余PPO超参数保持一致",
+      "pass": true,
+      "detail": {
+        "hyperparams": "rollout2048/minibatch128/epochs4/clip0.2/entropy0.001/value0.5/targetKL0.02/gradclip1.0/gamma1.0/GAE0.99/Adam"
+      }
+    },
+    {
+      "id": 10,
+      "item": "两组分别存在完整连续6000条Episode记录",
+      "pass": true,
+      "detail": {
+        "fixedlr_2": 6000,
+        "fixedlr_3": 6000
+      }
+    },
+    {
+      "id": 11,
+      "item": "无缺失Episode或重复Episode",
+      "pass": true,
+      "detail": {
+        "fixedlr_2": true,
+        "fixedlr_3": true
+      }
+    },
+    {
+      "id": 12,
+      "item": "所有必要checkpoint完整保存",
+      "pass": true,
+      "detail": {
+        "fixedlr_2": {
+          "ck_ok": true,
+          "stages_ok": true
+        },
+        "fixedlr_3": {
+          "ck_ok": true,
+          "stages_ok": true
+        }
+      }
+    },
+    {
+      "id": 13,
+      "item": "原始PPO历史6000轮数据核验完成",
+      "pass": true,
+      "detail": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_fixedlr/audit/HISTORICAL_PPO_REFERENCE_AUDIT.md"
+    },
+    {
+      "id": 14,
+      "item": "三组学习率训练效果比较完成",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "id": 15,
+      "item": "与历史四种DRL对照完成",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "id": 16,
+      "item": "奖励稳定性和动作集中分析完成",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "id": 17,
+      "item": "完成全部统计CSV",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "id": 18,
+      "item": "完成全部PNG、PDF及绘图源数据",
+      "pass": true,
+      "detail": {
+        "n_figs": 10,
+        "n_source_csv": 6
+      }
+    },
+    {
+      "id": 19,
+      "item": "完成最终中文实验报告",
+      "pass": true,
+      "detail": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_fixedlr/K11A_PPO_FIXEDLR_FINAL_REPORT.md"
+    },
+    {
+      "id": 20,
+      "item": "完成实验验收清单",
+      "pass": true,
+      "detail": "all pre-push items passed"
+    },
+    {
+      "id": 21,
+      "item": "GitHub提交推送成功",
+      "pass": true,
+      "detail": {
+        "results_commit": "27e74251824a16488a8d03a767837820700db204"
+      }
+    },
+    {
+      "id": 22,
+      "item": "远程commit和关键产物核验成功",
+      "pass": true,
+      "detail": {
+        "results_commit": "27e74251824a16488a8d03a767837820700db204",
+        "remote_head": "27e74251824a16488a8d03a767837820700db204",
+        "tree_match": true,
+        "checked_files": 23
+      }
+    }
+  ]
+}

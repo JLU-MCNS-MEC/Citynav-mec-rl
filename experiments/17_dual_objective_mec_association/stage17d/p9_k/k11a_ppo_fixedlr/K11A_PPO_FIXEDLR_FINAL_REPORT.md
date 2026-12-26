@@ -1,6 +1,8 @@
 # K11-A-PPO-FixedLR 最终实验报告
 
 - 生成时间：2026-12-27 01:07:18
+- 最终结果提交（Stage 3，已验证远程）：`27e74251824a16488a8d03a767837820700db204`
+- 完成清单：`K11A_PPO_FIXEDLR_COMPLETION_MANIFEST.json`（验收通过 22/22）
 - 实验名称：K11-A-PPO-FixedLR；分支：`exp/citynav-mec-fixed50m-topdown`
 - 两组新增正式训练：`K11-A-PPO-FixedLR-2`（hidden [256,256]，固定 LR 2e-4，6000 Episode）、`K11-A-PPO-FixedLR-3`（hidden [256,256]，固定 LR 3e-4，6000 Episode），均从 Episode 0 随机初始化、seed=42，共 12000 Episode。
 - 历史对照：Original K11-A PPO（hidden [256,256]，LR 3e-4→1e-4 前4000线性衰减后保持1e-4），复用已验证同一条真实训练轨迹前6000 Episode（5001–6000 来自同一续训记录）。
