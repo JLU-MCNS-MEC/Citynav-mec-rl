@@ -189,8 +189,8 @@ def validate_task(task, check_checkpoints=True):
         try:
             import torch
             ck = torch.load(rd / "last.pt", map_location="cpu", weights_only=False)
-            if not ck.get("k11_netdepth") or ck.get("experiment_name") != "K11-A-NetDepth-FixedLR":
-                err.append("last.pt not K11-A-NetDepth-FixedLR")
+            if not (ck.get("k11_netdepth_fixedlr") is True or ck.get("k11_netdepth") is True) or ck.get("experiment_name") != "K11-A-NetDepth-FixedLR" or ck.get("fixed_lr_experiment") is not True:
+                err.append("last.pt not K11-A-NetDepth-FixedLR/fixed_lr_experiment")
             if ck.get("hidden_dims") != task["hidden_dims"] or ck.get("algorithm") != task["algorithm"]:
                 err.append("last.pt hidden/algo mismatch")
             if int(ck.get("episode", -1)) != TARGET_EPISODES:

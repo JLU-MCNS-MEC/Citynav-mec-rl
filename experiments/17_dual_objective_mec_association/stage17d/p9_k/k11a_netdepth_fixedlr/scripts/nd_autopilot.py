@@ -165,8 +165,6 @@ def main():
             log("stop flag or finalized flag detected; exiting")
             break
         try:
-            nd.write_json_atomic(HB_P, {"time": nd.now_bjt(), "epoch": time.time(), "pid": os.getpid(),
-                                        "stage_status": "alive"})
             try_stage1(state)
             for t in TASKS:
                 try_stage2_task(t, state)

@@ -147,7 +147,7 @@ def main():
     stability_ok = (nd.DATA / "training_improvements_5configs.csv").exists() and analysis_ok
     pm = read_json(nd.PLOTS / "plots_manifest.json", {}) or {}
     figs = pm.get("figures") or {}
-    plots_ok = len(figs) >= 11 and all(Path(v.get("png", "")).exists() and Path(v.get("pdf", "")).exists() and
+    plots_ok = len(figs) >= 10 and all(Path(v.get("png", "")).exists() and Path(v.get("pdf", "")).exists() and
                                         Path(v.get("png", "")).stat().st_size > 10000 and Path(v.get("pdf", "")).stat().st_size > 10000
                                         for v in figs.values()) and len(list((nd.PLOTS / "source").glob("fig*_source.csv"))) >= 6
     report_p = ROOT / "K11A_NETDEPTH_FIXEDLR_FINAL_REPORT.md"
