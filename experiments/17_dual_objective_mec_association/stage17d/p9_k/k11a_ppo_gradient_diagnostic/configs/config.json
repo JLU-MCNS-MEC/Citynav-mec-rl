@@ -1,0 +1,65 @@
+{
+  "schema": "k11a_ppo_gradient_diagnostic_config_v1",
+  "experiment_name": "K11-A-PPO-Gradient-Diagnostic",
+  "repo": "/home/zhangty/workspaces/Citynav-mec-rl",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k11a_ppo_gradient_diagnostic",
+  "repo_root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_gradient_diagnostic",
+  "original_ppo_run_dir": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo",
+  "original_ppo_extended_dir": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo",
+  "original_ppo_history": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/history.jsonl",
+  "original_ppo_effective_config": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/effective_config.json",
+  "previous_diagnostic_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_diagnostic",
+  "training": {
+    "variant": "K11-A",
+    "algorithm": "ppo",
+    "episodes": 4000,
+    "seed": 42,
+    "state_dim": 159,
+    "action_dim": 10,
+    "hidden": 256,
+    "activation": "ReLU",
+    "optimizer": "Adam",
+    "gamma": 1.0,
+    "ppo_gae_lambda": 0.99,
+    "ppo_clip": 0.2,
+    "ppo_rollout": 2048,
+    "ppo_minibatch": 128,
+    "ppo_epochs": 4,
+    "lr_actor": 3e-4,
+    "lr_final": 1e-4,
+    "lr_schedule_episodes": 4000,
+    "ppo_entropy": 0.001,
+    "ppo_target_kl": 0.02,
+    "value_loss_coef": 0.5,
+    "grad_clip_norm": 1.0
+  },
+  "diagnostics": {
+    "value_proxy": {
+      "method": "cross_fitted_task_fold_ridge_success_value",
+      "n_folds": 5,
+      "fold_rule": "task_index % 5",
+      "ridge_lambda": 10.0,
+      "min_train_samples": 100,
+      "clip_to_unit_interval": true,
+      "alt_method": "algebraic_zero_success_baseline"
+    },
+    "zero_grad_thresholds": [1e-12, 1e-10, 1e-8, 1e-6],
+    "default_zero_grad_threshold": 1e-8,
+    "projection": {
+      "asymmetric": true,
+      "protect": "success",
+      "eps": 1e-12,
+      "condition": "dot(g_S,g_L)<0 and both gradients valid"
+    },
+    "gpu": 2
+  },
+  "reporting": {"interval_minutes": 30, "watchdog_interval_sec": 120, "stale_report_seconds": 2700},
+  "scope": {
+    "training_only_diagnostic": true,
+    "no_improved_algorithm_training": true,
+    "no_closed_loop_evaluation": true,
+    "max_new_training_processes": 1,
+    "official_training_episodes": 4000
+  }
+}
