@@ -2,7 +2,7 @@
 
 - Date: 2026-12-26
 - Scope: training-only diagnostic of Original K11-A PPO. No improved algorithm training, no closed-loop evaluation (no Dev-300/C1/Val-Seen/Val-Unseen/Test).
-- Historical data decision: see `HISTORICAL_DATA_AVAILABILITY_AUDIT.md` / `historical_reuse_decision.json`. Historical data is Level C for exact full-update gradient reconstruction → one fresh 4000-episode reproduction (seed 42, unchanged Original K11-A PPO) with synchronous read-only diagnostics.
+- Historical data decision: see `HISTORICAL_DATA_AVAILABILITY_AUDIT.md` / `historical_reuse_decision.json`. Historical data is Level C for exact full-update gradient reconstruction → one fresh reproduction (initial design 4000 episodes; **Episode Extension 5000**: per user instruction 2026-12-26 10:04 BJT, formal training extended to **5000 episodes**, all other settings and the 4000-episode LR decay schedule unchanged; see `EPISODE_EXTENSION_5000.md`), seed 42, unchanged Original K11-A PPO, with synchronous read-only diagnostics.
 
 ## 1. Unchanged original PPO facts verified from source
 

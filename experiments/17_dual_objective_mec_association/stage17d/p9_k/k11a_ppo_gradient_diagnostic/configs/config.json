@@ -13,7 +13,7 @@
   "training": {
     "variant": "K11-A",
     "algorithm": "ppo",
-    "episodes": 4000,
+    "episodes": 5000,
     "seed": 42,
     "state_dim": 159,
     "action_dim": 10,
@@ -26,8 +26,8 @@
     "ppo_rollout": 2048,
     "ppo_minibatch": 128,
     "ppo_epochs": 4,
-    "lr_actor": 3e-4,
-    "lr_final": 1e-4,
+    "lr_actor": 0.0003,
+    "lr_final": 0.0001,
     "lr_schedule_episodes": 4000,
     "ppo_entropy": 0.001,
     "ppo_target_kl": 0.02,
@@ -44,8 +44,13 @@
       "clip_to_unit_interval": true,
       "alt_method": "algebraic_zero_success_baseline"
     },
-    "zero_grad_thresholds": [1e-12, 1e-10, 1e-8, 1e-6],
-    "default_zero_grad_threshold": 1e-8,
+    "zero_grad_thresholds": [
+      1e-12,
+      1e-10,
+      1e-08,
+      1e-06
+    ],
+    "default_zero_grad_threshold": 1e-08,
     "projection": {
       "asymmetric": true,
       "protect": "success",
@@ -54,12 +59,26 @@
     },
     "gpu": 2
   },
-  "reporting": {"interval_minutes": 30, "watchdog_interval_sec": 120, "stale_report_seconds": 2700},
+  "reporting": {
+    "interval_minutes": 30,
+    "watchdog_interval_sec": 120,
+    "stale_report_seconds": 2700
+  },
   "scope": {
     "training_only_diagnostic": true,
     "no_improved_algorithm_training": true,
     "no_closed_loop_evaluation": true,
     "max_new_training_processes": 1,
-    "official_training_episodes": 4000
+    "official_training_episodes": 5000
+  },
+  "episode_extension": {
+    "enabled": true,
+    "authorized_at": "2026-12-26 10:04 BJT",
+    "user_instruction": "上面相关的训练还是延长到5000episode吧，其余保持不变",
+    "initial_design_episodes": 4000,
+    "official_training_episodes": 5000,
+    "lr_schedule_episodes_unchanged": 4000,
+    "all_other_config_unchanged": true,
+    "note": "K11-A-PPO-Gradient-Diagnostic formal reproduction extended from initial 4000 to 5000 episodes; original LR schedule (3e-4 -> 1e-4 over 4000 episodes, constant 1e-4 afterwards) and all other settings/diagnostics unchanged. Extension applies to this PPO gradient diagnostic experiment only; K11-A-NetDepth-FixedLR remains 4000 per its own directive."
   }
 }

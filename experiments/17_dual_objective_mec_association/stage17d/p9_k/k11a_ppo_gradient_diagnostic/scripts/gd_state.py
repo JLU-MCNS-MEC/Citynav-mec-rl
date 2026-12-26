@@ -126,7 +126,7 @@ def aggregate_grad(ups, thr=DEFAULT_THR):
                 # phase key by episode_end windows
                 ee = int(r.get("episode_end") or 0)
                 ph = ("1-1000" if ee <= 1000 else "1001-2000" if ee <= 2000 else
-                      "2001-3000" if ee <= 3000 else "3001-4000")
+                      "2001-3000" if ee <= 3000 else "3001-4000" if ee <= 4000 else "4001-5000")
                 if typ == "Type_III_latency_up_success_down":
                     type3_by_phase[ph] = type3_by_phase.get(ph, 0) + 1
     def quant(vals, q):
@@ -202,7 +202,7 @@ def generate_report(trigger="manual"):
     ups = load_updates()
     agg = aggregate_grad(ups)
     n_ep = len(hist)
-    eps = int(rm.get("episodes", 4000))
+    eps = int(rm.get("episodes", 5000))
     # M100 from last 100 history rows
     m100 = hist[-100:] if hist else []
     if m100:
@@ -259,12 +259,12 @@ def generate_report(trigger="manual"):
     A(f"- 已检查 checkpoint 数量：{audit_decision.get('historical_checkpoint_count', 'N/A')}（含非空残余 rollout buffer 的 checkpoint：{audit_decision.get('checkpoint_with_nonempty_residual_buffer', 'N/A')}）")
     A("- 已检查 rollout 数量：22 个 checkpoint 内含残余 ppo_buf.rows_raw（合计为各 checkpoint 保存时尚未消费的残余 rollout，不是完整历史更新 buffer；详见 historical_checkpoint_inventory.csv）")
     A(f"- 历史数据可用性等级：{audit_decision.get('availability_levels', {}).get('exact_full_training_update_reconstruction', 'Level C')}；offline residual analysis: Level B")
-    A(f"- 是否需要 4000 Episode 复现训练：**{'是' if audit_decision.get('needs_reproduction_training') else '否'}**（严格 4000 Episode，单正式训练进程）")
-    A("- 缺失数据及处理方式：历史缺乏 pre-update 参数快照、完整每次更新 rollout buffer、minibatch shuffle/order、逐 transition old logp/advantage、逐更新 Adam state；已启动独立 4000 Episode Original K11-A PPO 复现训练并同步记录真实训练梯度诊断。历史 checkpoint 仅作只读一致性与非干扰测试（stage_500 残余 buffer），未修改任何历史文件。")
+    A(f"- 是否需要复现训练：**{'是' if audit_decision.get('needs_reproduction_training') else '否'}**（初始设计 4000 Episode；按用户 2026-12-26 指令延长至 **5000 Episode**，其余配置/诊断保持不变；单正式训练进程）")
+    A("- 缺失数据及处理方式：历史缺乏 pre-update 参数快照、完整每次更新 rollout buffer、minibatch shuffle/order、逐 transition old logp/advantage、逐更新 Adam state；已启动独立 Original K11-A PPO 复现训练（初始 4000，按用户 2026-12-26 指令延长至 5000 Episode，LR 调度仍为 4000 Episode 不变）并同步记录真实训练梯度诊断。历史 checkpoint 仅作只读一致性与非干扰测试（stage_500 残余 buffer），未修改任何历史文件。")
     A("")
     A("## 二、正式训练进度（阶段性）")
     A("")
-    A(f"- 当前 Episode / 4000：**{n_ep} / {eps}**（{n_ep/eps*100:.2f}%）")
+    A(f"- 当前 Episode / {eps}：**{n_ep} / {eps}**（{n_ep/eps*100:.2f}%）")
     A(f"- Reward M100：**{fmt(rew_m100)}**；SR M100：**{pct(sr_m100*100 if sr_m100 is not None else None)}**；成功任务平均单步时延 M100：**{fmt(l_m100,2)} ms**")
     A(f"- 当前学习率：{('%.8g' % last_lr) if last_lr is not None else 'N/A'}；当前环境步数：{last_step}；PPO 更新次数：{last_updates}；minibatch 更新次数：{agg.get('n_minibatches', 0)}")
     A(f"- 训练速度：{fmt(speed_ep_min,2)} ep/min" + (f"（近{len(recent)} Episode 均值 {fmt(avg_ep_t,3)} s/ep，含诊断更新开销）" if avg_ep_t else "（尚未有足够 episode 计时）"))
@@ -282,7 +282,7 @@ def generate_report(trigger="manual"):
     A(f"- 投影触发比例（离线模拟，仅统计）：{agg['projection_triggered']} / {agg['n_minibatches']} = **{pct((agg['projection_trigger_ratio_all'] or 0)*100 if agg['projection_trigger_ratio_all'] is not None else None)}**")
     A(f"- 当前梯度重构一致性最大绝对误差：M1 {agg['grad_identity_abs_err_max_m1']:.3e}，M2 {agg['grad_identity_abs_err_max_m2']:.3e}；Advantage 恒等最大误差 M1 {agg['adv_used_identity_max_err_m1']:.3e}，M2 {agg['adv_used_identity_max_err_m2']:.3e}；Reward 恒等最大误差 {agg['reward_identity_max_err']:.3e}")
     A(f"- Shadow optimizer 核验：shadow original Δθ vs 实际 Δθ 最大相对误差 **{agg['shadow_original_rel_err_max']:.3e}**；shadow 异常：{agg['shadow_errors']}")
-    A("> 以上均为阶段性累计统计（早期数据尚未覆盖全部训练阶段/epoch），最终以完整 4000 Episode 统计为准。")
+    A(f"> 以上均为阶段性累计统计（早期数据尚未覆盖全部训练阶段/epoch），最终以完整 {eps} Episode 统计为准。")
     A("")
     A("## 四、GPU 使用情况（实测）")
     A("")
@@ -325,7 +325,7 @@ def generate_report(trigger="manual"):
     A(f"- 测试：非干扰/奖励优势分解/PPO-Clip梯度恒等/Shadow Adam 测试通过（见 `audit/DIAGNOSTIC_NON_INTERFERENCE_AUDIT.md` 等）")
     A(f"- 最新 GitHub 推送：stage={push_status.get('last_stage','none')} commit={push_status.get('last_commit','none')} remote_verified={push_status.get('remote_verified', False)} time={push_status.get('time','N/A')} stages={list(stages.keys())}")
     A("")
-    A("> 注：本报告三/二节在训练期间为阶段性数据；M100 为最近 100 条真实训练 Episode 窗口；历史 data 审计已完成并决定从 0 复现 4000 Episode。")
+    A(f"> 注：本报告三/二节在训练期间为阶段性数据；M100 为最近 100 条真实训练 Episode 窗口；历史 data 审计已完成并决定从 0 复现；按用户 2026-12-26 指令正式训练延长至 {eps} Episode，其余保持不变。")
     text = "\n".join(L) + "\n"
     gd.write_text_atomic(gd.MONITOR / "progress_latest.md", text)
     gd.write_text_atomic(gd.REPORTS / "PROGRESS_LATEST.md", text)

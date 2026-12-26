@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """K11-A original PPO reproduction trainer with synchronous read-only gradient diagnostics.
 
-Algorithm/config/environment/reward are unchanged Original K11-A PPO. Exactly
-4000 episodes from Episode 0 random init. Only adds gradient/credit/shadow
-diagnostics; actual model updates use original ppo_update_p9 operation order.
+Algorithm/config/environment/reward are unchanged Original K11-A PPO. Initial
+design was exactly 4000 episodes from Episode 0 random init; by explicit user
+instruction on 2026-12-26 10:04 BJT the formal reproduction is extended to
+exactly 5000 episodes with all other settings unchanged (LR schedule remains
+3e-4 -> 1e-4 over 4000 episodes, then constant 1e-4). Only gradient/credit/
+shadow diagnostics are added; actual model updates use original ppo_update_p9
+operation order.
 """
 from __future__ import annotations
 
@@ -152,8 +156,10 @@ def main():
     args = ap.parse_args()
     if args.algorithm != "ppo":
         raise SystemExit("this experiment trains only original PPO")
-    if args.episodes != 4000 and args.run_tag == "formal":
-        raise SystemExit("formal reproduction must be exactly 4000 episodes")
+    if args.episodes not in (4000, 5000) and args.run_tag == "formal":
+        raise SystemExit("formal reproduction episodes must be 5000 (initial 4000 design extended to 5000; 4000 accepted only for compatibility)")
+    if args.run_tag == "formal" and args.episodes != 5000:
+        raise SystemExit("formal run must use --episodes 5000 after user extension instruction 2026-12-26")
     variant = args.variant
     algo = "ppo"
     state_dim = kc.state_dim_for(variant)
@@ -254,7 +260,15 @@ def main():
         reward.hist.clear(); reward.hist.extend(ck.get("hist_sr", []))
         diag_state = dict(ck.get("diag_meta") or diag_state)
         removed = logger.truncate_after_update(updates)
-        print(f"[resume] ep={start_ep} step={global_step} updates={updates} grad_logs_removed={len(removed)}", flush=True)
+        # Persist episode-extension state on resume (initial fresh_origin remains untouched).
+        _rm = gd.read_json(out / "run_meta.json", {}) or {}
+        _rm.update({"pid": os.getpid(), "resume": True, "episodes": int(args.episodes), "schedule": int(args.schedule),
+                    "status": "running", "resumed_at": gd.now_bjt(), "resumed_from_episode": int(start_ep),
+                    "initial_design_episodes": 4000 if int(args.episodes) == 5000 else int(args.episodes),
+                    "episode_extension_to_5000": bool(int(args.episodes) == 5000),
+                    "episode_extension_note": ("Extended from initial 4000 to 5000 episodes by user instruction 2026-12-26; all other config/diagnostics unchanged; LR schedule remains 4000 episodes." if int(args.episodes) == 5000 else None)})
+        gd.write_json_atomic(out / "run_meta.json", _rm)
+        print(f"[resume] ep={start_ep} step={global_step} updates={updates} grad_logs_removed={len(removed)} target_episodes={args.episodes}", flush=True)
     else:
         # fresh-origin proof
         gd.write_json_atomic(out / "fresh_origin.json", {
@@ -288,7 +302,8 @@ def main():
                    "prior_path": qt["prior_path"], "prior_sha256": qt["prior_sha256"]},
         "diagnostic_experiment": "K11-A-PPO-Gradient-Diagnostic",
         "diagnostic_config": gd.CONFIG.get("diagnostics"),
-        "reproduction_note": "attempt to reproduce Original K11-A PPO first 4000 episodes; only diagnostic hooks added",
+        "reproduction_note": ("attempt to reproduce Original K11-A PPO first 5000 episodes (initial 4000 design extended to 5000 by user instruction 2026-12-26; all other settings/diagnostics unchanged)" if int(args.episodes) == 5000 else "attempt to reproduce Original K11-A PPO first 4000 episodes; only diagnostic hooks added"),
+        "episode_extension": {"enabled": bool(int(args.episodes) == 5000), "initial_design_episodes": 4000 if int(args.episodes) == 5000 else None, "official_training_episodes": int(args.episodes), "lr_schedule_episodes_unchanged": int(args.schedule), "note": "user instruction 2026-12-26: extend training to 5000 episodes, everything else unchanged"},
     }
     (out / "effective_config.json").write_text(json.dumps(eff, indent=2, default=str))
     cmd_txt = " ".join(sys.argv)
@@ -578,7 +593,7 @@ def main():
     wall = time.time() - run_start_epoch
     (out / "training_summary.json").write_text(json.dumps({
         "experiment": variant, "config_name": variant, "variant": variant, "algorithm": algo,
-        "episodes": args.episodes, "final_episode": args.episodes, "reward_family": "K10",
+        "episodes": args.episodes, "final_episode": args.episodes, "episode_extension": {"initial_design_episodes": 4000 if int(args.episodes) == 5000 else None, "official_training_episodes": int(args.episodes), "lr_schedule_episodes_unchanged": int(args.schedule)}, "reward_family": "K10",
         "alpha": K10_ALPHA, "beta": K10_BETA, "lambda_hist": 0.0, "d_ref_ms": D_REF_MS, "gamma": 1.0,
         "state_dim": state_dim, "state_mechanism": p11["state_mechanism"],
         "max_reward_identity_diff": float(max_identity_err),

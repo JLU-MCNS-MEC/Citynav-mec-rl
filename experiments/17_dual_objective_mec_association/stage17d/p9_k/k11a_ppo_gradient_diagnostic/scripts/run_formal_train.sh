@@ -19,7 +19,7 @@ if [ -f "$OUT/last.pt" ] && [ ! -f "$OUT/DONE" ]; then
   RESUME_ARG="--resume $OUT/last.pt"
 fi
 echo "START $(date '+%F %T %Z') gpu=$CUDA_VISIBLE_DEVICES pid=$$ resume=${RESUME_ARG:-none}" >> "$LOGD/train_console.log"
-"$PY" -I "$E/scripts/gd_train.py" --variant K11-A --algorithm ppo --episodes 4000 --seed 42 \
+"$PY" -I "$E/scripts/gd_train.py" --variant K11-A --algorithm ppo --episodes 5000 --seed 42 \
   --device cuda --out "$OUT" --save-every 100 --schedule 4000 --ppo-rollout 2048 \
   --grad-log-dir "$OUT/gradient_logs" --run-tag formal $RESUME_ARG >> "$LOGD/train_console.log" 2>&1 &
 CPID=$!
