@@ -24,11 +24,14 @@ import nd_common as nd
 
 TASKS = nd.TASKS
 CFG = nd.CONFIG
-EPISODES = 4000
+EPISODES = int(nd.CONFIG.get("episodes", 5000))  # current E target 5000 (initial 4000 extended)
+COMPARE_EPISODES = 4000  # historical comparison window per original directive
 ALGOS = ["ddqn", "ddpg", "td3", "sac"]
 WINDOWS = [("1-500", 1, 500), ("1001-1500", 1001, 1500), ("2001-2500", 2001, 2500),
            ("3001-3500", 3001, 3500), ("3501-4000", 3501, 4000), ("3001-4000", 3001, 4000),
-           ("1-4000", 1, 4000)]
+           ("1-4000", 1, 4000),
+           ("4001-4500", 4001, 4500), ("4501-5000", 4501, 5000), ("4001-5000", 4001, 5000),
+           ("1-5000", 1, 5000)]
 
 
 def fnum(x):
@@ -221,11 +224,13 @@ def action_stats(sub):
             "high_concentration_rule": "per-episode max_node_share>=0.8 OR normalized_entropy<=0.3"}
 
 
-def stability_metrics(rows, m100):
+def stability_metrics(rows, m100, end=None):
+    if end is None:
+        end = int(rows[-1]["episode"]) if rows else 4000
     first = window_metric(rows, 1, 500)
-    last = window_metric(rows, 3501, 4000)
-    last1000 = [m for m in m100 if 3001 <= m["episode"] <= 4000]
-    last1000_raw = [r for r in rows if 3001 <= r["episode"] <= 4000]
+    last = window_metric(rows, max(1, end - 499), end)
+    last1000 = [m for m in m100 if end - 999 <= m["episode"] <= end]
+    last1000_raw = [r for r in rows if end - 999 <= r["episode"] <= end]
     eps = [m["episode"] for m in last1000]
     rd = {
         "first500": first, "last500": last,
@@ -251,11 +256,22 @@ def stability_metrics(rows, m100):
         if dd > max_dd:
             max_dd = dd; peak_ep = cur_peak_ep; trough_ep = m["episode"]
             max_dd_pct = 100.0 * dd / peak if peak else None
-    rd.update({"reward_m100_max_drawdown_abs": max_dd, "reward_m100_max_drawdown_pct": max_dd_pct,
+    m100_upto = [m for m in m100 if m["episode"] <= end]
+    peak = None; max_dd = 0.0; max_dd_pct = 0.0; peak_ep = None; trough_ep = None; cur_peak_ep = None
+    for m in m100_upto:
+        v = m["reward_m100"]
+        if peak is None or v > peak:
+            peak = v; cur_peak_ep = m["episode"]
+        dd = peak - v
+        if dd > max_dd:
+            max_dd = dd; peak_ep = cur_peak_ep; trough_ep = m["episode"]
+            max_dd_pct = 100.0 * dd / peak if peak else None
+    rd.update({"end_episode": int(end), "reward_m100_max_drawdown_abs": max_dd, "reward_m100_max_drawdown_pct": max_dd_pct,
                "reward_m100_max_drawdown_peak_episode": peak_ep, "reward_m100_max_drawdown_trough_episode": trough_ep,
-               "drawdown_definition": "peak-to-trough decline of reward M100 series (episodes 100..4000)"})
+               "drawdown_definition": f"peak-to-trough decline of reward M100 series (episodes 100..{end})"})
     rd["action_last1000"] = action_stats(last1000_raw)
-    rd["action_all4000"] = action_stats(rows)
+    rd["action_all"] = action_stats([r for r in rows if r["episode"] <= end])
+    rd["action_all4000"] = rd["action_all"]  # backward-compatible key
     return rd
 
 
@@ -289,7 +305,7 @@ def load_all_configs():
     # E current
     for t in TASKS:
         a = t["algorithm"]
-        rows = load_history(Path(t["run_dir"]) / "history.jsonl", 4000)
+        rows = load_history(Path(t["run_dir"]) / "history.jsonl", EPISODES)
         data[("E_256_256_256_fixed", a)] = rows
         sources[("E_256_256_256_fixed", a)] = {"path": str(Path(t["run_dir"]) / "history.jsonl"),
                                                 "available": len(rows) > 0, "rows": len(rows),
@@ -320,8 +336,10 @@ def main():
     window_rows = []
     improvement_rows = []
     summary = {"time": nd.now_bjt(), "experiment": nd.EXP, "episodes": EPISODES,
+               "compare_episode_window": COMPARE_EPISODES,
                "windows": [w[0] for w in WINDOWS], "configs": {}, "sources": src_rows,
                "notes": {"single_seed": "All results are single-seed (42) training-log analyses; no cross-seed significance claim.",
+                         "episode_extension_5000": "User instruction 2026-12-26 extended E from initial 4000 to 5000 episodes per algorithm; hidden/LR/epsilon/all other settings unchanged. Historical A-D comparisons use real logs truncated to first 4000 episodes (fair comparison window); E full-5000 results and first-4000 fair comparison are both reported.",
                          "fixed_lr_DDQN_N_A": "Historical Config D FixedLR has no DDQN result; marked N/A, no fabricated curve.",
                          "fixed_lr_SAC_alpha_lr": "Historical FixedLR SAC alpha optimizer LR was 3e-4; Config E SAC uses alpha optimizer LR=1e-4 (alpha itself auto-tuned with init 3e-4/min1e-5/max1e-3/eta0.5).",
                          "config_variables": {"A": "[256,256]+decayed LR", "B": "[128,128]+decayed LR", "C": "[256,128]+decayed LR",
@@ -341,7 +359,11 @@ def main():
                 wm[wname] = m
                 window_rows.append({"config": cfgname, "algorithm": algo, "window": wname, **m})
         st = stability_metrics(rows, m100)
-        improvement_rows.append({"config": cfgname, "algorithm": algo,
+        st4000 = None
+        if cfgname == "E_256_256_256_fixed" and len(rows) >= COMPARE_EPISODES:
+            rows4000 = [r for r in rows if r["episode"] <= COMPARE_EPISODES]
+            st4000 = stability_metrics(rows4000, m100_series(rows4000), end=COMPARE_EPISODES)
+        improvement_rows.append({"config": cfgname, "algorithm": algo, "end_episode": st.get("end_episode"),
                                  "reward_diff_last_minus_first": st["reward_diff_last_minus_first"],
                                  "reward_relative_improvement_pct_vs_first": st["reward_relative_improvement_pct_vs_first"],
                                  "sr_improvement_pp": st["sr_improvement_pp"],
@@ -365,6 +387,8 @@ def main():
                                                    "hidden_dims": CFG["historical_comparison_configs"][cfgname]["hidden_dims"],
                                                    "lr_scheme": CFG["historical_comparison_configs"][cfgname]["lr_scheme"],
                                                    "windows": wm, "stability": st,
+                                                   "stability_full5000": st if (cfgname == "E_256_256_256_fixed" and len(rows) >= 5000) else None,
+                                                   "stability_4000": st4000,
                                                    "source": sources.get((cfgname, algo))}
     nd.write_csv(nd.DATA / "m100_curves_all_configs.csv", m100_rows,
                  ["config", "algorithm", "episode", "reward_m100", "sr_m100", "latency_m100_ms", "n_success_in_window"])
@@ -377,28 +401,32 @@ def main():
         if not rows:
             ac_rows.append({"config": cfgname, "algorithm": algo, "available": False})
             continue
-        last1000 = [r for r in rows if 3001 <= r["episode"] <= 4000]
-        st = stability_metrics(rows, m100_series(rows))
-        a1 = st["action_last1000"]; a2 = st["action_all4000"]
-        ac_rows.append({"config": cfgname, "algorithm": algo, "available": True,
+        end = int(rows[-1]["episode"]) if rows else 4000
+        st = stability_metrics(rows, m100_series(rows), end=end)
+        a1 = st["action_last1000"]; a2 = st["action_all"]
+        ac_rows.append({"config": cfgname, "algorithm": algo, "available": True, "end_episode": end,
                         "last1000_agg_norm_entropy": a1["aggregate_normalized_entropy"],
                         "last1000_max_node_share": a1["aggregate_max_node_share"],
                         "last1000_most_selected_mec": a1["most_selected_mec_node"],
                         "last1000_episode_mean_norm_entropy": a1["episode_mean_normalized_entropy"],
                         "last1000_episode_mean_max_node_share": a1["episode_mean_max_node_share"],
                         "last1000_high_concentration_episode_ratio": a1["high_concentration_episode_ratio"],
+                        "all_agg_norm_entropy": a2["aggregate_normalized_entropy"],
+                        "all_max_node_share": a2["aggregate_max_node_share"],
+                        "all_high_concentration_episode_ratio": a2["high_concentration_episode_ratio"],
                         "all4000_agg_norm_entropy": a2["aggregate_normalized_entropy"],
                         "all4000_max_node_share": a2["aggregate_max_node_share"],
                         "all4000_high_concentration_episode_ratio": a2["high_concentration_episode_ratio"],
                         "action_counts_last1000": json.dumps(a1["total_counts_by_mec"])})
     nd.write_csv(nd.DATA / "action_concentration_by_config.csv", ac_rows)
 
-    # heatmap source for current E (and optionally all): 20 bins x 200 episodes x 10 MEC actions
+    # heatmap source for current E: bins of 200 episodes covering 1..EPISODES
     heat_rows = []
+    n_bins = int(math.ceil(EPISODES / 200.0))
     for algo in ALGOS:
         rows = data.get(("E_256_256_256_fixed", algo), [])
-        for bi in range(20):
-            a0 = bi * 200 + 1; a1 = (bi + 1) * 200
+        for bi in range(n_bins):
+            a0 = bi * 200 + 1; a1 = min(EPISODES, (bi + 1) * 200)
             sub = [r for r in rows if a0 <= r["episode"] <= a1]
             totals = [0] * 10
             for r in sub:
@@ -441,20 +469,33 @@ def main():
     dist_rows = []
     pair_rows = []
     configs = ["A_256_256_decay", "B_128_128_decay", "C_256_128_decay", "D_256_256_fixed", "E_256_256_256_fixed"]
-    for cfgname in configs:
-        avail = [a for a in ALGOS if data.get((cfgname, a))]
+    dist_configs = configs + ["E_256_256_256_fixed_full5000"]
+    for cfgname in dist_configs:
+        # E fair comparison on first 4000 vs E full 5000
+        if cfgname == "E_256_256_256_fixed":
+            cfg_rows = {a: [r for r in data.get((cfgname, a), []) if r["episode"] <= COMPARE_EPISODES] for a in ALGOS}
+            end_ep = COMPARE_EPISODES
+        elif cfgname == "E_256_256_256_fixed_full5000":
+            cfg_rows = data.get(("E_256_256_256_fixed", a), {}) if False else {a: data.get(("E_256_256_256_fixed", a), []) for a in ALGOS}
+            end_ep = EPISODES
+        else:
+            cfg_rows = {a: data.get((cfgname, a), []) for a in ALGOS}
+            end_ep = COMPARE_EPISODES
+        avail = [a for a in ALGOS if cfg_rows.get(a)]
         n_algo = len(avail)
         last500 = {}
         last1000_std = {}
         last500_sr = {}
         last500_lat = {}
         for a in ALGOS:
-            rows = data.get((cfgname, a), [])
+            rows = cfg_rows.get(a, [])
             if not rows:
                 continue
-            wm = window_metric(rows, 3501, 4000)
+            wm = window_metric(rows, max(1, end_ep - 499), end_ep)
+            if wm is None:
+                continue
             m100 = m100_series(rows)
-            st = stability_metrics(rows, m100)
+            st = stability_metrics(rows, m100, end=end_ep)
             last500[a] = wm["reward_mean"]
             last500_sr[a] = wm["sr_pct"]
             last500_lat[a] = wm["success_avg_single_step_latency_ms"]
@@ -471,12 +512,12 @@ def main():
                 if a in last500 and b in last500:
                     diff = last500[a] - last500[b]
                     pairs.append((a, b, diff))
-                    pair_rows.append({"config": cfgname, "n_algorithms_available": n_algo,
+                    pair_rows.append({"config": cfgname, "end_episode": end_ep, "n_algorithms_available": n_algo,
                                       "algo_a": a, "algo_b": b,
                                       "last500_reward_a": last500[a], "last500_reward_b": last500[b],
                                       "reward_diff_a_minus_b": diff, "abs_reward_diff": abs(diff)})
         row = {
-            "config": cfgname, "n_algorithms_available": n_algo,
+            "config": cfgname, "end_episode": end_ep, "n_algorithms_available": n_algo,
             "algorithms_available": ";".join(avail),
             "comparison_scope": ("four-algorithm" if n_algo == 4 else f"{n_algo}-algorithm (separate fair comparison; not equivalent to four-algorithm range)"),
             "last500_reward_max": max(vals) if vals else None,
@@ -499,8 +540,10 @@ def main():
     # extra per-algorithm summary for E
     summary["distinction_by_config"] = dist_rows
     summary["pairwise_E"] = [r for r in pair_rows if r["config"] == "E_256_256_256_fixed"]
+    summary["pairwise_E_full5000"] = [r for r in pair_rows if r["config"] == "E_256_256_256_fixed_full5000"]
     summary["algorithm_distinction_notes"] = {
-        "four_algo_configs": "A, B, C, E have all four algorithms; D has only DDPG/TD3/SAC (3-algorithm comparison). Do not treat 3-algorithm range as equivalent to 4-algorithm range.",
+        "four_algo_configs": "A, B, C, E(first-4000 fair comparison) and E_full5000 have all four algorithms; D has only DDPG/TD3/SAC (3-algorithm comparison). Do not treat 3-algorithm range as equivalent to 4-algorithm range.",
+        "episode_extension_5000": "E formal training extended from initial 4000 to 5000 episodes by user instruction 2026-12-26; E_256_256_256_fixed is fair first-4000 comparison with A-D; E_256_256_256_fixed_full5000 reports final 5000-episode distinction.",
         "E_changes_vs_A": "For DDQN in E vs A, both network depth (2->3 hidden layers) and LR schedule (decayed 1e-4->3e-5 -> fixed 1e-4) change; performance change cannot be attributed solely to depth.",
         "E_changes_vs_D": "E vs D changes only hidden depth [256,256] -> [256,256,256] for DDPG/TD3/SAC, but for SAC also changes alpha optimizer LR 3e-4 -> 1e-4.",
         "B_vs_C": "B [128,128] and C [256,128] share decayed-LR scheme; E vs B/C changes both depth and LR scheme; A vs B/C changes width only (same decay scheme).",
@@ -510,11 +553,11 @@ def main():
     nd.write_json_atomic(nd.DATA / "analysis_done.json",
                          {"ok": True, "time": nd.now_bjt(), "configs": len(configs),
                           "curve_rows": len(m100_rows), "ppo_curve_rows": len(ppo_m100_rows),
-                          "all_E_complete": all(len(data.get(("E_256_256_256_fixed", a), [])) == 4000 for a in ALGOS)})
+                          "all_E_complete": all(len(data.get(("E_256_256_256_fixed", a), [])) == EPISODES for a in ALGOS)})
     print(json.dumps({"ok": True, "time": nd.now_bjt(),
                       "m100_rows": len(m100_rows), "ppo_m100_rows": len(ppo_m100_rows),
                       "configs": len(configs),
-                      "E_complete": all(len(data.get(("E_256_256_256_fixed", a), [])) == 4000 for a in ALGOS),
+                      "E_complete": all(len(data.get(("E_256_256_256_fixed", a), [])) == EPISODES for a in ALGOS),
                       "distinction_E": [r for r in dist_rows if r["config"] == "E_256_256_256_fixed"]}, ensure_ascii=False))
 
 

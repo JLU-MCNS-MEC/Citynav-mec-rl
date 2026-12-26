@@ -208,14 +208,16 @@ def build_status(report_text=True, trigger="manual"):
     whb = _load_json(nd.OPS / "watchdog_heartbeat.json", {}) or {}
     ahb = _load_json(nd.OPS / "autopilot_heartbeat.json", {}) or {}
     ohb = _load_json(nd.OPS / "ops_heartbeat.json", {}) or {}
-    anomalies = []
+    anomalies_all = []
     ap = nd.LOGS / "watchdog_anomalies.jsonl"
     if ap.exists():
-        for ln in ap.read_text(encoding="utf-8", errors="replace").splitlines()[-20:]:
+        for ln in ap.read_text(encoding="utf-8", errors="replace").splitlines()[-40:]:
             try:
-                anomalies.append(json.loads(ln))
+                anomalies_all.append(json.loads(ln))
             except Exception:
                 pass
+    expected_transition = [a for a in anomalies_all if a.get("kind") == "network_config_mismatch" and "eps=4000" in str(a.get("detail")) and "/5000/" in str(a.get("detail"))]
+    anomalies = [a for a in anomalies_all if a not in expected_transition]
     pushed = _load_json(nd.OPS / "push_status.json", {}) or {}
     done_n = sum(1 for t in tasks if t["done"])
     total_ep = sum(t["episode"] for t in tasks)
@@ -254,49 +256,43 @@ def build_status(report_text=True, trigger="manual"):
     L.append("")
     L.append("## 一、四算法训练进度")
     L.append("")
-    L.append("| 算法 | 状态 | Episode/4000 | 完成% | Reward M100 | SR M100 | 成功单步时延 M100(ms) | 实际优化器LR (actor/critic/alpha) | 速度 | 预计剩余 | 预计完成时间 |")
+    L.append(f"| 算法 | 状态 | Episode / {EPISODES} | 完成% | Reward M100 | SR M100 | 成功单步时延 M100(ms) | 实际优化器LR (actor/critic/alpha) | 速度 |")
     L.append("|---|---|---|---|---|---|---|---|---|---|---|")
     for t in tasks:
         m = t["m100"]
         lr_s = f"{t['actor_lr']}/{t['critic_lr']}/{t['alpha_lr']}" if t["algorithm"] == "sac" else f"{t['actor_lr']}/{t['critic_lr']}/N/A"
         spd = f"{t['seconds_per_episode']:.2f}s/ep（估算）" if t["speed_is_estimate"] else f"{t['seconds_per_episode']:.2f}s/ep"
         remh = t["remaining_sec"] / 3600.0
-        L.append(f"| {t['id']} {t['algorithm'].upper()} | {t['status']} | {t['episode']}/4000 | {t['percent']:.2f}% | "
+        L.append(f"| {t['id']} {t['algorithm'].upper()} | {t['status']} | {t['episode']}/{EPISODES} | {t['percent']:.2f}% | "
                  f"{'N/A' if m['reward_m100'] is None else f'{m['reward_m100']:.4f}'} | "
                  f"{'N/A' if m['sr_m100'] is None else f'{m['sr_m100']:.2f}%'} | "
-                 f"{'N/A' if m['latency_ms_m100'] is None else f'{m['latency_ms_m100']:.2f}'} | {lr_s} | {spd} | {remh:.2f}h | {t['eta_finish']} |")
+                 f"{'N/A' if m['latency_ms_m100'] is None else f'{m['latency_ms_m100']:.2f}'} | {lr_s} | {spd} |")
     L.append("")
+    # Concise reporting per user instruction 2026-12-26: main progress, ETA, GPU usage only.
     L.append("## 二、GPU 使用情况")
     L.append("")
     for g in gpu["gpus"]:
         own_s = "；".join(f"PID {a['pid']} {a['mem_mib']:.0f}MiB" for a in g["own_apps"]) or "无本次训练进程"
         ppo_s = "；".join(f"PID {a['pid']} {a['mem_mib']:.0f}MiB" for a in g["ppo_apps"]) or "无"
-        L.append(f"- GPU{g['index']} {g['name']}：利用率 {g['util_pct']:.0f}%；显存 {g['mem_used_mib']:.0f}/{g['mem_total_mib']:.0f} MiB（free {g['mem_free_mib']:.0f}）；本次进程：{own_s}；PPO梯度诊断：{ppo_s}；其他占用约 {g['other_mem_mib']:.0f} MiB")
-    L.append(f"- 主机：可用内存 {gpu['mem_available_mib']} MiB；loadavg {gpu['loadavg']}；/data 剩余 {gpu['disk_free_gb']} GB；仅操作本次实验自有进程，未触碰其他用户/实验。")
+        L.append(f"- GPU{g['index']} {g['name']}：利用率 {g['util_pct']:.0f}%；显存 {g['mem_used_mib']:.0f}/{g['mem_total_mib']:.0f} MiB（free {g['mem_free_mib']:.0f}）；本次：{own_s}；PPO梯度诊断：{ppo_s}；其他占用约 {g['other_mem_mib']:.0f} MiB")
+    L.append(f"- 主机：可用内存 {gpu['mem_available_mib']:.0f} MiB；loadavg {gpu['loadavg']}；/data 剩余 {gpu['disk_free_gb']} GB；未触碰其他用户/实验。")
     L.append("")
-    L.append("## 三、整体进度与队列")
+    L.append("## 三、预计完成时间与整体状态")
     L.append("")
-    L.append(f"- 已完成 Episode：{total_ep}/{EPISODES * len(TASKS)}（{100.0 * total_ep / (EPISODES * len(TASKS)):.2f}%）；已完成任务：{done_n}/{len(TASKS)}")
     waiting = [t["id"] for t in tasks if t["status"] not in ("running", "done")]
-    L.append(f"- 运行中：{[t['id'] for t in tasks if t['status'] == 'running']}；等待/排队：{waiting}")
-    L.append(f"- 异常记录（最近）：{len(anomalies)} 条；ops心跳：{ohb.get('time')}；watchdog心跳：{whb.get('time')}（pid={whb.get('pid')}）；autopilot心跳：{ahb.get('time')}")
-    if anomalies:
-        for a in anomalies[-3:]:
-            L.append(f"  - {a.get('time')} {a.get('kind')}: {str(a.get('detail'))[:160]} | {str(a.get('action'))[:120]}")
-    ps = summary["push_status"]
-    L.append(f"- GitHub推送：last_stage={ps['last_stage']} commit={ps['last_commit']} remote_verified={ps['remote_verified']} stages={ps['stages']}")
-    L.append("")
-    L.append("## 四、预计完成时间（动态实测）")
-    L.append("")
+    L.append(f"- 整体进度：{total_ep}/{EPISODES * len(TASKS)} Episode（{100.0 * total_ep / (EPISODES * len(TASKS)):.2f}%）；已完成任务 {done_n}/{len(TASKS)}；运行中 {[t['id'] for t in tasks if t['status']=='running']}；等待 {waiting}")
     for t in tasks:
         if t["done"]:
             continue
-        L.append(f"- {t['id']} {t['algorithm'].upper()}：当前 {t['episode']}/4000，实测速度 {t['seconds_per_episode']:.2f}s/ep"
-                 f"{'（历史估算）' if t['speed_is_estimate'] else ''}，剩余约 {t['remaining_sec']/3600:.2f} h，预计完成 {t['eta_finish']}")
-    L.append(f"- 四个训练任务全部完成预计：{all_finish}")
-    L.append(f"- 统计/绘图/报告/GitHub 推送（估算约 0.6 h）后全部完成预计：{summary['eta_all_with_github']}")
+        L.append(f"- {t['id']} {t['algorithm'].upper()}：当前 {t['episode']}/{EPISODES}，实测速度 {t['seconds_per_episode']:.2f}s/ep{'（历史估算）' if t['speed_is_estimate'] else ''}，剩余约 {t['remaining_sec']/3600:.2f} h，预计完成 {t['eta_finish']}")
+    L.append(f"- 四任务全部训练完成预计：**{all_finish}**；统计/绘图/报告/GitHub 推送（估算约 0.6 h）后全部完成预计：**{summary['eta_all_with_github']}**（动态估算）")
+    ps = summary["push_status"]
+    L.append(f"- 异常/恢复：真实异常 {len(anomalies)} 条；另有 {len(expected_transition)} 条为5000延期过渡期旧effective_config临时不匹配（各任务从checkpoint以5000恢复后已自动消除，非训练故障）。ops心跳：{ohb.get('time')}；watchdog心跳：{whb.get('time')}；autopilot心跳：{ahb.get('time')}；GitHub 最新 stage={ps['last_stage']} commit={ps['last_commit']} remote_verified={ps['remote_verified']}")
+    if anomalies:
+        for a in anomalies[-3:]:
+            L.append(f"  - {a.get('time')} {a.get('kind')}: {str(a.get('detail'))[:160]}")
     L.append("")
-    L.append("> ETA 按实际训练日志/实测速度动态更新；队列中任务使用历史速度估算并已标注，禁止把估算当作实际结果。")
+    L.append("> ETA 按实际训练日志/实测速度动态更新；队列任务使用历史速度估算并已标注。")
     text = "\n".join(L) + "\n"
     if report_text:
         nd.write_text_atomic(nd.ROOT / "reports" / "PROGRESS_LATEST.md", text)

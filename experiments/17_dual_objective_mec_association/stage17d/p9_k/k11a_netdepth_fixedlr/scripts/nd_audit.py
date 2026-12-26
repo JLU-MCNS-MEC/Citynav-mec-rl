@@ -15,6 +15,7 @@ import nd_common as nd
 import nd_nets as nets
 
 TASKS = nd.TASKS
+TARGET_EPISODES = int(nd.CONFIG.get("episodes", 5000))
 
 
 def module_stats(name, model):
@@ -132,7 +133,7 @@ def config_audit():
     original = nd.CONFIG["original_k11a"]
     for task in TASKS:
         algo = task["algorithm"]
-        newcfg = tr.build_training_cfg(algo, 4000, 42, [256, 256, 256], 0, 0, 4000)
+        newcfg = tr.build_training_cfg(algo, TARGET_EPISODES, 42, [256, 256, 256], 0, 0, 4000)
         orig_eff = nd.read_json(original[algo]["effective_config_path"], {}) or {}
         ocfg = orig_eff.get("config", {})
         def add(key, orig, new, changed=False, note=""):
@@ -151,7 +152,7 @@ def config_audit():
         add("grad_clip", 1.0, 1.0, False)
         add("tau", ocfg.get("tau"), newcfg.get("tau"), False)
         add("seed", orig_eff.get("seed", 42), newcfg.get("seed"), False)
-        add("episodes", orig_eff.get("episodes", 5000), newcfg.get("episodes"), True, "formal run length 4000 this experiment (historical cut to first 4000); original config 5000")
+        add("episodes", orig_eff.get("episodes", 5000), newcfg.get("episodes"), int(newcfg.get("episodes")) != int(orig_eff.get("episodes", 5000)), f"formal run length {TARGET_EPISODES} (initial 4000 design extended to 5000 by user instruction 2026-12-26; historical comparison still uses first 4000 per directive)")
         add("epsilon_init", 1.0, 1.0, False)
         add("epsilon_final", 0.05, 0.05, False)
         add("epsilon_decay_episodes", 4000, 4000, False, "epsilon decay preserved unchanged; LR decay disabled independently")
@@ -178,7 +179,7 @@ def config_audit():
     nd.write_csv(nd.AUDIT / "config_consistency_audit.csv", rows)
     nd.write_json_atomic(nd.AUDIT / "config_consistency_audit.json", {"time": nd.now_bjt(), "rows": rows})
     L = ["# K11-A-NetDepth-FixedLR Config Consistency Audit", "", f"- Time: {nd.now_bjt()}",
-         "- Purpose: verify only intended changes (3 hidden layers [256,256,256]; fixed optimizer LR 1e-4 including SAC alpha optimizer; training length 4000) versus original K11-A effective configs.",
+         "- Purpose: verify only intended changes (3 hidden layers [256,256,256]; fixed optimizer LR 1e-4 including SAC alpha optimizer; training length 5000 per user instruction 2026-12-26; historical comparison still uses first 4000) versus original K11-A effective configs.",
          "- Reward/state/environment, gamma, batch, replay, warmup, update_every, grad_clip, tau, seed, epsilon schedule, TD3 policy_delay, SAC alpha parameters remain original.",
          "- Explicit difference: historical K11-A-FixedLR SAC used alpha optimizer LR=3e-4; this experiment uses 1e-4 for the alpha optimizer while keeping alpha auto-tuning (initial alpha 3e-4, min 1e-5, max 1e-3, target entropy coef 0.5).",
          "", "| Algorithm | Key | Original K11-A | New NetDepth-FixedLR | Changed | Note |", "|---|---|---|---|---|---|"]
@@ -193,7 +194,7 @@ def config_audit():
 def lr_consistency_audit():
     rows = []
     lines = ["# K11-A-NetDepth-FixedLR LR Consistency Audit", "", f"- Time: {nd.now_bjt()}",
-             "- Requirement: every optimizer effective LR must be exactly 1e-4 for all formal episodes 1..4000 (actor, critic, SAC alpha optimizer; DDQN Q optimizer). No LR scheduler.",
+             "- Requirement: every optimizer effective LR must be exactly 1e-4 for all formal episodes 1..5000 (actor, critic, SAC alpha optimizer; DDQN Q optimizer; initial design 4000 extended to 5000 by user instruction 2026-12-26). No LR scheduler.",
              "- Epsilon exploration decay remains the original linear schedule over 4000 episodes (independent of LR).", ""]
     all_ok = True
     for task in TASKS:
@@ -212,7 +213,7 @@ def lr_consistency_audit():
                 except Exception:
                     continue
                 ep = int(r.get("episode", 0) or 0)
-                if not (1 <= ep <= 4000):
+                if not (1 <= ep <= TARGET_EPISODES):
                     continue
                 n += 1
                 a = r.get("actor_lr", r.get("learning_rate")); c = r.get("critic_lr"); al = r.get("alpha_lr")
@@ -236,20 +237,20 @@ def lr_consistency_audit():
         if n == 0:
             ok = True  # pre-training: initialized optimizers verified in smoke; history audit pending
         all_ok = all_ok and ok
-        rows.append({"task_id": task["id"], "algorithm": algo, "history_rows_1_4000": n,
+        rows.append({"task_id": task["id"], "algorithm": algo, "history_rows_1_5000": n,
                      "actor_lr_min": sa["min"], "actor_lr_max": sa["max"], "actor_lr_mean": sa["mean"],
                      "critic_lr_min": sc["min"], "critic_lr_max": sc["max"], "critic_lr_mean": sc["mean"],
                      "alpha_lr_min": sal["min"], "alpha_lr_max": sal["max"], "alpha_lr_mean": sal["mean"],
                      "lr_deviation_episodes": lr_fail, "epsilon_schedule_deviation_episodes": eps_fail,
                      "all_ok": bool(ok)})
         lines.append(f"## {task['id']} {algo.upper()}")
-        lines.append(f"- Rows 1..4000: {n}; actor LR min/max/mean = {sa['min']}/{sa['max']}/{sa['mean']}; critic LR min/max/mean = {sc['min']}/{sc['max']}/{sc['mean']}; alpha optimizer LR min/max/mean = {sal['min']}/{sal['max']}/{sal['mean']}; LR deviation episodes={lr_fail}; epsilon deviation episodes={eps_fail}; all_ok={ok}")
+        lines.append(f"- Rows 1..{TARGET_EPISODES}: {n}; actor LR min/max/mean = {sa['min']}/{sa['max']}/{sa['mean']}; critic LR min/max/mean = {sc['min']}/{sc['max']}/{sc['mean']}; alpha optimizer LR min/max/mean = {sal['min']}/{sal['max']}/{sal['mean']}; LR deviation episodes={lr_fail}; epsilon deviation episodes={eps_fail}; all_ok={ok}")
         lines.append("")
     nd.write_csv(nd.DATA / "lr_consistency_summary.csv", rows)
     nd.write_csv(nd.ROOT / "lr_consistency_summary.csv", rows)
     if not all_ok:
         lines.append("## FAILURE: one or more algorithms deviate from fixed 1e-4 or epsilon decay.")
-    lines.append("- Note: when history_rows_1_4000=0 (pre-training), static/smoke audit confirms all optimizer param groups initialized at 1e-4 and simulated episodes 1/1000/2000/3000/4000 all 1e-4; final post-training audit overwrites this file with real history statistics.")
+    lines.append("- Note: when history_rows_1_5000=0 (pre-training), static/smoke audit confirms all optimizer param groups initialized at 1e-4 and simulated episodes 1/1000/2000/3000/4000 (and 5000 after extension) all 1e-4; final post-training audit overwrites this file with real history statistics.")
     report = "\n".join(lines) + "\n"
     for p in (nd.ROOT / "LR_CONSISTENCY_AUDIT.md", nd.AUDIT / "LR_CONSISTENCY_AUDIT.md", nd.REPORTS / "LR_CONSISTENCY_AUDIT.md"):
         nd.write_text_atomic(p, report)

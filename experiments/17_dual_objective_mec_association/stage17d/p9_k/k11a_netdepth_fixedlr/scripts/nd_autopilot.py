@@ -112,7 +112,7 @@ def try_stage2_task(t, state):
         return True
     rd = Path(t["run_dir"])
     from nd_state import hist_count
-    if not ((rd / "DONE").exists() and hist_count(t) == 4000):
+    if not ((rd / "DONE").exists() and hist_count(t) == int(nd.CONFIG.get("episodes", 5000))):
         return False
     log(f"{t['id']} {t['task_name']} complete; exporting and validating")
     try:
@@ -123,7 +123,7 @@ def try_stage2_task(t, state):
         return False
     adir = t["algorithm"]
     ok, res, out, err = call_push(
-        f"2_{t['id']}", f"stage2 {t['id']}: K11-A-NetDepth-FixedLR {t['task_name']} complete 4000-episode history/config/manifest/audit",
+        f"2_{t['id']}", f"stage2 {t['id']}: K11-A-NetDepth-FixedLR {t['task_name']} complete 5000-episode history/config/manifest/audit",
         [adir], verify_keys=[f"{adir}/history.jsonl.gz", f"{adir}/effective_config.json", f"{adir}/training_audit.json"])
     if ok:
         state[key] = {"done": True, "time": nd.now_bjt(), "result": res,

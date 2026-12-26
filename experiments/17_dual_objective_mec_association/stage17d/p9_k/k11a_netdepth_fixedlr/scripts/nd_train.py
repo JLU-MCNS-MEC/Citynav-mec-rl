@@ -2,7 +2,7 @@
 """K11-A-NetDepth-FixedLR trainer: independent three-hidden-layer K11-A trainer.
 
 Trains true DDQN (Double DQN target: online q selects a*, target qt evaluates),
-DDPG, TD3, SAC for exactly 4000 episodes with ALL optimizer learning rates
+DDPG, TD3, SAC for exactly 5000 episodes (initial 4000 design extended by user instruction 2026-12-26; all else unchanged) with ALL optimizer learning rates
 fixed at 1e-4 including SAC alpha optimizer (no LR decay/scheduler), original
 epsilon schedule, environment, reward, frozen experts/predictors, task order
 and all other hyperparameters unchanged. Structural change: hidden_dims =
@@ -48,7 +48,7 @@ TYPES = kc.TYPES
 EXP_NAME = "K11-A-NetDepth-FixedLR"
 FIXED_LR = 1e-4
 SAC_ALPHA_LR = 1e-4
-FORMAL_EPISODES = 4000
+FORMAL_EPISODES = 5000
 
 
 def _opt_lrs(opt):
@@ -366,7 +366,7 @@ def main():
     ap.add_argument("--algorithm", choices=["ddqn", "ddpg", "td3", "sac"], required=True)
     ap.add_argument("--hidden-dims", default="256,256,256", help="three hidden layer widths; this experiment requires 256,256,256")
     ap.add_argument("--task-name", default="", help="formal task name, e.g. K11-A-NetDepth-FixedLR-DDQN")
-    ap.add_argument("--episodes", type=int, default=4000)
+    ap.add_argument("--episodes", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--out", required=True)
@@ -536,24 +536,45 @@ def main():
                              "episodes": int(args.episodes), "schedule": int(args.schedule),
                              "double_dqn_implementation": ("online q selects argmax next action; target qt evaluates selected action" if algo == "ddqn" else None),
                              "lr_schedule": "none_fixed_1e-4_all_optimizers_including_sac_alpha",
-                             "epsilon_schedule": "linear 1.0->0.05 over 4000 episodes (unchanged train_p6.epsilon)"},
+                             "epsilon_schedule": "linear 1.0->0.05 over 4000 episodes (unchanged train_p6.epsilon; constant 0.05 after 4000)"},
+        "episode_extension": {"enabled": bool(int(args.episodes) == 5000), "initial_design_episodes": 4000 if int(args.episodes) == 5000 else None, "official_training_episodes": int(args.episodes), "all_other_config_unchanged": True},
         "fixed_lr": {"enabled": True, "actor_lr": FIXED_LR, "critic_lr": FIXED_LR,
                      "ddqn_q_lr": FIXED_LR, "sac_alpha_optimizer_lr": (SAC_ALPHA_LR if algo == "sac" else None),
-                     "lr_schedule": "none_fixed_1e-4_all_4000_episodes",
+                     "lr_schedule": "none_fixed_1e-4_all_5000_episodes",
                      "sac_alpha_init": 3e-4, "sac_alpha_min": 1e-5, "sac_alpha_max": 1e-3,
                      "sac_eta": 0.5, "sac_auto_alpha": True},
     }
     (out / "effective_config.json").write_text(json.dumps(eff, indent=2, default=str))
     (out / "training_command.txt").write_text(" ".join(sys.argv) + "\n")
-    _meta0 = {"experiment_name": EXP_NAME, "task_name": task_name, "algorithm": algo,
-              "base_algorithm": run_algo, "hidden_dims": list(hidden_dims),
-              "episodes": int(args.episodes), "schedule": int(args.schedule), "seed": args.seed,
-              "device_arg": args.device, "argv": sys.argv,
-              "started_at": time.strftime("%Y-%m-%d %H:%M:%S"), "started_epoch": time.time(),
-              "gpu_visible": os.environ.get("CUDA_VISIBLE_DEVICES", ""),
-              "gpu_name": (torch.cuda.get_device_name(0) if str(args.device).startswith("cuda") and torch.cuda.is_available() else "cpu"),
-              "network_params": {k: int(sum(pp.numel() for pp in v.parameters())) for k, v in ag.items() if isinstance(v, torch.nn.Module)},
-              "status": "running"}
+    _old_rm = {}
+    if args.resume and (out / "run_meta.json").exists():
+        try:
+            _old_rm = json.loads((out / "run_meta.json").read_text())
+        except Exception:
+            _old_rm = {}
+    _meta0 = dict(_old_rm) if _old_rm else {
+        "experiment_name": EXP_NAME, "task_name": task_name, "algorithm": algo,
+        "base_algorithm": run_algo, "hidden_dims": list(hidden_dims),
+        "seed": args.seed, "device_arg": args.device, "argv": sys.argv,
+        "started_at": time.strftime("%Y-%m-%d %H:%M:%S"), "started_epoch": time.time(),
+        "gpu_visible": os.environ.get("CUDA_VISIBLE_DEVICES", ""),
+        "gpu_name": (torch.cuda.get_device_name(0) if str(args.device).startswith("cuda") and torch.cuda.is_available() else "cpu"),
+        "network_params": {k: int(sum(pp.numel() for pp in v.parameters())) for k, v in ag.items() if isinstance(v, torch.nn.Module)},
+    }
+    _meta0.update({"episodes": int(args.episodes), "schedule": int(args.schedule), "status": "running"})
+    if args.resume:
+        _meta0.update({"resume": True, "resumed_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+                       "resumed_from_episode": int(start_ep), "resume_argv": sys.argv,
+                       "initial_design_episodes": 4000 if int(args.episodes) == 5000 else None,
+                       "episode_extension_to_5000": bool(int(args.episodes) == 5000),
+                       "episode_extension_note": ("Extended from initial 4000 to 5000 episodes by user instruction 2026-12-26; all other config/diagnostics unchanged; epsilon schedule remains 4000 episodes and fixed LR remains 1e-4." if int(args.episodes) == 5000 else None)})
+        ext = {"experiment_name": EXP_NAME, "task_name": task_name, "algorithm": algo,
+               "initial_design_episodes": 4000 if int(args.episodes) == 5000 else None,
+               "official_training_episodes": int(args.episodes), "resumed_from_episode": int(start_ep),
+               "resumed_at": time.strftime("%Y-%m-%d %H:%M:%S"), "all_other_config_unchanged": True,
+               "hidden_dims": list(hidden_dims), "fixed_lr": 1e-4, "epsilon_schedule_episodes": int(args.schedule),
+               "authorization": "user instruction 2026-12-26: extend K11-A-NetDepth-FixedLR to 5000 episodes"}
+        (out / "episode_extension.json").write_text(json.dumps(ext, indent=2))
     (out / "run_meta.json").write_text(json.dumps(_meta0, indent=2))
     hist = hist_p.open("a")
     max_identity_err = 0.0; max_step_identity_err = 0.0; zero_service_count = 0
@@ -964,8 +985,9 @@ def main():
         "base_algorithm": run_algo, "hidden_dims": list(hidden_dims), "double_dqn": bool(algo == "ddqn"),
         "netdepth_fixedlr": {"hidden_dims": list(hidden_dims), "lr_schedule": "fixed_1e-4_all_optimizers",
                              "epsilon_schedule": "linear 1.0->0.05 over 4000 episodes (unchanged)",
-                             "train_episodes": 4000},
-        "episodes": args.episodes, "final_episode": args.episodes, "reward_family": "K10",
+                             "train_episodes": int(args.episodes), "epsilon_schedule_post_4000": "constant 0.05 (unchanged)"},
+        "episode_extension": {"enabled": bool(int(args.episodes) == 5000), "initial_design_episodes": 4000 if int(args.episodes) == 5000 else None, "official_training_episodes": int(args.episodes), "all_other_config_unchanged": True},
+        "episodes": args.episodes, "final_episode": args.episodes, "episode_extension": {"initial_design_episodes": 4000 if int(args.episodes) == 5000 else None, "official_training_episodes": int(args.episodes), "all_other_config_unchanged": True}, "reward_family": "K10",
         "alpha": K10_ALPHA, "beta": K10_BETA, "lambda_hist": 0.0, "d_ref_ms": D_REF_MS, "gamma": 1.0,
         "state_dim": state_dim, "state_mechanism": p11["state_mechanism"],
         "max_reward_identity_diff": float(max_identity_err),

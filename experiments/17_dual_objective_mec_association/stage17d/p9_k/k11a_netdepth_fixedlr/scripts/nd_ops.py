@@ -51,6 +51,8 @@ MAX_CONCURRENT = int(GS.get("max_concurrent", 4))
 CHECK_INTERVAL = float(GS.get("check_interval_sec", 180))
 REPORT_EVERY = float(GS.get("report_every_sec", 1800))
 MAX_ATTEMPTS = 5
+TARGET_EPISODES = int(nd.CONFIG.get("episodes", 5000))
+TOTAL_EPISODES_TARGET = TARGET_EPISODES * len(TASKS)
 
 
 def log(msg):
@@ -79,7 +81,7 @@ def read_state():
         d = s["tasks"].setdefault(tid, {"status": "queued", "attempts": 0, "resume_count": 0})
         for k, v in (("attempts", 0), ("resume_count", 0)):
             d.setdefault(k, v)
-        if (Path(t["run_dir"]) / "DONE").exists() and st.hist_count(t) == 4000:
+        if (Path(t["run_dir"]) / "DONE").exists() and st.hist_count(t) == TARGET_EPISODES:
             if d.get("status") != "done":
                 d.update({"status": "done", "pid": None, "done_at": d.get("done_at") or nd.now_bjt()})
                 if d.get("finished_epoch") is None:
@@ -183,23 +185,23 @@ def _archive_failed_dir(task, attempt):
 
 def handle_exit(tid, state):
     t = TASK_BY_ID[tid]; d = state["tasks"][tid]; rd = Path(t["run_dir"])
-    if (rd / "DONE").exists() and st.hist_count(t) == 4000:
+    if (rd / "DONE").exists() and st.hist_count(t) == TARGET_EPISODES:
         d.update({"status": "done", "pid": None, "done_at": d.get("done_at") or nd.now_bjt(),
                   "finished_epoch": d.get("finished_epoch") or time.time()})
-        recovery(f"{tid} {t['task_name']} DONE verified (history=4000, DONE file)")
+        recovery(f"{tid} {t['task_name']} DONE verified (history={TARGET_EPISODES}, DONE file)")
         return True
     tail = _log_tail(t)
     reasons = []
     if "CUDA out of memory" in tail or "OutOfMemoryError" in tail:
-        reasond.append("cuda_oom")
+        reasons.append("cuda_oom")
     if "non-finite" in tail or "nonfinite" in tail or "NaN" in tail or "Inf" in tail:
-        reasond.append("nan_or_inf")
+        reasons.append("nan_or_inf")
     if "Traceback (most recent call last)" in tail:
-        reasond.append("traceback")
+        reasons.append("traceback")
     if "SystemExit" in tail:
-        reasond.append("system_exit")
+        reasons.append("system_exit")
     if not reasons:
-        reasond.append("process_exited_without_done")
+        reasons.append("process_exited_without_done")
     attempt = int(d.get("attempts", 1))
     diag = {"time": nd.now_bjt(), "task_id": tid, "task_name": t["task_name"],
             "reasons": reasons, "history_rows": st.hist_count(t), "last_pt": (rd / "last.pt").exists(),
@@ -238,7 +240,7 @@ def refresh_state(state):
     changed = False
     for t in TASKS:
         tid = t["id"]; d = state["tasks"][tid]; rd = Path(t["run_dir"])
-        if (rd / "DONE").exists() and st.hist_count(t) == 4000:
+        if (rd / "DONE").exists() and st.hist_count(t) == TARGET_EPISODES:
             if d.get("status") != "done":
                 d.update({"status": "done", "pid": None, "done_at": d.get("done_at") or nd.now_bjt(),
                           "finished_epoch": d.get("finished_epoch") or time.time()})
@@ -338,7 +340,7 @@ def spawn_task(tid, gpu, state, resume=False):
     cmd = [PY, "-I", str(ROOT / "scripts" / "nd_train.py"),
            "--variant", "K11-A", "--algorithm", t["algorithm"],
            "--hidden-dims", f"{h[0]},{h[1]},{h[2]}", "--task-name", t["task_name"],
-           "--episodes", "4000", "--seed", "42", "--device", "cuda", "--out", str(rd),
+           "--episodes", str(TARGET_EPISODES), "--seed", "42", "--device", "cuda", "--out", str(rd),
            "--save-every", "100", "--schedule", "4000"]
     mode = "fresh"
     if resume:
@@ -406,7 +408,7 @@ def launch_available(state):
             continue
         rd = Path(t["run_dir"])
         # determine resume/fresh
-        resume = bool(d.get("pending_resume")) or ((rd / "last.pt").exists() and st.hist_count(t) < 4000 and int(d.get("attempts", 0)) > 0)
+        resume = bool(d.get("pending_resume")) or ((rd / "last.pt").exists() and st.hist_count(t) < TARGET_EPISODES and int(d.get("attempts", 0)) > 0)
         if resume and not (rd / "last.pt").exists():
             cks = sorted(rd.glob("stage_*.pt"), key=lambda p: p.stat().st_mtime, reverse=True)
             if cks:
@@ -494,8 +496,8 @@ def main():
             if all_done and not (OPS / "ALL_TRAIN_DONE.json").exists():
                 nd.write_json_atomic(OPS / "ALL_TRAIN_DONE.json", {
                     "time": nd.now_bjt(), "epoch": time.time(), "all_done": True,
-                    "tasks": 4, "episodes": 16000, "history_rows": 16000})
-                recovery("ALL 8 NetDepth training tasks DONE (32000 episodes)")
+                    "tasks": len(TASKS), "episodes": TOTAL_EPISODES_TARGET, "history_rows": TOTAL_EPISODES_TARGET})
+                recovery("ALL 4 NetDepth training tasks DONE (20000 episodes)")
                 log("ALL TRAIN DONE")
             if now - last_minute >= 60.0:
                 st.build_status(report_text=False, trigger="minute")

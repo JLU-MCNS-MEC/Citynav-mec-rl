@@ -22,6 +22,7 @@ ROOT = nd.ROOT
 TASKS = nd.TASKS
 TASK_BY_ID = nd.TASK_BY_ID
 CKPT_EPS = nd.CONFIG["checkpoint_episodes"]
+TARGET_EPISODES = int(nd.CONFIG.get("episodes", 5000))
 REQUIRED_HISTORY_FIELDS = [
     "experiment_name", "algorithm", "hidden_dims", "episode", "episode_reward", "success",
     "navigation_steps", "valid_service_steps", "avg_single_step_latency_ms", "cumulative_latency_ms",
@@ -59,11 +60,11 @@ def validate_task(task, check_checkpoints=True):
     if hist_p.exists():
         rows = nd.read_jsonl(hist_p)
     audit["n_history_rows"] = len(rows)
-    if len(rows) != 4000:
-        err.append(f"history rows {len(rows)} != 4000")
+    if len(rows) != TARGET_EPISODES:
+        err.append(f"history rows {len(rows)} != {TARGET_EPISODES}")
     eps = [int(r.get("episode", -1)) for r in rows]
-    if len(set(eps)) != len(eps) or eps != list(range(1, 4001)):
-        err.append("history episodes not unique contiguous 1..4000")
+    if len(set(eps)) != len(eps) or eps != list(range(1, TARGET_EPISODES + 1)):
+        err.append(f"history episodes not unique contiguous 1..{TARGET_EPISODES}")
     missing = 0; max_reward_err = 0.0; max_lr_err = 0.0; max_eps_err = 0.0
     max_l_err = 0.0; history_sr_err = 0.0; nonfinite = 0
     bad_hidden = 0; bad_algo = 0; bad_lr_check = 0
@@ -142,8 +143,8 @@ def validate_task(task, check_checkpoints=True):
             err.append(f"effective_config hidden_dims {eff.get('hidden_dims')}")
         if eff.get("algorithm") != task["algorithm"]:
             err.append(f"effective_config algorithm {eff.get('algorithm')}")
-        if int(eff.get("episodes", -1)) != 4000 or int(eff.get("schedule", -1)) != 4000:
-            err.append(f"effective_config episodes/schedule {eff.get('episodes')}/{eff.get('schedule')}")
+        if int(eff.get("episodes", -1)) != TARGET_EPISODES or int(eff.get("schedule", -1)) != 4000:
+            err.append(f"effective_config episodes/schedule {eff.get('episodes')}/{eff.get('schedule')} expected={TARGET_EPISODES}/4000 (epsilon schedule unchanged)")
         if eff.get("fixed_lr_experiment") is not True or eff.get("netdepth_experiment") is not True:
             err.append(f"effective_config fixed_lr/netdepth flags {eff.get('fixed_lr_experiment')}/{eff.get('netdepth_experiment')}")
         cfgc = eff.get("config") or {}
@@ -184,7 +185,7 @@ def validate_task(task, check_checkpoints=True):
                                 "role": "recoverable_latest" if label == "last" else "milestone_500" if label == "stage_500" else "stage_500"})
         if len(ck_rows) < 9:
             err.append(f"checkpoint rows {len(ck_rows)} < 9 (last + 8 stages)")
-        # verify last.pt metadata and stage_4000 sha equality
+        # verify last.pt metadata and stage_{TARGET} sha equality
         try:
             import torch
             ck = torch.load(rd / "last.pt", map_location="cpu", weights_only=False)
@@ -192,12 +193,12 @@ def validate_task(task, check_checkpoints=True):
                 err.append("last.pt not K11-A-NetDepth-FixedLR")
             if ck.get("hidden_dims") != task["hidden_dims"] or ck.get("algorithm") != task["algorithm"]:
                 err.append("last.pt hidden/algo mismatch")
-            if int(ck.get("episode", -1)) != 4000:
-                err.append(f"last.pt episode={ck.get('episode')}")
+            if int(ck.get("episode", -1)) != TARGET_EPISODES:
+                err.append(f"last.pt episode={ck.get('episode')} != {TARGET_EPISODES}")
             if not ck.get("replay") or not ck.get("optimizers") or not ck.get("policy") or not ck.get("rng"):
                 err.append("last.pt missing replay/optimizer/policy/rng")
-            if (rd / "stage_4000.pt").exists() and nd.sha256_file(rd / "stage_4000.pt") != nd.sha256_file(rd / "last.pt"):
-                err.append("stage_4000.pt != last.pt")
+            if (rd / f"stage_{TARGET_EPISODES}.pt").exists() and nd.sha256_file(rd / f"stage_{TARGET_EPISODES}.pt") != nd.sha256_file(rd / "last.pt"):
+                err.append(f"stage_{TARGET_EPISODES}.pt != last.pt")
             audit["last_pt_episode"] = int(ck.get("episode", -1))
             audit["last_pt_policy_keys"] = sorted(list((ck.get("policy") or {}).keys()))
         except Exception as e:

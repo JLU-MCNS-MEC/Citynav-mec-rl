@@ -11,14 +11,14 @@ For future experiments on **DDQN, DDPG, TD3, SAC** baseline network structure an
 - No 5000-episode or 6000-episode baseline runs; no LR decay.
 - This default applies only to the four Baselines above and does **not** affect PPO or PPO-improvement experiments, which keep their own independent configurations.
 
-This experiment follows that convention: all four algorithms train independently from Episode 0 for exactly 4000 episodes (seed 42), with all optimizer learning rates fixed at 1e-4, hidden layers `[256, 256, 256]` (three hidden layers, ReLU).
+This experiment initially followed that convention (4000 episodes). **User override 2026-12-26 10:10 BJT**: K11-A-NetDepth-FixedLR is extended to **5000 episodes per algorithm** (4 × 5000 = 20000), all else unchanged (hidden `[256,256,256]` ReLU, all optimizer LR fixed 1e-4 including SAC alpha optimizer, epsilon decay schedule 4000 unchanged, seed 42, fresh Episode 0 init). The general default convention for future Baseline experiments remains recorded above unless explicitly changed. The current run is resumed from the latest durable checkpoint of each algorithm and continues to Episode 5000.
 
 ## Scope
 
 - Training + training-log analysis only.
-- No Dev-300, C1 checkpoint screening, Val-Seen, Val-Unseen, Test, fixed-policy evaluation, PPO retraining, other architectural/hyperparameter training, or continuation past 4000 episodes.
+- No Dev-300, C1 checkpoint screening, Val-Seen, Val-Unseen, Test, fixed-policy evaluation, PPO retraining, other architectural/hyperparameter training, or continuation past the authorized 5000 episodes.
 - Four formal tasks only (D1–D4): DDQN, DDPG, TD3, SAC, each 256-256-256 + FixedLR 1e-4.
-- Historical configurations A–D are read from real logs and truncated to Episode 1–4000; no missing curves are fabricated. FixedLR historical DDQN is `N/A`; historical FixedLR SAC alpha optimizer LR is 3e-4 vs 1e-4 here (explicitly noted in comparisons).
+- Historical configurations A–D are read from real logs and truncated to Episode 1–4000 (fair comparison window per original directive); current E full training is 5000 episodes and final report includes both first-4000 fair comparison and full-5000 results; no missing curves are fabricated. FixedLR historical DDQN is `N/A`; historical FixedLR SAC alpha optimizer LR is 3e-4 vs 1e-4 here (explicitly noted in comparisons).
 
 ## Structure
 

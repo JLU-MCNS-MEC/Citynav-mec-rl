@@ -36,6 +36,7 @@ ANOM = LOGS / "watchdog_anomalies.jsonl"
 REC_LOG = OPS / "RECOVERY_LOG.md"
 TASKS = nd.TASKS
 TASK_BY_ID = nd.TASK_BY_ID
+TARGET_EPISODES = int(nd.CONFIG.get("episodes", 5000))
 CFG = nd.CONFIG
 GS = CFG["gpu_scheduler"]
 
@@ -174,7 +175,7 @@ def check_tasks(full=True):
                     f"terminated newer own duplicates {[x['pid'] for x in procs[1:]]}; kept {keep['pid']}")
         rd = Path(t["run_dir"]); hist = rd / "history.jsonl"
         n = st.hist_count(t) if hist.exists() else 0
-        if (rd / "DONE").exists() and n == 4000:
+        if (rd / "DONE").exists() and n == TARGET_EPISODES:
             if procs:
                 anomaly("completed_task_has_process", f"{tid} DONE but pid alive {[x['pid'] for x in procs]}",
                         "terminate own duplicate")
@@ -196,10 +197,10 @@ def check_tasks(full=True):
                     v = ccfg.get(k)
                     if v is not None and abs(float(v) - 1e-4) > 1e-12:
                         lr_bad = True
-                if (hd != t["hidden_dims"] or int(eff.get("episodes", 4000)) != 4000 or
+                if (hd != t["hidden_dims"] or int(eff.get("episodes", TARGET_EPISODES)) != TARGET_EPISODES or
                         eff.get("algorithm") != t["algorithm"] or eff.get("fixed_lr_experiment") is not True or lr_bad):
                     anomaly("network_config_mismatch",
-                            f"{tid} eff hidden={hd} algo={eff.get('algorithm')} eps={eff.get('episodes')} fixed_lr={eff.get('fixed_lr_experiment')} lr_bad={lr_bad} expected={t['hidden_dims']}/{t['algorithm']}/4000/fixed1e-4",
+                            f"{tid} eff hidden={hd} algo={eff.get('algorithm')} eps={eff.get('episodes')} fixed_lr={eff.get('fixed_lr_experiment')} lr_bad={lr_bad} expected={t['hidden_dims']}/{t['algorithm']}/{TARGET_EPISODES}/fixed1e-4",
                             "do not continue wrong config; investigate")
             except Exception as e:
                 anomaly("effective_config_read_error", f"{tid}: {e}", "monitor")
@@ -326,6 +327,7 @@ def main():
             break
         try:
             now = time.time()
+            nd.write_json_atomic(OPS / "watchdog_heartbeat.json", {"time": nd.now_bjt(), "epoch": now, "pid": os.getpid()})
             check_services()
             if now - last_full >= args.full_every or last_full == 0.0:
                 state, by_task = check_tasks(full=True)
@@ -340,6 +342,8 @@ def main():
                                         "history_rows": st.hist_count(t)} for t in TASKS},
                     "gpu_free_mib": {str(g["index"]): g["mem_free_mib"] for g in snap.get("gpus", [])},
                     "last_full_check_epoch": last_full})
+                nd.write_json_atomic(OPS / "watchdog_heartbeat.json", {"time": nd.now_bjt(), "epoch": now, "pid": os.getpid(),
+                                                                       "last_full_check_epoch": last_full})
         except Exception as e:
             anomaly("watchdog_loop_exception", f"{type(e).__name__}: {e}", "continue")
         time.sleep(args.interval)
