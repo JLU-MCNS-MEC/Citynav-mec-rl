@@ -1,6 +1,8 @@
 # K11-A-NetDepth-FixedLR 最终实验报告
 
 - 生成时间：2026-12-26 13:23:32
+- 最终结果提交（Stage 3，已验证远程）：`d58be8eaa865bfbe6868497bf5e26863e5575bca`
+- 完成清单：`K11A_NETDEPTH_FIXEDLR_COMPLETION_MANIFEST.json`（验收通过 20/20）
 - 实验名称：K11-A-NetDepth-FixedLR；分支：`exp/citynav-mec-fixed50m-topdown`
 - 本次实验：DDQN / DDPG / TD3 / SAC 四种 Baseline，统一三层 256 隐藏层 `[256,256,256]` ReLU，全部优化器学习率固定 `1e-4`（含 SAC 温度优化器；温度 alpha 本身仍自动学习），每个算法 Episode 0 随机初始化独立训练 **5000 Episode**（初始设计 4000，按用户 2026-12-26 10:10 指令延长至 5000，其余不变），seed=42，共 **20000 Episode**。
 - **范围声明**：仅训练与训练日志分析；未做 Dev-300、C1、Val-Seen、Val-Unseen、Test、固定策略测试、PPO 重训或其他架构/学习率训练，未超过授权 5000 Episode 续训。所有指标为训练日志口径，单随机种子（42），不构成跨随机种子统计显著性结论，也不构成闭环/部署性能结论。

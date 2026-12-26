@@ -1,0 +1,252 @@
+{
+  "time": "2026-12-26 14:00:27",
+  "ok": true,
+  "items_total": 20,
+  "items_passed": 20,
+  "items": [
+    {
+      "id": 1,
+      "item": "DDQN完成5000 Episode",
+      "pass": true,
+      "detail": 5000
+    },
+    {
+      "id": 2,
+      "item": "DDPG完成5000 Episode",
+      "pass": true,
+      "detail": 5000
+    },
+    {
+      "id": 3,
+      "item": "TD3完成5000 Episode",
+      "pass": true,
+      "detail": 5000
+    },
+    {
+      "id": 4,
+      "item": "SAC完成5000 Episode",
+      "pass": true,
+      "detail": 5000
+    },
+    {
+      "id": 5,
+      "item": "总计20000个有效训练Episode",
+      "pass": true,
+      "detail": 20000
+    },
+    {
+      "id": 6,
+      "item": "四算法均从零初始化",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "id": 7,
+      "item": "全部网络实际包含三个256隐藏层",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "id": 8,
+      "item": "所有优化器学习率全程固定1e-4（含SAC alpha优化器）",
+      "pass": true,
+      "detail": [
+        {
+          "task_id": "D1",
+          "algorithm": "ddqn",
+          "history_rows_1_5000": "5000",
+          "actor_lr_min": "0.0001",
+          "actor_lr_max": "0.0001",
+          "actor_lr_mean": "0.0001",
+          "critic_lr_min": "0.0001",
+          "critic_lr_max": "0.0001",
+          "critic_lr_mean": "0.0001",
+          "alpha_lr_min": "",
+          "alpha_lr_max": "",
+          "alpha_lr_mean": "",
+          "lr_deviation_episodes": "0",
+          "epsilon_schedule_deviation_episodes": "0",
+          "all_ok": "True"
+        },
+        {
+          "task_id": "D2",
+          "algorithm": "ddpg",
+          "history_rows_1_5000": "5000",
+          "actor_lr_min": "0.0001",
+          "actor_lr_max": "0.0001",
+          "actor_lr_mean": "0.0001",
+          "critic_lr_min": "0.0001",
+          "critic_lr_max": "0.0001",
+          "critic_lr_mean": "0.0001",
+          "alpha_lr_min": "",
+          "alpha_lr_max": "",
+          "alpha_lr_mean": "",
+          "lr_deviation_episodes": "0",
+          "epsilon_schedule_deviation_episodes": "0",
+          "all_ok": "True"
+        },
+        {
+          "task_id": "D3",
+          "algorithm": "td3",
+          "history_rows_1_5000": "5000",
+          "actor_lr_min": "0.0001",
+          "actor_lr_max": "0.0001",
+          "actor_lr_mean": "0.0001",
+          "critic_lr_min": "0.0001",
+          "critic_lr_max": "0.0001",
+          "critic_lr_mean": "0.0001",
+          "alpha_lr_min": "",
+          "alpha_lr_max": "",
+          "alpha_lr_mean": "",
+          "lr_deviation_episodes": "0",
+          "epsilon_schedule_deviation_episodes": "0",
+          "all_ok": "True"
+        },
+        {
+          "task_id": "D4",
+          "algorithm": "sac",
+          "history_rows_1_5000": "5000",
+          "actor_lr_min": "0.0001",
+          "actor_lr_max": "0.0001",
+          "actor_lr_mean": "0.0001",
+          "critic_lr_min": "0.0001",
+          "critic_lr_max": "0.0001",
+          "critic_lr_mean": "0.0001",
+          "alpha_lr_min": "0.0001",
+          "alpha_lr_max": "0.0001",
+          "alpha_lr_mean": "0.0001",
+          "lr_deviation_episodes": "0",
+          "epsilon_schedule_deviation_episodes": "0",
+          "all_ok": "True"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "item": "epsilon探索率保持原始衰减",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "id": 10,
+      "item": "所有其他超参数符合要求",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "id": 11,
+      "item": "训练记录完整无重复",
+      "pass": true,
+      "detail": 20000
+    },
+    {
+      "id": 12,
+      "item": "Episode5000 checkpoint完整保存",
+      "pass": true,
+      "detail": {
+        "ddqn": {
+          "ck_ok": true,
+          "stages_ok": true,
+          "size": 97024613
+        },
+        "ddpg": {
+          "ck_ok": true,
+          "stages_ok": true,
+          "size": 100366945
+        },
+        "td3": {
+          "ck_ok": true,
+          "stages_ok": true,
+          "size": 103117763
+        },
+        "sac": {
+          "ck_ok": true,
+          "stages_ok": true,
+          "size": 102484303
+        }
+      }
+    },
+    {
+      "id": 13,
+      "item": "完成历史实验对照",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "id": 14,
+      "item": "完成算法区分度分析",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "id": 15,
+      "item": "完成训练稳定性分析",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "id": 16,
+      "item": "完成所有绘图（PNG≥300dpi+PDF+源CSV）",
+      "pass": true,
+      "detail": {
+        "n_figs": 10,
+        "n_source_csv": 6
+      }
+    },
+    {
+      "id": 17,
+      "item": "完成最终实验报告",
+      "pass": true,
+      "detail": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/K11A_NETDEPTH_FIXEDLR_FINAL_REPORT.md"
+    },
+    {
+      "id": 18,
+      "item": "完成GitHub推送及远程验证",
+      "pass": true,
+      "detail": {
+        "stage1": true,
+        "stage2": {
+          "D1": true,
+          "D2": true,
+          "D3": true,
+          "D4": true
+        },
+        "stage3": true,
+        "results_commit": "d58be8eaa865bfbe6868497bf5e26863e5575bca"
+      }
+    },
+    {
+      "id": 19,
+      "item": "未额外开展任何闭环测试",
+      "pass": true,
+      "detail": {
+        "no_closed_loop": true,
+        "no_dev300": true,
+        "no_c1": true,
+        "no_val_seen": true,
+        "no_val_unseen": true,
+        "no_test": true,
+        "no_fixed_policy_test": true,
+        "no_ppo_retraining": true,
+        "no_other_architecture": true,
+        "no_other_lr": true,
+        "no_continuation_beyond_4000": true,
+        "episodes_exact": 5000,
+        "formal_tasks_exact": 4
+      }
+    },
+    {
+      "id": 20,
+      "item": "未干扰其他已有实验",
+      "pass": true,
+      "detail": {
+        "unexpected_own_processes": [],
+        "ppo_status": {
+          "active": false,
+          "pids": [],
+          "history_rows": 5000
+        }
+      }
+    }
+  ]
+}
