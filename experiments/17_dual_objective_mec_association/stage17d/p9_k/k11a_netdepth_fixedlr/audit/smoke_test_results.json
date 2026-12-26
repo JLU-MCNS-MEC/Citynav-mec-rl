@@ -1,0 +1,237 @@
+{
+  "time": "2026-12-26 09:49:55",
+  "elapsed_sec": 357.794371843338,
+  "n_tests": 44,
+  "n_passed": 44,
+  "all_passed": true,
+  "tests": [
+    {
+      "name": "ddqn_three_hidden_256",
+      "pass": true,
+      "detail": "lin_counts=[4, 4] relu_counts=[3, 3] dims=True"
+    },
+    {
+      "name": "ddqn_relu_only",
+      "pass": true,
+      "detail": "relu_counts=[3, 3] forbidden=False"
+    },
+    {
+      "name": "ddqn_io_dims",
+      "pass": true,
+      "detail": "shape=(4, 10)"
+    },
+    {
+      "name": "ddqn_target_match",
+      "pass": true,
+      "detail": "target state_dict equals online"
+    },
+    {
+      "name": "ddqn_init_lr_1e-4",
+      "pass": true,
+      "detail": "{'opt': [0.0001]}"
+    },
+    {
+      "name": "ddqn_adam_no_scheduler",
+      "pass": true,
+      "detail": "['opt']"
+    },
+    {
+      "name": "ddqn_simulated_lr_constant_1e-4",
+      "pass": true,
+      "detail": "{1: (0.0001, 0.0001, None), 1000: (0.0001, 0.0001, None), 2000: (0.0001, 0.0001, None), 3000: (0.0001, 0.0001, None), 4000: (0.0001, 0.0001, None)}"
+    },
+    {
+      "name": "ddqn_qnet_params_175114",
+      "pass": true,
+      "detail": "{'q': 175114, 'qt': 175114}"
+    },
+    {
+      "name": "ddpg_three_hidden_256",
+      "pass": true,
+      "detail": "lin_counts=[4, 4, 5, 5] relu_counts=[3, 3, 3, 3] dims=True"
+    },
+    {
+      "name": "ddpg_relu_only",
+      "pass": true,
+      "detail": "relu_counts=[3, 3, 3, 3] forbidden=False"
+    },
+    {
+      "name": "ddpg_io_dims",
+      "pass": true,
+      "detail": "shape=(4, 10)"
+    },
+    {
+      "name": "ddpg_target_match",
+      "pass": true,
+      "detail": "target state_dict equals online"
+    },
+    {
+      "name": "ddpg_init_lr_1e-4",
+      "pass": true,
+      "detail": "{'opt_q': [0.0001], 'opt_pi': [0.0001]}"
+    },
+    {
+      "name": "ddpg_adam_no_scheduler",
+      "pass": true,
+      "detail": "['opt_q', 'opt_pi']"
+    },
+    {
+      "name": "ddpg_simulated_lr_constant_1e-4",
+      "pass": true,
+      "detail": "{1: (0.0001, 0.0001, None), 1000: (0.0001, 0.0001, None), 2000: (0.0001, 0.0001, None), 3000: (0.0001, 0.0001, None), 4000: (0.0001, 0.0001, None)}"
+    },
+    {
+      "name": "ddpg_actor_params_175371",
+      "pass": true,
+      "detail": "{'q': 175114, 'qt': 175114, 'pi': 175371, 'pit': 175371}"
+    },
+    {
+      "name": "td3_three_hidden_256",
+      "pass": true,
+      "detail": "lin_counts=[4, 4, 4, 4, 5, 5] relu_counts=[3, 3, 3, 3, 3, 3] dims=True"
+    },
+    {
+      "name": "td3_relu_only",
+      "pass": true,
+      "detail": "relu_counts=[3, 3, 3, 3, 3, 3] forbidden=False"
+    },
+    {
+      "name": "td3_io_dims",
+      "pass": true,
+      "detail": "shape=(4, 10)"
+    },
+    {
+      "name": "td3_target_match",
+      "pass": true,
+      "detail": "target state_dict equals online"
+    },
+    {
+      "name": "td3_init_lr_1e-4",
+      "pass": true,
+      "detail": "{'opt_q': [0.0001], 'opt_pi': [0.0001]}"
+    },
+    {
+      "name": "td3_adam_no_scheduler",
+      "pass": true,
+      "detail": "['opt_q', 'opt_pi']"
+    },
+    {
+      "name": "td3_simulated_lr_constant_1e-4",
+      "pass": true,
+      "detail": "{1: (0.0001, 0.0001, None), 1000: (0.0001, 0.0001, None), 2000: (0.0001, 0.0001, None), 3000: (0.0001, 0.0001, None), 4000: (0.0001, 0.0001, None)}"
+    },
+    {
+      "name": "td3_actor_params_175371",
+      "pass": true,
+      "detail": "{'q1': 175114, 'q2': 175114, 'q1t': 175114, 'q2t': 175114, 'pi': 175371, 'pit': 175371}"
+    },
+    {
+      "name": "sac_three_hidden_256",
+      "pass": true,
+      "detail": "lin_counts=[4, 4, 4, 4, 5] relu_counts=[3, 3, 3, 3, 3] dims=True"
+    },
+    {
+      "name": "sac_relu_only",
+      "pass": true,
+      "detail": "relu_counts=[3, 3, 3, 3, 3] forbidden=False"
+    },
+    {
+      "name": "sac_io_dims",
+      "pass": true,
+      "detail": "shape=(4, 10)"
+    },
+    {
+      "name": "sac_target_match",
+      "pass": true,
+      "detail": "target state_dict equals online"
+    },
+    {
+      "name": "sac_init_lr_1e-4",
+      "pass": true,
+      "detail": "{'opt_q': [0.0001], 'opt_pi': [0.0001], 'opt_alpha': [0.0001]}"
+    },
+    {
+      "name": "sac_adam_no_scheduler",
+      "pass": true,
+      "detail": "['opt_q', 'opt_pi', 'opt_alpha']"
+    },
+    {
+      "name": "sac_simulated_lr_constant_1e-4",
+      "pass": true,
+      "detail": "{1: (0.0001, 0.0001, 0.0001), 1000: (0.0001, 0.0001, 0.0001), 2000: (0.0001, 0.0001, 0.0001), 3000: (0.0001, 0.0001, 0.0001), 4000: (0.0001, 0.0001, 0.0001)}"
+    },
+    {
+      "name": "sac_actor_params_175371",
+      "pass": true,
+      "detail": "{'q1': 175114, 'q2': 175114, 'q1t': 175114, 'q2t': 175114, 'ac': 175371}"
+    },
+    {
+      "name": "ddqn_double_target_formula",
+      "pass": true,
+      "detail": "online_argmax=[7, 7, 7, 0, 0, 0, 0, 7]"
+    },
+    {
+      "name": "ddqn_hard_update_before_200",
+      "pass": true,
+      "detail": "{'loss_q': 0.004339843988418579, 'grad_q': 0.08078719675540924, 'critic_updates': 1, 'target_updates': 0, 'mean_q': 0.0433514304459095, 'mean_target_q': 0.040688201785087585, 'td_error': 0.07860241830348969, 'q_action_range': 0.1733897179365158}"
+    },
+    {
+      "name": "ddqn_hard_update_at_200",
+      "pass": true,
+      "detail": "cu=200"
+    },
+    {
+      "name": "ddpg_update_and_actor_change",
+      "pass": true,
+      "detail": "{'loss_q': 0.005096753127872944, 'loss_pi': -0.013425011187791824, 'grad_q': 0.08992449178261605, 'grad_pi': 0.02361448334597144}"
+    },
+    {
+      "name": "td3_policy_delay_2",
+      "pass": true,
+      "detail": "r1={'loss_q': 0.007416454143822193, 'grad_q': 0.10591789788307071, 'critic_updates': 1, 'actor_updates': 0, 'target_updates': 0} r2={'loss_q': 0.007984769530594349, 'grad_q': 0.11257043131823172, 'loss_pi': 0.0289592444896698, 'grad_pi': 0.02305362836479087, 'critic_updates': 2, 'actor_updates': 1, 'target_updates': 1}"
+    },
+    {
+      "name": "sac_auto_alpha_update_lr_1e-4",
+      "pass": true,
+      "detail": "alpha0=0.00030000010156072676 alpha1=0.0002999700664076954 alpha_lr=[0.0001] entropy=2.3014779090881348 target=1.1512926816940308"
+    },
+    {
+      "name": "epsilon_schedule_unchanged",
+      "pass": true,
+      "detail": "{1: 1.0, 1000: 0.7626781695423857, 2000: 0.5251187796949237, 3000: 0.287559389847462, 4000: 0.050000000000000044, 5000: 0.05}"
+    },
+    {
+      "name": "checkpoint_save_load_and_mismatch_reject",
+      "pass": true,
+      "detail": "same=True bad_rejected=True"
+    },
+    {
+      "name": "actual_smoke_ddqn",
+      "pass": true,
+      "detail": "{\"rc\": 0, \"n_rows\": 1, \"episode\": 1, \"hidden_dims\": [256, 256, 256], \"lr\": 0.0001, \"critic_lr\": 0.0001, \"alpha_lr\": null, \"lr_check_ok\": true, \"epsilon\": 1.0, \"sac_alpha\": null, \"reward\": 0.47903693639074096, \"success\": false, \"rew_id_err\": 5.551115123125783e-17}",
+      "elapsed_sec": 98.13977408409119,
+      "outdir": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/smoke/netdepth_smoke_20261226_094359/ddqn"
+    },
+    {
+      "name": "actual_smoke_ddpg",
+      "pass": true,
+      "detail": "{\"rc\": 0, \"n_rows\": 1, \"episode\": 1, \"hidden_dims\": [256, 256, 256], \"lr\": 0.0001, \"critic_lr\": 0.0001, \"alpha_lr\": null, \"lr_check_ok\": true, \"epsilon\": 1.0, \"sac_alpha\": null, \"reward\": 0.47903693639074096, \"success\": false, \"rew_id_err\": 5.551115123125783e-17}",
+      "elapsed_sec": 98.80088305473328,
+      "outdir": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/smoke/netdepth_smoke_20261226_094359/ddpg"
+    },
+    {
+      "name": "actual_smoke_td3",
+      "pass": true,
+      "detail": "{\"rc\": 0, \"n_rows\": 1, \"episode\": 1, \"hidden_dims\": [256, 256, 256], \"lr\": 0.0001, \"critic_lr\": 0.0001, \"alpha_lr\": null, \"lr_check_ok\": true, \"epsilon\": 1.0, \"sac_alpha\": null, \"reward\": 0.47903693639074096, \"success\": false, \"rew_id_err\": 5.551115123125783e-17}",
+      "elapsed_sec": 92.5332944393158,
+      "outdir": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/smoke/netdepth_smoke_20261226_094359/td3"
+    },
+    {
+      "name": "actual_smoke_sac",
+      "pass": true,
+      "detail": "{\"rc\": 0, \"n_rows\": 1, \"episode\": 1, \"hidden_dims\": [256, 256, 256], \"lr\": 0.0001, \"critic_lr\": 0.0001, \"alpha_lr\": 0.0001, \"lr_check_ok\": true, \"epsilon\": null, \"sac_alpha\": 0.0002994898532051593, \"reward\": 0.4903727681480711, \"success\": false, \"rew_id_err\": 5.551115123125783e-17}",
+      "elapsed_sec": 66.97353744506836,
+      "outdir": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/smoke/netdepth_smoke_20261226_094359/sac"
+    }
+  ]
+}

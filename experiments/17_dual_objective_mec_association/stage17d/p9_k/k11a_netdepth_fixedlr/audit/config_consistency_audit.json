@@ -1,0 +1,901 @@
+{
+  "time": "2026-12-26 09:47:26",
+  "rows": [
+    {
+      "algorithm": "ddqn",
+      "key": "state_dim",
+      "original_k11a": "159",
+      "new_netdepth_fixedlr": "159",
+      "changed": false,
+      "note": "unchanged"
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "action_dim",
+      "original_k11a": "10",
+      "new_netdepth_fixedlr": "10",
+      "changed": false,
+      "note": "unchanged"
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "hidden_layers",
+      "original_k11a": "\"2 x 256 (hidden=256)\"",
+      "new_netdepth_fixedlr": "\"[256, 256, 256] (3 hidden layers)\"",
+      "changed": true,
+      "note": "structural change: third 256 hidden layer"
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "activation",
+      "original_k11a": "\"ReLU\"",
+      "new_netdepth_fixedlr": "\"ReLU\"",
+      "changed": false,
+      "note": "unchanged"
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "optimizer",
+      "original_k11a": "\"Adam\"",
+      "new_netdepth_fixedlr": "\"Adam\"",
+      "changed": false,
+      "note": "unchanged"
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "gamma",
+      "original_k11a": "1.0",
+      "new_netdepth_fixedlr": "1.0",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "batch",
+      "original_k11a": "128",
+      "new_netdepth_fixedlr": "128",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "replay_cap",
+      "original_k11a": "50000",
+      "new_netdepth_fixedlr": "50000",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "warmup",
+      "original_k11a": "2000",
+      "new_netdepth_fixedlr": "2000",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "update_every",
+      "original_k11a": "4",
+      "new_netdepth_fixedlr": "4",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "grad_clip",
+      "original_k11a": "1.0",
+      "new_netdepth_fixedlr": "1.0",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "tau",
+      "original_k11a": "0.005",
+      "new_netdepth_fixedlr": "0.005",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "seed",
+      "original_k11a": "42",
+      "new_netdepth_fixedlr": "42",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "episodes",
+      "original_k11a": "5000",
+      "new_netdepth_fixedlr": "4000",
+      "changed": true,
+      "note": "formal run length 4000 this experiment (historical cut to first 4000); original config 5000"
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "epsilon_init",
+      "original_k11a": "1.0",
+      "new_netdepth_fixedlr": "1.0",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "epsilon_final",
+      "original_k11a": "0.05",
+      "new_netdepth_fixedlr": "0.05",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "epsilon_decay_episodes",
+      "original_k11a": "4000",
+      "new_netdepth_fixedlr": "4000",
+      "changed": false,
+      "note": "epsilon decay preserved unchanged; LR decay disabled independently"
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "target_sync_steps",
+      "original_k11a": "200",
+      "new_netdepth_fixedlr": "200",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "td3_policy_delay",
+      "original_k11a": "2",
+      "new_netdepth_fixedlr": "2",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "ddqn_n_step",
+      "original_k11a": "5",
+      "new_netdepth_fixedlr": "5",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "sac_alpha_init",
+      "original_k11a": "0.0003",
+      "new_netdepth_fixedlr": "0.0003",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "sac_alpha_min",
+      "original_k11a": "1e-05",
+      "new_netdepth_fixedlr": "1e-05",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "sac_alpha_max",
+      "original_k11a": "0.001",
+      "new_netdepth_fixedlr": "0.001",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "sac_eta",
+      "original_k11a": "0.5",
+      "new_netdepth_fixedlr": "0.5",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "sac_auto_alpha",
+      "original_k11a": "true",
+      "new_netdepth_fixedlr": "true",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "lr_dqn",
+      "original_k11a": "\"initial 1e-4 decaying to 3e-5 over 4000 ep\"",
+      "new_netdepth_fixedlr": "0.0001",
+      "changed": true,
+      "note": "fixed 1e-4 all episodes; no decay"
+    },
+    {
+      "algorithm": "ddqn",
+      "key": "lr_schedule",
+      "original_k11a": "\"linear decay (1e-4 -> 3e-5)\"",
+      "new_netdepth_fixedlr": "\"disabled_fixed_1e-4_all_episodes\"",
+      "changed": true,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "state_dim",
+      "original_k11a": "159",
+      "new_netdepth_fixedlr": "159",
+      "changed": false,
+      "note": "unchanged"
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "action_dim",
+      "original_k11a": "10",
+      "new_netdepth_fixedlr": "10",
+      "changed": false,
+      "note": "unchanged"
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "hidden_layers",
+      "original_k11a": "\"2 x 256 (hidden=256)\"",
+      "new_netdepth_fixedlr": "\"[256, 256, 256] (3 hidden layers)\"",
+      "changed": true,
+      "note": "structural change: third 256 hidden layer"
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "activation",
+      "original_k11a": "\"ReLU\"",
+      "new_netdepth_fixedlr": "\"ReLU\"",
+      "changed": false,
+      "note": "unchanged"
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "optimizer",
+      "original_k11a": "\"Adam\"",
+      "new_netdepth_fixedlr": "\"Adam\"",
+      "changed": false,
+      "note": "unchanged"
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "gamma",
+      "original_k11a": "1.0",
+      "new_netdepth_fixedlr": "1.0",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "batch",
+      "original_k11a": "128",
+      "new_netdepth_fixedlr": "128",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "replay_cap",
+      "original_k11a": "50000",
+      "new_netdepth_fixedlr": "50000",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "warmup",
+      "original_k11a": "2000",
+      "new_netdepth_fixedlr": "2000",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "update_every",
+      "original_k11a": "4",
+      "new_netdepth_fixedlr": "4",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "grad_clip",
+      "original_k11a": "1.0",
+      "new_netdepth_fixedlr": "1.0",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "tau",
+      "original_k11a": "0.005",
+      "new_netdepth_fixedlr": "0.005",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "seed",
+      "original_k11a": "42",
+      "new_netdepth_fixedlr": "42",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "episodes",
+      "original_k11a": "5000",
+      "new_netdepth_fixedlr": "4000",
+      "changed": true,
+      "note": "formal run length 4000 this experiment (historical cut to first 4000); original config 5000"
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "epsilon_init",
+      "original_k11a": "1.0",
+      "new_netdepth_fixedlr": "1.0",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "epsilon_final",
+      "original_k11a": "0.05",
+      "new_netdepth_fixedlr": "0.05",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "epsilon_decay_episodes",
+      "original_k11a": "4000",
+      "new_netdepth_fixedlr": "4000",
+      "changed": false,
+      "note": "epsilon decay preserved unchanged; LR decay disabled independently"
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "target_sync_steps",
+      "original_k11a": "200",
+      "new_netdepth_fixedlr": "200",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "td3_policy_delay",
+      "original_k11a": "2",
+      "new_netdepth_fixedlr": "2",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "ddqn_n_step",
+      "original_k11a": "5",
+      "new_netdepth_fixedlr": "5",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "sac_alpha_init",
+      "original_k11a": "0.0003",
+      "new_netdepth_fixedlr": "0.0003",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "sac_alpha_min",
+      "original_k11a": "1e-05",
+      "new_netdepth_fixedlr": "1e-05",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "sac_alpha_max",
+      "original_k11a": "0.001",
+      "new_netdepth_fixedlr": "0.001",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "sac_eta",
+      "original_k11a": "0.5",
+      "new_netdepth_fixedlr": "0.5",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "sac_auto_alpha",
+      "original_k11a": "true",
+      "new_netdepth_fixedlr": "true",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "lr_actor",
+      "original_k11a": "\"initial 3e-4 decaying to 1e-4 over 4000 ep\"",
+      "new_netdepth_fixedlr": "0.0001",
+      "changed": true,
+      "note": "fixed 1e-4 all episodes; no decay"
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "lr_critic",
+      "original_k11a": "\"initial 3e-4 decaying to 1e-4 over 4000 ep\"",
+      "new_netdepth_fixedlr": "0.0001",
+      "changed": true,
+      "note": "fixed 1e-4 all episodes; no decay"
+    },
+    {
+      "algorithm": "ddpg",
+      "key": "lr_schedule",
+      "original_k11a": "\"linear decay (3e-4 -> 1e-4)\"",
+      "new_netdepth_fixedlr": "\"disabled_fixed_1e-4_all_episodes\"",
+      "changed": true,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "state_dim",
+      "original_k11a": "159",
+      "new_netdepth_fixedlr": "159",
+      "changed": false,
+      "note": "unchanged"
+    },
+    {
+      "algorithm": "td3",
+      "key": "action_dim",
+      "original_k11a": "10",
+      "new_netdepth_fixedlr": "10",
+      "changed": false,
+      "note": "unchanged"
+    },
+    {
+      "algorithm": "td3",
+      "key": "hidden_layers",
+      "original_k11a": "\"2 x 256 (hidden=256)\"",
+      "new_netdepth_fixedlr": "\"[256, 256, 256] (3 hidden layers)\"",
+      "changed": true,
+      "note": "structural change: third 256 hidden layer"
+    },
+    {
+      "algorithm": "td3",
+      "key": "activation",
+      "original_k11a": "\"ReLU\"",
+      "new_netdepth_fixedlr": "\"ReLU\"",
+      "changed": false,
+      "note": "unchanged"
+    },
+    {
+      "algorithm": "td3",
+      "key": "optimizer",
+      "original_k11a": "\"Adam\"",
+      "new_netdepth_fixedlr": "\"Adam\"",
+      "changed": false,
+      "note": "unchanged"
+    },
+    {
+      "algorithm": "td3",
+      "key": "gamma",
+      "original_k11a": "1.0",
+      "new_netdepth_fixedlr": "1.0",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "batch",
+      "original_k11a": "128",
+      "new_netdepth_fixedlr": "128",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "replay_cap",
+      "original_k11a": "50000",
+      "new_netdepth_fixedlr": "50000",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "warmup",
+      "original_k11a": "2000",
+      "new_netdepth_fixedlr": "2000",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "update_every",
+      "original_k11a": "4",
+      "new_netdepth_fixedlr": "4",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "grad_clip",
+      "original_k11a": "1.0",
+      "new_netdepth_fixedlr": "1.0",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "tau",
+      "original_k11a": "0.005",
+      "new_netdepth_fixedlr": "0.005",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "seed",
+      "original_k11a": "42",
+      "new_netdepth_fixedlr": "42",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "episodes",
+      "original_k11a": "5000",
+      "new_netdepth_fixedlr": "4000",
+      "changed": true,
+      "note": "formal run length 4000 this experiment (historical cut to first 4000); original config 5000"
+    },
+    {
+      "algorithm": "td3",
+      "key": "epsilon_init",
+      "original_k11a": "1.0",
+      "new_netdepth_fixedlr": "1.0",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "epsilon_final",
+      "original_k11a": "0.05",
+      "new_netdepth_fixedlr": "0.05",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "epsilon_decay_episodes",
+      "original_k11a": "4000",
+      "new_netdepth_fixedlr": "4000",
+      "changed": false,
+      "note": "epsilon decay preserved unchanged; LR decay disabled independently"
+    },
+    {
+      "algorithm": "td3",
+      "key": "target_sync_steps",
+      "original_k11a": "200",
+      "new_netdepth_fixedlr": "200",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "td3_policy_delay",
+      "original_k11a": "2",
+      "new_netdepth_fixedlr": "2",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "ddqn_n_step",
+      "original_k11a": "5",
+      "new_netdepth_fixedlr": "5",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "sac_alpha_init",
+      "original_k11a": "0.0003",
+      "new_netdepth_fixedlr": "0.0003",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "sac_alpha_min",
+      "original_k11a": "1e-05",
+      "new_netdepth_fixedlr": "1e-05",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "sac_alpha_max",
+      "original_k11a": "0.001",
+      "new_netdepth_fixedlr": "0.001",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "sac_eta",
+      "original_k11a": "0.5",
+      "new_netdepth_fixedlr": "0.5",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "sac_auto_alpha",
+      "original_k11a": "true",
+      "new_netdepth_fixedlr": "true",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "td3",
+      "key": "lr_actor",
+      "original_k11a": "\"initial 3e-4 decaying to 1e-4 over 4000 ep\"",
+      "new_netdepth_fixedlr": "0.0001",
+      "changed": true,
+      "note": "fixed 1e-4 all episodes; no decay"
+    },
+    {
+      "algorithm": "td3",
+      "key": "lr_critic",
+      "original_k11a": "\"initial 3e-4 decaying to 1e-4 over 4000 ep\"",
+      "new_netdepth_fixedlr": "0.0001",
+      "changed": true,
+      "note": "fixed 1e-4 all episodes; no decay"
+    },
+    {
+      "algorithm": "td3",
+      "key": "lr_schedule",
+      "original_k11a": "\"linear decay (3e-4 -> 1e-4)\"",
+      "new_netdepth_fixedlr": "\"disabled_fixed_1e-4_all_episodes\"",
+      "changed": true,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "state_dim",
+      "original_k11a": "159",
+      "new_netdepth_fixedlr": "159",
+      "changed": false,
+      "note": "unchanged"
+    },
+    {
+      "algorithm": "sac",
+      "key": "action_dim",
+      "original_k11a": "10",
+      "new_netdepth_fixedlr": "10",
+      "changed": false,
+      "note": "unchanged"
+    },
+    {
+      "algorithm": "sac",
+      "key": "hidden_layers",
+      "original_k11a": "\"2 x 256 (hidden=256)\"",
+      "new_netdepth_fixedlr": "\"[256, 256, 256] (3 hidden layers)\"",
+      "changed": true,
+      "note": "structural change: third 256 hidden layer"
+    },
+    {
+      "algorithm": "sac",
+      "key": "activation",
+      "original_k11a": "\"ReLU\"",
+      "new_netdepth_fixedlr": "\"ReLU\"",
+      "changed": false,
+      "note": "unchanged"
+    },
+    {
+      "algorithm": "sac",
+      "key": "optimizer",
+      "original_k11a": "\"Adam\"",
+      "new_netdepth_fixedlr": "\"Adam\"",
+      "changed": false,
+      "note": "unchanged"
+    },
+    {
+      "algorithm": "sac",
+      "key": "gamma",
+      "original_k11a": "1.0",
+      "new_netdepth_fixedlr": "1.0",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "batch",
+      "original_k11a": "128",
+      "new_netdepth_fixedlr": "128",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "replay_cap",
+      "original_k11a": "50000",
+      "new_netdepth_fixedlr": "50000",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "warmup",
+      "original_k11a": "2000",
+      "new_netdepth_fixedlr": "2000",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "update_every",
+      "original_k11a": "4",
+      "new_netdepth_fixedlr": "4",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "grad_clip",
+      "original_k11a": "1.0",
+      "new_netdepth_fixedlr": "1.0",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "tau",
+      "original_k11a": "0.005",
+      "new_netdepth_fixedlr": "0.005",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "seed",
+      "original_k11a": "42",
+      "new_netdepth_fixedlr": "42",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "episodes",
+      "original_k11a": "5000",
+      "new_netdepth_fixedlr": "4000",
+      "changed": true,
+      "note": "formal run length 4000 this experiment (historical cut to first 4000); original config 5000"
+    },
+    {
+      "algorithm": "sac",
+      "key": "epsilon_init",
+      "original_k11a": "1.0",
+      "new_netdepth_fixedlr": "1.0",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "epsilon_final",
+      "original_k11a": "0.05",
+      "new_netdepth_fixedlr": "0.05",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "epsilon_decay_episodes",
+      "original_k11a": "4000",
+      "new_netdepth_fixedlr": "4000",
+      "changed": false,
+      "note": "epsilon decay preserved unchanged; LR decay disabled independently"
+    },
+    {
+      "algorithm": "sac",
+      "key": "target_sync_steps",
+      "original_k11a": "200",
+      "new_netdepth_fixedlr": "200",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "td3_policy_delay",
+      "original_k11a": "2",
+      "new_netdepth_fixedlr": "2",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "ddqn_n_step",
+      "original_k11a": "5",
+      "new_netdepth_fixedlr": "5",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "sac_alpha_init",
+      "original_k11a": "0.0003",
+      "new_netdepth_fixedlr": "0.0003",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "sac_alpha_min",
+      "original_k11a": "1e-05",
+      "new_netdepth_fixedlr": "1e-05",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "sac_alpha_max",
+      "original_k11a": "0.001",
+      "new_netdepth_fixedlr": "0.001",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "sac_eta",
+      "original_k11a": "0.5",
+      "new_netdepth_fixedlr": "0.5",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "sac_auto_alpha",
+      "original_k11a": "true",
+      "new_netdepth_fixedlr": "true",
+      "changed": false,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "lr_actor",
+      "original_k11a": "\"initial 3e-4 decaying to 1e-4 over 4000 ep\"",
+      "new_netdepth_fixedlr": "0.0001",
+      "changed": true,
+      "note": "fixed 1e-4 all episodes; no decay"
+    },
+    {
+      "algorithm": "sac",
+      "key": "lr_critic",
+      "original_k11a": "\"initial 3e-4 decaying to 1e-4 over 4000 ep\"",
+      "new_netdepth_fixedlr": "0.0001",
+      "changed": true,
+      "note": "fixed 1e-4 all episodes; no decay"
+    },
+    {
+      "algorithm": "sac",
+      "key": "lr_schedule",
+      "original_k11a": "\"linear decay (3e-4 -> 1e-4)\"",
+      "new_netdepth_fixedlr": "\"disabled_fixed_1e-4_all_episodes\"",
+      "changed": true,
+      "note": ""
+    },
+    {
+      "algorithm": "sac",
+      "key": "sac_alpha_optimizer_lr",
+      "original_k11a": "\"3e-4 (not decayed in original K11-A/historical FixedLR)\"",
+      "new_netdepth_fixedlr": "0.0001",
+      "changed": true,
+      "note": "this experiment fixes alpha optimizer LR=1e-4; alpha itself remains auto-tuned (init 3e-4, min1e-5, max1e-3, eta0.5, auto=True)"
+    }
+  ]
+}

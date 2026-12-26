@@ -1,0 +1,223 @@
+{
+  "schema": "k11a_netdepth_fixedlr_config_v1",
+  "experiment_name": "K11-A-NetDepth-FixedLR",
+  "base_experiment": "K11-A",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "repo_root": "/home/zhangty/workspaces/Citynav-mec-rl",
+  "experiment_root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr",
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr",
+  "server_log_root": "/data/citynav_mec/logs/p9_k/k11a_netdepth_fixedlr",
+  "episodes": 4000,
+  "schedule_epsilon": 4000,
+  "seed": 42,
+  "state_dim": 159,
+  "action_dim": 10,
+  "hidden_dims": [256, 256, 256],
+  "activation": "ReLU",
+  "optimizer": "Adam",
+  "fixed_lr": {
+    "enabled": true,
+    "actor_lr": 0.0001,
+    "critic_lr": 0.0001,
+    "ddqn_q_lr": 0.0001,
+    "sac_alpha_optimizer_lr": 0.0001,
+    "lr_schedule": "none_fixed_1e-4_all_4000_episodes",
+    "no_linear_cosine_warmup_or_adaptive_schedule": true,
+    "sac_alpha_init": 0.0003,
+    "sac_alpha_min": 0.00001,
+    "sac_alpha_max": 0.001,
+    "sac_eta": 0.5,
+    "sac_auto_alpha": true,
+    "note": "Fixed is the optimizer LR; SAC temperature alpha itself remains automatically tuned with initial alpha 3e-4 and alpha optimizer LR 1e-4."
+  },
+  "algorithms": ["ddqn", "ddpg", "td3", "sac"],
+  "algorithm_labels": {"ddqn": "DDQN", "ddpg": "DDPG", "td3": "TD3", "sac": "SAC"},
+  "new_tasks": [
+    {
+      "id": "D1",
+      "task_name": "K11-A-NetDepth-FixedLR-DDQN",
+      "algorithm": "ddqn",
+      "hidden_dims": [256, 256, 256],
+      "preferred_gpu": 0,
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-DDQN"
+    },
+    {
+      "id": "D2",
+      "task_name": "K11-A-NetDepth-FixedLR-DDPG",
+      "algorithm": "ddpg",
+      "hidden_dims": [256, 256, 256],
+      "preferred_gpu": 1,
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-DDPG"
+    },
+    {
+      "id": "D3",
+      "task_name": "K11-A-NetDepth-FixedLR-TD3",
+      "algorithm": "td3",
+      "hidden_dims": [256, 256, 256],
+      "preferred_gpu": 2,
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3"
+    },
+    {
+      "id": "D4",
+      "task_name": "K11-A-NetDepth-FixedLR-SAC",
+      "algorithm": "sac",
+      "hidden_dims": [256, 256, 256],
+      "preferred_gpu": 1,
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-SAC"
+    }
+  ],
+  "launch_priority": ["D1", "D2", "D3", "D4"],
+  "launch_notes": "Target 2+1+1 across GPUs 0/1/2. GPU2 also runs the active PPO gradient diagnostic; at most 1 new NetDepth task is placed on GPU2 to protect PPO. Preferred mapping D1->GPU0, D2->GPU1, D3->GPU2, D4->GPU1 (largest free memory with D2). Scheduler dynamically falls back to other eligible GPUs if free memory/constraints require; never interrupts PPO or other users.",
+  "checkpoint_episodes": [500, 1000, 1500, 2000, 2500, 3000, 3500, 4000],
+  "expected_common_config": {
+    "state_dim": 159,
+    "action_dim": 10,
+    "hidden_dims": [256, 256, 256],
+    "activation": "ReLU",
+    "optimizer": "Adam",
+    "gamma": 1.0,
+    "batch": 128,
+    "replay_cap": 50000,
+    "warmup": 2000,
+    "update_every": 4,
+    "grad_clip": 1.0,
+    "tau": 0.005,
+    "seed": 42,
+    "episodes": 4000,
+    "lr_fixed_actor_critic_alpha": 0.0001,
+    "epsilon_init": 1.0,
+    "epsilon_final": 0.05,
+    "epsilon_decay_episodes": 4000,
+    "td3_policy_delay": 2,
+    "ddqn_n_step": 5,
+    "ddqn_target_sync_steps": 200,
+    "sac_alpha_init": 0.0003,
+    "sac_alpha_min": 1e-05,
+    "sac_alpha_max": 0.001,
+    "sac_eta": 0.5,
+    "sac_auto_alpha": true,
+    "sac_alpha_optimizer_lr": 0.0001
+  },
+  "original_k11a": {
+    "ddqn": {
+      "history_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_dqn/history.jsonl",
+      "history_sha256": "386195f2fa4ccced833b3376229ac5340eb77a7135bbc44c5a8fad941688d6c1",
+      "effective_config_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_dqn/effective_config.json",
+      "n_episodes": 5000, "cut_episodes": 4000
+    },
+    "ddpg": {
+      "history_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ddpg/history.jsonl",
+      "history_sha256": "7a480e597c98d1e2e6ed96f3287c84a4bfa5e24827a5f8ba38647bf3d0d8bbcc",
+      "effective_config_path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ddpg/effective_config.json",
+      "n_episodes": 5000, "cut_episodes": 4000
+    },
+    "td3": {
+      "history_path": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_td3/history.jsonl",
+      "history_sha256": "86d4dc5949165d88df02e092b7d5a4857e2f1f2ece3004dfdb6e57a2e1a844ef",
+      "effective_config_path": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_td3/effective_config.json",
+      "n_episodes": 5000, "cut_episodes": 4000
+    },
+    "sac": {
+      "history_path": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_sac/history.jsonl",
+      "history_sha256": "1485c50a336826ac9dd3a551eee3542030c0d0ba8ed377a145bfe85b37a65ea2",
+      "effective_config_path": "/data/citynav_mec/runs/p9_k/k11a_ext/K11-A/D_sac/effective_config.json",
+      "n_episodes": 5000, "cut_episodes": 4000
+    }
+  },
+  "historical_comparison_configs": {
+    "A_256_256_decay": {
+      "label": "256-256 + decayed LR",
+      "hidden_dims": [256, 256], "lr_scheme": "decayed",
+      "source_type": "original_k11a_history", "cut_episodes": 4000
+    },
+    "B_128_128_decay": {
+      "label": "128-128 + decayed LR",
+      "hidden_dims": [128, 128], "lr_scheme": "decayed",
+      "source_type": "k11a_network_size_export",
+      "paths": {
+        "ddqn": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_network_size/hidden_128_128/ddqn/history.jsonl.gz",
+        "ddpg": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_network_size/hidden_128_128/ddpg/history.jsonl.gz",
+        "td3": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_network_size/hidden_128_128/td3/history.jsonl.gz",
+        "sac": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_network_size/hidden_128_128/sac/history.jsonl.gz"
+      },
+      "cut_episodes": 4000
+    },
+    "C_256_128_decay": {
+      "label": "256-128 + decayed LR",
+      "hidden_dims": [256, 128], "lr_scheme": "decayed",
+      "source_type": "k11a_network_size_export",
+      "paths": {
+        "ddqn": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_network_size/hidden_256_128/ddqn/history.jsonl.gz",
+        "ddpg": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_network_size/hidden_256_128/ddpg/history.jsonl.gz",
+        "td3": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_network_size/hidden_256_128/td3/history.jsonl.gz",
+        "sac": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_network_size/hidden_256_128/sac/history.jsonl.gz"
+      },
+      "cut_episodes": 4000
+    },
+    "D_256_256_fixed": {
+      "label": "256-256 + fixed LR",
+      "hidden_dims": [256, 256], "lr_scheme": "fixed_1e-4_actor_critic_alpha_3e-4",
+      "source_type": "k11a_fixed_lr_export",
+      "paths": {
+        "ddqn": null,
+        "ddpg": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_fixed_lr/ddpg/history.jsonl.gz",
+        "td3": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_fixed_lr/td3/history.jsonl.gz",
+        "sac": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_fixed_lr/sac/history.jsonl.gz"
+      },
+      "cut_episodes": 4000,
+      "notes": "DDQN FixedLR did not exist -> N/A. SAC in historical FixedLR used alpha optimizer LR=3e-4, whereas this experiment uses alpha optimizer LR=1e-4; must be explicitly labeled in comparisons."
+    },
+    "E_256_256_256_fixed": {
+      "label": "256-256-256 + fixed LR (this experiment)",
+      "hidden_dims": [256, 256, 256],
+      "lr_scheme": "fixed_1e-4_actor_critic_alpha_1e-4",
+      "source_type": "this_experiment", "cut_episodes": 4000
+    }
+  },
+  "ppos_reference": {
+    "Original_PPO": {"path": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/history.jsonl", "sha256": "2adf191ef6ba7f6fc6852e1bb57272e8259535b5f8d197df5d517608c0c687e1", "cut_episodes": 4000},
+    "PPO-A": {"path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/A/history.jsonl", "sha256": "2549b32386c99d2fcee9822a791f8902f129f94d8216f673b8bd8312d1e31164", "cut_episodes": 4000},
+    "PPO-B": {"path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/B/history.jsonl", "sha256": "0750a026187e4d32653983bddf7d2cb08d4d73055b2e467ef97b95bfa3f17a03", "cut_episodes": 4000},
+    "PPO-C": {"path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/C/history.jsonl", "sha256": "07f0fb131eb916eeb46941da84e2b7c541951899c94edcefcf3d3dc5f247c078", "cut_episodes": 4000}
+  },
+  "training_config_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17c/train_config.json",
+  "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+  "orders_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+  "env_config_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+  "gpu_scheduler": {
+    "check_interval_sec": 180,
+    "report_every_sec": 1800,
+    "max_per_gpu": 2,
+    "max_concurrent": 4,
+    "estimated_task_memory_mib": 9000,
+    "required_free_mib": 9500,
+    "preferred_gpu_by_task": {"D1": 0, "D2": 1, "D3": 2, "D4": 1},
+    "max_new_tasks_on_ppo_gpu": 1,
+    "ppo_gpu_reserve_enabled": true,
+    "ppo_gradient_diagnostic_root": "/data/citynav_mec/runs/p9_k/k11a_ppo_gradient_diagnostic",
+    "ppo_gradient_diagnostic_script_marker": "gd_train.py",
+    "policy": "Never touch PPO gradient diagnostic or other users. At most one new NetDepth training task on the GPU currently used by the active PPO gradient diagnostic; other GPUs may take up to 2 new tasks each; max 4 total; dynamic refill on completion/3-min checks; no duplicate launches."
+  },
+  "scope": {
+    "no_closed_loop": true,
+    "no_dev300": true,
+    "no_c1": true,
+    "no_val_seen": true,
+    "no_val_unseen": true,
+    "no_test": true,
+    "no_fixed_policy_test": true,
+    "no_ppo_retraining": true,
+    "no_other_architecture": true,
+    "no_other_lr": true,
+    "no_continuation_beyond_4000": true,
+    "episodes_exact": 4000,
+    "formal_tasks_exact": 4
+  },
+  "smoke": {
+    "root": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/smoke",
+    "episodes": 1,
+    "warmup_override": 8,
+    "batch_override": 8,
+    "note": "Temporary smoke dirs only; smoke data never participates in formal training."
+  }
+}

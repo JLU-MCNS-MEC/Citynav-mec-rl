@@ -1,0 +1,817 @@
+{
+  "time": "2026-12-26 09:47:25",
+  "theoretical_qnet_params": 175114,
+  "rows": [
+    {
+      "task_id": "D1",
+      "algorithm": "ddqn",
+      "hidden_dims": "[256, 256, 256]",
+      "activation": "ReLU",
+      "input_dim": 159,
+      "action_dim": 10,
+      "online_trainable_params": 175114,
+      "target_network_params": 175114,
+      "all_module_params": 350228,
+      "deployment_decision_params": 175114,
+      "deployment_decision_macs_per_sample": 174336,
+      "deployment_decision_flops_per_sample": 348672,
+      "qnet_params_theory_175114": 175114,
+      "actorcritic_params_full": null,
+      "actorcritic_action_path_params": null,
+      "target_online_match": true,
+      "qnet_2layer_params": 109322,
+      "actorcritic_2layer_full_params": null,
+      "param_increase_vs_2layer_pct_actionpath": 60.1818,
+      "macs_increase_vs_2layer_pct": 60.2353,
+      "optimizer_lrs_all_1e-4": true
+    },
+    {
+      "task_id": "D2",
+      "algorithm": "ddpg",
+      "hidden_dims": "[256, 256, 256]",
+      "activation": "ReLU",
+      "input_dim": 159,
+      "action_dim": 10,
+      "online_trainable_params": 350485,
+      "target_network_params": 350485,
+      "all_module_params": 700970,
+      "deployment_decision_params": 175114,
+      "deployment_decision_macs_per_sample": 174336,
+      "deployment_decision_flops_per_sample": 348672,
+      "qnet_params_theory_175114": null,
+      "actorcritic_params_full": 175371,
+      "actorcritic_action_path_params": 175114,
+      "target_online_match": true,
+      "qnet_2layer_params": 109322,
+      "actorcritic_2layer_full_params": 109579,
+      "param_increase_vs_2layer_pct_actionpath": 60.1818,
+      "macs_increase_vs_2layer_pct": 60.2353,
+      "optimizer_lrs_all_1e-4": true
+    },
+    {
+      "task_id": "D3",
+      "algorithm": "td3",
+      "hidden_dims": "[256, 256, 256]",
+      "activation": "ReLU",
+      "input_dim": 159,
+      "action_dim": 10,
+      "online_trainable_params": 525599,
+      "target_network_params": 525599,
+      "all_module_params": 1051198,
+      "deployment_decision_params": 175114,
+      "deployment_decision_macs_per_sample": 174336,
+      "deployment_decision_flops_per_sample": 348672,
+      "qnet_params_theory_175114": null,
+      "actorcritic_params_full": 175371,
+      "actorcritic_action_path_params": 175114,
+      "target_online_match": true,
+      "qnet_2layer_params": 109322,
+      "actorcritic_2layer_full_params": 109579,
+      "param_increase_vs_2layer_pct_actionpath": 60.1818,
+      "macs_increase_vs_2layer_pct": 60.2353,
+      "optimizer_lrs_all_1e-4": true
+    },
+    {
+      "task_id": "D4",
+      "algorithm": "sac",
+      "hidden_dims": "[256, 256, 256]",
+      "activation": "ReLU",
+      "input_dim": 159,
+      "action_dim": 10,
+      "online_trainable_params": 525599,
+      "target_network_params": 350228,
+      "all_module_params": 875827,
+      "deployment_decision_params": 175114,
+      "deployment_decision_macs_per_sample": 174336,
+      "deployment_decision_flops_per_sample": 348672,
+      "qnet_params_theory_175114": null,
+      "actorcritic_params_full": 175371,
+      "actorcritic_action_path_params": 175114,
+      "target_online_match": true,
+      "qnet_2layer_params": 109322,
+      "actorcritic_2layer_full_params": 109579,
+      "param_increase_vs_2layer_pct_actionpath": 60.1818,
+      "macs_increase_vs_2layer_pct": 60.2353,
+      "optimizer_lrs_all_1e-4": true
+    }
+  ],
+  "detail": {
+    "ddqn": {
+      "task_name": "K11-A-NetDepth-FixedLR-DDQN",
+      "modules": [
+        {
+          "module": "q",
+          "class": "QNetNetDepth",
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "total_params": 175114,
+          "linear_layers": 4,
+          "relu_layers": 3,
+          "linear_shapes": [
+            {
+              "in": 159,
+              "out": 256,
+              "params": 40960
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 10,
+              "params": 2570
+            }
+          ],
+          "macs_per_sample": 174336,
+          "flops_per_sample": 348672
+        },
+        {
+          "module": "qt",
+          "class": "QNetNetDepth",
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "total_params": 175114,
+          "linear_layers": 4,
+          "relu_layers": 3,
+          "linear_shapes": [
+            {
+              "in": 159,
+              "out": 256,
+              "params": 40960
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 10,
+              "params": 2570
+            }
+          ],
+          "macs_per_sample": 174336,
+          "flops_per_sample": 348672
+        }
+      ],
+      "target_match": true,
+      "trainable_online_params": 175114,
+      "target_params": 175114,
+      "all_module_params": 350228,
+      "deployment_decision_params": 175114,
+      "deployment_decision_macs_per_sample": 174336,
+      "deployment_decision_flops_per_sample": 348672,
+      "optimizer_lrs": {
+        "opt": [
+          0.0001
+        ]
+      }
+    },
+    "ddpg": {
+      "task_name": "K11-A-NetDepth-FixedLR-DDPG",
+      "modules": [
+        {
+          "module": "q",
+          "class": "QNetNetDepth",
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "total_params": 175114,
+          "linear_layers": 4,
+          "relu_layers": 3,
+          "linear_shapes": [
+            {
+              "in": 159,
+              "out": 256,
+              "params": 40960
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 10,
+              "params": 2570
+            }
+          ],
+          "macs_per_sample": 174336,
+          "flops_per_sample": 348672
+        },
+        {
+          "module": "qt",
+          "class": "QNetNetDepth",
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "total_params": 175114,
+          "linear_layers": 4,
+          "relu_layers": 3,
+          "linear_shapes": [
+            {
+              "in": 159,
+              "out": 256,
+              "params": 40960
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 10,
+              "params": 2570
+            }
+          ],
+          "macs_per_sample": 174336,
+          "flops_per_sample": 348672
+        },
+        {
+          "module": "pi",
+          "class": "ActorCriticNetDepth",
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "total_params": 175371,
+          "linear_layers": 5,
+          "relu_layers": 3,
+          "linear_shapes": [
+            {
+              "in": 159,
+              "out": 256,
+              "params": 40960
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 10,
+              "params": 2570
+            },
+            {
+              "in": 256,
+              "out": 1,
+              "params": 257
+            }
+          ],
+          "macs_per_sample": 174592,
+          "flops_per_sample": 349184
+        },
+        {
+          "module": "pit",
+          "class": "ActorCriticNetDepth",
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "total_params": 175371,
+          "linear_layers": 5,
+          "relu_layers": 3,
+          "linear_shapes": [
+            {
+              "in": 159,
+              "out": 256,
+              "params": 40960
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 10,
+              "params": 2570
+            },
+            {
+              "in": 256,
+              "out": 1,
+              "params": 257
+            }
+          ],
+          "macs_per_sample": 174592,
+          "flops_per_sample": 349184
+        }
+      ],
+      "target_match": true,
+      "trainable_online_params": 350485,
+      "target_params": 350485,
+      "all_module_params": 700970,
+      "deployment_decision_params": 175114,
+      "deployment_decision_macs_per_sample": 174336,
+      "deployment_decision_flops_per_sample": 348672,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.0001
+        ],
+        "opt_pi": [
+          0.0001
+        ]
+      }
+    },
+    "td3": {
+      "task_name": "K11-A-NetDepth-FixedLR-TD3",
+      "modules": [
+        {
+          "module": "q1",
+          "class": "QNetNetDepth",
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "total_params": 175114,
+          "linear_layers": 4,
+          "relu_layers": 3,
+          "linear_shapes": [
+            {
+              "in": 159,
+              "out": 256,
+              "params": 40960
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 10,
+              "params": 2570
+            }
+          ],
+          "macs_per_sample": 174336,
+          "flops_per_sample": 348672
+        },
+        {
+          "module": "q2",
+          "class": "QNetNetDepth",
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "total_params": 175114,
+          "linear_layers": 4,
+          "relu_layers": 3,
+          "linear_shapes": [
+            {
+              "in": 159,
+              "out": 256,
+              "params": 40960
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 10,
+              "params": 2570
+            }
+          ],
+          "macs_per_sample": 174336,
+          "flops_per_sample": 348672
+        },
+        {
+          "module": "q1t",
+          "class": "QNetNetDepth",
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "total_params": 175114,
+          "linear_layers": 4,
+          "relu_layers": 3,
+          "linear_shapes": [
+            {
+              "in": 159,
+              "out": 256,
+              "params": 40960
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 10,
+              "params": 2570
+            }
+          ],
+          "macs_per_sample": 174336,
+          "flops_per_sample": 348672
+        },
+        {
+          "module": "q2t",
+          "class": "QNetNetDepth",
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "total_params": 175114,
+          "linear_layers": 4,
+          "relu_layers": 3,
+          "linear_shapes": [
+            {
+              "in": 159,
+              "out": 256,
+              "params": 40960
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 10,
+              "params": 2570
+            }
+          ],
+          "macs_per_sample": 174336,
+          "flops_per_sample": 348672
+        },
+        {
+          "module": "pi",
+          "class": "ActorCriticNetDepth",
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "total_params": 175371,
+          "linear_layers": 5,
+          "relu_layers": 3,
+          "linear_shapes": [
+            {
+              "in": 159,
+              "out": 256,
+              "params": 40960
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 10,
+              "params": 2570
+            },
+            {
+              "in": 256,
+              "out": 1,
+              "params": 257
+            }
+          ],
+          "macs_per_sample": 174592,
+          "flops_per_sample": 349184
+        },
+        {
+          "module": "pit",
+          "class": "ActorCriticNetDepth",
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "total_params": 175371,
+          "linear_layers": 5,
+          "relu_layers": 3,
+          "linear_shapes": [
+            {
+              "in": 159,
+              "out": 256,
+              "params": 40960
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 10,
+              "params": 2570
+            },
+            {
+              "in": 256,
+              "out": 1,
+              "params": 257
+            }
+          ],
+          "macs_per_sample": 174592,
+          "flops_per_sample": 349184
+        }
+      ],
+      "target_match": true,
+      "trainable_online_params": 525599,
+      "target_params": 525599,
+      "all_module_params": 1051198,
+      "deployment_decision_params": 175114,
+      "deployment_decision_macs_per_sample": 174336,
+      "deployment_decision_flops_per_sample": 348672,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.0001
+        ],
+        "opt_pi": [
+          0.0001
+        ]
+      }
+    },
+    "sac": {
+      "task_name": "K11-A-NetDepth-FixedLR-SAC",
+      "modules": [
+        {
+          "module": "q1",
+          "class": "QNetNetDepth",
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "total_params": 175114,
+          "linear_layers": 4,
+          "relu_layers": 3,
+          "linear_shapes": [
+            {
+              "in": 159,
+              "out": 256,
+              "params": 40960
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 10,
+              "params": 2570
+            }
+          ],
+          "macs_per_sample": 174336,
+          "flops_per_sample": 348672
+        },
+        {
+          "module": "q2",
+          "class": "QNetNetDepth",
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "total_params": 175114,
+          "linear_layers": 4,
+          "relu_layers": 3,
+          "linear_shapes": [
+            {
+              "in": 159,
+              "out": 256,
+              "params": 40960
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 10,
+              "params": 2570
+            }
+          ],
+          "macs_per_sample": 174336,
+          "flops_per_sample": 348672
+        },
+        {
+          "module": "q1t",
+          "class": "QNetNetDepth",
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "total_params": 175114,
+          "linear_layers": 4,
+          "relu_layers": 3,
+          "linear_shapes": [
+            {
+              "in": 159,
+              "out": 256,
+              "params": 40960
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 10,
+              "params": 2570
+            }
+          ],
+          "macs_per_sample": 174336,
+          "flops_per_sample": 348672
+        },
+        {
+          "module": "q2t",
+          "class": "QNetNetDepth",
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "total_params": 175114,
+          "linear_layers": 4,
+          "relu_layers": 3,
+          "linear_shapes": [
+            {
+              "in": 159,
+              "out": 256,
+              "params": 40960
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 10,
+              "params": 2570
+            }
+          ],
+          "macs_per_sample": 174336,
+          "flops_per_sample": 348672
+        },
+        {
+          "module": "ac",
+          "class": "ActorCriticNetDepth",
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "total_params": 175371,
+          "linear_layers": 5,
+          "relu_layers": 3,
+          "linear_shapes": [
+            {
+              "in": 159,
+              "out": 256,
+              "params": 40960
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 256,
+              "params": 65792
+            },
+            {
+              "in": 256,
+              "out": 10,
+              "params": 2570
+            },
+            {
+              "in": 256,
+              "out": 1,
+              "params": 257
+            }
+          ],
+          "macs_per_sample": 174592,
+          "flops_per_sample": 349184
+        }
+      ],
+      "target_match": true,
+      "trainable_online_params": 525599,
+      "target_params": 350228,
+      "all_module_params": 875827,
+      "deployment_decision_params": 175114,
+      "deployment_decision_macs_per_sample": 174336,
+      "deployment_decision_flops_per_sample": 348672,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.0001
+        ],
+        "opt_pi": [
+          0.0001
+        ],
+        "opt_alpha": [
+          0.0001
+        ]
+      }
+    }
+  }
+}

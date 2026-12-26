@@ -1,0 +1,113 @@
+algorithm,key,original_k11a,new_netdepth_fixedlr,changed,note
+ddqn,state_dim,159,159,False,unchanged
+ddqn,action_dim,10,10,False,unchanged
+ddqn,hidden_layers,"""2 x 256 (hidden=256)""","""[256, 256, 256] (3 hidden layers)""",True,structural change: third 256 hidden layer
+ddqn,activation,"""ReLU""","""ReLU""",False,unchanged
+ddqn,optimizer,"""Adam""","""Adam""",False,unchanged
+ddqn,gamma,1.0,1.0,False,
+ddqn,batch,128,128,False,
+ddqn,replay_cap,50000,50000,False,
+ddqn,warmup,2000,2000,False,
+ddqn,update_every,4,4,False,
+ddqn,grad_clip,1.0,1.0,False,
+ddqn,tau,0.005,0.005,False,
+ddqn,seed,42,42,False,
+ddqn,episodes,5000,4000,True,formal run length 4000 this experiment (historical cut to first 4000); original config 5000
+ddqn,epsilon_init,1.0,1.0,False,
+ddqn,epsilon_final,0.05,0.05,False,
+ddqn,epsilon_decay_episodes,4000,4000,False,epsilon decay preserved unchanged; LR decay disabled independently
+ddqn,target_sync_steps,200,200,False,
+ddqn,td3_policy_delay,2,2,False,
+ddqn,ddqn_n_step,5,5,False,
+ddqn,sac_alpha_init,0.0003,0.0003,False,
+ddqn,sac_alpha_min,1e-05,1e-05,False,
+ddqn,sac_alpha_max,0.001,0.001,False,
+ddqn,sac_eta,0.5,0.5,False,
+ddqn,sac_auto_alpha,true,true,False,
+ddqn,lr_dqn,"""initial 1e-4 decaying to 3e-5 over 4000 ep""",0.0001,True,fixed 1e-4 all episodes; no decay
+ddqn,lr_schedule,"""linear decay (1e-4 -> 3e-5)""","""disabled_fixed_1e-4_all_episodes""",True,
+ddpg,state_dim,159,159,False,unchanged
+ddpg,action_dim,10,10,False,unchanged
+ddpg,hidden_layers,"""2 x 256 (hidden=256)""","""[256, 256, 256] (3 hidden layers)""",True,structural change: third 256 hidden layer
+ddpg,activation,"""ReLU""","""ReLU""",False,unchanged
+ddpg,optimizer,"""Adam""","""Adam""",False,unchanged
+ddpg,gamma,1.0,1.0,False,
+ddpg,batch,128,128,False,
+ddpg,replay_cap,50000,50000,False,
+ddpg,warmup,2000,2000,False,
+ddpg,update_every,4,4,False,
+ddpg,grad_clip,1.0,1.0,False,
+ddpg,tau,0.005,0.005,False,
+ddpg,seed,42,42,False,
+ddpg,episodes,5000,4000,True,formal run length 4000 this experiment (historical cut to first 4000); original config 5000
+ddpg,epsilon_init,1.0,1.0,False,
+ddpg,epsilon_final,0.05,0.05,False,
+ddpg,epsilon_decay_episodes,4000,4000,False,epsilon decay preserved unchanged; LR decay disabled independently
+ddpg,target_sync_steps,200,200,False,
+ddpg,td3_policy_delay,2,2,False,
+ddpg,ddqn_n_step,5,5,False,
+ddpg,sac_alpha_init,0.0003,0.0003,False,
+ddpg,sac_alpha_min,1e-05,1e-05,False,
+ddpg,sac_alpha_max,0.001,0.001,False,
+ddpg,sac_eta,0.5,0.5,False,
+ddpg,sac_auto_alpha,true,true,False,
+ddpg,lr_actor,"""initial 3e-4 decaying to 1e-4 over 4000 ep""",0.0001,True,fixed 1e-4 all episodes; no decay
+ddpg,lr_critic,"""initial 3e-4 decaying to 1e-4 over 4000 ep""",0.0001,True,fixed 1e-4 all episodes; no decay
+ddpg,lr_schedule,"""linear decay (3e-4 -> 1e-4)""","""disabled_fixed_1e-4_all_episodes""",True,
+td3,state_dim,159,159,False,unchanged
+td3,action_dim,10,10,False,unchanged
+td3,hidden_layers,"""2 x 256 (hidden=256)""","""[256, 256, 256] (3 hidden layers)""",True,structural change: third 256 hidden layer
+td3,activation,"""ReLU""","""ReLU""",False,unchanged
+td3,optimizer,"""Adam""","""Adam""",False,unchanged
+td3,gamma,1.0,1.0,False,
+td3,batch,128,128,False,
+td3,replay_cap,50000,50000,False,
+td3,warmup,2000,2000,False,
+td3,update_every,4,4,False,
+td3,grad_clip,1.0,1.0,False,
+td3,tau,0.005,0.005,False,
+td3,seed,42,42,False,
+td3,episodes,5000,4000,True,formal run length 4000 this experiment (historical cut to first 4000); original config 5000
+td3,epsilon_init,1.0,1.0,False,
+td3,epsilon_final,0.05,0.05,False,
+td3,epsilon_decay_episodes,4000,4000,False,epsilon decay preserved unchanged; LR decay disabled independently
+td3,target_sync_steps,200,200,False,
+td3,td3_policy_delay,2,2,False,
+td3,ddqn_n_step,5,5,False,
+td3,sac_alpha_init,0.0003,0.0003,False,
+td3,sac_alpha_min,1e-05,1e-05,False,
+td3,sac_alpha_max,0.001,0.001,False,
+td3,sac_eta,0.5,0.5,False,
+td3,sac_auto_alpha,true,true,False,
+td3,lr_actor,"""initial 3e-4 decaying to 1e-4 over 4000 ep""",0.0001,True,fixed 1e-4 all episodes; no decay
+td3,lr_critic,"""initial 3e-4 decaying to 1e-4 over 4000 ep""",0.0001,True,fixed 1e-4 all episodes; no decay
+td3,lr_schedule,"""linear decay (3e-4 -> 1e-4)""","""disabled_fixed_1e-4_all_episodes""",True,
+sac,state_dim,159,159,False,unchanged
+sac,action_dim,10,10,False,unchanged
+sac,hidden_layers,"""2 x 256 (hidden=256)""","""[256, 256, 256] (3 hidden layers)""",True,structural change: third 256 hidden layer
+sac,activation,"""ReLU""","""ReLU""",False,unchanged
+sac,optimizer,"""Adam""","""Adam""",False,unchanged
+sac,gamma,1.0,1.0,False,
+sac,batch,128,128,False,
+sac,replay_cap,50000,50000,False,
+sac,warmup,2000,2000,False,
+sac,update_every,4,4,False,
+sac,grad_clip,1.0,1.0,False,
+sac,tau,0.005,0.005,False,
+sac,seed,42,42,False,
+sac,episodes,5000,4000,True,formal run length 4000 this experiment (historical cut to first 4000); original config 5000
+sac,epsilon_init,1.0,1.0,False,
+sac,epsilon_final,0.05,0.05,False,
+sac,epsilon_decay_episodes,4000,4000,False,epsilon decay preserved unchanged; LR decay disabled independently
+sac,target_sync_steps,200,200,False,
+sac,td3_policy_delay,2,2,False,
+sac,ddqn_n_step,5,5,False,
+sac,sac_alpha_init,0.0003,0.0003,False,
+sac,sac_alpha_min,1e-05,1e-05,False,
+sac,sac_alpha_max,0.001,0.001,False,
+sac,sac_eta,0.5,0.5,False,
+sac,sac_auto_alpha,true,true,False,
+sac,lr_actor,"""initial 3e-4 decaying to 1e-4 over 4000 ep""",0.0001,True,fixed 1e-4 all episodes; no decay
+sac,lr_critic,"""initial 3e-4 decaying to 1e-4 over 4000 ep""",0.0001,True,fixed 1e-4 all episodes; no decay
+sac,lr_schedule,"""linear decay (3e-4 -> 1e-4)""","""disabled_fixed_1e-4_all_episodes""",True,
+sac,sac_alpha_optimizer_lr,"""3e-4 (not decayed in original K11-A/historical FixedLR)""",0.0001,True,"this experiment fixes alpha optimizer LR=1e-4; alpha itself remains auto-tuned (init 3e-4, min1e-5, max1e-3, eta0.5, auto=True)"
