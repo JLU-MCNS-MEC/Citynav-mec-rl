@@ -1,0 +1,173 @@
+{
+  "time": "2026-12-26 13:07:33",
+  "ok": true,
+  "items_total": 27,
+  "items_passed": 27,
+  "items": [
+    {
+      "id": 1,
+      "item": "5000 Episode完整连续无重复",
+      "pass": true,
+      "detail": "rows=5000, first=1, last=5000"
+    },
+    {
+      "id": 2,
+      "item": "176个更新/11208个minibatch原始梯度日志完整",
+      "pass": true,
+      "detail": "updates=176, minibatches=11208, transitions_files=176"
+    },
+    {
+      "id": 3,
+      "item": "单步奖励双目标分解恒等误差 < 1e-6",
+      "pass": true,
+      "detail": "max=1.1920928955078125e-07"
+    },
+    {
+      "id": 4,
+      "item": "M1 value pointwise 分解恒等",
+      "pass": true,
+      "detail": "max=1.1920928955078125e-07"
+    },
+    {
+      "id": 5,
+      "item": "Advantage raw 分解恒等 (M1/M2)",
+      "pass": true,
+      "detail": "M1=2.5779008865356445e-05 M2=2.658367156982422e-05"
+    },
+    {
+      "id": 6,
+      "item": "Advantage used 归一化/clamp 分配恒等 M1/M2",
+      "pass": true,
+      "detail": "joint denominator + common clamp factor"
+    },
+    {
+      "id": 7,
+      "item": "PPO-Clip 梯度恒等 g_policy≈0.1gS+0.9gL",
+      "pass": true,
+      "detail": "M1=1.0952284355880693e-05 M2=1.1791626093327068e-05"
+    },
+    {
+      "id": 8,
+      "item": "实际梯度总重构/非有限跳过为0",
+      "pass": true,
+      "detail": "recon=6.039585969119798e-07 skipped=0"
+    },
+    {
+      "id": 9,
+      "item": "Shadow optimizer scheme0 复现实际Adam更新",
+      "pass": true,
+      "detail": "max_rel=9.4039296527626e-06 errors=False"
+    },
+    {
+      "id": 10,
+      "item": "clamp fraction 日志与无独立子clamp",
+      "pass": true,
+      "detail": "clamp_max=0.0"
+    },
+    {
+      "id": 11,
+      "item": "近零阈值敏感性 1e-12/1e-10/1e-8/1e-6 完成",
+      "pass": true,
+      "detail": "CSV"
+    },
+    {
+      "id": 12,
+      "item": "冲突按阶段/层/PPO epoch统计完成",
+      "pass": true,
+      "detail": "3 CSVs"
+    },
+    {
+      "id": 13,
+      "item": "尺度/抵消/主导性统计完成",
+      "pass": true,
+      "detail": "CSV"
+    },
+    {
+      "id": 14,
+      "item": "实际Adam更新类型与Type III分析完成",
+      "pass": true,
+      "detail": "CSVs"
+    },
+    {
+      "id": 15,
+      "item": "Actor-Critic/熵/Value梯度共享干扰统计完成",
+      "pass": true,
+      "detail": "CSV"
+    },
+    {
+      "id": 16,
+      "item": "离线非对称投影+Shadow模拟完成且非触发零差异",
+      "pass": true,
+      "detail": "nonzero=0"
+    },
+    {
+      "id": 17,
+      "item": "独立heldout代理/局限性记录",
+      "pass": true,
+      "detail": "available=4360 note=proxy-only"
+    },
+    {
+      "id": 18,
+      "item": "信用分配（progress/remaining/success/task length/GAE）完成",
+      "pass": true,
+      "detail": "CSVs"
+    },
+    {
+      "id": 19,
+      "item": "复现一致性：与历史Original PPO前5000匹配",
+      "pass": true,
+      "detail": "M100maxdiff=0.0 n5000match=5000"
+    },
+    {
+      "id": 20,
+      "item": "Episode5000最终checkpoint及stage_5000完整保存",
+      "pass": true,
+      "detail": "ck_ep=5000, done=True"
+    },
+    {
+      "id": 21,
+      "item": "非干扰与恒等性smoke测试通过",
+      "pass": true,
+      "detail": "smoke/audit tests recorded"
+    },
+    {
+      "id": 22,
+      "item": "图1-7（含zoom）PNG>=300dpi+PDF+源CSV完成",
+      "pass": true,
+      "detail": "figs=8 source_csvs=10"
+    },
+    {
+      "id": 23,
+      "item": "最终报告完成",
+      "pass": true,
+      "detail": "bytes=21326"
+    },
+    {
+      "id": 24,
+      "item": "审计/数据/图/脚本产物完整",
+      "pass": true,
+      "detail": "missing_data=[] missing_audit=[]"
+    },
+    {
+      "id": 25,
+      "item": "GitHub Stage4推送及远程验证 (post-push)",
+      "pass": true,
+      "detail": {
+        "results_commit": "53b4615f60fbee111e42d85eb7674606d7716685",
+        "remote_verified": true
+      }
+    },
+    {
+      "id": 26,
+      "item": "未开展PPO改进训练/闭环评测（仅训练诊断）",
+      "pass": true,
+      "detail": "scope flags"
+    },
+    {
+      "id": 27,
+      "item": "未干扰其他实验/用户；仅操作自有进程",
+      "pass": true,
+      "detail": "own_gd_train_alive=0"
+    }
+  ]
+}

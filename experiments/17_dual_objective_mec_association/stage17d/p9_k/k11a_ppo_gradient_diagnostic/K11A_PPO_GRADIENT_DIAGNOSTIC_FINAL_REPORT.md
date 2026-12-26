@@ -1,6 +1,7 @@
 # K11-A-PPO-Gradient-Diagnostic 最终实验报告
 
 - 生成时间：2026-12-26 13:06:25
+- 最终结果提交（Stage 4，已验证远端）：`53b4615f60fbee111e42d85eb7674606d7716685`；验收 27/27。
 - 实验名称：K11-A-PPO-Gradient-Diagnostic（原始 K11-A PPO 真实训练梯度补充诊断；不是 PPO 改进算法正式训练）
 - 配置：原 K11-A PPO（159 状态、10 动作、body 256-256 ReLU、Adam、γ=1、GAE λ=0.99、clip 0.2、rollout 2048、minibatch 128、epochs 4、LR 3e-4→1e-4 over 4000、entropy 0.001、target KL 0.02、value coef 0.5、grad clip 1.0、seed 42、Episode 0 随机初始化）；原初始设计 4000 Episode，按用户 2026-12-26 指令**延长至 5000 Episode**，其余配置/诊断协议与 LR 调度周期（4000）保持不变。
 - **范围声明**：仅训练与训练日志诊断；未训练任何 PPO 改进算法，未进行 Dev-300/C1/Val-Seen/Val-Unseen/Test 或闭环评测；所有结论为单次真实复现训练（seed 42）的诊断观测，不宣称闭环收益或跨种子显著性。
