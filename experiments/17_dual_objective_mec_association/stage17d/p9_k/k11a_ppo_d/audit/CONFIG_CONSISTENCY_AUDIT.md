@@ -1,0 +1,22 @@
+# Config Consistency Audit — K11-A-PPO-D
+
+- PASS — netdepth_fixedlr_architecture: [256, 256, 256]
+- PASS — netdepth_initial_lr_1e-4: [0.0001]
+- PASS — d1_architecture: [256, 256]
+- PASS — d1_initial_lr_3e-4: [0.0003]
+- PASS — d3_architecture: [256, 256]
+- PASS — d3_initial_lr_3e-4: [0.0003]
+- PASS — state_dim_159: 159
+- PASS — action_dim_10: 10
+- PASS — episodes_5000_seed42: [5000, 42]
+- PASS — ppo_hyperparams_original: {'gamma': 1.0, 'ppo_gae_lambda': 0.99, 'ppo_clip': 0.2, 'ppo_rollout': 2048, 'ppo_minibatch': 128, 'ppo_epochs': 4, 'ppo_entropy': 0.001, 'value_loss_coef': 0.5, 'ppo_target_kl': 0.02, 'grad_clip_norm': 1.0}
+- PASS — lr_schedule_4000_final_1e-4: d1/d3 linear 3e-4 -> 1e-4 over episodes 1..4000, constant 1e-4 after; netdepth fixed 1e-4 all 5000
+- PASS — d1_config: {'method': 'joint_branch_preserving_two_objective_gradient_asymmetric_projection', 'alpha': 0.1, 'beta': 0.9, 'protect': 'success', 'eps': 1e-12, 'zero_grad_threshold': 1e-08, 'zero_grad_thresholds': [1e-12, 1e-10, 1e-08, 1e-06], 'clip_branch': 'same joint branch surr1<=surr2 for sub-objectives J_S,J_L', 'normalization': 'same joint denominator and common clamp factor; never independent sub normalization'}
+- PASS — d3_config: {'method': 'differential_dual_objective_gae_actor_advantage_only', 'alpha': 0.1, 'beta': 0.9, 'gamma': 1.0, 'lambda_S': 1.0, 'lambda_L': 0.99, 'critic_gae_lambda': 0.99, 'critic_target': 'unchanged original total reward GAE lambda=0.99 returns=adv_total_raw+VAL', 'value_proxy': 'M1 causal cross-fitted task-fold ridge success value proxy + exact residual allocation (gd_core.SuccessValueProxy reused)', 'restore_test_lambda': {'lambda_S': 0.99, 'lambda_L': 0.99}}
+- PASS — scope_no_closed_loop_no_retrain_other: {'training_only': True, 'no_dev300': True, 'no_c1': True, 'no_val_seen': True, 'no_val_unseen': True, 'no_test': True, 'no_non_ppo_retraining': True, 'no_original_ppo_retraining': True, 'no_ppo_e': True, 'no_reward_change': True, 'no_state_change': True, 'no_action_space_change': True, 'no_expert_predictor_change': True, 'no_historical_overwrite': True, 'episodes_exact': 5000, 'formal_tasks_exact': 3, 'total_episodes': 15000}
+- PASS — D1_projection_off_recovers_original_PPO_update: {'param_max_abs_err': 0.0, 'opt_state_max_abs_err': 0.0, 'grad_identity_max_rel_err': 3.90102904963545e-06}
+- PASS — D1_real_projection_update_applied_and_verified: {'n_triggered': 1, 'n_applied': 1, 'manual_param_max_abs_err': 0.0, 'max_applied_recon_err': 0.0}
+- PASS — D3_lambdaS099_lambdaL099_recovers_original_PPO_update_full: {'param_max_abs_err': 1.1175870895385742e-07, 'adv_used_max_err': 4.887580871582031e-06, 'policy_grad_cos': 1.0000004768371582}
+- PASS — D3_lambdaS099_lambdaL099_recovers_original_PPO_update_truncated_prefix: {'param_max_abs_err': 7.450580596923828e-08, 'n_rows': 900}
+- PASS — D3_differential_GAE_actual_effect_and_critic_target_unchanged: {'adv_D3_vs_total_raw_max_err': 0.06820936501026154, 'critic_returns_err': 0.0, 'long_bin_delta': 0.35183768828709916}
+- PASS — checkpoint_save_load_roundtrip_all_variants: [{'variant': 'netdepth_fixedlr', 'param_max_abs_err': 0.0, 'optimizer_max_abs_err': 0.0, 'buffer_roundtrip': True, 'value_proxy_roundtrip': True, 'meta_roundtrip': True, 'has_rng': True, 'pass': True}, {'variant': 'd1', 'param_max_abs_err': 0.0, 'optimizer_max_abs_err': 0.0, 'buffer_roundtrip': True, 'value_proxy_roundtrip': True, 'meta_roundtrip': True, 'has_rng': True, 'pass': True}, {'variant': 'd3', 'param_max_abs_err': 0.0, 'optimizer_max_abs_err': 0.0, 'buffer_roundtrip': True, 'value_proxy_roundtrip': True, 'meta_roundtrip': True, 'has_rng': True, 'pass': True}]
