@@ -1,0 +1,298 @@
+{
+  "schema": "k11a_ppo_gradient_diagnostic_completion_manifest_v1",
+  "experiment": "K11-A-PPO-Gradient-Diagnostic",
+  "scope": "Original K11-A PPO real training gradient diagnostic; not improved-PPO training; no closed-loop evaluation",
+  "generated_at": "2026-12-26 13:06:59",
+  "status": "final_results_commit_pending",
+  "authorization": {
+    "initial_episodes": 4000,
+    "extended_episodes": 5000,
+    "extended_at": "2026-12-26 10:04 BJT",
+    "user_instruction": "上面相关的训练还是延长到5000episode吧，其余保持不变",
+    "lr_schedule_episodes_unchanged": 4000
+  },
+  "training": {
+    "episodes": 5000,
+    "history_rows": 5000,
+    "updates": 176,
+    "minibatches": 11208,
+    "transitions_total": 358629,
+    "seed": 42,
+    "final_checkpoint_episode": 5000,
+    "training_summary": {
+      "experiment": "K11-A",
+      "config_name": "K11-A",
+      "variant": "K11-A",
+      "algorithm": "ppo",
+      "episodes": 5000,
+      "final_episode": 5000,
+      "episode_extension": {
+        "initial_design_episodes": 4000,
+        "official_training_episodes": 5000,
+        "lr_schedule_episodes_unchanged": 4000
+      },
+      "reward_family": "K10",
+      "alpha": 0.1,
+      "beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "state_dim": 159,
+      "state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+      "max_reward_identity_diff": 7.216449660063518e-16,
+      "max_step_sum_identity_diff": 2.220446049250313e-16,
+      "zero_service_count": 0,
+      "seed": 42,
+      "n_updates": 176,
+      "final_buffer_audit": {
+        "n": 0,
+        "size": 0,
+        "max_abs_reward_identity_diff": 0.0,
+        "nonterminal_comp_nonzero": 0,
+        "bad_terminal_comp": 0,
+        "bad_zero_service_rows": 0,
+        "positive_r_latency": 0,
+        "finite": true,
+        "pass": true
+      },
+      "elapsed_sec": 8918.572464942932,
+      "ep_per_min": 22.20086238894141,
+      "diagnostic_experiment": "K11-A-PPO-Gradient-Diagnostic",
+      "grad_log_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_gradient_diagnostic/runs/K11-A-PPO-Gradient-Diagnostic/gradient_logs"
+    },
+    "reproduction_consistency": {
+      "full_5000_max_reward_diff": 0.0,
+      "m100_max_diff": 0.0,
+      "task_match": 5000,
+      "success_match": 5000
+    },
+    "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_gradient_diagnostic/runs/K11-A-PPO-Gradient-Diagnostic",
+    "large_logs_server_only": "/data/citynav_mec/runs/p9_k/k11a_ppo_gradient_diagnostic/runs/K11-A-PPO-Gradient-Diagnostic/gradient_logs"
+  },
+  "key_diagnostic_metrics": {
+    "overall": {
+      "n_updates": 176,
+      "n": 11208,
+      "n_valid": 11208,
+      "n_zero_success": 0,
+      "n_zero_latency": 0,
+      "n_both_zero": 0,
+      "frac_zero_success_all": 0.0,
+      "frac_zero_latency_all": 0.0,
+      "frac_valid_all": 1.0,
+      "n_conflict_valid": 4846,
+      "conflict_frac_valid": 0.4323697359029265,
+      "conflict_frac_all": 0.4323697359029265,
+      "n_strong_conflict": 1268,
+      "strong_conflict_frac_valid": 0.11313347608850821,
+      "n_weak_conflict": 3578,
+      "weak_conflict_frac_valid": 0.3192362598144183,
+      "n_weak_aligned": 4205,
+      "weak_aligned_frac_valid": 0.37517844396859384,
+      "n_strong_aligned": 2157,
+      "strong_aligned_frac_valid": 0.19245182012847967,
+      "cos_mean": 0.07429347059844738,
+      "cos_median": 0.09648579359054565,
+      "cos_p10": -0.5296261310577393,
+      "cos_p25": -0.2653256952762604,
+      "cos_p75": 0.42144471406936646,
+      "cos_p90": 0.6462568044662476,
+      "cos_m2_mean": -0.08884075134473117,
+      "cos_m2_median": -0.10474331304430962,
+      "conflict_frac_m2_valid": 0.5802105638829408,
+      "weighted_norm_S_median": 0.40644540786743166,
+      "weighted_norm_L_median": 0.4277568429708481,
+      "R_grad_median": 1.0654563665123558,
+      "latency_dominant_ratio": 0.5556745182012848,
+      "cancellation_median": 0.7599361873999814,
+      "type_counts": {
+        "Type_I_good_both": 7649,
+        "Type_II_success_up_latency_down": 1486,
+        "Type_III_latency_up_success_down": 1733,
+        "Type_IV_bad_both": 340
+      },
+      "type_III_frac_all": 0.15462169878658102,
+      "type_III_frac_valid": 0.15462169878658102,
+      "projection_triggered": 4846,
+      "projection_trigger_ratio": 0.4323697359029265,
+      "clip_frac_mean": 0.05756156869032563,
+      "approx_kl_mean": 0.004941510515595103,
+      "active_clipped_branch_mean": 0.03145344793277365
+    },
+    "scale_dominance": {
+      "latency_dominant_ratio_gt1": 0.5556745182012848,
+      "latency_gt2_ratio": 0.1029621698786581,
+      "latency_gt5_ratio": 0.005085653104925054,
+      "success_dominant_ratio_lt1": 0.4443254817987152,
+      "similar_scale_0.5_2_ratio": 0.8430585296216988
+    },
+    "identity_max": {
+      "reward_row": 1.1920928955078125e-07,
+      "adv_used_m1": 2.5779008865356445e-05,
+      "adv_used_m2": 2.658367156982422e-05,
+      "grad_m1": 1.0952284355880693e-05,
+      "grad_m2": 1.1791626093327068e-05,
+      "grad_total_recon": 6.039585969119798e-07,
+      "val_pointwise": 1.1920928955078125e-07,
+      "shadow_original_rel": 9.4039296527626e-06,
+      "shadow_errors_any": false,
+      "clamp_fraction_max": 0.0,
+      "mb_skipped_total": 0
+    },
+    "projection_trigger_ratio": 0.4323697359029265,
+    "projection_triggered": 4846,
+    "heldout_proxy": {
+      "n_triggered_with_heldout_attempt": 4846,
+      "n_available": 4360,
+      "n_unavailable": 486,
+      "heldout_success_change_mean": -7.3617512406674515e-06,
+      "heldout_success_change_median": 0.0002925395965576172,
+      "heldout_latency_change_mean": 6.91619179917258e-05,
+      "heldout_latency_change_median": 6.636977195739746e-05,
+      "heldout_joint_change_mean": 9.92985033358601e-05,
+      "heldout_joint_change_median": 0.0001070946455001831,
+      "heldout_success_positive_frac": 0.5119266055045871,
+      "na_reasons": {
+        "no_independent_task_rows_in_same_rollout": 486
+      }
+    },
+    "reproduction": {
+      "m100_diff_max_abs": 0.0,
+      "summary": [
+        {
+          "upto_episode": 1000,
+          "n_compared": 1000,
+          "n_task_match": 1000,
+          "n_success_match": 1000,
+          "max_reward_abs_diff": 0.0,
+          "mean_reward_abs_diff": 0.0,
+          "max_latency_abs_diff": 0.0,
+          "new_metrics": {
+            "n": 1000,
+            "reward_mean": 0.566539568123868,
+            "sr_pct": 51.8,
+            "success_lat_ms": 167.2732191992208
+          },
+          "hist_metrics": {
+            "n": 1000,
+            "reward_mean": 0.566539568123868,
+            "sr_pct": 51.8,
+            "success_lat_ms": 167.2732191992208
+          }
+        },
+        {
+          "upto_episode": 2000,
+          "n_compared": 2000,
+          "n_task_match": 2000,
+          "n_success_match": 2000,
+          "max_reward_abs_diff": 0.0,
+          "mean_reward_abs_diff": 0.0,
+          "max_latency_abs_diff": 0.0,
+          "new_metrics": {
+            "n": 2000,
+            "reward_mean": 0.583866352330128,
+            "sr_pct": 52.2,
+            "success_lat_ms": 159.57033701994743
+          },
+          "hist_metrics": {
+            "n": 2000,
+            "reward_mean": 0.583866352330128,
+            "sr_pct": 52.2,
+            "success_lat_ms": 159.57033701994743
+          }
+        },
+        {
+          "upto_episode": 3000,
+          "n_compared": 3000,
+          "n_task_match": 3000,
+          "n_success_match": 3000,
+          "max_reward_abs_diff": 0.0,
+          "mean_reward_abs_diff": 0.0,
+          "max_latency_abs_diff": 0.0,
+          "new_metrics": {
+            "n": 3000,
+            "reward_mean": 0.5970942045344944,
+            "sr_pct": 52.1,
+            "success_lat_ms": 153.90998049436192
+          },
+          "hist_metrics": {
+            "n": 3000,
+            "reward_mean": 0.5970942045344944,
+            "sr_pct": 52.1,
+            "success_lat_ms": 153.90998049436192
+          }
+        },
+        {
+          "upto_episode": 4000,
+          "n_compared": 4000,
+          "n_task_match": 4000,
+          "n_success_match": 4000,
+          "max_reward_abs_diff": 0.0,
+          "mean_reward_abs_diff": 0.0,
+          "max_latency_abs_diff": 0.0,
+          "new_metrics": {
+            "n": 4000,
+            "reward_mean": 0.6096743055982118,
+            "sr_pct": 51.775,
+            "success_lat_ms": 148.639315399714
+          },
+          "hist_metrics": {
+            "n": 4000,
+            "reward_mean": 0.6096743055982118,
+            "sr_pct": 51.775,
+            "success_lat_ms": 148.639315399714
+          }
+        },
+        {
+          "upto_episode": 5000,
+          "n_compared": 5000,
+          "n_task_match": 5000,
+          "n_success_match": 5000,
+          "max_reward_abs_diff": 0.0,
+          "mean_reward_abs_diff": 0.0,
+          "max_latency_abs_diff": 0.0,
+          "new_metrics": {
+            "n": 5000,
+            "reward_mean": 0.6203559835184005,
+            "sr_pct": 51.96,
+            "success_lat_ms": 144.29574232293956
+          },
+          "hist_metrics": {
+            "n": 5000,
+            "reward_mean": 0.6203559835184005,
+            "sr_pct": 51.96,
+            "success_lat_ms": 144.29574232293956
+          }
+        }
+      ]
+    }
+  },
+  "artifacts": {
+    "final_report": "K11A_PPO_GRADIENT_DIAGNOSTIC_FINAL_REPORT.md",
+    "completion_manifest": "K11A_PPO_GRADIENT_DIAGNOSTIC_COMPLETION_MANIFEST.json",
+    "acceptance_checklist": "final_status/acceptance_checklist.json",
+    "figures_manifest": "plots/plots_manifest.json",
+    "figures_dir": "plots/",
+    "figure_source_csv_dir": "plots/source/",
+    "data_dir": "data/",
+    "audit_dir": "audit/",
+    "reports_dir": "reports/",
+    "scripts_dir": "scripts/",
+    "historical_audit": [
+      "HISTORICAL_DATA_AVAILABILITY_AUDIT.md",
+      "historical_checkpoint_inventory.csv",
+      "historical_reuse_decision.json",
+      "EPISODE_EXTENSION_5000.md"
+    ],
+    "raw_logs_server_only": "/data/citynav_mec/runs/p9_k/k11a_ppo_gradient_diagnostic/runs/K11-A-PPO-Gradient-Diagnostic/gradient_logs"
+  },
+  "acceptance_pending": [
+    "Stage4 GitHub push verification"
+  ],
+  "git": {
+    "branch": "exp/citynav-mec-fixed50m-topdown",
+    "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
+    "results_commit": null,
+    "metadata_commit": null
+  }
+}
