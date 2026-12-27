@@ -115,20 +115,34 @@ def other_reserved_by_gpu(snap=None):
         gi = a.get("gpu_index")
         if gi is None or int(gi) not in res: continue
         cmd = a.get("cmdline", "") or ""
+        recognized = False
         if "k11a_baseline_final" in cmd and ("bl_eval_worker.py" in cmd or "bl_train.py" in cmd):
-            base_live[int(gi)] += 1
+            base_live[int(gi)] += 1; recognized = True
         if "k11a_ddqn_ddpg_b64_lr5e5" in cmd and "bb_train.py" in cmd:
-            bb_live[int(gi)] += 1
-    # Baseline-Final: active eval/training work; max 2 own tasks per GPU
+            bb_live[int(gi)] += 1; recognized = True
+        if recognized:
+            # A newly spawned Baseline/BB job is visible in nvidia-smi before its
+            # CUDA allocation finishes (used_memory ≈ 0). Reserve the missing
+            # growth up to OTHER_EST so we never count a loading job's free
+            # memory as available; also adds >=~0.9GB conservative margin for
+            # already-loaded jobs (actual ~8.1GB).
+            try:
+                used = float(a.get("used_memory_mib") or 0.0)
+            except Exception:
+                used = 0.0
+            res[int(gi)] += max(0.0, float(OTHER_EST) - used)
+    # Baseline-Final: reserve only for genuinely queued/not-yet-running jobs.
+    # All-running jobs (e.g. 4 Val-Seen workers) cannot trigger another launch.
     try:
         bs = pc.read_json(BASE_OPS, {}) or {}
         ev = bs.get("eval_jobs", {}) or {}
         tasks = bs.get("tasks", {}) or {}
-        active = any(v.get("status") in ("queued", "running") for v in ev.values()) or any(v.get("status") == "running" for v in tasks.values())
-        if active:
+        pending = sum(1 for v in ev.values() if v.get("status") in ("queued", "waiting", "pending", "retry"))
+        pending += sum(1 for v in tasks.values() if v.get("status") in ("waiting_gpu", "smoke_retry", "smoke_running", "recover", "waiting", "retry"))
+        if pending > 0:
             for g in res:
                 slots = max(0, 2 - base_live.get(g, 0))
-                res[g] += OTHER_EST * min(slots, 2)
+                res[g] += OTHER_EST * min(slots, pending)
     except Exception:
         pass
     # DDQN/DDPG-B64-LR5e5: active training, max concurrent 2 total
@@ -178,26 +192,20 @@ def _other_activity_and_live(snap):
 def check_launch_safe(snap, own_pending, gpu, need_mib, kind):
     """Fresh same-instant safety check.
 
-    Rule: launch only when the target GPU is in a steady state with respect to
-    existing Baseline/BB schedulers: if Baseline eval work is active, its live
-    tasks on this GPU must already be 2 (max per GPU) so it cannot launch a
-    competing job at the same instant; otherwise wait until Baseline inactive.
-    Same for any pending BB task. Additionally free - own_pending >= need+reserve.
+    Reserve (a) missing growth of already-visible Baseline/BB jobs still loading
+    CUDA memory, (b) one OTHER_EST slot per still-queued Baseline/BB job, plus
+    (c) our own pending jobs and RESERVE headroom. Launch only if
+    free - own_pending - other_reserved >= need + reserve.
     """
     snap2 = pc.gpu_snapshot()
     free = pc.free_mib_map(snap2)
     if gpu not in free:
         return False, f"gpu{gpu} absent"
     base_live, bb_live, base_active, bb_pending = _other_activity_and_live(snap2)
-    if base_active and base_live.get(gpu, 0) < 2:
-        return False, f"gpu{gpu} baseline active steady-check not met live={base_live.get(gpu,0)} free={free[gpu]:.0f}MiB"
-    if bb_pending > 0 and bb_live.get(gpu, 0) < min(2, bb_pending + bb_live.get(gpu, 0)) and bb_live.get(gpu, 0) < 2:
-        # if BB has pending tasks and this GPU has a free BB slot, wait to avoid racing its fill
-        return False, f"gpu{gpu} bb pending steady-check live={bb_live.get(gpu,0)} pending={bb_pending} free={free[gpu]:.0f}MiB"
     other_res = other_reserved_by_gpu(snap2).get(gpu, 0.0)
     avail = free[gpu] - own_pending.get(gpu, 0.0) - other_res
     need = need_mib + RESERVE
-    return avail >= need, f"free={free[gpu]:.0f}MiB own_pending={own_pending.get(gpu,0):.0f} other_reserved={other_res:.0f} base_live={base_live.get(gpu,0)} bb_live={bb_live.get(gpu,0)} avail={avail:.0f} need={need} kind={kind}"
+    return avail >= need, f"free={free[gpu]:.0f}MiB own_pending={own_pending.get(gpu,0):.0f} other_reserved={other_res:.0f} base_live={base_live.get(gpu,0)} bb_live={bb_live.get(gpu,0)} base_active={base_active} bb_pending={bb_pending} avail={avail:.0f} need={need} kind={kind}"
 
 
 def choose_gpu(snap, own_pending, own_counts, preferred=None, need_mib=EST_TRAIN):
@@ -223,11 +231,13 @@ def choose_gpu(snap, own_pending, own_counts, preferred=None, need_mib=EST_TRAIN
     if chosen is None:
         cands.sort(key=lambda x: (-x[1], x[0]))
         chosen = (cands[0][0], cands[0][2])
-    # stability recheck after 4s before returning; this avoids transient free-memory spikes during job turnover
-    time.sleep(4)
-    ok2, why2 = check_launch_safe(None, own_pending, chosen[0], need_mib, "train")
-    if not ok2:
-        return None, why2
+    # stability rechecks (~10s total) before returning; this avoids transient free-memory spikes
+    # during job turnover or while another scheduler's newly spawned job is still loading CUDA memory
+    for wait_s in (5, 5):
+        time.sleep(wait_s)
+        ok2, why2 = check_launch_safe(None, own_pending, chosen[0], need_mib, "train")
+        if not ok2:
+            return None, why2
     return chosen[0], why2
 
 

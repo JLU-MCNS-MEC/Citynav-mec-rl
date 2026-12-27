@@ -1,0 +1,314 @@
+{
+  "time": "2026-12-27 23:13:14",
+  "experiment": "K11-A-PPO-E-LR5",
+  "status": "training",
+  "tasks": {
+    "ppo_e": {
+      "task_key": "ppo_e",
+      "name": "PPO-E",
+      "task_name": "K11-A-PPO-E",
+      "status": "running",
+      "episode": 7,
+      "n_rows": 7,
+      "percent": 0.11666666666666668,
+      "last_reward": 0.5180192777163883,
+      "last_success": false,
+      "learning_rate": 0.0002996999249812453,
+      "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+      "M100": {
+        "n": 7,
+        "avg_reward": 0.6277156651498194,
+        "sr_pct": 28.571428571428573,
+        "L_success_ms": 99.77675211066216,
+        "full_window": false
+      },
+      "M200": {
+        "n": 7,
+        "avg_reward": 0.6277156651498194,
+        "sr_pct": 28.571428571428573,
+        "L_success_ms": 99.77675211066216,
+        "full_window": false
+      },
+      "avg_episode_time_sec_recent": 3.576401948928833,
+      "speed_ep_per_min": 16.776637765218357,
+      "cumulative_elapsed_sec": 28.144932985305786,
+      "eta_epoch": 1798405828.2015598,
+      "eta_str": "2026-12-28 05:10:28",
+      "pe_mask": {
+        "last_ep_trigger_rate": 1.0,
+        "last_ep_trigger_rate_all": 1.0,
+        "mean_last100_trigger_rate": 1.0,
+        "mean_last100_trigger_rate_all": 1.0,
+        "last_ep_min_hit_rate": 1.0,
+        "last_ep_non_min_rate": 0.0,
+        "last_ep_regret_mean_ms": 0.0,
+        "last_ep_deleted_total": 130,
+        "last_ep_feasible_before": 10.0,
+        "last_ep_feasible_after": 5.0,
+        "triggered_steps_in_last_rows": 646
+      },
+      "last_status": {
+        "time": "2026-12-27 23:13:14",
+        "epoch": 1798384394.109308,
+        "pid": 625651,
+        "status": "running",
+        "experiment": "K11-A-PPO-E-LR5",
+        "task_key": "ppo_e",
+        "task_name": "K11-A-PPO-E",
+        "episode": 7,
+        "episodes": 6000,
+        "percent": 0.11666666666666668,
+        "updates": 0,
+        "global_step": 646,
+        "rollout_buffer_size": 646,
+        "last_reward": 0.5180192777163883,
+        "last_success": false,
+        "last_L_ms": 169.7692099038275,
+        "learning_rate": 0.0002996999249812453,
+        "expected_learning_rate": 0.0002996999249812453,
+        "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+        "lr_param_groups": [
+          0.0002996999249812453
+        ],
+        "last_episode_time_sec": 1.0212593078613281,
+        "recent_elapsed": 28.144932985305786,
+        "ep_per_min": 14.922757152034372,
+        "episodes_since_resume": 7,
+        "eta_sec": 24096.08334013394,
+        "gpu_idx": 0,
+        "gpu_visible": "0",
+        "mask_trigger_rate_last_ep": 1.0
+      },
+      "state_detail": {
+        "status": "running",
+        "attempts": 5,
+        "resume_count": 0,
+        "smoke_status": "passed",
+        "smoke_attempts": 3,
+        "pid": 625651,
+        "gpu": 0,
+        "waiting_reason": null,
+        "smoke_pid": null,
+        "smoke_gpu": 0,
+        "smoke_started_at": "2026-12-27 21:03:27",
+        "last_error": "DONE missing",
+        "adopted_at": "2026-12-27 21:04:13",
+        "mode": "fresh_ep0_seed42",
+        "last_launch_at": "2026-12-27 23:12:27",
+        "last_launch_epoch": 1798384347.5087254,
+        "started_at": "2026-12-27 21:04:59"
+      }
+    },
+    "ppo_lr5_decay": {
+      "task_key": "ppo_lr5_decay",
+      "name": "PPO-LR5-Decay",
+      "task_name": "K11-A-PPO-LR5-Decay",
+      "status": "smoke_retry",
+      "episode": 0,
+      "n_rows": 0,
+      "percent": 0.0,
+      "last_reward": null,
+      "last_success": null,
+      "learning_rate": null,
+      "lr_mode": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+      "M100": {},
+      "M200": {},
+      "avg_episode_time_sec_recent": null,
+      "speed_ep_per_min": null,
+      "cumulative_elapsed_sec": null,
+      "eta_epoch": null,
+      "eta_str": null,
+      "pe_mask": null,
+      "last_status": {},
+      "state_detail": {
+        "status": "smoke_retry",
+        "attempts": 0,
+        "resume_count": 0,
+        "smoke_status": "failed",
+        "smoke_attempts": 1,
+        "pid": null,
+        "gpu": null,
+        "waiting_reason": "insufficient safe GPU memory for smoke",
+        "smoke_pid": null,
+        "smoke_gpu": 0,
+        "smoke_started_at": "2026-12-27 21:01:54",
+        "last_error": "DONE missing"
+      }
+    },
+    "ppo_lr5_fixed": {
+      "task_key": "ppo_lr5_fixed",
+      "name": "PPO-LR5-Fixed",
+      "task_name": "K11-A-PPO-LR5-Fixed",
+      "status": "waiting_gpu",
+      "episode": 0,
+      "n_rows": 0,
+      "percent": 0.0,
+      "last_reward": null,
+      "last_success": null,
+      "learning_rate": null,
+      "lr_mode": "fixed_5e-4",
+      "M100": {},
+      "M200": {},
+      "avg_episode_time_sec_recent": null,
+      "speed_ep_per_min": null,
+      "cumulative_elapsed_sec": null,
+      "eta_epoch": null,
+      "eta_str": null,
+      "pe_mask": null,
+      "last_status": {},
+      "state_detail": {
+        "status": "waiting_gpu",
+        "attempts": 0,
+        "resume_count": 0,
+        "smoke_status": "pending",
+        "smoke_attempts": 0,
+        "pid": null,
+        "gpu": null,
+        "waiting_reason": "insufficient safe GPU memory for smoke"
+      }
+    }
+  },
+  "gpu": [
+    {
+      "index": 0,
+      "util_pct": 88.0,
+      "mem_used_mib": 21869.0,
+      "mem_total_mib": 32607.0,
+      "mem_free_mib": 10243.0,
+      "own": [
+        {
+          "pid": 625651,
+          "mem": 8180.0,
+          "task": "train"
+        }
+      ],
+      "others_mem_mib": 13582.0,
+      "others_count": 2
+    },
+    {
+      "index": 1,
+      "util_pct": 93.0,
+      "mem_used_mib": 24408.0,
+      "mem_total_mib": 32607.0,
+      "mem_free_mib": 7704.0,
+      "own": [],
+      "others_mem_mib": 24386.0,
+      "others_count": 3
+    },
+    {
+      "index": 2,
+      "util_pct": 10.0,
+      "mem_used_mib": 24477.0,
+      "mem_total_mib": 32607.0,
+      "mem_free_mib": 7635.0,
+      "own": [],
+      "others_mem_mib": 24454.0,
+      "others_count": 3
+    }
+  ],
+  "eval_progress": {
+    "dev300_counts": {
+      "queued": 0,
+      "running": 0,
+      "done": 0,
+      "failed": 0,
+      "blocked_error": 0,
+      "checkpoint_missing": 0
+    },
+    "val_seen_counts": {
+      "queued": 0,
+      "running": 0,
+      "done": 0,
+      "failed": 0,
+      "blocked_error": 0
+    },
+    "per_task": {
+      "ppo_e": {
+        "dev300_status": {
+          "queued": 0,
+          "running": 0,
+          "done": 0,
+          "failed": 0
+        },
+        "dev300_best_so_far": null,
+        "val_seen": null,
+        "c1": null,
+        "lr5_decision": null
+      },
+      "ppo_lr5_decay": {
+        "dev300_status": {
+          "queued": 0,
+          "running": 0,
+          "done": 0,
+          "failed": 0
+        },
+        "dev300_best_so_far": null,
+        "val_seen": null,
+        "c1": null,
+        "lr5_decision": null
+      },
+      "ppo_lr5_fixed": {
+        "dev300_status": {
+          "queued": 0,
+          "running": 0,
+          "done": 0,
+          "failed": 0
+        },
+        "dev300_best_so_far": null,
+        "val_seen": null,
+        "c1": null,
+        "lr5_decision": null
+      }
+    },
+    "dev300_total": 0,
+    "val_seen_total": 0
+  },
+  "baseline": {
+    "status": "val_seen_running",
+    "counts": {
+      "queued": 0,
+      "running": 4,
+      "done": 44,
+      "failed": 0
+    },
+    "dev300_done": 44,
+    "dev300_total": 44,
+    "val_seen_done": 0,
+    "val_seen_total": 4,
+    "last_ops_log_time": null
+  },
+  "bb": {
+    "DDQN-B64-LR5e5": {
+      "rows": 4704,
+      "done": false
+    },
+    "DDPG-B64-LR5e5": {
+      "rows": 5000,
+      "done": true
+    }
+  },
+  "eta_train": "部分组尚未获得GPU资源；按历史两层PPO约3.5–5.0小时/组（6000 ep，共享GPU时更慢），需首组启动后按实测速度更新",
+  "eta_val_seen": "待C1/Val-Seen启动后按实测速度更新（不虚构）",
+  "anomalies": [
+    "ppo_e: 历史启动阶段曾退出/OOM（正式attempts=5，smoke_attempts=3，均发生在加载阶段或smoke）；当前正式已运行至Episode 7，无正式数据丢失；已加固显存预留，详见 RECOVERY_LOG.md",
+    "ppo_lr5_decay: 历史启动阶段退出/OOM（正式attempts=0，smoke_attempts=1，均发生在加载阶段或smoke，无正式Episode完成、无检查点丢失；已加固显存预留，详见 RECOVERY_LOG.md）"
+  ],
+  "github": {
+    "last_stage": "1c",
+    "last_commit": "8f59d1d13e3f6fbec6a6b9b1c1e4934b0c16308d",
+    "remote_verified": true,
+    "stages": [
+      "1",
+      "1b",
+      "1c"
+    ]
+  },
+  "watchdog": {
+    "n_failed": 0,
+    "time": "2026-12-27 23:11:46"
+  },
+  "autopilot": {
+    "status": "running",
+    "time": "2026-12-27 23:13:09"
+  }
+}

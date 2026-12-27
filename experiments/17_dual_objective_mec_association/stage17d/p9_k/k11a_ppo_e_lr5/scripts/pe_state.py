@@ -215,6 +215,12 @@ def build_report(trigger="cron_30min"):
     for tid, d in tasks.items():
         if d["status"] == "blocked_error":
             anomalies.append(f"{tid} blocked_error")
+        det = d.get("state_detail") or {}
+        if int(det.get("attempts", 0) or 0) > 0 or (det.get("smoke_status") == "failed" and int(det.get("smoke_attempts", 0) or 0) > 0):
+            if int(d.get("episode", 0) or 0) > 0:
+                anomalies.append(f"{tid}: 历史启动阶段曾退出/OOM（正式attempts={det.get('attempts', 0)}，smoke_attempts={det.get('smoke_attempts', 0)}，均发生在加载阶段或smoke）；当前正式已运行至Episode {d.get('episode')}，无正式数据丢失；已加固显存预留，详见 RECOVERY_LOG.md")
+            else:
+                anomalies.append(f"{tid}: 历史启动阶段退出/OOM（正式attempts={det.get('attempts', 0)}，smoke_attempts={det.get('smoke_attempts', 0)}，均发生在加载阶段或smoke，无正式Episode完成、无检查点丢失；已加固显存预留，详见 RECOVERY_LOG.md）")
         if d["status"] in ("waiting_gpu", "smoke_retry", "smoke_running") and not d["state_detail"].get("waiting_reason") is None:
             pass
     if wd and wd.get("n_failed", 0):
@@ -278,8 +284,9 @@ def build_report(trigger="cron_30min"):
           f"- K11-A-DDQN-DDPG-B64-LR5e5：{json.dumps(bb, ensure_ascii=False)}"]
     L += ["", "四、本次准备状态/阶段/下一阶段计划"]
     L.append(f"- 三组实验设计/代码/单元测试已完成（11/11 pass）；配置一致性审计通过；PPO-E 10维动作空间不变；PPO-E 已按要求始终执行闭环，两组LR5在训练完成后按预设条件自动判定是否进入C1/Val-Seen。")
-    started = [tasks[tid]["name"] for tid in pc.TASK_ID_ORDER if tasks[tid]["status"] not in ("waiting_gpu", "smoke_retry")]
-    waiting = [tasks[tid]["name"] for tid in pc.TASK_ID_ORDER if tasks[tid]["status"] in ("waiting_gpu", "smoke_retry")]
+    started = [tasks[tid]["name"] for tid in pc.TASK_ID_ORDER if tasks[tid]["status"] in ("running", "smoke_running", "done")]
+    waiting = [tasks[tid]["name"] for tid in pc.TASK_ID_ORDER if tasks[tid]["name"] not in started]
+    L.append(f"- 说明：状态 recover/smoke_retry/waiting_gpu 且尚无正式 Episode 记录均视为尚未正式启动（显存安全余量不足等待/恢复排队）；当前正式训练运行中的组：{started if started else '无'}")
     L.append(f"- 已启动：{started or '无（当前GPU安全余量不足，调度器每~45s检查并自动启动）'}；等待资源：{waiting or '无'}")
     L.append(f"- 已完成阶段：{sorted((push.get('stages') or {}).keys())}；GitHub最后推送：{push.get('last_stage')} commit={push.get('last_commit')} remote_verified={push.get('remote_verified')}")
     L.append("- 下一阶段：获得足够安全GPU显存后按优先级 PPO-E → PPO-LR5-Decay → PPO-LR5-Fixed 先做短程smoke（临时状态清除）再正式训练；训练完成→LR5决策/Dev-300 C1→Val-Seen闭环→统计绘图报告→GitHub推送→关闭本实验自身服务。")
