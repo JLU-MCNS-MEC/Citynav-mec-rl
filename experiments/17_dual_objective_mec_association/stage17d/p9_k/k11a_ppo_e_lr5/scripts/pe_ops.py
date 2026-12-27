@@ -146,17 +146,58 @@ def other_reserved_by_gpu(snap=None):
     return res
 
 
+def _other_activity_and_live(snap):
+    apps = snap.get("apps", []) or []
+    res_idx = {int(g["index"]) for g in snap.get("gpus", [])}
+    base_live = {g: 0 for g in res_idx}; bb_live = {g: 0 for g in res_idx}
+    for a in apps:
+        gi = a.get("gpu_index")
+        if gi is None or int(gi) not in res_idx: continue
+        cmd = a.get("cmdline", "") or ""
+        if "k11a_baseline_final" in cmd and ("bl_eval_worker.py" in cmd or "bl_train.py" in cmd):
+            base_live[int(gi)] += 1
+        if "k11a_ddqn_ddpg_b64_lr5e5" in cmd and "bb_train.py" in cmd:
+            bb_live[int(gi)] += 1
+    base_active = False; bb_pending = 0
+    try:
+        bs = pc.read_json(BASE_OPS, {}) or {}
+        ev = bs.get("eval_jobs", {}) or {}
+        tasks = bs.get("tasks", {}) or {}
+        base_active = any(v.get("status") in ("queued", "running") for v in ev.values()) or any(v.get("status") == "running" for v in tasks.values())
+    except Exception:
+        pass
+    try:
+        bbs = pc.read_json(BB_OPS, {}) or {}
+        tasks = bbs.get("tasks", {}) or {}
+        bb_pending = sum(1 for v in tasks.values() if v.get("status") in ("waiting_gpu", "smoke_retry", "smoke_running", "recover", "waiting", "retry"))
+    except Exception:
+        pass
+    return base_live, bb_live, base_active, bb_pending
+
+
 def check_launch_safe(snap, own_pending, gpu, need_mib, kind):
-    # Always take a fresh snapshot inside the safety check so free memory and live other-scheduler
-    # app counts come from the same instant (avoids stale-free / newer-occupancy race).
+    """Fresh same-instant safety check.
+
+    Rule: launch only when the target GPU is in a steady state with respect to
+    existing Baseline/BB schedulers: if Baseline eval work is active, its live
+    tasks on this GPU must already be 2 (max per GPU) so it cannot launch a
+    competing job at the same instant; otherwise wait until Baseline inactive.
+    Same for any pending BB task. Additionally free - own_pending >= need+reserve.
+    """
     snap2 = pc.gpu_snapshot()
     free = pc.free_mib_map(snap2)
     if gpu not in free:
         return False, f"gpu{gpu} absent"
+    base_live, bb_live, base_active, bb_pending = _other_activity_and_live(snap2)
+    if base_active and base_live.get(gpu, 0) < 2:
+        return False, f"gpu{gpu} baseline active steady-check not met live={base_live.get(gpu,0)} free={free[gpu]:.0f}MiB"
+    if bb_pending > 0 and bb_live.get(gpu, 0) < min(2, bb_pending + bb_live.get(gpu, 0)) and bb_live.get(gpu, 0) < 2:
+        # if BB has pending tasks and this GPU has a free BB slot, wait to avoid racing its fill
+        return False, f"gpu{gpu} bb pending steady-check live={bb_live.get(gpu,0)} pending={bb_pending} free={free[gpu]:.0f}MiB"
     other_res = other_reserved_by_gpu(snap2).get(gpu, 0.0)
     avail = free[gpu] - own_pending.get(gpu, 0.0) - other_res
     need = need_mib + RESERVE
-    return avail >= need, f"free={free[gpu]:.0f}MiB own_pending={own_pending.get(gpu,0):.0f} other_reserved={other_res:.0f} avail={avail:.0f} need={need} kind={kind}"
+    return avail >= need, f"free={free[gpu]:.0f}MiB own_pending={own_pending.get(gpu,0):.0f} other_reserved={other_res:.0f} base_live={base_live.get(gpu,0)} bb_live={bb_live.get(gpu,0)} avail={avail:.0f} need={need} kind={kind}"
 
 
 def choose_gpu(snap, own_pending, own_counts, preferred=None, need_mib=EST_TRAIN):
@@ -174,9 +215,20 @@ def choose_gpu(snap, own_pending, own_counts, preferred=None, need_mib=EST_TRAIN
     if preferred is not None:
         for g, a, why in cands:
             if g == int(preferred):
-                return g, why
-    cands.sort(key=lambda x: (-x[1], x[0]))
-    return cands[0][0], cands[0][2]
+                chosen = (g, why); break
+        else:
+            chosen = None
+    else:
+        chosen = None
+    if chosen is None:
+        cands.sort(key=lambda x: (-x[1], x[0]))
+        chosen = (cands[0][0], cands[0][2])
+    # stability recheck after 4s before returning; this avoids transient free-memory spikes during job turnover
+    time.sleep(4)
+    ok2, why2 = check_launch_safe(None, own_pending, chosen[0], need_mib, "train")
+    if not ok2:
+        return None, why2
+    return chosen[0], why2
 
 
 def gpu_counts_own():
