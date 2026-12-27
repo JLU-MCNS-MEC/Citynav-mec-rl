@@ -1,0 +1,574 @@
+{
+  "task_key": "ppo_lr5_fixed",
+  "task_name": "K11-A-PPO-LR5-Fixed",
+  "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed",
+  "errors": [],
+  "history_rows": 6000,
+  "fresh_origin": {
+    "time": "2026-12-28 00:16:09",
+    "task_key": "ppo_lr5_fixed",
+    "task_name": "K11-A-PPO-LR5-Fixed",
+    "variant_key": "LR5-Fixed",
+    "algorithm": "ppo",
+    "episodes": 6000,
+    "seed": 42,
+    "initialization": "fresh random initialization at Episode 0; no historical weights/optimizer/rollout buffer loaded",
+    "torch_seed": 42,
+    "numpy_seed": 42,
+    "python_seed": 42,
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "dominance_mask": false,
+    "lr_mode": "fixed_5e-4",
+    "lr_start": 0.0005,
+    "lr_end": 0.0005,
+    "smoke": false,
+    "argv": [
+      "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_e_lr5/scripts/pe_train.py",
+      "--task",
+      "ppo_lr5_fixed",
+      "--episodes",
+      "6000",
+      "--seed",
+      "42",
+      "--device",
+      "cuda",
+      "--gpu-idx",
+      "1",
+      "--out",
+      "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed",
+      "--save-every",
+      "100",
+      "--schedule",
+      "4000",
+      "--ppo-rollout",
+      "2048"
+    ]
+  },
+  "task_order_mismatches": 0,
+  "task_id_mismatches": 0,
+  "missing_required_fields_rows": 0,
+  "missing_examples": [],
+  "max_reward_formula_error": 7.771561172376096e-16,
+  "max_latency_identity_error": 0.0,
+  "nonfinite_count": 0,
+  "lr_deviation_count": 0,
+  "lr_examples": [],
+  "lr_param_group_deviation_count": 0,
+  "lr_group_examples": [],
+  "feasibility_errors": [],
+  "updates_last": 188,
+  "checkpoints": [
+    {
+      "role": "last.pt",
+      "episode_expected": 6000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed/last.pt",
+      "size_bytes": 1349789,
+      "sha256": "ada164cf6b46abb4c7a9266f98bcb13fd82bb6eed18a54bf3b7046957b809f0d",
+      "episode": 6000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Fixed",
+      "task_key": "ppo_lr5_fixed",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "fixed_5e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0005
+        ]
+      },
+      "expected_lr": 0.0005,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 0,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_500.pt",
+      "episode_expected": 500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed/stage_500.pt",
+      "size_bytes": 2092189,
+      "sha256": "d92d9dd9d40e1aa3c7ef84512bee2f0a71043b150d1cb3f1b4dcfa461bb687ec",
+      "episode": 500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Fixed",
+      "task_key": "ppo_lr5_fixed",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "fixed_5e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0005
+        ]
+      },
+      "expected_lr": 0.0005,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 318,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_1000.pt",
+      "episode_expected": 1000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed/stage_1000.pt",
+      "size_bytes": 5844189,
+      "sha256": "057199be859378d55f411b341afa3045af6a8328bb6a3349be37acd3a3e484fe",
+      "episode": 1000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Fixed",
+      "task_key": "ppo_lr5_fixed",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "fixed_5e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0005
+        ]
+      },
+      "expected_lr": 0.0005,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1918,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_1500.pt",
+      "episode_expected": 1500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed/stage_1500.pt",
+      "size_bytes": 3959261,
+      "sha256": "4d0cd93f77381a4424913dd997c5103a6a119d2ec6a564094b76c97bd133b7c5",
+      "episode": 1500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Fixed",
+      "task_key": "ppo_lr5_fixed",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "fixed_5e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0005
+        ]
+      },
+      "expected_lr": 0.0005,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1114,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_2000.pt",
+      "episode_expected": 2000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed/stage_2000.pt",
+      "size_bytes": 1757213,
+      "sha256": "6e46b8a013099ab48136a3cbd2b7c1441322811253f7a2b9adf46d61f351013e",
+      "episode": 2000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Fixed",
+      "task_key": "ppo_lr5_fixed",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "fixed_5e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0005
+        ]
+      },
+      "expected_lr": 0.0005,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 174,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_2500.pt",
+      "episode_expected": 2500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed/stage_2500.pt",
+      "size_bytes": 4429917,
+      "sha256": "00520e5270c4c157f063077a8fd811d6cae2fbb72c3889c56d8501decd1e583f",
+      "episode": 2500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Fixed",
+      "task_key": "ppo_lr5_fixed",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "fixed_5e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0005
+        ]
+      },
+      "expected_lr": 0.0005,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1317,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_3000.pt",
+      "episode_expected": 3000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed/stage_3000.pt",
+      "size_bytes": 3725149,
+      "sha256": "75f36e0f521f58de45f4065826db4474a5bc6b60c5db97a404709f4edd7c4d88",
+      "episode": 3000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Fixed",
+      "task_key": "ppo_lr5_fixed",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "fixed_5e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0005
+        ]
+      },
+      "expected_lr": 0.0005,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1016,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_3500.pt",
+      "episode_expected": 3500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed/stage_3500.pt",
+      "size_bytes": 1961053,
+      "sha256": "23916c6f032e15ac0a0ee07eb63ad39c651652eed84d0e3a7ff0fdb5e43ede13",
+      "episode": 3500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Fixed",
+      "task_key": "ppo_lr5_fixed",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "fixed_5e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0005
+        ]
+      },
+      "expected_lr": 0.0005,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 261,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_4000.pt",
+      "episode_expected": 4000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed/stage_4000.pt",
+      "size_bytes": 1766493,
+      "sha256": "293ead63723a5e830d4635a1036abb5e15fac676e6499893c08f05392eeb3825",
+      "episode": 4000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Fixed",
+      "task_key": "ppo_lr5_fixed",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "fixed_5e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0005
+        ]
+      },
+      "expected_lr": 0.0005,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 178,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_4500.pt",
+      "episode_expected": 4500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed/stage_4500.pt",
+      "size_bytes": 1703325,
+      "sha256": "8ce24ae0b1393e21288d796b6fb16d6ed5cc836b11bfe4b0ff97e7005120c686",
+      "episode": 4500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Fixed",
+      "task_key": "ppo_lr5_fixed",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "fixed_5e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0005
+        ]
+      },
+      "expected_lr": 0.0005,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 151,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_5000.pt",
+      "episode_expected": 5000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed/stage_5000.pt",
+      "size_bytes": 1791325,
+      "sha256": "238f52737ddbd34e3939cbcfe69e66b0d23b10468fde3d750f2bf47e5f470b3d",
+      "episode": 5000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Fixed",
+      "task_key": "ppo_lr5_fixed",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "fixed_5e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0005
+        ]
+      },
+      "expected_lr": 0.0005,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 188,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_5500.pt",
+      "episode_expected": 5500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed/stage_5500.pt",
+      "size_bytes": 5311645,
+      "sha256": "0ac3344b426fc3981308615fd886c95df7cfd7271109e47628083f68a7c48165",
+      "episode": 5500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Fixed",
+      "task_key": "ppo_lr5_fixed",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "fixed_5e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0005
+        ]
+      },
+      "expected_lr": 0.0005,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1690,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_6000.pt",
+      "episode_expected": 6000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed/stage_6000.pt",
+      "size_bytes": 1349789,
+      "sha256": "ada164cf6b46abb4c7a9266f98bcb13fd82bb6eed18a54bf3b7046957b809f0d",
+      "episode": 6000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Fixed",
+      "task_key": "ppo_lr5_fixed",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "fixed_5e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0005
+        ]
+      },
+      "expected_lr": 0.0005,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 0,
+      "hist_sr_len": 100
+    }
+  ],
+  "last_pt": {
+    "role": "last.pt",
+    "episode_expected": 6000,
+    "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed/last.pt",
+    "size_bytes": 1349789,
+    "sha256": "ada164cf6b46abb4c7a9266f98bcb13fd82bb6eed18a54bf3b7046957b809f0d",
+    "episode": 6000,
+    "algorithm": "ppo",
+    "experiment_name": "K11-A-PPO-E-LR5",
+    "task_name": "K11-A-PPO-LR5-Fixed",
+    "task_key": "ppo_lr5_fixed",
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "action_dim": 10,
+    "dominance_mask": false,
+    "lr_mode": "fixed_5e-4",
+    "param_count": 109579,
+    "optimizer_keys": [
+      "opt"
+    ],
+    "optimizer_param_group_lrs": {
+      "opt": [
+        0.0005
+      ]
+    },
+    "expected_lr": 0.0005,
+    "state_dim": 159,
+    "seed": 42,
+    "has_state": true,
+    "has_rng": true,
+    "ppo_buf_rows": 0,
+    "hist_sr_len": 100
+  },
+  "optimizer_step_max": 12036,
+  "optimizer_step_expected": 12036,
+  "optimizer_step_actual": 12036,
+  "ppo_regular_updates": 188,
+  "ppo_residual_transitions": 32,
+  "ppo_residual_epochs": 4,
+  "ppo_total_transitions": 385056,
+  "ppo_updates_total_expected": 189,
+  "optimizer_step_formula": "regular=188*epochs*ceil(2048/128) + residual=32*4 epochs",
+  "smoke": {
+    "time": "2026-12-27 23:48:11",
+    "task_key": "ppo_lr5_fixed",
+    "episodes": 5,
+    "pass": true,
+    "pe_mask_triggered_steps_total": null,
+    "cleared_temp_state": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/smoke/ppo_lr5_fixed"
+  },
+  "pass": true,
+  "lr_audit_rows": 18
+}

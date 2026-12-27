@@ -1,0 +1,43 @@
+{
+  "time": "2026-12-28 00:16:09",
+  "task_key": "ppo_lr5_fixed",
+  "task_name": "K11-A-PPO-LR5-Fixed",
+  "variant_key": "LR5-Fixed",
+  "algorithm": "ppo",
+  "episodes": 6000,
+  "seed": 42,
+  "initialization": "fresh random initialization at Episode 0; no historical weights/optimizer/rollout buffer loaded",
+  "torch_seed": 42,
+  "numpy_seed": 42,
+  "python_seed": 42,
+  "hidden_dims": [
+    256,
+    256
+  ],
+  "dominance_mask": false,
+  "lr_mode": "fixed_5e-4",
+  "lr_start": 0.0005,
+  "lr_end": 0.0005,
+  "smoke": false,
+  "argv": [
+    "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_e_lr5/scripts/pe_train.py",
+    "--task",
+    "ppo_lr5_fixed",
+    "--episodes",
+    "6000",
+    "--seed",
+    "42",
+    "--device",
+    "cuda",
+    "--gpu-idx",
+    "1",
+    "--out",
+    "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed",
+    "--save-every",
+    "100",
+    "--schedule",
+    "4000",
+    "--ppo-rollout",
+    "2048"
+  ]
+}
