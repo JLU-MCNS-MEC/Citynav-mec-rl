@@ -53,6 +53,21 @@ def tail_text(path, n=100):
         return ""
 
 
+def log_since_last_launch(path, n=400):
+    """Return only the current launch segment of an append-only training log.
+
+    Historical OOM tracebacks from earlier failed launch attempts remain in the
+    log file (audit trail) and must not be attributed to the current live run.
+    """
+    txt = tail_text(path, n)
+    idx = txt.rfind("LAUNCH gpu=")
+    if idx != -1:
+        start = txt.rfind("===== [", 0, idx)
+        if start != -1:
+            return txt[start:]
+    return txt
+
+
 def run_state_report(trigger):
     r = subprocess.run([pc.PY, "-I", str(pc.ROOT / "scripts/pe_state.py"), "--report", "--trigger", trigger],
                        cwd=str(pc.ROOT), capture_output=True, text=True, timeout=120)
@@ -123,9 +138,9 @@ def main():
                             stall.append(f"{tid}: history mtime age={age:.0f}s")
                     else:
                         stall.append(f"{tid}: history missing")
-                    logtxt = tail_text(pc.LOGS / f"train_{tid}.log", 80)
+                    logtxt = log_since_last_launch(pc.LOGS / f"train_{tid}.log", 400)
                     for pat in ("CUDA out of memory", "Traceback (most recent call last)", "NUMERIC_FAILURE", "non-finite"):
-                        if pat in logtxt: errs.append(f"{tid}: log contains {pat}")
+                        if pat in logtxt: errs.append(f"{tid}: current-run log contains {pat}")
                     rows = tail_text(hp, 40).splitlines()[-20:]
                     for ln in rows:
                         try:
@@ -145,12 +160,17 @@ def main():
                             pass
                     if hp.exists() and pc.count_lines(hp) > 0:
                         last_ck = rd / "last.pt"
-                        if not last_ck.exists(): ckbad.append(f"{tid}: last.pt missing")
-                        elif time.time() - last_ck.stat().st_mtime > 3600: ckbad.append(f"{tid}: last.pt older than 3600s")
+                        launch_age = time.time() - float(d.get("last_launch_epoch") or 0)
+                        if not last_ck.exists():
+                            # allow grace period for first save_every=100 checkpoint after launch
+                            if launch_age > 600:
+                                ckbad.append(f"{tid}: last.pt missing (launch_age={launch_age:.0f}s)")
+                        elif time.time() - last_ck.stat().st_mtime > 3600:
+                            ckbad.append(f"{tid}: last.pt older than 3600s")
                 if st == "smoke_running":
                     sp = d.get("smoke_pid")
                     if sp and not pc.pid_alive(sp, "pe_train.py"):
-                        logtxt = tail_text(pc.LOGS / f"smoke_{tid}.log", 80)
+                        logtxt = log_since_last_launch(pc.LOGS / f"smoke_{tid}.log", 80)
                         for pat in ("CUDA out of memory", "Traceback (most recent call last)"):
                             if pat in logtxt: errs.append(f"{tid}: smoke log contains {pat}")
             put("05_training_no_stall", len(stall) == 0, f"stalled={stall}")
