@@ -45,7 +45,7 @@ def audit_task(task, export=True):
     max_rew_err = 0.0; max_lat_err = 0.0; nonfinite = 0; lr_bad = []; lr_group_bad = []; feas_bad = []
     req_common = ["episode", "task_id", "task_index", "task_order", "global_step", "success", "episode_reward",
                   "avg_single_step_latency_ms", "cumulative_e2e_ms", "valid_mec_service_count", "navigation_steps",
-                  "termination_reason", "no_feasible_mec_count", "selected_mec_counts", "expert_selection_counts",
+                  "termination_reason", "no_feasible_mec_count", "expert_selection_counts",
                   "max_node_share", "learning_rate", "expected_learning_rate", "lr_mode", "feasible_mean",
                   "actor_loss", "critic_loss", "entropy", "approx_kl", "clip_fraction", "gradient_norm",
                   "updates", "elapsed_time", "episode_time_sec", "gpu_idx"]
@@ -57,6 +57,8 @@ def audit_task(task, export=True):
     for i, r in enumerate(rows):
         ep = int(r["episode"])
         miss = [k for k in req_common if k not in r] + ([k for k in req_mask if k not in r] if task["dominance_mask"] else [])
+        if "selected_mec_counts" not in r and "mec_node_selection_counts" not in r:
+            miss.append("selected_mec_counts|mec_node_selection_counts")
         if miss:
             missing += 1
             if len(miss_ex) < 5: miss_ex.append({"episode": ep, "missing": miss})
@@ -66,6 +68,15 @@ def audit_task(task, export=True):
         if int(r.get("task_order", -999)) != oi: order_mis += 1
         if str(r.get("task_id")) != exp_id or int(r.get("task_index", -999)) != int(tsk["index"]): task_mis += 1
         S = bool(r.get("success")); T = int(r.get("valid_mec_service_count", 0) or 0)
+        mc = r.get("selected_mec_counts") if "selected_mec_counts" in r else r.get("mec_node_selection_counts")
+        if isinstance(mc, dict):
+            try:
+                if sum(int(v) for v in mc.values()) != T:
+                    feas_bad.append(f"ep{ep}: mec selection counts sum {sum(int(v) for v in mc.values())} != valid_mec_service_count {T}")
+            except Exception:
+                feas_bad.append(f"ep{ep}: mec selection counts not integer-valued")
+        elif mc is not None:
+            feas_bad.append(f"ep{ep}: mec selection counts not dict")
         D = float(r.get("cumulative_e2e_ms", 0.0) or 0.0); R = float(r.get("episode_reward", 0.0) or 0.0)
         L = (D / T) if T > 0 else None
         Gformula = 0.0 if T <= 0 else 0.1 * (1.0 if S else 0.0) + 0.9 * (1.0 - L / 400.0)
@@ -157,8 +168,9 @@ def audit_task(task, export=True):
     out["last_pt"] = ck_objs.get("last.pt")
     if ck_objs.get("last.pt"):
         cp = ck_objs["last.pt"]
-        if int(cp.get("optimizer_step_max", 0) or 0) > 0 and False: pass
-        # optimizer steps vs updates
+        # Optimizer (Adam) step counts minibatch updates = PPO epochs * minibatches per
+        # PPO update, NOT the number of PPO update calls logged in history["updates"].
+        # Derive the exact expected Adam step count from actual transitions and epochs.
         try:
             ckl = torch.load(lastp, map_location="cpu", weights_only=False)
             steps = []
@@ -166,7 +178,51 @@ def audit_task(task, export=True):
                 if isinstance(st, dict) and "step" in st:
                     steps.append(int(st["step"].item()) if hasattr(st["step"], "item") else int(st["step"]))
             out["optimizer_step_max"] = max(steps) if steps else None
-            if steps and max(steps) != updates_last: errs.append(f"optimizer step {max(steps)} != updates_last {updates_last}")
+            ecfg = pc.read_json(rd / "effective_config.json", {}) or {}
+            pcfg = ecfg.get("config") or {}
+            rollout = int(pcfg.get("ppo_rollout") or ecfg.get("ppo_rollout") or 2048)
+            mb = int(pcfg.get("ppo_minibatch") or 128)
+            update_rows = [r for r in rows if r.get("ppo_update_this_episode")]
+            bad_ev = [r.get("episode") for r in update_rows if int(r.get("per_episode_ppo_updates", 0) or 0) != 1]
+            total_trans = sum(int(r.get("n_learning_transitions", 0) or 0) for r in rows)
+            reg_updates = sum(int(r.get("per_episode_ppo_updates", 0) or 0) for r in update_rows)
+            residual = total_trans - reg_updates * rollout
+            exp_updates_total = reg_updates + (1 if residual > 0 else 0)
+            if bad_ev:
+                errs.append(f"optimizer audit requires per_episode_ppo_updates==1 for epoch attribution; exceptions={bad_ev[:5]}")
+            elif residual < 0:
+                errs.append(f"optimizer audit: negative residual transitions {residual} (total={total_trans}, regular={reg_updates}x{rollout})")
+            else:
+                exp_steps = 0
+                ep_missing = []
+                for r in update_rows:
+                    epd = r.get("ppo_epochs_done")
+                    if epd is None:
+                        ep_missing.append(r.get("episode"))
+                    else:
+                        exp_steps += int(round(float(epd))) * math.ceil(rollout / mb)
+                res_epochs = 0
+                if residual > 0:
+                    fr = pc.read_json(rd / "final_residual_update.json", None)
+                    if not fr:
+                        errs.append("residual PPO transitions present but final_residual_update.json missing")
+                    elif fr.get("ppo_epochs_done") is None:
+                        errs.append("final_residual_update.json missing ppo_epochs_done")
+                    else:
+                        res_epochs = int(round(float(fr.get("ppo_epochs_done"))))
+                        exp_steps += res_epochs * math.ceil(residual / mb)
+                if ep_missing:
+                    errs.append(f"update rows missing ppo_epochs_done at episodes {ep_missing[:5]}")
+                out.update({"optimizer_step_expected": exp_steps, "optimizer_step_actual": out.get("optimizer_step_max"),
+                            "ppo_regular_updates": reg_updates, "ppo_residual_transitions": residual,
+                            "ppo_residual_epochs": res_epochs, "ppo_total_transitions": total_trans,
+                            "ppo_updates_total_expected": exp_updates_total,
+                            "optimizer_step_formula": f"regular={reg_updates}*epochs*ceil({rollout}/{mb}) + residual={residual}*{res_epochs} epochs"})
+                if steps and not ep_missing and not (residual > 0 and not (rd / "final_residual_update.json").exists()):
+                    if max(steps) != exp_steps:
+                        errs.append(f"optimizer Adam steps {max(steps)} != expected {exp_steps} ({out['optimizer_step_formula']})")
+                if int(ckl.get("updates", -1)) != exp_updates_total:
+                    errs.append(f"checkpoint updates {ckl.get('updates')} != expected total PPO updates {exp_updates_total} (regular {reg_updates} + residual {1 if residual>0 else 0})")
         except Exception as e:
             errs.append(f"optimizer step inspect error {e}")
     # PPO-E mask diagnostics presence
