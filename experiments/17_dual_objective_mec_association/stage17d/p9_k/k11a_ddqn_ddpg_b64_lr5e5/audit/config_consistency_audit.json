@@ -1,0 +1,292 @@
+{
+  "time": "2026-12-27 20:09:07",
+  "experiment": "K11-A-DDQN-DDPG-B64-LR5e5",
+  "all_pass": true,
+  "allowed_research_variables": {
+    "batch_size": {
+      "historical_3layer": 128,
+      "new": 64
+    },
+    "fixed_lr": {
+      "historical_3layer": 0.0001,
+      "new": 5e-05
+    }
+  },
+  "source_code_audit": {
+    "dqn_target_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9/scripts/updates_p9.py",
+    "dqn_update_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9/scripts/updates_p9.py",
+    "update_offpolicy_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17c/train17c.py",
+    "ddqn_online_q_selects_argmax": true,
+    "ddqn_target_qt_evaluates": true,
+    "ddqn_update_uses_dqn_target": true,
+    "ddpg_uses_opt_q_and_opt_pi": true,
+    "ddpg_soft_update_tau": true,
+    "ddpg_no_twin_critic": true,
+    "ddpg_no_td3_policy_delay": true,
+    "ddpg_masked_softmax_masked_expectation": true,
+    "ddpg_pass": true,
+    "ddqn_pass": true
+  },
+  "algorithms": {
+    "ddqn": {
+      "historical_config": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-DDQN/effective_config.json",
+      "new_config": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr5e5/runs/K11-A-DDQN-B64-LR5e5/effective_config.json",
+      "existing_config_diffs": [
+        {
+          "algorithm": "ddqn",
+          "scope": "config",
+          "key": "batch",
+          "historical_value": "128",
+          "new_value": "64",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "batch_size 128->64"
+        },
+        {
+          "algorithm": "ddqn",
+          "scope": "config",
+          "key": "fixed_lr",
+          "historical_value": "{\"enabled\": true, \"actor_lr\": 0.0001, \"critic_lr\": 0.0001, \"ddqn_q_lr\": 0.0001, \"sac_alpha_optimizer_lr\": null, \"no_lr_scheduler\": true, \"note\": \"LR schedule disabled; epsilon decay remains over 4000 episodes\"}",
+          "new_value": "{\"enabled\": true, \"actor_lr\": 5e-05, \"critic_lr\": 5e-05, \"ddqn_q_lr\": 5e-05, \"sac_alpha_optimizer_lr\": null, \"no_lr_scheduler\": true, \"note\": \"LR schedule disabled; epsilon decay remains over 4000 episodes\"}",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "fixed LR 1e-4->5e-5 (related optimizer LR key)"
+        },
+        {
+          "algorithm": "ddqn",
+          "scope": "config",
+          "key": "lr_actor",
+          "historical_value": "0.0001",
+          "new_value": "5e-05",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "fixed LR 1e-4->5e-5 (related optimizer LR key)"
+        },
+        {
+          "algorithm": "ddqn",
+          "scope": "config",
+          "key": "lr_alpha",
+          "historical_value": "0.0001",
+          "new_value": "5e-05",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "fixed LR 1e-4->5e-5 (related optimizer LR key)"
+        },
+        {
+          "algorithm": "ddqn",
+          "scope": "config",
+          "key": "lr_critic",
+          "historical_value": "0.0001",
+          "new_value": "5e-05",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "fixed LR 1e-4->5e-5 (related optimizer LR key)"
+        },
+        {
+          "algorithm": "ddqn",
+          "scope": "config",
+          "key": "lr_dqn",
+          "historical_value": "0.0001",
+          "new_value": "5e-05",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "fixed LR 1e-4->5e-5 (related optimizer LR key)"
+        },
+        {
+          "algorithm": "ddqn",
+          "scope": "config",
+          "key": "lr_final_actor_critic",
+          "historical_value": "0.0001",
+          "new_value": "5e-05",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "fixed LR 1e-4->5e-5 (related optimizer LR key)"
+        },
+        {
+          "algorithm": "ddqn",
+          "scope": "config",
+          "key": "lr_init_actor_critic",
+          "historical_value": "0.0001",
+          "new_value": "5e-05",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "fixed LR 1e-4->5e-5 (related optimizer LR key)"
+        },
+        {
+          "algorithm": "ddqn",
+          "scope": "config",
+          "key": "lr_schedule",
+          "historical_value": "\"disabled_fixed_1e-4_all_episodes\"",
+          "new_value": "\"disabled_fixed_5e-5_all_episodes\"",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "fixed LR 1e-4->5e-5 (related optimizer LR key)"
+        }
+      ],
+      "errors": [],
+      "pass": true,
+      "batch_size": {
+        "historical": 128,
+        "new": 64
+      },
+      "fixed_lr": {
+        "historical": {
+          "actor": 0.0001,
+          "critic": 0.0001,
+          "dqn": 0.0001
+        },
+        "new": {
+          "actor": 5e-05,
+          "critic": 5e-05,
+          "dqn": 5e-05
+        }
+      },
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "warmup": 2000,
+      "replay_cap": 50000,
+      "update_every": 4,
+      "target_sync_steps": 200,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "schedule": null,
+      "episodes": 5000,
+      "seed": 42
+    },
+    "ddpg": {
+      "historical_config": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-DDPG/effective_config.json",
+      "new_config": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr5e5/runs/K11-A-DDPG-B64-LR5e5/effective_config.json",
+      "existing_config_diffs": [
+        {
+          "algorithm": "ddpg",
+          "scope": "config",
+          "key": "batch",
+          "historical_value": "128",
+          "new_value": "64",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "batch_size 128->64"
+        },
+        {
+          "algorithm": "ddpg",
+          "scope": "config",
+          "key": "fixed_lr",
+          "historical_value": "{\"enabled\": true, \"actor_lr\": 0.0001, \"critic_lr\": 0.0001, \"ddqn_q_lr\": 0.0001, \"sac_alpha_optimizer_lr\": null, \"no_lr_scheduler\": true, \"note\": \"LR schedule disabled; epsilon decay remains over 4000 episodes\"}",
+          "new_value": "{\"enabled\": true, \"actor_lr\": 5e-05, \"critic_lr\": 5e-05, \"ddqn_q_lr\": 5e-05, \"sac_alpha_optimizer_lr\": null, \"no_lr_scheduler\": true, \"note\": \"LR schedule disabled; epsilon decay remains over 4000 episodes\"}",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "fixed LR 1e-4->5e-5 (related optimizer LR key)"
+        },
+        {
+          "algorithm": "ddpg",
+          "scope": "config",
+          "key": "lr_actor",
+          "historical_value": "0.0001",
+          "new_value": "5e-05",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "fixed LR 1e-4->5e-5 (related optimizer LR key)"
+        },
+        {
+          "algorithm": "ddpg",
+          "scope": "config",
+          "key": "lr_alpha",
+          "historical_value": "0.0001",
+          "new_value": "5e-05",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "fixed LR 1e-4->5e-5 (related optimizer LR key)"
+        },
+        {
+          "algorithm": "ddpg",
+          "scope": "config",
+          "key": "lr_critic",
+          "historical_value": "0.0001",
+          "new_value": "5e-05",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "fixed LR 1e-4->5e-5 (related optimizer LR key)"
+        },
+        {
+          "algorithm": "ddpg",
+          "scope": "config",
+          "key": "lr_dqn",
+          "historical_value": "0.0001",
+          "new_value": "5e-05",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "fixed LR 1e-4->5e-5 (related optimizer LR key)"
+        },
+        {
+          "algorithm": "ddpg",
+          "scope": "config",
+          "key": "lr_final_actor_critic",
+          "historical_value": "0.0001",
+          "new_value": "5e-05",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "fixed LR 1e-4->5e-5 (related optimizer LR key)"
+        },
+        {
+          "algorithm": "ddpg",
+          "scope": "config",
+          "key": "lr_init_actor_critic",
+          "historical_value": "0.0001",
+          "new_value": "5e-05",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "fixed LR 1e-4->5e-5 (related optimizer LR key)"
+        },
+        {
+          "algorithm": "ddpg",
+          "scope": "config",
+          "key": "lr_schedule",
+          "historical_value": "\"disabled_fixed_1e-4_all_episodes\"",
+          "new_value": "\"disabled_fixed_5e-5_all_episodes\"",
+          "changed": true,
+          "allowed_research_variable": true,
+          "note": "fixed LR 1e-4->5e-5 (related optimizer LR key)"
+        }
+      ],
+      "errors": [],
+      "pass": true,
+      "batch_size": {
+        "historical": 128,
+        "new": 64
+      },
+      "fixed_lr": {
+        "historical": {
+          "actor": 0.0001,
+          "critic": 0.0001,
+          "dqn": 0.0001
+        },
+        "new": {
+          "actor": 5e-05,
+          "critic": 5e-05,
+          "dqn": 5e-05
+        }
+      },
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "warmup": 2000,
+      "replay_cap": 50000,
+      "update_every": 4,
+      "target_sync_steps": 200,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "schedule": null,
+      "episodes": 5000,
+      "seed": 42
+    }
+  },
+  "history_source_files": {
+    "nd_train.py": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/scripts/nd_train.py",
+    "nd_nets.py": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/scripts/nd_nets.py"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "time": "2026-12-27 20:06:40",
+  "experiment": "K11-A-DDQN-DDPG-B64-LR5e5",
+  "note": "Temporary smoke dirs run separately under smoke root with episodes=1, warmup=8, batch=64, fixed LR 5e-5 for both algorithms; smoke state cleared before formal Ep0 seed=42 initialization; smoke data never enters formal histories.",
+  "results": {
+    "ddqn": {
+      "episode": 1,
+      "episodes": 1,
+      "smoke": true,
+      "batch_size_configured": 64,
+      "actual_sampled_batch_size": 64.0,
+      "first_gradient_update_batch_size": 64,
+      "per_episode_gradient_updates": 27,
+      "optimizer_param_group_lrs": {
+        "opt": [
+          5e-05
+        ]
+      },
+      "lr_check_ok": true,
+      "learning_rate_row": 5e-05,
+      "actor_lr": 5e-05,
+      "critic_lr": 5e-05,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "state_dim": 159,
+      "action_dim": 10,
+      "max_identity_error": 5.551115123125783e-17,
+      "updates_logged": 27,
+      "updates_batch_sizes": [
+        64
+      ],
+      "updates_optimizer_lrs": [
+        "{\"opt\": [5e-05]}"
+      ],
+      "q_value_mean": 0.03595465049147606,
+      "q_value_std": 0.024164674803614616,
+      "q_value_max": 0.06692998111248016,
+      "target_q": 0.06258039176464081,
+      "td_error_mean_abs": 0.031200677156448364,
+      "actor_grad_norm": null,
+      "critic_grad_norm": 0.025720587000250816,
+      "all_pass": true
+    },
+    "ddpg": {
+      "episode": 1,
+      "episodes": 1,
+      "smoke": true,
+      "batch_size_configured": 64,
+      "actual_sampled_batch_size": 64.0,
+      "first_gradient_update_batch_size": 64,
+      "per_episode_gradient_updates": 28,
+      "optimizer_param_group_lrs": {
+        "opt_q": [
+          5e-05
+        ],
+        "opt_pi": [
+          5e-05
+        ]
+      },
+      "lr_check_ok": true,
+      "learning_rate_row": 5e-05,
+      "actor_lr": 5e-05,
+      "critic_lr": 5e-05,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "state_dim": 159,
+      "action_dim": 10,
+      "max_identity_error": 5.551115123125783e-17,
+      "updates_logged": 28,
+      "updates_batch_sizes": [
+        64
+      ],
+      "updates_optimizer_lrs": [
+        "{\"opt_pi\": [5e-05], \"opt_q\": [5e-05]}"
+      ],
+      "q_value_mean": -0.014131011441349983,
+      "q_value_std": 0.023123040795326233,
+      "q_value_max": 0.009858693927526474,
+      "target_q": -0.03174089640378952,
+      "td_error_mean_abs": 0.035466693341732025,
+      "actor_grad_norm": 0.01195714095820216,
+      "critic_grad_norm": 0.014837113512031671,
+      "all_pass": true
+    }
+  }
+}

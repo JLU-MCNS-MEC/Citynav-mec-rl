@@ -1,0 +1,19 @@
+algorithm,scope,key,historical_value,new_value,changed,allowed_research_variable,note
+ddqn,config,batch,128,64,True,True,batch_size 128->64
+ddqn,config,fixed_lr,"{""enabled"": true, ""actor_lr"": 0.0001, ""critic_lr"": 0.0001, ""ddqn_q_lr"": 0.0001, ""sac_alpha_optimizer_lr"": null, ""no_lr_scheduler"": true, ""note"": ""LR schedule disabled; epsilon decay remains over 4000 episodes""}","{""enabled"": true, ""actor_lr"": 5e-05, ""critic_lr"": 5e-05, ""ddqn_q_lr"": 5e-05, ""sac_alpha_optimizer_lr"": null, ""no_lr_scheduler"": true, ""note"": ""LR schedule disabled; epsilon decay remains over 4000 episodes""}",True,True,fixed LR 1e-4->5e-5 (related optimizer LR key)
+ddqn,config,lr_actor,0.0001,5e-05,True,True,fixed LR 1e-4->5e-5 (related optimizer LR key)
+ddqn,config,lr_alpha,0.0001,5e-05,True,True,fixed LR 1e-4->5e-5 (related optimizer LR key)
+ddqn,config,lr_critic,0.0001,5e-05,True,True,fixed LR 1e-4->5e-5 (related optimizer LR key)
+ddqn,config,lr_dqn,0.0001,5e-05,True,True,fixed LR 1e-4->5e-5 (related optimizer LR key)
+ddqn,config,lr_final_actor_critic,0.0001,5e-05,True,True,fixed LR 1e-4->5e-5 (related optimizer LR key)
+ddqn,config,lr_init_actor_critic,0.0001,5e-05,True,True,fixed LR 1e-4->5e-5 (related optimizer LR key)
+ddqn,config,lr_schedule,"""disabled_fixed_1e-4_all_episodes""","""disabled_fixed_5e-5_all_episodes""",True,True,fixed LR 1e-4->5e-5 (related optimizer LR key)
+ddpg,config,batch,128,64,True,True,batch_size 128->64
+ddpg,config,fixed_lr,"{""enabled"": true, ""actor_lr"": 0.0001, ""critic_lr"": 0.0001, ""ddqn_q_lr"": 0.0001, ""sac_alpha_optimizer_lr"": null, ""no_lr_scheduler"": true, ""note"": ""LR schedule disabled; epsilon decay remains over 4000 episodes""}","{""enabled"": true, ""actor_lr"": 5e-05, ""critic_lr"": 5e-05, ""ddqn_q_lr"": 5e-05, ""sac_alpha_optimizer_lr"": null, ""no_lr_scheduler"": true, ""note"": ""LR schedule disabled; epsilon decay remains over 4000 episodes""}",True,True,fixed LR 1e-4->5e-5 (related optimizer LR key)
+ddpg,config,lr_actor,0.0001,5e-05,True,True,fixed LR 1e-4->5e-5 (related optimizer LR key)
+ddpg,config,lr_alpha,0.0001,5e-05,True,True,fixed LR 1e-4->5e-5 (related optimizer LR key)
+ddpg,config,lr_critic,0.0001,5e-05,True,True,fixed LR 1e-4->5e-5 (related optimizer LR key)
+ddpg,config,lr_dqn,0.0001,5e-05,True,True,fixed LR 1e-4->5e-5 (related optimizer LR key)
+ddpg,config,lr_final_actor_critic,0.0001,5e-05,True,True,fixed LR 1e-4->5e-5 (related optimizer LR key)
+ddpg,config,lr_init_actor_critic,0.0001,5e-05,True,True,fixed LR 1e-4->5e-5 (related optimizer LR key)
+ddpg,config,lr_schedule,"""disabled_fixed_1e-4_all_episodes""","""disabled_fixed_5e-5_all_episodes""",True,True,fixed LR 1e-4->5e-5 (related optimizer LR key)
