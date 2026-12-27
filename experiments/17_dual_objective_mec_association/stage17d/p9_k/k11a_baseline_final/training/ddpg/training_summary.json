@@ -1,0 +1,70 @@
+{
+  "experiment": "K11-A-Baseline-Final",
+  "experiment_name": "K11-A-Baseline-Final",
+  "source_experiment": "K11-A-NetDepth-FixedLR",
+  "task_name": "K11-A-NetDepth-FixedLR-DDPG",
+  "base_experiment": "K11-A",
+  "config_name": "K11-A-NetDepth-FixedLR",
+  "variant": "K11-A",
+  "algorithm": "ddpg",
+  "base_algorithm": "ddpg",
+  "hidden_dims": [
+    256,
+    256,
+    256
+  ],
+  "double_dqn": false,
+  "netdepth_fixedlr": {
+    "hidden_dims": [
+      256,
+      256,
+      256
+    ],
+    "lr_schedule": "fixed_1e-4_all_optimizers",
+    "epsilon_schedule": "linear 1.0->0.05 over 4000 episodes (unchanged)",
+    "train_episodes": 6000,
+    "epsilon_schedule_post_4000": "constant 0.05 (unchanged)"
+  },
+  "episode_extension": {
+    "enabled": false,
+    "initial_design_episodes": 4000,
+    "official_training_episodes": 6000,
+    "all_other_config_unchanged": true
+  },
+  "baseline_final_extension": {
+    "enabled": true,
+    "source_episode": 5000,
+    "target_episode": 6000,
+    "new_episodes": 1000,
+    "strict_resume": true,
+    "warm_start": false,
+    "source_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-DDPG/last.pt",
+    "source_checkpoint_sha256": "6ac1f82c5fcbdd4ad5526ae4b0e020652f389b655a8d101d6963380259a6c522"
+  },
+  "episodes": 6000,
+  "final_episode": 6000,
+  "reward_family": "K10",
+  "alpha": 0.1,
+  "beta": 0.9,
+  "lambda_hist": 0.0,
+  "d_ref_ms": 400.0,
+  "gamma": 1.0,
+  "state_dim": 159,
+  "state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+  "max_reward_identity_diff": 5.551115123125783e-16,
+  "max_step_sum_identity_diff": 2.220446049250313e-16,
+  "zero_service_count": 0,
+  "seed": 42,
+  "n_updates": 102479,
+  "n_history_rows": 6000,
+  "final_training_new_episodes": "5001..6000",
+  "final_buffer_audit": {
+    "size": 50000,
+    "max_abs_reward_identity_diff": 0.0,
+    "nonterminal_terminal_bad": 0,
+    "bad_terminal_comp": 0,
+    "bad_zero_service_rows": 0,
+    "finite": true,
+    "pass": true
+  }
+}

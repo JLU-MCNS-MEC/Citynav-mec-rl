@@ -125,11 +125,12 @@ def flatten_metric_row(meta, m, extra=None):
     return row
 
 
-def write_both(name, rows, fields=None, subdir=None):
-    bl.write_csv(bl.DATA / name, rows, fieldnames=fields)
-    bl.write_csv(bl.ROOT / name, rows, fieldnames=fields)
+def write_both(name, rows, fields=None, fieldnames=None, subdir=None):
+    fld = fieldnames if fieldnames is not None else fields
+    bl.write_csv(bl.DATA / name, rows, fieldnames=fld)
+    bl.write_csv(bl.ROOT / name, rows, fieldnames=fld)
     if subdir is not None:
-        bl.write_csv(subdir / name, rows, fieldnames=fields)
+        bl.write_csv(subdir / name, rows, fieldnames=fld)
 
 
 def main():
@@ -245,7 +246,9 @@ def main():
             "latency_identity_max_abs_error": max_lat_err,
             "sum_step_rewards_max_abs_error": max_sum_err,
             "correct_action_mapping_counts_sum_T": bool(action_ok),
-            "no_illegal_mec_node": bool(not illegal and all(set((bm.parse_row(r)["mec"] or {}).keys()) <= {str(i) for i in range(10)} for r in rows)),
+            "no_illegal_mec_node": bool(not illegal and all(
+                (bm.parse_row(r)["mec"] is None) or (len(bm.parse_row(r)["mec"]) == 10 and all(x >= 0 for x in bm.parse_row(r)["mec"]))
+                for r in rows)),
             "deterministic_eval_flag_all_rows": bool(aud["audit_pass"]),
             "no_training_exploration_noise": all(r.get("exploration_off") is True for r in rows),
             "eval_no_online_learning": bool(comp.get("checkpoint_param_count") and params_unchanged),

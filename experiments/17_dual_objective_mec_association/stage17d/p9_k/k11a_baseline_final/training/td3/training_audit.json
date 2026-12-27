@@ -1,0 +1,269 @@
+{
+  "algorithm": "td3",
+  "label": "TD3",
+  "task_name": "K11-A-NetDepth-FixedLR-TD3",
+  "run_dir": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-TD3",
+  "history_rows": 6000,
+  "errors": [],
+  "historical_prefix_1_5000_byte_identical": true,
+  "historical_history_sha256": "ae7d1712effbef3cadc25705a7749a5328e2b4b1d40e74f3156d4e6d9bbbad80",
+  "missing_required_fields_historical_rows": 0,
+  "missing_required_fields_new_rows": 0,
+  "missing_new_examples": [],
+  "task_order_mismatches": 0,
+  "task_id_mismatches": 0,
+  "max_reward_formula_error": 8.881784197001252e-16,
+  "max_latency_identity_error": 0.0,
+  "nonfinite_count": 0,
+  "lr_deviation_episodes_count": 0,
+  "lr_deviation_first_examples": [],
+  "epsilon_deviation_episodes_count": 0,
+  "epsilon_deviation_first_examples": [],
+  "lr_check_false_rows": 0,
+  "global_step_or_update_nonmonotonic": 0,
+  "checkpoints": {
+    "historical_5000": {
+      "sha": "e26911317e6ab5145f1316f63749ba11520048745c078b275525b6fa582ccebc",
+      "episode": 5000,
+      "param_count": 1051198,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.0001
+        ],
+        "opt_pi": [
+          0.0001
+        ]
+      },
+      "optimizer_steps_max": {
+        "opt_q": 78400,
+        "opt_pi": 39200
+      },
+      "critical_updates": {
+        "global_step": 315596,
+        "updates": 78400,
+        "critic_updates": 78400,
+        "actor_updates": 39200,
+        "target_updates": 39200
+      },
+      "replay_size": 50000,
+      "replay_ptr": 15596
+    },
+    "new_5500": {
+      "sha": "c182af86c9610986dd670218270400e5a43872fe0611082929ff7923cc5c7edb",
+      "episode": 5500,
+      "param_count": 1051198,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.0001
+        ],
+        "opt_pi": [
+          0.0001
+        ]
+      },
+      "optimizer_steps_max": {
+        "opt_q": 85748,
+        "opt_pi": 42874
+      },
+      "critical_updates": {
+        "global_step": 344991,
+        "updates": 85748,
+        "critic_updates": 85748,
+        "actor_updates": 42874,
+        "target_updates": 42874
+      },
+      "replay_size": 50000,
+      "replay_ptr": 44991
+    },
+    "new_6000": {
+      "sha": "13be23afd35e03f408da77e23d75b2ae82dc8993e86a8cc41181c6fe25342639",
+      "episode": 6000,
+      "param_count": 1051198,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.0001
+        ],
+        "opt_pi": [
+          0.0001
+        ]
+      },
+      "optimizer_steps_max": {
+        "opt_q": 93162,
+        "opt_pi": 46581
+      },
+      "critical_updates": {
+        "global_step": 374645,
+        "updates": 93162,
+        "critic_updates": 93162,
+        "actor_updates": 46581,
+        "target_updates": 46581
+      },
+      "replay_size": 50000,
+      "replay_ptr": 24645
+    }
+  },
+  "lr_audit_points": [
+    {
+      "algorithm": "td3",
+      "label": "TD3",
+      "episode": 5000,
+      "global_step": 315596,
+      "update_count": 78400,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "alpha_lr": null,
+      "learning_rate": 0.0001,
+      "epsilon": 0.05,
+      "sac_alpha": null,
+      "lr_check_ok": true,
+      "checkpoint_available": true,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/last.pt",
+      "checkpoint_optimizer_lrs": "{\"opt_q\": [0.0001], \"opt_pi\": [0.0001]}",
+      "checkpoint_optimizer_steps": "{\"opt_q\": 78400, \"opt_pi\": 39200}",
+      "checkpoint_episode": 5000,
+      "restore_or_new": "restore_source_episode_5000"
+    },
+    {
+      "algorithm": "td3",
+      "label": "TD3",
+      "episode": 5001,
+      "global_step": 315670,
+      "update_count": 78418,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "alpha_lr": null,
+      "learning_rate": 0.0001,
+      "epsilon": 0.05,
+      "sac_alpha": null,
+      "lr_check_ok": true,
+      "checkpoint_available": false,
+      "checkpoint_path": "",
+      "checkpoint_optimizer_lrs": "",
+      "checkpoint_optimizer_steps": "",
+      "checkpoint_episode": null,
+      "restore_or_new": "new_history_row_only"
+    },
+    {
+      "algorithm": "td3",
+      "label": "TD3",
+      "episode": 5100,
+      "global_step": 321194,
+      "update_count": 79799,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "alpha_lr": null,
+      "learning_rate": 0.0001,
+      "epsilon": 0.05,
+      "sac_alpha": null,
+      "lr_check_ok": true,
+      "checkpoint_available": false,
+      "checkpoint_path": "",
+      "checkpoint_optimizer_lrs": "",
+      "checkpoint_optimizer_steps": "",
+      "checkpoint_episode": null,
+      "restore_or_new": "new_history_row_only"
+    },
+    {
+      "algorithm": "td3",
+      "label": "TD3",
+      "episode": 5250,
+      "global_step": 330159,
+      "update_count": 82040,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "alpha_lr": null,
+      "learning_rate": 0.0001,
+      "epsilon": 0.05,
+      "sac_alpha": null,
+      "lr_check_ok": true,
+      "checkpoint_available": false,
+      "checkpoint_path": "",
+      "checkpoint_optimizer_lrs": "",
+      "checkpoint_optimizer_steps": "",
+      "checkpoint_episode": null,
+      "restore_or_new": "new_history_row_only"
+    },
+    {
+      "algorithm": "td3",
+      "label": "TD3",
+      "episode": 5500,
+      "global_step": 344991,
+      "update_count": 85748,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "alpha_lr": null,
+      "learning_rate": 0.0001,
+      "epsilon": 0.05,
+      "sac_alpha": null,
+      "lr_check_ok": true,
+      "checkpoint_available": true,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-TD3/stage_5500.pt",
+      "checkpoint_optimizer_lrs": "{\"opt_q\": [0.0001], \"opt_pi\": [0.0001]}",
+      "checkpoint_optimizer_steps": "{\"opt_q\": 85748, \"opt_pi\": 42874}",
+      "checkpoint_episode": 5500,
+      "restore_or_new": "new_stage_checkpoint"
+    },
+    {
+      "algorithm": "td3",
+      "label": "TD3",
+      "episode": 5750,
+      "global_step": 358954,
+      "update_count": 89239,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "alpha_lr": null,
+      "learning_rate": 0.0001,
+      "epsilon": 0.05,
+      "sac_alpha": null,
+      "lr_check_ok": true,
+      "checkpoint_available": false,
+      "checkpoint_path": "",
+      "checkpoint_optimizer_lrs": "",
+      "checkpoint_optimizer_steps": "",
+      "checkpoint_episode": null,
+      "restore_or_new": "new_history_row_only"
+    },
+    {
+      "algorithm": "td3",
+      "label": "TD3",
+      "episode": 6000,
+      "global_step": 374645,
+      "update_count": 93162,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "alpha_lr": null,
+      "learning_rate": 0.0001,
+      "epsilon": 0.05,
+      "sac_alpha": null,
+      "lr_check_ok": true,
+      "checkpoint_available": true,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-TD3/last.pt",
+      "checkpoint_optimizer_lrs": "{\"opt_q\": [0.0001], \"opt_pi\": [0.0001]}",
+      "checkpoint_optimizer_steps": "{\"opt_q\": 93162, \"opt_pi\": 46581}",
+      "checkpoint_episode": 6000,
+      "restore_or_new": "new_stage_checkpoint"
+    }
+  ],
+  "lr_stats": {
+    "actor_lr_min": 0.0001,
+    "actor_lr_max": 0.0001,
+    "actor_lr_mean": 9.999999999999999e-05,
+    "critic_lr_min": 0.0001,
+    "critic_lr_max": 0.0001,
+    "critic_lr_mean": 9.999999999999999e-05,
+    "alpha_lr_min": null,
+    "alpha_lr_max": null,
+    "alpha_lr_mean": null,
+    "lr_deviation_episodes": 0,
+    "epsilon_deviation_episodes": 0,
+    "all_ok": true
+  },
+  "training_summary": {
+    "episodes": 6000,
+    "final_episode": 6000,
+    "n_updates": 93162,
+    "n_history_rows": 6000,
+    "max_reward_identity_diff": 8.881784197001252e-16,
+    "zero_service_count": 0
+  },
+  "pass": true
+}

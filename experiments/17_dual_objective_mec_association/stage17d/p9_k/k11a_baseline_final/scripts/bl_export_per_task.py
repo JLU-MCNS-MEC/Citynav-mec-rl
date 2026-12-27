@@ -6,6 +6,7 @@ complete-summary copies and a manifest. Server journals remain canonical raw.
 """
 from __future__ import annotations
 
+import argparse
 import gzip
 import json
 import shutil
@@ -72,34 +73,45 @@ def write_gz_csv(path, rows):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dev300-only", action="store_true")
+    ap.add_argument("--val-seen-only", action="store_true")
+    ap.add_argument("--algorithm", default="")
+    args = ap.parse_args()
     bl.ensure_dirs()
     man = []
     sel_man = bl.read_json(bl.ROOT / "checkpoint_selection_manifest.json", {}) or {}
     sel = {s["algorithm_key"]: s for s in sel_man.get("selected", [])}
-    # Dev-300 all 44 candidates
-    cdir = bl.DEV300 / "complete"; cdir.mkdir(parents=True, exist_ok=True)
-    for algo in bl.ALGO_ORDER:
-        for ep in bl.CANDIDATE_EPISODES:
-            src = bl.DEV300_ROOT / algo / f"ep{ep}"
-            jp = src / "journal.jsonl"
-            if not jp.exists() or not (src / "DONE").exists():
-                raise SystemExit(f"Dev-300 journal missing/incomplete: {jp}")
-            rows = [to_row(r, "dev300", algo, ep, f"{bl.LABEL[algo]}-NetDepth-FixedLR-ep{ep}")
-                    for r in bl.read_history(jp)]
-            out = bl.DEV300 / "per_task" / f"{algo}_ep{ep}.csv.gz"
-            write_gz_csv(out, rows)
-            csrc = src / "complete.json"
-            cdst = cdir / f"{algo}_ep{ep}.json"
-            if csrc.exists():
-                shutil.copy2(csrc, cdst)
-            man.append({"split": "dev300", "algorithm": algo, "episode": ep, "n_rows": len(rows),
-                        "repo_path": str(out), "size_bytes": out.stat().st_size,
-                        "sha256": bl.sha256_file(out), "server_journal": str(jp),
-                        "server_journal_sha256": bl.sha256_file(jp),
-                        "complete_json": str(cdst)})
+    if not args.val_seen_only:
+        # Dev-300 all 44 candidates
+        cdir = bl.DEV300 / "complete"; cdir.mkdir(parents=True, exist_ok=True)
+        for algo in bl.ALGO_ORDER:
+            for ep in bl.CANDIDATE_EPISODES:
+                src = bl.DEV300_ROOT / algo / f"ep{ep}"
+                jp = src / "journal.jsonl"
+                if not jp.exists() or not (src / "DONE").exists():
+                    raise SystemExit(f"Dev-300 journal missing/incomplete: {jp}")
+                rows = [to_row(r, "dev300", algo, ep, f"{bl.LABEL[algo]}-NetDepth-FixedLR-ep{ep}")
+                        for r in bl.read_history(jp)]
+                out = bl.DEV300 / "per_task" / f"{algo}_ep{ep}.csv.gz"
+                write_gz_csv(out, rows)
+                csrc = src / "complete.json"
+                cdst = cdir / f"{algo}_ep{ep}.json"
+                if csrc.exists():
+                    shutil.copy2(csrc, cdst)
+                man.append({"split": "dev300", "algorithm": algo, "episode": ep, "n_rows": len(rows),
+                            "repo_path": str(out), "size_bytes": out.stat().st_size,
+                            "sha256": bl.sha256_file(out), "server_journal": str(jp),
+                            "server_journal_sha256": bl.sha256_file(jp),
+                            "complete_json": str(cdst)})
+    if args.dev300_only:
+        bl.write_csv(bl.DATA / "per_task_logs_manifest_dev300.csv", man)
+        print(json.dumps({"n_files": len(man), "rows_dev300": sum(x["n_rows"] for x in man)}, ensure_ascii=False))
+        return
     # Val-Seen 4 selected
     vdir = bl.VAL_SEEN / "complete"; vdir.mkdir(parents=True, exist_ok=True)
-    for algo in bl.ALGO_ORDER:
+    val_algos = [args.algorithm] if args.algorithm else bl.ALGO_ORDER
+    for algo in val_algos:
         src = bl.VAL_SEEN_ROOT / algo
         jp = src / "journal.jsonl"
         if not jp.exists() or not (src / "DONE").exists():
@@ -118,6 +130,16 @@ def main():
                     "sha256": bl.sha256_file(out), "server_journal": str(jp),
                     "server_journal_sha256": bl.sha256_file(jp),
                     "complete_json": str(cdst)})
+    if not args.val_seen_only:
+        # Merge with existing dev300 manifest entries if needed
+        pass
+    if args.algorithm:
+        bl.write_csv(bl.VAL_SEEN / "per_task" / f"manifest_{args.algorithm}.csv", man)
+        bl.write_json_atomic(bl.VAL_SEEN / "per_task" / f"manifest_{args.algorithm}.json",
+                             {"time": bl.now_bjt(), "algorithm": args.algorithm, "fields": FIELDS, "entries": man})
+        print(json.dumps({"algorithm": args.algorithm, "n_files": len(man),
+                          "rows_val_seen": sum(x["n_rows"] for x in man if x["split"] == "val_seen")}, ensure_ascii=False))
+        return
     bl.write_csv(bl.DATA / "per_task_logs_manifest.csv", man)
     bl.write_json_atomic(bl.DATA / "per_task_logs_manifest.json", {
         "time": bl.now_bjt(), "fields": FIELDS,

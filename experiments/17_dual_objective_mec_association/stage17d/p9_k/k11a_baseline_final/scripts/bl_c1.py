@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -158,11 +159,26 @@ def main():
             r["c1_rank_within_algorithm"] = ordered.index(r) + 1
         all_rows.extend(rows_a)
         model_name = f"{lab}-NetDepth-FixedLR-C1"
+        # Save selected checkpoint as an independent canonical copy in the new server root
+        # (historical source files remain untouched; SHA verified equal).
+        sel_copy_dir = bl.SERVER_ROOT / "selected_checkpoints" / algo
+        sel_copy_dir.mkdir(parents=True, exist_ok=True)
+        sel_copy_path = sel_copy_dir / f"{model_name}.pt"
+        tmp_copy = sel_copy_path.with_name(sel_copy_path.name + ".tmp.copy")
+        shutil.copy2(selected_path, tmp_copy)
+        import os as _os
+        _os.replace(tmp_copy, sel_copy_path)
+        sel_copy_sha = bl.sha256_file(sel_copy_path)
+        if sel_copy_sha != selected_sha:
+            raise SystemExit(f"selected checkpoint copy SHA mismatch for {algo}: {sel_copy_sha} != {selected_sha}")
         sel_row = {
             "experiment": "K11-A-Baseline-Final",
             "algorithm_key": algo, "algorithm": lab, "model_name": model_name,
             "selected_episode": int(best["episode"]), "episode": int(best["episode"]),
             "checkpoint_path": selected_path, "checkpoint_sha256": selected_sha,
+            "selected_server_copy_path": str(sel_copy_path),
+            "selected_server_copy_sha256": sel_copy_sha,
+            "selected_copy_sha_matches": True,
             "dev300_avg_reward": best["dev300_avg_reward"],
             "dev300_sr": best["dev300_sr"], "dev300_sr_pct": best["dev300_sr_pct"],
             "dev300_n_success": best["n_success"], "dev300_n_failure": best["n_failure"],
@@ -205,7 +221,8 @@ def main():
     bl.write_csv(bl.ROOT / "dev300_c1_all_candidates.csv", all_rows, fieldnames=fields)
     bl.write_csv(bl.DEV300 / "dev300_c1_all_candidates.csv", all_rows, fieldnames=fields)
     sfields = ["experiment", "algorithm_key", "algorithm", "model_name", "selected_episode", "episode",
-               "checkpoint_path", "checkpoint_sha256", "dev300_avg_reward", "dev300_sr", "dev300_sr_pct",
+               "checkpoint_path", "checkpoint_sha256", "selected_server_copy_path", "selected_server_copy_sha256",
+               "selected_copy_sha_matches", "dev300_avg_reward", "dev300_sr", "dev300_sr_pct",
                "dev300_n_success", "dev300_n_failure", "dev300_success_avg_single_step_latency_ms",
                "dev300_success_avg_cumulative_latency_ms", "dev300_sle", "dev300_sle_auxiliary_only",
                "selected_by_C1", "selected_flag", "selection_criterion", "selected_at"]

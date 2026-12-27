@@ -310,7 +310,10 @@ def render(prog):
         util = "—" if g["util_pct"] is None else f"{g['util_pct']:.0f}%"
         L.append(f"- GPU{g['index']}：利用率 {util}；显存 {g['memory_used_mib']:.0f}/{g['memory_total_mib']:.0f} MiB（free {g['memory_free_mib']:.0f} MiB）；当前任务：{g['current_task']}")
     L += ["", "三、整体ETA"]
-    L.append(f"- 全部续训完成：{prog['training_eta_finish']}" + (f"（剩余{fmt_dur(prog['training_eta_sec'])}）" if prog.get("training_eta_sec") is not None else "（当前速度测量中）"))
+    if prog.get("train_all_done"):
+        L.append("- 全部续训完成：已完成（四算法均达到 Episode 6000/6000）")
+    else:
+        L.append(f"- 全部续训完成：{prog['training_eta_finish']}" + (f"（剩余{fmt_dur(prog['training_eta_sec'])}）" if prog.get("training_eta_sec") is not None else "（当前速度测量中）"))
     if prog["dev300"]["done_jobs"] == 44:
         dev_txt = f"已完成（44/44，13200/13200 tasks）"
     elif prog["dev300"]["eta_sec"] is not None:

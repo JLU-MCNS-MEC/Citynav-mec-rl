@@ -224,7 +224,8 @@ def main():
         lat_vals = []
         for algo in series_algos:
             key = PPO_KEY if algo == "ppo" else NEW_KEY
-            lat_vals += [x["lat100"] for x in sc.get((key, algo), [])] + [x["lat200"] for x in sc.get((key, algo), [])]
+            lat_vals += [x["lat100"] for x in sc.get((key, algo), []) if x["lat100"] is not None]
+            lat_vals += [x["lat200"] for x in sc.get((key, algo), []) if x["lat200"] is not None]
         lat_hi = math.ceil((max(lat_vals) if lat_vals else 300.0) / 25.0) * 25.0
         src_rows = []
         for algo in series_algos:
@@ -439,6 +440,9 @@ def main():
                          "value": fnum(eight[k].get(metric))})
     # panel (f): SR-Latency scatter + Pareto frontier
     ax = axes[1, 2]
+    offsets6 = {"ddqn_new": (-78, 12), "ddpg_new": (8, 16), "td3_new": (10, -20),
+                "sac_new": (-78, -16), "hist_ppo": (10, -18), "hist_min_latency": (-12, -26),
+                "hist_max_quality_sr": (-84, 10), "hist_raga_sr": (12, 8)}
     for k in STRAT_ORDER:
         sr = fnum(eight[k].get("sr_pct")); ls = fnum(eight[k].get("L_success_ms"))
         if sr is None or ls is None:
@@ -448,8 +452,10 @@ def main():
         edge = "#000000"
         ax.scatter([ls], [sr], s=145 if not is_fixed else 120, color=STRAT_COLORS[k], marker=marker,
                    edgecolor=edge, linewidth=1.2, zorder=4)
-        ax.annotate(f"{STRAT_SHORT[k]}\n({sr:.2f}%, {ls:.2f} ms)", (ls, sr),
-                    xytext=(6, 6), textcoords="offset points", fontsize=7.2)
+        ax.annotate(f"{STRAT_SHORT[k]} ({sr:.2f}%, {ls:.2f} ms)", (ls, sr),
+                    xytext=offsets6.get(k, (6, 6)), textcoords="offset points", fontsize=7.0,
+                    bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.72),
+                    arrowprops=dict(arrowstyle="-", color="#777777", lw=0.6))
         src6.append({"panel": "(f) SR-Latency Pareto", "metric": "scatter", "strategy_key": k,
                      "strategy_label": eight[k].get("strategy_label"), "sr_pct": sr, "L_success_ms": ls,
                      "avg_reward": fnum(eight[k].get("avg_reward")), "sle": fnum(eight[k].get("sle_primary")),
@@ -556,9 +562,10 @@ def main():
                         color="white" if v > 0.55 * norm.vmax else "black")
         # highlight TD3 column (index 2) for concentration
         if "Val-Seen" in title or "Training" in title:
-            ax.add_patch(Rectangle((1.5, -0.5), 1.0, mat.shape[0], fill=False, edgecolor="#D55E00", linewidth=2.2))
-            ax.text(2, mat.shape[0] - 0.35 if len(ylabels) == 10 else mat.shape[0] - 0.45, "TD3 highlighted",
-                    ha="center", va="bottom", fontsize=7.5, color="#D55E00", fontweight="bold")
+            ax.add_patch(Rectangle((1.5, -0.5), 1.0, mat.shape[0], fill=False, edgecolor="#D55E00", linewidth=2.4, zorder=6))
+            if len(ax.get_xticklabels()) > 2:
+                ax.get_xticklabels()[2].set_color("#D55E00")
+                ax.get_xticklabels()[2].set_fontweight("bold")
     cbar = fig.colorbar(im, ax=axes.ravel().tolist(), shrink=0.86, pad=0.015)
     cbar.set_label("Frequency (unified color scale across panels)")
     fig.suptitle("K11-A-Baseline-Final: Action / Expert Selection Heatmaps (new 4 algorithms; unified node order & color range; TD3 concentration highlighted)", y=1.01)

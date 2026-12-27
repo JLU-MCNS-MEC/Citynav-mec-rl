@@ -1,0 +1,281 @@
+{
+  "algorithm": "sac",
+  "label": "SAC",
+  "task_name": "K11-A-NetDepth-FixedLR-SAC",
+  "run_dir": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-SAC",
+  "history_rows": 6000,
+  "errors": [],
+  "historical_prefix_1_5000_byte_identical": true,
+  "historical_history_sha256": "089a19f2446b402e610288270bf0befe745253170ad142b146fa3891c46fc1a5",
+  "missing_required_fields_historical_rows": 0,
+  "missing_required_fields_new_rows": 0,
+  "missing_new_examples": [],
+  "task_order_mismatches": 0,
+  "task_id_mismatches": 0,
+  "max_reward_formula_error": 6.661338147750939e-16,
+  "max_latency_identity_error": 0.0,
+  "nonfinite_count": 0,
+  "lr_deviation_episodes_count": 0,
+  "lr_deviation_first_examples": [],
+  "epsilon_deviation_episodes_count": 0,
+  "epsilon_deviation_first_examples": [],
+  "lr_check_false_rows": 0,
+  "global_step_or_update_nonmonotonic": 0,
+  "checkpoints": {
+    "historical_5000": {
+      "sha": "c18f392a4c99324c1838ad239d20dc37f1b0954503732218d32e9157b4d008dc",
+      "episode": 5000,
+      "param_count": 875828,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.0001
+        ],
+        "opt_pi": [
+          0.0001
+        ],
+        "opt_alpha": [
+          0.0001
+        ]
+      },
+      "optimizer_steps_max": {
+        "opt_q": 70943,
+        "opt_pi": 70943,
+        "opt_alpha": 70943
+      },
+      "critical_updates": {
+        "global_step": 285770,
+        "updates": 70943,
+        "critic_updates": 70943,
+        "actor_updates": 0,
+        "target_updates": 0
+      },
+      "replay_size": 50000,
+      "replay_ptr": 35770
+    },
+    "new_5500": {
+      "sha": "34e4a5f81bead1f16f512863473f87ba5fbe36bef28ee42d4224cfc09626a569",
+      "episode": 5500,
+      "param_count": 875828,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.0001
+        ],
+        "opt_pi": [
+          0.0001
+        ],
+        "opt_alpha": [
+          0.0001
+        ]
+      },
+      "optimizer_steps_max": {
+        "opt_q": 78814,
+        "opt_pi": 78814,
+        "opt_alpha": 78814
+      },
+      "critical_updates": {
+        "global_step": 317252,
+        "updates": 78814,
+        "critic_updates": 78814,
+        "actor_updates": 78814,
+        "target_updates": 0
+      },
+      "replay_size": 50000,
+      "replay_ptr": 17252
+    },
+    "new_6000": {
+      "sha": "e4c23f435d34589e11e2a8be9b325ad7fb8cc372b8c2eb6b7324daac85f52fae",
+      "episode": 6000,
+      "param_count": 875828,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.0001
+        ],
+        "opt_pi": [
+          0.0001
+        ],
+        "opt_alpha": [
+          0.0001
+        ]
+      },
+      "optimizer_steps_max": {
+        "opt_q": 86523,
+        "opt_pi": 86523,
+        "opt_alpha": 86523
+      },
+      "critical_updates": {
+        "global_step": 348088,
+        "updates": 86523,
+        "critic_updates": 86523,
+        "actor_updates": 86523,
+        "target_updates": 0
+      },
+      "replay_size": 50000,
+      "replay_ptr": 48088
+    }
+  },
+  "lr_audit_points": [
+    {
+      "algorithm": "sac",
+      "label": "SAC",
+      "episode": 5000,
+      "global_step": 285770,
+      "update_count": 70943,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "alpha_lr": 0.0001,
+      "learning_rate": 0.0001,
+      "epsilon": null,
+      "sac_alpha": 0.0009337924420833588,
+      "lr_check_ok": true,
+      "checkpoint_available": true,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-SAC/last.pt",
+      "checkpoint_optimizer_lrs": "{\"opt_q\": [0.0001], \"opt_pi\": [0.0001], \"opt_alpha\": [0.0001]}",
+      "checkpoint_optimizer_steps": "{\"opt_q\": 70943, \"opt_pi\": 70943, \"opt_alpha\": 70943}",
+      "checkpoint_episode": 5000,
+      "restore_or_new": "restore_source_episode_5000"
+    },
+    {
+      "algorithm": "sac",
+      "label": "SAC",
+      "episode": 5001,
+      "global_step": 285844,
+      "update_count": 70962,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "alpha_lr": 0.0001,
+      "learning_rate": 0.0001,
+      "epsilon": null,
+      "sac_alpha": 0.0009327942389063537,
+      "lr_check_ok": true,
+      "checkpoint_available": false,
+      "checkpoint_path": "",
+      "checkpoint_optimizer_lrs": "",
+      "checkpoint_optimizer_steps": "",
+      "checkpoint_episode": null,
+      "restore_or_new": "new_history_row_only"
+    },
+    {
+      "algorithm": "sac",
+      "label": "SAC",
+      "episode": 5100,
+      "global_step": 291827,
+      "update_count": 72457,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "alpha_lr": 0.0001,
+      "learning_rate": 0.0001,
+      "epsilon": null,
+      "sac_alpha": 0.0009401291026733816,
+      "lr_check_ok": true,
+      "checkpoint_available": false,
+      "checkpoint_path": "",
+      "checkpoint_optimizer_lrs": "",
+      "checkpoint_optimizer_steps": "",
+      "checkpoint_episode": null,
+      "restore_or_new": "new_history_row_only"
+    },
+    {
+      "algorithm": "sac",
+      "label": "SAC",
+      "episode": 5250,
+      "global_step": 301071,
+      "update_count": 74768,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "alpha_lr": 0.0001,
+      "learning_rate": 0.0001,
+      "epsilon": null,
+      "sac_alpha": 0.0009345474536530674,
+      "lr_check_ok": true,
+      "checkpoint_available": false,
+      "checkpoint_path": "",
+      "checkpoint_optimizer_lrs": "",
+      "checkpoint_optimizer_steps": "",
+      "checkpoint_episode": null,
+      "restore_or_new": "new_history_row_only"
+    },
+    {
+      "algorithm": "sac",
+      "label": "SAC",
+      "episode": 5500,
+      "global_step": 317252,
+      "update_count": 78814,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "alpha_lr": 0.0001,
+      "learning_rate": 0.0001,
+      "epsilon": null,
+      "sac_alpha": 0.0008826697594486177,
+      "lr_check_ok": true,
+      "checkpoint_available": true,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-SAC/stage_5500.pt",
+      "checkpoint_optimizer_lrs": "{\"opt_q\": [0.0001], \"opt_pi\": [0.0001], \"opt_alpha\": [0.0001]}",
+      "checkpoint_optimizer_steps": "{\"opt_q\": 78814, \"opt_pi\": 78814, \"opt_alpha\": 78814}",
+      "checkpoint_episode": 5500,
+      "restore_or_new": "new_stage_checkpoint"
+    },
+    {
+      "algorithm": "sac",
+      "label": "SAC",
+      "episode": 5750,
+      "global_step": 332261,
+      "update_count": 82566,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "alpha_lr": 0.0001,
+      "learning_rate": 0.0001,
+      "epsilon": null,
+      "sac_alpha": 0.0009186011156998575,
+      "lr_check_ok": true,
+      "checkpoint_available": false,
+      "checkpoint_path": "",
+      "checkpoint_optimizer_lrs": "",
+      "checkpoint_optimizer_steps": "",
+      "checkpoint_episode": null,
+      "restore_or_new": "new_history_row_only"
+    },
+    {
+      "algorithm": "sac",
+      "label": "SAC",
+      "episode": 6000,
+      "global_step": 348088,
+      "update_count": 86523,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "alpha_lr": 0.0001,
+      "learning_rate": 0.0001,
+      "epsilon": null,
+      "sac_alpha": 0.0008969285991042852,
+      "lr_check_ok": true,
+      "checkpoint_available": true,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-SAC/last.pt",
+      "checkpoint_optimizer_lrs": "{\"opt_q\": [0.0001], \"opt_pi\": [0.0001], \"opt_alpha\": [0.0001]}",
+      "checkpoint_optimizer_steps": "{\"opt_q\": 86523, \"opt_pi\": 86523, \"opt_alpha\": 86523}",
+      "checkpoint_episode": 6000,
+      "restore_or_new": "new_stage_checkpoint"
+    }
+  ],
+  "lr_stats": {
+    "actor_lr_min": 0.0001,
+    "actor_lr_max": 0.0001,
+    "actor_lr_mean": 9.999999999999999e-05,
+    "critic_lr_min": 0.0001,
+    "critic_lr_max": 0.0001,
+    "critic_lr_mean": 9.999999999999999e-05,
+    "alpha_lr_min": 0.0001,
+    "alpha_lr_max": 0.0001,
+    "alpha_lr_mean": 9.999999999999999e-05,
+    "lr_deviation_episodes": 0,
+    "epsilon_deviation_episodes": 0,
+    "all_ok": true
+  },
+  "training_summary": {
+    "episodes": 6000,
+    "final_episode": 6000,
+    "n_updates": 86523,
+    "n_history_rows": 6000,
+    "max_reward_identity_diff": 4.440892098500626e-16,
+    "zero_service_count": 0
+  },
+  "pass": true
+}
