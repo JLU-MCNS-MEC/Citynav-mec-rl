@@ -1,0 +1,573 @@
+{
+  "task_key": "ppo_lr5_decay",
+  "task_name": "K11-A-PPO-LR5-Decay",
+  "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay",
+  "errors": [],
+  "history_rows": 6000,
+  "fresh_origin": {
+    "time": "2026-12-27 23:52:19",
+    "task_key": "ppo_lr5_decay",
+    "task_name": "K11-A-PPO-LR5-Decay",
+    "variant_key": "LR5-Decay",
+    "algorithm": "ppo",
+    "episodes": 6000,
+    "seed": 42,
+    "initialization": "fresh random initialization at Episode 0; no historical weights/optimizer/rollout buffer loaded",
+    "torch_seed": 42,
+    "numpy_seed": 42,
+    "python_seed": 42,
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "dominance_mask": false,
+    "lr_mode": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+    "lr_start": 0.0005,
+    "lr_end": 0.0001,
+    "smoke": false,
+    "argv": [
+      "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_e_lr5/scripts/pe_train.py",
+      "--task",
+      "ppo_lr5_decay",
+      "--episodes",
+      "6000",
+      "--seed",
+      "42",
+      "--device",
+      "cuda",
+      "--gpu-idx",
+      "2",
+      "--out",
+      "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay",
+      "--save-every",
+      "100",
+      "--schedule",
+      "4000",
+      "--ppo-rollout",
+      "2048"
+    ]
+  },
+  "task_order_mismatches": 0,
+  "task_id_mismatches": 0,
+  "missing_required_fields_rows": 0,
+  "missing_examples": [],
+  "max_reward_formula_error": 8.881784197001252e-16,
+  "max_latency_identity_error": 0.0,
+  "nonfinite_count": 0,
+  "lr_deviation_count": 0,
+  "lr_examples": [],
+  "lr_param_group_deviation_count": 0,
+  "lr_group_examples": [],
+  "feasibility_errors": [],
+  "updates_last": 202,
+  "checkpoints": [
+    {
+      "role": "last.pt",
+      "episode_expected": 6000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/last.pt",
+      "size_bytes": 1349789,
+      "sha256": "2f901f6d4394e7a4722ef4f67923d0cc56a6d6b8d1a20827d8464ec3131cf2b8",
+      "episode": 6000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Decay",
+      "task_key": "ppo_lr5_decay",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          9.999999999999999e-05
+        ]
+      },
+      "expected_lr": 9.999999999999999e-05,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 0,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_500.pt",
+      "episode_expected": 500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_500.pt",
+      "size_bytes": 4945309,
+      "sha256": "ea723d9b125983a0d937d4badb9825dbf1aa42cf3fc2eaa10d20d8534f1473cf",
+      "episode": 500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Decay",
+      "task_key": "ppo_lr5_decay",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0004500875218804701
+        ]
+      },
+      "expected_lr": 0.0004500875218804701,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1537,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_1000.pt",
+      "episode_expected": 1000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_1000.pt",
+      "size_bytes": 5581597,
+      "sha256": "c0c1c2f24a1f764e11c892267db8a5f3cdebc6b3915a69fdacc0fbb731e7d123",
+      "episode": 1000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Decay",
+      "task_key": "ppo_lr5_decay",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0004000750187546887
+        ]
+      },
+      "expected_lr": 0.0004000750187546887,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1806,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_1500.pt",
+      "episode_expected": 1500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_1500.pt",
+      "size_bytes": 1700509,
+      "sha256": "09299df4035a6cd400cb6233328dbace9b64100c02bab6c61c7631f56152e55b",
+      "episode": 1500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Decay",
+      "task_key": "ppo_lr5_decay",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.00035006251562890724
+        ]
+      },
+      "expected_lr": 0.00035006251562890724,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 150,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_2000.pt",
+      "episode_expected": 2000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_2000.pt",
+      "size_bytes": 4491741,
+      "sha256": "893218568f33bfc3a42c851f66dd5337b8823a98da8083c08432607983d1c168",
+      "episode": 2000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Decay",
+      "task_key": "ppo_lr5_decay",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.00030005001250312576
+        ]
+      },
+      "expected_lr": 0.00030005001250312576,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1342,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_2500.pt",
+      "episode_expected": 2500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_2500.pt",
+      "size_bytes": 1688605,
+      "sha256": "5fac0576cb0d3140b50638a706ae11f0a9139e1d1b5859df3452392e3267550d",
+      "episode": 2500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Decay",
+      "task_key": "ppo_lr5_decay",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.00025003750937734433
+        ]
+      },
+      "expected_lr": 0.00025003750937734433,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 145,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_3000.pt",
+      "episode_expected": 3000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_3000.pt",
+      "size_bytes": 6059357,
+      "sha256": "5d5e7d9dddbce56f1302d60762396b9785dab5d502f7969897ace011bac2acc9",
+      "episode": 3000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Decay",
+      "task_key": "ppo_lr5_decay",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0002000250062515629
+        ]
+      },
+      "expected_lr": 0.0002000250062515629,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 2011,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_3500.pt",
+      "episode_expected": 3500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_3500.pt",
+      "size_bytes": 2594141,
+      "sha256": "1ae2b06075761764d8cc106f90241b3c36f2c01c78af1904b85bead0c2a5b456",
+      "episode": 3500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Decay",
+      "task_key": "ppo_lr5_decay",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.00015001250312578142
+        ]
+      },
+      "expected_lr": 0.00015001250312578142,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 532,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_4000.pt",
+      "episode_expected": 4000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_4000.pt",
+      "size_bytes": 4585757,
+      "sha256": "dfcef92b15e8b8353dd4d16c2440bad7c5b52d753b093e9f808a37f8a0f711c6",
+      "episode": 4000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Decay",
+      "task_key": "ppo_lr5_decay",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          9.999999999999999e-05
+        ]
+      },
+      "expected_lr": 9.999999999999999e-05,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1383,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_4500.pt",
+      "episode_expected": 4500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_4500.pt",
+      "size_bytes": 5352477,
+      "sha256": "881243bd99be9e79d73febbc898a5f8a3cbc7ed8564f93ecf17ac525ac932454",
+      "episode": 4500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Decay",
+      "task_key": "ppo_lr5_decay",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          9.999999999999999e-05
+        ]
+      },
+      "expected_lr": 9.999999999999999e-05,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1711,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_5000.pt",
+      "episode_expected": 5000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_5000.pt",
+      "size_bytes": 4853149,
+      "sha256": "c1058feaf75469bc1bbf8ad161cce60bc897710798c9975ec7ab1a3b904f2438",
+      "episode": 5000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Decay",
+      "task_key": "ppo_lr5_decay",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          9.999999999999999e-05
+        ]
+      },
+      "expected_lr": 9.999999999999999e-05,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1496,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_5500.pt",
+      "episode_expected": 5500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_5500.pt",
+      "size_bytes": 4634909,
+      "sha256": "8a94bfd8b90deebbfe58e6c612a1f7cbcaa38abd55367bac251da74dd4bd0eb9",
+      "episode": 5500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Decay",
+      "task_key": "ppo_lr5_decay",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          9.999999999999999e-05
+        ]
+      },
+      "expected_lr": 9.999999999999999e-05,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1403,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_6000.pt",
+      "episode_expected": 6000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_6000.pt",
+      "size_bytes": 1349789,
+      "sha256": "2f901f6d4394e7a4722ef4f67923d0cc56a6d6b8d1a20827d8464ec3131cf2b8",
+      "episode": 6000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-LR5-Decay",
+      "task_key": "ppo_lr5_decay",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": false,
+      "lr_mode": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          9.999999999999999e-05
+        ]
+      },
+      "expected_lr": 9.999999999999999e-05,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 0,
+      "hist_sr_len": 100
+    }
+  ],
+  "last_pt": {
+    "role": "last.pt",
+    "episode_expected": 6000,
+    "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/last.pt",
+    "size_bytes": 1349789,
+    "sha256": "2f901f6d4394e7a4722ef4f67923d0cc56a6d6b8d1a20827d8464ec3131cf2b8",
+    "episode": 6000,
+    "algorithm": "ppo",
+    "experiment_name": "K11-A-PPO-E-LR5",
+    "task_name": "K11-A-PPO-LR5-Decay",
+    "task_key": "ppo_lr5_decay",
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "action_dim": 10,
+    "dominance_mask": false,
+    "lr_mode": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+    "param_count": 109579,
+    "optimizer_keys": [
+      "opt"
+    ],
+    "optimizer_param_group_lrs": {
+      "opt": [
+        9.999999999999999e-05
+      ]
+    },
+    "expected_lr": 9.999999999999999e-05,
+    "state_dim": 159,
+    "seed": 42,
+    "has_state": true,
+    "has_rng": true,
+    "ppo_buf_rows": 0,
+    "hist_sr_len": 100
+  },
+  "optimizer_step_max": 12948,
+  "optimizer_step_expected": 12948,
+  "optimizer_step_actual": 12948,
+  "ppo_regular_updates": 202,
+  "ppo_residual_transitions": 618,
+  "ppo_residual_epochs": 4,
+  "ppo_total_transitions": 414314,
+  "ppo_updates_total_expected": 203,
+  "optimizer_step_formula": "regular=202*epochs*ceil(2048/128) + residual=618*4 epochs",
+  "smoke": {
+    "time": "2026-12-27 23:50:00",
+    "task_key": "ppo_lr5_decay",
+    "episodes": 5,
+    "pass": true,
+    "pe_mask_triggered_steps_total": null,
+    "cleared_temp_state": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/smoke/ppo_lr5_decay"
+  },
+  "pass": true
+}
