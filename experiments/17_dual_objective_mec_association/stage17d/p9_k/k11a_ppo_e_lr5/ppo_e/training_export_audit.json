@@ -1,0 +1,578 @@
+{
+  "task_key": "ppo_e",
+  "task_name": "K11-A-PPO-E",
+  "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E",
+  "errors": [],
+  "history_rows": 6000,
+  "fresh_origin": {
+    "time": "2026-12-27 23:12:45",
+    "task_key": "ppo_e",
+    "task_name": "K11-A-PPO-E",
+    "variant_key": "E",
+    "algorithm": "ppo",
+    "episodes": 6000,
+    "seed": 42,
+    "initialization": "fresh random initialization at Episode 0; no historical weights/optimizer/rollout buffer loaded",
+    "torch_seed": 42,
+    "numpy_seed": 42,
+    "python_seed": 42,
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "dominance_mask": true,
+    "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+    "lr_start": 0.0003,
+    "lr_end": 0.0001,
+    "smoke": false,
+    "argv": [
+      "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_e_lr5/scripts/pe_train.py",
+      "--task",
+      "ppo_e",
+      "--episodes",
+      "6000",
+      "--seed",
+      "42",
+      "--device",
+      "cuda",
+      "--gpu-idx",
+      "0",
+      "--out",
+      "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E",
+      "--save-every",
+      "100",
+      "--schedule",
+      "4000",
+      "--ppo-rollout",
+      "2048"
+    ]
+  },
+  "task_order_mismatches": 0,
+  "task_id_mismatches": 0,
+  "missing_required_fields_rows": 0,
+  "missing_examples": [],
+  "max_reward_formula_error": 6.661338147750939e-16,
+  "max_latency_identity_error": 0.0,
+  "nonfinite_count": 0,
+  "lr_deviation_count": 0,
+  "lr_examples": [],
+  "lr_param_group_deviation_count": 0,
+  "lr_group_examples": [],
+  "feasibility_errors": [],
+  "updates_last": 194,
+  "checkpoints": [
+    {
+      "role": "last.pt",
+      "episode_expected": 6000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E/last.pt",
+      "size_bytes": 1350685,
+      "sha256": "d584779e49acc92d867a441d9456f92f52a9636278483eb285849cebb6b6393d",
+      "episode": 6000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-E",
+      "task_key": "ppo_e",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": true,
+      "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          9.999999999999999e-05
+        ]
+      },
+      "expected_lr": 9.999999999999999e-05,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 0,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_500.pt",
+      "episode_expected": 500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E/stage_500.pt",
+      "size_bytes": 4495517,
+      "sha256": "959a19cdf74a29f9c72094dd13b24c6095da72be0de69eb6e03e52b6d94a3a8a",
+      "episode": 500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-E",
+      "task_key": "ppo_e",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": true,
+      "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.000275043760940235
+        ]
+      },
+      "expected_lr": 0.000275043760940235,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1350,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_1000.pt",
+      "episode_expected": 1000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E/stage_1000.pt",
+      "size_bytes": 4206173,
+      "sha256": "777dc2459a858f4e4369f78a61387ade7d2e5cd9f42dc3d07d7aaaaccc021ef6",
+      "episode": 1000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-E",
+      "task_key": "ppo_e",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": true,
+      "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.00025003750937734433
+        ]
+      },
+      "expected_lr": 0.00025003750937734433,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1224,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_1500.pt",
+      "episode_expected": 1500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E/stage_1500.pt",
+      "size_bytes": 5066909,
+      "sha256": "d2359d741c0d740fe72f0ef3fedc8e140bb8d27efdb2a814e9fd8848b1fff50c",
+      "episode": 1500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-E",
+      "task_key": "ppo_e",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": true,
+      "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0002250312578144536
+        ]
+      },
+      "expected_lr": 0.0002250312578144536,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1593,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_2000.pt",
+      "episode_expected": 2000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E/stage_2000.pt",
+      "size_bytes": 3725661,
+      "sha256": "a8b9eee374cbd2261bda9eae7cb4771d0b77382fa9c7e2227737548389793448",
+      "episode": 2000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-E",
+      "task_key": "ppo_e",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": true,
+      "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.00020002500625156285
+        ]
+      },
+      "expected_lr": 0.00020002500625156285,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1017,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_2500.pt",
+      "episode_expected": 2500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E/stage_2500.pt",
+      "size_bytes": 5434653,
+      "sha256": "c5030262637b869460a590f139db86caa36d96c0b04c3fac67eb0d0ef42bced5",
+      "episode": 2500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-E",
+      "task_key": "ppo_e",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": true,
+      "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.00017501875468867213
+        ]
+      },
+      "expected_lr": 0.00017501875468867213,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1753,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_3000.pt",
+      "episode_expected": 3000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E/stage_3000.pt",
+      "size_bytes": 4591837,
+      "sha256": "52918d90065c3e08889698ce815c21265511b18eedef22538b1c2ff156459c2d",
+      "episode": 3000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-E",
+      "task_key": "ppo_e",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": true,
+      "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.00015001250312578145
+        ]
+      },
+      "expected_lr": 0.00015001250312578145,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1388,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_3500.pt",
+      "episode_expected": 3500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E/stage_3500.pt",
+      "size_bytes": 4109725,
+      "sha256": "dae4dd9a64c10e120ae724d95a1b63b9674b629273770b9a5310f23715f739d0",
+      "episode": 3500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-E",
+      "task_key": "ppo_e",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": true,
+      "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.0001250062515628907
+        ]
+      },
+      "expected_lr": 0.0001250062515628907,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1182,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_4000.pt",
+      "episode_expected": 4000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E/stage_4000.pt",
+      "size_bytes": 2509981,
+      "sha256": "d2ac82482fe0a5bdfe52a2fb3502585c3e396dc40b98fbd298f1ded66aa44b11",
+      "episode": 4000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-E",
+      "task_key": "ppo_e",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": true,
+      "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          9.999999999999999e-05
+        ]
+      },
+      "expected_lr": 9.999999999999999e-05,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 497,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_4500.pt",
+      "episode_expected": 4500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E/stage_4500.pt",
+      "size_bytes": 5942813,
+      "sha256": "d6ca18eb53c5983d0470ef8ab9aa07ac8c90ce9b26e040ffe86516a40397ed8f",
+      "episode": 4500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-E",
+      "task_key": "ppo_e",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": true,
+      "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          9.999999999999999e-05
+        ]
+      },
+      "expected_lr": 9.999999999999999e-05,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 1972,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_5000.pt",
+      "episode_expected": 5000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E/stage_5000.pt",
+      "size_bytes": 2473373,
+      "sha256": "b90a919a3d58aca2f04c456759268b48d65ae0fdb376f73f3211d692ddab5314",
+      "episode": 5000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-E",
+      "task_key": "ppo_e",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": true,
+      "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          9.999999999999999e-05
+        ]
+      },
+      "expected_lr": 9.999999999999999e-05,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 481,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_5500.pt",
+      "episode_expected": 5500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E/stage_5500.pt",
+      "size_bytes": 2294237,
+      "sha256": "53f521dc311a2ff632dd33a2b1f56638f3a397be90bd61f69023a4c3801e6d1f",
+      "episode": 5500,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-E",
+      "task_key": "ppo_e",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": true,
+      "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          9.999999999999999e-05
+        ]
+      },
+      "expected_lr": 9.999999999999999e-05,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 405,
+      "hist_sr_len": 100
+    },
+    {
+      "role": "stage_6000.pt",
+      "episode_expected": 6000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E/stage_6000.pt",
+      "size_bytes": 1350685,
+      "sha256": "d584779e49acc92d867a441d9456f92f52a9636278483eb285849cebb6b6393d",
+      "episode": 6000,
+      "algorithm": "ppo",
+      "experiment_name": "K11-A-PPO-E-LR5",
+      "task_name": "K11-A-PPO-E",
+      "task_key": "ppo_e",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "action_dim": 10,
+      "dominance_mask": true,
+      "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+      "param_count": 109579,
+      "optimizer_keys": [
+        "opt"
+      ],
+      "optimizer_param_group_lrs": {
+        "opt": [
+          9.999999999999999e-05
+        ]
+      },
+      "expected_lr": 9.999999999999999e-05,
+      "state_dim": 159,
+      "seed": 42,
+      "has_state": true,
+      "has_rng": true,
+      "ppo_buf_rows": 0,
+      "hist_sr_len": 100
+    }
+  ],
+  "last_pt": {
+    "role": "last.pt",
+    "episode_expected": 6000,
+    "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E/last.pt",
+    "size_bytes": 1350685,
+    "sha256": "d584779e49acc92d867a441d9456f92f52a9636278483eb285849cebb6b6393d",
+    "episode": 6000,
+    "algorithm": "ppo",
+    "experiment_name": "K11-A-PPO-E-LR5",
+    "task_name": "K11-A-PPO-E",
+    "task_key": "ppo_e",
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "action_dim": 10,
+    "dominance_mask": true,
+    "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+    "param_count": 109579,
+    "optimizer_keys": [
+      "opt"
+    ],
+    "optimizer_param_group_lrs": {
+      "opt": [
+        9.999999999999999e-05
+      ]
+    },
+    "expected_lr": 9.999999999999999e-05,
+    "state_dim": 159,
+    "seed": 42,
+    "has_state": true,
+    "has_rng": true,
+    "ppo_buf_rows": 0,
+    "hist_sr_len": 100
+  },
+  "optimizer_step_max": 12436,
+  "optimizer_step_expected": 12436,
+  "optimizer_step_actual": 12436,
+  "ppo_regular_updates": 194,
+  "ppo_residual_transitions": 578,
+  "ppo_residual_epochs": 4,
+  "ppo_total_transitions": 397890,
+  "ppo_updates_total_expected": 195,
+  "optimizer_step_formula": "regular=194*epochs*ceil(2048/128) + residual=578*4 epochs",
+  "pe_mask_triggered_steps_total": 397890,
+  "pe_deleted_actions_total": 1976435,
+  "pe_total_decision_steps": 397890,
+  "pe_total_feasible_steps": 397890,
+  "smoke": {
+    "time": "2026-12-27 21:04:59",
+    "task_key": "ppo_e",
+    "episodes": 5,
+    "pass": true,
+    "pe_mask_triggered_steps_total": 618,
+    "cleared_temp_state": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/smoke/ppo_e"
+  },
+  "pass": true,
+  "lr_audit_rows": 18
+}
