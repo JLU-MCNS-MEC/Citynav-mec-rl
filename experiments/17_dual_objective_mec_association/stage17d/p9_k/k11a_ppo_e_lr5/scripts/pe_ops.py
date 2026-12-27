@@ -104,61 +104,63 @@ def spawn(cmd, log_path, gpu, threads=4):
     return int(p.pid)
 
 
-def other_reserved_by_gpu():
-    """Estimated memory that other own schedulers may launch on each GPU soon (conservative)."""
-    res = {}
-    try:
+def other_reserved_by_gpu(snap=None):
+    """Estimated memory other own schedulers may launch soon, using LIVE GPU apps + read-only states."""
+    if snap is None:
         snap = pc.gpu_snapshot()
-        for g in snap.get("gpus", []):
-            res[int(g["index"])] = 0.0
-    except Exception:
-        res = {0: 0.0, 1: 0.0, 2: 0.0}
-    # Baseline-Final: read-only, max2 per GPU; if it has active eval work and a free slot on gpu -> potential +1 task
+    apps = snap.get("apps", []) or []
+    res = {int(g["index"]): 0.0 for g in snap.get("gpus", [])}
+    base_live = {g: 0 for g in res}; bb_live = {g: 0 for g in res}
+    for a in apps:
+        gi = a.get("gpu_index")
+        if gi is None or int(gi) not in res: continue
+        cmd = a.get("cmdline", "") or ""
+        if "k11a_baseline_final" in cmd and ("bl_eval_worker.py" in cmd or "bl_train.py" in cmd):
+            base_live[int(gi)] += 1
+        if "k11a_ddqn_ddpg_b64_lr5e5" in cmd and "bb_train.py" in cmd:
+            bb_live[int(gi)] += 1
+    # Baseline-Final: active eval/training work; max 2 own tasks per GPU
     try:
         bs = pc.read_json(BASE_OPS, {}) or {}
         ev = bs.get("eval_jobs", {}) or {}
-        active = any(v.get("status") in ("queued", "running") for v in ev.values())
+        tasks = bs.get("tasks", {}) or {}
+        active = any(v.get("status") in ("queued", "running") for v in ev.values()) or any(v.get("status") == "running" for v in tasks.values())
         if active:
-            by_gpu = {}
-            for v in ev.values():
-                if v.get("status") == "running" and v.get("gpu") is not None:
-                    by_gpu[int(v["gpu"])] = by_gpu.get(int(v["gpu"]), 0) + 1
             for g in res:
-                if by_gpu.get(g, 0) < 2:
-                    res[g] += OTHER_EST
+                slots = max(0, 2 - base_live.get(g, 0))
+                res[g] += OTHER_EST * min(slots, 2)
     except Exception:
         pass
-    # BB DDQN/DDPG: read-only, max_concurrent2; if any not done and gpu has <2 own -> potential
+    # DDQN/DDPG-B64-LR5e5: active training, max concurrent 2 total
     try:
         bbs = pc.read_json(BB_OPS, {}) or {}
         tasks = bbs.get("tasks", {}) or {}
-        active = any(v.get("status") not in ("done", "blocked_error") for v in tasks.values())
-        if active:
-            by_gpu = {}
-            for v in tasks.values():
-                if v.get("status") == "running" and v.get("gpu") is not None:
-                    by_gpu[int(v["gpu"])] = by_gpu.get(int(v["gpu"]), 0) + 1
-            running_total = sum(by_gpu.values())
-            if running_total < 2:
-                for g in res:
-                    if by_gpu.get(g, 0) < 2:
-                        res[g] += OTHER_EST
+        # only tasks that are known pending (not running/done/blocked) can cause a new BB launch
+        pending = sum(1 for v in tasks.values() if v.get("status") in ("waiting_gpu", "smoke_retry", "smoke_running", "recover", "waiting", "retry"))
+        if pending > 0:
+            for g in res:
+                gpu_slots = max(0, 2 - bb_live.get(g, 0))
+                res[g] += OTHER_EST * min(gpu_slots, pending)
     except Exception:
         pass
     return res
 
 
 def check_launch_safe(snap, own_pending, gpu, need_mib, kind):
-    free = pc.free_mib_map(snap)
+    # Always take a fresh snapshot inside the safety check so free memory and live other-scheduler
+    # app counts come from the same instant (avoids stale-free / newer-occupancy race).
+    snap2 = pc.gpu_snapshot()
+    free = pc.free_mib_map(snap2)
     if gpu not in free:
         return False, f"gpu{gpu} absent"
-    other_res = other_reserved_by_gpu().get(gpu, 0.0)
+    other_res = other_reserved_by_gpu(snap2).get(gpu, 0.0)
     avail = free[gpu] - own_pending.get(gpu, 0.0) - other_res
     need = need_mib + RESERVE
     return avail >= need, f"free={free[gpu]:.0f}MiB own_pending={own_pending.get(gpu,0):.0f} other_reserved={other_res:.0f} avail={avail:.0f} need={need} kind={kind}"
 
 
 def choose_gpu(snap, own_pending, own_counts, preferred=None, need_mib=EST_TRAIN):
+    snap = pc.gpu_snapshot()
     free = pc.free_mib_map(snap)
     cands = []
     for g in sorted(free):

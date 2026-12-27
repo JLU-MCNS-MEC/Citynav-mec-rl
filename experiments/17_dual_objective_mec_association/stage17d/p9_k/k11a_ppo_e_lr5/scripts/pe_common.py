@@ -130,18 +130,25 @@ def write_text_atomic(path, text):
     os.replace(tmp, p)
 
 
-def write_csv(path, rows, fieldnames=None):
+def write_csv(path, rows, fieldnames=None, gzip_out=False):
     rows = list(rows)
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
     if fieldnames is None:
         fieldnames = list(rows[0].keys()) if rows else []
     tmp = p.with_name(p.name + f".tmp.{os.getpid()}")
-    with open(tmp, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
-        w.writeheader()
-        for r in rows:
-            w.writerow(r)
+    if gzip_out or str(p).endswith(".gz"):
+        with gzip.open(tmp, "wt", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
+            w.writeheader()
+            for r in rows:
+                w.writerow(r)
+    else:
+        with open(tmp, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
+            w.writeheader()
+            for r in rows:
+                w.writerow(r)
     os.replace(tmp, p)
 
 
@@ -502,8 +509,17 @@ def dominance_step_info(lats, ens, mts, fm, mask_final, action, lat_tol=LAT_TOL,
     """Decision-step diagnostics (no future information)."""
     fm = np.asarray(fm, bool); mf = np.asarray(mask_final, bool)
     n_before = int(fm.sum()); n_after = int(mf.sum())
+    # actual physical dominance relation over original feasible set (independent of whether mask applied)
+    dominated_rel = np.zeros(N_ACT, dtype=bool)
+    feas_idx = np.flatnonzero(fm)
+    for jj in feas_idx:
+        cand = fm & (mts == mts[jj]) & (lats < lats[jj] - lat_tol) & (ens <= ens[jj] + en_tol)
+        cand[jj] = False
+        if cand.any():
+            dominated_rel[jj] = True
     deleted = fm & ~mf
     n_del = int(deleted.sum())
+    n_dom_avail = int(dominated_rel.sum())
     # same expert groups before/after
     ex_before = [0] * len(EXPERT_ORDER); ex_after = [0] * len(EXPERT_ORDER)
     for i in range(N_ACT):
@@ -529,7 +545,8 @@ def dominance_step_info(lats, ens, mts, fm, mask_final, action, lat_tol=LAT_TOL,
             equal_latency_cands += 1
     out = {
         "n_feasible_before": n_before, "n_feasible_after": n_after,
-        "n_deleted": n_del, "mask_triggered": bool(n_del > 0),
+        "n_deleted": n_del, "n_dominated_available": n_dom_avail,
+        "mask_triggered": bool(n_del > 0),
         "multi_same_expert_feasible_step": bool(multi_same),
         "expert_feasible_before": ex_before, "expert_feasible_after": ex_after,
         "energy_tradeoff_retained_candidates": int(energy_tradeoff_cands),
@@ -548,7 +565,7 @@ def dominance_step_info(lats, ens, mts, fm, mask_final, action, lat_tol=LAT_TOL,
             min_node = int(min(same_feas, key=lambda i: (lats[i], ens[i])))
             regret = float(lats[a] - min_lat)
             hit_min = bool(lats[a] <= min_lat + lat_tol)
-        selected_is_dominated_pre = bool((fm & ~mf)[a])
+        selected_is_dominated_pre = bool(dominated_rel[a])
         out.update({
             "action": a, "selected_expert": mtype,
             "same_expert_comparable": bool(comparable),

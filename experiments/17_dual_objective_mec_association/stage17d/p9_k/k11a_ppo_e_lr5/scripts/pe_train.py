@@ -440,6 +440,8 @@ def main():
         except Exception:
             cum_before = 0.0
     device = args.device
+    last_update_persist = {}
+    last_update_ep = None
     for ep in range(start_ep + 1, args.episodes + 1):
         expected_lr = pc.lr_for_task(task, ep)
         for key, opt in ag.items():
@@ -491,6 +493,10 @@ def main():
 
         stats = run_episode(env, reward, task, ag, s, meta, percept, device, rng, ep, _next_state, _on_transition, ppo_buf)
         ep_elapsed = time.time() - ep_t0
+        if last:
+            last_update_persist = dict(last)
+            last_update_ep = int(ep)
+        last_for_rec = last if last else last_update_persist
         ep_r = stats["ep_r"]; r_lat_sum = stats["r_lat_sum"]; term_sum = stats["terminal_reward_sum"]
         D_now = float(env.cumulative_coll_latency_ms); T_now = int(env.completed_inference_count)
         success_now = bool(env.success); failure_now = env.failure
@@ -533,13 +539,13 @@ def main():
         node_counts = {str(i): int(v) for i, v in enumerate(node_counts_list)}
         node_total = sum(node_counts_list)
         max_node_share = (max(node_counts_list) / node_total) if node_total > 0 else None
-        last_stats = {("update_" + k if k == "alpha" else k): v for k, v in last.items()}
-        critic_loss = last.get("loss_v") if last else None
-        actor_loss = last.get("loss_pi") if last else None
-        entropy_v = last.get("policy_entropy") if last else None
-        approx_kl = last.get("approx_kl") if last else None
-        clip_frac = last.get("clip_frac") if last else None
-        grad_norm = (last.get("grad_norm_before_clip") if last.get("grad_norm_before_clip") is not None else last.get("grad_pi")) if last else None
+        last_stats = {("update_" + k if k == "alpha" else k): v for k, v in last_for_rec.items()}
+        critic_loss = last_for_rec.get("loss_v") if last_for_rec else None
+        actor_loss = last_for_rec.get("loss_pi") if last_for_rec else None
+        entropy_v = last_for_rec.get("policy_entropy") if last_for_rec else None
+        approx_kl = last_for_rec.get("approx_kl") if last_for_rec else None
+        clip_frac = last_for_rec.get("clip_frac") if last_for_rec else None
+        grad_norm = (last_for_rec.get("grad_norm_before_clip") if last_for_rec.get("grad_norm_before_clip") is not None else last_for_rec.get("grad_pi")) if last_for_rec else None
         success_single_latency = float(L_now) if success_now and L_now is not None else None
         success_cum_latency = float(D_now) if success_now else None
         wall = time.time() - run_start_epoch
@@ -615,13 +621,16 @@ def main():
             "entropy": num_or_none(entropy_v), "entropy_alpha": None,
             "approx_kl": num_or_none(approx_kl), "clip_fraction": num_or_none(clip_frac),
             "gradient_norm": num_or_none(grad_norm),
-            "gradient_norm_before_clip": num_or_none(last.get("grad_norm_before_clip") if last else None),
-            "gradient_norm_after_clip": num_or_none(last.get("grad_norm_after_clip") if last else None),
-            "gradient_clipping_triggered": bool(last.get("gradient_clipping_triggered")) if last else None,
-            "explained_variance": num_or_none(last.get("explained_variance") if last else None),
-            "ppo_epochs_done": last.get("ppo_epochs_done") if last else None,
-            "target_kl_early_stop": bool(last.get("target_kl_early_stop")) if last else None,
+            "gradient_norm_before_clip": num_or_none(last_for_rec.get("grad_norm_before_clip") if last_for_rec else None),
+            "gradient_norm_after_clip": num_or_none(last_for_rec.get("grad_norm_after_clip") if last_for_rec else None),
+            "gradient_clipping_triggered": bool(last_for_rec.get("gradient_clipping_triggered")) if last_for_rec else None,
+            "explained_variance": num_or_none(last_for_rec.get("explained_variance") if last_for_rec else None),
+            "ppo_epochs_done": last_for_rec.get("ppo_epochs_done") if last_for_rec else None,
+            "target_kl_early_stop": bool(last_for_rec.get("target_kl_early_stop")) if last_for_rec else None,
             "per_episode_ppo_updates": len(ep_update_metrics),
+            "ppo_update_this_episode": bool(last),
+            "last_ppo_update_episode": last_update_ep,
+            "diagnostics_are_last_available_ppo_update": bool(not last and last_for_rec),
             "replay_size": 0, "rollout_buffer_size": int(len(ppo_buf)),
             "update_count": int(updates), "updates": int(updates),
             "elapsed_time": float(ep_elapsed), "episode_time_sec": float(ep_elapsed),

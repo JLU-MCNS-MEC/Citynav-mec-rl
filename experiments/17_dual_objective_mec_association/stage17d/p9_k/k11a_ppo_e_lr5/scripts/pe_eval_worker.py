@@ -45,7 +45,7 @@ def new_task_diag():
     return d
 
 
-def eval_one_task(env, env_cfg, reward, ctx, ag, task, device, task_def, step_record=None):
+def eval_one_task(env, env_cfg, reward, ctx, ag, task, device, task_def, q_sr, q_f1, step_record=None):
     dominance = bool(task_def["dominance_mask"])
     env.start(task); env.clear_cache()
     sr_base = float(reward.begin_episode())
@@ -93,7 +93,7 @@ def eval_one_task(env, env_cfg, reward, ctx, ag, task, device, task_def, step_re
         info = pc.dominance_step_info(lats, ens, mts, fm, mask_final, a)
         pc.accumulate_pe_diag(diag, info)
         diag["selected_dominated_count"] += int(bool(info.get("selected_is_dominated_pre_mask")))
-        diag["dominated_available_total"] += int(info.get("n_deleted", 0))
+        diag["dominated_available_total"] += int(info.get("n_dominated_available", 0))
         if dominance and info.get("selected_is_dominated_pre_mask"):
             raise RuntimeError(f"PPO-E eval selected dominated action {a}")
         if probs is not None:
@@ -507,7 +507,7 @@ def main():
         for oi in range(start, len(tasks)):
             task = tasks[oi]
             step_record = [] if task_def["dominance_mask"] else None
-            res = eval_one_task(env, env_cfg, reward, ctx, ag, task, args.device, task_def, step_record=step_record)
+            res = eval_one_task(env, env_cfg, reward, ctx, ag, task, args.device, task_def, q_sr, q_f1, step_record=step_record)
             row = {
                 "split": args.split, "task_key": args.task, "task_name": task_def["task_name"],
                 "experiment": pc.EXP, "strategy_key": task_def["task_name"], "strategy_name": task_def["task_name"],
