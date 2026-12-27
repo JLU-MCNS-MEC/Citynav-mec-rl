@@ -1,0 +1,684 @@
+{
+  "time": "2026-12-27 20:59:01",
+  "experiment": "K11-A-PPO-E-LR5",
+  "all_pass": true,
+  "errors": [],
+  "rows": [
+    {
+      "category": "config_vs_original",
+      "key": "reward_family",
+      "new_or_expected": "\"K10\"",
+      "original": "\"K10\"",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "k10_config",
+      "new_or_expected": "\"K10-A\"",
+      "original": "\"K10-A\"",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "state_dim",
+      "new_or_expected": "159",
+      "original": "159",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "state_mode",
+      "new_or_expected": "\"pred\"",
+      "original": "\"pred\"",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "alpha",
+      "new_or_expected": "0.1",
+      "original": "0.1",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "beta",
+      "new_or_expected": "0.9",
+      "original": "0.9",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "lambda_hist",
+      "new_or_expected": "0.0",
+      "original": "0.0",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "d_ref_ms",
+      "new_or_expected": "400.0",
+      "original": "400.0",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "gamma",
+      "new_or_expected": "1.0",
+      "original": "1.0",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "ppo_rollout",
+      "new_or_expected": "2048",
+      "original": "2048",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "hidden",
+      "new_or_expected": "256",
+      "original": "256",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "hidden_dims",
+      "new_or_expected": "[256, 256]",
+      "original": "[256, 256]",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "ppo_minibatch",
+      "new_or_expected": "128",
+      "original": "128",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "ppo_entropy",
+      "new_or_expected": "0.001",
+      "original": "0.001",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "ppo_target_kl",
+      "new_or_expected": "0.02",
+      "original": "0.02",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "ppo_gae_lambda",
+      "new_or_expected": "0.99",
+      "original": "0.99",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "ppo_clip",
+      "new_or_expected": "0.2",
+      "original": "0.2",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "ppo_epochs",
+      "new_or_expected": "4",
+      "original": "4",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "seed",
+      "new_or_expected": "42",
+      "original": "42",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "action_dim",
+      "new_or_expected": "10",
+      "original": "10",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "tasks_sha256",
+      "new_or_expected": "\"651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af\"",
+      "original": "\"651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af\"",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "orders_sha256",
+      "new_or_expected": "\"83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d\"",
+      "original": "\"83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d\"",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "predictor_sha",
+      "new_or_expected": "{\"J1A_M\": \"a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe\", \"J1BC_M\": \"2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6\"}",
+      "original": "{\"J1A_M\": \"a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe\", \"J1BC_M\": \"2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6\"}",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "reward_formula",
+      "new_or_expected": "\"K10-A fixed additive single-step latency reward: G_i=0.1*S_i+0.9*(1-L_i/400), L_i=D_i/T_i, T_i>0; zero-service T_i=0 failure -> G_i=0; c_t=C_t/(N_t*400); r_latency,t=-0.9*(c_t-c_{t-1}); nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t+0.9+0.1*S_i; gamma=1; unchanged in K11\"",
+      "original": "\"K10-A fixed additive single-step latency reward: G_i=0.1*S_i+0.9*(1-L_i/400), L_i=D_i/T_i, T_i>0; zero-service T_i=0 failure -> G_i=0; c_t=C_t/(N_t*400); r_latency,t=-0.9*(c_t-c_{t-1}); nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t+0.9+0.1*S_i; gamma=1; unchanged in K11\"",
+      "equal": true
+    },
+    {
+      "category": "config_vs_original",
+      "key": "schedule",
+      "new_or_expected": "4000",
+      "original": "4000",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_e",
+      "key": "hidden_dims",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_e",
+      "key": "episodes",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_e",
+      "key": "seed",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_e",
+      "key": "fresh",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_e",
+      "key": "reward_unchanged",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_e",
+      "key": "action_dim_10",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_e",
+      "key": "dominance_mask",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_e",
+      "key": "lr",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_lr5_decay",
+      "key": "hidden_dims",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_lr5_decay",
+      "key": "episodes",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_lr5_decay",
+      "key": "seed",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_lr5_decay",
+      "key": "fresh",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_lr5_decay",
+      "key": "reward_unchanged",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_lr5_decay",
+      "key": "action_dim_10",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_lr5_decay",
+      "key": "dominance_mask",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_lr5_decay",
+      "key": "lr",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_lr5_fixed",
+      "key": "hidden_dims",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_lr5_fixed",
+      "key": "episodes",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_lr5_fixed",
+      "key": "seed",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_lr5_fixed",
+      "key": "fresh",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_lr5_fixed",
+      "key": "reward_unchanged",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_lr5_fixed",
+      "key": "action_dim_10",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_lr5_fixed",
+      "key": "dominance_mask",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "task:ppo_lr5_fixed",
+      "key": "lr",
+      "new_or_expected": "true",
+      "original": "true",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_e",
+      "key": "episode_1",
+      "new_or_expected": "0.0003",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_e",
+      "key": "episode_2",
+      "new_or_expected": "0.0002999499874968742",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_e",
+      "key": "episode_1000",
+      "new_or_expected": "0.0002500375093773443",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_e",
+      "key": "episode_2000",
+      "new_or_expected": "0.0002000250062515628",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_e",
+      "key": "episode_3000",
+      "new_or_expected": "0.0001500125031257814",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_e",
+      "key": "episode_4000",
+      "new_or_expected": "9.999999999999999e-05",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_e",
+      "key": "episode_4001",
+      "new_or_expected": "9.999999999999999e-05",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_e",
+      "key": "episode_5000",
+      "new_or_expected": "9.999999999999999e-05",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_e",
+      "key": "episode_6000",
+      "new_or_expected": "9.999999999999999e-05",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_decay",
+      "key": "episode_1",
+      "new_or_expected": "0.0005",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_decay",
+      "key": "episode_2",
+      "new_or_expected": "0.0004998999749937484",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_decay",
+      "key": "episode_1000",
+      "new_or_expected": "0.0004000750187546887",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_decay",
+      "key": "episode_2000",
+      "new_or_expected": "0.0003000500125031258",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_decay",
+      "key": "episode_3000",
+      "new_or_expected": "0.0002000250062515629",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_decay",
+      "key": "episode_4000",
+      "new_or_expected": "9.999999999999999e-05",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_decay",
+      "key": "episode_4001",
+      "new_or_expected": "9.999999999999999e-05",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_decay",
+      "key": "episode_5000",
+      "new_or_expected": "9.999999999999999e-05",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_decay",
+      "key": "episode_6000",
+      "new_or_expected": "9.999999999999999e-05",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_fixed",
+      "key": "episode_1",
+      "new_or_expected": "0.0005",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_fixed",
+      "key": "episode_2",
+      "new_or_expected": "0.0005",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_fixed",
+      "key": "episode_1000",
+      "new_or_expected": "0.0005",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_fixed",
+      "key": "episode_2000",
+      "new_or_expected": "0.0005",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_fixed",
+      "key": "episode_3000",
+      "new_or_expected": "0.0005",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_fixed",
+      "key": "episode_4000",
+      "new_or_expected": "0.0005",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_fixed",
+      "key": "episode_4001",
+      "new_or_expected": "0.0005",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_fixed",
+      "key": "episode_5000",
+      "new_or_expected": "0.0005",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "lr_schedule:ppo_lr5_fixed",
+      "key": "episode_6000",
+      "new_or_expected": "0.0005",
+      "original": "formula",
+      "equal": true
+    },
+    {
+      "category": "source_audit",
+      "key": "learning_rate_applied_all_optimizer_param_groups",
+      "new_or_expected": "true",
+      "original": "verified",
+      "equal": true
+    },
+    {
+      "category": "source_audit",
+      "key": "lr_anomaly_guard",
+      "new_or_expected": "true",
+      "original": "verified",
+      "equal": true
+    },
+    {
+      "category": "source_audit",
+      "key": "ppo_e_mask_sampled_and_buffered",
+      "new_or_expected": "true",
+      "original": "verified",
+      "equal": true
+    },
+    {
+      "category": "source_audit",
+      "key": "ppo_e_no_silent_action_replacement",
+      "new_or_expected": "true",
+      "original": "verified",
+      "equal": true
+    },
+    {
+      "category": "source_audit",
+      "key": "buffer_m_is_mask_final_used_for_update",
+      "new_or_expected": "true",
+      "original": "verified",
+      "equal": true
+    },
+    {
+      "category": "source_audit",
+      "key": "actor_logits_10_dim",
+      "new_or_expected": "true",
+      "original": "verified",
+      "equal": true
+    },
+    {
+      "category": "source_audit",
+      "key": "no_expert_5dim_action",
+      "new_or_expected": "true",
+      "original": "verified",
+      "equal": true
+    },
+    {
+      "category": "source_audit",
+      "key": "reward_reused_k11_make_reward",
+      "new_or_expected": "true",
+      "original": "verified",
+      "equal": true
+    },
+    {
+      "category": "source_audit",
+      "key": "env_reused_k2env",
+      "new_or_expected": "true",
+      "original": "verified",
+      "equal": true
+    },
+    {
+      "category": "source_audit",
+      "key": "state_reused_build_state_k11",
+      "new_or_expected": "true",
+      "original": "verified",
+      "equal": true
+    },
+    {
+      "category": "source_audit",
+      "key": "original_ppo_update_unchanged",
+      "new_or_expected": "true",
+      "original": "verified",
+      "equal": true
+    },
+    {
+      "category": "source_audit",
+      "key": "ppo_out_features",
+      "new_or_expected": "true",
+      "original": "verified",
+      "equal": true
+    },
+    {
+      "category": "source_audit",
+      "key": "mask_toggle_lr5_no_dominance",
+      "new_or_expected": "true",
+      "original": "verified",
+      "equal": true
+    },
+    {
+      "category": "source_audit",
+      "key": "fresh_no_historical_load",
+      "new_or_expected": "true",
+      "original": "verified",
+      "equal": true
+    },
+    {
+      "category": "source_audit",
+      "key": "model_eval_no_grad_eval_in_worker",
+      "new_or_expected": "true",
+      "original": "verified",
+      "equal": true
+    },
+    {
+      "category": "source_audit",
+      "key": "ppo_param_count_109579",
+      "new_or_expected": "true",
+      "original": "verified",
+      "equal": true
+    }
+  ],
+  "source_checks": {
+    "learning_rate_applied_all_optimizer_param_groups": true,
+    "lr_anomaly_guard": true,
+    "ppo_e_mask_sampled_and_buffered": true,
+    "ppo_e_no_silent_action_replacement": true,
+    "buffer_m_is_mask_final_used_for_update": true,
+    "actor_logits_10_dim": true,
+    "no_expert_5dim_action": true,
+    "reward_reused_k11_make_reward": true,
+    "env_reused_k2env": true,
+    "state_reused_build_state_k11": true,
+    "original_ppo_update_unchanged": true,
+    "ppo_out_features": true,
+    "mask_toggle_lr5_no_dominance": true,
+    "fresh_no_historical_load": true,
+    "model_eval_no_grad_eval_in_worker": true,
+    "ppo_param_count_109579": true
+  },
+  "original_config_sources": [
+    "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/effective_config.json",
+    "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/effective_config.json"
+  ],
+  "param_count": 109579,
+  "dominance_rule": {
+    "name": "physical dominance relationship aware action mask",
+    "action_space": "original 10-dim discrete MEC node action indices unchanged; NEVER reduced to 5-dim expert choice",
+    "definition": "Given state s_t at decision time t, original feasible set F_t from original env feasibility mask (coverage<=500m, d_coll<=400ms, energy<=remaining_energy, including original K2Env extra_uav/energy accounting). For feasible nodes i,j: same actual expert model type (same env.models[mtype] weights), latency L_i < L_j (strict, tie tolerance LAT_TOL=1e-12ms), energy E_i <= E_j + EN_TOL (EN_TOL=1e-12J), and code audit shows no other node-identity-dependent MDP difference => j dominated. D_t=all dominated feasible nodes; F'_t=F_t \\ D_t. If L_i<L_j but E_i>E_j keep both (tradeoff). Equal latency keep original feasibility without bias. Different expert types never dominate each other. At least one feasible action always retained when F_t nonempty (minimum-latency feasible node cannot be strictly dominated). If F_t empty, original K11-A no-feasible handling unchanged.",
+    "latency_tie_tol_ms": 1e-12,
+    "energy_tie_tol_j": 1e-12,
+    "uses_only": "decision-time legal state meta: original feasible_mec_mask, candidate_service_latency_ms (actual d_coll_ms incl extra_uav_ms), candidate_energy_cost_j (actual e_coll_j incl extra_energy_j), per-node model_type from env.nodes; no future info, no success labels, no Val-Seen/Dev-300 labels",
+    "long_term_limit": "Same-expert nodes share identical expert weights/input->navigation action; selecting a lower-latency equal/lower-energy feasible node improves immediate latency/energy and does not worsen successor navigation geometry/action or feasibility (energy remaining >=), hence dominant for cumulative latency/energy path under the same future expert decisions. Strict full-MDP optimality guarantee is NOT claimed because the mapping remains a finite-sample RL policy and future reward also depends on policy-chosen future actions; report documents this conservative limitation. Tradeoffs and equal latency are retained; unresolved energy/other cases retained."
+  }
+}

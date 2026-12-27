@@ -1,0 +1,332 @@
+{
+  "schema": "k11a_ppo_e_lr5_config_v1",
+  "experiment_name": "K11-A-PPO-E-LR5",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "repo": "/home/zhangty/workspaces/Citynav-mec-rl",
+  "repo_root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_e_lr5",
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5",
+  "server_log_root": "/data/citynav_mec/logs/p9_k/k11a_ppo_e_lr5",
+  "started_note": "Three new PPO experiments from fresh Episode 0 seed 42 to 6000 episodes: PPO-E physical dominance mask; LR5-Decay 5e-4->1e-4 over 4000 then 1e-4; LR5-Fixed constant 5e-4. Original PPO / PPO-A/B/C/D1/D3 / FixedLR-2/3 are read-only historical references; never retrained or modified.",
+  "state_dim": 159,
+  "action_dim": 10,
+  "expert_order": [
+    "small",
+    "medium",
+    "ts",
+    "tm",
+    "large"
+  ],
+  "reward": {
+    "config_name": "K10-A",
+    "alpha": 0.1,
+    "beta": 0.9,
+    "lambda_hist": 0.0,
+    "d_ref_ms": 400.0,
+    "gamma": 1.0,
+    "formula": "K10-A fixed additive single-step latency reward: G_i=0.1*S_i+0.9*(1-L_i/400), L_i=D_i/T_i, T_i>0; zero-service T_i=0 failure -> G_i=0; c_t=C_t/(N_t*400); r_latency,t=-0.9*(c_t-c_{t-1}); nonterminal r_t=r_latency,t; terminal(T>0) r_t=r_latency,t+0.9+0.1*S_i; gamma=1; unchanged in K11"
+  },
+  "training": {
+    "variant": "K11-A",
+    "episodes": 6000,
+    "schedule_reference_episodes": 4000,
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "hidden": 256,
+    "activation": "ReLU",
+    "network": "ActorCritic17: Linear(159,256)-ReLU-Linear(256,256)-ReLU; shared trunk; pi Linear(256,10); v Linear(256,1)",
+    "optimizer": "Adam",
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_eps": 1e-08,
+    "adam_weight_decay": 0.0,
+    "gamma": 1.0,
+    "ppo_gae_lambda": 0.99,
+    "ppo_clip": 0.2,
+    "ppo_rollout": 2048,
+    "ppo_minibatch": 128,
+    "ppo_epochs": 4,
+    "ppo_entropy": 0.001,
+    "value_loss_coef": 0.5,
+    "ppo_target_kl": 0.02,
+    "target_kl_early_stop_multiplier": 1.5,
+    "grad_clip_norm": 1.0,
+    "seed": 42,
+    "fresh_initialization": "Episode 0 random initialization seed42; no historical weights/optimizer/rollout buffer loaded; only own checkpoints may resume after own crash",
+    "save_every": 100,
+    "stage_every": 500,
+    "milestone_every": 1000,
+    "candidate_episodes": [
+      1000,
+      1500,
+      2000,
+      2500,
+      3000,
+      3500,
+      4000,
+      4500,
+      5000,
+      5500,
+      6000
+    ],
+    "original_ppo_reference": {
+      "history": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/history.jsonl",
+      "rows_used": 6000,
+      "lr_schedule": "episode ep: frac=min((ep-1)/(4000-1),1.0); lr=3e-4+(1e-4-3e-4)*frac; ep4001..6000 = 1e-4",
+      "note": "first 5000 rows verified identical to /data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/history.jsonl; rows 5001-6000 from same continued run"
+    }
+  },
+  "training_data": {
+    "train_tasks": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+    "train_tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+    "round_orders": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+    "round_orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+    "env_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+    "pool_version": "stage14r",
+    "deployment_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json",
+    "predictor_sha": {
+      "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+      "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+    }
+  },
+  "ppo_e_dominance": {
+    "name": "physical dominance relationship aware action mask",
+    "action_space": "original 10-dim discrete MEC node action indices unchanged; NEVER reduced to 5-dim expert choice",
+    "definition": "Given state s_t at decision time t, original feasible set F_t from original env feasibility mask (coverage<=500m, d_coll<=400ms, energy<=remaining_energy, including original K2Env extra_uav/energy accounting). For feasible nodes i,j: same actual expert model type (same env.models[mtype] weights), latency L_i < L_j (strict, tie tolerance LAT_TOL=1e-12ms), energy E_i <= E_j + EN_TOL (EN_TOL=1e-12J), and code audit shows no other node-identity-dependent MDP difference => j dominated. D_t=all dominated feasible nodes; F'_t=F_t \\ D_t. If L_i<L_j but E_i>E_j keep both (tradeoff). Equal latency keep original feasibility without bias. Different expert types never dominate each other. At least one feasible action always retained when F_t nonempty (minimum-latency feasible node cannot be strictly dominated). If F_t empty, original K11-A no-feasible handling unchanged.",
+    "latency_tie_tol_ms": 1e-12,
+    "energy_tie_tol_j": 1e-12,
+    "uses_only": "decision-time legal state meta: original feasible_mec_mask, candidate_service_latency_ms (actual d_coll_ms incl extra_uav_ms), candidate_energy_cost_j (actual e_coll_j incl extra_energy_j), per-node model_type from env.nodes; no future info, no success labels, no Val-Seen/Dev-300 labels",
+    "long_term_limit": "Same-expert nodes share identical expert weights/input->navigation action; selecting a lower-latency equal/lower-energy feasible node improves immediate latency/energy and does not worsen successor navigation geometry/action or feasibility (energy remaining >=), hence dominant for cumulative latency/energy path under the same future expert decisions. Strict full-MDP optimality guarantee is NOT claimed because the mapping remains a finite-sample RL policy and future reward also depends on policy-chosen future actions; report documents this conservative limitation. Tradeoffs and equal latency are retained; unresolved energy/other cases retained."
+  },
+  "tasks": [
+    {
+      "id": "ppo_e",
+      "name": "PPO-E",
+      "task_name": "K11-A-PPO-E",
+      "algorithm": "ppo",
+      "variant_key": "E",
+      "priority": 1,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "dominance_mask": true,
+      "lr_mode": "linear_decay_3e-4_to_1e-4_over_4000_then_1e-4",
+      "lr_start": 0.0003,
+      "lr_end": 0.0001,
+      "fixed_lr": null,
+      "schedule_episodes": 4000,
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E",
+      "local_dir": "ppo_e",
+      "preferred_gpu": 1,
+      "must_closed_loop": true
+    },
+    {
+      "id": "ppo_lr5_decay",
+      "name": "PPO-LR5-Decay",
+      "task_name": "K11-A-PPO-LR5-Decay",
+      "algorithm": "ppo",
+      "variant_key": "LR5-Decay",
+      "priority": 2,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "dominance_mask": false,
+      "lr_mode": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+      "lr_start": 0.0005,
+      "lr_end": 0.0001,
+      "fixed_lr": null,
+      "schedule_episodes": 4000,
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay",
+      "local_dir": "ppo_lr5_decay",
+      "preferred_gpu": 0,
+      "must_closed_loop": false
+    },
+    {
+      "id": "ppo_lr5_fixed",
+      "name": "PPO-LR5-Fixed",
+      "task_name": "K11-A-PPO-LR5-Fixed",
+      "algorithm": "ppo",
+      "variant_key": "LR5-Fixed",
+      "priority": 3,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "dominance_mask": false,
+      "lr_mode": "fixed_5e-4",
+      "lr_start": 0.0005,
+      "lr_end": 0.0005,
+      "fixed_lr": 0.0005,
+      "schedule_episodes": 4000,
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed",
+      "local_dir": "ppo_lr5_fixed",
+      "preferred_gpu": 2,
+      "must_closed_loop": false
+    }
+  ],
+  "evaluation": {
+    "c1_rule": "max full-precision Dev-300 mean original K10-A reward; tie: higher SR -> lower L_succ -> lower episode -> fixed algorithm order (E, LR5-Decay, LR5-Fixed)",
+    "checkpoint_episodes": [
+      1000,
+      1500,
+      2000,
+      2500,
+      3000,
+      3500,
+      4000,
+      4500,
+      5000,
+      5500,
+      6000
+    ],
+    "dev300_n": 300,
+    "val_seen_n": 2498,
+    "bootstrap_reps": 10000,
+    "bootstrap_seed": 20261222,
+    "cluster_unit": "map_id",
+    "deterministic": "PPO deterministic argmax over masked_softmax(logits, mask_final) with model.eval()/no_grad; PPO-E uses exact same physical dominance mask as training; LR5 uses original feasible mask; no stochastic sampling/exploration",
+    "task_manifests": {
+      "dev300": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k6_reward_weight_ablation/diagnostics/configs/dev300_manifest.json",
+      "dev300_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+      "val_seen": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/06_closed_loop_success_rate/results/seed42/manifest.json",
+      "val_seen_sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446"
+    },
+    "lr5_decision": {
+      "reference": "Original K11-A PPO history /data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/history.jsonl first 6000",
+      "windows": [
+        "last500=5501-6000",
+        "last1000=5001-6000"
+      ],
+      "conditions": {
+        "A_reward": {
+          "reward_delta_min": 0.005,
+          "sr_pp_min": -2.0,
+          "latency_ms_max_increase": 3.0
+        },
+        "B_sr": {
+          "sr_pp_min": 2.0,
+          "reward_delta_min": -0.01,
+          "latency_ms_max_increase": 5.0
+        },
+        "C_latency": {
+          "latency_ms_decrease_min": 5.0,
+          "sr_pp_min": -1.0,
+          "reward_delta_min": -0.005
+        },
+        "D_joint_sle_train": {
+          "sle_train_delta_min": 0.005,
+          "reward_delta_min": -0.01,
+          "sr_pp_min": -2.0
+        },
+        "E_both_sync": {
+          "sr_strictly_higher": true,
+          "latency_strictly_lower": true,
+          "reward_not_lower": true
+        },
+        "F_mid_learning_potential": {
+          "window_start": 1001,
+          "window_end": 6000,
+          "window_len": 500,
+          "min_adjacent_qualifying_windows": 2,
+          "types_allowed": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      }
+    }
+  },
+  "historical_reference": {
+    "original_ppo_5000_history": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ppo/history.jsonl",
+    "original_ppo_6000_history": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/history.jsonl",
+    "ppo_a_history": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/A/history.jsonl",
+    "ppo_b_history": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/B/history.jsonl",
+    "ppo_c_history": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/C/history.jsonl",
+    "ppo_d1_history": "/data/citynav_mec/runs/p9_k/k11a_ppo_d/runs/K11-A-PPO-D1/history.jsonl",
+    "ppo_d3_history": "/data/citynav_mec/runs/p9_k/k11a_ppo_d/runs/K11-A-PPO-D3/history.jsonl",
+    "ppo_fixedlr_2_history": "/data/citynav_mec/runs/p9_k/k11a_ppo_fixedlr/runs/K11-A-PPO-FixedLR-2/history.jsonl",
+    "ppo_fixedlr_3_history": "/data/citynav_mec/runs/p9_k/k11a_ppo_fixedlr/runs/K11-A-PPO-FixedLR-3/history.jsonl",
+    "abc_closed_loop_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop",
+    "abc_val_seen_metrics_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/data/val_seen_7strategies_metrics.csv",
+    "abc_task_rows_gz": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop/data/val_seen_task_rows.csv.gz",
+    "original_ppo_val_seen_journal": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/val_seen/K11-A/ppo/journal.jsonl",
+    "historical_reference_audit_note": "historical PPO-A/B/C/fixed results reused read-only from ABC closed-loop verified outputs; Original PPO from closed-loop evaluation; PPO-SEML Dev-300 from ppo_diagnostic seml_analysis_summary.json; not retrained/retested",
+    "ppo_seml_dev300_summary": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_diagnostic/data/seml_analysis_summary.json",
+    "baseline_final_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_final",
+    "baseline_final_all_strategy_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/data/all_strategy_val_seen_metrics.csv"
+  },
+  "gpu_scheduler": {
+    "max_own_train_concurrent": 3,
+    "max_own_eval_concurrent": 4,
+    "max_per_gpu": 2,
+    "estimated_task_memory_mib": 8500,
+    "reserve_mib": 3000,
+    "required_free_mib_train": 11500,
+    "required_free_mib_eval": 10500,
+    "coordination": "Only launch own processes when nvidia-smi free memory >= estimated_memory + reserve; before each launch take fresh snapshot and check other users'/Baseline/BB processes; never kill/pause/modify other tasks; prefer GPU with most headroom; for training use preferred GPU if headroom safe else any GPU; for eval prioritise PPO-E; poll every ~60s; wait while insufficient memory and report explicitly; owns only pe_* processes.",
+    "observed_historical_memory_mib_per_ppo_process": 8150,
+    "priority_order": [
+      "ppo_e",
+      "ppo_lr5_decay",
+      "ppo_lr5_fixed"
+    ],
+    "note": "Existing Baseline-Final and DDQN/DDPG-B64-LR5e5 ops/watchdogs remain untouched; this scheduler uses its own lock/state/PIDs and leaves headroom for existing schedulers (requires >=11500MiB free before training launch; >=10500MiB before eval launch; historical PPO/Eval processes ~8150MiB)."
+  },
+  "figures": {
+    "dpi": 320,
+    "colors": {
+      "original_ppo": "#00008B",
+      "ppo_e": "#D62728",
+      "ppo_lr5_decay": "#2CA02C",
+      "ppo_lr5_fixed": "#FF7F0E",
+      "ppo_a": "#1F77B4",
+      "ppo_b": "#9467BD",
+      "ppo_c": "#8C564B",
+      "ppo_d1": "#17BECF",
+      "ppo_d3": "#7F7F7F",
+      "ppo_fixedlr_2": "#BCBD22",
+      "ppo_fixedlr_3": "#E377C2",
+      "min_latency": "#AEC7E8",
+      "max_quality_sr": "#98DF8A",
+      "raga_sr": "#FF9896"
+    },
+    "style": "solid lines only; same algorithm same color across figures; PNG>=300dpi + vector PDF + source CSV"
+  },
+  "reporting": {
+    "interval_minutes": 30,
+    "watchdog_interval_sec": 300,
+    "stale_report_seconds": 2700,
+    "report_dir": "monitor",
+    "cron_tag": "K11-A-PPO-E-LR5-report"
+  },
+  "scope": {
+    "exact_new_training_tasks": 3,
+    "total_new_training_episodes": 18000,
+    "only_new_training": [
+      "K11-A-PPO-E",
+      "K11-A-PPO-LR5-Decay",
+      "K11-A-PPO-LR5-Fixed"
+    ],
+    "no_historical_weights_init": true,
+    "no_other_hyperparam_search": true,
+    "no_reward_change": true,
+    "no_state_change": true,
+    "no_action_space_change": true,
+    "no_expert_predictor_change": true,
+    "ppo_e_closed_loop_always": true,
+    "lr5_closed_loop_only_if_decision_conditions_met": true,
+    "no_val_unseen": true,
+    "no_test": true,
+    "no_historical_overwrite": true,
+    "no_auto_modify_prior_experiments": true
+  }
+}
