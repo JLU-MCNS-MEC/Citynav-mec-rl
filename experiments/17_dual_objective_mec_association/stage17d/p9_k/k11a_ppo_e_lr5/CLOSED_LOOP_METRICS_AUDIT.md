@@ -1,8 +1,8 @@
 # K11-A-PPO-E-LR5 — Closed-loop Metrics & Completeness Audit
 
-- Generated: 2026-12-28 06:52:12
+- Generated: 2026-12-28 07:34:50
 - All checks pass: **True**
-- Executed new Val-Seen: ['ppo_e']; not executed (not qualified per pre-registered rules): ['ppo_lr5_decay', 'ppo_lr5_fixed']
+- Executed new Val-Seen: ['ppo_e', 'ppo_lr5_decay']; not executed (not qualified per pre-registered rules): ['ppo_lr5_fixed']
 
 ## Checks
 
@@ -21,6 +21,18 @@
 | ppo_e_selected_checkpoint_matches_c1 | **True** | selected_ep=6000 eval_ep=6000 |
 | ppo_e_complete_json_matches_raw | **True** |  |
 | ppo_e_mec_action_counts_sum_service_count | **True** | bad_rows=0 |
+| ppo_lr5_decay_2498_rows_unique_ids | **True** | n=2498 unique=2498 |
+| ppo_lr5_decay_order_identical_to_original_manifest | **True** | checked against manifest & Original PPO |
+| ppo_lr5_decay_success_plus_failure_2498 | **True** | {'n': 2498, 'n_success': 1352, 'n_failure': 1146, 'n_zero_service': 0, 'avg_reward': 0.6985019334389014, 'sr': 0.5412329863891113, 'sr_pct': 54.12329863891113, 'success_avg_single_step_latency_ms': 112.80423824405446, 'L_success_ms': 112.80423824405446, 'succe |
+| ppo_lr5_decay_reward_denominator_2498 | **True** |  |
+| ppo_lr5_decay_success_latency_denominator_success_count | **True** |  |
+| ppo_lr5_decay_no_nan_inf | **True** |  |
+| ppo_lr5_decay_sle_two_formulas_match | **True** | 5.551115123125783e-17 |
+| ppo_lr5_decay_deterministic_no_exploration | **True** |  |
+| ppo_lr5_decay_model_params_unchanged | **True** | 11316c89d6d505476de8b61c5908cdfa27339c376271fb50bb73e01c15303cae == 11316c89d6d505476de8b61c5908cdfa27339c376271fb50bb73e01c15303cae |
+| ppo_lr5_decay_selected_checkpoint_matches_c1 | **True** | selected_ep=5500 eval_ep=5500 |
+| ppo_lr5_decay_complete_json_matches_raw | **True** |  |
+| ppo_lr5_decay_mec_action_counts_sum_service_count | **True** | bad_rows=0 |
 
 ## Historical ABC closed-loop reuse verification (task rows recomputed vs historical metrics CSV)
 
