@@ -1,0 +1,338 @@
+{
+  "schema": "k11a_baseline_final_config_v1",
+  "experiment_name": "K11-A-Baseline-Final",
+  "base_experiment": "K11-A-NetDepth-FixedLR",
+  "base_k11_experiment": "K11-A",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "repo_root": "/home/zhangty/workspaces/Citynav-mec-rl",
+  "experiment_root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_final",
+  "p9k_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k",
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k11a_baseline_final",
+  "server_log_root": "/data/citynav_mec/logs/p9_k/k11a_baseline_final",
+  "historical": {
+    "netdepth_fixedlr_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr",
+    "netdepth_fixedlr_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/configs/config.json",
+    "netdepth_fixedlr_train_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/scripts/nd_train.py",
+    "netdepth_fixedlr_nets_script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr/scripts/nd_nets.py",
+    "closed_loop_eval_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation",
+    "closed_loop_eval_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/configs/config.json",
+    "ppo_abc_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ppo_abc_closed_loop",
+    "all_strategy_metrics_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/data/all_strategy_val_seen_metrics.csv",
+    "k11a_7drl_metrics_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/data/K11A_7DRL_VAL_SEEN_METRICS.csv",
+    "k11a_c1_dev300_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/data/dev300_all_candidates.csv",
+    "k11a_c1_selected_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/data/c1_selected_checkpoints.csv"
+  },
+  "training_protocol": {
+    "base_configuration": "E: K11-A-NetDepth-FixedLR exact configuration",
+    "algorithms": [
+      "ddqn",
+      "ddpg",
+      "td3",
+      "sac"
+    ],
+    "hidden_dims": [
+      256,
+      256,
+      256
+    ],
+    "activation": "ReLU",
+    "state_dim": 159,
+    "action_dim": 10,
+    "optimizer": "Adam",
+    "fixed_lr": 0.0001,
+    "sac_alpha_optimizer_lr": 0.0001,
+    "sac_alpha_auto_learned": true,
+    "sac_alpha_init": 0.0003,
+    "sac_alpha_min": 1e-05,
+    "sac_alpha_max": 0.001,
+    "original_episodes": 5000,
+    "target_episodes": 6000,
+    "resume_episode": 5000,
+    "first_new_episode": 5001,
+    "last_new_episode": 6000,
+    "new_episodes_per_algorithm": 1000,
+    "total_new_episodes": 4000,
+    "schedule_epsilon_episodes": 4000,
+    "epsilon_schedule": "linear 1.0->0.05 over 4000; constant 0.05 after 4000 (unchanged)",
+    "gamma": 1.0,
+    "batch": 128,
+    "warmup": 2000,
+    "replay_cap": 50000,
+    "update_every": 4,
+    "tau": 0.005,
+    "target_sync_steps": 200,
+    "td3_policy_delay": 2,
+    "seed": 42,
+    "reward": {
+      "name": "K10-A",
+      "formula": "G_i = 0.1*S_i + 0.9*(1 - L_i/400)",
+      "alpha": 0.1,
+      "beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "zero_service_reward": 0.0
+    },
+    "ddqn_implementation": "true Double DQN: online q selects argmax next action; target qt evaluates selected action (updates_p9.dqn_update_p9 unchanged)",
+    "required_history_fields": [
+      "episode",
+      "task_id",
+      "task_order",
+      "global_step",
+      "success",
+      "reward",
+      "reward_success_component",
+      "reward_latency_component",
+      "avg_single_step_latency_ms",
+      "cumulative_latency_ms",
+      "valid_service_count",
+      "navigation_steps",
+      "termination_reason",
+      "failure",
+      "no_feasible_mec_count",
+      "selected_mec_counts",
+      "expert_selection_counts",
+      "learning_rate",
+      "actor_lr",
+      "critic_lr",
+      "alpha_lr",
+      "update_count",
+      "updates",
+      "critic_updates",
+      "actor_updates",
+      "target_updates",
+      "q_loss",
+      "actor_loss",
+      "critic_loss",
+      "gradient_norm",
+      "exploration_rate",
+      "epsilon",
+      "episode_time_sec",
+      "sac_alpha"
+    ],
+    "save_every_last_episodes": 100,
+    "formal_stage_episodes": [
+      5500,
+      6000
+    ],
+    "forbidden": "no fresh Ep0; no PPO/new architectures/new LR; no hyperparameter/reward/state/action/expert/predictor changes; no Val-Unseen/Test; no expert/predictor retrain",
+    "historical_read_only": true
+  },
+  "tasks": [
+    {
+      "id": "D1",
+      "algorithm": "ddqn",
+      "label": "DDQN",
+      "task_name": "K11-A-NetDepth-FixedLR-DDQN",
+      "historical_task_name": "K11-A-NetDepth-FixedLR-DDQN",
+      "historical_run_dir": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-DDQN",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-DDQN",
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "preferred_gpu": 0,
+      "model_name": "DDQN-NetDepth-FixedLR-C1"
+    },
+    {
+      "id": "D2",
+      "algorithm": "ddpg",
+      "label": "DDPG",
+      "task_name": "K11-A-NetDepth-FixedLR-DDPG",
+      "historical_task_name": "K11-A-NetDepth-FixedLR-DDPG",
+      "historical_run_dir": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-DDPG",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-DDPG",
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "preferred_gpu": 1,
+      "model_name": "DDPG-NetDepth-FixedLR-C1"
+    },
+    {
+      "id": "D3",
+      "algorithm": "td3",
+      "label": "TD3",
+      "task_name": "K11-A-NetDepth-FixedLR-TD3",
+      "historical_task_name": "K11-A-NetDepth-FixedLR-TD3",
+      "historical_run_dir": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-TD3",
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "preferred_gpu": 2,
+      "model_name": "TD3-NetDepth-FixedLR-C1"
+    },
+    {
+      "id": "D4",
+      "algorithm": "sac",
+      "label": "SAC",
+      "task_name": "K11-A-NetDepth-FixedLR-SAC",
+      "historical_task_name": "K11-A-NetDepth-FixedLR-SAC",
+      "historical_run_dir": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-SAC",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-SAC",
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "preferred_gpu": 1,
+      "model_name": "SAC-NetDepth-FixedLR-C1"
+    }
+  ],
+  "eval_protocol": {
+    "dev300": {
+      "manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k6_reward_weight_ablation/diagnostics/configs/dev300_manifest.json",
+      "manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+      "n_tasks": 300,
+      "task_ids_sha256": "177618dc50923d2fce93b6e693d8fdc6eb2addff706d22c040194d6f82b9983a"
+    },
+    "val_seen": {
+      "manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/06_closed_loop_success_rate/results/seed42/manifest.json",
+      "manifest_sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+      "n_tasks": 2498,
+      "task_ids_sha256": "6dad0740bad5f6b796d91d894bd6e7cc70e468b5f7d389df323389410967acfa"
+    },
+    "candidate_episodes": [
+      1000,
+      1500,
+      2000,
+      2500,
+      3000,
+      3500,
+      4000,
+      4500,
+      5000,
+      5500,
+      6000
+    ],
+    "seed": 42,
+    "deterministic_mode": {
+      "ddqn": "epsilon off; masked argmax Q (online q)",
+      "ddpg": "epsilon/exploration noise off; masked argmax actor pi logits",
+      "td3": "epsilon/exploration noise off; masked argmax actor pi logits",
+      "sac": "original K11-A historical deterministic eval implementation: updates_p9.act_p9 -> train_p7.act -> train17c.act_policy(sac, explore=False) masked argmax of ac softmax"
+    },
+    "continuous_per_checkpoint": true,
+    "sharding_forbidden": true,
+    "online_learning_forbidden": true,
+    "reward_identical_to_training": true,
+    "c1_rule": {
+      "objective": "max full-precision J_C1(a,k)=(1/300)*sum_i G_i(a,k)",
+      "formula": "G_i=0.1*S_i+0.9*(1-L_i/400), L_i=avg_single_step_latency_ms",
+      "denominator": 300,
+      "tie_order": [
+        "higher SR",
+        "lower successful mean single-step latency ms",
+        "earlier checkpoint episode",
+        "fixed historical algorithm order DDQN,DDPG,TD3,SAC"
+      ],
+      "sle_auxiliary_only": true
+    },
+    "metrics": {
+      "AvgReward": "(1/N)*sum_i G_i",
+      "SR": "N_success/N",
+      "L_success": "(1/N_success)*sum_{S=1} L_i, task-equal mean of per-task avg single-step latency ms",
+      "C_success": "(1/N_success)*sum_{S=1} cumulative_latency_ms",
+      "SLE_primary": "SR*(1-0.9*L_success/400)",
+      "SLE_per_task": "(1/N)*sum_i [S_i*(1-0.9*L_i/400)]"
+    },
+    "reference_8strategies": [
+      "DDQN-NetDepth-FixedLR-C1",
+      "DDPG-NetDepth-FixedLR-C1",
+      "TD3-NetDepth-FixedLR-C1",
+      "SAC-NetDepth-FixedLR-C1",
+      "Original PPO",
+      "Min-Latency",
+      "Max-Quality-SR",
+      "RAGA-SR"
+    ],
+    "original_four_algos_reference": "K11-A two-layer [256,256] decayed LR 3e-4->1e-4 C1 results from historical K11A_7DRL_VAL_SEEN_METRICS.csv/all_strategy_val_seen_metrics.csv; read-only actual per-task data, no hardcoded values"
+  },
+  "environment": {
+    "env_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "env_config_sha256": "251e71b36eb063e5aecfb82addfffd106c81f569afd89f1c214dbef9616c2ac5",
+    "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+    "norm_file_sha256": "e69d30a88319a4b138629e9af945ec21c4fca613161eaa244f4ec3ae4b919932",
+    "pool_version": "stage14r",
+    "pool_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/configs/expert_pool_stage14r.json",
+    "pool_config_sha256": "13b7055dd03142ae872f9f2e7eba1d2d2287d652023d7039cdcd1a4faac417f7",
+    "deployment_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json",
+    "deployment_file_sha256": "19441011d609b4f2f4bca3f245fbc0ed280e36c80a3b3a13fe72c5fb95008ff2",
+    "expert_prior": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+    "expert_prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914",
+    "expert_order": [
+      "small",
+      "medium",
+      "ts",
+      "tm",
+      "large"
+    ]
+  },
+  "training_data": {
+    "train_tasks": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+    "train_tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+    "round_orders": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+    "round_orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d"
+  },
+  "gpu_scheduler": {
+    "target_layout": "3-card dynamic 2+1+1 (max 2 tasks per GPU, max 4 concurrent)",
+    "max_per_gpu": 2,
+    "max_concurrent": 4,
+    "training_required_free_mib": 10000,
+    "training_estimated_task_memory_mib": 8500,
+    "eval_required_free_mib": 9000,
+    "eval_estimated_task_memory_mib": 6000,
+    "reserve_for_other_users_mib": 2500,
+    "preferred_gpu_by_task": {
+      "D1": 0,
+      "D2": 1,
+      "D3": 2,
+      "D4": 1
+    },
+    "policy": "Only own K11-A-Baseline-Final processes; never touch other users/experiments; launch only when actual free memory minus own pending allocation leaves >= reserve (training measured ~8.15 GiB/process, so require ~10 GiB free pre-launch); target 2+1+1 across GPU0/1/2 when memory allows, dynamic fallback/queue; no forced occupancy or GPU config changes.",
+    "observed_training_memory_mib_per_process": 8150
+  },
+  "figures": {
+    "dpi": 320,
+    "line_style": "all solid",
+    "colors": {
+      "ddqn": "#0072B2",
+      "ddpg": "#D55E00",
+      "td3": "#009E73",
+      "sac": "#CC79A7",
+      "original_ppo": "#000000",
+      "min_latency": "#E69F00",
+      "max_quality_sr": "#56B4E9",
+      "raga_sr": "#8C564B",
+      "original_two_layer": "#7F7F7F"
+    },
+    "figures": [
+      "fig1",
+      "fig2",
+      "fig3",
+      "fig4",
+      "fig5",
+      "fig6",
+      "fig7",
+      "fig8"
+    ]
+  },
+  "scope": {
+    "formal_training_resume_only": true,
+    "allowed_new_episodes_per_algorithm": 1000,
+    "no_ppo_training": true,
+    "no_new_architecture_or_lr": true,
+    "no_val_unseen": true,
+    "no_test": true,
+    "no_expert_or_predictor_retraining": true,
+    "no_sharding": true,
+    "no_val_seen_checkpoint_selection": true,
+    "no_sle_training_reward": true,
+    "historical_dirs_read_only": true
+  }
+}
