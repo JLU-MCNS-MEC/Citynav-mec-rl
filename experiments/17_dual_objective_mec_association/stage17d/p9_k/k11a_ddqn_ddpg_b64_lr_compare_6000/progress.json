@@ -1,7 +1,7 @@
 {
-  "time": "2026-12-28 14:10:48",
-  "epoch": 1798438248.3784668,
-  "trigger": "autopilot_final_prepare",
+  "time": "2026-12-28 14:14:23",
+  "epoch": 1798438463.90043,
+  "trigger": "autopilot_final_confirm",
   "report_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/monitor/latest.md",
   "tasks": [
     {
@@ -294,27 +294,27 @@
     }
   ],
   "gpu": {
-    "time": "2026-12-28 14:10:47",
+    "time": "2026-12-28 14:14:23",
     "gpus": [
       {
         "index": 0,
-        "util_pct": 94.0,
-        "mem_used_mib": 22208.0,
-        "mem_free_mib": 9904.0,
+        "util_pct": 88.0,
+        "mem_used_mib": 21851.0,
+        "mem_free_mib": 10261.0,
         "mem_total_mib": 32607.0
       },
       {
         "index": 1,
         "util_pct": 89.0,
-        "mem_used_mib": 22054.0,
-        "mem_free_mib": 10058.0,
+        "mem_used_mib": 22158.0,
+        "mem_free_mib": 9954.0,
         "mem_total_mib": 32607.0
       },
       {
         "index": 2,
         "util_pct": 91.0,
-        "mem_used_mib": 22186.0,
-        "mem_free_mib": 9926.0,
+        "mem_used_mib": 22092.0,
+        "mem_free_mib": 10020.0,
         "mem_total_mib": 32607.0
       }
     ],
@@ -326,22 +326,22 @@
         "cmdline": "/home/qiuyh/miniconda3/envs/r015-qwen35/bin/python -u /home/qiuyh/workplace/Handoff-Evo-3-hig-r031/uav_sar/hig/r031/vision.py /data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/hig031_0.sock"
       },
       {
-        "pid": 1563629,
-        "used_memory_mib": 5657.0,
-        "gpu_index": 0,
-        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/aotai2800/Linux/aotai2800/Binaries/Linux/aotai2800-Linux-Shipping aotai2800 -TaskNum=8 -Weather=2 -Time=1439 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_0_ue_82_43129_1798437926607166363/settings_p43129_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_0_ue_82_43129_1798437926607166363/ue_user_p43129 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480"
-      },
-      {
         "pid": 1564374,
         "used_memory_mib": 8182.0,
         "gpu_index": 0,
         "cmdline": "/home/zhangty/envs/citynav-mec/bin/python -I /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/sf_eval_worker.py --split dev300 --algorithm sac --episode 3000 --checkpoint /data/citynav_mec/runs/p9_k/k11a_sac_entropy_ppo_f/runs/K11-A-SAC-Entropy07/stage_3000.pt --checkpoint-sha256 fcf296f9a5d1ed220371fe14f686f2d59977921826824495cb018213b9fa3e54 --out /data/citynav_mec/runs/p9_k/k11a_sac_entropy_ppo_f/eval/sac_entropy_07_dev300_ep3000 --device cuda --seed 42"
       },
       {
-        "pid": 1567608,
-        "used_memory_mib": 5751.0,
+        "pid": 1571637,
+        "used_memory_mib": 5444.0,
         "gpu_index": 0,
-        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/dapeng/Linux/dapeng/Binaries/Linux/dapeng-Linux-Shipping dapeng -TaskNum=12 -Weather=5 -Time=945 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_0_ue_576_43133_1798438071185346011/settings_p43133_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_0_ue_576_43133_1798438071185346011/ue_user_p43133 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480"
+        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/lopnur/Linux/lopnur/Binaries/Linux/lopnur-Linux-Shipping lopnur -TaskNum=11 -Weather=4 -Time=952 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_0_ue_264_43128_1798438260816742354/settings_p43128_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_0_ue_264_43128_1798438260816742354/ue_user_p43128 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480"
+      },
+      {
+        "pid": 1574292,
+        "used_memory_mib": 5608.0,
+        "gpu_index": 0,
+        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/aotai2800/Linux/aotai2800/Binaries/Linux/aotai2800-Linux-Shipping aotai2800 -TaskNum=1 -Weather=4 -Time=1319 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_0_ue_15_43125_1798438397069947275/settings_p43125_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_0_ue_15_43125_1798438397069947275/ue_user_p43125 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480"
       },
       {
         "pid": 1521408,
@@ -356,16 +356,16 @@
         "cmdline": "/home/qiuyh/miniconda3/envs/r015-qwen35/bin/python -u /home/qiuyh/workplace/Handoff-Evo-3-hig-r031/uav_sar/hig/r031/vision.py /data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/hig031_1.sock"
       },
       {
-        "pid": 1561236,
-        "used_memory_mib": 5682.0,
-        "gpu_index": 1,
-        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/aotai2800/Linux/aotai2800/Binaries/Linux/aotai2800-Linux-Shipping aotai2800 -TaskNum=4 -Weather=10 -Time=498 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_1_ue_42_43130_1798437799279415289/settings_p43130_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_1_ue_42_43130_1798437799279415289/ue_user_p43130 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480"
-      },
-      {
         "pid": 1570711,
-        "used_memory_mib": 5577.0,
+        "used_memory_mib": 5657.0,
         "gpu_index": 1,
         "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/aotai2800/Linux/aotai2800/Binaries/Linux/aotai2800-Linux-Shipping aotai2800 -TaskNum=6 -Weather=0 -Time=1161 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_1_ue_65_43127_1798438230747584971/settings_p43127_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_1_ue_65_43127_1798438230747584971/ue_user_p43127 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480"
+      },
+      {
+        "pid": 1572275,
+        "used_memory_mib": 5706.0,
+        "gpu_index": 1,
+        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/dapeng/Linux/dapeng/Binaries/Linux/dapeng-Linux-Shipping dapeng -TaskNum=6 -Weather=2 -Time=1073 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_1_ue_514_43105_1798438291913349561/settings_p43105_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_1_ue_514_43105_1798438291913349561/ue_user_p43105 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480"
       },
       {
         "pid": 1381674,
@@ -380,16 +380,16 @@
         "cmdline": "/home/qiuyh/miniconda3/envs/r015-qwen35/bin/python -u /home/qiuyh/workplace/Handoff-Evo-3-hig-r031/uav_sar/hig/r031/vision.py /data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/hig031_2.sock"
       },
       {
-        "pid": 1566824,
-        "used_memory_mib": 5595.0,
-        "gpu_index": 2,
-        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/k2/Linux/k2/Binaries/Linux/k2-Linux-Shipping k2 -TaskNum=8 -Weather=11 -Time=1795 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_2_ue_385_43113_1798438042268179516/settings_p43113_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_2_ue_385_43113_1798438042268179516/ue_user_p43113 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480"
-      },
-      {
         "pid": 1570386,
-        "used_memory_mib": 5782.0,
+        "used_memory_mib": 5674.0,
         "gpu_index": 2,
         "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/dapeng/Linux/dapeng/Binaries/Linux/dapeng-Linux-Shipping dapeng -TaskNum=5 -Weather=6 -Time=1982 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_2_ue_505_43193_1798438222644868726/settings_p43193_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_2_ue_505_43193_1798438222644868726/ue_user_p43193 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480"
+      },
+      {
+        "pid": 1573634,
+        "used_memory_mib": 5608.0,
+        "gpu_index": 2,
+        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/aotai2800/Linux/aotai2800/Binaries/Linux/aotai2800-Linux-Shipping aotai2800 -TaskNum=0 -Weather=2 -Time=1870 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_2_ue_2_43169_1798438367309939491/settings_p43169_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_2_ue_2_43169_1798438367309939491/ue_user_p43169 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480"
       }
     ]
   },

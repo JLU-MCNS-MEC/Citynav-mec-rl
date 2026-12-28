@@ -1,10 +1,10 @@
 # 验收清单 — K11-A-DDQN-DDPG-B64-LR-Compare-6000
 
-- 生成时间（北京时间）：2026-12-28 14:10:47
-- 结果：**20/21 项通过**；all_pass=False
+- 生成时间（北京时间）：2026-12-28 14:14:23
+- 结果：**21/21 项通过**；all_pass=True
 - 最终报告：`K11A_DDQN_DDPG_B64_LR_COMPARE_6000_FINAL_REPORT.md`
 - 完成清单：`K11A_DDQN_DDPG_B64_LR_COMPARE_6000_COMPLETION_MANIFEST.json`
-- GitHub branch: `None`, results_commit: `None`, remote_verified=False
+- GitHub branch: `exp/citynav-mec-fixed50m-topdown`, results_commit: `cb3fcc60e15adb5200b007b86a5088af5c3bf4c6`, remote_verified=True
 
 | 编号 | 验收项 | 通过 | 证据 |
 |---|---|---|---|
@@ -27,7 +27,7 @@
 | A17 | 配置审计、smoke预检（实际LR/Batch）与resume预检通过 | ✅ | smoke_pass={'ddqn_1e3': True, 'ddpg_1e3': True}; resume_loaded_ok={'D1': True, 'D2': True} |
 | A18 | 范围审计：未运行Dev-300/C1/Val-Seen/Val-Unseen/Test/闭环测试，无相关评估产物 | ✅ | forbidden_like_files=[] |
 | A19 | 独立watchdog/恢复日志存在且记录最终检查状态 | ✅ | watchdog_time=2026-12-28 14:09:46, n_failed=0, recovery_log_bytes=3242 |
-| A20 | 最终结果已选择性提交并推送GitHub，远端分支核对通过（非仅本地保存） | ❌ | branch=None, results_commit=None, remote_verified=None, verified_at=None |
+| A20 | 最终结果已选择性提交并推送GitHub，远端分支核对通过（非仅本地保存） | ✅ | branch=exp/citynav-mec-fixed50m-topdown, results_commit=cb3fcc60e15adb5200b007b86a5088af5c3bf4c6, remote_verified=True, verified_at=2026-12-28 14:14:22 |
 | A21 | 最终报告与GitHub链接交付用户（自动检查报告就绪；最终回复附链接） | ✅ | report=K11A_DDQN_DDPG_B64_LR_COMPARE_6000_FINAL_REPORT.md; manifest=K11A_DDQN_DDPG_B64_LR_COMPARE_6000_COMPLETION_MANIFEST.json; delivery=included_in_final_assistant_response |
 
 - 最终报告与 GitHub 链接由最终回复交付用户；本清单仅记录机器可核查证据与就绪状态。
