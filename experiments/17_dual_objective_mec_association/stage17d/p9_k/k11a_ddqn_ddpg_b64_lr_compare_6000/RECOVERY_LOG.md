@@ -9,3 +9,5 @@
 - 2026-12-28 10:00:35 AUTOPILOT Stage push D3 Ep1000 commit=cbe0e5f9c70ecbbe15bf06f62828cf2e999ae035 remote_verified=True
 - 2026-12-28 10:01:51 AUDIT_FIX checkpoint policy param count corrected to recursively sum nested submodule dicts (DDQN q+qt=350228; DDPG q+qt+pi+pit=700970); D1 audit retested pass=true; no training impact.
 - 2026-12-28 10:01:51 D2 launched by scheduler on GPU2 at 09:58:39 after D1 completion; strict resume from prior Ep5000 source checkpoint; history rows 1..5000 inherited + 5001+ new.
+- 2026-12-28 10:04:12 AUTOPILOT Task final push D1 commit=1aa4d97a7744eca3298eaebded7a2b1443e144eb remote_verified=True
+- 2026-12-28 10:45:25 TRAIN_DONE D2 K11-A-DDPG-B64-LR5e5-6000 rows=6000
