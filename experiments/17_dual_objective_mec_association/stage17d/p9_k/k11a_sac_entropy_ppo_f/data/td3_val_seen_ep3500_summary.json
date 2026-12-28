@@ -1,0 +1,85 @@
+{
+  "generated": "2026-12-28 15:09:15",
+  "done": true,
+  "split": "val_seen (full 2498, no sharding, deterministic)",
+  "checkpoint_episode": 3500,
+  "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_3500.pt",
+  "checkpoint_sha256": "767c64db7564ecdc7a11d681482342428d863c3442ec9e698a67e4304b414433",
+  "n_rows": 2498,
+  "n_expected": 2498,
+  "n_success": 1044,
+  "n_failure": 1454,
+  "avg_reward": 0.6081866908251219,
+  "sr": 0.41793434747798236,
+  "sr_pct": 41.79343474779824,
+  "success_avg_single_step_latency_ms": 144.9440854627018,
+  "success_avg_cumulative_latency_ms": 6103.170105613283,
+  "SLE_swse": 0.28163584597602614,
+  "complete_metrics": {
+    "n": 2498,
+    "n_success": 1044,
+    "avg_reward": 0.6081866908251219,
+    "sr": 0.41793434747798236,
+    "sr_pct": 41.79343474779824,
+    "success_avg_single_step_latency_ms": 144.9440854627018,
+    "success_avg_cumulative_latency_ms": 6103.170105613283,
+    "swse": 0.28163584597602626,
+    "lcsr_120": 0.1389111289031225,
+    "lcsr_120_pct": 13.89111289031225
+  },
+  "audit_pass": true,
+  "distribution": {
+    "mec_node_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 160191,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0
+    },
+    "mec_node_share": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 1.0,
+      "6": 0.0,
+      "7": 0.0,
+      "8": 0.0,
+      "9": 0.0
+    },
+    "mec_global_action_entropy_normalized": -0.0,
+    "mec_global_max_share": 1.0,
+    "mec_per_task_action_entropy_normalized_mean": 0.0,
+    "mec_per_task_max_node_share_mean": 1.0,
+    "mec_per_task_max_node_share_max": 1.0,
+    "expert_counts": {
+      "small": 160191,
+      "medium": 0,
+      "ts": 0,
+      "tm": 0,
+      "large": 0
+    },
+    "expert_share": {
+      "small": 1.0,
+      "medium": 0.0,
+      "ts": 0.0,
+      "tm": 0.0,
+      "large": 0.0
+    },
+    "expert_per_task_entropy_normalized_mean": 0.0,
+    "entropy_definition": "normalized Shannon entropy H/log(K) over task decision counts (K=10 MEC nodes; expert K=5)"
+  },
+  "source_journal": "/data/citynav_mec/runs/p9_k/k11a_sac_entropy_ppo_f/td3_c1_late/val_seen_2498_ep3500/journal.jsonl",
+  "complete_json": "/data/citynav_mec/runs/p9_k/k11a_sac_entropy_ppo_f/td3_c1_late/val_seen_2498_ep3500/complete.json",
+  "consistency_with_complete": {
+    "avg_reward_abs_diff": 0.0,
+    "sr_abs_diff": 0.0,
+    "SLE_abs_diff": 1.1102230246251565e-16
+  }
+}
