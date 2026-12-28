@@ -51,8 +51,7 @@ def select_one(algo):
         if not aud['audit_pass']: errs.append(f'independent audit failed ep{ep}: {aud["errors"][:5]}'); continue
         m=aud['metrics']; cm=comp.get('metrics') or {}
         maxdiff=0.0
-        for ck_m,new_m in (('avg_reward','avg_reward'),('sr','sr'),('success_avg_single_step_latency_ms','L_success_ms'),
-                           ('success_avg_cumulative_latency_ms','C_success_ms'),('swse','sle_primary')) if False else (('avg_reward','avg_reward'),('sr','sr'),('success_avg_single_step_latency_ms','L_success_ms'),('success_avg_cumulative_latency_ms','C_success_ms'),('sle','sle_primary')):
+        for ck_m,new_m in (('avg_reward','avg_reward'),('sr','sr'),('success_avg_single_step_latency_ms','L_success_ms'),('success_avg_cumulative_latency_ms','C_success_ms'),('swse','sle_primary')):
             a=cm.get(ck_m); b=m.get(new_m)
             if a is None or b is None:
                 if a!=b: maxdiff=max(maxdiff,1.0)
