@@ -1,0 +1,34 @@
+{
+  "time": "2026-12-28 15:49:37",
+  "figures": {
+    "fig": {
+      "png": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig_ppo_family_training_2x3.png",
+      "pdf": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig_ppo_family_training_2x3.pdf",
+      "png_bytes": 1339227,
+      "pdf_bytes": 664217,
+      "dpi": 300,
+      "source_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/source/fig_ppo_family_training_2x3_source.csv",
+      "script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/source/fig_ppo_family_training_2x3_script.py",
+      "ylim_reward": [
+        0.48,
+        0.75
+      ],
+      "xlim": [
+        0,
+        6000
+      ],
+      "caption": "Solid lines = real training histories restricted to Ep1–6000 (no extrapolation). Original PPO: ActorCritic17 [256,256] shared trunk, historical 7000-episode extension truncated at Ep6000 for this 6000-episode comparison. PPO-LR5-Decay: same [256,256] ActorCritic17, LR linear 5e-4→1e-4 over Ep1–4000 then 1e-4. PPO-C: historical PPO improvement variant C (real history, no modification). PPO-F: dual-value ActorCriticDualValue17 [256,256], weighted dual-advantage asymmetric clipping, LR 5e-4→1e-4 over Ep1–4000 then 1e-4. X=0–6000. Reward y-axis [0.480, 0.750] (actual plotted range [0.5289, 0.6958]). Training-only; no closed-loop evaluation for PPO-F."
+    }
+  },
+  "reward_actual_range": [
+    0.5288645576282728,
+    0.695848195914586
+  ],
+  "caption": "Solid lines = real training histories restricted to Ep1–6000 (no extrapolation). Original PPO: ActorCritic17 [256,256] shared trunk, historical 7000-episode extension truncated at Ep6000 for this 6000-episode comparison. PPO-LR5-Decay: same [256,256] ActorCritic17, LR linear 5e-4→1e-4 over Ep1–4000 then 1e-4. PPO-C: historical PPO improvement variant C (real history, no modification). PPO-F: dual-value ActorCriticDualValue17 [256,256], weighted dual-advantage asymmetric clipping, LR 5e-4→1e-4 over Ep1–4000 then 1e-4. X=0–6000. Reward y-axis [0.480, 0.750] (actual plotted range [0.5289, 0.6958]). Training-only; no closed-loop evaluation for PPO-F.",
+  "keys": [
+    "ppo_orig",
+    "ppo_lr5",
+    "ppo_c",
+    "ppof"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "time": "2026-12-28 15:49:23",
+  "figures": {
+    "fig1": {
+      "png": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig_six_algo_training_2x3.png",
+      "pdf": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig_six_algo_training_2x3.pdf",
+      "png_bytes": 1843068,
+      "pdf_bytes": 983526,
+      "dpi": 300,
+      "source_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/source/fig_six_algo_training_2x3_source.csv",
+      "script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/source/fig_six_algo_training_2x3_script.py",
+      "ylim_reward": [
+        0.48,
+        0.75
+      ],
+      "xlim": [
+        0,
+        6000
+      ],
+      "caption": "Solid lines = real training-history rolling curves (no extrapolation). PPO in the five/six-algorithm plots is K11-A-PPO-LR5-Decay: ActorCritic17 shared trunk [256,256] ReLU (pi 10 / v 1; 109,579 params), LR linear 5e-4→1e-4 over Ep1–4000 then constant 1e-4 Ep4001–6000; other PPO settings inherited from Original PPO. All curves are training-only (no closed-loop evaluation). PPO-F = ActorCriticDualValue17 [256,256] shared trunk, dual value heads V_S/V_L, weighted additive branch decomposition, joint normalized advantage A_joint=A_S+A_L, fixed per-rollout asymmetric classification (Type I 0.8/1.1; Type II 0.9/1.2; else 0.8/1.2), LR linear 5e-4→1e-4 over Ep1–4000 then 1e-4; training-only 6000 episodes (C1/Val-Seen cancelled by user scope change). X=0–6000. Reward y-axis [0.48, 0.75] (actual range [0.4889, 0.7025])."
+    },
+    "fig2": {
+      "png": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig_six_algo_reward_windows.png",
+      "pdf": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig_six_algo_reward_windows.pdf",
+      "png_bytes": 1082541,
+      "pdf_bytes": 620349,
+      "dpi": 300,
+      "source_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/source/fig_six_algo_reward_windows_source.csv",
+      "script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/source/fig_six_algo_reward_windows_script.py",
+      "ylim_reward": [
+        0.48,
+        0.75
+      ],
+      "xlim": [
+        0,
+        6000
+      ],
+      "caption": "Solid lines = real training-history rolling curves (no extrapolation). PPO in the five/six-algorithm plots is K11-A-PPO-LR5-Decay: ActorCritic17 shared trunk [256,256] ReLU (pi 10 / v 1; 109,579 params), LR linear 5e-4→1e-4 over Ep1–4000 then constant 1e-4 Ep4001–6000; other PPO settings inherited from Original PPO. All curves are training-only (no closed-loop evaluation). PPO-F = ActorCriticDualValue17 [256,256] shared trunk, dual value heads V_S/V_L, weighted additive branch decomposition, joint normalized advantage A_joint=A_S+A_L, fixed per-rollout asymmetric classification (Type I 0.8/1.1; Type II 0.9/1.2; else 0.8/1.2), LR linear 5e-4→1e-4 over Ep1–4000 then 1e-4; training-only 6000 episodes (C1/Val-Seen cancelled by user scope change). X=0–6000. Reward y-axis [0.48, 0.75] (actual range [0.4889, 0.7025])."
+    }
+  },
+  "reward_actual_range": [
+    0.4888717907158728,
+    0.7025271100073975
+  ],
+  "caption": "Solid lines = real training-history rolling curves (no extrapolation). PPO in the five/six-algorithm plots is K11-A-PPO-LR5-Decay: ActorCritic17 shared trunk [256,256] ReLU (pi 10 / v 1; 109,579 params), LR linear 5e-4→1e-4 over Ep1–4000 then constant 1e-4 Ep4001–6000; other PPO settings inherited from Original PPO. All curves are training-only (no closed-loop evaluation). PPO-F = ActorCriticDualValue17 [256,256] shared trunk, dual value heads V_S/V_L, weighted additive branch decomposition, joint normalized advantage A_joint=A_S+A_L, fixed per-rollout asymmetric classification (Type I 0.8/1.1; Type II 0.9/1.2; else 0.8/1.2), LR linear 5e-4→1e-4 over Ep1–4000 then 1e-4; training-only 6000 episodes (C1/Val-Seen cancelled by user scope change). X=0–6000. Reward y-axis [0.48, 0.75] (actual range [0.4889, 0.7025]).",
+  "keys": [
+    "ddqn",
+    "ddpg",
+    "td3",
+    "sac",
+    "ppo",
+    "ppof"
+  ]
+}
