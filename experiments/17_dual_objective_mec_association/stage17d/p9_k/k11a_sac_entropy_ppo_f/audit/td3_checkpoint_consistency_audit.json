@@ -1,0 +1,1226 @@
+{
+  "time": "2026-12-28 10:31:55",
+  "protocol": {
+    "name": "C1_LATE_3500_6000",
+    "candidate_episodes": [
+      3500,
+      4000,
+      4500,
+      5000,
+      5500,
+      6000
+    ],
+    "excluded_le": 3000,
+    "formula": "J_C1=sum(G_i)/300 on full Dev-300 original K10-A reward; unrounded values",
+    "tie_rule": [
+      "higher avg_reward",
+      "higher SR",
+      "lower success mean single-step latency",
+      "earlier episode"
+    ],
+    "no_val_seen_selection": true,
+    "no_sle_selection": true,
+    "applies_to": [
+      "TD3 late",
+      "PPO-F"
+    ],
+    "SAC_not_in_formal_ranking": true
+  },
+  "candidates": {
+    "3500": {
+      "episode": 3500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_3500.pt",
+      "exists": true,
+      "bytes": 103169987,
+      "sha256": "767c64db7564ecdc7a11d681482342428d863c3442ec9e698a67e4304b414433",
+      "checkpoint_metadata": {
+        "experiment_name": "K11-A-NetDepth-FixedLR",
+        "task_name": "K11-A-NetDepth-FixedLR-TD3",
+        "algorithm": "td3",
+        "episode": 3500,
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "state_dim": 159,
+        "fixed_lr_experiment": true,
+        "policy_keys": [
+          "pi",
+          "pit",
+          "q1",
+          "q1t",
+          "q2",
+          "q2t"
+        ],
+        "actor_pi_param_sha256": "a7e7660fb8f3465562b65abe12dd5c10e5003e8879547f2a36b5da07dfebdd0d",
+        "actor_pit_param_sha256": "1bc942ed5a2ddbdc0594f1f0fcbbb16aeb31151f40f073c9ac4ba46623664ca6",
+        "q1_param_sha256": "3dde7e806c7d80c6a3b5de7a0c86f05adcdec3c743728714e54390304b84acf3",
+        "q2_param_sha256": "491a5567062920b258d80e836855ea41df64fdd4bdf6269598a25be1f122ad9a"
+      },
+      "complete_json": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_final/dev300/complete/td3_ep3500.json",
+      "complete_job_id": "dev300:td3:ep3500",
+      "complete_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_3500.pt",
+      "complete_checkpoint_sha256": "767c64db7564ecdc7a11d681482342428d863c3442ec9e698a67e4304b414433",
+      "complete_model_param_sha256_at_start": "a5efd276f9b0e55f20315fef5911c9f7b85d03104b2e9166e350fa41dfe9e487",
+      "complete_model_param_sha256_at_end": "a5efd276f9b0e55f20315fef5911c9f7b85d03104b2e9166e350fa41dfe9e487",
+      "complete_model_params_unchanged": true,
+      "complete_audit_pass": true,
+      "n_rows": 300,
+      "elapsed_sec": 487.556077003479,
+      "finished_at": "2026-12-27 21:34:01",
+      "journal_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/dev300/td3/ep3500/journal.jsonl",
+      "journal_sha256": "b7ca58b8143b0e8096a05f8363f12d0e6ecc988a00ab5e066737e4c6dd8c7ac3",
+      "per_task_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_final/dev300/per_task/td3_ep3500.csv.gz",
+      "per_task_gz_sha256": "f7fe1c7d7922a258967afba00c37ba2966518864a7b3d44f2311c7bb6c258d67",
+      "metrics": {
+        "avg_reward": 0.6229209586567609,
+        "sr": 0.4633333333333333,
+        "sr_pct": 46.33333333333333,
+        "n_success": 139,
+        "n_failure": 161,
+        "success_avg_single_step_latency_ms": 139.35846045125663,
+        "success_avg_cumulative_latency_ms": 5548.84282698132,
+        "swse": 0.3180521383128984,
+        "sle": 0.3180521383128984
+      },
+      "journal_metadata_all_match": true,
+      "n_journal_rows": 300,
+      "n_per_task_rows": 300,
+      "probe_logits": {
+        "n_states": 500,
+        "argmax_counts": {
+          "5": 500
+        },
+        "logits_mean": -0.32978785037994385,
+        "logits_std": 1.7986401319503784,
+        "top1_minus_top2_margin_min": 1.3408652544021606,
+        "top1_minus_top2_margin_mean": 4.61829948425293
+      },
+      "dev300_actions": {
+        "mec_selection_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 15972,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0
+        },
+        "expert_selection_counts": {
+          "large": 0,
+          "medium": 0,
+          "small": 15972,
+          "tm": 0,
+          "ts": 0
+        },
+        "total_service_decisions": 15972,
+        "max_node_share": 1.0,
+        "node_with_max_share": "5",
+        "expert_with_max_share": "small",
+        "action_entropy_norm": -0.0,
+        "unique_actions_used": [
+          "5"
+        ]
+      }
+    },
+    "4000": {
+      "episode": 4000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_4000.pt",
+      "exists": true,
+      "bytes": 103136643,
+      "sha256": "6cf537bae9e2fb66c7b95497a4da581a70ad613a257c4cd1e04add119fb8ed0e",
+      "checkpoint_metadata": {
+        "experiment_name": "K11-A-NetDepth-FixedLR",
+        "task_name": "K11-A-NetDepth-FixedLR-TD3",
+        "algorithm": "td3",
+        "episode": 4000,
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "state_dim": 159,
+        "fixed_lr_experiment": true,
+        "policy_keys": [
+          "pi",
+          "pit",
+          "q1",
+          "q1t",
+          "q2",
+          "q2t"
+        ],
+        "actor_pi_param_sha256": "36e2ab9a44abad825193be703df02011b7fb447b8d88dd8fc03d2ceafcb94fea",
+        "actor_pit_param_sha256": "3c579f63539deff63471b3296f0b8f40f4c8155da930a9cfc4c7c49b289a33f6",
+        "q1_param_sha256": "cced1bd854790cf8a92ad34b2d0ac894230b08651dd1e365787dfeec9e7ebf5e",
+        "q2_param_sha256": "3792328ac266281be50c9a7279189fe7f7425d516d7e2b4a6e7a14f754c67c6f"
+      },
+      "complete_json": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_final/dev300/complete/td3_ep4000.json",
+      "complete_job_id": "dev300:td3:ep4000",
+      "complete_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_4000.pt",
+      "complete_checkpoint_sha256": "6cf537bae9e2fb66c7b95497a4da581a70ad613a257c4cd1e04add119fb8ed0e",
+      "complete_model_param_sha256_at_start": "0046317824110faca479bb26578de2aafa6e9ff458f791de5197a667f4e5409f",
+      "complete_model_param_sha256_at_end": "0046317824110faca479bb26578de2aafa6e9ff458f791de5197a667f4e5409f",
+      "complete_model_params_unchanged": true,
+      "complete_audit_pass": true,
+      "n_rows": 300,
+      "elapsed_sec": 500.94163036346436,
+      "finished_at": "2026-12-27 21:38:16",
+      "journal_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/dev300/td3/ep4000/journal.jsonl",
+      "journal_sha256": "2202aaf20d32f5168357c2e95c82c031d9d879aed0ebe776ab5d296eca591226",
+      "per_task_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_final/dev300/per_task/td3_ep4000.csv.gz",
+      "per_task_gz_sha256": "75ddce678538e0090c6c0957cd119ca40dbb1de10ec8ef6978371d5f20f77536",
+      "metrics": {
+        "avg_reward": 0.6229209586567609,
+        "sr": 0.4633333333333333,
+        "sr_pct": 46.33333333333333,
+        "n_success": 139,
+        "n_failure": 161,
+        "success_avg_single_step_latency_ms": 139.35846045125663,
+        "success_avg_cumulative_latency_ms": 5548.84282698132,
+        "swse": 0.3180521383128984,
+        "sle": 0.3180521383128984
+      },
+      "journal_metadata_all_match": true,
+      "n_journal_rows": 300,
+      "n_per_task_rows": 300,
+      "probe_logits": {
+        "n_states": 500,
+        "argmax_counts": {
+          "5": 500
+        },
+        "logits_mean": -0.3318299651145935,
+        "logits_std": 1.8487255573272705,
+        "top1_minus_top2_margin_min": 1.4142073392868042,
+        "top1_minus_top2_margin_mean": 4.869613170623779
+      },
+      "dev300_actions": {
+        "mec_selection_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 15972,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0
+        },
+        "expert_selection_counts": {
+          "large": 0,
+          "medium": 0,
+          "small": 15972,
+          "tm": 0,
+          "ts": 0
+        },
+        "total_service_decisions": 15972,
+        "max_node_share": 1.0,
+        "node_with_max_share": "5",
+        "expert_with_max_share": "small",
+        "action_entropy_norm": -0.0,
+        "unique_actions_used": [
+          "5"
+        ]
+      }
+    },
+    "4500": {
+      "episode": 4500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_4500.pt",
+      "exists": true,
+      "bytes": 103078339,
+      "sha256": "d0484ffb561f771c3fea4651158a179ac4b393504aa2f31be30faef0409e3fc4",
+      "checkpoint_metadata": {
+        "experiment_name": "K11-A-NetDepth-FixedLR",
+        "task_name": "K11-A-NetDepth-FixedLR-TD3",
+        "algorithm": "td3",
+        "episode": 4500,
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "state_dim": 159,
+        "fixed_lr_experiment": true,
+        "policy_keys": [
+          "pi",
+          "pit",
+          "q1",
+          "q1t",
+          "q2",
+          "q2t"
+        ],
+        "actor_pi_param_sha256": "efcda97a668e5f0334a240138db2f0cd63642cc743c5eb0b1ed6193bbd9c8623",
+        "actor_pit_param_sha256": "04713f8442873758b315b777fa9e07fd366b6ebd406b8cb029f4f62bfcc112fe",
+        "q1_param_sha256": "c82b9e625e629588ba25265e4e21c002c474cf99d29813aab4a8cf0be443e45c",
+        "q2_param_sha256": "10a31cfeb0328a331bc0067052c434c345dc6b837d940387df71d4b499454df2"
+      },
+      "complete_json": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_final/dev300/complete/td3_ep4500.json",
+      "complete_job_id": "dev300:td3:ep4500",
+      "complete_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_4500.pt",
+      "complete_checkpoint_sha256": "d0484ffb561f771c3fea4651158a179ac4b393504aa2f31be30faef0409e3fc4",
+      "complete_model_param_sha256_at_start": "ca0839240ee20e0eb4d5556372278d37264cbb624a98da73248d4849a5a74aaf",
+      "complete_model_param_sha256_at_end": "ca0839240ee20e0eb4d5556372278d37264cbb624a98da73248d4849a5a74aaf",
+      "complete_model_params_unchanged": true,
+      "complete_audit_pass": true,
+      "n_rows": 300,
+      "elapsed_sec": 509.46537041664124,
+      "finished_at": "2026-12-27 21:40:25",
+      "journal_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/dev300/td3/ep4500/journal.jsonl",
+      "journal_sha256": "61aa7fd8bf1e70f1243c71acee0448d558f443f5c2d2fa5314fcc60449f368b5",
+      "per_task_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_final/dev300/per_task/td3_ep4500.csv.gz",
+      "per_task_gz_sha256": "36239492facba674029d920795e61dee829c6b0201aed1d849cebde96267cfc4",
+      "metrics": {
+        "avg_reward": 0.6229209586567609,
+        "sr": 0.4633333333333333,
+        "sr_pct": 46.33333333333333,
+        "n_success": 139,
+        "n_failure": 161,
+        "success_avg_single_step_latency_ms": 139.35846045125663,
+        "success_avg_cumulative_latency_ms": 5548.84282698132,
+        "swse": 0.3180521383128984,
+        "sle": 0.3180521383128984
+      },
+      "journal_metadata_all_match": true,
+      "n_journal_rows": 300,
+      "n_per_task_rows": 300,
+      "probe_logits": {
+        "n_states": 500,
+        "argmax_counts": {
+          "5": 500
+        },
+        "logits_mean": -0.33296602964401245,
+        "logits_std": 1.8803983926773071,
+        "top1_minus_top2_margin_min": 1.4608426094055176,
+        "top1_minus_top2_margin_mean": 5.029646396636963
+      },
+      "dev300_actions": {
+        "mec_selection_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 15972,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0
+        },
+        "expert_selection_counts": {
+          "large": 0,
+          "medium": 0,
+          "small": 15972,
+          "tm": 0,
+          "ts": 0
+        },
+        "total_service_decisions": 15972,
+        "max_node_share": 1.0,
+        "node_with_max_share": "5",
+        "expert_with_max_share": "small",
+        "action_entropy_norm": -0.0,
+        "unique_actions_used": [
+          "5"
+        ]
+      }
+    },
+    "5000": {
+      "episode": 5000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_5000.pt",
+      "exists": true,
+      "bytes": 103117763,
+      "sha256": "e26911317e6ab5145f1316f63749ba11520048745c078b275525b6fa582ccebc",
+      "checkpoint_metadata": {
+        "experiment_name": "K11-A-NetDepth-FixedLR",
+        "task_name": "K11-A-NetDepth-FixedLR-TD3",
+        "algorithm": "td3",
+        "episode": 5000,
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "state_dim": 159,
+        "fixed_lr_experiment": true,
+        "policy_keys": [
+          "pi",
+          "pit",
+          "q1",
+          "q1t",
+          "q2",
+          "q2t"
+        ],
+        "actor_pi_param_sha256": "095868f7535cec9f4d5606e75dea16c565310f7a30c9f0b8b0988d0a46512391",
+        "actor_pit_param_sha256": "a4bc5e277678265db4bd1ded84f08879ba220f31e5d5e9060e67976200ff9871",
+        "q1_param_sha256": "bc6c5ba23327644af3204791e2a7f61435624298d0bb06a426007c8c8b3a43de",
+        "q2_param_sha256": "82db95314b817524325fe41c4a7bcddcbe7a897866133520838ee824fbb7fc0a"
+      },
+      "complete_json": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_final/dev300/complete/td3_ep5000.json",
+      "complete_job_id": "dev300:td3:ep5000",
+      "complete_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_5000.pt",
+      "complete_checkpoint_sha256": "e26911317e6ab5145f1316f63749ba11520048745c078b275525b6fa582ccebc",
+      "complete_model_param_sha256_at_start": "3310a275d6c35784b6c0a32e796ddacd187a48fa73b5d8820704e18f64137619",
+      "complete_model_param_sha256_at_end": "3310a275d6c35784b6c0a32e796ddacd187a48fa73b5d8820704e18f64137619",
+      "complete_model_params_unchanged": true,
+      "complete_audit_pass": true,
+      "n_rows": 300,
+      "elapsed_sec": 477.0986223220825,
+      "finished_at": "2026-12-27 21:41:54",
+      "journal_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/dev300/td3/ep5000/journal.jsonl",
+      "journal_sha256": "d6420e00cb021f37d81cdf43cf6c5454b3381bd632265ce4198d69e1d4aaf1fd",
+      "per_task_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_final/dev300/per_task/td3_ep5000.csv.gz",
+      "per_task_gz_sha256": "42535f3db339397ad8069d0a4dd2d3e4a8f3ac9f94c6df9fe7973103dc02752a",
+      "metrics": {
+        "avg_reward": 0.6229209586567609,
+        "sr": 0.4633333333333333,
+        "sr_pct": 46.33333333333333,
+        "n_success": 139,
+        "n_failure": 161,
+        "success_avg_single_step_latency_ms": 139.35846045125663,
+        "success_avg_cumulative_latency_ms": 5548.84282698132,
+        "swse": 0.3180521383128984,
+        "sle": 0.3180521383128984
+      },
+      "journal_metadata_all_match": true,
+      "n_journal_rows": 300,
+      "n_per_task_rows": 300,
+      "probe_logits": {
+        "n_states": 500,
+        "argmax_counts": {
+          "5": 500
+        },
+        "logits_mean": -0.3333432078361511,
+        "logits_std": 1.8912379741668701,
+        "top1_minus_top2_margin_min": 1.4714163541793823,
+        "top1_minus_top2_margin_mean": 5.066749572753906
+      },
+      "dev300_actions": {
+        "mec_selection_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 15972,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0
+        },
+        "expert_selection_counts": {
+          "large": 0,
+          "medium": 0,
+          "small": 15972,
+          "tm": 0,
+          "ts": 0
+        },
+        "total_service_decisions": 15972,
+        "max_node_share": 1.0,
+        "node_with_max_share": "5",
+        "expert_with_max_share": "small",
+        "action_entropy_norm": -0.0,
+        "unique_actions_used": [
+          "5"
+        ]
+      }
+    },
+    "5500": {
+      "episode": 5500,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-TD3/stage_5500.pt",
+      "exists": true,
+      "bytes": 103131907,
+      "sha256": "c182af86c9610986dd670218270400e5a43872fe0611082929ff7923cc5c7edb",
+      "checkpoint_metadata": {
+        "experiment_name": "K11-A-NetDepth-FixedLR",
+        "task_name": "K11-A-NetDepth-FixedLR-TD3",
+        "algorithm": "td3",
+        "episode": 5500,
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "state_dim": 159,
+        "fixed_lr_experiment": true,
+        "policy_keys": [
+          "pi",
+          "pit",
+          "q1",
+          "q1t",
+          "q2",
+          "q2t"
+        ],
+        "actor_pi_param_sha256": "6f606427713c46f5e767e75043f73fbe14317a2768002292f1ec940e14392455",
+        "actor_pit_param_sha256": "e409cd08284342f310064a40ff4e641aff00b2979f58c96764dabca0054f368d",
+        "q1_param_sha256": "f13e83a2788317364f84a65905bae1f9b50d3c62dc7fdf1f0573159440648ce2",
+        "q2_param_sha256": "d732de7f7bd6c4371d7b010e48a7817c39c1e5a2ba0f2df708ab6f248cdbf985"
+      },
+      "complete_json": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_final/dev300/complete/td3_ep5500.json",
+      "complete_job_id": "dev300:td3:ep5500",
+      "complete_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-TD3/stage_5500.pt",
+      "complete_checkpoint_sha256": "c182af86c9610986dd670218270400e5a43872fe0611082929ff7923cc5c7edb",
+      "complete_model_param_sha256_at_start": "6002668b2868dd21c07ccb4c470d6ebc3b388398714d32d9ba0661971df71926",
+      "complete_model_param_sha256_at_end": "6002668b2868dd21c07ccb4c470d6ebc3b388398714d32d9ba0661971df71926",
+      "complete_model_params_unchanged": true,
+      "complete_audit_pass": true,
+      "n_rows": 300,
+      "elapsed_sec": 493.7873549461365,
+      "finished_at": "2026-12-27 21:43:11",
+      "journal_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/dev300/td3/ep5500/journal.jsonl",
+      "journal_sha256": "b6e5627ea39dd4aa76b023cb62276fc5b00643555f0d3ad981ee0f27c2420ed4",
+      "per_task_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_final/dev300/per_task/td3_ep5500.csv.gz",
+      "per_task_gz_sha256": "241f037c900625a5df88227b3d5a6b070e250110b32bcb3b391938dd1855c489",
+      "metrics": {
+        "avg_reward": 0.6229209586567609,
+        "sr": 0.4633333333333333,
+        "sr_pct": 46.33333333333333,
+        "n_success": 139,
+        "n_failure": 161,
+        "success_avg_single_step_latency_ms": 139.35846045125663,
+        "success_avg_cumulative_latency_ms": 5548.84282698132,
+        "swse": 0.3180521383128984,
+        "sle": 0.3180521383128984
+      },
+      "journal_metadata_all_match": true,
+      "n_journal_rows": 300,
+      "n_per_task_rows": 300,
+      "probe_logits": {
+        "n_states": 500,
+        "argmax_counts": {
+          "5": 500
+        },
+        "logits_mean": -0.3342905044555664,
+        "logits_std": 1.9182815551757812,
+        "top1_minus_top2_margin_min": 1.5117125511169434,
+        "top1_minus_top2_margin_mean": 5.204841613769531
+      },
+      "dev300_actions": {
+        "mec_selection_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 15972,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0
+        },
+        "expert_selection_counts": {
+          "large": 0,
+          "medium": 0,
+          "small": 15972,
+          "tm": 0,
+          "ts": 0
+        },
+        "total_service_decisions": 15972,
+        "max_node_share": 1.0,
+        "node_with_max_share": "5",
+        "expert_with_max_share": "small",
+        "action_entropy_norm": -0.0,
+        "unique_actions_used": [
+          "5"
+        ]
+      }
+    },
+    "6000": {
+      "episode": 6000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-TD3/stage_6000.pt",
+      "exists": true,
+      "bytes": 103105795,
+      "sha256": "13be23afd35e03f408da77e23d75b2ae82dc8993e86a8cc41181c6fe25342639",
+      "checkpoint_metadata": {
+        "experiment_name": "K11-A-NetDepth-FixedLR",
+        "task_name": "K11-A-NetDepth-FixedLR-TD3",
+        "algorithm": "td3",
+        "episode": 6000,
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "state_dim": 159,
+        "fixed_lr_experiment": true,
+        "policy_keys": [
+          "pi",
+          "pit",
+          "q1",
+          "q1t",
+          "q2",
+          "q2t"
+        ],
+        "actor_pi_param_sha256": "2d86f7cc8ee1dda7903d9681830266daf42e0c0bae8672b953c15f831d0c0984",
+        "actor_pit_param_sha256": "29f66a042016dd703fc264b84f447a283026f7a6497703ec7bbc760b19efef33",
+        "q1_param_sha256": "fdf53ef242ed8f8981222a148b96e213479f5643ca531aa84c7195138f64bba9",
+        "q2_param_sha256": "970d5fe867cce5f4985b99e88f78ed369e0c883382f5a685ff1e3270f0eaf5d8"
+      },
+      "complete_json": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_final/dev300/complete/td3_ep6000.json",
+      "complete_job_id": "dev300:td3:ep6000",
+      "complete_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-TD3/stage_6000.pt",
+      "complete_checkpoint_sha256": "13be23afd35e03f408da77e23d75b2ae82dc8993e86a8cc41181c6fe25342639",
+      "complete_model_param_sha256_at_start": "05c775f841f288dc206d979c18846d4156fb9e3851d6668118d4feb0fc831134",
+      "complete_model_param_sha256_at_end": "05c775f841f288dc206d979c18846d4156fb9e3851d6668118d4feb0fc831134",
+      "complete_model_params_unchanged": true,
+      "complete_audit_pass": true,
+      "n_rows": 300,
+      "elapsed_sec": 496.266325712204,
+      "finished_at": "2026-12-27 21:47:15",
+      "journal_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/dev300/td3/ep6000/journal.jsonl",
+      "journal_sha256": "352e487215589a37fd8908890a6759f88f1207a30aff70e371b74076bcb6a8e7",
+      "per_task_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_final/dev300/per_task/td3_ep6000.csv.gz",
+      "per_task_gz_sha256": "fa7fb67b50e5f9bfee3fd2443ce11c0c611053f137bf634b2fe9ce4370bd7590",
+      "metrics": {
+        "avg_reward": 0.6229209586567609,
+        "sr": 0.4633333333333333,
+        "sr_pct": 46.33333333333333,
+        "n_success": 139,
+        "n_failure": 161,
+        "success_avg_single_step_latency_ms": 139.35846045125663,
+        "success_avg_cumulative_latency_ms": 5548.84282698132,
+        "swse": 0.3180521383128984,
+        "sle": 0.3180521383128984
+      },
+      "journal_metadata_all_match": true,
+      "n_journal_rows": 300,
+      "n_per_task_rows": 300,
+      "probe_logits": {
+        "n_states": 500,
+        "argmax_counts": {
+          "5": 500
+        },
+        "logits_mean": -0.3353409469127655,
+        "logits_std": 1.9479763507843018,
+        "top1_minus_top2_margin_min": 1.5538370609283447,
+        "top1_minus_top2_margin_mean": 5.349802017211914
+      },
+      "dev300_actions": {
+        "mec_selection_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 15972,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0
+        },
+        "expert_selection_counts": {
+          "large": 0,
+          "medium": 0,
+          "small": 15972,
+          "tm": 0,
+          "ts": 0
+        },
+        "total_service_decisions": 15972,
+        "max_node_share": 1.0,
+        "node_with_max_share": "5",
+        "expert_with_max_share": "small",
+        "action_entropy_norm": -0.0,
+        "unique_actions_used": [
+          "5"
+        ]
+      }
+    }
+  },
+  "checks": {
+    "01_each_checkpoint_actually_loaded": {
+      "pass": true,
+      "detail": {
+        "3500": {
+          "complete_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_3500.pt",
+          "sha_match": true,
+          "audit_pass": true,
+          "n_rows": 300
+        },
+        "4000": {
+          "complete_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_4000.pt",
+          "sha_match": true,
+          "audit_pass": true,
+          "n_rows": 300
+        },
+        "4500": {
+          "complete_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_4500.pt",
+          "sha_match": true,
+          "audit_pass": true,
+          "n_rows": 300
+        },
+        "5000": {
+          "complete_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_5000.pt",
+          "sha_match": true,
+          "audit_pass": true,
+          "n_rows": 300
+        },
+        "5500": {
+          "complete_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-TD3/stage_5500.pt",
+          "sha_match": true,
+          "audit_pass": true,
+          "n_rows": 300
+        },
+        "6000": {
+          "complete_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-TD3/stage_6000.pt",
+          "sha_match": true,
+          "audit_pass": true,
+          "n_rows": 300
+        }
+      }
+    },
+    "02_checkpoint_sha256_distinct": {
+      "pass": true,
+      "detail": {
+        "3500": "767c64db7564ecdc7a11",
+        "4000": "6cf537bae9e2fb66c7b9",
+        "4500": "d0484ffb561f771c3fea",
+        "5000": "e26911317e6ab5145f13",
+        "5500": "c182af86c9610986dd67",
+        "6000": "13be23afd35e03f408da"
+      }
+    },
+    "03_actor_parameters_distinct": {
+      "pass": true,
+      "detail": {
+        "3500": "a7e7660fb8f3465562b6",
+        "4000": "36e2ab9a44abad825193",
+        "4500": "efcda97a668e5f0334a2",
+        "5000": "095868f7535cec9f4d56",
+        "5500": "6f606427713c46f5e767",
+        "6000": "2d86f7cc8ee1dda7903d"
+      }
+    },
+    "04_no_same_actor_instance_reused": {
+      "pass": true,
+      "detail": {
+        "3500": "a5efd276f9b0e55f2031",
+        "4000": "0046317824110faca479",
+        "4500": "ca0839240ee20e0eb4d5",
+        "5000": "3310a275d6c35784b6c0",
+        "5500": "6002668b2868dd21c07c",
+        "6000": "05c775f841f288dc206d"
+      }
+    },
+    "05_loading_paths_and_sha_correct": {
+      "pass": true,
+      "detail": {
+        "3500": true,
+        "4000": true,
+        "4500": true,
+        "5000": true,
+        "5500": true,
+        "6000": true
+      }
+    },
+    "06_no_reused_same_eval_cache": {
+      "pass": true,
+      "detail": {
+        "3500": {
+          "journal_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/dev300/td3/ep3500/journal.jsonl",
+          "journal_sha256": "b7ca58b8143b0e8096a0",
+          "rows": 300
+        },
+        "4000": {
+          "journal_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/dev300/td3/ep4000/journal.jsonl",
+          "journal_sha256": "2202aaf20d32f5168357",
+          "rows": 300
+        },
+        "4500": {
+          "journal_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/dev300/td3/ep4500/journal.jsonl",
+          "journal_sha256": "61aa7fd8bf1e70f1243c",
+          "rows": 300
+        },
+        "5000": {
+          "journal_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/dev300/td3/ep5000/journal.jsonl",
+          "journal_sha256": "d6420e00cb021f37d81c",
+          "rows": 300
+        },
+        "5500": {
+          "journal_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/dev300/td3/ep5500/journal.jsonl",
+          "journal_sha256": "b6e5627ea39dd4aa76b0",
+          "rows": 300
+        },
+        "6000": {
+          "journal_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/dev300/td3/ep6000/journal.jsonl",
+          "journal_sha256": "352e487215589a37fd89",
+          "rows": 300
+        }
+      }
+    },
+    "07_no_duplicate_result_export": {
+      "pass": true,
+      "detail": {
+        "3500": {
+          "job_id": "dev300:td3:ep3500",
+          "n_rows": 300,
+          "per_task_gz_sha256": "f7fe1c7d7922a258"
+        },
+        "4000": {
+          "job_id": "dev300:td3:ep4000",
+          "n_rows": 300,
+          "per_task_gz_sha256": "75ddce678538e009"
+        },
+        "4500": {
+          "job_id": "dev300:td3:ep4500",
+          "n_rows": 300,
+          "per_task_gz_sha256": "36239492facba674"
+        },
+        "5000": {
+          "job_id": "dev300:td3:ep5000",
+          "n_rows": 300,
+          "per_task_gz_sha256": "42535f3db339397a"
+        },
+        "5500": {
+          "job_id": "dev300:td3:ep5500",
+          "n_rows": 300,
+          "per_task_gz_sha256": "241f037c900625a5"
+        },
+        "6000": {
+          "job_id": "dev300:td3:ep6000",
+          "n_rows": 300,
+          "per_task_gz_sha256": "fa7fb67b50e5f9bf"
+        }
+      }
+    },
+    "08_deterministic_actor_long_term_concentrated_one_mec": {
+      "pass": true,
+      "detail": {
+        "3500": {
+          "mec_selection_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 15972,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0
+          },
+          "expert_selection_counts": {
+            "large": 0,
+            "medium": 0,
+            "small": 15972,
+            "tm": 0,
+            "ts": 0
+          },
+          "total_service_decisions": 15972,
+          "max_node_share": 1.0,
+          "node_with_max_share": "5",
+          "expert_with_max_share": "small",
+          "action_entropy_norm": -0.0,
+          "unique_actions_used": [
+            "5"
+          ]
+        },
+        "4000": {
+          "mec_selection_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 15972,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0
+          },
+          "expert_selection_counts": {
+            "large": 0,
+            "medium": 0,
+            "small": 15972,
+            "tm": 0,
+            "ts": 0
+          },
+          "total_service_decisions": 15972,
+          "max_node_share": 1.0,
+          "node_with_max_share": "5",
+          "expert_with_max_share": "small",
+          "action_entropy_norm": -0.0,
+          "unique_actions_used": [
+            "5"
+          ]
+        },
+        "4500": {
+          "mec_selection_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 15972,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0
+          },
+          "expert_selection_counts": {
+            "large": 0,
+            "medium": 0,
+            "small": 15972,
+            "tm": 0,
+            "ts": 0
+          },
+          "total_service_decisions": 15972,
+          "max_node_share": 1.0,
+          "node_with_max_share": "5",
+          "expert_with_max_share": "small",
+          "action_entropy_norm": -0.0,
+          "unique_actions_used": [
+            "5"
+          ]
+        },
+        "5000": {
+          "mec_selection_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 15972,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0
+          },
+          "expert_selection_counts": {
+            "large": 0,
+            "medium": 0,
+            "small": 15972,
+            "tm": 0,
+            "ts": 0
+          },
+          "total_service_decisions": 15972,
+          "max_node_share": 1.0,
+          "node_with_max_share": "5",
+          "expert_with_max_share": "small",
+          "action_entropy_norm": -0.0,
+          "unique_actions_used": [
+            "5"
+          ]
+        },
+        "5500": {
+          "mec_selection_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 15972,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0
+          },
+          "expert_selection_counts": {
+            "large": 0,
+            "medium": 0,
+            "small": 15972,
+            "tm": 0,
+            "ts": 0
+          },
+          "total_service_decisions": 15972,
+          "max_node_share": 1.0,
+          "node_with_max_share": "5",
+          "expert_with_max_share": "small",
+          "action_entropy_norm": -0.0,
+          "unique_actions_used": [
+            "5"
+          ]
+        },
+        "6000": {
+          "mec_selection_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 15972,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0
+          },
+          "expert_selection_counts": {
+            "large": 0,
+            "medium": 0,
+            "small": 15972,
+            "tm": 0,
+            "ts": 0
+          },
+          "total_service_decisions": 15972,
+          "max_node_share": 1.0,
+          "node_with_max_share": "5",
+          "expert_with_max_share": "small",
+          "action_entropy_norm": -0.0,
+          "unique_actions_used": [
+            "5"
+          ]
+        }
+      }
+    },
+    "09_logits_different_across_checkpoints": {
+      "pass": true,
+      "detail": {
+        "4000": {
+          "max_abs_diff": 0.3251514434814453,
+          "mean_abs_diff": 0.03395513445138931
+        },
+        "4500": {
+          "max_abs_diff": 0.5291967391967773,
+          "mean_abs_diff": 0.05507817491889
+        },
+        "5000": {
+          "max_abs_diff": 0.5956153869628906,
+          "mean_abs_diff": 0.061931245028972626
+        },
+        "5500": {
+          "max_abs_diff": 0.7693576812744141,
+          "mean_abs_diff": 0.0798347070813179
+        },
+        "6000": {
+          "max_abs_diff": 0.9584550857543945,
+          "mean_abs_diff": 0.09927461296319962
+        }
+      }
+    },
+    "10_discrete_actions_same_across_checkpoints": {
+      "pass": true,
+      "detail": {
+        "4000": {
+          "argmax_agreement_probe": 1.0,
+          "task_rows_different": 0
+        },
+        "4500": {
+          "argmax_agreement_probe": 1.0,
+          "task_rows_different": 0
+        },
+        "5000": {
+          "argmax_agreement_probe": 1.0,
+          "task_rows_different": 0
+        },
+        "5500": {
+          "argmax_agreement_probe": 1.0,
+          "task_rows_different": 0
+        },
+        "6000": {
+          "argmax_agreement_probe": 1.0,
+          "task_rows_different": 0
+        }
+      }
+    },
+    "11_dev300_task_actions_identical": {
+      "pass": true,
+      "detail": {
+        "4000": {
+          "journal_values_equal": true,
+          "per_task_values_equal": true
+        },
+        "4500": {
+          "journal_values_equal": true,
+          "per_task_values_equal": true
+        },
+        "5000": {
+          "journal_values_equal": true,
+          "per_task_values_equal": true
+        },
+        "5500": {
+          "journal_values_equal": true,
+          "per_task_values_equal": true
+        },
+        "6000": {
+          "journal_values_equal": true,
+          "per_task_values_equal": true
+        }
+      }
+    },
+    "12_no_action_mapping_anomaly": {
+      "pass": true,
+      "detail": {
+        "node5_mechanism_expert": "small (consistent for all tasks)",
+        "all_rows_no_feasible_count_zero": true,
+        "total_service_decisions": "15972 per checkpoint"
+      }
+    }
+  },
+  "selection": {
+    "protocol": "C1_LATE_3500_6000",
+    "candidate_episodes": [
+      3500,
+      4000,
+      4500,
+      5000,
+      5500,
+      6000
+    ],
+    "excluded_le_3000": true,
+    "criterion": "max unrounded Dev-300 avg_reward; tie higher SR; tie lower success mean single-step latency; tie earlier episode",
+    "all_avg_reward_identical": true,
+    "selected_episode": 3500,
+    "selected_checkpoint": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_3500.pt",
+    "selected_sha256": "767c64db7564ecdc7a11d681482342428d863c3442ec9e698a67e4304b414433",
+    "selected_metrics": {
+      "episode": 3500,
+      "avg_reward": 0.6229209586567609,
+      "sr": 0.4633333333333333,
+      "sr_pct": 46.33333333333333,
+      "n_success": 139,
+      "n_failure": 161,
+      "success_avg_single_step_latency_ms": 139.35846045125663,
+      "success_avg_cumulative_latency_ms": 5548.84282698132,
+      "sle_aux": 0.3180521383128984,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_3500.pt",
+      "checkpoint_sha256": "767c64db7564ecdc7a11d681482342428d863c3442ec9e698a67e4304b414433",
+      "eligible": true
+    },
+    "all_candidates": [
+      {
+        "episode": 3500,
+        "avg_reward": 0.6229209586567609,
+        "sr": 0.4633333333333333,
+        "sr_pct": 46.33333333333333,
+        "n_success": 139,
+        "n_failure": 161,
+        "success_avg_single_step_latency_ms": 139.35846045125663,
+        "success_avg_cumulative_latency_ms": 5548.84282698132,
+        "sle_aux": 0.3180521383128984,
+        "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_3500.pt",
+        "checkpoint_sha256": "767c64db7564ecdc7a11d681482342428d863c3442ec9e698a67e4304b414433",
+        "eligible": true
+      },
+      {
+        "episode": 4000,
+        "avg_reward": 0.6229209586567609,
+        "sr": 0.4633333333333333,
+        "sr_pct": 46.33333333333333,
+        "n_success": 139,
+        "n_failure": 161,
+        "success_avg_single_step_latency_ms": 139.35846045125663,
+        "success_avg_cumulative_latency_ms": 5548.84282698132,
+        "sle_aux": 0.3180521383128984,
+        "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_4000.pt",
+        "checkpoint_sha256": "6cf537bae9e2fb66c7b95497a4da581a70ad613a257c4cd1e04add119fb8ed0e",
+        "eligible": true
+      },
+      {
+        "episode": 4500,
+        "avg_reward": 0.6229209586567609,
+        "sr": 0.4633333333333333,
+        "sr_pct": 46.33333333333333,
+        "n_success": 139,
+        "n_failure": 161,
+        "success_avg_single_step_latency_ms": 139.35846045125663,
+        "success_avg_cumulative_latency_ms": 5548.84282698132,
+        "sle_aux": 0.3180521383128984,
+        "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_4500.pt",
+        "checkpoint_sha256": "d0484ffb561f771c3fea4651158a179ac4b393504aa2f31be30faef0409e3fc4",
+        "eligible": true
+      },
+      {
+        "episode": 5000,
+        "avg_reward": 0.6229209586567609,
+        "sr": 0.4633333333333333,
+        "sr_pct": 46.33333333333333,
+        "n_success": 139,
+        "n_failure": 161,
+        "success_avg_single_step_latency_ms": 139.35846045125663,
+        "success_avg_cumulative_latency_ms": 5548.84282698132,
+        "sle_aux": 0.3180521383128984,
+        "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_5000.pt",
+        "checkpoint_sha256": "e26911317e6ab5145f1316f63749ba11520048745c078b275525b6fa582ccebc",
+        "eligible": true
+      },
+      {
+        "episode": 5500,
+        "avg_reward": 0.6229209586567609,
+        "sr": 0.4633333333333333,
+        "sr_pct": 46.33333333333333,
+        "n_success": 139,
+        "n_failure": 161,
+        "success_avg_single_step_latency_ms": 139.35846045125663,
+        "success_avg_cumulative_latency_ms": 5548.84282698132,
+        "sle_aux": 0.3180521383128984,
+        "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-TD3/stage_5500.pt",
+        "checkpoint_sha256": "c182af86c9610986dd670218270400e5a43872fe0611082929ff7923cc5c7edb",
+        "eligible": true
+      },
+      {
+        "episode": 6000,
+        "avg_reward": 0.6229209586567609,
+        "sr": 0.4633333333333333,
+        "sr_pct": 46.33333333333333,
+        "n_success": 139,
+        "n_failure": 161,
+        "success_avg_single_step_latency_ms": 139.35846045125663,
+        "success_avg_cumulative_latency_ms": 5548.84282698132,
+        "sle_aux": 0.3180521383128984,
+        "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-TD3/stage_6000.pt",
+        "checkpoint_sha256": "13be23afd35e03f408da77e23d75b2ae82dc8993e86a8cc41181c6fe25342639",
+        "eligible": true
+      }
+    ],
+    "reason": "All six checkpoints yield exactly identical Dev-300 deterministic discrete actions (every service decision node5/small), hence identical aggregate metrics; tie rules select earliest eligible Episode 3500 (strictly >3000)."
+  },
+  "pairwise_vs_3500": {
+    "4000": {
+      "logits_max_abs_diff_vs_3500": 0.3251514434814453,
+      "logits_mean_abs_diff_vs_3500": 0.03395513445138931,
+      "argmax_agreement_vs_3500": 1.0,
+      "dev300_per_task_values_equal_3500": true,
+      "journal_values_equal_3500": true,
+      "n_task_rows_different_vs_3500": 0,
+      "actor_pi_weight_max_abs_diff_vs_3500": 0.0025325044989585876,
+      "actor_pi_weight_mean_abs_diff_vs_3500": 1.0692995490776086e-05
+    },
+    "4500": {
+      "logits_max_abs_diff_vs_3500": 0.5291967391967773,
+      "logits_mean_abs_diff_vs_3500": 0.05507817491889,
+      "argmax_agreement_vs_3500": 1.0,
+      "dev300_per_task_values_equal_3500": true,
+      "journal_values_equal_3500": true,
+      "n_task_rows_different_vs_3500": 0,
+      "actor_pi_weight_max_abs_diff_vs_3500": 0.00410393625497818,
+      "actor_pi_weight_mean_abs_diff_vs_3500": 1.7279543262928033e-05
+    },
+    "5000": {
+      "logits_max_abs_diff_vs_3500": 0.5956153869628906,
+      "logits_mean_abs_diff_vs_3500": 0.061931245028972626,
+      "argmax_agreement_vs_3500": 1.0,
+      "dev300_per_task_values_equal_3500": true,
+      "journal_values_equal_3500": true,
+      "n_task_rows_different_vs_3500": 0,
+      "actor_pi_weight_max_abs_diff_vs_3500": 0.004611223936080933,
+      "actor_pi_weight_mean_abs_diff_vs_3500": 1.9358825493598018e-05
+    },
+    "5500": {
+      "logits_max_abs_diff_vs_3500": 0.7693576812744141,
+      "logits_mean_abs_diff_vs_3500": 0.0798347070813179,
+      "argmax_agreement_vs_3500": 1.0,
+      "dev300_per_task_values_equal_3500": true,
+      "journal_values_equal_3500": true,
+      "n_task_rows_different_vs_3500": 0,
+      "actor_pi_weight_max_abs_diff_vs_3500": 0.005931481719017029,
+      "actor_pi_weight_mean_abs_diff_vs_3500": 2.4914276688587795e-05
+    },
+    "6000": {
+      "logits_max_abs_diff_vs_3500": 0.9584550857543945,
+      "logits_mean_abs_diff_vs_3500": 0.09927461296319962,
+      "argmax_agreement_vs_3500": 1.0,
+      "dev300_per_task_values_equal_3500": true,
+      "journal_values_equal_3500": true,
+      "n_task_rows_different_vs_3500": 0,
+      "actor_pi_weight_max_abs_diff_vs_3500": 0.0073495060205459595,
+      "actor_pi_weight_mean_abs_diff_vs_3500": 3.102734324306983e-05
+    }
+  },
+  "training_concentration": {
+    "episodes_5501_6000_max_node_share_mean": 0.9545825895019493,
+    "episodes_5501_6000_max_node_share_min": 0.6,
+    "episodes_4501_5000_max_node_share_mean": 0.9538107544386019,
+    "ep2500_to6000_max_node_share_target": "~95.48% late training (existing rerun report)"
+  }
+}

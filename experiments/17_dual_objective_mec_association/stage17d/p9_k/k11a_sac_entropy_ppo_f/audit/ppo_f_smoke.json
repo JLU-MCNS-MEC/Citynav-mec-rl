@@ -1,0 +1,34 @@
+{
+  "time": "2026-12-28 10:37:23",
+  "smoke_pass": true,
+  "episodes": 2,
+  "updates": 2,
+  "lr_consistency_ok": true,
+  "max_reward_identity_diff": 1.6653345369377348e-16,
+  "decomp_errors": [
+    {
+      "reward_decomposition_max_step_error": 0.0,
+      "reward_decomposition_max_episode_error": 0.0,
+      "joint_gae_identity_max_error": 4.440892098500626e-16,
+      "joint_return_identity_max_error": 4.440892098500626e-16
+    },
+    {
+      "reward_decomposition_max_step_error": 0.0,
+      "reward_decomposition_max_episode_error": 0.0,
+      "joint_gae_identity_max_error": 8.326672684688674e-17,
+      "joint_return_identity_max_error": 1.1102230246251565e-16
+    }
+  ],
+  "last_update_key": {
+    "asym_clip_actual_trigger_frac": 0.046296294778585434,
+    "asym_specific_trigger_frac": 0.046296294778585434,
+    "standard_clip_trigger_frac": 0.0,
+    "typeI_frac": 0.4444444477558136,
+    "typeII_frac": 0.0,
+    "policy_grad_diff_norm": 0.19735313951969147,
+    "policy_grad_cosine_vs_original_clip": 0.7703148336471342,
+    "loss_pi_delta_vs_original_clip": 0.001977258361876011,
+    "actual_ppo_epochs": 4
+  },
+  "note": "CPU smoke --episodes 2 --ppo-rollout 128, isolated under server smoke/pf_smoke; not mixed with formal training."
+}

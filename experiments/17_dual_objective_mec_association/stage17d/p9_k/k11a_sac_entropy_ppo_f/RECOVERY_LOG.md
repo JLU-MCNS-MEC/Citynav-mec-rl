@@ -1,0 +1,5 @@
+- 2026-12-28 10:35:30 SF_OPS LAUNCH S1 script=sf_sac_train.py gpu=2 pid=1353292 resume=None free=15914.0
+- 2026-12-28 10:35:30 SF_OPS LAUNCH S2 script=sf_sac_train.py gpu=2 pid=1353293 resume=None free=15914.0
+- 2026-12-28 10:36:15 SF_OPS EXIT_UNDONE S2 rows=0 recover_ckpt=None
+- 2026-12-28 10:35:30 SF_OPS bug: stale free snapshot allowed S1 and S2 to both launch on GPU2 while prior D2 + other users active. S2 startup CUDA OOM (0 history rows); S1 terminated at 4 history rows before first checkpoint (no checkpoint existed); prior D2/D3/D4 and other-user processes unaffected and kept running. Partial dirs archived to smoke/aborted_launch_20261228_103530; scheduler fixed to deduct each launched task's estimated memory from free_sim before next placement and require extra collocation margin; fresh Ep0 restart scheduled when safe GPU free exists.
+- 2026-12-28 10:34 SAC entropy smoke (K11-A-SAC-Entropy03, --smoke, CPU, 1 ep) DONE; real target_entropy=0.6907755=0.3*ln(10), update temperature loss recorded, alpha auto-tuned near 3e-4, lr=1e-4; smoke data isolated under server smoke/ and not mixed with formal.
