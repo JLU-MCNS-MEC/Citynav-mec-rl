@@ -1,0 +1,63 @@
+{
+  "schema": "k11a_bc_task_config_audit_v1",
+  "time": "2026-12-28 21:18:45",
+  "task_id": "sac_s3_resume",
+  "task_name": "K11-A-SAC-S3-Eta03-AlphaMax003-6000",
+  "algorithm": "sac",
+  "planned": {
+    "id": "sac_s3_resume",
+    "algorithm": "sac",
+    "task_name": "K11-A-SAC-S3-Eta03-AlphaMax003-6000",
+    "label": "SAC-S3-6000",
+    "run_dir": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-SAC-S3-Eta03-AlphaMax003-6000",
+    "mode": "resume_from_S3_ep4000",
+    "episodes": 6000,
+    "start_episode": 4000,
+    "end_episode": 6000,
+    "hidden_dims": [
+      256,
+      256,
+      256
+    ],
+    "actor_lr": 0.0001,
+    "critic_lr": 0.0001,
+    "alpha_lr": 0.0001,
+    "batch_size": 128,
+    "sac_eta": 0.3,
+    "sac_alpha_init": 0.0003,
+    "sac_alpha_min": 1e-05,
+    "sac_alpha_max": 0.003,
+    "sac_auto_alpha": true,
+    "resume_source_checkpoint": "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/runs/K11-A-SAC-S3-Eta03-AlphaMax003/stage_4000.pt",
+    "resume_source_last_checkpoint": "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/runs/K11-A-SAC-S3-Eta03-AlphaMax003/last.pt",
+    "resume_source_history": "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/runs/K11-A-SAC-S3-Eta03-AlphaMax003/history.jsonl",
+    "resume_source_dir": "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/runs/K11-A-SAC-S3-Eta03-AlphaMax003",
+    "resume_source_task_name": "K11-A-SAC-S3-Eta03-AlphaMax003",
+    "resume_source_experiment": "K11-A-TD3-SAC-Hyperparam",
+    "save_checkpoints": [
+      4500,
+      5000,
+      5500,
+      6000
+    ],
+    "milestones": [
+      4500,
+      5000,
+      5500,
+      6000
+    ]
+  },
+  "actual_effective_config_present": true,
+  "actual_fixed_lr_values": {
+    "actor": 0.0001,
+    "critic": 0.0001,
+    "dqn": 0.0001
+  },
+  "reward_family": "K10",
+  "state_dim": 159,
+  "hidden_dims": [
+    256,
+    256,
+    256
+  ]
+}
