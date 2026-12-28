@@ -1,0 +1,77 @@
+{
+  "experiment_name": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+  "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+  "algorithm": "ddpg",
+  "base_algorithm": "ddpg",
+  "hidden_dims": [
+    256,
+    256,
+    256
+  ],
+  "seed": 42,
+  "device_arg": "cuda",
+  "argv": [
+    "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/scripts/bb_train.py",
+    "--task-id",
+    "D4",
+    "--variant",
+    "K11-A",
+    "--algorithm",
+    "ddpg",
+    "--hidden-dims",
+    "256,256,256",
+    "--episodes",
+    "6000",
+    "--seed",
+    "42",
+    "--device",
+    "cuda",
+    "--out",
+    "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000",
+    "--save-every",
+    "100",
+    "--schedule",
+    "4000",
+    "--batch",
+    "64"
+  ],
+  "started_at": "2026-12-28 09:23:27",
+  "started_epoch": 1798421007.907166,
+  "gpu_visible": "0",
+  "gpu_index": "0",
+  "gpu_name": "NVIDIA GeForce RTX 5090",
+  "network_params": {
+    "q": 175114,
+    "qt": 175114,
+    "pi": 175371,
+    "pit": 175371
+  },
+  "batch_size": 64,
+  "fixed_lr": 0.001,
+  "task_id": "D4",
+  "lr_group": "1e-3",
+  "mode": "fresh_ep0",
+  "research_variables_only_changed": {
+    "fixed_lr": {
+      "old": 5e-05,
+      "new": 0.001
+    },
+    "episodes": {
+      "old": 5000,
+      "new": 6000
+    }
+  },
+  "fresh_from_episode0": true,
+  "smoke": false,
+  "episodes": 6000,
+  "schedule": 4000,
+  "status": "done",
+  "finished_at": "2026-12-28 13:34:17",
+  "finished_epoch": 1798436057.1180606,
+  "total_training_time_sec": 15049.210895061493,
+  "final_episode": 6000,
+  "n_updates": 93162,
+  "n_history_rows": 6000,
+  "first_gradient_update_batch_size": 64,
+  "history_contiguous": true
+}

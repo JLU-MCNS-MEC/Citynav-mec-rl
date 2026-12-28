@@ -1,0 +1,550 @@
+{
+  "task_id": "D4",
+  "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+  "algorithm": "ddpg",
+  "label": "DDPG-1e-3",
+  "lr_group": "1e-3",
+  "fixed_lr": 0.001,
+  "mode": "fresh_ep0",
+  "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000",
+  "errors": [],
+  "history_rows": 6000,
+  "contiguous_1_6000": true,
+  "rows_gt5000_name_mismatch": 0,
+  "nonfinite_count": 0,
+  "lr_deviation_episodes": 0,
+  "batch_deviation_episodes": 0,
+  "reward_formula_max_abs_error": 8.881784197001252e-16,
+  "reward_formula_bad_rows": 0,
+  "latency_identity_max_abs_error": 0.0,
+  "updates_rows": 93162,
+  "updates_lr_deviation_rows": 0,
+  "updates_batch_deviation_rows": 0,
+  "updates_nonfinite_count": 0,
+  "updates_audit_pass": true,
+  "continuity": {
+    "task_id": "D4",
+    "mode": "fresh_ep0",
+    "mixed_row_provenance_expected": false,
+    "fresh_origin": {
+      "experiment_name": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+      "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+      "algorithm": "ddpg",
+      "base_algorithm": "ddpg",
+      "variant": "K11-A",
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "episodes": 6000,
+      "seed": 42,
+      "batch_size": 64,
+      "fixed_lr": 0.001,
+      "task_id": "D4",
+      "lr_group": "1e-3",
+      "mode": "fresh_ep0",
+      "smoke": false,
+      "initialization": "independent random initialization from Episode 0 seed=42; no historical/Baseline-Final/other-task weights, optimizer or replay loaded",
+      "argv": [
+        "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/scripts/bb_train.py",
+        "--task-id",
+        "D4",
+        "--variant",
+        "K11-A",
+        "--algorithm",
+        "ddpg",
+        "--hidden-dims",
+        "256,256,256",
+        "--episodes",
+        "6000",
+        "--seed",
+        "42",
+        "--device",
+        "cuda",
+        "--out",
+        "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000",
+        "--save-every",
+        "100",
+        "--schedule",
+        "4000",
+        "--batch",
+        "64"
+      ],
+      "time": "2026-12-28 09:23:07"
+    }
+  },
+  "action_concentration": {
+    "n_rows": 6000,
+    "entropy_mean_all": 0.4491938528332274,
+    "entropy_mean_last500": 0.08990118730004683,
+    "max_node_share_mean_all": 0.6770358468527854,
+    "max_node_share_mean_last500": 0.9545825895019493,
+    "max_node_share_max": 1.0,
+    "high_concentration_episode_count": 2802,
+    "high_rule": "max_node_share>=0.8 or normalized_entropy<=0.3",
+    "missing_distribution_rows": 0
+  },
+  "stability": {
+    "q_last": 0.913001298904419,
+    "q_mean_last500": 0.9180026080608368,
+    "q_std_last500": 0.010046544113593337,
+    "q_max": 0.9599723815917969,
+    "target_q_last": 0.9154922962188721,
+    "td_abs_mean_last500": 0.006106023879721761,
+    "td_abs_max": 0.07609240710735321,
+    "critic_loss_mean_last500": 5.847462044584972e-05,
+    "critic_loss_max": 0.02570899948477745,
+    "actor_loss_mean_last500": -0.9180399984121322,
+    "actor_loss_max_abs": 0.9613692760467529,
+    "grad_norm_mean_last500": 0.005005077263763617,
+    "grad_norm_max": 0.09780868405436266,
+    "q_value_divergence_warning": false
+  },
+  "checkpoints": [
+    {
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000/stage_500.pt",
+      "episode_expected": 500,
+      "exists": true,
+      "episode": 500,
+      "experiment_name": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+      "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+      "algorithm": "ddpg",
+      "fixed_lr_value": 0.001,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "param_count": 700970,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.001
+        ],
+        "opt_pi": [
+          0.001
+        ]
+      },
+      "has_state": true,
+      "has_rng": true,
+      "replay_size": 33609,
+      "replay_cap": null,
+      "sha256": "9c9977e9c2120cd6d7db8f3865358cf51825d3dc45c6fb0f6e6ca5332e207cb7",
+      "bytes": 69334305,
+      "source_metadata_allowed": false,
+      "role": "stage_500.pt",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000/stage_1000.pt",
+      "episode_expected": 1000,
+      "exists": true,
+      "episode": 1000,
+      "experiment_name": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+      "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+      "algorithm": "ddpg",
+      "fixed_lr_value": 0.001,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "param_count": 700970,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.001
+        ],
+        "opt_pi": [
+          0.001
+        ]
+      },
+      "has_state": true,
+      "has_rng": true,
+      "replay_size": 50000,
+      "replay_cap": null,
+      "sha256": "6265602322799c7f212956c2c5de3ad2beb2a4d45449481ae1c244fc658ec4d8",
+      "bytes": 100395617,
+      "source_metadata_allowed": false,
+      "role": "stage_1000.pt",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000/stage_1500.pt",
+      "episode_expected": 1500,
+      "exists": true,
+      "episode": 1500,
+      "experiment_name": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+      "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+      "algorithm": "ddpg",
+      "fixed_lr_value": 0.001,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "param_count": 700970,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.001
+        ],
+        "opt_pi": [
+          0.001
+        ]
+      },
+      "has_state": true,
+      "has_rng": true,
+      "replay_size": 50000,
+      "replay_cap": null,
+      "sha256": "608662cf21a2671f5fbf936d9bc9ef986244235e281b9c8aaf4b4c66a3e3ef18",
+      "bytes": 100434657,
+      "source_metadata_allowed": false,
+      "role": "stage_1500.pt",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000/stage_2000.pt",
+      "episode_expected": 2000,
+      "exists": true,
+      "episode": 2000,
+      "experiment_name": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+      "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+      "algorithm": "ddpg",
+      "fixed_lr_value": 0.001,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "param_count": 700970,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.001
+        ],
+        "opt_pi": [
+          0.001
+        ]
+      },
+      "has_state": true,
+      "has_rng": true,
+      "replay_size": 50000,
+      "replay_cap": null,
+      "sha256": "1c2446e70fffbe64c59fafc7254b6e4addd89b3890c2651379f0f5b7197a2017",
+      "bytes": 100412065,
+      "source_metadata_allowed": false,
+      "role": "stage_2000.pt",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000/stage_2500.pt",
+      "episode_expected": 2500,
+      "exists": true,
+      "episode": 2500,
+      "experiment_name": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+      "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+      "algorithm": "ddpg",
+      "fixed_lr_value": 0.001,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "param_count": 700970,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.001
+        ],
+        "opt_pi": [
+          0.001
+        ]
+      },
+      "has_state": true,
+      "has_rng": true,
+      "replay_size": 50000,
+      "replay_cap": null,
+      "sha256": "77a3e1a5ba91f48ac195cc9e00971e8b43552731763c03e7bd78b4b5183cb695",
+      "bytes": 100405281,
+      "source_metadata_allowed": false,
+      "role": "stage_2500.pt",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000/stage_3000.pt",
+      "episode_expected": 3000,
+      "exists": true,
+      "episode": 3000,
+      "experiment_name": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+      "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+      "algorithm": "ddpg",
+      "fixed_lr_value": 0.001,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "param_count": 700970,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.001
+        ],
+        "opt_pi": [
+          0.001
+        ]
+      },
+      "has_state": true,
+      "has_rng": true,
+      "replay_size": 50000,
+      "replay_cap": null,
+      "sha256": "7bae387f9bdb623fef10379ab35d0002381d2e9a799e25f663e1d435c32e8c36",
+      "bytes": 100357089,
+      "source_metadata_allowed": false,
+      "role": "stage_3000.pt",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000/stage_3500.pt",
+      "episode_expected": 3500,
+      "exists": true,
+      "episode": 3500,
+      "experiment_name": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+      "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+      "algorithm": "ddpg",
+      "fixed_lr_value": 0.001,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "param_count": 700970,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.001
+        ],
+        "opt_pi": [
+          0.001
+        ]
+      },
+      "has_state": true,
+      "has_rng": true,
+      "replay_size": 50000,
+      "replay_cap": null,
+      "sha256": "1ae1810033bc9c68320749416cd3020519ffd4cb9accd15e5b3907b4a165449d",
+      "bytes": 100357985,
+      "source_metadata_allowed": false,
+      "role": "stage_3500.pt",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000/stage_4000.pt",
+      "episode_expected": 4000,
+      "exists": true,
+      "episode": 4000,
+      "experiment_name": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+      "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+      "algorithm": "ddpg",
+      "fixed_lr_value": 0.001,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "param_count": 700970,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.001
+        ],
+        "opt_pi": [
+          0.001
+        ]
+      },
+      "has_state": true,
+      "has_rng": true,
+      "replay_size": 50000,
+      "replay_cap": null,
+      "sha256": "838bd631f94e44d5de177b74e6aa98348724bf9f6a0f92f62b0f40e08d353ca8",
+      "bytes": 100324641,
+      "source_metadata_allowed": false,
+      "role": "stage_4000.pt",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000/stage_4500.pt",
+      "episode_expected": 4500,
+      "exists": true,
+      "episode": 4500,
+      "experiment_name": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+      "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+      "algorithm": "ddpg",
+      "fixed_lr_value": 0.001,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "param_count": 700970,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.001
+        ],
+        "opt_pi": [
+          0.001
+        ]
+      },
+      "has_state": true,
+      "has_rng": true,
+      "replay_size": 50000,
+      "replay_cap": null,
+      "sha256": "6f5445f7d130bdee8b97ea890cee197117895ac01515ad3cfb34a6eb9957f5e2",
+      "bytes": 100266209,
+      "source_metadata_allowed": false,
+      "role": "stage_4500.pt",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000/stage_5000.pt",
+      "episode_expected": 5000,
+      "exists": true,
+      "episode": 5000,
+      "experiment_name": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+      "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+      "algorithm": "ddpg",
+      "fixed_lr_value": 0.001,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "param_count": 700970,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.001
+        ],
+        "opt_pi": [
+          0.001
+        ]
+      },
+      "has_state": true,
+      "has_rng": true,
+      "replay_size": 50000,
+      "replay_cap": null,
+      "sha256": "dac9b79c2f53f2cb55f2700bb44286cba2f8df7b1a2bb41470c31e4350abf026",
+      "bytes": 100305825,
+      "source_metadata_allowed": false,
+      "role": "stage_5000.pt",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000/stage_5500.pt",
+      "episode_expected": 5500,
+      "exists": true,
+      "episode": 5500,
+      "experiment_name": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+      "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+      "algorithm": "ddpg",
+      "fixed_lr_value": 0.001,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "param_count": 700970,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.001
+        ],
+        "opt_pi": [
+          0.001
+        ]
+      },
+      "has_state": true,
+      "has_rng": true,
+      "replay_size": 50000,
+      "replay_cap": null,
+      "sha256": "7207f7d83f5eaa3e11ec9bbd8dd1627654e427bd00bb8b76e10a0d86e8a98608",
+      "bytes": 100319905,
+      "source_metadata_allowed": false,
+      "role": "stage_5500.pt",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000/stage_6000.pt",
+      "episode_expected": 6000,
+      "exists": true,
+      "episode": 6000,
+      "experiment_name": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+      "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+      "algorithm": "ddpg",
+      "fixed_lr_value": 0.001,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "param_count": 700970,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.001
+        ],
+        "opt_pi": [
+          0.001
+        ]
+      },
+      "has_state": true,
+      "has_rng": true,
+      "replay_size": 50000,
+      "replay_cap": null,
+      "sha256": "b6e646daedb905064243c72b1905485afe208208c9be5a4fa349e9a480f22d08",
+      "bytes": 100293857,
+      "source_metadata_allowed": false,
+      "role": "stage_6000.pt",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000/last.pt",
+      "episode_expected": 6000,
+      "exists": true,
+      "episode": 6000,
+      "experiment_name": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+      "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+      "algorithm": "ddpg",
+      "fixed_lr_value": 0.001,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "param_count": 700970,
+      "optimizer_lrs": {
+        "opt_q": [
+          0.001
+        ],
+        "opt_pi": [
+          0.001
+        ]
+      },
+      "has_state": true,
+      "has_rng": true,
+      "replay_size": 50000,
+      "replay_cap": null,
+      "sha256": "b6e646daedb905064243c72b1905485afe208208c9be5a4fa349e9a480f22d08",
+      "bytes": 100293857,
+      "source_metadata_allowed": false,
+      "role": "last.pt",
+      "pass": true,
+      "errors": []
+    }
+  ],
+  "pass": true,
+  "audit_seconds": 13.6
+}
