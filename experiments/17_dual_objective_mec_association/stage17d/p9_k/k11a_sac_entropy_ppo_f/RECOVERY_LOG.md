@@ -37,3 +37,8 @@
 - 2026-12-28 13:54:31 SF_OPS LAUNCH SACDEV_S1_4000 script=sf_eval_worker.py gpu=0 pid=1550302 resume=None free=18260.0
 - 2026-12-28 14:05:50 SF_OPS DONE SACDEV_S1_4000 complete=True
 - 2026-12-28 14:05:50 SF_OPS LAUNCH SACDEV_S2_3000 script=sf_eval_worker.py gpu=0 pid=1564374 resume=None free=18438.0
+- 2026-12-28 14:18:39 SF_OPS DONE SACDEV_S2_3000 complete=True
+- 2026-12-28 14:18:39 SF_OPS LAUNCH SACDEV_S2_3500 script=sf_eval_worker.py gpu=0 pid=1580296 resume=None free=18417.0
+- 2026-12-28 14:30:43 SF_OPS DONE SACDEV_S2_3500 complete=True
+- 2026-12-28 14:30:44 SF_OPS LAUNCH SACDEV_S2_4000 script=sf_eval_worker.py gpu=0 pid=1593422 resume=None free=18285.0
+- 2026-12-28 14:42:48 SF_OPS DONE SACDEV_S2_4000 complete=True
