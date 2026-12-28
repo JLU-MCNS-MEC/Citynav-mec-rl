@@ -297,7 +297,8 @@ def export_task(tid,milestone=None,final=False,out_root=None):
     rp=outdir/("final_report.md" if final else f"stage_report.md")
     hc.write_text_atomic(rp,"\n".join(L))
     if final:
-        shutil.copy2(rp,outdir/"final_report.md")
+        dst=outdir/"final_report.md"
+        if rp.resolve()!=dst.resolve(): shutil.copy2(rp,dst)
     # curves plot (also stage plot under plots/stages)
     png,pdf=plot_stage(tid,rows,curves,hc.ROOT,milestone)
     sdir=outdir/"plots"; sdir.mkdir(exist_ok=True)
