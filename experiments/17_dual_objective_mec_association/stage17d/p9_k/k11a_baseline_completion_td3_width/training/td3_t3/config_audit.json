@@ -1,0 +1,48 @@
+{
+  "schema": "k11a_bc_task_config_audit_v1",
+  "time": "2026-12-28 21:26:58",
+  "task_id": "td3_t3",
+  "task_name": "K11-A-TD3-T3-128-128-128",
+  "algorithm": "td3",
+  "planned": {
+    "id": "td3_t3",
+    "algorithm": "td3",
+    "task_name": "K11-A-TD3-T3-128-128-128",
+    "label": "TD3-T3-128-128-128",
+    "run_dir": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-TD3-T3-128-128-128",
+    "mode": "fresh_ep0",
+    "episodes": 5000,
+    "start_episode": 0,
+    "hidden_dims": [
+      128,
+      128,
+      128
+    ],
+    "actor_lr": 0.0001,
+    "critic_lr": 0.0001,
+    "lr_schedule": "fixed",
+    "batch_size": 128,
+    "seed": 42,
+    "milestones": [
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+    ],
+    "closed_loop": false
+  },
+  "actual_effective_config_present": true,
+  "actual_fixed_lr_values": {
+    "actor": 0.0001,
+    "critic": 0.0001,
+    "dqn": 0.0001
+  },
+  "reward_family": "K10",
+  "state_dim": 159,
+  "hidden_dims": [
+    128,
+    128,
+    128
+  ]
+}
