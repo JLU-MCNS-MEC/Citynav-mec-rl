@@ -1,10 +1,10 @@
 【K11-A-DDQN-DDPG-B64-LR-Compare-6000 实验进展】
-北京时间：2026-12-28 14:14:23；触发：autopilot_final_confirm
+北京时间：2026-12-28 14:16:07；触发：autopilot_final_complete
 
-一、GPU资源（快照 2026-12-28 14:14:23）
-- GPU0：利用率 88.0%；显存 21851/32607 MiB（free 10261 MiB）；本实验：无任务；其他进程4个(显存21658MiB)
-- GPU1：利用率 89.0%；显存 22158/32607 MiB（free 9954 MiB）；本实验：无任务；其他进程4个(显存21965MiB)
-- GPU2：利用率 91.0%；显存 22092/32607 MiB（free 10020 MiB）；本实验：无任务；其他进程4个(显存21900MiB)
+一、GPU资源（快照 2026-12-28 14:16:06）
+- GPU0：利用率 90.0%；显存 21856/32607 MiB（free 10256 MiB）；本实验：无任务；其他进程4个(显存21663MiB)
+- GPU1：利用率 82.0%；显存 16414/32607 MiB（free 15698 MiB）；本实验：无任务；其他进程3个(显存16307MiB)
+- GPU2：利用率 91.0%；显存 22031/32607 MiB（free 10080 MiB）；本实验：无任务；其他进程4个(显存21838MiB)
 
 二、四组训练进度
 D1（DDQN-5e-5 / K11-A-DDQN-B64-LR5e5-6000）：
@@ -47,7 +47,7 @@ D4（DDPG-1e-3 / K11-A-DDPG-B64-LR1e3-6000）：
 四、阶段、计划与GitHub推送
 - 预检查：2/2 smoke 通过（1e-3 DDQN/DDPG，实际 LR=0.001，Batch=64，临时目录已清理）；strict resume 校验通过（D1/D2 旧5000检查点含 policy/optimizer/replay/RNG/state，history 1..5000 连续继承）。
 - 优先级：['D3', 'D4', 'D1', 'D2']；max_concurrent=3；max_per_gpu=1；运行中=''；等待资源=''
-- 已完成阶段：['final', 'init', 'stage_D3_ep1000', 'stage_D3_ep2000', 'stage_D3_ep3000', 'stage_D3_ep4000', 'stage_D3_ep5000', 'stage_D4_ep1000', 'stage_D4_ep2000', 'stage_D4_ep3000', 'stage_D4_ep4000', 'stage_D4_ep5000', 'task_D1_final', 'task_D2_final', 'task_D3_final', 'task_D4_final']；GitHub 最后推送：stage=final commit=cb3fcc60e15adb5200b007b86a5088af5c3bf4c6 remote_verified=True
+- 已完成阶段：['final', 'final_manifest', 'init', 'stage_D3_ep1000', 'stage_D3_ep2000', 'stage_D3_ep3000', 'stage_D3_ep4000', 'stage_D3_ep5000', 'stage_D4_ep1000', 'stage_D4_ep2000', 'stage_D4_ep3000', 'stage_D4_ep4000', 'stage_D4_ep5000', 'task_D1_final', 'task_D2_final', 'task_D3_final', 'task_D4_final']；GitHub 最后推送：stage=final_manifest commit=aff877e2f7427cc7699650f6a3e8c9992363a974 remote_verified=True
 - 下一阶段：四组训练继续；各组完成1000/2000/.../6000里程碑时自动推送阶段统计/报告/曲线；四组均完成6000后进行完整性审计、训练窗口统计、稳定性诊断、图1–6、最终报告、Manifest 并推Stage4，随后仅停止本实验自身服务。
 
 五、预计完成时间
@@ -59,4 +59,4 @@ D4（DDPG-1e-3 / K11-A-DDPG-B64-LR1e3-6000）：
 
 六、异常与修复
 - 无异常（GPT/训练/调度/汇报心跳正常；未触碰其他用户及既有实验）
-- 自动化：ops pid=1285151 心跳=2026-12-28 14:13:48 状态=all_train_done；watchdog 最近检查=2026-12-28 14:09:46 checks=15 failed=0；autopilot 状态=running 更新=2026-12-28 14:14:22
+- 自动化：ops pid=1285151 心跳=2026-12-28 14:15:18 状态=stopped；watchdog 最近检查=2026-12-28 14:14:47 checks=15 failed=0；autopilot 状态=running 更新=2026-12-28 14:14:49

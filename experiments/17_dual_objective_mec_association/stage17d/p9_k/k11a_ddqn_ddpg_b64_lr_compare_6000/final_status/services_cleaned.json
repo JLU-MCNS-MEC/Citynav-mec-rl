@@ -1,0 +1,27 @@
+{
+  "time": "2026-12-28 14:16:06",
+  "ok": false,
+  "stop_flags": [
+    "STOP_OPS",
+    "STOP_WATCHDOG"
+  ],
+  "pids_at_request": {
+    "ops": 1285151,
+    "watchdog": 1287267
+  },
+  "alive_after": {
+    "ops": false,
+    "watchdog": true
+  },
+  "sigterm_after_stop_flag": [],
+  "own_training_alive": [],
+  "crontab_cleanup": {
+    "ok": true,
+    "removed": [
+      "*/30 * * * * cd /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000 && /home/zhangty/envs/citynav-mec/bin/python -I scripts/cmp_state.py --report --trigger cron_30min >> /data/citynav_mec/logs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/report_cron.log 2>&1 # K11-A-DDQN-DDPG-LR-Compare-6000-report"
+    ],
+    "kept_count": 17,
+    "error": ""
+  },
+  "note": "Own services only stopped after all 4 trainings complete; no other users/experiments touched; training processes never killed."
+}
