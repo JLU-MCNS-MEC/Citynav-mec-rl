@@ -1,7 +1,7 @@
 # K11-A-PPO-E-LR5 — Acceptance Checklist
 
-- Generated (Beijing): 2026-12-28 08:12:32
-- Total checks: 26; passed: 25; failed: ['github_final_push_and_remote_verification']
+- Generated (Beijing): 2026-12-28 08:22:34
+- Total checks: 26; passed: 26; failed: []
 
 | # | Check | Pass | Detail |
 |---:|---|---|---|
@@ -29,7 +29,7 @@
 | 22 | `scope_no_val_unseen_or_test` | **True** | no val_unseen/test dirs |
 | 23 | `prior_experiments_preserved` | **True** | baseline_status=all_eval_done bb_status=all_train_done (only read; untouched) |
 | 24 | `report_and_watchdog_artifacts` | **True** | monitor latest, watchdog state, recovery log present |
-| 25 | `github_final_push_and_remote_verification` | **False** | PENDING after Stage4 final push; recorded by --record-results-commit |
+| 25 | `github_final_push_and_remote_verification` | **True** | stage1/2/3/4 remote verified; stage4 commit=aa5a0fa56aa9dbffc37c7a0e949745cc942302f4; tree_match=True; checked_files=212 |
 | 26 | `github_stage1_stage2_stage3_verified` | **True** | stage1=e18c2c3fa5e25efc237f4f230cb9041fb8973427/True; stage2=['2_ppo_e', '2_ppo_lr5_decay', '2_ppo_lr5_fixed'] ok=True; stage3=['3_ppo_e', '3_ppo_lr5_decay'] ok=True |
 
 ## Scope notes

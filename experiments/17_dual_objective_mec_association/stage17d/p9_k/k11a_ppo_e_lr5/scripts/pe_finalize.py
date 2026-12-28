@@ -43,6 +43,30 @@ def png_dpi_ok(p, min_dpi=299.5):
     return False, None
 
 
+def write_acceptance_outputs(man):
+    """Recompute acceptance summary and rewrite checklist JSON/Markdown from manifest checks."""
+    checks = man.get("acceptance_checks") or []
+    summary = {"total": len(checks), "passed": sum(1 for c in checks if c.get("pass")),
+               "failed": [c.get("id") for c in checks if not c.get("pass")]}
+    man["acceptance_summary"] = summary
+    pc.write_json_atomic(CHECKLIST_JSON, {"time": pc.now_bjt(), "experiment": pc.EXP, "checks": checks, "summary": summary})
+    L = ["# K11-A-PPO-E-LR5 — Acceptance Checklist", "",
+         f"- Generated (Beijing): {pc.now_bjt()}",
+         f"- Total checks: {len(checks)}; passed: {summary['passed']}; failed: {summary['failed']}", "",
+         "| # | Check | Pass | Detail |", "|---:|---|---|---|"]
+    for i, c in enumerate(checks, 1):
+        det = str(c.get("detail", "")).replace("|", "/")
+        if len(det) > 230: det = det[:227] + "..."
+        L.append(f"| {i} | `{c.get('id')}` | **{c.get('pass')}** | {det} |")
+    L += ["", "## Scope notes", "",
+          "- Three fresh Ep0 seed42 trainings to 6000 each: PPO-E, PPO-LR5-Decay, PPO-LR5-Fixed; no historical weight/optimizer/rollout loading.",
+          "- Original reward/state/action/experts/predictors unchanged; PPO-E keeps 10-dim action space and adds decision-time dominance mask only.",
+          "- PPO-E always C1+Val-Seen; LR5 groups only if pre-registered conditions met; all training retained and reported.",
+          "- Historical experiments read-only; no Val-Unseen/Test; no automatic replacement of prior baselines.", ""]
+    pc.write_text_atomic(CHECKLIST_MD, "\n".join(L))
+    return summary
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prepare", action="store_true")
@@ -67,6 +91,7 @@ def main():
                 if c.get("id") == "github_final_push_and_remote_verification":
                     c["pass"] = True
                     c["detail"] = f"stage1/2/3/4 remote verified; stage4 commit={sha}; tree_match={st.get('tree_match')}; checked_files={len(st.get('checked_files') or [])}"
+            write_acceptance_outputs(man)
             man["updated_at"] = pc.now_bjt(); pc.write_json_atomic(MANIFEST_P, man)
             pc.write_json_atomic(pc.FINAL / "results_commit.json", {"commit": sha, "verified": True, "time": pc.now_bjt(),
                                                                      "push_method": st.get("push_method"), "remote_commit": st.get("remote_commit")})
@@ -78,6 +103,7 @@ def main():
             man.setdefault("github", {})["finalization_commit"] = sha
             man["github"]["finalization_remote_verified"] = True
             man["status"] = "completed"; man["completed_at"] = pc.now_bjt(); man["updated_at"] = pc.now_bjt()
+            write_acceptance_outputs(man)
             pc.write_json_atomic(MANIFEST_P, man)
             pc.write_json_atomic(pc.FINAL / "final_commit.json", {"finalization_commit": sha, "verified": True, "recorded_at": pc.now_bjt()})
             print(json.dumps({"recorded_final_commit": sha})); return

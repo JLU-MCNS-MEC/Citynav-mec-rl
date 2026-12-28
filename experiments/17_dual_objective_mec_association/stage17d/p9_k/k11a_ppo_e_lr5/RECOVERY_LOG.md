@@ -87,3 +87,4 @@
 - 2026-12-28 06:51:40 EVAL_DONE val_seen:ppo_e rows=2498 audit_pass=True avg_reward=0.6837009235989836
 - 2026-12-28 07:34:43 EVAL_DONE val_seen:ppo_lr5_decay rows=2498 audit_pass=True avg_reward=0.6985019334389014
 - 2026-12-28 07:41: Stage4 selective push failed because logs/RECOVERY_LOG.md is ignored by shared .gitignore. Copied recovery log to non-ignored root RECOVERY_LOG.md (inside experiment dir) and pointed Stage4 key list there; own autopilot restarted only. No other experiments affected.
+- 2026-12-28 08:22: Stage4 initial 4/4_manifest/4_final commits already pushed & remote-verified. A local checklist bookkeeping bug left acceptance summary at 25/26 (github_final_push_and_remote_verification=false) even after verified pushes; fixed pe_finalize record methods to recompute summary/checklist (now 26/26) and restored stale final_running on autopilot restart. Pushing corrected manifest/acceptance checklist as 4_final_fix; no scientific result/data changed.
