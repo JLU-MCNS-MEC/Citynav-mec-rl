@@ -1,6 +1,6 @@
 # SAC-S3 Resume Audit (Episode 4000 → 6000)
 
-- Generated: 2026-12-29 00:20:29
+- Generated: 2026-12-29 00:54:33
 - Status: **complete**
 - Source S3 checkpoint: `/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/runs/K11-A-SAC-S3-Eta03-AlphaMax003/stage_4000.pt`; SHA256 `d69959e53ec0459ccc5417e828461649e2ee258d590d43179cc90be3ecff43d1`
 - Source `last.pt` SHA256: `d69959e53ec0459ccc5417e828461649e2ee258d590d43179cc90be3ecff43d1` (stage_4000 == last: True)
