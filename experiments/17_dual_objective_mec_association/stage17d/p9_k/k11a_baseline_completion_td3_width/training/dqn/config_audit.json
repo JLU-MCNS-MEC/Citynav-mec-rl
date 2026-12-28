@@ -1,0 +1,51 @@
+{
+  "schema": "k11a_bc_task_config_audit_v1",
+  "time": "2026-12-28 21:21:56",
+  "task_id": "dqn",
+  "task_name": "K11-A-DQN-B64-LR1e3-6000",
+  "algorithm": "dqn",
+  "planned": {
+    "id": "dqn",
+    "algorithm": "dqn",
+    "task_name": "K11-A-DQN-B64-LR1e3-6000",
+    "label": "Standard-DQN",
+    "run_dir": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000",
+    "mode": "fresh_ep0",
+    "episodes": 6000,
+    "start_episode": 0,
+    "hidden_dims": [
+      256,
+      256,
+      256
+    ],
+    "learning_rate": 0.001,
+    "lr_schedule": "fixed",
+    "batch_size": 64,
+    "seed": 42,
+    "aligned_to_ddqn_d3": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000",
+    "aligned_to_ddqn_d3_task": "K11-A-DDQN-B64-LR1e3-6000",
+    "milestones": [
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000
+    ],
+    "fixed_lr": 0.001,
+    "lr_group": "1e-3"
+  },
+  "actual_effective_config_present": true,
+  "actual_fixed_lr_values": {
+    "actor": 0.001,
+    "critic": 0.001,
+    "dqn": 0.001
+  },
+  "reward_family": "K10",
+  "state_dim": 159,
+  "hidden_dims": [
+    256,
+    256,
+    256
+  ]
+}
