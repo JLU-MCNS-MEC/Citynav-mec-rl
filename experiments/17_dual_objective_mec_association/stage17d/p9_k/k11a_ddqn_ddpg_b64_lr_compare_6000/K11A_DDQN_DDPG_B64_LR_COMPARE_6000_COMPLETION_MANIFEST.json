@@ -1,0 +1,234 @@
+{
+  "schema": "k11a_ddqn_ddpg_b64_lr_compare_6000_completion_manifest_v1",
+  "experiment": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+  "generated_at_bjt": "2026-12-28 14:10:47",
+  "stage": "prepare",
+  "results_commit": null,
+  "github_branch": null,
+  "github_remote_verified": false,
+  "github_remote_verified_at": null,
+  "github_links": {},
+  "final_report": "K11A_DDQN_DDPG_B64_LR_COMPARE_6000_FINAL_REPORT.md",
+  "manifest": "K11A_DDQN_DDPG_B64_LR_COMPARE_6000_COMPLETION_MANIFEST.json",
+  "acceptance_checklist": "ACCEPTANCE_CHECKLIST.md",
+  "acceptance": {
+    "passed": 20,
+    "total": 21,
+    "all_pass": false,
+    "failed": [
+      "A20"
+    ]
+  },
+  "tasks": {
+    "D1": {
+      "task_name": "K11-A-DDQN-B64-LR5e5-6000",
+      "algorithm": "ddqn",
+      "fixed_lr": 5e-05,
+      "mode": "resume_5000",
+      "server_run_dir": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR5e5-6000",
+      "history_rows": 6000,
+      "audit_pass": true,
+      "last500_avg_reward": "0.6783803192736466",
+      "last500_sr_pct": "53.800000000000004",
+      "last500_L_success_ms": "119.69990842151611",
+      "last500_C_success_ms": "5698.198093919603",
+      "last500_training_sle_proxy": "0.3931032608557547"
+    },
+    "D2": {
+      "task_name": "K11-A-DDPG-B64-LR5e5-6000",
+      "algorithm": "ddpg",
+      "fixed_lr": 5e-05,
+      "mode": "resume_5000",
+      "server_run_dir": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR5e5-6000",
+      "history_rows": 6000,
+      "audit_pass": true,
+      "last500_avg_reward": "0.6636004241113039",
+      "last500_sr_pct": "43.2",
+      "last500_L_success_ms": "122.6411717256411",
+      "last500_C_success_ms": "4794.679155814126",
+      "last500_training_sle_proxy": "0.31279278108267683"
+    },
+    "D3": {
+      "task_name": "K11-A-DDQN-B64-LR1e3-6000",
+      "algorithm": "ddqn",
+      "fixed_lr": 0.001,
+      "mode": "fresh_ep0",
+      "server_run_dir": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000",
+      "history_rows": 6000,
+      "audit_pass": true,
+      "last500_avg_reward": "0.6233645158760571",
+      "last500_sr_pct": "45.0",
+      "last500_L_success_ms": "136.21469042584556",
+      "last500_C_success_ms": "5918.083689583611",
+      "last500_training_sle_proxy": "0.31208262594383135"
+    },
+    "D4": {
+      "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+      "algorithm": "ddpg",
+      "fixed_lr": 0.001,
+      "mode": "fresh_ep0",
+      "server_run_dir": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000",
+      "history_rows": 6000,
+      "audit_pass": true,
+      "last500_avg_reward": "0.5994555939336617",
+      "last500_sr_pct": "40.400000000000006",
+      "last500_L_success_ms": "147.70224716636199",
+      "last500_C_success_ms": "6276.102022233963",
+      "last500_training_sle_proxy": "0.26973865732577695"
+    }
+  },
+  "server_paths": {
+    "experiment_data_root": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000",
+    "logs_root": "/data/citynav_mec/logs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000",
+    "checkpoint_manifest": "checkpoint_manifest.csv"
+  },
+  "reproduce": {
+    "train_cmd_examples": "training_command.txt in each task run dir (bb_train.py --task-id Dx ...); see README.md and configs/config.json",
+    "analysis": "python -I scripts/cmp_analysis.py && python -I scripts/cmp_plots.py && python -I scripts/cmp_report.py && python -I scripts/cmp_finalize.py --stage prepare",
+    "audit": "python -I scripts/cmp_audit.py --task all",
+    "env": "/home/zhangty/envs/citynav-mec/bin/python"
+  },
+  "scope": "Training only. No Dev-300, C1, Val-Seen, Val-Unseen, Test, closed-loop, new PPO/SAC/TD3, fixed-policy tests.",
+  "limitations": [
+    "D1/D2 Ep1-5000 are inherited verbatim from prior K11-A-DDQN-DDPG-B64-LR5e5 experiment; Ep5001-6000 are new strict-resume continuation.",
+    "Single seed seed=42 only; no repeated seeds or statistical significance claims.",
+    "Training-side metrics only; no closed-loop conclusions."
+  ],
+  "artifacts": {
+    "figures_png_pdf": "plots/ (fig1..fig6 + fig1 fixed y=0.5-1.0 version; 320 dpi PNG + PDF)",
+    "plot_sources": "plots/source/fig*_source.csv; plots/plot_manifest.json",
+    "data": "data/training_reward_curves_m100_m150_m200.csv; training_sr_latency_m100_m200.csv; training_window_metrics.csv; training_diagnostics_windows.csv; training_action_concentration.csv; training_improvement_summary.csv; analysis_summary.json",
+    "audits": "LR_BATCHSIZE_AUDIT.md; lr_batchsize_audit.csv; RESUME_CONTINUITY_AUDIT.md; checkpoint_manifest.csv; audit/training_export_summary.json; audit/config_audit.*",
+    "per_task_exports": "ddqn_5e5/; ddpg_5e5/; ddqn_1e3/; ddpg_1e3/",
+    "recovery_log": "RECOVERY_LOG.md",
+    "watchdog": "ops/watchdog_state.json"
+  },
+  "checks": [
+    {
+      "id": "A01",
+      "name": "D1 K11-A-DDQN-B64-LR5e5-6000 完成6000 Episode且审计通过",
+      "pass": true,
+      "detail": "rows=6000, contiguous=True, audit_pass=True, errors=[]"
+    },
+    {
+      "id": "A02",
+      "name": "D2 K11-A-DDPG-B64-LR5e5-6000 完成6000 Episode且审计通过",
+      "pass": true,
+      "detail": "rows=6000, contiguous=True, audit_pass=True, errors=[]"
+    },
+    {
+      "id": "A03",
+      "name": "D3 K11-A-DDQN-B64-LR1e3-6000 完成6000 Episode且审计通过",
+      "pass": true,
+      "detail": "rows=6000, contiguous=True, audit_pass=True, errors=[]"
+    },
+    {
+      "id": "A04",
+      "name": "D4 K11-A-DDPG-B64-LR1e3-6000 完成6000 Episode且审计通过",
+      "pass": true,
+      "detail": "rows=6000, contiguous=True, audit_pass=True, errors=[]"
+    },
+    {
+      "id": "A05",
+      "name": "真实学习率审计通过（history逐条、updates、checkpoint优化器组）",
+      "pass": true,
+      "detail": "D1:lr_dev=0,upd_lr_dev=0,pass=True; D2:lr_dev=0,upd_lr_dev=0,pass=True; D3:lr_dev=0,upd_lr_dev=0,pass=True; D4:lr_dev=0,upd_lr_dev=0,pass=True"
+    },
+    {
+      "id": "A06",
+      "name": "Batch Size 64审计通过（history/updates/checkpoint）",
+      "pass": true,
+      "detail": "D1:batch_dev=0,upd_batch_dev=0; D2:batch_dev=0,upd_batch_dev=0; D3:batch_dev=0,upd_batch_dev=0; D4:batch_dev=0,upd_batch_dev=0"
+    },
+    {
+      "id": "A07",
+      "name": "D1/D2 严格续训审计通过（Ep1–5000原样继承SHA一致，仅Ep5001–6000新增；policy/optimizer/replay/RNG/state恢复）",
+      "pass": true,
+      "detail": "D1:prefix_match=True,src_sha=3415cccf05c1; D2:prefix_match=True,src_sha=ca5d0292e4ef"
+    },
+    {
+      "id": "A08",
+      "name": "D3/D4 全新训练审计通过（Episode0随机初始化，无历史权重/replay/RNG继承）",
+      "pass": true,
+      "detail": "D3:fresh={\"experiment_name\": \"K11-A-DDQN-DDPG-B64-LR-Compare-6000\", \"task_name\": \"K11-A-D; D4:fresh={\"experiment_name\": \"K11-A-DDQN-DDPG-B64-LR-Compare-6000\", \"task_name\": \"K11-A-D"
+    },
+    {
+      "id": "A09",
+      "name": "四组完整训练日志（history+updates）",
+      "pass": true,
+      "detail": "D1:history=6000,updates=102758; D2:history=6000,updates=90850; D3:history=6000,updates=98340; D4:history=6000,updates=93162"
+    },
+    {
+      "id": "A10",
+      "name": "每任务轻量导出（gzip历史/updates、config、审计、checkpoint清单与SHA）",
+      "pass": true,
+      "detail": "ddqn_5e5:missing=[]; ddpg_5e5:missing=[]; ddqn_1e3:missing=[]; ddpg_1e3:missing=[]"
+    },
+    {
+      "id": "A11",
+      "name": "窗口统计与训练分析CSV完整；历史对照仅用真实日志（Original/B128=5000，PPO=6000，新四组=6000）",
+      "pass": true,
+      "detail": "missing=[]; ns={'b64_lr5e5_ddqn': 6000, 'b64_lr5e5_ddpg': 6000, 'b64_lr1e3_ddqn': 6000, 'b64_lr1e3_ddpg': 6000, 'orig_ddqn': 5000, 'orig_ddpg': 5000, 'b128_lr1e4_ddqn': 5000, 'b128_lr1e4_ddpg': 5000, 'b128_lr1e4_td3': 5000, 'b128_lr1e4_sac': 5000, 'original_ppo': 6000}"
+    },
+    {
+      "id": "A12",
+      "name": "图1–6（含图1固定0.5–1.0版本）PNG≥300dpi与矢量PDF完整",
+      "pass": true,
+      "detail": "figs=['fig1', 'fig1_reward_ylim_0.5_1.0', 'fig2', 'fig3', 'fig4', 'fig5', 'fig6']; png_dpi={'fig1': 319.9892, 'fig1_reward_ylim_0.5_1.0': 319.9892, 'fig2': 319.9892, 'fig3': 319.9892, 'fig4': 319.9892, 'fig5': 319.9892, 'fig6': 319.9892}"
+    },
+    {
+      "id": "A13",
+      "name": "绘图源数据CSV完整（图1–6）",
+      "pass": true,
+      "detail": "missing_or_small=[]"
+    },
+    {
+      "id": "A14",
+      "name": "最终报告存在且完整回答13个必答问题并包含全部必需章节",
+      "pass": true,
+      "detail": "bytes=29305; missing_questions=[]; missing_sections=[]"
+    },
+    {
+      "id": "A15",
+      "name": "LR/Batch审计、续训审计、checkpoint清单、配置审计与恢复日志齐全",
+      "pass": true,
+      "detail": "files=[('LR_BATCHSIZE_AUDIT.md', True), ('RESUME_CONTINUITY_AUDIT.md', True), ('checkpoint_manifest.csv', True), ('CONFIG_AUDIT.md', True), ('RECOVERY_LOG.md', True)]"
+    },
+    {
+      "id": "A16",
+      "name": "Checkpoint SHA清单完整；仓库中无大型checkpoint权重文件（服务器路径已记录）",
+      "pass": true,
+      "detail": "checkpoint_rows=52; repo_pt_files=[]"
+    },
+    {
+      "id": "A17",
+      "name": "配置审计、smoke预检（实际LR/Batch）与resume预检通过",
+      "pass": true,
+      "detail": "smoke_pass={'ddqn_1e3': True, 'ddpg_1e3': True}; resume_loaded_ok={'D1': True, 'D2': True}"
+    },
+    {
+      "id": "A18",
+      "name": "范围审计：未运行Dev-300/C1/Val-Seen/Val-Unseen/Test/闭环测试，无相关评估产物",
+      "pass": true,
+      "detail": "forbidden_like_files=[]"
+    },
+    {
+      "id": "A19",
+      "name": "独立watchdog/恢复日志存在且记录最终检查状态",
+      "pass": true,
+      "detail": "watchdog_time=2026-12-28 14:09:46, n_failed=0, recovery_log_bytes=3242"
+    },
+    {
+      "id": "A20",
+      "name": "最终结果已选择性提交并推送GitHub，远端分支核对通过（非仅本地保存）",
+      "pass": false,
+      "detail": "branch=None, results_commit=None, remote_verified=None, verified_at=None"
+    },
+    {
+      "id": "A21",
+      "name": "最终报告与GitHub链接交付用户（自动检查报告就绪；最终回复附链接）",
+      "pass": true,
+      "detail": "report=K11A_DDQN_DDPG_B64_LR_COMPARE_6000_FINAL_REPORT.md; manifest=K11A_DDQN_DDPG_B64_LR_COMPARE_6000_COMPLETION_MANIFEST.json; delivery=included_in_final_assistant_response"
+    }
+  ]
+}

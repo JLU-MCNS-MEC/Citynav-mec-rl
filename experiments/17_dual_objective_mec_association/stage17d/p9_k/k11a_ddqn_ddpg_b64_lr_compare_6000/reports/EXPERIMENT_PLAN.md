@@ -28,7 +28,7 @@ hidden [256,256,256] ReLU, seed 42. No LR scheduler/decay/warmup for any of the 
 
 ## Execution and auto-hosting
 
-- Independent ops scheduler `scripts/cmp_ops.py` (1 own task/GPU, max 3 concurrent, fresh free-memory margin ≥13500MiB, priority D3→D4→D1→D2; D2 starts when a slot frees).
+- Independent ops scheduler `scripts/cmp_ops.py` (1 own task/GPU, max 3 concurrent, fresh free-memory margin ≥12000MiB (config gpu_scheduler.required_free_mib=12000; estimated task memory 9000MiB + 3000 reserve), priority D3→D4→D1→D2; D2 starts when a slot frees).
 - Independent watchdog `scripts/cmp_watchdog.py` (5-min checks; repairs own ops/report only).
 - Independent state/report `scripts/cmp_state.py`; 30-min scheduled reporting via independent crontab line + session schedule.
 - Autopilot `scripts/cmp_autopilot.py`: initial push; per-1000-episode milestone push; per-task completion push; final audit/analysis/plots/report/manifest/Stage4 push and own-only cleanup.
