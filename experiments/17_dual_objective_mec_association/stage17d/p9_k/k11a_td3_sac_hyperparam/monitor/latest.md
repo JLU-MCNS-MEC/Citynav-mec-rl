@@ -1,10 +1,10 @@
 【K11-A-TD3-SAC-Hyperparam 实验进展】
-北京时间：2026-12-28 19:07:49；触发：autopilot_loop
+北京时间：2026-12-28 19:24:29；触发：autopilot_loop
 
-一、GPU 资源（快照 2026-12-28 19:07:49）
-- GPU0：利用率 86.0%；显存 13733.0/32607.0 MiB（free 18379.0 MiB，温度41.0°C）；本实验: 无；其他用户进程3个(13545MiB，未触碰)
-- GPU1：利用率 87.0%；显存 13665.0/32607.0 MiB（free 18447.0 MiB，温度44.0°C）；本实验: 无；其他用户进程3个(13477MiB，未触碰)
-- GPU2：利用率 86.0%；显存 13553.0/32607.0 MiB（free 18559.0 MiB，温度44.0°C）；本实验: 无；其他用户进程3个(13329MiB，未触碰)
+一、GPU 资源（快照 2026-12-28 19:24:29）
+- GPU0：利用率 89.0%；显存 13910.0/32607.0 MiB（free 18202.0 MiB，温度43.0°C）；本实验: 无；其他用户进程3个(13722MiB，未触碰)
+- GPU1：利用率 86.0%；显存 13680.0/32607.0 MiB（free 18432.0 MiB，温度43.0°C）；本实验: 无；其他用户进程3个(13492MiB，未触碰)
+- GPU2：利用率 86.0%；显存 13597.0/32607.0 MiB（free 18515.0 MiB，温度43.0°C）；本实验: 无；其他用户进程3个(13409MiB，未触碰)
 
 二、四组新增训练进度
 T1（K11-A-TD3-T1-LR5e5-B128 / TD3）：Episode 5000/5000（100.00%）；状态=done；pid=None；GPU=0
@@ -30,12 +30,12 @@ S4（K11-A-SAC-S4-Eta03-AlphaMax010 / SAC）：Episode 4000/4000（100.00%）；
 
 三、异常 / 稳定性
 - 无训练异常（未发现Traceback/CUDA OOM/NaN）；策略集中等学习现象作为真实结果记录，不触发自动调参或重训。
-- ops: status=all_done pid=1641783 updated=2026-12-28 19:07:07；watchdog: 2026-12-28 19:07:38 n_failed=0；autopilot: phase=init status=running updated=2026-12-28 19:07:49 errors=0
+- ops: status=all_done pid=1641783 updated=2026-12-28 19:24:29；watchdog: 2026-12-28 19:22:39 n_failed=0；autopilot: phase=init status=running updated=2026-12-28 19:24:29 errors=0
 - 运行中任务：[]
 
 四、阶段与GitHub推送
-- 最新成功推送：stage=task_T1_final commit=5498ccaf4dbd1f9da26b9985130263d9d0c2e995 remote_verified=True time=2026-12-28 19:05:39
-- 已完成阶段/推送键：{"stage_S3_ep1000": "done", "stage_S4_ep1000": "done", "stage_T1_ep1000": "done", "stage_T2_ep1000": "done", "stage_S3_ep2000": "done", "stage_S4_ep2000": "done", "stage_T1_ep2000": "done", "stage_T2_ep2000": "done", "stage_S4_ep3000": "done", "stage_S3_ep3000": "done", "stage_T2_ep3000": "done", "stage_T1_ep3000": "done", "stage_S3_ep4000": "done", "task_S3_final": "done", "stage_S4_ep4000": "done", "task_S4_final": "done", "stage_T1_ep4000": "done", "stage_T2_ep4000": "done", "stage_T1_ep5000": "done", "task_T1_final": "done"}
+- 最新成功推送：stage=stage5b_final_verification_record commit=a795feb0d6ea70131834a34e76d1de21527401bc remote_verified=True time=2026-12-28 19:14:21
+- 已完成阶段/推送键：{"stage_S3_ep1000": "done", "stage_S4_ep1000": "done", "stage_T1_ep1000": "done", "stage_T2_ep1000": "done", "stage_S3_ep2000": "done", "stage_S4_ep2000": "done", "stage_T1_ep2000": "done", "stage_T2_ep2000": "done", "stage_S4_ep3000": "done", "stage_S3_ep3000": "done", "stage_T2_ep3000": "done", "stage_T1_ep3000": "done", "stage_S3_ep4000": "done", "task_S3_final": "done", "stage_S4_ep4000": "done", "task_S4_final": "done", "stage_T1_ep4000": "done", "stage_T2_ep4000": "done", "stage_T1_ep5000": "done", "task_T1_final": "done", "stage_T2_ep5000": "done", "task_T2_final": "done", "stage5_final_delivery": "done", "stage5b_final_verification_record": "done"}
 
 五、预计完成时间
 - T1 K11-A-TD3-T1-LR5e5-B128：5000/5000；速度=20.9 ep/min；ETA=已完成

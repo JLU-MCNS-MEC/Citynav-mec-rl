@@ -355,6 +355,25 @@ def main():
     s1_clamp_ratio=u1.get("alpha_clamp_high_ratio")
     # difference between S3 and S4 key final metrics
     def diff(a,b,k): return (a.get(k)-b.get(k)) if (a.get(k) is not None and b.get(k) is not None) else None
+    def _row_reward_diffs(a,b):
+        ra=M[a]["rows"]; rb=M[b]["rows"]; out=[]
+        for i in range(min(len(ra),len(rb))):
+            x=reward_of(ra[i]); y=reward_of(rb[i])
+            if x is not None and y is not None and abs(x-y)>1e-12: out.append((i+1,x,y))
+        return out
+    def _outcome_field_diffs(a,b):
+        ra=M[a]["rows"]; rb=M[b]["rows"]; keys=["episode_reward","success","success_single_step_latency_ms","success_cumulative_e2e_ms","sac_alpha","actual_policy_entropy_mean_updates","actor_loss","critic_loss","q_value","max_node_share","normalized_action_entropy"]
+        n=0; maxd=0.0
+        for i in range(min(len(ra),len(rb))):
+            for k in keys:
+                va=ra[i].get(k); vb=rb[i].get(k)
+                if isinstance(va,(int,float)) and isinstance(vb,(int,float)):
+                    dd=abs(float(va)-float(vb))
+                    if dd>1e-12: n+=1; maxd=max(maxd,dd)
+                elif va!=vb: n+=1
+        return n,maxd
+    td_t1_diff=_row_reward_diffs("T1","T0"); td_t2_diff=_row_reward_diffs("T2","T0")
+    sac_s3s4_outcome_diff,_= _outcome_field_diffs("S3","S4")
     # ---- build final report ----
     ts=hc.now_bjt()
     rel_links={
@@ -375,13 +394,13 @@ def main():
     L.append("")
     L.append("## 结论摘要（先结论，后详细分析）")
     L.append("")
-    L.append(f"1. **TD3超参数敏感性**：在统一3×256、固定学习率、Batch、5000轮、seed42、fresh Ep0协议下，T0（LR1e-4,B128）、T1（LR5e-5,B128）、T2（LR1e-4,B64）最后500轮（Ep4501–5000）平均训练Reward分别为 **{f4(t0_last.get('avg_reward'))} / {f4(t1_last.get('avg_reward'))} / {f4(t2_last.get('avg_reward'))}**，SR分别为 **{f2(t0_last.get('sr_pct'))}% / {f2(t1_last.get('sr_pct'))}% / {f2(t2_last.get('sr_pct'))}%**，成功单步时延分别为 **{f3(t0_last.get('L_success_ms'))} / {f3(t1_last.get('L_success_ms'))} / {f3(t2_last.get('L_success_ms'))} ms**，SLE_train分别为 **{f4(t0_last.get('SLE_train'))} / {f4(t1_last.get('SLE_train'))} / {f4(t2_last.get('SLE_train'))}**。本次训练窗口内最后500轮Reward最高的TD3配置为 **{td3_best_id}**。")
+    L.append(f"1. **TD3超参数敏感性**：在统一3×256、固定学习率、Batch、5000轮、seed42、fresh Ep0协议下，T0（LR1e-4,B128）、T1（LR5e-5,B128）、T2（LR1e-4,B64）最后500轮（Ep4501–5000）平均训练Reward分别为 **{f4(t0_last.get('avg_reward'))} / {f4(t1_last.get('avg_reward'))} / {f4(t2_last.get('avg_reward'))}**，SR分别为 **{f2(t0_last.get('sr_pct'))}% / {f2(t1_last.get('sr_pct'))}% / {f2(t2_last.get('sr_pct'))}%**，成功单步时延分别为 **{f3(t0_last.get('L_success_ms'))} / {f3(t1_last.get('L_success_ms'))} / {f3(t2_last.get('L_success_ms'))} ms**，SLE_train分别为 **{f4(t0_last.get('SLE_train'))} / {f4(t1_last.get('SLE_train'))} / {f4(t2_last.get('SLE_train'))}**。本次训练窗口内最后500轮Reward最高的TD3配置为 **{td3_best_id}**。逐轮核对显示T1/T0仅{len(td_t1_diff)}个Episode、T2/T0仅{len(td_t2_diff)}个Episode的原始Reward存在微小差异（分别最大{max([abs(y-x) for _,x,y in td_t1_diff],default=0.0):.6f}与{max([abs(y-x) for _,x,y in td_t2_diff],default=0.0):.6f}），其余逐轮Reward完全一致；结合离线探针T0/T1/T2确定性动作均坍缩为单一节点node5，说明在当前探索/更新/坍缩条件下改变LR或Batch未改变执行动作分布，因而未产生可测训练差异，该结论不能外推为其他探索/正则条件下的LR/Batch无关。")
     if td3_best_id=="T0":
         L.append(f"2. **TD3后续6000轮建议**：T1/T2 未在训练阶段最后500轮超过T0，因此若未来安排TD3 6000轮候选，**优先仍以T0配置（3×256、固定LR 1e-4、B128）为默认基准**；T1/T2可作为已完成的敏感性对照，不建议仅凭短窗口差异直接更改主配置。但TD3三类配置均呈现动作高度集中/离线确定性坍缩风险（见第2节），若未来继续TD3路线，应同时针对动作集中问题设计诊断与（另行获授权的）正则/探索实验，而不是只调LR/Batch。")
     else:
         L.append(f"2. **TD3后续6000轮建议**：**{td3_best_id}** 在最后500轮训练Reward上优于T0，可作为未来6000轮TD3候选配置（本轮只给建议，**不自动启动**）；但需注意单seed、训练期指标、以及离线固定探针上的确定性动作集中/坍缩风险，仍需独立的探索/正则改进和闭环前筛选。")
     L.append(f"3. **SAC温度上限结论**：S1（alpha_max=0.001）在更新级 **{u1.get('alpha_clamp_high_count',0)}/{u1.get('total_updates',0)}（{f2((u1.get('alpha_clamp_high_ratio') or 0)*100)}%）** 次更新触碰原上限，首次发生在Ep{u1.get('first_high_clamp_event',{}).get('episode') if u1.get('first_high_clamp_event') else '—'}；S3（0.003）与S4（0.010）在全部更新中上限触碰次数分别为 **{s3_hits_upper} / {s4_hits_upper}**，实际α最大值分别约 **{f4(max_a3)} / {f4(max_a4)}**，说明放宽后α确实越过了旧的0.001，但**没有触碰新的0.003/0.010上限**。S3/S4中α>0.001的更新数分别为 **{gt3} / {gt4}**。")
-    L.append(f"4. **SAC是否需要继续放宽**：{'当前证据显示新的0.003与0.010上限均未成为绑定约束，S3/S4实际温度轨迹非常接近且未触及新上限；在没有更新/性能显著超过S1且α未达到上限的证据前，不建议仅为了“更大上限”继续放宽alpha_max。' if (s3_hits_upper==0 and s4_hits_upper==0) else 'S3/S4已有更新触及新上限，是否继续放宽需结合最终窗口性能与熵/动作集中变化谨慎评估；本轮不自动启动额外实验。'}")
+    L.append(f"4. **SAC是否需要继续放宽**：{'当前证据显示新的0.003与0.010上限均未成为绑定约束，S3/S4实际温度轨迹非常接近且未触及新上限；在没有更新/性能显著超过S1且α未达到上限的证据前，不建议仅为了“更大上限”继续放宽alpha_max。' if (s3_hits_upper==0 and s4_hits_upper==0) else 'S3/S4已有更新触及新上限，是否继续放宽需结合最终窗口性能与熵/动作集中变化谨慎评估；本轮不自动启动额外实验。'}" + f"逐轮结果核对显示S3/S4除墙钟计时及alpha_max元数据外，训练结果字段差异数为{sac_s3s4_outcome_diff}，即两条4000轮轨迹在实际训练行为上一致；这是上限未绑定条件下的真实复现，不构成任何额外收益证据。")
     L.append(f"5. **SAC候选配置建议**：按最后500轮训练Reward优先（SLE_train为次排序）得到本轮推荐候选为 **{sac_best_id}**（S1/S3/S4 最后500轮Reward：**{f4(s1_last.get('avg_reward'))} / {f4(s3_last.get('avg_reward'))} / {f4(s4_last.get('avg_reward'))}**；SLE_train：**{f4(s1_last.get('SLE_train'))} / {f4(s3_last.get('SLE_train'))} / {f4(s4_last.get('SLE_train'))}**）。该结论仅代表训练阶段单seed参考，不是闭环最优声明；如后续需要固定SAC训练预算，建议优先保留与该候选一致的alpha_max设置，并将0.001–0.003作为已验证范围，不将0.010作为默认。")
     L.append(f"6. **五类算法候选基线**：本文第5节汇总DDQN、DDPG、TD3、SAC、PPO五类训练阶段候选；**训练预算分别标注为4000/5000/6000轮实际记录，绝不把4000/5000轮实验补齐或外推成6000轮**。")
     L.append(f"7. **交付与验收**：Figures 1–7（300dpi PNG+PDF+源CSV+脚本）、完整逐轮日志/分段导出、TD3离线探针、SAC更新级温度诊断、配置审计、Checkpoint SHA清单、最终验收清单与GitHub Stage5推送均按流程生成/推送；最终远端验证状态记录在 `{REL}/final_status/GITHUB_VERIFY.json`。")
@@ -444,8 +463,8 @@ def main():
         a=mm(new,"last500").get(key); b=mm(base,"last500").get(key)
         if a is None or b is None: return "—"
         return f"{a*mult:.{prec}f} vs {b*mult:.{prec}f}（差值 {a*mult-b*mult:+.{prec}f}{suffix}）"
-    L.append(f"- **T1 vs T0（仅LR 5e-5）**：最后500轮平均Reward {delta_txt('T1','T0','avg_reward')}；SR {delta_txt('T1','T0','sr_pct',2,1.0,' pp')}；单步时延 {delta_txt('T1','T0','L_success_ms',3)} ms；SLE_train {delta_txt('T1','T0','SLE_train')}；M100/M200最后500轮标准差 {f4(mm('T1','last500_m100_window_std'))}/{f4(mm('T1','last500_m200_window_std'))}。T1的前500轮Reward {pct(mm('T1','reward_relative_improvement_pct'))}、时延变化 {pct(mm('T1','latency_reduction_pct'))}，用于判断较低学习率是否带来更稳或更慢的早期收敛。")
-    L.append(f"- **T2 vs T0（仅Batch64）**：最后500轮平均Reward {delta_txt('T2','T0','avg_reward')}；SR {delta_txt('T2','T0','sr_pct',2,1.0,' pp')}；单步时延 {delta_txt('T2','T0','L_success_ms',3)} ms；SLE_train {delta_txt('T2','T0','SLE_train')}；M100/M200最后500轮标准差 {f4(mm('T2','last500_m100_window_std'))}/{f4(mm('T2','last500_m200_window_std'))}。")
+    L.append(f"- **T1 vs T0（仅LR 5e-5）**：最后500轮平均Reward {delta_txt('T1','T0','avg_reward')}；SR {delta_txt('T1','T0','sr_pct',2,1.0,' pp')}；单步时延 {delta_txt('T1','T0','L_success_ms',3)} ms；SLE_train {delta_txt('T1','T0','SLE_train')}；M100/M200最后500轮标准差 {f4(mm('T1','last500_m100_window_std'))}/{f4(mm('T1','last500_m200_window_std'))}。T1的前500轮Reward {pct(mm('T1','reward_relative_improvement_pct'))}、时延变化 {pct(mm('T1','latency_reduction_pct'))}，用于判断较低学习率是否带来更稳或更慢的早期收敛。逐轮比对T1与T0：仅{len(td_t1_diff)}个Episode原始Reward不同（{[(e) for e,_,_ in td_t1_diff[:5]]}，最大差{max([abs(y-x) for _,x,y in td_t1_diff],default=0.0):.6f}），其余{len(M['T1']['rows'])//500*500-len(td_t1_diff)}个已比对轮次逐轮一致；T1与T0训练曲线因此几乎重合。")
+    L.append(f"- **T2 vs T0（仅Batch64）**：最后500轮平均Reward {delta_txt('T2','T0','avg_reward')}；SR {delta_txt('T2','T0','sr_pct',2,1.0,' pp')}；单步时延 {delta_txt('T2','T0','L_success_ms',3)} ms；SLE_train {delta_txt('T2','T0','SLE_train')}；M100/M200最后500轮标准差 {f4(mm('T2','last500_m100_window_std'))}/{f4(mm('T2','last500_m200_window_std'))}。逐轮比对T2与T0：仅{len(td_t2_diff)}个Episode原始Reward不同（{[e for e,_,_ in td_t2_diff[:6]]}，最大差{max([abs(y-x) for _,x,y in td_t2_diff],default=0.0):.6f}），其余逐轮一致；说明Batch64在当前策略已高度集中的条件下没有改变后续执行动作与奖励轨迹。")
     # actual batch/lr evidence from history last row / fresh origin
     def actual_cfg(sid):
         rd=Path(TASKS[sid]["run_dir"]); fo=hc.read_json(rd/"fresh_origin.json",{}) or {}; rows=load_rows(str(rd/"history.jsonl")); last=rows[-1] if rows else {}
@@ -577,7 +596,7 @@ def main():
     qa.append(("Q10 是否仍主要靠降低时延换取Reward？",f"前500→最后500的分量均值变化：S1 success/latency分量 Δ={comp_change('S1')[0]}/{comp_change('S1')[1]}，S3 Δ={comp_change('S3')[0]}/{comp_change('S3')[1]}，S4 Δ={comp_change('S4')[0]}/{comp_change('S4')[1]}；时延降幅分别为 {pct(mm('S1','latency_reduction_pct'))}/{pct(mm('S3','latency_reduction_pct'))}/{pct(mm('S4','latency_reduction_pct'))}，SR变化分别为 {pp(mm('S1','sr_change_pp'))}/{pp(mm('S3','sr_change_pp'))}/{pp(mm('S4','sr_change_pp'))}。结合奖励公式与分量大小判断：若Reward提升主要伴随成功时延显著下降而SR同步或小幅改善，则仍存在明显的时延驱动；若success分量主导，则以成功率/服务可行性改善为主。三组配置可据上表分量变化直接核对。"))
     qa.append(("Q11 SLE_train是否同步提升？",f"SLE_train（训练代理）前500→最后500：S1 {f4(mm('S1','first500').get('SLE_train'))}→{f4(mm('S1','last500').get('SLE_train'))}（Δ{f4(mm('S1','sle_change'))}）；S3 {f4(mm('S3','first500').get('SLE_train'))}→{f4(mm('S3','last500').get('SLE_train'))}（Δ{f4(mm('S3','sle_change'))}）；S4 {f4(mm('S4','first500').get('SLE_train'))}→{f4(mm('S4','last500').get('SLE_train'))}（Δ{f4(mm('S4','sle_change'))}）。SLE_train是训练代理，不等于闭环SLE。"))
     qa.append(("Q12 S3/S4是否真正使用了alpha>0.001？",f"是。更新级统计显示S3有{gt3}次更新（{f2((u3.get('updates_actual_alpha_gt_0.001_ratio') or 0)*100)}%）实际α>0.001、S4有{gt4}次（{f2((u4.get('updates_actual_alpha_gt_0.001_ratio') or 0)*100)}%），首次均在Ep{u3.get('first_gt_0.001_event',{}).get('episode') if u3.get('first_gt_0.001_event') else '—'}，最大α分别约{f4(max_a3)}与{f4(max_a4)}；S1同期被限制在≤0.001，且其更新级高触碰比例{f2((u1.get('alpha_clamp_high_ratio') or 0)*100)}%。"))
-    qa.append(("Q13 若S3/S4实际α未触及新上限且性能近似，原因是什么？",f"S3/S4新上限为{s3_upper}/{s4_upper}，全更新α最大值仅{f4(max_a3)}/{f4(max_a4)}，上限触碰次数{s3_hits_upper}/{s4_hits_upper}，说明新上限未绑定；当log_alpha更新梯度在当前Q/熵平衡下不足以把α推到0.003以上时，0.003与0.010的裁剪对优化轨迹没有实质差异，且两实验在GPU数值精度下可能产生极小数值差异，从而表现近似。最后500轮Reward差（S3−S4）={f4(diff(s3_last,s4_last,'avg_reward'))}，SR差={f4(diff(s3_last,s4_last,'sr_pct'))}pp，SLE差={f4(diff(s3_last,s4_last,'SLE_train'))}。"))
+    qa.append(("Q13 若S3/S4实际α未触及新上限且性能近似，原因是什么？",f"S3/S4新上限为{s3_upper}/{s4_upper}，全更新α最大值仅{f4(max_a3)}/{f4(max_a4)}，上限触碰次数{s3_hits_upper}/{s4_hits_upper}，说明新上限未绑定；当log_alpha更新梯度在当前Q/熵平衡下不足以把α推到0.003以上时，0.003与0.010的裁剪对优化轨迹没有实质差异，因此两实验从同一初始化/RNG出发得到相同的训练轨迹（除alpha_max元数据与墙钟计时外，训练结果字段差异数为{sac_s3s4_outcome_diff}）。最后500轮Reward差（S3−S4）={f4(diff(s3_last,s4_last,'avg_reward'))}，SR差={f4(diff(s3_last,s4_last,'sr_pct'))}pp，SLE差={f4(diff(s3_last,s4_last,'SLE_train'))}。"))
     qa.append(("Q14 是否有证据表明需要进一步放宽alpha_max？",("没有明显证据。S3/S4均未触碰0.003/0.010新上限，实际最大α约"+f4(max(max_a3 or 0,max_a4 or 0))+"；在没有新上限约束或显著性能提升前，继续放宽缺乏依据。若未来更新动力学改变使α接近0.003，可在独立实验中再检验0.003以上，但本轮不建议追加/自动启动。" if (s3_hits_upper==0 and s4_hits_upper==0) else "有部分更新触及新上限，需结合最后窗口指标与后续独立实验谨慎评估，不能在当前证据下断言继续放宽有益。")))
     qa.append(("Q15 推荐SAC配置？",f"训练窗口推荐候选 **{sac_best_id}**（最后500轮Reward S1/S3/S4={f4(s1_last.get('avg_reward'))}/{f4(s3_last.get('avg_reward'))}/{f4(s4_last.get('avg_reward'))}；SLE_train={f4(s1_last.get('SLE_train'))}/{f4(s3_last.get('SLE_train'))}/{f4(s4_last.get('SLE_train'))}；SR={f2(s1_last.get('sr_pct'))}%/{f2(s3_last.get('sr_pct'))}%/{f2(s4_last.get('sr_pct'))}%）。推荐仅作为后续固定预算候选，保留S1的0.001为已验证基准，不将0.010作为默认，也不以单seed训练结果替代闭环筛选。"))
     for q,a in qa:
@@ -791,7 +810,7 @@ def main():
         add_check(f"{sid}_history_rows_and_sequence", len(rows)==int(TASKS[sid]["episodes"]) and eps==list(range(1,int(TASKS[sid]["episodes"])+1)) and bool((Path(TASKS[sid]["run_dir"])/"DONE").exists()),
                   f"rows={len(rows)}/{TASKS[sid]['episodes']}, unique_ordered={eps==list(range(1,int(TASKS[sid]['episodes'])+1))}, DONE={(Path(TASKS[sid]['run_dir'])/'DONE').exists()}")
         fo=hc.read_json(Path(TASKS[sid]["run_dir"])/"fresh_origin.json",{}) or {}
-        add_check(f"{sid}_fresh_ep0", "Random from Episode 0" in str(fo.get("initialization","")) or "random from Episode 0" in str(fo.get("initialization","")).lower(),
+        add_check(f"{sid}_fresh_ep0", "random from episode 0" in str(fo.get("initialization","")).lower(),
                   f"initialization={fo.get('initialization')}")
         # non-finite / errors in history
         bad=0

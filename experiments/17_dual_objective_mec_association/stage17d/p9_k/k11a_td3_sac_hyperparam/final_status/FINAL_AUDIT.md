@@ -1,35 +1,35 @@
 # Final audit (K11-A-TD3-SAC-Hyperparam)
 
-- Time: 2026-12-28 19:10:56
+- Time: 2026-12-28 19:25:59
 - Training-only; no Dev-300/C1/Val-Seen/Val-Unseen/Test/closed-loop evaluation.
 
-- Pre-push audit failed checks: ['T1_fresh_ep0', 'T2_fresh_ep0', 'S3_fresh_ep0', 'S4_fresh_ep0']
+- Pre-push audit failed checks: none
 
 | Check | Pass | Detail |
 |---|---|---|
 | T1_history_rows_and_sequence | PASS | rows=5000/5000, unique_ordered=True, DONE=True |
-| T1_fresh_ep0 | FAIL | initialization=random from Episode 0; no historical/K10/K11/NetSize/FixedLR/other-task weights or replay loaded |
+| T1_fresh_ep0 | PASS | initialization=random from Episode 0; no historical/K10/K11/NetSize/FixedLR/other-task weights or replay loaded |
 | T1_records_valid | PASS | bad_records=0 |
 | T1_reward_identity_if_logged | PASS | n=5000, max_abs_err=8.881784197001252e-16 |
 | T1_actual_lr_and_batch | PASS | actor_lr=5e-05, critic_lr=5e-05, actual_batch=128 |
 | T1_checkpoints_every_500 | PASS | missing=[] |
 | T1_no_closed_loop_outputs | PASS | found=[] |
 | T2_history_rows_and_sequence | PASS | rows=5000/5000, unique_ordered=True, DONE=True |
-| T2_fresh_ep0 | FAIL | initialization=random from Episode 0; no historical/K10/K11/NetSize/FixedLR/other-task weights or replay loaded |
+| T2_fresh_ep0 | PASS | initialization=random from Episode 0; no historical/K10/K11/NetSize/FixedLR/other-task weights or replay loaded |
 | T2_records_valid | PASS | bad_records=0 |
 | T2_reward_identity_if_logged | PASS | n=5000, max_abs_err=8.881784197001252e-16 |
 | T2_actual_lr_and_batch64 | PASS | actor_lr=0.0001, critic_lr=0.0001, actual_batch=64 |
 | T2_checkpoints_every_500 | PASS | missing=[] |
 | T2_no_closed_loop_outputs | PASS | found=[] |
 | S3_history_rows_and_sequence | PASS | rows=4000/4000, unique_ordered=True, DONE=True |
-| S3_fresh_ep0 | FAIL | initialization=random from Episode 0; no historical/K10/K11/NetSize/FixedLR/other-task weights or replay loaded |
+| S3_fresh_ep0 | PASS | initialization=random from Episode 0; no historical/K10/K11/NetSize/FixedLR/other-task weights or replay loaded |
 | S3_records_valid | PASS | bad_records=0 |
 | S3_reward_identity_if_logged | PASS | n=4000, max_abs_err=6.661338147750939e-16 |
 | S3_actual_alpha_max_runtime | PASS | alpha_max_logged=0.003, want=0.003 |
 | S3_checkpoints_every_500 | PASS | missing=[] |
 | S3_no_closed_loop_outputs | PASS | found=[] |
 | S4_history_rows_and_sequence | PASS | rows=4000/4000, unique_ordered=True, DONE=True |
-| S4_fresh_ep0 | FAIL | initialization=random from Episode 0; no historical/K10/K11/NetSize/FixedLR/other-task weights or replay loaded |
+| S4_fresh_ep0 | PASS | initialization=random from Episode 0; no historical/K10/K11/NetSize/FixedLR/other-task weights or replay loaded |
 | S4_records_valid | PASS | bad_records=0 |
 | S4_reward_identity_if_logged | PASS | n=4000, max_abs_err=6.661338147750939e-16 |
 | S4_actual_alpha_max_runtime | PASS | alpha_max_logged=0.01, want=0.01 |
