@@ -28,3 +28,6 @@
 - 2026-12-28 13:25:48 SF_OPS EXIT_UNDONE TD3VAL complete=False recover_ckpt=None
 - 2026-12-28 13:26:34 SF_OPS LAUNCH TD3VAL script=sf_eval_worker.py gpu=2 pid=1518220 resume=None free=15013.0
 - 2026-12-28 13:27:19 SF_OPS EXIT_UNDONE TD3VAL complete=False recover_ckpt=None
+- 2026-12-28 13:29:38 SF_OPS LAUNCH TD3VAL script=sf_eval_worker.py gpu=1 pid=1521408 resume=None free=10303.0
+- 2026-12-28 13:31:54 SF_OPS DONE S2 rows=4000
+- 2026-12-28 13:31:54 SF_OPS LAUNCH SACDEV_S1_3000 script=sf_eval_worker.py gpu=0 pid=1524249 resume=None free=10058.0

@@ -1,41 +1,41 @@
 {
-  "time": "2026-12-28 13:28:45",
-  "epoch": 1798435725.1080332,
-  "trigger": "autopilot_done_S1",
+  "time": "2026-12-28 13:33:06",
+  "epoch": 1798435986.8126848,
+  "trigger": "autopilot_done_S2",
   "experiment": "K11-A-SAC-Entropy-PPO-F",
   "gpu": {
-    "time": "2026-12-28 13:28:43",
-    "epoch": 1798435723.146858,
+    "time": "2026-12-28 13:33:04",
+    "epoch": 1798435984.8680043,
     "gpus": [
       {
         "index": 0,
         "name": "NVIDIA GeForce RTX 5090",
         "uuid": "GPU-0b98f1bf-f036-f0ae-f100-c2a7c6cdd55d",
-        "util_pct": 93.0,
-        "mem_used_mib": 24544.0,
+        "util_pct": 92.0,
+        "mem_used_mib": 24571.0,
         "mem_total_mib": 32607.0,
-        "mem_free_mib": 7568.0,
-        "temp_c": 42.0
+        "mem_free_mib": 7541.0,
+        "temp_c": 43.0
       },
       {
         "index": 1,
         "name": "NVIDIA GeForce RTX 5090",
         "uuid": "GPU-4c6f16c8-9ac9-6f41-8b62-6a8824068cba",
-        "util_pct": 93.0,
-        "mem_used_mib": 21780.0,
+        "util_pct": 58.0,
+        "mem_used_mib": 18840.0,
         "mem_total_mib": 32607.0,
-        "mem_free_mib": 10331.0,
-        "temp_c": 45.0
+        "mem_free_mib": 13272.0,
+        "temp_c": 43.0
       },
       {
         "index": 2,
         "name": "NVIDIA GeForce RTX 5090",
         "uuid": "GPU-0fc51669-72c9-7486-2236-b2f5b48514cb",
-        "util_pct": 91.0,
-        "mem_used_mib": 22078.0,
+        "util_pct": 90.0,
+        "mem_used_mib": 21916.0,
         "mem_total_mib": 32607.0,
-        "mem_free_mib": 10034.0,
-        "temp_c": 48.0
+        "mem_free_mib": 10196.0,
+        "temp_c": 46.0
       }
     ],
     "apps": [
@@ -49,15 +49,6 @@
         "uid": 1003
       },
       {
-        "pid": 1362261,
-        "process_name": "/home/zhangty/envs/citynav-mec/bin/python",
-        "used_memory_mib": 8220.0,
-        "gpu_uuid": "GPU-0b98f1bf-f036-f0ae-f100-c2a7c6cdd55d",
-        "gpu_index": 0,
-        "cmdline": "/home/zhangty/envs/citynav-mec/bin/python -I /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/sf_sac_train.py --variant K11-A --algorithm sac --hidden-dims 256,256,256 --episodes 4000 --seed 42 --device cuda --out /data/citynav_mec/runs/p9_k/k11a_sac_entropy_ppo_f/runs/K11-A-SAC-Entropy07 --save-every 100 --schedule 4000 --task-name K11-A-SAC-Entropy07 --sac-eta 0.7",
-        "uid": 1003
-      },
-      {
         "pid": 1368238,
         "process_name": "/home/qiuyh/miniconda3/envs/r015-qwen35/bin/python",
         "used_memory_mib": 2424.0,
@@ -67,13 +58,22 @@
         "uid": 1004
       },
       {
-        "pid": 1518583,
-        "process_name": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/aotai2800/Linux/aotai2800/Binaries/Linux/aotai2800-Linux-Shipping",
-        "used_memory_mib": 5575.0,
+        "pid": 1523928,
+        "process_name": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/dapeng/Linux/dapeng/Binaries/Linux/dapeng-Linux-Shipping",
+        "used_memory_mib": 5639.0,
         "gpu_uuid": "GPU-0b98f1bf-f036-f0ae-f100-c2a7c6cdd55d",
         "gpu_index": 0,
-        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/aotai2800/Linux/aotai2800/Binaries/Linux/aotai2800-Linux-Shipping aotai2800 -TaskNum=12 -Weather=10 -Time=1700 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_0_ue_122_43131_1798435607399300595/settings_p43131_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_0_ue_122_43131_1798435607399300595/ue_user_p43131 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480",
+        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/dapeng/Linux/dapeng/Binaries/Linux/dapeng-Linux-Shipping dapeng -TaskNum=7 -Weather=2 -Time=63 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_0_ue_523_43142_1798435903684762308/settings_p43142_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_0_ue_523_43142_1798435903684762308/ue_user_p43142 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480",
         "uid": 1004
+      },
+      {
+        "pid": 1524249,
+        "process_name": "/home/zhangty/envs/citynav-mec/bin/python",
+        "used_memory_mib": 8182.0,
+        "gpu_uuid": "GPU-0b98f1bf-f036-f0ae-f100-c2a7c6cdd55d",
+        "gpu_index": 0,
+        "cmdline": "/home/zhangty/envs/citynav-mec/bin/python -I /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/sf_eval_worker.py --split dev300 --algorithm sac --episode 3000 --checkpoint /data/citynav_mec/runs/p9_k/k11a_sac_entropy_ppo_f/runs/K11-A-SAC-Entropy03/stage_3000.pt --checkpoint-sha256 4ba55787b57db08e805ce1c9f5a79e7f4194852cf5c9ea0b08563dfba8d0ea67 --out /data/citynav_mec/runs/p9_k/k11a_sac_entropy_ppo_f/eval/sac_entropy_03_dev300_ep3000 --device cuda --seed 42",
+        "uid": 1003
       },
       {
         "pid": 1285288,
@@ -94,22 +94,13 @@
         "uid": 1004
       },
       {
-        "pid": 1513634,
-        "process_name": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/lopnur/Linux/lopnur/Binaries/Linux/lopnur-Linux-Shipping",
-        "used_memory_mib": 5482.0,
+        "pid": 1521408,
+        "process_name": "/home/zhangty/envs/citynav-mec/bin/python",
+        "used_memory_mib": 8180.0,
         "gpu_uuid": "GPU-4c6f16c8-9ac9-6f41-8b62-6a8824068cba",
         "gpu_index": 1,
-        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/lopnur/Linux/lopnur/Binaries/Linux/lopnur-Linux-Shipping lopnur -TaskNum=6 -Weather=9 -Time=793 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r04/hig_r04_20261228_v01/infra/hig04_1_ue_218_44153_1798435372675338763/settings_p44153_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r04/hig_r04_20261228_v01/infra/hig04_1_ue_218_44153_1798435372675338763/ue_user_p44153 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480",
-        "uid": 1004
-      },
-      {
-        "pid": 1516530,
-        "process_name": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/lopnur/Linux/lopnur/Binaries/Linux/lopnur-Linux-Shipping",
-        "used_memory_mib": 5469.0,
-        "gpu_uuid": "GPU-4c6f16c8-9ac9-6f41-8b62-6a8824068cba",
-        "gpu_index": 1,
-        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/lopnur/Linux/lopnur/Binaries/Linux/lopnur-Linux-Shipping lopnur -TaskNum=9 -Weather=9 -Time=896 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r04/hig_r04_20261228_v01/infra/hig04_1_ue_248_44110_1798435508588151357/settings_p44110_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r04/hig_r04_20261228_v01/infra/hig04_1_ue_248_44110_1798435508588151357/ue_user_p44110 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480",
-        "uid": 1004
+        "cmdline": "/home/zhangty/envs/citynav-mec/bin/python -I /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/sf_eval_worker.py --split val_seen --algorithm td3 --episode 3500 --checkpoint /data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_3500.pt --checkpoint-sha256 767c64db7564ecdc7a11d681482342428d863c3442ec9e698a67e4304b414433 --out /data/citynav_mec/runs/p9_k/k11a_sac_entropy_ppo_f/td3_c1_late/val_seen_2498_ep3500 --device cuda --seed 42",
+        "uid": 1003
       },
       {
         "pid": 1381674,
@@ -130,21 +121,21 @@
         "uid": 1004
       },
       {
-        "pid": 1515871,
-        "process_name": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/dapeng/Linux/dapeng/Binaries/Linux/dapeng-Linux-Shipping",
-        "used_memory_mib": 5803.0,
-        "gpu_uuid": "GPU-0fc51669-72c9-7486-2236-b2f5b48514cb",
-        "gpu_index": 2,
-        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/dapeng/Linux/dapeng/Binaries/Linux/dapeng-Linux-Shipping dapeng -TaskNum=11 -Weather=7 -Time=2300 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_2_ue_561_43111_1798435491218735237/settings_p43111_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_2_ue_561_43111_1798435491218735237/ue_user_p43111 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480",
-        "uid": 1004
-      },
-      {
         "pid": 1518002,
         "process_name": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/lopnur/Linux/lopnur/Binaries/Linux/lopnur-Linux-Shipping",
-        "used_memory_mib": 5464.0,
+        "used_memory_mib": 5484.0,
         "gpu_uuid": "GPU-0fc51669-72c9-7486-2236-b2f5b48514cb",
         "gpu_index": 2,
         "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/lopnur/Linux/lopnur/Binaries/Linux/lopnur-Linux-Shipping lopnur -TaskNum=12 -Weather=8 -Time=1451 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_2_ue_270_43178_1798435590472507158/settings_p43178_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_2_ue_270_43178_1798435590472507158/ue_user_p43178 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480",
+        "uid": 1004
+      },
+      {
+        "pid": 1522507,
+        "process_name": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/aotai2800/Linux/aotai2800/Binaries/Linux/aotai2800-Linux-Shipping",
+        "used_memory_mib": 5621.0,
+        "gpu_uuid": "GPU-0fc51669-72c9-7486-2236-b2f5b48514cb",
+        "gpu_index": 2,
+        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/aotai2800/Linux/aotai2800/Binaries/Linux/aotai2800-Linux-Shipping aotai2800 -TaskNum=0 -Weather=10 -Time=1393 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_2_ue_7_43118_1798435825042622242/settings_p43118_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_2_ue_7_43118_1798435825042622242/ue_user_p43118 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480",
         "uid": 1004
       }
     ],
@@ -167,11 +158,12 @@
       "adopted_at": "2026-12-28 11:01:40",
       "last_check": "2026-12-28 13:22:47",
       "done_at": "2026-12-28 13:23:32",
-      "detail": "rows=4000"
+      "detail": "rows=4000",
+      "required_free_mib": 12000
     },
     "S2": {
-      "status": "running",
-      "pid": 1362261,
+      "status": "done",
+      "pid": null,
       "gpu": 0,
       "attempts": 0,
       "resume_count": 0,
@@ -183,7 +175,10 @@
       "key": "sac_entropy_07",
       "priority": 3,
       "adopted_at": "2026-12-28 11:01:40",
-      "last_check": "2026-12-28 13:28:04"
+      "last_check": "2026-12-28 13:31:08",
+      "required_free_mib": 12000,
+      "done_at": "2026-12-28 13:31:54",
+      "detail": "rows=4000"
     },
     "PF": {
       "status": "running",
@@ -202,13 +197,14 @@
       "last_launch_epoch": 1798426900.490795,
       "waiting_reason": null,
       "log": "/data/citynav_mec/logs/p9_k/k11a_sac_entropy_ppo_f/PF_ppo_f.log",
-      "last_check": "2026-12-28 13:28:04"
+      "last_check": "2026-12-28 13:32:39",
+      "required_free_mib": 12000
     },
     "TD3VAL": {
-      "status": "recover",
-      "pid": null,
-      "gpu": 2,
-      "attempts": 4,
+      "status": "running",
+      "pid": 1521408,
+      "gpu": 1,
+      "attempts": 5,
       "resume_count": 0,
       "job": "TD3VAL",
       "out": "/data/citynav_mec/runs/p9_k/k11a_sac_entropy_ppo_f/td3_c1_late/val_seen_2498_ep3500",
@@ -217,18 +213,20 @@
       "task_name": null,
       "key": null,
       "priority": 5,
-      "last_launch_at": "2026-12-28 13:26:34",
-      "last_launch_epoch": 1798435594.2318964,
-      "waiting_reason": "insufficient safe free GPU mem free_sim={0: 7516.0, 1: 10250.0, 2: 9967.0} own_gpu={0: 1, 2: 1}",
+      "last_launch_at": "2026-12-28 13:29:38",
+      "last_launch_epoch": 1798435778.4885936,
+      "waiting_reason": null,
       "log": "/data/citynav_mec/logs/p9_k/k11a_sac_entropy_ppo_f/TD3VAL_TD3VAL.log",
       "last_error": "exit before done complete=False",
-      "recover_checkpoint": null
+      "recover_checkpoint": null,
+      "required_free_mib": 9000,
+      "last_check": "2026-12-28 13:32:39"
     },
     "SACDEV_S1_3000": {
-      "status": "pending",
-      "pid": null,
-      "gpu": null,
-      "attempts": 0,
+      "status": "running",
+      "pid": 1524249,
+      "gpu": 0,
+      "attempts": 1,
       "resume_count": 0,
       "job": "SACDEV_S1_3000",
       "out": "/data/citynav_mec/runs/p9_k/k11a_sac_entropy_ppo_f/eval/sac_entropy_03_dev300_ep3000",
@@ -237,7 +235,12 @@
       "task_name": null,
       "key": null,
       "priority": 6,
-      "waiting_reason": "insufficient safe free GPU mem free_sim={0: 7516.0, 1: 10250.0, 2: 9967.0} own_gpu={0: 1, 2: 1}"
+      "waiting_reason": null,
+      "required_free_mib": 9000,
+      "last_launch_at": "2026-12-28 13:31:54",
+      "last_launch_epoch": 1798435914.319538,
+      "log": "/data/citynav_mec/logs/p9_k/k11a_sac_entropy_ppo_f/SACDEV_S1_3000_SACDEV_S1_3000.log",
+      "last_check": "2026-12-28 13:32:39"
     },
     "SACDEV_S1_3500": {
       "status": "pending",
@@ -252,7 +255,8 @@
       "task_name": null,
       "key": null,
       "priority": 6,
-      "waiting_reason": "insufficient safe free GPU mem free_sim={0: 7516.0, 1: 10250.0, 2: 9967.0} own_gpu={0: 1, 2: 1}"
+      "waiting_reason": "insufficient safe free GPU mem free_sim={0: 7567.0, 1: 10257.0, 2: 9960.0} own_gpu={0: 1, 2: 1}",
+      "required_free_mib": 9000
     },
     "SACDEV_S1_4000": {
       "status": "pending",
@@ -267,7 +271,8 @@
       "task_name": null,
       "key": null,
       "priority": 6,
-      "waiting_reason": "insufficient safe free GPU mem free_sim={0: 7516.0, 1: 10250.0, 2: 9967.0} own_gpu={0: 1, 2: 1}"
+      "waiting_reason": "insufficient safe free GPU mem free_sim={0: 7567.0, 1: 10257.0, 2: 9960.0} own_gpu={0: 1, 2: 1}",
+      "required_free_mib": 9000
     },
     "SACDEV_S2_3000": {
       "status": "pending",
@@ -282,7 +287,8 @@
       "task_name": null,
       "key": null,
       "priority": 6,
-      "waiting_reason": "insufficient safe free GPU mem free_sim={0: 7516.0, 1: 10250.0, 2: 9967.0} own_gpu={0: 1, 2: 1}"
+      "waiting_reason": "insufficient safe free GPU mem free_sim={0: 7567.0, 1: 10257.0, 2: 9960.0} own_gpu={0: 1, 2: 1}",
+      "required_free_mib": 9000
     },
     "SACDEV_S2_3500": {
       "status": "pending",
@@ -297,7 +303,8 @@
       "task_name": null,
       "key": null,
       "priority": 6,
-      "waiting_reason": "insufficient safe free GPU mem free_sim={0: 7516.0, 1: 10250.0, 2: 9967.0} own_gpu={0: 1, 2: 1}"
+      "waiting_reason": "insufficient safe free GPU mem free_sim={0: 7567.0, 1: 10257.0, 2: 9960.0} own_gpu={0: 1, 2: 1}",
+      "required_free_mib": 9000
     },
     "SACDEV_S2_4000": {
       "status": "pending",
@@ -312,7 +319,8 @@
       "task_name": null,
       "key": null,
       "priority": 6,
-      "waiting_reason": "missing ['/data/citynav_mec/runs/p9_k/k11a_sac_entropy_ppo_f/runs/K11-A-SAC-Entropy07/stage_4000.pt']"
+      "waiting_reason": "missing ['/data/citynav_mec/runs/p9_k/k11a_sac_entropy_ppo_f/runs/K11-A-SAC-Entropy07/stage_4000.pt']",
+      "required_free_mib": 9000
     }
   },
   "histories": {},
@@ -360,36 +368,36 @@
     },
     "S2": {
       "label": "SAC-Entropy07",
-      "episode": 3930,
+      "episode": 4000,
       "expected": 4000,
-      "status": "running",
-      "pid": 1362261,
+      "status": "done",
+      "pid": null,
       "gpu": 0,
       "M100": {
         "n": 100,
-        "avg_reward": 0.6815484838601134,
-        "sr_pct": 48.0,
-        "n_success": 48,
-        "L_success_ms": 114.46231107244311,
-        "C_success_ms": 4632.914767140796,
-        "SLE_train": 0.3563807040417615
+        "avg_reward": 0.6735933142968713,
+        "sr_pct": 42.0,
+        "n_success": 42,
+        "L_success_ms": 114.1137637289758,
+        "C_success_ms": 4749.05155651326,
+        "SLE_train": 0.31216249327611784
       },
       "M200": {
         "n": 200,
-        "avg_reward": 0.6841952382977025,
-        "sr_pct": 47.5,
-        "n_success": 95,
-        "L_success_ms": 112.5812607623592,
-        "C_success_ms": 4198.033582327261,
-        "SLE_train": 0.3546787775602286
+        "avg_reward": 0.6801661273115559,
+        "sr_pct": 46.5,
+        "n_success": 93,
+        "L_success_ms": 114.68018896098927,
+        "C_success_ms": 4664.740287708772,
+        "SLE_train": 0.345015852299565
       },
-      "eta": "2026-12-28 13:31:37",
+      "eta": "已完成",
       "last_keys": {
         "sac_eta": 0.7,
         "sac_alpha": 0.0009999999310821295,
         "target_entropy": 1.6100810766220093,
-        "actual_policy_entropy_mean_updates": 1.2832167943318684,
-        "temperature_loss_mean": 2.2605517069498697,
+        "actual_policy_entropy_mean_updates": 1.2897792493595797,
+        "temperature_loss_mean": 2.215141675051521,
         "alpha_bound_hit_ratio": 1.0,
         "asym_clip_actual_trigger_frac": null,
         "typeI_frac": null,
@@ -401,30 +409,30 @@
     },
     "PF": {
       "label": "PPO-F",
-      "episode": 3097,
+      "episode": 3179,
       "expected": 6000,
       "status": "running",
       "pid": 1381674,
       "gpu": 2,
       "M100": {
         "n": 100,
-        "avg_reward": 0.639036751754863,
-        "sr_pct": 61.0,
-        "n_success": 61,
-        "L_success_ms": 139.42131063719214,
-        "C_success_ms": 5512.528625945948,
-        "SLE_train": 0.4186442511504538
+        "avg_reward": 0.6022445663854187,
+        "sr_pct": 44.0,
+        "n_success": 44,
+        "L_success_ms": 154.0634058482434,
+        "C_success_ms": 6432.931021530147,
+        "SLE_train": 0.28747722821023897
       },
       "M200": {
         "n": 200,
-        "avg_reward": 0.6198954788427982,
-        "sr_pct": 53.0,
-        "n_success": 106,
-        "L_success_ms": 144.08734716451394,
-        "C_success_ms": 6327.066178294147,
-        "SLE_train": 0.3581758385063171
+        "avg_reward": 0.6197736838095426,
+        "sr_pct": 51.5,
+        "n_success": 103,
+        "L_success_ms": 146.44249191941435,
+        "C_success_ms": 6201.634104162427,
+        "SLE_train": 0.34530976248837864
       },
-      "eta": "2026-12-28 15:44:18",
+      "eta": "2026-12-28 16:01:07",
       "last_keys": {
         "sac_eta": null,
         "sac_alpha": null,
@@ -432,12 +440,12 @@
         "actual_policy_entropy_mean_updates": null,
         "temperature_loss_mean": null,
         "alpha_bound_hit_ratio": null,
-        "asym_clip_actual_trigger_frac": 0.066650390625,
-        "typeI_frac": 0.15576171875,
-        "typeII_frac": 0.0595703125,
-        "policy_grad_diff_norm": 0.11911413145571714,
-        "learning_rate": 0.00019032258064516128,
-        "rollout_buffer_size": 481
+        "asym_clip_actual_trigger_frac": 0.0716552734375,
+        "typeI_frac": 0.13525390625,
+        "typeII_frac": 0.09619140625,
+        "policy_grad_diff_norm": 0.08606788083852734,
+        "learning_rate": 0.0001821205301325331,
+        "rollout_buffer_size": 368
       }
     }
   },
@@ -452,17 +460,24 @@
     },
     "D3": {
       "status": "running",
-      "rows": 5618
+      "rows": 5714
     },
     "D4": {
       "status": "running",
-      "rows": 5864
+      "rows": 5973
     }
   },
   "td3_eval": {
-    "n": 0,
+    "n": 132,
     "expected": 2498,
-    "done": false
+    "percent": 5.2842273819055245,
+    "done": false,
+    "avg_reward": 0.6037108136845994,
+    "sr_pct": 47.72727272727273,
+    "L_success_ms": 149.29429017044382,
+    "C_success_ms": 2746.458860985138,
+    "SLE": null,
+    "n_success": 63
   },
   "td3_selection": {
     "protocol": "C1_LATE_3500_6000",
@@ -586,13 +601,13 @@
     "S1": [
       {
         "ep": 3000,
-        "n": 0,
+        "n": 23,
         "done": false,
-        "avg_reward": null,
-        "sr_pct": null,
-        "L_success_ms": null,
+        "avg_reward": 0.6759007098312458,
+        "sr_pct": 47.82608695652174,
+        "L_success_ms": 110.80064083355555,
         "SLE": null,
-        "status": "pending"
+        "status": "running"
       },
       {
         "ep": 3500,
@@ -651,18 +666,18 @@
   "ppo_f_dev300": [],
   "push": {
     "last": {
-      "stage": "stage_PF_ep3000",
-      "commit": "864d47011e6b2336deb0094a5bebb79f2cb52a45",
+      "stage": "task_S1_training_done",
+      "commit": "0bc91e4671d8f178059a5aab98a281ba6958f1f0",
       "remote_verified": true,
-      "time": "2026-12-28 13:24:48"
+      "time": "2026-12-28 13:28:59"
     }
   },
   "health": {
     "ops_status": "running",
-    "ops_updated": "2026-12-28 13:28:05",
-    "watchdog": "2026-12-28 13:27:58",
+    "ops_updated": "2026-12-28 13:32:39",
+    "watchdog": "2026-12-28 13:32:58",
     "watchdog_failed": 0,
-    "autopilot": "2026-12-28 13:28:39",
+    "autopilot": "2026-12-28 13:31:01",
     "autopilot_phase": "init",
     "autopilot_errors": 2
   }
