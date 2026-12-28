@@ -42,6 +42,8 @@ def own_procs():
             cwd=os.readlink(str(p/'cwd'))
         except Exception: continue
         if cwd!=str(hc.ROOT): continue
+        if not raw.startswith('/home/zhangty/envs/citynav-mec/bin/python'): continue
+        if ' -I ' not in raw: continue
         if any(s in raw for s in ('scripts/bc_td3_train.py','scripts/bc_sac_train.py','scripts/bc_dqn_train.py','scripts/bc_eval_worker.py','scripts/bc_c1.py','pe_eval_worker.py')):
             out.append({'pid':int(p.name),'cmdline':raw,'cwd':cwd})
     return out
@@ -118,12 +120,14 @@ def eval_job_specs():
                 specs.append({'kind':'dev300','job_id':f'dev300:{algo}:ep{ep}','algo':algo,'episode':ep,'checkpoint':str(ck),
                               'checkpoint_sha256':hc.sha256_file(ck),'out':str(out),'split':'dev300'})
         if sel:
-            ep=int(sel.get('selected_episode'))
-            ck=Path(sel.get('checkpoint_path'))
+            ep=sel.get('selected_episode')
+            ck_s=sel.get('checkpoint_path') or sel.get('selected_checkpoint_path')
+            if ep is None or not ck_s: continue
+            ep=int(ep); ck=Path(ck_s)
             vout=hc.SERVER_VAL_SEEN/algo/f'ep{ep}'
             if not ((vout/'DONE').exists() and hc.read_json(vout/'complete.json',{}).get('audit_pass')):
                 specs.append({'kind':'val_seen','job_id':f'val_seen:{algo}:ep{ep}','algo':algo,'episode':ep,'checkpoint':str(ck),
-                              'checkpoint_sha256':sel.get('checkpoint_sha256') or hc.sha256_file(ck),'out':str(vout),'split':'val_seen'})
+                              'checkpoint_sha256':sel.get('checkpoint_sha256') or sel.get('selected_checkpoint_sha256') or hc.sha256_file(ck),'out':str(vout),'split':'val_seen'})
     return specs
 
 def eval_cmd(spec):

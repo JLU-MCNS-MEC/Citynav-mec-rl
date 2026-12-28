@@ -285,10 +285,13 @@ def build_report(trigger='manual'):
     for a in EVAL_ALGOS:
         e=ev[a]; v=e.get('val_seen',{})
         if v.get('status')=='complete':
-            mt=v.get('metrics_temp_or_final') or {}; L.append(f"- {e['label']}：已完成 Ep{v.get('selected_episode')}；任务 v.get('tasks_done')/2498；最终 AvgReward={mt.get('avg_reward')} SR={mt.get('sr_pct')} L={mt.get('L_success_ms')} C={mt.get('C_success_ms')} SLE={mt.get('SLE',mt.get('sle'))}")
+            mt=v.get('metrics_temp_or_final') or {}
+            lm=mt.get('L_success_ms',mt.get('success_avg_single_step_latency_ms')); cm=mt.get('C_success_ms',mt.get('success_avg_cumulative_latency_ms'))
+            L.append(f"- {e['label']}：已完成 Ep{v.get('selected_episode')}；任务 {v.get('tasks_done')}/2498；最终 AvgReward={mt.get('avg_reward')} SR={mt.get('sr_pct')} L={lm} C={cm} SLE={mt.get('SLE',mt.get('sle',mt.get('swse',mt.get('sle_primary'))))}")
         elif v.get('status')=='running':
             mt=v.get('metrics_temp_or_final') or {}
-            L.append(f"- {e['label']}：运行中 Ep{v.get('selected_episode')}；任务 {v.get('tasks_done')}/2498；临时指标（未完成）AvgReward={mt.get('avg_reward')} SR={mt.get('sr_pct')} L={mt.get('L_success_ms')} SLE={mt.get('SLE',mt.get('sle'))}；ETA={v.get('eta')}")
+            lm=mt.get('L_success_ms',mt.get('success_avg_single_step_latency_ms')); sm=mt.get('SLE',mt.get('sle',mt.get('sle_primary')))
+            L.append(f"- {e['label']}：运行中 Ep{v.get('selected_episode')}；任务 {v.get('tasks_done')}/2498；临时指标（未完成）AvgReward={mt.get('avg_reward')} SR={mt.get('sr_pct')} L={lm} SLE={sm}；ETA={v.get('eta')}")
         else:
             L.append(f"- {e['label']}：等待C1/待开始；任务 0/2498；ETA={v.get('eta')}")
     L.append("\n五、异常 / 稳定性 / 恢复")

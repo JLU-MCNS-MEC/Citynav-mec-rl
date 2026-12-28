@@ -81,7 +81,8 @@ def validate_checkpoint(ck, algo, ep, ctx, ck_path):
     if algo=="ddqn":
         if exp!="K11-A-DDQN-DDPG-B64-LR-Compare-6000" or task!="K11-A-DDQN-B64-LR1e3-6000": errs.append(f"ddqn family mismatch exp={exp} task={task}")
     elif algo=="ddpg":
-        if exp!="K11-A-DDQN-DDPG-B64-LR-Compare-6000" or task!="K11-A-DDPG-B64-LR5e5-6000": errs.append(f"ddpg family mismatch exp={exp} task={task}")
+        ok_ddpg=(exp=="K11-A-DDQN-DDPG-B64-LR-Compare-6000" and task in ("K11-A-DDPG-B64-LR5e5-6000","K11-A-DDPG-B64-LR5e5")) or (exp=="K11-A-DDQN-DDPG-B64-LR5e5" and task=="K11-A-DDPG-B64-LR5e5" and int(ep)<=5000)
+        if not ok_ddpg: errs.append(f"ddpg family mismatch exp={exp} task={task} ep={ep}")
     elif algo=="dqn":
         if exp!="K11-A-Baseline-Completion-TD3-Width" or task!="K11-A-DQN-B64-LR1e3-6000": errs.append(f"dqn family mismatch exp={exp} task={task}")
     elif algo=="sac":

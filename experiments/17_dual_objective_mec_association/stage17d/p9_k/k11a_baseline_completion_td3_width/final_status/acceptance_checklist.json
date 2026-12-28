@@ -1,0 +1,652 @@
+{
+  "schema": "k11a_bc_acceptance_checklist_v1",
+  "time": "2026-12-29 03:01:16",
+  "experiment": "K11-A-Baseline-Completion-TD3-Width",
+  "status": "pre_push_acceptance_ready_pending_github_verify",
+  "all_pre_push_checks_pass": true,
+  "github_remote_verified": false,
+  "all_mandatory_checks_pass_final": false,
+  "c1_candidates": [
+    3500,
+    4000,
+    4500,
+    5000
+  ],
+  "mandatory_checks": {
+    "C1候选严格仅[3500,4000,4500,5000]且每算法4个": {
+      "pass": true,
+      "detail": {
+        "candidates_per_algorithm": {
+          "PPO": [
+            3500,
+            4000,
+            4500,
+            5000
+          ],
+          "DDQN": [
+            3500,
+            4000,
+            4500,
+            5000
+          ],
+          "DDPG": [
+            3500,
+            4000,
+            4500,
+            5000
+          ],
+          "DQN": [
+            3500,
+            4000,
+            4500,
+            5000
+          ],
+          "SAC": [
+            3500,
+            4000,
+            4500,
+            5000
+          ]
+        },
+        "excluded": "≤3000, 5500, 6000；未做最终checkpoint替换；未用Val-Seen反选"
+      }
+    },
+    "每算法C1按Dev-300奖励及tie规则选中最佳候选": {
+      "pass": true,
+      "detail": {
+        "PPO": {
+          "selected": 4000,
+          "recomputed_best": 4000,
+          "all_audit_pass": true,
+          "rule": "max Dev-300 avg reward; tie higher SR → lower L → lower ep"
+        },
+        "DDQN": {
+          "selected": 4500,
+          "recomputed_best": 4500,
+          "all_audit_pass": true,
+          "rule": "max Dev-300 avg reward; tie higher SR → lower L → lower ep"
+        },
+        "DDPG": {
+          "selected": 4500,
+          "recomputed_best": 4500,
+          "all_audit_pass": true,
+          "rule": "max Dev-300 avg reward; tie higher SR → lower L → lower ep"
+        },
+        "DQN": {
+          "selected": 4000,
+          "recomputed_best": 4000,
+          "all_audit_pass": true,
+          "rule": "max Dev-300 avg reward; tie higher SR → lower L → lower ep"
+        },
+        "SAC": {
+          "selected": 4000,
+          "recomputed_best": 4000,
+          "all_audit_pass": true,
+          "rule": "max Dev-300 avg reward; tie higher SR → lower L → lower ep"
+        }
+      }
+    },
+    "五算法四个候选checkpoint均存在且SHA-256一致": {
+      "pass": true,
+      "detail": {
+        "PPO_Ep3500": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_3500.pt",
+          "recorded_sha256": "1ae2b06075761764d8cc106f90241b3c36f2c01c78af1904b85bead0c2a5b456",
+          "actual_sha256": "1ae2b06075761764d8cc106f90241b3c36f2c01c78af1904b85bead0c2a5b456",
+          "match": true,
+          "exists": true
+        },
+        "PPO_Ep4000": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_4000.pt",
+          "recorded_sha256": "dfcef92b15e8b8353dd4d16c2440bad7c5b52d753b093e9f808a37f8a0f711c6",
+          "actual_sha256": "dfcef92b15e8b8353dd4d16c2440bad7c5b52d753b093e9f808a37f8a0f711c6",
+          "match": true,
+          "exists": true
+        },
+        "PPO_Ep4500": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_4500.pt",
+          "recorded_sha256": "881243bd99be9e79d73febbc898a5f8a3cbc7ed8564f93ecf17ac525ac932454",
+          "actual_sha256": "881243bd99be9e79d73febbc898a5f8a3cbc7ed8564f93ecf17ac525ac932454",
+          "match": true,
+          "exists": true
+        },
+        "PPO_Ep5000": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_5000.pt",
+          "recorded_sha256": "c1058feaf75469bc1bbf8ad161cce60bc897710798c9975ec7ab1a3b904f2438",
+          "actual_sha256": "c1058feaf75469bc1bbf8ad161cce60bc897710798c9975ec7ab1a3b904f2438",
+          "match": true,
+          "exists": true
+        },
+        "DDQN_Ep3500": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000/stage_3500.pt",
+          "recorded_sha256": "39c865537d669f918cec1484442a5956b0eade6475c37812da24a99a992dc734",
+          "actual_sha256": "39c865537d669f918cec1484442a5956b0eade6475c37812da24a99a992dc734",
+          "match": true,
+          "exists": true
+        },
+        "DDQN_Ep4000": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000/stage_4000.pt",
+          "recorded_sha256": "17d34ffa04fce2657d380add5f55e642ef65874cbe55fe3b1fa6160a8ed2178f",
+          "actual_sha256": "17d34ffa04fce2657d380add5f55e642ef65874cbe55fe3b1fa6160a8ed2178f",
+          "match": true,
+          "exists": true
+        },
+        "DDQN_Ep4500": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000/stage_4500.pt",
+          "recorded_sha256": "e608d0e2b2cb88bb49eae723d3c74b17a81f604c83dd6ad1b3480037bb4da447",
+          "actual_sha256": "e608d0e2b2cb88bb49eae723d3c74b17a81f604c83dd6ad1b3480037bb4da447",
+          "match": true,
+          "exists": true
+        },
+        "DDQN_Ep5000": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000/stage_5000.pt",
+          "recorded_sha256": "6fc4b6bdcf66383e24bfc3ba4edaa513f48c2522ce678bf2ebc20a2964f70e32",
+          "actual_sha256": "6fc4b6bdcf66383e24bfc3ba4edaa513f48c2522ce678bf2ebc20a2964f70e32",
+          "match": true,
+          "exists": true
+        },
+        "DDPG_Ep3500": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR5e5-6000/stage_3500.pt",
+          "recorded_sha256": "4fcaf76d7e3ff41b1cac00322bbc69f0d164e2d9c82b6c497ccb5bd1b4210daf",
+          "actual_sha256": "4fcaf76d7e3ff41b1cac00322bbc69f0d164e2d9c82b6c497ccb5bd1b4210daf",
+          "match": true,
+          "exists": true
+        },
+        "DDPG_Ep4000": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR5e5-6000/stage_4000.pt",
+          "recorded_sha256": "3b36cb845f8cdbef7bbc37727f36f09a151439c225d915a378d6832da7f9dfd6",
+          "actual_sha256": "3b36cb845f8cdbef7bbc37727f36f09a151439c225d915a378d6832da7f9dfd6",
+          "match": true,
+          "exists": true
+        },
+        "DDPG_Ep4500": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR5e5-6000/stage_4500.pt",
+          "recorded_sha256": "3b94174a5ec4ecc992157f1844db2c722f17b567edd0b3d13ea8879e2a7dd950",
+          "actual_sha256": "3b94174a5ec4ecc992157f1844db2c722f17b567edd0b3d13ea8879e2a7dd950",
+          "match": true,
+          "exists": true
+        },
+        "DDPG_Ep5000": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR5e5-6000/stage_5000.pt",
+          "recorded_sha256": "0cb36561c07f1c970bab2894b3479eb22c0cf4243db9402eda72d5188dc8e182",
+          "actual_sha256": "0cb36561c07f1c970bab2894b3479eb22c0cf4243db9402eda72d5188dc8e182",
+          "match": true,
+          "exists": true
+        },
+        "DQN_Ep3500": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000/stage_3500.pt",
+          "recorded_sha256": "1f4ff5222ff07da43b3126951ee7de8a55a82c6a209de60a446b24096bab4d69",
+          "actual_sha256": "1f4ff5222ff07da43b3126951ee7de8a55a82c6a209de60a446b24096bab4d69",
+          "match": true,
+          "exists": true
+        },
+        "DQN_Ep4000": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000/stage_4000.pt",
+          "recorded_sha256": "19c72b91b22f2c95f6c5163634e620bf19e64b6846c90d0d36f8e9ca88ba794e",
+          "actual_sha256": "19c72b91b22f2c95f6c5163634e620bf19e64b6846c90d0d36f8e9ca88ba794e",
+          "match": true,
+          "exists": true
+        },
+        "DQN_Ep4500": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000/stage_4500.pt",
+          "recorded_sha256": "6a723ae65fbb185611856395d320b0fa9d7f638f9136a9e1244c6067b67578ce",
+          "actual_sha256": "6a723ae65fbb185611856395d320b0fa9d7f638f9136a9e1244c6067b67578ce",
+          "match": true,
+          "exists": true
+        },
+        "DQN_Ep5000": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000/stage_5000.pt",
+          "recorded_sha256": "18f1c1ae4c60865e644c123e4ae9b32dfaacf18a5df7fc775ba40c0f114e7c60",
+          "actual_sha256": "18f1c1ae4c60865e644c123e4ae9b32dfaacf18a5df7fc775ba40c0f114e7c60",
+          "match": true,
+          "exists": true
+        },
+        "SAC_Ep3500": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/runs/K11-A-SAC-S3-Eta03-AlphaMax003/stage_3500.pt",
+          "recorded_sha256": "ae3e05dfe03c5a96790cf8d1984dc789f28d3a173c245b0fbc4535611bece6f5",
+          "actual_sha256": "ae3e05dfe03c5a96790cf8d1984dc789f28d3a173c245b0fbc4535611bece6f5",
+          "match": true,
+          "exists": true
+        },
+        "SAC_Ep4000": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/runs/K11-A-SAC-S3-Eta03-AlphaMax003/stage_4000.pt",
+          "recorded_sha256": "d69959e53ec0459ccc5417e828461649e2ee258d590d43179cc90be3ecff43d1",
+          "actual_sha256": "d69959e53ec0459ccc5417e828461649e2ee258d590d43179cc90be3ecff43d1",
+          "match": true,
+          "exists": true
+        },
+        "SAC_Ep4500": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-SAC-S3-Eta03-AlphaMax003-6000/stage_4500.pt",
+          "recorded_sha256": "69b323672396d2c87a20dcac4b7048a3619ee884e80beb043de8652ca6a48f27",
+          "actual_sha256": "69b323672396d2c87a20dcac4b7048a3619ee884e80beb043de8652ca6a48f27",
+          "match": true,
+          "exists": true
+        },
+        "SAC_Ep5000": {
+          "path": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-SAC-S3-Eta03-AlphaMax003-6000/stage_5000.pt",
+          "recorded_sha256": "6f7065d4acaa8f756ab68591ec55310cf724c1e0714e564ecec57d0e63b0cb82",
+          "actual_sha256": "6f7065d4acaa8f756ab68591ec55310cf724c1e0714e564ecec57d0e63b0cb82",
+          "match": true,
+          "exists": true
+        }
+      }
+    },
+    "五DRL Val-Seen各2498任务且task_id唯一、独立审计通过": {
+      "pass": true,
+      "detail": {
+        "PPO": {
+          "audit_n_rows": 2498,
+          "audit_unique_task_ids": 2498,
+          "audit_pass": true,
+          "per_task_rows": 2498,
+          "per_task_unique_ids": 2498,
+          "metrics_n_tasks": "2498",
+          "selected_episode": "4000"
+        },
+        "DDQN": {
+          "audit_n_rows": 2498,
+          "audit_unique_task_ids": 2498,
+          "audit_pass": true,
+          "per_task_rows": 2498,
+          "per_task_unique_ids": 2498,
+          "metrics_n_tasks": "2498",
+          "selected_episode": "4500"
+        },
+        "DDPG": {
+          "audit_n_rows": 2498,
+          "audit_unique_task_ids": 2498,
+          "audit_pass": true,
+          "per_task_rows": 2498,
+          "per_task_unique_ids": 2498,
+          "metrics_n_tasks": "2498",
+          "selected_episode": "4500"
+        },
+        "DQN": {
+          "audit_n_rows": 2498,
+          "audit_unique_task_ids": 2498,
+          "audit_pass": true,
+          "per_task_rows": 2498,
+          "per_task_unique_ids": 2498,
+          "metrics_n_tasks": "2498",
+          "selected_episode": "4000"
+        },
+        "SAC": {
+          "audit_n_rows": 2498,
+          "audit_unique_task_ids": 2498,
+          "audit_pass": true,
+          "per_task_rows": 2498,
+          "per_task_unique_ids": 2498,
+          "metrics_n_tasks": "2498",
+          "selected_episode": "4000"
+        }
+      }
+    },
+    "固定策略Min-Latency/Max-Quality-SR/RAGA-SR历史journal复用均审计通过": {
+      "pass": true,
+      "detail": {
+        "n_rows": 3,
+        "rows": [
+          {
+            "strategy": "Min-Latency",
+            "n_tasks": "2498",
+            "unique": "2498",
+            "audit_pass": "True"
+          },
+          {
+            "strategy": "Max-Quality-SR",
+            "n_tasks": "2498",
+            "unique": "2498",
+            "audit_pass": "True"
+          },
+          {
+            "strategy": "RAGA-SR",
+            "n_tasks": "2498",
+            "unique": "2498",
+            "audit_pass": "True"
+          }
+        ]
+      }
+    },
+    "Val-Seen 8策略（5 DRL+3固定策略）完整指标/审计齐全": {
+      "pass": true,
+      "detail": {
+        "algorithms": [
+          "ppo",
+          "ddqn",
+          "dqn",
+          "ddpg",
+          "sac",
+          "Min-Latency",
+          "Max-Quality-SR",
+          "RAGA-SR"
+        ]
+      }
+    },
+    "训练Reward曲线x0–5000、y0.5–0.8、1×3 M100/M150/M200、300dpi PNG+PDF+源CSV+脚本": {
+      "pass": true,
+      "detail": {
+        "figure2": {
+          "exists": true,
+          "dpi": 300,
+          "source_csv": [
+            "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_completion_td3_width/plots/source/fig2_five_drl_reward_convergence_source.csv"
+          ],
+          "x_domain_observed": [
+            1,
+            5000
+          ],
+          "y_display": "0.5..0.8",
+          "windows": [
+            100,
+            150,
+            200
+          ],
+          "layout": "1x3 M100/M150/M200",
+          "raw_rolling_no_second_smoothing": true,
+          "observed_reward_ranges": {
+            "M100": {
+              "n": 24505,
+              "min": 0.510989077233927,
+              "max": 0.6948955392284281,
+              "outside_0.5_0.8_count": 0
+            },
+            "M150": {
+              "n": 24255,
+              "min": 0.5131348505384787,
+              "max": 0.6882858080985031,
+              "outside_0.5_0.8_count": 0
+            },
+            "M200": {
+              "n": 24005,
+              "min": 0.517561033308394,
+              "max": 0.6860290260483404,
+              "outside_0.5_0.8_count": 0
+            }
+          },
+          "outside_display_range_total": 0,
+          "full_and_auto_variants_present": "provided in addition to primary 0.5-0.8 display"
+        }
+      }
+    },
+    "训练Reward最终统计为原始raw episode_reward[4501..5000]均值（恰500条，非M100/M200）": {
+      "pass": true,
+      "detail": {
+        "PPO": {
+          "csv_value": 0.6716272385434061,
+          "recomputed_from_raw_history": 0.6716272385434061,
+          "n_rows_4501_5000": 500,
+          "complete_500": true,
+          "match": true
+        },
+        "DDQN": {
+          "csv_value": 0.6492523052146947,
+          "recomputed_from_raw_history": 0.6492523052146947,
+          "n_rows_4501_5000": 500,
+          "complete_500": true,
+          "match": true
+        },
+        "DQN": {
+          "csv_value": 0.6229891948657876,
+          "recomputed_from_raw_history": 0.6229891948657876,
+          "n_rows_4501_5000": 500,
+          "complete_500": true,
+          "match": true
+        },
+        "DDPG": {
+          "csv_value": 0.6475096212957436,
+          "recomputed_from_raw_history": 0.6475096212957436,
+          "n_rows_4501_5000": 500,
+          "complete_500": true,
+          "match": true
+        },
+        "SAC": {
+          "csv_value": 0.67853966851915,
+          "recomputed_from_raw_history": 0.67853966851915,
+          "n_rows_4501_5000": 500,
+          "complete_500": true,
+          "match": true
+        }
+      }
+    },
+    "Figures 1–11全部生成（300dpi PNG+PDF+源CSV+脚本）": {
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "bad": [],
+        "n_manifest_entries": 13,
+        "figure_ids": [
+          "Figure1",
+          "Figure2",
+          "Figure2-full",
+          "Figure2-auto",
+          "Figure3",
+          "Figure4",
+          "Figure5",
+          "Figure6",
+          "Figure7",
+          "Figure8",
+          "Figure9",
+          "Figure10",
+          "Figure11"
+        ]
+      }
+    },
+    "Standard DQN vs DDQN目标单元测试9/9通过": {
+      "pass": true,
+      "detail": {
+        "n_tests": 9,
+        "all_pass": true,
+        "names": [
+          "T1_construct_online_target_argmax_differ",
+          "T2_standard_dqn_target_uses_target_max",
+          "T3_ddqn_target_uses_online_argmax_target_eval",
+          "T4_standard_and_ddqn_use_different_targets",
+          "T5_infeasible_actions_masked",
+          "T6_terminal_no_bootstrap",
+          "T6b_target_network_gradient_isolation",
+          "T7_network_structure_and_planned_params_equal",
+          "T8_historical_DDQN_D3_true_double_dqn"
+        ]
+      }
+    },
+    "SAC-S3严格续训4000→6000状态连续、无alpha/优化器/回放/探索/奖励重置、原S3未改动": {
+      "pass": true,
+      "detail": {
+        "audit_status": "complete",
+        "prefix_1_4000_unchanged": true,
+        "prefix_sha": "fc24f8c2ffecf530bf1247a6ee32f46ca32c7b298d48bcf0a9b632f89edbb6ec",
+        "source_stage4000_equals_last_sha": true,
+        "history_rows": 6000,
+        "source_stage4000_sha256": "d69959e53ec0459ccc5417e828461649e2ee258d590d43179cc90be3ecff43d1",
+        "missing_or_failed_items": [],
+        "original_s3_preserved_readonly": true,
+        "reward_function_changed": false,
+        "resume_load_verification": {
+          "resume_checkpoint_sha256": "d69959e53ec0459ccc5417e828461649e2ee258d590d43179cc90be3ecff43d1",
+          "episode": 4000,
+          "start_episode": 4000,
+          "global_step": 218779,
+          "updates": 54195,
+          "hist_sr_len": 100,
+          "replay_size": 50000,
+          "replay_ptr": 18779,
+          "optimizer_states": {
+            "opt_q": 16,
+            "opt_pi": 8,
+            "opt_alpha": 1
+          },
+          "alpha_restored": 0.0006559313624165952,
+          "log_alpha_restored": -7.32945442199707,
+          "policy_tensor_exact_match": true,
+          "cuda_rng_restored": true,
+          "verified_at": "2026-12-28 20:34:59"
+        }
+      }
+    },
+    "TD3-T3/T4实际Linear层结构审计与Ep3000–5000固定离线probe（25个checkpoint）完成": {
+      "pass": true,
+      "detail": {
+        "shape_audits": {
+          "td3_t3": {
+            "expected": [
+              128,
+              128,
+              128
+            ],
+            "audit_file_present": true,
+            "configured_hidden_dims": [
+              128,
+              128,
+              128
+            ],
+            "actor_pi_hidden_dims": [
+              128,
+              128,
+              128
+            ],
+            "critic_hidden_dims": [
+              128,
+              128,
+              128
+            ],
+            "online_and_target_shapes_match": true,
+            "all_linear_dimensions_match_configured_width": true,
+            "shape_audit_pass": true
+          },
+          "td3_t4": {
+            "expected": [
+              128,
+              256,
+              128
+            ],
+            "audit_file_present": true,
+            "configured_hidden_dims": [
+              128,
+              256,
+              128
+            ],
+            "actor_pi_hidden_dims": [
+              128,
+              256,
+              128
+            ],
+            "critic_hidden_dims": [
+              128,
+              256,
+              128
+            ],
+            "online_and_target_shapes_match": true,
+            "all_linear_dimensions_match_configured_width": true,
+            "shape_audit_pass": true
+          }
+        },
+        "probe": {
+          "available": 25,
+          "expected": 25,
+          "all_collapse_risk_flag": true,
+          "max_share_values": [
+            "1.0"
+          ],
+          "entropy_values": [
+            "-0.0"
+          ],
+          "top1_nodes": [
+            "node5"
+          ]
+        }
+      }
+    },
+    "历史复用与新运行来源、checkpoint路径/SHA、指标重算审计可追溯": {
+      "pass": true,
+      "detail": {
+        "PPO": {
+          "val_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_4000.pt",
+          "val_checkpoint_sha256": "dfcef92b15e8b8353dd4d16c2440bad7c5b52d753b093e9f808a37f8a0f711c6",
+          "result_source": "historical_reused",
+          "selected_episode": "4000",
+          "c1_audit_pass": "True"
+        },
+        "DDQN": {
+          "val_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000/stage_4500.pt",
+          "val_checkpoint_sha256": "e608d0e2b2cb88bb49eae723d3c74b17a81f604c83dd6ad1b3480037bb4da447",
+          "result_source": "newly_evaluated",
+          "selected_episode": "4500",
+          "c1_audit_pass": "True"
+        },
+        "DDPG": {
+          "val_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR5e5-6000/stage_4500.pt",
+          "val_checkpoint_sha256": "3b94174a5ec4ecc992157f1844db2c722f17b567edd0b3d13ea8879e2a7dd950",
+          "result_source": "newly_evaluated",
+          "selected_episode": "4500",
+          "c1_audit_pass": "True"
+        },
+        "DQN": {
+          "val_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000/stage_4000.pt",
+          "val_checkpoint_sha256": "19c72b91b22f2c95f6c5163634e620bf19e64b6846c90d0d36f8e9ca88ba794e",
+          "result_source": "newly_evaluated",
+          "selected_episode": "4000",
+          "c1_audit_pass": "True"
+        },
+        "SAC": {
+          "val_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/runs/K11-A-SAC-S3-Eta03-AlphaMax003/stage_4000.pt",
+          "val_checkpoint_sha256": "d69959e53ec0459ccc5417e828461649e2ee258d590d43179cc90be3ecff43d1",
+          "result_source": "newly_evaluated",
+          "selected_episode": "4000",
+          "c1_audit_pass": "True"
+        }
+      }
+    },
+    "checkpoint SHA清单登记全部新训练与历史对照checkpoint": {
+      "pass": true,
+      "detail": {
+        "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_completion_td3_width/final_status/checkpoint_manifest.json"
+      }
+    },
+    "GitHub最终交付推送并远端验证": {
+      "pass": null,
+      "status": "pending_stage5_remote_push",
+      "detail": {
+        "FINAL_PUSHED": {},
+        "GITHUB_VERIFY": {},
+        "note": "pre-push阶段由pipeline执行Stage5推送后写入remote verify；Stage5b再次远端校验并推送验证记录。"
+      }
+    },
+    "最终报告包含完整10部分": {
+      "pass": true,
+      "detail": {
+        "sections": [
+          "第1部分",
+          "第2部分",
+          "第3部分",
+          "第4部分",
+          "第5部分",
+          "第6部分",
+          "第7部分",
+          "第8部分",
+          "第9部分",
+          "第10部分"
+        ]
+      }
+    }
+  },
+  "summary_table": {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_completion_td3_width/data/final_summary_table.csv",
+    "columns": [
+      "algorithm",
+      "network_structure",
+      "learning_rate",
+      "batch_size",
+      "training_reward_ep4501_5000",
+      "c1_selected_checkpoint",
+      "dev300_c1_reward",
+      "val_seen_avg_reward",
+      "val_seen_sr",
+      "val_seen_sr_pct",
+      "val_seen_success_single_step_latency_ms",
+      "val_seen_success_cumulative_latency_ms",
+      "val_seen_sle",
+      "result_source"
+    ],
+    "rows": 8
+  }
+}
