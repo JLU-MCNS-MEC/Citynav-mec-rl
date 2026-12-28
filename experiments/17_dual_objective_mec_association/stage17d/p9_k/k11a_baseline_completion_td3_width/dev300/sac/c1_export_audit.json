@@ -1,0 +1,25 @@
+{
+  "time": "2026-12-28 23:43:00",
+  "algorithm": "sac",
+  "selected_episode": 4000,
+  "selected_checkpoint": "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/runs/K11-A-SAC-S3-Eta03-AlphaMax003/stage_4000.pt",
+  "selected_sha256": "d69959e53ec0459ccc5417e828461649e2ee258d590d43179cc90be3ecff43d1",
+  "candidates": [
+    3500,
+    4000,
+    4500,
+    5000
+  ],
+  "rows": 4,
+  "copied_files": [
+    "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_completion_td3_width/dev300/sac/ep3500/complete.json",
+    "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_completion_td3_width/dev300/sac/ep3500/journal.jsonl.gz",
+    "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_completion_td3_width/dev300/sac/ep4000/complete.json",
+    "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_completion_td3_width/dev300/sac/ep4000/journal.jsonl.gz",
+    "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_completion_td3_width/dev300/sac/ep4500/complete.json",
+    "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_completion_td3_width/dev300/sac/ep4500/journal.jsonl.gz",
+    "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_completion_td3_width/dev300/sac/ep5000/complete.json",
+    "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_completion_td3_width/dev300/sac/ep5000/journal.jsonl.gz"
+  ],
+  "selection_rule": "maximize unrounded Dev-300 mean K10-A reward J_C1=(1/300)sum R_i over ONLY C1_CANDIDATES=[3500,4000,4500,5000]; tie: higher SR -> lower success single-step latency -> lower episode -> fixed historical algorithm order (PPO, DDQN, DDPG, DQN, SAC); SLE auxiliary only; exclude <=3000 and >5000; no Val-Seen feedback; supplement directive applied 2026-12-28"
+}
