@@ -1,0 +1,388 @@
+{
+  "time": "2026-12-28 09:24:35",
+  "epoch": 1798421075.378848,
+  "trigger": "initial_check",
+  "report_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/monitor/latest.md",
+  "tasks": [
+    {
+      "id": "D1",
+      "label": "DDQN-5e-5",
+      "task_name": "K11-A-DDQN-B64-LR5e5-6000",
+      "algorithm": "ddqn",
+      "lr_group": "5e-5",
+      "fixed_lr": 5e-05,
+      "mode": "resume_5000",
+      "history_rows": 5018,
+      "episode": 5018,
+      "done": false,
+      "M100": {
+        "n": 100,
+        "avg_reward": 0.6606833477025116,
+        "sr": 0.45,
+        "sr_pct": 45.0,
+        "L_success_ms": 121.08093873041922,
+        "C_success_ms": 4816.004555961792,
+        "reward_std": 0.08618457509095823,
+        "sle_proxy": 0.3274055495354506
+      },
+      "M200": {
+        "n": 200,
+        "avg_reward": 0.662950926324544,
+        "sr": 0.465,
+        "sr_pct": 46.5,
+        "L_success_ms": 122.74887313299337,
+        "C_success_ms": 5318.692835459014,
+        "reward_std": 0.08389205173832011,
+        "sle_proxy": 0.3365739914846057
+      },
+      "recent": {
+        "episode": 5018,
+        "learning_rate": 5e-05,
+        "actor_lr": 5e-05,
+        "critic_lr": 5e-05,
+        "batch_size": 64,
+        "actual_batch_size": 64,
+        "epsilon": 0.05,
+        "q_value": 0.9060516357421875,
+        "target_q": 0.9039040207862854,
+        "td_error": 0.01155005767941475,
+        "critic_loss": 0.0001463612716179341,
+        "actor_loss": null,
+        "gradient_norm": 0.016577573493123055,
+        "critic_grad_norm": 0.016577573493123055,
+        "actor_grad_norm": null,
+        "q_value_std": 0.04406251013278961,
+        "actor_logits_std": null,
+        "max_node_share": 0.325,
+        "action_entropy": null,
+        "entropy": null
+      },
+      "stability": {
+        "q_mean_recent": 0.9050955235958099,
+        "q_last": 0.9060516357421875,
+        "q_max_recent": 0.9270076751708984,
+        "target_q_mean_recent": 0.9052310973405838,
+        "td_abs_mean_recent": 0.012990259239450097,
+        "critic_loss_mean_recent": 0.00020424429676495491,
+        "actor_loss_mean_recent": null,
+        "grad_norm_mean_recent": 0.021674856645986437,
+        "nonfinite_recent": 0
+      },
+      "avg_episode_time_sec": 2.9837343287467957,
+      "speed_ep_per_min": 20.109028951381447,
+      "status": "running",
+      "pid": 1285794,
+      "gpu": 2,
+      "waiting_reason": null,
+      "eta_str": "2026-12-28 10:13:25",
+      "eta_sec": 2930.027110829353
+    },
+    {
+      "id": "D2",
+      "label": "DDPG-5e-5",
+      "task_name": "K11-A-DDPG-B64-LR5e5-6000",
+      "algorithm": "ddpg",
+      "lr_group": "5e-5",
+      "fixed_lr": 5e-05,
+      "mode": "resume_5000",
+      "history_rows": 5000,
+      "episode": 5000,
+      "done": false,
+      "M100": {
+        "n": 100,
+        "avg_reward": 0.6402645938639613,
+        "sr": 0.39,
+        "sr_pct": 39.0,
+        "L_success_ms": 132.93775606855166,
+        "C_success_ms": 5798.04875717604,
+        "reward_std": 0.0928334385575101,
+        "sle_proxy": 0.27334711904984593
+      },
+      "M200": {
+        "n": 200,
+        "avg_reward": 0.6429946133236752,
+        "sr": 0.395,
+        "sr_pct": 39.5,
+        "L_success_ms": 131.45274252769113,
+        "C_success_ms": 5047.875952799484,
+        "reward_std": 0.09257696394893024,
+        "sle_proxy": 0.2781713750785145
+      },
+      "recent": {
+        "episode": 5000,
+        "learning_rate": 5e-05,
+        "actor_lr": 5e-05,
+        "critic_lr": 5e-05,
+        "batch_size": 64,
+        "actual_batch_size": 64,
+        "epsilon": 0.05,
+        "q_value": 0.947271466255188,
+        "target_q": 0.9499828219413757,
+        "td_error": 0.006195465102791786,
+        "critic_loss": 8.318167965626344e-05,
+        "actor_loss": -0.9475237727165222,
+        "gradient_norm": 0.030987664749460044,
+        "critic_grad_norm": 0.024510684732681875,
+        "actor_grad_norm": 0.018959475218475966,
+        "q_value_std": 0.07434681802988052,
+        "actor_logits_std": 14.351434707641602,
+        "max_node_share": 0.7142857142857143,
+        "action_entropy": null,
+        "entropy": null
+      },
+      "stability": {
+        "q_mean_recent": 0.935524383187294,
+        "q_last": 0.947271466255188,
+        "q_max_recent": 0.958267092704773,
+        "target_q_mean_recent": 0.935471066236496,
+        "td_abs_mean_recent": 0.004930700976401568,
+        "critic_loss_mean_recent": 3.903340411852696e-05,
+        "actor_loss_mean_recent": -0.9357617092132569,
+        "grad_norm_mean_recent": 0.01574933991780989,
+        "nonfinite_recent": 0
+      },
+      "avg_episode_time_sec": 2.0479224920272827,
+      "speed_ep_per_min": 29.29798380240685,
+      "status": "waiting_gpu",
+      "pid": null,
+      "gpu": null,
+      "waiting_reason": null,
+      "eta_str": "等待资源/待实测"
+    },
+    {
+      "id": "D3",
+      "label": "DDQN-1e-3",
+      "task_name": "K11-A-DDQN-B64-LR1e3-6000",
+      "algorithm": "ddqn",
+      "lr_group": "1e-3",
+      "fixed_lr": 0.001,
+      "mode": "fresh_ep0",
+      "history_rows": 22,
+      "episode": 22,
+      "done": false,
+      "M100": {
+        "n": 22,
+        "avg_reward": 0.5304191885795891,
+        "sr": 0.3181818181818182,
+        "sr_pct": 31.818181818181817,
+        "L_success_ms": 175.3136458718749,
+        "C_success_ms": 10780.940223568667,
+        "reward_std": 0.08387010120326743,
+        "sle_proxy": 0.1926731853417259
+      },
+      "M200": {
+        "n": 22,
+        "avg_reward": 0.5304191885795891,
+        "sr": 0.3181818181818182,
+        "sr_pct": 31.818181818181817,
+        "L_success_ms": 175.3136458718749,
+        "C_success_ms": 10780.940223568667,
+        "reward_std": 0.08387010120326743,
+        "sle_proxy": 0.1926731853417259
+      },
+      "recent": {
+        "episode": 22,
+        "learning_rate": 0.001,
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "batch_size": 64,
+        "actual_batch_size": null,
+        "epsilon": 0.9950112528132034,
+        "q_value": null,
+        "target_q": null,
+        "td_error": null,
+        "critic_loss": null,
+        "actor_loss": null,
+        "gradient_norm": null,
+        "critic_grad_norm": null,
+        "actor_grad_norm": null,
+        "q_value_std": null,
+        "actor_logits_std": null,
+        "max_node_share": 0.14893617021276595,
+        "action_entropy": null,
+        "entropy": null
+      },
+      "stability": {
+        "q_mean_recent": null,
+        "q_last": null,
+        "q_max_recent": null,
+        "target_q_mean_recent": null,
+        "td_abs_mean_recent": null,
+        "critic_loss_mean_recent": null,
+        "actor_loss_mean_recent": null,
+        "grad_norm_mean_recent": null,
+        "nonfinite_recent": 0
+      },
+      "avg_episode_time_sec": 2.775116356936368,
+      "speed_ep_per_min": 21.620715055796044,
+      "status": "running",
+      "pid": 1285288,
+      "gpu": 1,
+      "waiting_reason": null,
+      "eta_str": "2026-12-28 14:01:05",
+      "eta_sec": 16589.645581765606
+    },
+    {
+      "id": "D4",
+      "label": "DDPG-1e-3",
+      "task_name": "K11-A-DDPG-B64-LR1e3-6000",
+      "algorithm": "ddpg",
+      "lr_group": "1e-3",
+      "fixed_lr": 0.001,
+      "mode": "fresh_ep0",
+      "history_rows": 19,
+      "episode": 19,
+      "done": false,
+      "M100": {
+        "n": 19,
+        "avg_reward": 0.5386110591483236,
+        "sr": 0.3157894736842105,
+        "sr_pct": 31.57894736842105,
+        "L_success_ms": 167.41877348159366,
+        "C_success_ms": 12309.858486962352,
+        "reward_std": 0.08764770789995313,
+        "sle_proxy": 0.19683402936834135
+      },
+      "M200": {
+        "n": 19,
+        "avg_reward": 0.5386110591483236,
+        "sr": 0.3157894736842105,
+        "sr_pct": 31.57894736842105,
+        "L_success_ms": 167.41877348159366,
+        "C_success_ms": 12309.858486962352,
+        "reward_std": 0.08764770789995313,
+        "sle_proxy": 0.19683402936834135
+      },
+      "recent": {
+        "episode": 19,
+        "learning_rate": 0.001,
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "batch_size": 64,
+        "actual_batch_size": null,
+        "epsilon": 0.9957239309827457,
+        "q_value": null,
+        "target_q": null,
+        "td_error": null,
+        "critic_loss": null,
+        "actor_loss": null,
+        "gradient_norm": null,
+        "critic_grad_norm": null,
+        "actor_grad_norm": null,
+        "q_value_std": null,
+        "actor_logits_std": null,
+        "max_node_share": 0.14942528735632185,
+        "action_entropy": null,
+        "entropy": null
+      },
+      "stability": {
+        "q_mean_recent": null,
+        "q_last": null,
+        "q_max_recent": null,
+        "target_q_mean_recent": null,
+        "td_abs_mean_recent": null,
+        "critic_loss_mean_recent": null,
+        "actor_loss_mean_recent": null,
+        "grad_norm_mean_recent": null,
+        "nonfinite_recent": 0
+      },
+      "avg_episode_time_sec": 2.760367757395694,
+      "speed_ep_per_min": 21.736234180842555,
+      "status": "running",
+      "pid": 1285575,
+      "gpu": 0,
+      "waiting_reason": null,
+      "eta_str": "2026-12-28 13:59:45",
+      "eta_sec": 16509.75955698365
+    }
+  ],
+  "gpu": {
+    "time": "2026-12-28 09:24:35",
+    "gpus": [
+      {
+        "index": 0,
+        "util_pct": 89.0,
+        "mem_used_mib": 21707.0,
+        "mem_free_mib": 10405.0,
+        "mem_total_mib": 32607.0
+      },
+      {
+        "index": 1,
+        "util_pct": 88.0,
+        "mem_used_mib": 16299.0,
+        "mem_free_mib": 15813.0,
+        "mem_total_mib": 32607.0
+      },
+      {
+        "index": 2,
+        "util_pct": 88.0,
+        "mem_used_mib": 16448.0,
+        "mem_free_mib": 15664.0,
+        "mem_total_mib": 32607.0
+      }
+    ],
+    "apps": [
+      {
+        "pid": 1258645,
+        "used_memory_mib": 2422.0,
+        "gpu_index": 0,
+        "cmdline": "/home/qiuyh/miniconda3/envs/r015-qwen35/bin/python -u /home/qiuyh/workplace/Handoff-Evo-3-hig-r031/uav_sar/hig/r031/vision.py /data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/hig031_0.sock"
+      },
+      {
+        "pid": 1278572,
+        "used_memory_mib": 5443.0,
+        "gpu_index": 0,
+        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/lopnur/Linux/lopnur/Binaries/Linux/lopnur-Linux-Shipping lopnur -TaskNum=9 -Weather=3 -Time=1430 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_0_ue_244_43132_1798420648705057260/settings_p43132_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_0_ue_244_43132_1798420648705057260/ue_user_p43132 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480"
+      },
+      {
+        "pid": 1279413,
+        "used_memory_mib": 5467.0,
+        "gpu_index": 0,
+        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/lopnur/Linux/lopnur/Binaries/Linux/lopnur-Linux-Shipping lopnur -TaskNum=1 -Weather=4 -Time=923 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_0_ue_168_43116_1798420680167797703/settings_p43116_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_0_ue_168_43116_1798420680167797703/ue_user_p43116 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480"
+      },
+      {
+        "pid": 1285575,
+        "used_memory_mib": 8182.0,
+        "gpu_index": 0,
+        "cmdline": "/home/zhangty/envs/citynav-mec/bin/python -I /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/scripts/bb_train.py --task-id D4 --variant K11-A --algorithm ddpg --hidden-dims 256,256,256 --episodes 6000 --seed 42 --device cuda --out /data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR1e3-6000 --save-every 100 --schedule 4000 --batch 64"
+      },
+      {
+        "pid": 1235300,
+        "used_memory_mib": 2424.0,
+        "gpu_index": 1,
+        "cmdline": "/home/qiuyh/miniconda3/envs/r015-qwen35/bin/python -u /home/qiuyh/workplace/Handoff-Evo-3-hig-r031/uav_sar/hig/r031/vision.py /data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/hig031_1.sock"
+      },
+      {
+        "pid": 1281726,
+        "used_memory_mib": 5589.0,
+        "gpu_index": 1,
+        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/k2/Linux/k2/Binaries/Linux/k2-Linux-Shipping k2 -TaskNum=7 -Weather=11 -Time=2267 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_1_ue_371_43186_1798420791456280043/settings_p43186_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_1_ue_371_43186_1798420791456280043/ue_user_p43186 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480"
+      },
+      {
+        "pid": 1285288,
+        "used_memory_mib": 8180.0,
+        "gpu_index": 1,
+        "cmdline": "/home/zhangty/envs/citynav-mec/bin/python -I /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/scripts/bb_train.py --task-id D3 --variant K11-A --algorithm ddqn --hidden-dims 256,256,256 --episodes 6000 --seed 42 --device cuda --out /data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000 --save-every 100 --schedule 4000 --batch 64"
+      },
+      {
+        "pid": 1221556,
+        "used_memory_mib": 2424.0,
+        "gpu_index": 2,
+        "cmdline": "/home/qiuyh/miniconda3/envs/r015-qwen35/bin/python -u /home/qiuyh/workplace/Handoff-Evo-3-hig-r031/uav_sar/hig/r031/vision.py /data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/hig031_2.sock"
+      },
+      {
+        "pid": 1281315,
+        "used_memory_mib": 5705.0,
+        "gpu_index": 2,
+        "cmdline": "/data/qiuyh/Handoff-Evo-3/esar_maps/UEPackage/dapeng/Linux/dapeng/Binaries/Linux/dapeng-Linux-Shipping dapeng -TaskNum=8 -Weather=0 -Time=722 -settings=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_2_ue_535_43171_1798420776568644457/settings_p43171_clk4.0.json -UserDir=/data/qiuyh/Handoff-Evo-3/uav_sar_runs/hig/r031/hig_r031_20261228_v01/infra/hig031_2_ue_535_43171_1798420776568644457/ue_user_p43171 -RenderOffScreen -GraphicsAdapter=0 -NoVSync -NoTextureStreaming -ExecCmds=r.VolumetricFog 0,r.VolumetricCloud.ViewRaySampleMaxCount 2,r.BloomQuality 0,r.MotionBlurQuality 0,r.DepthOfFieldQuality 0,r.LensFlareQuality 0,r.AllowOcclusionQueries 0,r.Vulkan.PipelineCacheLoad 0,r.Vulkan.PipelineCacheSave 0,r.ShaderPipelineCache.Enabled 0 -windowed -ResX=640 -ResY=480"
+      },
+      {
+        "pid": 1285794,
+        "used_memory_mib": 8212.0,
+        "gpu_index": 2,
+        "cmdline": "/home/zhangty/envs/citynav-mec/bin/python -I /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/scripts/bb_train.py --task-id D1 --variant K11-A --algorithm ddqn --hidden-dims 256,256,256 --episodes 6000 --seed 42 --device cuda --out /data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR5e5-6000 --save-every 100 --schedule 4000 --batch 64 --resume /data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr5e5/runs/K11-A-DDQN-B64-LR5e5/stage_5000.pt"
+      }
+    ]
+  },
+  "state_status": "training"
+}

@@ -1,0 +1,77 @@
+{
+  "time": "2026-12-28 09:21:58",
+  "experiment": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+  "smoke": {
+    "ddqn_1e3": {
+      "episode": 1,
+      "smoke": null,
+      "batch_size": 64,
+      "actual_batch_size": 64,
+      "optimizer_param_group_lrs": {
+        "opt": [
+          0.001
+        ]
+      },
+      "lr_check_ok": true,
+      "max_identity_error": 5.551115123125783e-17,
+      "q_value": 0.020288489758968353,
+      "td_error": 0.01832655444741249,
+      "updates": 27,
+      "pass": true
+    },
+    "ddpg_1e3": {
+      "episode": 1,
+      "smoke": null,
+      "batch_size": 64,
+      "actual_batch_size": 64,
+      "optimizer_param_group_lrs": {
+        "opt_q": [
+          0.001
+        ],
+        "opt_pi": [
+          0.001
+        ]
+      },
+      "lr_check_ok": true,
+      "max_identity_error": 5.551115123125783e-17,
+      "q_value": -0.00211864011362195,
+      "td_error": 0.02236044406890869,
+      "updates": 28,
+      "pass": true
+    }
+  },
+  "resume_check": {
+    "D1": {
+      "algorithm": "ddqn",
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr5e5/runs/K11-A-DDQN-B64-LR5e5/stage_5000.pt",
+      "episode": 5000,
+      "global_step": 345820,
+      "updates": 85955,
+      "fixed_lr_value": 5e-05,
+      "batch_size": 64,
+      "has_replay": true,
+      "replay_size": 50000,
+      "has_state": true,
+      "has_rng": true,
+      "task_name_loaded": "K11-A-DDQN-B64-LR5e5",
+      "experiment_name_loaded": "K11-A-DDQN-DDPG-B64-LR5e5",
+      "loaded_ok": true
+    },
+    "D2": {
+      "algorithm": "ddpg",
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr5e5/runs/K11-A-DDPG-B64-LR5e5/stage_5000.pt",
+      "episode": 5000,
+      "global_step": 306984,
+      "updates": 76247,
+      "fixed_lr_value": 5e-05,
+      "batch_size": 64,
+      "has_replay": true,
+      "replay_size": 50000,
+      "has_state": true,
+      "has_rng": true,
+      "task_name_loaded": "K11-A-DDPG-B64-LR5e5",
+      "experiment_name_loaded": "K11-A-DDQN-DDPG-B64-LR5e5",
+      "loaded_ok": true
+    }
+  }
+}
