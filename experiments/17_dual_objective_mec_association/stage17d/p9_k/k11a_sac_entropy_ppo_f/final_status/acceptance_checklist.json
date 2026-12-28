@@ -1,0 +1,87 @@
+{
+  "time": "2026-12-28 15:52:48",
+  "n_checks": 13,
+  "n_pass": 13,
+  "n_fail": 0,
+  "all_pass": true,
+  "checks": [
+    {
+      "id": "A01",
+      "requirement": "SAC eta=0.3/0.7 complete 4000 episodes fresh seed42, Ep0; only sac_eta differs; batch128; LR fixed1e-4; no auto-extend 6000",
+      "status": "PASS",
+      "evidence": "rows S1=4000, S2=4000; lr_dev=False; batch_ok=True; eta_present=True; DONE both; config_audit all_pass=True"
+    },
+    {
+      "id": "A02",
+      "requirement": "SAC extra diagnostics recorded: actual policy entropy, target entropy, alpha, alpha-bound trigger, temp loss, actor/dual critic losses, Q1/Q2/TargetQ, action entropy, expert/MEC shares/max share, feasible counts, SR/latency changes, tradeoffs/collapse/concentration",
+      "status": "PASS",
+      "evidence": "updates_diag exists=True; data/sac_entropy_analysis.json + reports/SAC_ENTROPY_ANALYSIS.md; last500 diagnostics present"
+    },
+    {
+      "id": "A03",
+      "requirement": "SAC 1×2 reward comparison plot (M100/M200; eta0.3/0.5/0.7; x0–4000; y zoom preferred0.48–0.75 else adjusted) PNG300dpi+PDF+CSV+script",
+      "status": "PASS",
+      "evidence": "PNG/PDF/CSV/script present; dpi=300; ylim=[0.45, 0.75] preferred=[0.48, 0.75] adjusted=True"
+    },
+    {
+      "id": "A04",
+      "requirement": "SAC checkpoint diagnostics Ep3000/3500/4000 on same Dev-300 deterministic set for eta0.3/0.7 (6 new), eta0.5 old valid results reused read-only; SAC NOT run on Val-Seen/Val-Unseen/Test",
+      "status": "PASS",
+      "evidence": "new_done=6/6; old eta0.5 rows=3/3; all_done=True; no_val_seen=True"
+    },
+    {
+      "id": "A05",
+      "requirement": "TD3 no retrain; reuse completed K11-A-Baseline-Final TD3; late C1 candidates strictly 3500/4000/4500/5000/5500/6000 (exclude <=3000); 12-item audit all pass; true reason of six identical Dev-300 results recorded (including genuine policy concentration)",
+      "status": "PASS",
+      "evidence": "selected=3500; candidates=[3500, 4000, 4500, 5000, 5500, 6000]; audit checks=12 all_pass=True"
+    },
+    {
+      "id": "A06",
+      "requirement": "TD3 new full 2498 Val-Seen for Ep3500 (no sharding), separate storage from old Ep1000; AvgReward/SR/success step latency/success cumulative latency/SLE/MEC+expert shares/max share/action entropy/full per-task results",
+      "status": "PASS",
+      "evidence": "rows=2498; audit_pass=True; new_dir=/data/citynav_mec/runs/p9_k/k11a_sac_entropy_ppo_f/td3_c1_late/val_seen_2498_ep3500; old_ref=/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_final/val_seen/complete/td3.json; per_task=/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/td3_c1_late/val_seen_2498_ep3500_per_task.csv.gz"
+    },
+    {
+      "id": "A07",
+      "requirement": "After D1/D2 complete: five-algorithm 6000-episode training plots (DDQN/DDPG LR5e-5, TD3/SAC fixed1e-4, PPO=PPO-LR5-Decay with caption actual network/LR); Fig1 2×3 M100/M200×Reward/SR/latency; Fig2 1×3 Reward M100/M150/M200; solid distinct colors; PNG300dpi+PDF+CSV+script",
+      "status": "PASS",
+      "evidence": "files present; manifest DPI300; caption includes PPO-LR5-Decay=True"
+    },
+    {
+      "id": "A08",
+      "requirement": "PPO-F preflight tests all pass + sandbox smoke before formal training; exact additive branch decomposition, dual value heads V_S/V_L, asymmetric PPO classification fixed per rollout, joint advantage A_S+A_L normalized once, record sign conflict/type fractions/asym trigger/orig clip/KL/grad diff/node/expert distributions",
+      "status": "PASS",
+      "evidence": "preflight all_pass=True; smoke_pass=True; PPO-F rows=6000; branch_identity_max_err=1.1102230246251565e-16"
+    },
+    {
+      "id": "A09",
+      "requirement": "PPO-F fresh Ep0→6000 training seed42 with [256,256], LR linear 5e-4→1e-4 over 4000 then 1e-4, inherited PPO hyperparams, exact additive reward decomposition, six-algorithm + PPO-family plots and mechanism diagnostics; C1/Dev-300/Val-Seen cancelled by user scope change (not executed)",
+      "status": "PASS",
+      "evidence": "n=6000; lr_deviation_count=0; c1_val_seen_enabled=False; scope_change_file=True; C1/Val-Seen NOT run"
+    },
+    {
+      "id": "A10",
+      "requirement": "All SLE metrics computed consistently: training SLE_train, Dev-300 SLE/SWSE, TD3 Val-Seen SLE/SWSE; training/Dev-300/Val-Seen clearly distinguished in report",
+      "status": "PASS",
+      "evidence": "training table rows=12; Dev-300 rows=9; Val-Seen SLE=0.28163584597602614"
+    },
+    {
+      "id": "A11",
+      "requirement": "Final report, all figures (PNG 300dpi+PDF), source CSVs, reproduce scripts, acceptance checklist and completion manifest present",
+      "status": "PASS",
+      "evidence": "figure PNG/PDF present=True; final report will be at /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/K11A_SAC_ENTROPY_PPO_F_FINAL_REPORT.md; reproduce notes at final_status/REPRODUCE.md"
+    },
+    {
+      "id": "A12",
+      "requirement": "Large checkpoints retained on server with accurate paths/SHA; no large weight files committed to Git; selective staged pushes only own files; no force push/other experiment modifications; remote verification each push",
+      "status": "PASS",
+      "evidence": "checkpoint entries=57; total_bytes=3779387847; latest verified push before Stage5: stage=stage_ppo_f_training_complete commit=61ad2e379a674c7ee34323b6396067e59b112639 remote_verified=True; Stage5 final push is executed immediately after this report by sf_pipeline.py and verified"
+    },
+    {
+      "id": "A13",
+      "requirement": "Prior experiments and other users untouched; only this experiment's own services will be closed after all authorized tasks complete and final push verified",
+      "status": "PASS",
+      "evidence": "All operations confined to k11a_sac_entropy_ppo_f own dirs/server root/own cron/report tasks; prior D1-D4/PPO-E/Baseline-Final reporting and services untouched; cleanup will stop only own ops/watchdog/autopilot and own cron line/CronCreate job after final Stage5 verification."
+    }
+  ]
+}

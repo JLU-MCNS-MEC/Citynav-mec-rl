@@ -1,6 +1,6 @@
 # K11-A TD3 Late C1 Re-Screen + New Full 2498 Val-Seen (Episode 3500)
 
-- Generated: 2026-12-28 15:09:15
+- Generated: 2026-12-28 15:51:18
 - **Independent new evaluation**: `/data/citynav_mec/runs/p9_k/k11a_sac_entropy_ppo_f/td3_c1_late/val_seen_2498_ep3500` (no sharding; full 2498 Val-Seen). Not the old Ep1000 evaluation; old results remain untouched.
 - Completion status: done=True, rows=2498/2498, audit_pass=True. If not done, values are partial real observations and not final.
 

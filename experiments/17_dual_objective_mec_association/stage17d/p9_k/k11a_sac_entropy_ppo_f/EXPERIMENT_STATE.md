@@ -1,6 +1,10 @@
-# EXPERIMENT_STATE — K11-A-SAC-Entropy-PPO-F
+# K11-A-SAC-Entropy-PPO-F — Final Experiment State
 
-- 2026-12-28 10:22–10:35 CST: independent directory/server roots created; config + protocols written; PPO-F dual-value/asymmetric-clip core implemented and preflight tests all pass; TD3 late-checkpoint 12-check consistency audit passes, C1_LATE_3500_6000 selects Ep3500; SAC-Entropy03/07 trainer derived from NetDepth-FixedLR SAC with only sac_eta change + extra entropy/alpha/Q/loss diagnostics; PPO-F trainer implemented; config audit 23/23 pass.
-- No formal training of prior D1–D4 touched/modified. Prior D1 finished; D2 nearing 6000; D3/D4 running. New experiment scheduler will use safe GPU slots only, never terminate/duplicate prior jobs.
-- Monitoring: new independent ops/watchdog/autopilot; reports every 30min (`monitor/latest.md`). Recovery/repair only own checkpoints/services; never alter hyperparameters; true numerical divergence preserved and reported.
-- 2026-12-28 12:29 CST: user directive "PPO-F可以先不执行C1和闭环测试，只训练就可以了。其他任务照旧". PPO-F training continues unchanged; PPO-F C1/Dev-300/Val-Seen/closed-loop cancelled (no PFDEV had started; jobs removed from scheduler); SAC Entropy03/07 training+Dev-300 diagnostics and TD3 late selection+full Val-Seen continue unchanged; D1-D4/other experiments untouched. See reports/SCOPE_CHANGE_PPO_F_TRAINING_ONLY.md.
+- 更新时间：2026-12-28 15:52:48
+- 状态：**所有授权任务完成（PPO-F按用户范围变更仅训练6000；SAC 4000×2+Dev-300诊断；TD3 Ep3500完整2498 Val-Seen；D1/D2五算法图）**
+- Final report: `K11A_SAC_ENTROPY_PPO_F_FINAL_REPORT.md`
+- Acceptance: 13/13 PASS; failed=0
+- PPO-F C1/Dev-300/Val-Seen: cancelled by user directive 2026-12-28; training-only completed 6000.
+- Final checkpoint manifest: `final_status/checkpoint_manifest.json` / `.csv` (large weights remain on server).
+- Final Stage5 push/remote verification: see `final_status/GITHUB_VERIFY.json`, `ops/push_status.json`, `monitor/git_push_status.json`.
+- Other experiments (K11-A Baseline-Final, PPO-E, D1-D4 compare) were not modified/stopped; own reporting/services cleanup occurs only after final push verification.

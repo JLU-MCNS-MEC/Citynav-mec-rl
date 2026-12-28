@@ -347,7 +347,8 @@ def main():
         reward.end_episode(success_now); sr_m100=float(np.mean(reward.hist)) if len(reward.hist) else None
         ex,node_counts_list=shares(env); tot_ex=sum(ex.values()) or 1; ex_ratio={k:(v/tot_ex) for k,v in ex.items()}
         node_counts={str(i):int(v) for i,v in enumerate(node_counts_list)}; node_total=sum(node_counts_list); max_node_share=(max(node_counts_list)/node_total) if node_total>0 else None
-        last_stats={("update_"+k if k=="alpha" else k):v for k,v in last_for_rec.items()}
+        # Avoid overwriting scheduled current-episode learning_rate with last PPO update's average LR
+        last_stats={("update_"+k if k in ("alpha","learning_rate") else k):v for k,v in last_for_rec.items()}
         critic_loss=last_for_rec.get("loss_v") if last_for_rec else None; actor_loss=last_for_rec.get("loss_pi") if last_for_rec else None
         entropy_v=last_for_rec.get("policy_entropy") if last_for_rec else None; approx_kl=last_for_rec.get("approx_kl") if last_for_rec else None
         clip_frac=last_for_rec.get("clip_frac") if last_for_rec else None; grad_norm=(last_for_rec.get("grad_norm_before_clip") if last_for_rec.get("grad_norm_before_clip") is not None else last_for_rec.get("grad_pi")) if last_for_rec else None

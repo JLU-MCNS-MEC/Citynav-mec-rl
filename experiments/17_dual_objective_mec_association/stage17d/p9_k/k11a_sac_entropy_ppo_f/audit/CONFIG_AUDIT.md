@@ -1,6 +1,6 @@
 # K11-A-SAC-Entropy-PPO-F — Config & Protocol Audit
 
-- Generated: 2026-12-28 10:34:24
+- Generated: 2026-12-28 12:30:11
 - All pass: **True**
 
 | Check | Pass | Detail |
@@ -27,7 +27,7 @@
 | ppo_f_preflight_tests_all_pass | ✅ | {'finite': True, 'params_changed': True, 'n_rows': 60, 'loss_pi': 0.059123970568180084, 'loss_vs': 0.010034673847258091, 'loss_vl': 0.9148815274238586, 'typeI_frac': 0.13333334028720856, 'typeII_frac': 0.13333334028720856, 'asym_clip_actual_trigger_frac': 0.4833333194255829, 'standard_clip_trigger_frac': 0.44999998807907104, 'policy_grad_diff_norm': 0.05571335554122925, 'decomp_errors': {'reward_d |
 | td3_late_checkpoint_consistency_and_selection | ✅ | checks=12 all_pass=True; selected_episode=3500; protocol=C1_LATE_3500_6000 |
 | scope_training_only_except_authorized_evals | ✅ | SAC: Dev-300 diagnostics only, no Val-Seen; TD3/PPO-F Val-Seen 2498 full no sharding; no Val-Unseen/Test/Dev-300 C1 for SAC ranking |
-| prior_d1_d4_state_readonly_present | ✅ | {'D1': ('done', 6000), 'D2': ('running', 5774), 'D3': ('running', 1756), 'D4': ('running', 1720)} |
+| prior_d1_d4_state_readonly_present | ✅ | {'D1': ('done', 6000), 'D2': ('done', 6000), 'D3': ('running', 4310), 'D4': ('running', 4381)} |
 
 - SAC target entropy coefficient sac_eta is distinct from temperature alpha; update formula verified `H_target = sac_eta * log(K_t)`; alpha auto-tuned with optimizer LR 1e-4, init3e-4, bounds[1e-5,1e-3].
 - PPO-F uses weighted additive reward branches r_S+r_L=r_t exactly; therefore A_joint=A_S+A_L without reweighting; branch advantages used for Type I/II classification are unstandardized weighted advantages; joint advantage is normalized once exactly original PPO.

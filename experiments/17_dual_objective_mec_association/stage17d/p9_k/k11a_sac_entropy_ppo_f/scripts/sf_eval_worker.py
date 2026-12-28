@@ -336,7 +336,6 @@ def main():
         "experiment": "K11-A-SAC-Entropy-PPO-F",
         "source_training_experiment_auto_from_checkpoint": True,
         "algorithm": algo, "strategy_key": algo, "strategy_name": bl.LABEL[algo],
-        "source_training_experiment": ck.get("experiment_name"), "source_task_name": ck.get("task_name"),
         "split": split, "checkpoint_episode": ep, "checkpoint_path": str(ck_path),
         "checkpoint_sha256": ck_sha, "device": args.device, "seed": args.seed,
         "n_tasks_expected": len(tasks), "manifest_path": str(mpath),
@@ -369,6 +368,8 @@ def main():
     # predictor SHA validated after env/ctx created; first build ctx pass None check.
     pool, env_cfg, env, ctx = cew.make_env("K11-A", args.device)
     ck_info = validate_checkpoint(ck, algo, ep, ctx, ck_path)
+    src_exp = ck.get("experiment_name"); src_task = ck.get("task_name")
+    meta["source_training_experiment"] = src_exp; meta["source_task_name"] = src_task
     # confirm original network parameter count
     param_count = int(sum(v.numel() for v in ck["policy"].values()
                           if isinstance(v, torch.Tensor))) + sum(
@@ -399,7 +400,7 @@ def main():
         met = cc.compute_extended_metrics(rows)
         comp = {"job_id": meta["job_id"], "experiment": "K11-A-SAC-Entropy-PPO-F",
                 "algorithm": algo, "strategy_key": algo, "strategy_name": bl.LABEL[algo],
-        "source_training_experiment": ck.get("experiment_name"), "source_task_name": ck.get("task_name"),
+        "source_training_experiment": src_exp, "source_task_name": src_task,
                 "split": split, "checkpoint_episode": ep, "checkpoint_path": str(ck_path),
                 "checkpoint_sha256": ck_sha, "checkpoint_validation": ck_info,
                 "checkpoint_param_count": param_count,
@@ -485,7 +486,7 @@ def main():
     comp = {"job_id": meta["job_id"], "experiment": "K11-A-SAC-Entropy-PPO-F",
             "source_training_experiment_auto_from_checkpoint": True,
             "algorithm": algo, "strategy_key": algo, "strategy_name": bl.LABEL[algo],
-        "source_training_experiment": ck.get("experiment_name"), "source_task_name": ck.get("task_name"),
+        "source_training_experiment": src_exp, "source_task_name": src_task,
             "split": split, "checkpoint_episode": ep, "checkpoint_path": str(ck_path),
             "checkpoint_sha256": ck_sha, "checkpoint_validation": ck_info,
             "checkpoint_param_count": param_count,

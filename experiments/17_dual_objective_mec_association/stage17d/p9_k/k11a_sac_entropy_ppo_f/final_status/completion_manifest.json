@@ -1,0 +1,1883 @@
+{
+  "generated": "2026-12-28 15:52:48",
+  "experiment": "K11-A-SAC-Entropy-PPO-F",
+  "scope": "SAC entropy sensitivity + TD3 late C1/Val-Seen + PPO-F training-only (C1/Val-Seen cancelled per user directive)",
+  "all_authorized_tasks_complete": true,
+  "accepted_checks": 13,
+  "failed_checks": 0,
+  "tasks": {
+    "S1": "done 4000",
+    "S2": "done 4000",
+    "PPO-F": "done 6000 training-only",
+    "TD3_ValSeen": "done 2498",
+    "SAC_Dev300": "done 6 new +3 old read-only",
+    "D1_D2_five_algo_plots": "done",
+    "D1_D4_prior": "done/read-only; separate prior experiment"
+  },
+  "artifacts": [
+    {
+      "path": "data/final_last_windows_rewards.csv",
+      "bytes": 9128,
+      "sha256": "ab72ef2765d3cc60975e1705a84884265c5a057b4708ea468e8b2f689e67b879"
+    },
+    {
+      "path": "data/final_training_comparison.csv",
+      "bytes": 7153,
+      "sha256": "9ecfc060608f3adcec5f4952ad63ea0ab6a29fe74c0625cd8cf5ff5e65862676"
+    },
+    {
+      "path": "data/ppo_f_mechanism_windows.csv",
+      "bytes": 8030,
+      "sha256": "a9d0da61dad2bebc29f188ff5db3754a59e18859f4053e1dc6d9742069434dd0"
+    },
+    {
+      "path": "data/ppo_f_training_analysis.json",
+      "bytes": 49133,
+      "sha256": "515f42b27fd7e9f7581020060e66b7f9d61d6d94bd78cf83c61faccf145038f2"
+    },
+    {
+      "path": "data/ppo_f_training_windows.csv",
+      "bytes": 6371,
+      "sha256": "8e0ec176ef645f2beb8ee505b9bead3393da7995589d9d2e43732661428611f1"
+    },
+    {
+      "path": "data/sac_dev300_metrics.csv",
+      "bytes": 4264,
+      "sha256": "26fd4a86aae876679f559fecb1fcce743e2892ed4e69ade3ac7bf5dc737bf571"
+    },
+    {
+      "path": "data/sac_dev300_metrics.json",
+      "bytes": 13292,
+      "sha256": "d9b1e563bc49810fe87a91efb35964e34f4d082a08d280048ab3b22ca6721aa2"
+    },
+    {
+      "path": "data/sac_entropy_analysis.json",
+      "bytes": 126919,
+      "sha256": "2b6e27794e6c404f8aa5d4c1439f548aa3e8422c3491f3edb44e37c9a22071a5"
+    },
+    {
+      "path": "data/sac_entropy_training_summary.csv",
+      "bytes": 2186,
+      "sha256": "566c84fa64b862774b06716f0627719c7101d86cbec084617782c053ce567efb"
+    },
+    {
+      "path": "data/sac_expert_shares.csv",
+      "bytes": 2724,
+      "sha256": "bb00e7d2013bb4482eb2d424ff3faed73f1bd6df7e6bc675f55dc88dbb92f6b3"
+    },
+    {
+      "path": "data/sac_updates_diag_summary.csv",
+      "bytes": 4016,
+      "sha256": "e5e5ec40b7bea788a38f77f9035ca70d77c8292c30b0f62ae37eb96dcbca8606"
+    },
+    {
+      "path": "data/td3_val_seen_ep1000_old_reference.json",
+      "bytes": 698,
+      "sha256": "b4f15232f2d6d780bed54ebe1cc41fcbdb345ee478f0e70062410adc0f1ea3bf"
+    },
+    {
+      "path": "data/td3_val_seen_ep3500_summary.csv",
+      "bytes": 522,
+      "sha256": "d51d273a837f65840fd7398923a0bc2d04e7eff951375a70864cf978e92ca75e"
+    },
+    {
+      "path": "data/td3_val_seen_ep3500_summary.json",
+      "bytes": 2520,
+      "sha256": "3b4b7947bc68930c66c5fd52d726b3d496a3756d350195325dcdbeb8142898b1"
+    },
+    {
+      "path": "reports/EXPERIMENT_PLAN.md",
+      "bytes": 1789,
+      "sha256": "d965b6925c0d9405e0c881bbf53e6375d1b9907d770042272b42eee5eaba4f4a"
+    },
+    {
+      "path": "reports/PPO_F_TRAINING_ONLY_REPORT.md",
+      "bytes": 6643,
+      "sha256": "12646361195e687edfd086a50c6e604524dde165bb1989cccbf19e2903a96d58"
+    },
+    {
+      "path": "reports/SAC_DEV300_DIAGNOSTICS.md",
+      "bytes": 3588,
+      "sha256": "63d765e780cf1c18276f384d4c272a0df96d005f3a4219577e036707fd8c8e50"
+    },
+    {
+      "path": "reports/SAC_ENTROPY_ANALYSIS.md",
+      "bytes": 19951,
+      "sha256": "6b372b6ddadee438dfc683cb3028c9c849417b154246796a8efd6d721c4d3d4b"
+    },
+    {
+      "path": "reports/SCOPE_CHANGE_PPO_F_TRAINING_ONLY.md",
+      "bytes": 1251,
+      "sha256": "4fed02c8649efbb55597e58f866b016f6adc09912b010994ccff9616b52e2e8d"
+    },
+    {
+      "path": "reports/TD3_VAL_SEEN_EP3500_REPORT.md",
+      "bytes": 3705,
+      "sha256": "0ced960b5416f721d2754fda9cb7dd0d7450dd4dc48219fdb70a9a354207d699"
+    },
+    {
+      "path": "plots/fig1_five_algo_training_2x3.pdf",
+      "bytes": 825277,
+      "sha256": "8ac61f412b230b4f614d030e6f3c5a5c234d35e06416dbc9012dd6ac8c894478"
+    },
+    {
+      "path": "plots/fig1_five_algo_training_2x3.png",
+      "bytes": 1683368,
+      "sha256": "c2f9d7e782e2a1779b2a25e94285aa8f4c94fb76e72b97275f8e4412469324b7"
+    },
+    {
+      "path": "plots/fig2_five_algo_reward_windows.pdf",
+      "bytes": 520691,
+      "sha256": "8ca08045a07bc53257bbd39580da64a378e861de80acf6b26d9bf714712b996c"
+    },
+    {
+      "path": "plots/fig2_five_algo_reward_windows.png",
+      "bytes": 965575,
+      "sha256": "582b73c0cd684f5349c1c34481d1f13587ccced0bed36a14946cf8daab2addf1"
+    },
+    {
+      "path": "plots/fig_ppo_f_asymmetry_diagnostics.pdf",
+      "bytes": 68466,
+      "sha256": "92b9fbd1031b9954262ecb4aa4d1bca7d836457a2d856c7b5a34e738c59df834"
+    },
+    {
+      "path": "plots/fig_ppo_f_asymmetry_diagnostics.png",
+      "bytes": 1052156,
+      "sha256": "e07d5e4b0cc4c449594616e73ca7d77abb8609c09480c94d0c2246d003cdf95d"
+    },
+    {
+      "path": "plots/fig_ppo_family_training_2x3.pdf",
+      "bytes": 664217,
+      "sha256": "6d23484f303c4e7b1f0c1edab77564f06acc8e6b88c679b6aab6223cfec02eca"
+    },
+    {
+      "path": "plots/fig_ppo_family_training_2x3.png",
+      "bytes": 1339227,
+      "sha256": "6237b91f39aa55e689fb1540d6ba69a3dbdd00a2206829a00da57cd51e523271"
+    },
+    {
+      "path": "plots/fig_sac_dev300_checkpoints.pdf",
+      "bytes": 24180,
+      "sha256": "84904d02933465ac3e2c695e7943b21dd88e3508e5bb3f1760b8c6b35deeb0b3"
+    },
+    {
+      "path": "plots/fig_sac_dev300_checkpoints.png",
+      "bytes": 304798,
+      "sha256": "b411d9d02e878b7733d9c9ade333219b21db5c21e7df0a442a88ecdc70523471"
+    },
+    {
+      "path": "plots/fig_sac_dev300_checkpoints_manifest.json",
+      "bytes": 742,
+      "sha256": "99042597506ea49abea4380d4f09e2e162b243944b1f69ca69650a694d14a587"
+    },
+    {
+      "path": "plots/fig_sac_entropy_reward_m100_m200.pdf",
+      "bytes": 170730,
+      "sha256": "39c24d1e0c4e042542eff0ab06829ed46b171954646502a45906af8a0ae5d08b"
+    },
+    {
+      "path": "plots/fig_sac_entropy_reward_m100_m200.png",
+      "bytes": 566349,
+      "sha256": "4a5da972f70f47ea31389cbc0d8a2b7b16f4892acb1fc41504408703b1a5cb7b"
+    },
+    {
+      "path": "plots/fig_sac_entropy_reward_m100_m200_manifest.json",
+      "bytes": 1341,
+      "sha256": "a9ef8f6c587df1857f076ca26d88ce09c518ff4956b02b9ba72b898d5daab1fd"
+    },
+    {
+      "path": "plots/fig_six_algo_reward_windows.pdf",
+      "bytes": 620349,
+      "sha256": "1091c6c6b40ceb29b489f2a0bb721676942afb75306105942abe9e82eba4de5a"
+    },
+    {
+      "path": "plots/fig_six_algo_reward_windows.png",
+      "bytes": 1082541,
+      "sha256": "8b62ad4fa3b661d91495d093994cac9ef51277907d61046b4efe46f7bff2edee"
+    },
+    {
+      "path": "plots/fig_six_algo_training_2x3.pdf",
+      "bytes": 983526,
+      "sha256": "1d220daeed456fe97fc3be05af996009f0f454de874d139a2557cf37482dd4cb"
+    },
+    {
+      "path": "plots/fig_six_algo_training_2x3.png",
+      "bytes": 1843068,
+      "sha256": "fa29155db136a40955be6b87dd85ba13f3f767eaf752e2edf1497fad1d24e996"
+    },
+    {
+      "path": "plots/five_algo_plots_manifest.json",
+      "bytes": 4220,
+      "sha256": "37998cc8eb54aef0cf1abada0e734d69f2a84e2be8b0e0be5f2aa77736074010"
+    },
+    {
+      "path": "plots/ppo_f_diag_plot_manifest.json",
+      "bytes": 1025,
+      "sha256": "5bb9795b026591abe0c9be38546f887e05d340e31ce2c39c198a1c2d7af7e066"
+    },
+    {
+      "path": "plots/ppo_family_plots_manifest.json",
+      "bytes": 2520,
+      "sha256": "617b8226afe49eea6ad27479d929826071dcb986db8e5cce60c74375ac051bb1"
+    },
+    {
+      "path": "plots/six_algo_plots_manifest.json",
+      "bytes": 4664,
+      "sha256": "056153f38ce9c369c101405cd9964ab10ed4112afe037c5434297bdce3fbc2a6"
+    },
+    {
+      "path": "plots/source/fig1_five_algo_training_2x3_script.py",
+      "bytes": 18951,
+      "sha256": "bf3d18cf7495c386f11ddc2f10efdbf28a523063b1e957a6989fc14dbc7aa104"
+    },
+    {
+      "path": "plots/source/fig1_five_algo_training_2x3_source.csv",
+      "bytes": 4639902,
+      "sha256": "8775e69c7fdff11263bd7f1af1de4bae1f402ddb424db99bbe76c137c062cd33"
+    },
+    {
+      "path": "plots/source/fig2_five_algo_reward_windows_script.py",
+      "bytes": 18951,
+      "sha256": "bf3d18cf7495c386f11ddc2f10efdbf28a523063b1e957a6989fc14dbc7aa104"
+    },
+    {
+      "path": "plots/source/fig2_five_algo_reward_windows_source.csv",
+      "bytes": 4639902,
+      "sha256": "8775e69c7fdff11263bd7f1af1de4bae1f402ddb424db99bbe76c137c062cd33"
+    },
+    {
+      "path": "plots/source/fig_ppo_f_asymmetry_diagnostics_script.py",
+      "bytes": 18951,
+      "sha256": "bf3d18cf7495c386f11ddc2f10efdbf28a523063b1e957a6989fc14dbc7aa104"
+    },
+    {
+      "path": "plots/source/fig_ppo_f_asymmetry_diagnostics_source.csv",
+      "bytes": 1405637,
+      "sha256": "ceb3455bd03368d4756f7a336f47c81df2ce9e638336f8be6bfc9ff4ae6cdfb9"
+    },
+    {
+      "path": "plots/source/fig_ppo_family_training_2x3_script.py",
+      "bytes": 18951,
+      "sha256": "bf3d18cf7495c386f11ddc2f10efdbf28a523063b1e957a6989fc14dbc7aa104"
+    },
+    {
+      "path": "plots/source/fig_ppo_family_training_2x3_source.csv",
+      "bytes": 3482982,
+      "sha256": "8bf2b0ccb83035ff773d2cebeec9e5f2a5dde347cb7b73a445a10c7fff5da524"
+    },
+    {
+      "path": "plots/source/fig_sac_dev300_checkpoints_script.py",
+      "bytes": 26108,
+      "sha256": "84e1edf5b9f522d1697292a087ce4e272276e2e27b6c389b8547fe72979c160b"
+    },
+    {
+      "path": "plots/source/fig_sac_dev300_checkpoints_source.csv",
+      "bytes": 1789,
+      "sha256": "bf7107db6731d8a8e5d74b3e1ace75d99211f0b61972013d7561e83a87184786"
+    },
+    {
+      "path": "plots/source/fig_sac_entropy_reward_m100_m200_script.py",
+      "bytes": 28346,
+      "sha256": "1723acf9dbbabe1701907a0ffc24129adb70feaefda45741b071bf85ad4e0a34"
+    },
+    {
+      "path": "plots/source/fig_sac_entropy_reward_m100_m200_source.csv",
+      "bytes": 1277137,
+      "sha256": "ff0297724e51b2b7b0a0846665d1e59bdcd098a402f7a664ed1875b9a2bb2b75"
+    },
+    {
+      "path": "plots/source/fig_six_algo_reward_windows_script.py",
+      "bytes": 18951,
+      "sha256": "bf3d18cf7495c386f11ddc2f10efdbf28a523063b1e957a6989fc14dbc7aa104"
+    },
+    {
+      "path": "plots/source/fig_six_algo_reward_windows_source.csv",
+      "bytes": 5618893,
+      "sha256": "73b1c4473efe157ec02339e3e618dbb61fd13fe17bd8e55a8540b43551b3a4f0"
+    },
+    {
+      "path": "plots/source/fig_six_algo_training_2x3_script.py",
+      "bytes": 18951,
+      "sha256": "bf3d18cf7495c386f11ddc2f10efdbf28a523063b1e957a6989fc14dbc7aa104"
+    },
+    {
+      "path": "plots/source/fig_six_algo_training_2x3_source.csv",
+      "bytes": 5618893,
+      "sha256": "73b1c4473efe157ec02339e3e618dbb61fd13fe17bd8e55a8540b43551b3a4f0"
+    },
+    {
+      "path": "plots/source/sf_metrics.py",
+      "bytes": 12198,
+      "sha256": "8d200ca9da10550f1305f554658dfe9d14a16765eed3ccb27d6eae0fdb124fe4"
+    },
+    {
+      "path": "final_status/REPRODUCE.md",
+      "bytes": 1407,
+      "sha256": "c2632ce9957f210e3fdc1d842c26a6fe01e82406f16ed55077b8674759cd881a"
+    },
+    {
+      "path": "final_status/acceptance_checklist.csv",
+      "bytes": 5021,
+      "sha256": "2f36462e8f2e9773748a4a83573b47f7383f8bfe84f5bd2ad4d25d8bb5a8b14c"
+    },
+    {
+      "path": "final_status/acceptance_checklist.json",
+      "bytes": 6258,
+      "sha256": "ac0c8c01148760915aa5cda572d26eca29767b53044d8952ebf7e07000e9cc49"
+    },
+    {
+      "path": "final_status/checkpoint_manifest.csv",
+      "bytes": 14103,
+      "sha256": "aca613aed8a9749d2204303d16d77bf84b778a9129d6e86f779c2076a0de854e"
+    },
+    {
+      "path": "final_status/checkpoint_manifest.json",
+      "bytes": 23076,
+      "sha256": "dea2d86287849ac3f205a8536d79b26535cf3e5ea137287d67b54eebf4b9dda8"
+    },
+    {
+      "path": "audit/CONFIG_AUDIT.md",
+      "bytes": 4867,
+      "sha256": "f64653fbc0bcc2541219fd94bbfeadeae093a35155012f99f48c13443b248b8d"
+    },
+    {
+      "path": "audit/TD3_CHECKPOINT_CONSISTENCY_AUDIT.md",
+      "bytes": 7398,
+      "sha256": "d9da92a9ecb57c22dbb8e2f9d00405cd86f02ef7ded6bc0fcc9ea5e161a13a54"
+    },
+    {
+      "path": "audit/config_audit.csv",
+      "bytes": 3966,
+      "sha256": "83fe6665af5e854ea919fa13a29a67525f855a5f9c699bff74fe4328cb2bcc41"
+    },
+    {
+      "path": "audit/config_audit.json",
+      "bytes": 5511,
+      "sha256": "a1d62006b622b65edd5793093ffa132b93ea0a8658c44d09ed8bdf2fb2293bb6"
+    },
+    {
+      "path": "audit/ppo_f_preflight_tests.json",
+      "bytes": 3698,
+      "sha256": "5e50a763166fed661151c55244427c362e328b9ecf163519992453e6787ed9bb"
+    },
+    {
+      "path": "audit/ppo_f_smoke.json",
+      "bytes": 1249,
+      "sha256": "375910f6fa745522e2bfeff90dfe44b25161c845a8d4867a04586501ac9c9221"
+    },
+    {
+      "path": "audit/td3_c1_late_candidates.csv",
+      "bytes": 1912,
+      "sha256": "9e89a7acdd5888ebb483d1e3226b573ddb8409f0508bf763cd5711b89be78636"
+    },
+    {
+      "path": "audit/td3_checkpoint_consistency_audit.json",
+      "bytes": 43989,
+      "sha256": "aed1982668a4d45ed439e5d6bfaceb8bc733806128d10b09a9c1b08be8dbea5f"
+    },
+    {
+      "path": "stages/STAGE_PF_EP1000.json",
+      "bytes": 1383,
+      "sha256": "a66b63cf483626da4cba994f13ae1fee6228050b953234134ec675a263a49dcd"
+    },
+    {
+      "path": "stages/STAGE_PF_EP1000.md",
+      "bytes": 1283,
+      "sha256": "c01448c460b5fef9cc56e54e6349e56a7371fd911ec5162ae056a3125a712c6e"
+    },
+    {
+      "path": "stages/STAGE_PF_EP2000.json",
+      "bytes": 1369,
+      "sha256": "77e3909bfdc55ee8d193c1379e753cf7d3327bce0b3e24cd38d00ff1a8ec3f9f"
+    },
+    {
+      "path": "stages/STAGE_PF_EP2000.md",
+      "bytes": 1269,
+      "sha256": "e74fe187d78d788c3f2e9b12a7f47e96d7cec74b2b1433ed0d859009cac09205"
+    },
+    {
+      "path": "stages/STAGE_PF_EP3000.json",
+      "bytes": 1370,
+      "sha256": "5e2cc5cd8d42bfcd68d0a7d43396f14532d2385aa0859e171df70c4dec90809a"
+    },
+    {
+      "path": "stages/STAGE_PF_EP3000.md",
+      "bytes": 1270,
+      "sha256": "506781ba8b50fbab585bccad3d48f4c812e433ca6d6fac04808f93262eba2e8e"
+    },
+    {
+      "path": "stages/STAGE_PF_EP4000.json",
+      "bytes": 1373,
+      "sha256": "82249a234c5ef80095543d195a4e3c8d792913b4bde8d676edc6eec50b9661f4"
+    },
+    {
+      "path": "stages/STAGE_PF_EP4000.md",
+      "bytes": 1273,
+      "sha256": "c22388f6848298501117a216fb5723d23b8dd5aae22a7a1145af3a040cfc09a1"
+    },
+    {
+      "path": "stages/STAGE_PF_EP5000.json",
+      "bytes": 1377,
+      "sha256": "26158fee5ffbf4f83ca5fd52f6336b6b2181bc078263528800a0d9ad819f18be"
+    },
+    {
+      "path": "stages/STAGE_PF_EP5000.md",
+      "bytes": 1277,
+      "sha256": "c937a04306ca74ae0432c0d633ac8f1e9b81ad4feb771604643abea3566277bc"
+    },
+    {
+      "path": "stages/STAGE_S1_EP1000.json",
+      "bytes": 1396,
+      "sha256": "c68915d490208ea0e0b9a07a4a9476fb74c85ff136d5b78eee251253f900eeda"
+    },
+    {
+      "path": "stages/STAGE_S1_EP1000.md",
+      "bytes": 1296,
+      "sha256": "7687b9a4a8e420ad967802378c039c1415c3d0f567a4c77f7b865ffd563214f2"
+    },
+    {
+      "path": "stages/STAGE_S1_EP2000.json",
+      "bytes": 1388,
+      "sha256": "ed4c73b0d0878c6bb8f355fa434659512a21e5dba1e85199c3a0abc956af61b2"
+    },
+    {
+      "path": "stages/STAGE_S1_EP2000.md",
+      "bytes": 1288,
+      "sha256": "b6ec1da88b246e46c9ee505c6622ab229c3c8ea49cb763a92b13151f8dec6273"
+    },
+    {
+      "path": "stages/STAGE_S1_EP3000.json",
+      "bytes": 1388,
+      "sha256": "d8a9f3504e14f83e30c484b46083249c727cdb966d362bb29e7af88cd03805e4"
+    },
+    {
+      "path": "stages/STAGE_S1_EP3000.md",
+      "bytes": 1288,
+      "sha256": "7fbb9d4fd4cf5686634abafea8ddbfb80ac43aefbecbf35e02ff7f9ac3b873e1"
+    },
+    {
+      "path": "stages/STAGE_S2_EP1000.json",
+      "bytes": 1383,
+      "sha256": "e2ab90e98b7f5ade6e71e8f86003f9821ee42611350ee5291acb50329e4a70cc"
+    },
+    {
+      "path": "stages/STAGE_S2_EP1000.md",
+      "bytes": 1283,
+      "sha256": "cf50680d7cbc5ca432539cef4a0d00f275bbd0e424b90fc5907e7714c592f9cf"
+    },
+    {
+      "path": "stages/STAGE_S2_EP2000.json",
+      "bytes": 1386,
+      "sha256": "3c55401001c31f491ef979f5030cca1816282b1124c910e9169e3f9e85bcd938"
+    },
+    {
+      "path": "stages/STAGE_S2_EP2000.md",
+      "bytes": 1286,
+      "sha256": "de641089e8edee2f047343279a5efaa38ee41537a94ff06d27536e07d24f6d0f"
+    },
+    {
+      "path": "stages/STAGE_S2_EP3000.json",
+      "bytes": 1397,
+      "sha256": "6f84b541598bac510b387f0a47879af76fe38a22c236af3931ceb21e25d97f56"
+    },
+    {
+      "path": "stages/STAGE_S2_EP3000.md",
+      "bytes": 1297,
+      "sha256": "b64ade29760dd57d702dfff8985f1186a6b5efccab97ad3099720a143025bf72"
+    },
+    {
+      "path": "scripts/pf_nets.py",
+      "bytes": 2608,
+      "sha256": "6cb358e7d0599a5d644dc767725d440a03666922eb8bffe63506642a16a75655"
+    },
+    {
+      "path": "scripts/pf_ppo.py",
+      "bytes": 19629,
+      "sha256": "1e3f2136db6ff1290764558b90d1395be562d3a1785c65cbdba02963e556d2ad"
+    },
+    {
+      "path": "scripts/pf_tests.py",
+      "bytes": 10455,
+      "sha256": "240ab1703da207f724e0b62f1b3176fd34bf34113c937e64f5b25aafb091111b"
+    },
+    {
+      "path": "scripts/pf_train.py",
+      "bytes": 44977,
+      "sha256": "d980c9520a152b919da484228def6d42270ecf88fe1c74182a0201a7ac2367cd"
+    },
+    {
+      "path": "scripts/sf_autopilot.py",
+      "bytes": 8879,
+      "sha256": "50b4a253dfbd4b4066c40cb50215c598d84888a3e07c55a1024332373add18ad"
+    },
+    {
+      "path": "scripts/sf_common.py",
+      "bytes": 14502,
+      "sha256": "7a72495db9692b5c0534044d8ae09b262c7fa75c298c9703a393065b874f934f"
+    },
+    {
+      "path": "scripts/sf_config_audit.py",
+      "bytes": 8554,
+      "sha256": "0ef6122e03e7e97b26cf77b0dbc61948b040de6e3971a4edb58394651f8a5685"
+    },
+    {
+      "path": "scripts/sf_eval_analysis.py",
+      "bytes": 26108,
+      "sha256": "84e1edf5b9f522d1697292a087ce4e272276e2e27b6c389b8547fe72979c160b"
+    },
+    {
+      "path": "scripts/sf_eval_worker.py",
+      "bytes": 26300,
+      "sha256": "1e7b1380009334454d9e40b2cd59519fe7d00166498424965ce53a830f9bf765"
+    },
+    {
+      "path": "scripts/sf_final_report.py",
+      "bytes": 51248,
+      "sha256": "0fb11e34c65d56ad2315de00c2208f278b1f5aa5d4d281fc649eaafe432f1d06"
+    },
+    {
+      "path": "scripts/sf_git_push.py",
+      "bytes": 23990,
+      "sha256": "2750b1d91b015f0b5fac0ee94e6a333a54d9250320645613409d3066a1bf645a"
+    },
+    {
+      "path": "scripts/sf_metrics.py",
+      "bytes": 12198,
+      "sha256": "8d200ca9da10550f1305f554658dfe9d14a16765eed3ccb27d6eae0fdb124fe4"
+    },
+    {
+      "path": "scripts/sf_nets.py",
+      "bytes": 7982,
+      "sha256": "a585bba4cd7f29b418bba4abf45d45e99d1fc405fa42fe47848f5212dfe26f5b"
+    },
+    {
+      "path": "scripts/sf_ops.py",
+      "bytes": 17149,
+      "sha256": "dfb82aedb8d9d0a20d5e9b1d041ddf14e1a6143e72b7c985a529f3bc9e9e6786"
+    },
+    {
+      "path": "scripts/sf_pipeline.py",
+      "bytes": 15984,
+      "sha256": "e6aaea58fcf6681f894a3577809a655c751f3d388d9f14fe8bafdea3a9a4103e"
+    },
+    {
+      "path": "scripts/sf_plots.py",
+      "bytes": 18951,
+      "sha256": "bf3d18cf7495c386f11ddc2f10efdbf28a523063b1e957a6989fc14dbc7aa104"
+    },
+    {
+      "path": "scripts/sf_ppo_f_analysis.py",
+      "bytes": 11383,
+      "sha256": "fe597cdb1717a0c76b39159414e023f7371da51f309caab0411ab8f79f038c94"
+    },
+    {
+      "path": "scripts/sf_sac_analysis.py",
+      "bytes": 28346,
+      "sha256": "1723acf9dbbabe1701907a0ffc24129adb70feaefda45741b071bf85ad4e0a34"
+    },
+    {
+      "path": "scripts/sf_sac_train.py",
+      "bytes": 76039,
+      "sha256": "c7151b68ce0f0b7b5dba614f804b4f748f1310e083e34afdf834cf94a80a08e4"
+    },
+    {
+      "path": "scripts/sf_state.py",
+      "bytes": 14107,
+      "sha256": "373f4c101d1b6dec3444b7a9134efa86b345cbd065de489dc6ee7427b3d8e557"
+    },
+    {
+      "path": "scripts/sf_td3_audit.py",
+      "bytes": 20630,
+      "sha256": "d87f10d53ae65481aaa3ed95c8b44a743c16ae3b61a7329a4d27949503445b30"
+    },
+    {
+      "path": "scripts/sf_updates.py",
+      "bytes": 4835,
+      "sha256": "c048df02f91b318aa2a0de0835e92c8d9f659cb609be2688e38044433d3530ce"
+    },
+    {
+      "path": "scripts/sf_watchdog.py",
+      "bytes": 11701,
+      "sha256": "4c81c6add235adc63ee377d89dea665d75f2791d9ceee814906b7d1b3898b1a1"
+    },
+    {
+      "path": "configs/config.json",
+      "bytes": 12361,
+      "sha256": "fe75996fcb3d922a3114fee3da09ca985da4120691b3ee5c4f1ab588d9016884"
+    },
+    {
+      "path": "td3_c1_late/TD3_C1_LATE_SELECTION.json",
+      "bytes": 4980,
+      "sha256": "044a62b0b135648459ddfc10a68deee8cdeb9063d4cbb5b0ead3ee49b51b5ae8"
+    },
+    {
+      "path": "td3_c1_late/TD3_C1_LATE_SELECTION.md",
+      "bytes": 1208,
+      "sha256": "8f6062781419b108861e129af6b53649e779a61fdfb2f7c3f2df5e66ea5df7cc"
+    },
+    {
+      "path": "td3_c1_late/TD3_CHECKPOINT_CONSISTENCY_AUDIT.md",
+      "bytes": 7398,
+      "sha256": "d9da92a9ecb57c22dbb8e2f9d00405cd86f02ef7ded6bc0fcc9ea5e161a13a54"
+    },
+    {
+      "path": "td3_c1_late/val_seen_2498_ep3500_per_task.csv.gz",
+      "bytes": 78037,
+      "sha256": "9e32e01141f49a2d026aec935380e12a76d0eeb9fafdda0120de122819503be0"
+    },
+    {
+      "path": "K11A_SAC_ENTROPY_PPO_F_FINAL_REPORT.md",
+      "bytes": 72375,
+      "sha256": "4847c77371d0409a589a0c0a751e81823c9a2930f8893c9e0dfaa7464518ae9b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3614,
+      "sha256": "6fdeca9e3731b7aac07e3c44a290dceee4d13e48a774642d3be94dc245ce3643"
+    },
+    {
+      "path": "EXPERIMENT_STATE.md",
+      "bytes": 1374,
+      "sha256": "d1f9cee4babe7fa51ede5ca46eb2ecd57ab00f49ceda5803afddf5085e2f5495"
+    },
+    {
+      "path": "RECOVERY_LOG.md",
+      "bytes": 5952,
+      "sha256": "ffbe9756a43747b62f96accf524aa7561bb13f5956a8c6b4de5ae6eeaddebf66"
+    },
+    {
+      "path": "CONFIG_AUDIT.md",
+      "bytes": 4867,
+      "sha256": "f64653fbc0bcc2541219fd94bbfeadeae093a35155012f99f48c13443b248b8d"
+    },
+    {
+      "path": "progress.json",
+      "bytes": 29151,
+      "sha256": "a04e87177ca84371a5e125b56347bf0a1bdef93b8fc23e6e6705ebdbadff93b8"
+    },
+    {
+      "path": "monitor/latest.md",
+      "bytes": 4110,
+      "sha256": "569746db7e2b3f7624b548ec1016c74ee18be58596ad042a1585ed2e52041651"
+    }
+  ],
+  "artifacts_total_bytes": 40722163,
+  "checkpoint_manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/final_status/checkpoint_manifest.json",
+  "final_report": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/K11A_SAC_ENTROPY_PPO_F_FINAL_REPORT.md",
+  "latest_push_before_stage5": {
+    "last_stage": "stage_ppo_f_training_complete",
+    "last_commit": "61ad2e379a674c7ee34323b6396067e59b112639",
+    "remote_verified": true,
+    "time": "2026-12-28 15:51:17",
+    "stages": {
+      "init": {
+        "commit": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 37,
+        "message": "K11-A-SAC-Entropy-PPO-F Stage1: config/protocol audit, PPO-F dual-branch+asym-clip implementation and preflight tests, SAC eta setup, TD3 late-checkpoint consistency audit & C1 selection, launch plan",
+        "remote_commit": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/configs/config.json",
+            "bytes": 11869,
+            "local_sha256": "adbe1dc5c17b32204047949adfc0a6d9021277b7315b499e0caa90f4c0d6ca88",
+            "remote_sha256": "adbe1dc5c17b32204047949adfc0a6d9021277b7315b499e0caa90f4c0d6ca88",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/pf_nets.py",
+            "bytes": 2608,
+            "local_sha256": "6cb358e7d0599a5d644dc767725d440a03666922eb8bffe63506642a16a75655",
+            "remote_sha256": "6cb358e7d0599a5d644dc767725d440a03666922eb8bffe63506642a16a75655",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/pf_ppo.py",
+            "bytes": 19629,
+            "local_sha256": "1e3f2136db6ff1290764558b90d1395be562d3a1785c65cbdba02963e556d2ad",
+            "remote_sha256": "1e3f2136db6ff1290764558b90d1395be562d3a1785c65cbdba02963e556d2ad",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/pf_tests.py",
+            "bytes": 10455,
+            "local_sha256": "240ab1703da207f724e0b62f1b3176fd34bf34113c937e64f5b25aafb091111b",
+            "remote_sha256": "240ab1703da207f724e0b62f1b3176fd34bf34113c937e64f5b25aafb091111b",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/pf_train.py",
+            "bytes": 44855,
+            "local_sha256": "f64c997edb327085f032eccb98f35c08ee4978c7a8e8f56100f363ac6bbd84b9",
+            "remote_sha256": "f64c997edb327085f032eccb98f35c08ee4978c7a8e8f56100f363ac6bbd84b9",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/sf_common.py",
+            "bytes": 14502,
+            "local_sha256": "7a72495db9692b5c0534044d8ae09b262c7fa75c298c9703a393065b874f934f",
+            "remote_sha256": "7a72495db9692b5c0534044d8ae09b262c7fa75c298c9703a393065b874f934f",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/sf_config_audit.py",
+            "bytes": 8554,
+            "local_sha256": "0ef6122e03e7e97b26cf77b0dbc61948b040de6e3971a4edb58394651f8a5685",
+            "remote_sha256": "0ef6122e03e7e97b26cf77b0dbc61948b040de6e3971a4edb58394651f8a5685",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/sf_eval_worker.py",
+            "bytes": 26306,
+            "local_sha256": "f8eb4a6b61909a7af06270566ee53d2e72a97df94b2402b19a3f0f2ef6ddd3b6",
+            "remote_sha256": "f8eb4a6b61909a7af06270566ee53d2e72a97df94b2402b19a3f0f2ef6ddd3b6",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/sf_git_push.py",
+            "bytes": 23990,
+            "local_sha256": "2750b1d91b015f0b5fac0ee94e6a333a54d9250320645613409d3066a1bf645a",
+            "remote_sha256": "2750b1d91b015f0b5fac0ee94e6a333a54d9250320645613409d3066a1bf645a",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/sf_nets.py",
+            "bytes": 7982,
+            "local_sha256": "a585bba4cd7f29b418bba4abf45d45e99d1fc405fa42fe47848f5212dfe26f5b",
+            "remote_sha256": "a585bba4cd7f29b418bba4abf45d45e99d1fc405fa42fe47848f5212dfe26f5b",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/sf_ops.py",
+            "bytes": 17277,
+            "local_sha256": "6b05c07fbc6fc2083fd5dda60c445c8dedf0a9089840679d3df2f7a5982464e6",
+            "remote_sha256": "6b05c07fbc6fc2083fd5dda60c445c8dedf0a9089840679d3df2f7a5982464e6",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/sf_sac_train.py",
+            "bytes": 76039,
+            "local_sha256": "c7151b68ce0f0b7b5dba614f804b4f748f1310e083e34afdf834cf94a80a08e4",
+            "remote_sha256": "c7151b68ce0f0b7b5dba614f804b4f748f1310e083e34afdf834cf94a80a08e4",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/sf_state.py",
+            "bytes": 13955,
+            "local_sha256": "154717719883ef640096c763171737ea2046067f4975672a6c460c2352aac44e",
+            "remote_sha256": "154717719883ef640096c763171737ea2046067f4975672a6c460c2352aac44e",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/sf_td3_audit.py",
+            "bytes": 20630,
+            "local_sha256": "d87f10d53ae65481aaa3ed95c8b44a743c16ae3b61a7329a4d27949503445b30",
+            "remote_sha256": "d87f10d53ae65481aaa3ed95c8b44a743c16ae3b61a7329a4d27949503445b30",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/sf_updates.py",
+            "bytes": 4835,
+            "local_sha256": "c048df02f91b318aa2a0de0835e92c8d9f659cb609be2688e38044433d3530ce",
+            "remote_sha256": "c048df02f91b318aa2a0de0835e92c8d9f659cb609be2688e38044433d3530ce",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/sf_watchdog.py",
+            "bytes": 11701,
+            "local_sha256": "4c81c6add235adc63ee377d89dea665d75f2791d9ceee814906b7d1b3898b1a1",
+            "remote_sha256": "4c81c6add235adc63ee377d89dea665d75f2791d9ceee814906b7d1b3898b1a1",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/audit/CONFIG_AUDIT.md",
+            "bytes": 4870,
+            "local_sha256": "cafcfb9ad25d2c2bb025bc45db35ccc511978a94a5917a5d1c8534e405de12a5",
+            "remote_sha256": "cafcfb9ad25d2c2bb025bc45db35ccc511978a94a5917a5d1c8534e405de12a5",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/audit/TD3_CHECKPOINT_CONSISTENCY_AUDIT.md",
+            "bytes": 7398,
+            "local_sha256": "d9da92a9ecb57c22dbb8e2f9d00405cd86f02ef7ded6bc0fcc9ea5e161a13a54",
+            "remote_sha256": "d9da92a9ecb57c22dbb8e2f9d00405cd86f02ef7ded6bc0fcc9ea5e161a13a54",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/audit/config_audit.csv",
+            "bytes": 3969,
+            "local_sha256": "cceef44cab007be0edd0fe8ba808bd7df5f316b7d2e39d242e73ce3d25184597",
+            "remote_sha256": "cceef44cab007be0edd0fe8ba808bd7df5f316b7d2e39d242e73ce3d25184597",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/audit/config_audit.json",
+            "bytes": 5514,
+            "local_sha256": "be587b34af0943af8807e34e29b979cb0c7b2a05c8bb5cd8f5800c237e9272af",
+            "remote_sha256": "be587b34af0943af8807e34e29b979cb0c7b2a05c8bb5cd8f5800c237e9272af",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/audit/ppo_f_preflight_tests.json",
+            "bytes": 3698,
+            "local_sha256": "5e50a763166fed661151c55244427c362e328b9ecf163519992453e6787ed9bb",
+            "remote_sha256": "5e50a763166fed661151c55244427c362e328b9ecf163519992453e6787ed9bb",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/audit/ppo_f_smoke.json",
+            "bytes": 1249,
+            "local_sha256": "375910f6fa745522e2bfeff90dfe44b25161c845a8d4867a04586501ac9c9221",
+            "remote_sha256": "375910f6fa745522e2bfeff90dfe44b25161c845a8d4867a04586501ac9c9221",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/audit/td3_c1_late_candidates.csv",
+            "bytes": 1912,
+            "local_sha256": "9e89a7acdd5888ebb483d1e3226b573ddb8409f0508bf763cd5711b89be78636",
+            "remote_sha256": "9e89a7acdd5888ebb483d1e3226b573ddb8409f0508bf763cd5711b89be78636",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/audit/td3_checkpoint_consistency_audit.json",
+            "bytes": 43989,
+            "local_sha256": "aed1982668a4d45ed439e5d6bfaceb8bc733806128d10b09a9c1b08be8dbea5f",
+            "remote_sha256": "aed1982668a4d45ed439e5d6bfaceb8bc733806128d10b09a9c1b08be8dbea5f",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/td3_c1_late/TD3_C1_LATE_SELECTION.json",
+            "bytes": 4980,
+            "local_sha256": "044a62b0b135648459ddfc10a68deee8cdeb9063d4cbb5b0ead3ee49b51b5ae8",
+            "remote_sha256": "044a62b0b135648459ddfc10a68deee8cdeb9063d4cbb5b0ead3ee49b51b5ae8",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/td3_c1_late/TD3_C1_LATE_SELECTION.md",
+            "bytes": 1208,
+            "local_sha256": "8f6062781419b108861e129af6b53649e779a61fdfb2f7c3f2df5e66ea5df7cc",
+            "remote_sha256": "8f6062781419b108861e129af6b53649e779a61fdfb2f7c3f2df5e66ea5df7cc",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/td3_c1_late/TD3_CHECKPOINT_CONSISTENCY_AUDIT.md",
+            "bytes": 7398,
+            "local_sha256": "d9da92a9ecb57c22dbb8e2f9d00405cd86f02ef7ded6bc0fcc9ea5e161a13a54",
+            "remote_sha256": "d9da92a9ecb57c22dbb8e2f9d00405cd86f02ef7ded6bc0fcc9ea5e161a13a54",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/reports/EXPERIMENT_PLAN.md",
+            "bytes": 1789,
+            "local_sha256": "d965b6925c0d9405e0c881bbf53e6375d1b9907d770042272b42eee5eaba4f4a",
+            "remote_sha256": "d965b6925c0d9405e0c881bbf53e6375d1b9907d770042272b42eee5eaba4f4a",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/README.md",
+            "bytes": 3614,
+            "local_sha256": "6fdeca9e3731b7aac07e3c44a290dceee4d13e48a774642d3be94dc245ce3643",
+            "remote_sha256": "6fdeca9e3731b7aac07e3c44a290dceee4d13e48a774642d3be94dc245ce3643",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/CONFIG_AUDIT.md",
+            "bytes": 4870,
+            "local_sha256": "cafcfb9ad25d2c2bb025bc45db35ccc511978a94a5917a5d1c8534e405de12a5",
+            "remote_sha256": "cafcfb9ad25d2c2bb025bc45db35ccc511978a94a5917a5d1c8534e405de12a5",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/EXPERIMENT_STATE.md",
+            "bytes": 922,
+            "local_sha256": "68cc90302856e03146dfa6e8550b48d6f1eeb26fecdab1c4eaa5509b3b997b27",
+            "remote_sha256": "68cc90302856e03146dfa6e8550b48d6f1eeb26fecdab1c4eaa5509b3b997b27",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/RECOVERY_LOG.md",
+            "bytes": 1120,
+            "local_sha256": "0c7e544fa02fc4887d44497387c23d5157a8bd28f6b33dd96628639f636e4723",
+            "remote_sha256": "0c7e544fa02fc4887d44497387c23d5157a8bd28f6b33dd96628639f636e4723",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/monitor/latest.md",
+            "bytes": 3249,
+            "local_sha256": "b4392038dc91128362359e6617011cde8230dcf4134f5ff4d46fd134b27327da",
+            "remote_sha256": "b4392038dc91128362359e6617011cde8230dcf4134f5ff4d46fd134b27327da",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/sac_entropy_03/README.md",
+            "bytes": 70,
+            "local_sha256": "b90831c48b6ea6b5ed2e6e240a7c720c13a470f31a51367a07ee83605ce6736a",
+            "remote_sha256": "b90831c48b6ea6b5ed2e6e240a7c720c13a470f31a51367a07ee83605ce6736a",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/sac_entropy_07/README.md",
+            "bytes": 70,
+            "local_sha256": "f332d114fa4e7cd9405addcf492ad7a5934bcbb5408df82a19d00c9227fb87c5",
+            "remote_sha256": "f332d114fa4e7cd9405addcf492ad7a5934bcbb5408df82a19d00c9227fb87c5",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/ppo_f/README.md",
+            "bytes": 61,
+            "local_sha256": "59efa43d7b32e69f23ba02887e015f658b4bc5932c6bea5523be19dd61b0a864",
+            "remote_sha256": "59efa43d7b32e69f23ba02887e015f658b4bc5932c6bea5523be19dd61b0a864",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/baseline_comparison/README.md",
+            "bytes": 75,
+            "local_sha256": "9f1c21f5d9c3a90175595ad20d4c42fc34eec7d94b716b1fe8cb1865a5a93609",
+            "remote_sha256": "9f1c21f5d9c3a90175595ad20d4c42fc34eec7d94b716b1fe8cb1865a5a93609",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "5ec4fd1010489b3aeacf3b99a5c74f85e90f41c3"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 10:40:15",
+        "attempt": 1,
+        "stage": "init"
+      },
+      "stage_S1_ep1000": {
+        "commit": "be6fd92a3aef69a68b52c19f41f528cedd7d9075",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 7,
+        "message": "K11-A-SAC-Entropy-PPO-F Stage2 S1 Ep1000: stage statistics (training-only)",
+        "remote_commit": "be6fd92a3aef69a68b52c19f41f528cedd7d9075",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_S1_EP1000.md",
+            "bytes": 1296,
+            "local_sha256": "7687b9a4a8e420ad967802378c039c1415c3d0f567a4c77f7b865ffd563214f2",
+            "remote_sha256": "7687b9a4a8e420ad967802378c039c1415c3d0f567a4c77f7b865ffd563214f2",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "be6fd92a3aef69a68b52c19f41f528cedd7d9075"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_S1_EP1000.json",
+            "bytes": 1396,
+            "local_sha256": "c68915d490208ea0e0b9a07a4a9476fb74c85ff136d5b78eee251253f900eeda",
+            "remote_sha256": "c68915d490208ea0e0b9a07a4a9476fb74c85ff136d5b78eee251253f900eeda",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "be6fd92a3aef69a68b52c19f41f528cedd7d9075"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 11:18:26",
+        "attempt": 1
+      },
+      "stage_S2_ep1000": {
+        "commit": "7ebd42003e5e2469bc050c1cf5b82fa4d9e385e8",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 6,
+        "message": "K11-A-SAC-Entropy-PPO-F Stage2 S2 Ep1000: stage statistics (training-only)",
+        "remote_commit": "7ebd42003e5e2469bc050c1cf5b82fa4d9e385e8",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_S2_EP1000.md",
+            "bytes": 1283,
+            "local_sha256": "cf50680d7cbc5ca432539cef4a0d00f275bbd0e424b90fc5907e7714c592f9cf",
+            "remote_sha256": "cf50680d7cbc5ca432539cef4a0d00f275bbd0e424b90fc5907e7714c592f9cf",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "7ebd42003e5e2469bc050c1cf5b82fa4d9e385e8"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_S2_EP1000.json",
+            "bytes": 1383,
+            "local_sha256": "e2ab90e98b7f5ade6e71e8f86003f9821ee42611350ee5291acb50329e4a70cc",
+            "remote_sha256": "e2ab90e98b7f5ade6e71e8f86003f9821ee42611350ee5291acb50329e4a70cc",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "7ebd42003e5e2469bc050c1cf5b82fa4d9e385e8"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 11:20:47",
+        "attempt": 1
+      },
+      "stage_PF_ep1000": {
+        "commit": "e81439884efa24a0c9ed26dea6e8294561e98bf1",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 6,
+        "message": "K11-A-SAC-Entropy-PPO-F Stage2 PF Ep1000: stage statistics (training-only)",
+        "remote_commit": "e81439884efa24a0c9ed26dea6e8294561e98bf1",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_PF_EP1000.md",
+            "bytes": 1283,
+            "local_sha256": "c01448c460b5fef9cc56e54e6349e56a7371fd911ec5162ae056a3125a712c6e",
+            "remote_sha256": "c01448c460b5fef9cc56e54e6349e56a7371fd911ec5162ae056a3125a712c6e",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "e81439884efa24a0c9ed26dea6e8294561e98bf1"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_PF_EP1000.json",
+            "bytes": 1383,
+            "local_sha256": "a66b63cf483626da4cba994f13ae1fee6228050b953234134ec675a263a49dcd",
+            "remote_sha256": "a66b63cf483626da4cba994f13ae1fee6228050b953234134ec675a263a49dcd",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "e81439884efa24a0c9ed26dea6e8294561e98bf1"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 11:51:22",
+        "attempt": 1
+      },
+      "stage_S1_ep2000": {
+        "commit": "25ce93c3d61f5d6541a55ba223a4aa955a127926",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 6,
+        "message": "K11-A-SAC-Entropy-PPO-F Stage2 S1 Ep2000: stage statistics (training-only)",
+        "remote_commit": "25ce93c3d61f5d6541a55ba223a4aa955a127926",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_S1_EP2000.md",
+            "bytes": 1288,
+            "local_sha256": "b6ec1da88b246e46c9ee505c6622ab229c3c8ea49cb763a92b13151f8dec6273",
+            "remote_sha256": "b6ec1da88b246e46c9ee505c6622ab229c3c8ea49cb763a92b13151f8dec6273",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "25ce93c3d61f5d6541a55ba223a4aa955a127926"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_S1_EP2000.json",
+            "bytes": 1388,
+            "local_sha256": "ed4c73b0d0878c6bb8f355fa434659512a21e5dba1e85199c3a0abc956af61b2",
+            "remote_sha256": "ed4c73b0d0878c6bb8f355fa434659512a21e5dba1e85199c3a0abc956af61b2",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "25ce93c3d61f5d6541a55ba223a4aa955a127926"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 11:59:47",
+        "attempt": 1
+      },
+      "stage_S2_ep2000": {
+        "commit": "fe34e61753492998da7a9d99585be441373e1359",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 6,
+        "message": "K11-A-SAC-Entropy-PPO-F Stage2 S2 Ep2000: stage statistics (training-only)",
+        "remote_commit": "fe34e61753492998da7a9d99585be441373e1359",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_S2_EP2000.md",
+            "bytes": 1286,
+            "local_sha256": "de641089e8edee2f047343279a5efaa38ee41537a94ff06d27536e07d24f6d0f",
+            "remote_sha256": "de641089e8edee2f047343279a5efaa38ee41537a94ff06d27536e07d24f6d0f",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "fe34e61753492998da7a9d99585be441373e1359"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_S2_EP2000.json",
+            "bytes": 1386,
+            "local_sha256": "3c55401001c31f491ef979f5030cca1816282b1124c910e9169e3f9e85bcd938",
+            "remote_sha256": "3c55401001c31f491ef979f5030cca1816282b1124c910e9169e3f9e85bcd938",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "fe34e61753492998da7a9d99585be441373e1359"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 12:06:11",
+        "attempt": 1
+      },
+      "scope_ppof_training_only": {
+        "commit": "1be1bf78bf74c8506b4127d0884218f1e0137122",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 4,
+        "message": "K11-A-SAC-Entropy-PPO-F scope update: PPO-F training only (C1/Dev-300/Val-Seen cancelled per user directive); SAC and TD3 evaluation tasks unchanged; scheduler/report updated",
+        "remote_commit": "1be1bf78bf74c8506b4127d0884218f1e0137122",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/configs/config.json",
+            "bytes": 12361,
+            "local_sha256": "fe75996fcb3d922a3114fee3da09ca985da4120691b3ee5c4f1ab588d9016884",
+            "remote_sha256": "fe75996fcb3d922a3114fee3da09ca985da4120691b3ee5c4f1ab588d9016884",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "1be1bf78bf74c8506b4127d0884218f1e0137122"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/sf_ops.py",
+            "bytes": 17014,
+            "local_sha256": "704b9d70e22b9c7366bf52c1d4d4f577c6c6a64b24036c4adfdf0ca87dc1cb99",
+            "remote_sha256": "704b9d70e22b9c7366bf52c1d4d4f577c6c6a64b24036c4adfdf0ca87dc1cb99",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "1be1bf78bf74c8506b4127d0884218f1e0137122"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/scripts/sf_state.py",
+            "bytes": 14293,
+            "local_sha256": "50141980d87bc56ac9ab333e22e170ac2056e7ba151e7fc5a37a1df87d0c7bff",
+            "remote_sha256": "50141980d87bc56ac9ab333e22e170ac2056e7ba151e7fc5a37a1df87d0c7bff",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "1be1bf78bf74c8506b4127d0884218f1e0137122"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/reports/SCOPE_CHANGE_PPO_F_TRAINING_ONLY.md",
+            "bytes": 1251,
+            "local_sha256": "4fed02c8649efbb55597e58f866b016f6adc09912b010994ccff9616b52e2e8d",
+            "remote_sha256": "4fed02c8649efbb55597e58f866b016f6adc09912b010994ccff9616b52e2e8d",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "1be1bf78bf74c8506b4127d0884218f1e0137122"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/README.md",
+            "bytes": 3614,
+            "local_sha256": "6fdeca9e3731b7aac07e3c44a290dceee4d13e48a774642d3be94dc245ce3643",
+            "remote_sha256": "6fdeca9e3731b7aac07e3c44a290dceee4d13e48a774642d3be94dc245ce3643",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "1be1bf78bf74c8506b4127d0884218f1e0137122"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/EXPERIMENT_STATE.md",
+            "bytes": 1374,
+            "local_sha256": "d1f9cee4babe7fa51ede5ca46eb2ecd57ab00f49ceda5803afddf5085e2f5495",
+            "remote_sha256": "d1f9cee4babe7fa51ede5ca46eb2ecd57ab00f49ceda5803afddf5085e2f5495",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "1be1bf78bf74c8506b4127d0884218f1e0137122"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/RECOVERY_LOG.md",
+            "bytes": 3785,
+            "local_sha256": "24235ad58364c18c750e6cab2e64128a7bd0842a4c9f5e50503968638ba89989",
+            "remote_sha256": "24235ad58364c18c750e6cab2e64128a7bd0842a4c9f5e50503968638ba89989",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "1be1bf78bf74c8506b4127d0884218f1e0137122"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/monitor/latest.md",
+            "bytes": 4205,
+            "local_sha256": "5f0fa0b5fbacd7c88e5934d7e36d8df94d1d74a5f6ed496d3014c8109ca17411",
+            "remote_sha256": "5f0fa0b5fbacd7c88e5934d7e36d8df94d1d74a5f6ed496d3014c8109ca17411",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "1be1bf78bf74c8506b4127d0884218f1e0137122"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/monitor/report_state.json",
+            "bytes": 259,
+            "local_sha256": "4bbbf90887cc6df16339889f42e717823a6a269bc84a2ccfc0bf070afcf33b4e",
+            "remote_sha256": "4bbbf90887cc6df16339889f42e717823a6a269bc84a2ccfc0bf070afcf33b4e",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "1be1bf78bf74c8506b4127d0884218f1e0137122"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/monitor/progress.json",
+            "bytes": 26075,
+            "local_sha256": "6c7c179aa0acd99a852b85986da8c8e8ce94f5eabd3cc32dbea2f673b261ea4d",
+            "remote_sha256": "6c7c179aa0acd99a852b85986da8c8e8ce94f5eabd3cc32dbea2f673b261ea4d",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "1be1bf78bf74c8506b4127d0884218f1e0137122"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/progress.json",
+            "bytes": 26075,
+            "local_sha256": "6c7c179aa0acd99a852b85986da8c8e8ce94f5eabd3cc32dbea2f673b261ea4d",
+            "remote_sha256": "6c7c179aa0acd99a852b85986da8c8e8ce94f5eabd3cc32dbea2f673b261ea4d",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "1be1bf78bf74c8506b4127d0884218f1e0137122"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 12:31:25",
+        "attempt": 2,
+        "stage": "scope_ppof_training_only"
+      },
+      "stage_PF_ep2000": {
+        "commit": "f72b3b0912fe226dc1313c2d604232adcb24547b",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 6,
+        "message": "K11-A-SAC-Entropy-PPO-F Stage2 PF Ep2000: stage statistics (training-only)",
+        "remote_commit": "f72b3b0912fe226dc1313c2d604232adcb24547b",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_PF_EP2000.md",
+            "bytes": 1269,
+            "local_sha256": "e74fe187d78d788c3f2e9b12a7f47e96d7cec74b2b1433ed0d859009cac09205",
+            "remote_sha256": "e74fe187d78d788c3f2e9b12a7f47e96d7cec74b2b1433ed0d859009cac09205",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "f72b3b0912fe226dc1313c2d604232adcb24547b"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_PF_EP2000.json",
+            "bytes": 1369,
+            "local_sha256": "77e3909bfdc55ee8d193c1379e753cf7d3327bce0b3e24cd38d00ff1a8ec3f9f",
+            "remote_sha256": "77e3909bfdc55ee8d193c1379e753cf7d3327bce0b3e24cd38d00ff1a8ec3f9f",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "f72b3b0912fe226dc1313c2d604232adcb24547b"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 12:36:56",
+        "attempt": 1
+      },
+      "stage_S1_ep3000": {
+        "commit": "cf0ac78cc5dce6133172a3be2b9316c779437e87",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 6,
+        "message": "K11-A-SAC-Entropy-PPO-F Stage2 S1 Ep3000: stage statistics (training-only)",
+        "remote_commit": "cf0ac78cc5dce6133172a3be2b9316c779437e87",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_S1_EP3000.md",
+            "bytes": 1288,
+            "local_sha256": "7fbb9d4fd4cf5686634abafea8ddbfb80ac43aefbecbf35e02ff7f9ac3b873e1",
+            "remote_sha256": "7fbb9d4fd4cf5686634abafea8ddbfb80ac43aefbecbf35e02ff7f9ac3b873e1",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "cf0ac78cc5dce6133172a3be2b9316c779437e87"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_S1_EP3000.json",
+            "bytes": 1388,
+            "local_sha256": "d8a9f3504e14f83e30c484b46083249c727cdb966d362bb29e7af88cd03805e4",
+            "remote_sha256": "d8a9f3504e14f83e30c484b46083249c727cdb966d362bb29e7af88cd03805e4",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "cf0ac78cc5dce6133172a3be2b9316c779437e87"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 12:41:21",
+        "attempt": 1
+      },
+      "stage_S2_ep3000": {
+        "commit": "2584f89d58a94348278688e8a8343ae965cf7b0c",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 6,
+        "message": "K11-A-SAC-Entropy-PPO-F Stage2 S2 Ep3000: stage statistics (training-only)",
+        "remote_commit": "2584f89d58a94348278688e8a8343ae965cf7b0c",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_S2_EP3000.md",
+            "bytes": 1297,
+            "local_sha256": "b64ade29760dd57d702dfff8985f1186a6b5efccab97ad3099720a143025bf72",
+            "remote_sha256": "b64ade29760dd57d702dfff8985f1186a6b5efccab97ad3099720a143025bf72",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "2584f89d58a94348278688e8a8343ae965cf7b0c"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_S2_EP3000.json",
+            "bytes": 1397,
+            "local_sha256": "6f84b541598bac510b387f0a47879af76fe38a22c236af3931ceb21e25d97f56",
+            "remote_sha256": "6f84b541598bac510b387f0a47879af76fe38a22c236af3931ceb21e25d97f56",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "2584f89d58a94348278688e8a8343ae965cf7b0c"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 12:49:49",
+        "attempt": 1
+      },
+      "stage_PF_ep3000": {
+        "commit": "864d47011e6b2336deb0094a5bebb79f2cb52a45",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 7,
+        "message": "K11-A-SAC-Entropy-PPO-F Stage2 PF Ep3000: stage statistics (training-only)",
+        "remote_commit": "864d47011e6b2336deb0094a5bebb79f2cb52a45",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_PF_EP3000.md",
+            "bytes": 1270,
+            "local_sha256": "506781ba8b50fbab585bccad3d48f4c812e433ca6d6fac04808f93262eba2e8e",
+            "remote_sha256": "506781ba8b50fbab585bccad3d48f4c812e433ca6d6fac04808f93262eba2e8e",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "864d47011e6b2336deb0094a5bebb79f2cb52a45"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_PF_EP3000.json",
+            "bytes": 1370,
+            "local_sha256": "5e2cc5cd8d42bfcd68d0a7d43396f14532d2385aa0859e171df70c4dec90809a",
+            "remote_sha256": "5e2cc5cd8d42bfcd68d0a7d43396f14532d2385aa0859e171df70c4dec90809a",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "864d47011e6b2336deb0094a5bebb79f2cb52a45"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 13:24:48",
+        "attempt": 1
+      },
+      "task_S1_training_done": {
+        "commit": "0bc91e4671d8f178059a5aab98a281ba6958f1f0",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 3,
+        "message": "K11-A-SAC-Entropy-PPO-F S1 training complete (4000 episodes): training logs summary and latest report",
+        "remote_commit": "0bc91e4671d8f178059a5aab98a281ba6958f1f0",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/monitor/latest.md",
+            "bytes": 4132,
+            "local_sha256": "84f33b6bce60d56271b0cc11800e1f0d985528da776bf222c218c37073f5dd94",
+            "remote_sha256": "84f33b6bce60d56271b0cc11800e1f0d985528da776bf222c218c37073f5dd94",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "0bc91e4671d8f178059a5aab98a281ba6958f1f0"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/progress.json",
+            "bytes": 27769,
+            "local_sha256": "05a5c9d35b8c7e60f3bca3b0054eb01fc86b8a4074e2a0df8359d325b398a71e",
+            "remote_sha256": "05a5c9d35b8c7e60f3bca3b0054eb01fc86b8a4074e2a0df8359d325b398a71e",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "0bc91e4671d8f178059a5aab98a281ba6958f1f0"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 13:28:59",
+        "attempt": 1
+      },
+      "task_S2_training_done": {
+        "commit": "78dbecf65a299e32490a7d103d7668147c4144d7",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 3,
+        "message": "K11-A-SAC-Entropy-PPO-F S2 training complete (4000 episodes): training logs summary and latest report",
+        "remote_commit": "78dbecf65a299e32490a7d103d7668147c4144d7",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/monitor/latest.md",
+            "bytes": 4280,
+            "local_sha256": "a6f702bbfb5802d99caa2169c77faf53882dcb65d246d0e3c7b401dc34cf68d5",
+            "remote_sha256": "a6f702bbfb5802d99caa2169c77faf53882dcb65d246d0e3c7b401dc34cf68d5",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "78dbecf65a299e32490a7d103d7668147c4144d7"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/progress.json",
+            "bytes": 27160,
+            "local_sha256": "55db1c31821791156aafeaff9ec3a2bb6d0edece4d77f548f30dfbf939b3b1e0",
+            "remote_sha256": "55db1c31821791156aafeaff9ec3a2bb6d0edece4d77f548f30dfbf939b3b1e0",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "78dbecf65a299e32490a7d103d7668147c4144d7"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 13:33:21",
+        "attempt": 1
+      },
+      "stage_sac_complete_entropy_analysis": {
+        "commit": "770e6575450086b31f336ea23abc207ac3596ad4",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 13,
+        "message": "K11-A-SAC-Entropy-PPO-F Stage3a: SAC eta=0.3/0.7 complete 4000 training summary, entropy/alpha diagnostics, reward comparison figure (eta=0.5 read-only)",
+        "remote_commit": "770e6575450086b31f336ea23abc207ac3596ad4",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/data/sac_entropy_analysis.json",
+            "bytes": 126919,
+            "local_sha256": "6fcba216f4a60d72a532a41ef2e7208bd1d896054921e0781fdde8a28a63c748",
+            "remote_sha256": "6fcba216f4a60d72a532a41ef2e7208bd1d896054921e0781fdde8a28a63c748",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "770e6575450086b31f336ea23abc207ac3596ad4"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/reports/SAC_ENTROPY_ANALYSIS.md",
+            "bytes": 19951,
+            "local_sha256": "039b1ef7117c552e7debbe8ac2749a26e87704dd852b60b9d2eedfd72abecd3b",
+            "remote_sha256": "039b1ef7117c552e7debbe8ac2749a26e87704dd852b60b9d2eedfd72abecd3b",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "770e6575450086b31f336ea23abc207ac3596ad4"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig_sac_entropy_reward_m100_m200.png",
+            "bytes": 566349,
+            "local_sha256": "4a5da972f70f47ea31389cbc0d8a2b7b16f4892acb1fc41504408703b1a5cb7b",
+            "remote_sha256": "4a5da972f70f47ea31389cbc0d8a2b7b16f4892acb1fc41504408703b1a5cb7b",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "770e6575450086b31f336ea23abc207ac3596ad4"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig_sac_entropy_reward_m100_m200.pdf",
+            "bytes": 170730,
+            "local_sha256": "95fde0335368de85ff4c156fb605eea07e1351b1e08689c77e38a61787e4da8b",
+            "remote_sha256": "95fde0335368de85ff4c156fb605eea07e1351b1e08689c77e38a61787e4da8b",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "770e6575450086b31f336ea23abc207ac3596ad4"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/source/fig_sac_entropy_reward_m100_m200_source.csv",
+            "bytes": 1277137,
+            "local_sha256": "ff0297724e51b2b7b0a0846665d1e59bdcd098a402f7a664ed1875b9a2bb2b75",
+            "remote_sha256": "ff0297724e51b2b7b0a0846665d1e59bdcd098a402f7a664ed1875b9a2bb2b75",
+            "match": true,
+            "source": "api_blob",
+            "remote_ref": "770e6575450086b31f336ea23abc207ac3596ad4"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/source/fig_sac_entropy_reward_m100_m200_script.py",
+            "bytes": 28346,
+            "local_sha256": "1723acf9dbbabe1701907a0ffc24129adb70feaefda45741b071bf85ad4e0a34",
+            "remote_sha256": "1723acf9dbbabe1701907a0ffc24129adb70feaefda45741b071bf85ad4e0a34",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "770e6575450086b31f336ea23abc207ac3596ad4"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 14:07:04",
+        "attempt": 1
+      },
+      "stage_d1_d2_five_algo_plots": {
+        "commit": "cbbb24374de531bf235ffc39ded1f8d4501d1296",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 10,
+        "message": "K11-A-SAC-Entropy-PPO-F Stage2b: five-algorithm 6000-episode training plots (D1 DDQN/D2 DDPG LR5e-5 + TD3/SAC/PPO-LR5-Decay labeled PPO; PNG300dpi+PDF+CSV+script)",
+        "remote_commit": "cbbb24374de531bf235ffc39ded1f8d4501d1296",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig1_five_algo_training_2x3.png",
+            "bytes": 1683368,
+            "local_sha256": "c2f9d7e782e2a1779b2a25e94285aa8f4c94fb76e72b97275f8e4412469324b7",
+            "remote_sha256": "c2f9d7e782e2a1779b2a25e94285aa8f4c94fb76e72b97275f8e4412469324b7",
+            "match": true,
+            "source": "api_blob",
+            "remote_ref": "cbbb24374de531bf235ffc39ded1f8d4501d1296"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig1_five_algo_training_2x3.pdf",
+            "bytes": 825277,
+            "local_sha256": "1bd88b2d37b4585d9e8f6dcb1ac2bf6c3fa020effcc6e45df8e8fc692e3400bb",
+            "remote_sha256": "1bd88b2d37b4585d9e8f6dcb1ac2bf6c3fa020effcc6e45df8e8fc692e3400bb",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "cbbb24374de531bf235ffc39ded1f8d4501d1296"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig2_five_algo_reward_windows.png",
+            "bytes": 965575,
+            "local_sha256": "582b73c0cd684f5349c1c34481d1f13587ccced0bed36a14946cf8daab2addf1",
+            "remote_sha256": "582b73c0cd684f5349c1c34481d1f13587ccced0bed36a14946cf8daab2addf1",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "cbbb24374de531bf235ffc39ded1f8d4501d1296"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig2_five_algo_reward_windows.pdf",
+            "bytes": 520691,
+            "local_sha256": "02250eb7071508c35417dc885e161e02ce0e317730df4c78fabc2ec0e8511cbe",
+            "remote_sha256": "02250eb7071508c35417dc885e161e02ce0e317730df4c78fabc2ec0e8511cbe",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "cbbb24374de531bf235ffc39ded1f8d4501d1296"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/five_algo_plots_manifest.json",
+            "bytes": 4220,
+            "local_sha256": "1f3896c26fcd01ce760ce8dcd079609b30e32147aea38ef02291c9bd97f368cf",
+            "remote_sha256": "1f3896c26fcd01ce760ce8dcd079609b30e32147aea38ef02291c9bd97f368cf",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "cbbb24374de531bf235ffc39ded1f8d4501d1296"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 14:08:08",
+        "attempt": 1
+      },
+      "stage_PF_ep4000": {
+        "commit": "096503a3bdc2410d2ad4455c83a0455ba895cdb2",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 7,
+        "message": "K11-A-SAC-Entropy-PPO-F Stage2 PF Ep4000: stage statistics (training-only)",
+        "remote_commit": "096503a3bdc2410d2ad4455c83a0455ba895cdb2",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_PF_EP4000.md",
+            "bytes": 1273,
+            "local_sha256": "c22388f6848298501117a216fb5723d23b8dd5aae22a7a1145af3a040cfc09a1",
+            "remote_sha256": "c22388f6848298501117a216fb5723d23b8dd5aae22a7a1145af3a040cfc09a1",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "096503a3bdc2410d2ad4455c83a0455ba895cdb2"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_PF_EP4000.json",
+            "bytes": 1373,
+            "local_sha256": "82249a234c5ef80095543d195a4e3c8d792913b4bde8d676edc6eec50b9661f4",
+            "remote_sha256": "82249a234c5ef80095543d195a4e3c8d792913b4bde8d676edc6eec50b9661f4",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "096503a3bdc2410d2ad4455c83a0455ba895cdb2"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 14:16:55",
+        "attempt": 1
+      },
+      "stage_sac_dev300_diagnostics": {
+        "commit": "faf4a7f97594d1d1153705ab9b33de2762bb1d5a",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 9,
+        "message": "K11-A-SAC-Entropy-PPO-F Stage3b: SAC Dev-300 checkpoint diagnostics (eta=0.3/0.7 Ep3000/3500/4000 new + eta=0.5 old read-only); metrics/CSV/plot",
+        "remote_commit": "faf4a7f97594d1d1153705ab9b33de2762bb1d5a",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/data/sac_dev300_metrics.json",
+            "bytes": 13292,
+            "local_sha256": "445054605d79835517fc96f55800c8df9fafb16f6b07dac503a0433951e5215e",
+            "remote_sha256": "445054605d79835517fc96f55800c8df9fafb16f6b07dac503a0433951e5215e",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "faf4a7f97594d1d1153705ab9b33de2762bb1d5a"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/data/sac_dev300_metrics.csv",
+            "bytes": 4264,
+            "local_sha256": "26fd4a86aae876679f559fecb1fcce743e2892ed4e69ade3ac7bf5dc737bf571",
+            "remote_sha256": "26fd4a86aae876679f559fecb1fcce743e2892ed4e69ade3ac7bf5dc737bf571",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "faf4a7f97594d1d1153705ab9b33de2762bb1d5a"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/reports/SAC_DEV300_DIAGNOSTICS.md",
+            "bytes": 3588,
+            "local_sha256": "3d326ba436f082d786ed13ba2cc371127f79b79bca369e5365cc5a925d92573d",
+            "remote_sha256": "3d326ba436f082d786ed13ba2cc371127f79b79bca369e5365cc5a925d92573d",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "faf4a7f97594d1d1153705ab9b33de2762bb1d5a"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig_sac_dev300_checkpoints.png",
+            "bytes": 304798,
+            "local_sha256": "b411d9d02e878b7733d9c9ade333219b21db5c21e7df0a442a88ecdc70523471",
+            "remote_sha256": "b411d9d02e878b7733d9c9ade333219b21db5c21e7df0a442a88ecdc70523471",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "faf4a7f97594d1d1153705ab9b33de2762bb1d5a"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 14:44:07",
+        "attempt": 1
+      },
+      "stage_PF_ep5000": {
+        "commit": "658d5b1abc5fe88549112501be7b8ae04f44331e",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 7,
+        "message": "K11-A-SAC-Entropy-PPO-F Stage2 PF Ep5000: stage statistics (training-only)",
+        "remote_commit": "658d5b1abc5fe88549112501be7b8ae04f44331e",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_PF_EP5000.md",
+            "bytes": 1277,
+            "local_sha256": "c937a04306ca74ae0432c0d633ac8f1e9b81ad4feb771604643abea3566277bc",
+            "remote_sha256": "c937a04306ca74ae0432c0d633ac8f1e9b81ad4feb771604643abea3566277bc",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "658d5b1abc5fe88549112501be7b8ae04f44331e"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/stages/STAGE_PF_EP5000.json",
+            "bytes": 1377,
+            "local_sha256": "26158fee5ffbf4f83ca5fd52f6336b6b2181bc078263528800a0d9ad819f18be",
+            "remote_sha256": "26158fee5ffbf4f83ca5fd52f6336b6b2181bc078263528800a0d9ad819f18be",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "658d5b1abc5fe88549112501be7b8ae04f44331e"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 15:03:03",
+        "attempt": 1
+      },
+      "stage_td3_val_seen_2498_ep3500": {
+        "commit": "32cc2d405aae4e6874308e9877954023bf092823",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 5,
+        "message": "K11-A-SAC-Entropy-PPO-F Stage3c: TD3 late C1 re-screen/consistency audit + new full 2498 Val-Seen (Ep3500) results, distributions and per-task CSV (separate from old Ep1000)",
+        "remote_commit": "32cc2d405aae4e6874308e9877954023bf092823",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/data/td3_val_seen_ep3500_summary.json",
+            "bytes": 2520,
+            "local_sha256": "9189a0f99c670e397e6c5c69fd1510c77c58654aea59be99e98e4a5280ca28fb",
+            "remote_sha256": "9189a0f99c670e397e6c5c69fd1510c77c58654aea59be99e98e4a5280ca28fb",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "32cc2d405aae4e6874308e9877954023bf092823"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/reports/TD3_VAL_SEEN_EP3500_REPORT.md",
+            "bytes": 3705,
+            "local_sha256": "61eba2d7e9efb730bc88198a133bc08633006254c8cd6c2a57d2bc437f58cfb7",
+            "remote_sha256": "61eba2d7e9efb730bc88198a133bc08633006254c8cd6c2a57d2bc437f58cfb7",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "32cc2d405aae4e6874308e9877954023bf092823"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/td3_c1_late/val_seen_2498_ep3500_per_task.csv.gz",
+            "bytes": 78037,
+            "local_sha256": "a15cdbb8404243a0bafca2a162e32d684cd6e2331c8af14297125f48a3e8568f",
+            "remote_sha256": "a15cdbb8404243a0bafca2a162e32d684cd6e2331c8af14297125f48a3e8568f",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "32cc2d405aae4e6874308e9877954023bf092823"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 15:09:35",
+        "attempt": 1
+      },
+      "task_PF_training_done": {
+        "commit": "486be63f7cdfc40773a5aa2ae64519f4240b64f0",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 4,
+        "message": "K11-A-SAC-Entropy-PPO-F PF training complete (6000 episodes): training logs summary and latest report",
+        "remote_commit": "486be63f7cdfc40773a5aa2ae64519f4240b64f0",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/monitor/latest.md",
+            "bytes": 4110,
+            "local_sha256": "569746db7e2b3f7624b548ec1016c74ee18be58596ad042a1585ed2e52041651",
+            "remote_sha256": "569746db7e2b3f7624b548ec1016c74ee18be58596ad042a1585ed2e52041651",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "486be63f7cdfc40773a5aa2ae64519f4240b64f0"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/progress.json",
+            "bytes": 29151,
+            "local_sha256": "a04e87177ca84371a5e125b56347bf0a1bdef93b8fc23e6e6705ebdbadff93b8",
+            "remote_sha256": "a04e87177ca84371a5e125b56347bf0a1bdef93b8fc23e6e6705ebdbadff93b8",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "486be63f7cdfc40773a5aa2ae64519f4240b64f0"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 15:49:03",
+        "attempt": 1
+      },
+      "stage_ppo_f_training_complete": {
+        "commit": "61ad2e379a674c7ee34323b6396067e59b112639",
+        "pushed": true,
+        "remote_verified": true,
+        "files_count": 24,
+        "message": "K11-A-SAC-Entropy-PPO-F Stage4: PPO-F 6000-episode training-only completion, dual-advantage asymmetric-clip mechanism analysis, six-algorithm and PPO-family training plots (no C1/Val-Seen per user scope change)",
+        "remote_commit": "61ad2e379a674c7ee34323b6396067e59b112639",
+        "tree_match": true,
+        "checked_files": [
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/data/ppo_f_training_analysis.json",
+            "bytes": 49133,
+            "local_sha256": "bb59d9ce63a416f91001f9dac969f680f4e90544ef334e5834af76954561d15c",
+            "remote_sha256": "bb59d9ce63a416f91001f9dac969f680f4e90544ef334e5834af76954561d15c",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "61ad2e379a674c7ee34323b6396067e59b112639"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/reports/PPO_F_TRAINING_ONLY_REPORT.md",
+            "bytes": 6643,
+            "local_sha256": "dae23e8131150ee194be38f0030268ee1e799a5f31d639c45a5f99f197df55ec",
+            "remote_sha256": "dae23e8131150ee194be38f0030268ee1e799a5f31d639c45a5f99f197df55ec",
+            "match": true,
+            "source": "api_contents",
+            "remote_ref": "61ad2e379a674c7ee34323b6396067e59b112639"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig_six_algo_training_2x3.png",
+            "bytes": 1843068,
+            "local_sha256": "fa29155db136a40955be6b87dd85ba13f3f767eaf752e2edf1497fad1d24e996",
+            "remote_sha256": "fa29155db136a40955be6b87dd85ba13f3f767eaf752e2edf1497fad1d24e996",
+            "match": true,
+            "source": "api_blob",
+            "remote_ref": "61ad2e379a674c7ee34323b6396067e59b112639"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig_ppo_family_training_2x3.png",
+            "bytes": 1339227,
+            "local_sha256": "6237b91f39aa55e689fb1540d6ba69a3dbdd00a2206829a00da57cd51e523271",
+            "remote_sha256": "6237b91f39aa55e689fb1540d6ba69a3dbdd00a2206829a00da57cd51e523271",
+            "match": true,
+            "source": "api_blob",
+            "remote_ref": "61ad2e379a674c7ee34323b6396067e59b112639"
+          },
+          {
+            "path": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig_ppo_f_asymmetry_diagnostics.png",
+            "bytes": 1052156,
+            "local_sha256": "e07d5e4b0cc4c449594616e73ca7d77abb8609c09480c94d0c2246d003cdf95d",
+            "remote_sha256": "e07d5e4b0cc4c449594616e73ca7d77abb8609c09480c94d0c2246d003cdf95d",
+            "match": true,
+            "source": "api_blob",
+            "remote_ref": "61ad2e379a674c7ee34323b6396067e59b112639"
+          }
+        ],
+        "push_method": "github_git_data_api",
+        "api_error": null,
+        "time": "2026-12-28 15:51:17",
+        "attempt": 1
+      }
+    }
+  }
+}

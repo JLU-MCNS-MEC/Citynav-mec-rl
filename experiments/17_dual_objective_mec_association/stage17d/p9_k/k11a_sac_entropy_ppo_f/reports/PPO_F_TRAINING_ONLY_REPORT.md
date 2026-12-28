@@ -1,6 +1,6 @@
 # K11-A PPO-F — Training-Only Analysis and Mechanism Audit
 
-- Generated: 2026-12-28 15:49:05
+- Generated: 2026-12-28 15:51:21
 - Status: **COMPLETED 6000/6000**; DONE marker=True
 - Scope (user directive 2026-12-28): PPO-F is **training-only**; C1/Dev-300 screening and Val-Seen/Val-Unseen/Test closed-loop are cancelled/not executed. No closed-loop claim is made.
 - Hyperparameters: [256,256] shared trunk ReLU dual value heads, actor/critic Adam, LR linear 5e-4→1e-4 over Ep1–4000 then 1e-4, seed42, fresh Ep0, 6000 episodes; PPO rollout 2048/minibatch128/epochs4/clip0.2/entropy0.001/value_loss_coef0.5, GAE lambda0.99, gamma1, grad clip1.0.

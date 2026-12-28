@@ -1,6 +1,6 @@
 # K11-A SAC Target-Entropy Sensitivity — Dev-300 Checkpoint Diagnostics
 
-- Generated: 2026-12-28 14:43:38
+- Generated: 2026-12-28 15:51:17
 - Split: full Dev-300 deterministic diagnostic (300 tasks, same manifest; no sharding; NOT Val-Seen/Val-Unseen/Test).
 - New η=0.3/0.7 checkpoints Ep3000/3500/4000 evaluated in this supplement; η=0.5 old valid results reused read-only from k11a_baseline_final (not retrained/overwritten).
 - All 9 diagnostic rows complete: **True**.

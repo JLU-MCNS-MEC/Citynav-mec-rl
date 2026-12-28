@@ -49,7 +49,7 @@ def job_specs():
     sha=sel.get("selected_sha256")
     if ck and sha:
         out=str(Path(sc.SERVER_ROOT)/"td3_c1_late"/"val_seen_2498_ep3500")
-        jobs.append({"id":"TD3VAL","kind":"eval","script":"sf_eval_worker.py","out":out,"priority":5,"est_mem":EST_EVAL,
+        jobs.append({"id":"TD3VAL","kind":"eval","script":"sf_eval_worker.py","out":out,"priority":5,"est_mem":EST_EVAL,"required_free_mib":9000,
                      "args":["--split","val_seen","--algorithm","td3","--episode",str(ep),"--checkpoint",ck,"--checkpoint-sha256",sha,
                              "--out",out,"--device","cuda","--seed","42"],"eval_kind":"td3_val_seen_full_2498","expected_rows":2498})
     # SAC Dev-300 diagnostics at 3000/3500/4000 for eta=0.3 and 0.7 (independent; no Val-Seen for SAC)
@@ -57,7 +57,7 @@ def job_specs():
         run=Path(sac_cfg["tasks"][0 if tid=="S1" else 1]["run_dir"])
         for ep in (3000,3500,4000):
             out=str(Path(sc.SERVER_ROOT)/"eval"/f"{key}_dev300_ep{ep}")
-            jobs.append({"id":f"SACDEV_{tid}_{ep}","kind":"eval","script":"sf_eval_worker.py","out":out,"priority":6,"est_mem":EST_EVAL,
+            jobs.append({"id":f"SACDEV_{tid}_{ep}","kind":"eval","script":"sf_eval_worker.py","out":out,"priority":6,"est_mem":EST_EVAL,"required_free_mib":9000,
                          "checkpoint":str(run/f"stage_{ep}.pt"),"eval_kind":"sac_dev300_diag","expected_rows":300,"dev_episode":ep,
                          "args":["--split","dev300","--algorithm","sac","--episode",str(ep),"--checkpoint",str(run/f"stage_{ep}.pt"),"--checkpoint-sha256","__SHA__",
                                  "--out",out,"--device","cuda","--seed","42"],
@@ -169,7 +169,7 @@ def main():
             for j in jobs:
                 if j["id"] not in st["jobs"]:
                     st["jobs"][j["id"]]={"status":"pending","pid":None,"gpu":None,"attempts":0,"resume_count":0}
-                st["jobs"][j["id"]].update({"out":j["out"],"script":j["script"],"kind":j["kind"],"task_name":j.get("task_name"),"key":j.get("key"),"priority":j.get("priority")})
+                st["jobs"][j["id"]].update({"out":j["out"],"script":j["script"],"kind":j["kind"],"task_name":j.get("task_name"),"key":j.get("key"),"priority":j.get("priority"),"required_free_mib":j.get("required_free_mib",REQ)})
                 if j.get("eval_kind")=="ppo_f_dev300_c1_late":
                     # remains blocked until PF done and checkpoint exists
                     pass
@@ -214,7 +214,7 @@ def main():
                 for g,f in free_sim.items():
                     cnt=own_gpu.get(g,0)
                     if cnt>=MAX_PER_GPU: continue
-                    if cnt==0: need=REQ
+                    if cnt==0: need=int(job.get("required_free_mib",REQ))
                     else: need=int(job.get("est_mem",EST_TRAIN))+COLLOC_EXTRA
                     if f>=need: cands.append((f,g))
                 if not cands: return None
