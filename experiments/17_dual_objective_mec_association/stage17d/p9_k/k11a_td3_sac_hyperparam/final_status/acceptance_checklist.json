@@ -1,0 +1,119 @@
+{
+  "schema": "k11a_td3_sac_hyperparam_acceptance_v1",
+  "time": "2026-12-28 19:10:56",
+  "experiment": "K11-A-TD3-SAC-Hyperparam",
+  "training_only": true,
+  "closed_loop_evaluated": false,
+  "checks": [
+    {
+      "id": "A01_tasks_complete_5000_4000",
+      "item": "T1/T2各5000轮、S3/S4各4000轮完成且无自动续训",
+      "pass": true,
+      "evidence": {
+        "T1": {
+          "rows": 5000,
+          "done": true
+        },
+        "T2": {
+          "rows": 5000,
+          "done": true
+        },
+        "S3": {
+          "rows": 4000,
+          "done": true
+        },
+        "S4": {
+          "rows": 4000,
+          "done": true
+        }
+      }
+    },
+    {
+      "id": "A02_fresh_ep0",
+      "item": "四组均fresh Ep0 seed42随机初始化，不加载历史权重/优化器/replay",
+      "pass": false,
+      "evidence": "fresh_origin.json ×4"
+    },
+    {
+      "id": "A03_config_only_planned_diff",
+      "item": "配置审计证明仅计划变量差异（T1 LR、T2 Batch、S3/S4 alpha_max）且预检通过",
+      "pass": true,
+      "evidence": "audit/config_audit.json, audit/preflight_tests.json, CONFIG_AUDIT.md"
+    },
+    {
+      "id": "A04_actual_runtime_params",
+      "item": "实际运行参数与计划一致：T1 LR5e-5/B128、T2 LR1e-4/B64、S3 alpha_max0.003、S4 alpha_max0.010",
+      "pass": true,
+      "evidence": {
+        "T1_actual_lr_and_batch": "actor_lr=5e-05, critic_lr=5e-05, actual_batch=128",
+        "T2_actual_lr_and_batch64": "actor_lr=0.0001, critic_lr=0.0001, actual_batch=64",
+        "S3_actual_alpha_max_runtime": "alpha_max_logged=0.003, want=0.003",
+        "S4_actual_alpha_max_runtime": "alpha_max_logged=0.01, want=0.01"
+      }
+    },
+    {
+      "id": "A05_histories_valid_reward_identity",
+      "item": "逐轮日志完整、有限、奖励记录与K10-A一致、无闭环评估输出",
+      "pass": true,
+      "evidence": "histories + final_audit.json"
+    },
+    {
+      "id": "A06_checkpoints_every_500_and_sha",
+      "item": "每500轮checkpoint保存、清单与SHA齐全，大权重留服务器不入Git",
+      "pass": true,
+      "evidence": "n_new_checkpoints=62; final_status/checkpoint_manifest.json/.csv"
+    },
+    {
+      "id": "A07_stage_exports_and_pushes",
+      "item": "1000轮里程碑及任务final逐项导出、报告、曲线并GitHub远端验证推送",
+      "pass": true,
+      "evidence": "required_stages=22"
+    },
+    {
+      "id": "A08_td3_offline_probe",
+      "item": "TD3 T0/T1/T2在Ep3000/3500/4000/4500/5000固定探针(seed=20261228,500×159)离线确定性诊断齐全，无环境交互",
+      "pass": true,
+      "evidence": "data/td3_offline_probe.json, audit/td3_offline_probe.csv, reports/TD3_OFFLINE_PROBE_DIAGNOSTICS.md"
+    },
+    {
+      "id": "A09_sac_update_level_alpha",
+      "item": "SAC更新级alpha上限触碰次数/比例/分段与轨迹、熵/动作集中/时延/SLE_train诊断齐全",
+      "pass": true,
+      "evidence": "data/sac_update_alpha_summary_S1/S3/S4.json, reports/final_summary.json, Figure 6"
+    },
+    {
+      "id": "A10_figures_1_to_7",
+      "item": "Figures1–7齐全：300dpi PNG+PDF+源CSV+脚本、实线、区分颜色、严格完整窗口",
+      "pass": true,
+      "evidence": "figures=8"
+    },
+    {
+      "id": "A11_final_report_and_audit",
+      "item": "最终中文报告（结论先行+五部分+15问题+SAC候选+TD3建议+五类基线预算声明）和final audit完成",
+      "pass": false,
+      "evidence": "pre_push_failed_checks=['T1_fresh_ep0', 'T2_fresh_ep0', 'S3_fresh_ep0', 'S4_fresh_ep0']"
+    },
+    {
+      "id": "A12_other_experiments_untouched",
+      "item": "不修改/终止其他用户或其他实验；仅操作本实验目录与自有进程",
+      "pass": true,
+      "evidence": "runner process audit; no external processes touched"
+    },
+    {
+      "id": "A13_no_extra_training_started",
+      "item": "未自动启动6000轮/额外训练、未自动调参、未覆盖历史checkpoint",
+      "pass": true,
+      "evidence": "tasks stop at 5000/4000; config audit; final audit"
+    }
+  ],
+  "all_pass": false,
+  "pre_push_failed_final_audit_checks": [
+    "T1_fresh_ep0",
+    "T2_fresh_ep0",
+    "S3_fresh_ep0",
+    "S4_fresh_ep0"
+  ],
+  "pending_after_report_generation": [
+    "stage5_final_delivery push + remote verification (updated by --post-push)"
+  ]
+}
