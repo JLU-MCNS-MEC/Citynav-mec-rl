@@ -6,3 +6,6 @@
 - 2026-12-28 09:58:01 AUTOPILOT Stage push D4 Ep1000 commit=00b92d2a67e2814d1ed18d991733c4f682295033 remote_verified=True
 - 2026-12-28 09:58:34 TRAIN_DONE D1 K11-A-DDQN-B64-LR5e5-6000 rows=6000
 - 2026-12-28 09:58:39 LAUNCH_TRAIN D2 K11-A-DDPG-B64-LR5e5-6000 gpu=2 pid=1310837 mode=resume_5000 resume=/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr5e5/runs/K11-A-DDPG-B64-LR5e5/stage_5000.pt (free=18402MiB baselines_ok)
+- 2026-12-28 10:00:35 AUTOPILOT Stage push D3 Ep1000 commit=cbe0e5f9c70ecbbe15bf06f62828cf2e999ae035 remote_verified=True
+- 2026-12-28 10:01:51 AUDIT_FIX checkpoint policy param count corrected to recursively sum nested submodule dicts (DDQN q+qt=350228; DDPG q+qt+pi+pit=700970); D1 audit retested pass=true; no training impact.
+- 2026-12-28 10:01:51 D2 launched by scheduler on GPU2 at 09:58:39 after D1 completion; strict resume from prior Ep5000 source checkpoint; history rows 1..5000 inherited + 5001+ new.
