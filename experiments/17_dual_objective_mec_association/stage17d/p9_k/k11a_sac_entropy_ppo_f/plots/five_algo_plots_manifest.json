@@ -1,0 +1,54 @@
+{
+  "time": "2026-12-28 14:07:21",
+  "figures": {
+    "fig1": {
+      "png": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig1_five_algo_training_2x3.png",
+      "pdf": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig1_five_algo_training_2x3.pdf",
+      "png_bytes": 1683368,
+      "pdf_bytes": 825277,
+      "dpi": 300,
+      "source_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/source/fig1_five_algo_training_2x3_source.csv",
+      "script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/source/fig1_five_algo_training_2x3_script.py",
+      "ylim_reward": [
+        0.48,
+        0.75
+      ],
+      "xlim": [
+        0,
+        6000
+      ],
+      "caption": "Solid lines = real training-history rolling curves (no extrapolation). PPO in the five/six-algorithm plots is K11-A-PPO-LR5-Decay: ActorCritic17 shared trunk [256,256] ReLU (pi 10 / v 1; 109,579 params), LR linear 5e-4→1e-4 over Ep1–4000 then constant 1e-4 Ep4001–6000; other PPO settings inherited from Original PPO. All curves are training-only (no closed-loop evaluation). X=0–6000. Reward y-axis zoom: [0.480, 0.750] (actual plotted rolling-reward range [0.4889, 0.7025]). DDQN/DDPG are D1/D2 (3×256, Batch64, fixed LR5e-5; strict resumed 5000→6000 keeping state). TD3/SAC are historical 3×256 fixed LR1e-4 6000-episode runs (read-only); PPO is PPO-LR5-Decay."
+    },
+    "fig2": {
+      "png": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig2_five_algo_reward_windows.png",
+      "pdf": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/fig2_five_algo_reward_windows.pdf",
+      "png_bytes": 965575,
+      "pdf_bytes": 520691,
+      "dpi": 300,
+      "source_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/source/fig2_five_algo_reward_windows_source.csv",
+      "script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_sac_entropy_ppo_f/plots/source/fig2_five_algo_reward_windows_script.py",
+      "ylim_reward": [
+        0.48,
+        0.75
+      ],
+      "xlim": [
+        0,
+        6000
+      ],
+      "caption": "Solid lines = real training-history rolling curves (no extrapolation). PPO in the five/six-algorithm plots is K11-A-PPO-LR5-Decay: ActorCritic17 shared trunk [256,256] ReLU (pi 10 / v 1; 109,579 params), LR linear 5e-4→1e-4 over Ep1–4000 then constant 1e-4 Ep4001–6000; other PPO settings inherited from Original PPO. All curves are training-only (no closed-loop evaluation). X=0–6000. Reward y-axis zoom: [0.480, 0.750] (actual plotted rolling-reward range [0.4889, 0.7025]). DDQN/DDPG are D1/D2 (3×256, Batch64, fixed LR5e-5; strict resumed 5000→6000 keeping state). TD3/SAC are historical 3×256 fixed LR1e-4 6000-episode runs (read-only); PPO is PPO-LR5-Decay."
+    }
+  },
+  "reward_actual_range": [
+    0.4888717907158728,
+    0.7025271100073975
+  ],
+  "reward_y_adjusted": false,
+  "caption": "Solid lines = real training-history rolling curves (no extrapolation). PPO in the five/six-algorithm plots is K11-A-PPO-LR5-Decay: ActorCritic17 shared trunk [256,256] ReLU (pi 10 / v 1; 109,579 params), LR linear 5e-4→1e-4 over Ep1–4000 then constant 1e-4 Ep4001–6000; other PPO settings inherited from Original PPO. All curves are training-only (no closed-loop evaluation). X=0–6000. Reward y-axis zoom: [0.480, 0.750] (actual plotted rolling-reward range [0.4889, 0.7025]). DDQN/DDPG are D1/D2 (3×256, Batch64, fixed LR5e-5; strict resumed 5000→6000 keeping state). TD3/SAC are historical 3×256 fixed LR1e-4 6000-episode runs (read-only); PPO is PPO-LR5-Decay.",
+  "keys": [
+    "ddqn",
+    "ddpg",
+    "td3",
+    "sac",
+    "ppo"
+  ]
+}
