@@ -1,0 +1,143 @@
+{
+  "time": "2026-12-28 08:12:32",
+  "experiment": "K11-A-PPO-E-LR5",
+  "checks": [
+    {
+      "id": "config_consistency_audit_pass",
+      "pass": true,
+      "detail": "all_pass=True param_count=109579"
+    },
+    {
+      "id": "unit_tests_pass",
+      "pass": true,
+      "detail": "11/11"
+    },
+    {
+      "id": "three_training_6000_export_audit_pass",
+      "pass": true,
+      "detail": "{'ppo_e': {'pass': True, 'rows': 6000, 'errors': []}, 'ppo_lr5_decay': {'pass': True, 'rows': 6000, 'errors': []}, 'ppo_lr5_fixed': {'pass': True, 'rows': 6000, 'errors': []}}"
+    },
+    {
+      "id": "ppo_e_6000_rows_fresh_ep0_seed42",
+      "pass": true,
+      "detail": "rows=6000 lr_dev=0 lr_group_dev=0 sha=d584779e49acc92d"
+    },
+    {
+      "id": "ppo_lr5_decay_6000_rows_fresh_ep0_seed42",
+      "pass": true,
+      "detail": "rows=6000 lr_dev=0 lr_group_dev=0 sha=2f901f6d4394e7a4"
+    },
+    {
+      "id": "ppo_lr5_fixed_6000_rows_fresh_ep0_seed42",
+      "pass": true,
+      "detail": "rows=6000 lr_dev=0 lr_group_dev=0 sha=ada164cf6b46abb4"
+    },
+    {
+      "id": "ppo_e_mask_triggered_in_training",
+      "pass": true,
+      "detail": "triggered_steps=397890"
+    },
+    {
+      "id": "all_three_smoke_pass_and_cleared",
+      "pass": true,
+      "detail": "{'ppo_e': {'pass': True, 'episodes': 5, 'mask_triggers': 618}, 'ppo_lr5_decay': {'pass': True, 'episodes': 5, 'mask_triggers': None}, 'ppo_lr5_fixed': {'pass': True, 'episodes': 5, 'mask_triggers': None}}"
+    },
+    {
+      "id": "required_files_present",
+      "pass": true,
+      "detail": "missing=[]"
+    },
+    {
+      "id": "ppo_e_c1_11_candidates_and_val_seen_2498",
+      "pass": true,
+      "detail": "executed=['ppo_e', 'ppo_lr5_decay'] c1_rows=11"
+    },
+    {
+      "id": "ppo_lr5_decay_training_decision_and_eval_compliance",
+      "pass": true,
+      "detail": "qualifies=True triggered=['last500_5501_6000:D_joint_sle_train', 'F_mid_learning_potential:2501-3000+3001-3500;3001-3500+3501-4000'] report=LR5_DECAY_EVALUATION_DECISION.md C1/ValSeen executed=True"
+    },
+    {
+      "id": "ppo_lr5_decay_c1_11_candidates_and_val_seen",
+      "pass": true,
+      "detail": "qualifies=True triggered=['last500_5501_6000:D_joint_sle_train', 'F_mid_learning_potential:2501-3000+3001-3500;3001-3500+3501-4000'] report=LR5_DECAY_EVALUATION_DECISION.md C1/ValSeen executed=True"
+    },
+    {
+      "id": "ppo_lr5_fixed_training_decision_and_eval_compliance",
+      "pass": true,
+      "detail": "qualifies=False triggered=[] report=LR5_FIXED_EVALUATION_DECISION.md not executed in ValSeen=True"
+    },
+    {
+      "id": "closed_loop_audit_all_pass",
+      "pass": true,
+      "detail": "all_pass=True executed=['ppo_e', 'ppo_lr5_decay'] checks=25"
+    },
+    {
+      "id": "ppo_e_same_expert_analysis_present",
+      "pass": true,
+      "detail": "same-expert regret/mask/common-success stats present (from real Val-Seen steps)"
+    },
+    {
+      "id": "val_seen_metrics_csv_has_executed",
+      "pass": true,
+      "detail": "{'ppo_e': {'avg_reward': '0.6837009235989836', 'sr': '0.48638911128903123', 'L': '118.66794787813802', 'sle': '0.35652181644841474'}, 'ppo_lr5_decay': {'avg_reward': '0.6985019334389014', 'sr': '0.5412329863891113', 'L': '112.80423824405446', 'sle': '0.4038628932192099'}}"
+    },
+    {
+      "id": "figures_1_7_png_300dpi_pdf_sources",
+      "pass": true,
+      "detail": "missing=[] low_dpi=[] pdf_bad=[] src_missing=[]"
+    },
+    {
+      "id": "final_report_required_content",
+      "pass": true,
+      "detail": "bytes=25679 missing_terms=[]"
+    },
+    {
+      "id": "historical_reference_reuse_verified",
+      "pass": true,
+      "detail": "rows=7 pass=7"
+    },
+    {
+      "id": "checkpoint_manifest_server_paths_exist",
+      "pass": true,
+      "detail": "rows=39"
+    },
+    {
+      "id": "no_large_weights_in_repo",
+      "pass": true,
+      "detail": "weights=[]"
+    },
+    {
+      "id": "scope_no_val_unseen_or_test",
+      "pass": true,
+      "detail": "no val_unseen/test dirs"
+    },
+    {
+      "id": "prior_experiments_preserved",
+      "pass": true,
+      "detail": "baseline_status=all_eval_done bb_status=all_train_done (only read; untouched)"
+    },
+    {
+      "id": "report_and_watchdog_artifacts",
+      "pass": true,
+      "detail": "monitor latest, watchdog state, recovery log present"
+    },
+    {
+      "id": "github_final_push_and_remote_verification",
+      "pass": false,
+      "detail": "PENDING after Stage4 final push; recorded by --record-results-commit"
+    },
+    {
+      "id": "github_stage1_stage2_stage3_verified",
+      "pass": true,
+      "detail": "stage1=e18c2c3fa5e25efc237f4f230cb9041fb8973427/True; stage2=['2_ppo_e', '2_ppo_lr5_decay', '2_ppo_lr5_fixed'] ok=True; stage3=['3_ppo_e', '3_ppo_lr5_decay'] ok=True"
+    }
+  ],
+  "summary": {
+    "total": 26,
+    "passed": 25,
+    "failed": [
+      "github_final_push_and_remote_verification"
+    ]
+  }
+}

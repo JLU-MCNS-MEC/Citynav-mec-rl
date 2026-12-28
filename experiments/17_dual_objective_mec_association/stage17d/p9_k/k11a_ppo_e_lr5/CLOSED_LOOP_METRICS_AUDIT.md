@@ -1,6 +1,6 @@
 # K11-A-PPO-E-LR5 — Closed-loop Metrics & Completeness Audit
 
-- Generated: 2026-12-28 07:34:50
+- Generated: 2026-12-28 08:12:11
 - All checks pass: **True**
 - Executed new Val-Seen: ['ppo_e', 'ppo_lr5_decay']; not executed (not qualified per pre-registered rules): ['ppo_lr5_fixed']
 

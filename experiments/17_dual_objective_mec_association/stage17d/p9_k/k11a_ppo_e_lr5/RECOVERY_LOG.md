@@ -1,0 +1,89 @@
+# K11-A-PPO-E-LR5 Recovery Log
+
+- 2026-12-27 21:01:06 PE OPS started pid=482317; three fresh PPO tasks (PPO-E, PPO-LR5-Decay, PPO-LR5-Fixed) queued waiting for safe GPU memory; no prior experiment touched.
+- 2026-12-27 21:01:43 PE WATCHDOG started pid=482992 (5-min interval; own services only).
+- 2026-12-27 21:02:39 SMOKE_FAIL ppo_e: DONE missing
+- 2026-12-27 21:02:39 SMOKE_FAIL ppo_lr5_decay: DONE missing
+- 2026-12-27 21:02:40 LAUNCH_SMOKE ppo_e pid=484711 gpu=0 episodes=5 rollout=128 (free=15822MiB own_pending=0 other_reserved=0 avail=15822 need=11500 kind=train)
+- 2026-12-27 21:03:26 SMOKE_FAIL ppo_e: DONE missing
+- 2026-12-27 21:03:27 LAUNCH_SMOKE ppo_e pid=485680 gpu=0 episodes=5 rollout=128 (free=15822MiB own_pending=0 other_reserved=0 avail=15822 need=11500 kind=train)
+- 2026-12-27 21:04:59 SMOKE_PASS ppo_e episodes=5 temp_state_cleared=/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/smoke/ppo_e
+- 2026-12-27 21:04:59 LAUNCH_TRAIN ppo_e K11-A-PPO-E mode=fresh_ep0_seed42 pid=487777 gpu=0 free_snapshot=11953.0 (free=11953MiB own_pending=0 other_reserved=0 avail=11953 need=11500 kind=train)
+- 2026-12-27 21:05:46 TRAIN_EXIT_UNDONE ppo_e pid=487777 attempts=1 -> auto recovery/retry
+- 2026-12-27 21:02-21:05: first smoke/formal PPO-E launches on GPU0 encountered CUDA OOM due to concurrent Baseline eval launch race (not training bug; no formal episode completed; formal run dir empty). Own scheduler reservation fixed (live nvidia-smi apps + read-only states, reserves potential Baseline/BB launches) and restarted pid=489671; smoke subsequently passed (5 episodes, rollout128, PPO-E mask triggered; temp cleared). ppo_lr5_decay smoke retry queued; ppo_lr5_fixed waiting.
+- 2026-12-27 21:14:56 LAUNCH_TRAIN ppo_e K11-A-PPO-E mode=fresh_ep0_seed42 pid=500953 gpu=1 free_snapshot=13859.0 (free=13859MiB own_pending=0 other_reserved=0 avail=13859 need=11500 kind=train)
+- 2026-12-27 21:15:43 TRAIN_EXIT_UNDONE ppo_e pid=500953 attempts=2 -> auto recovery/retry
+- 2026-12-27 21:14-21:15: second PPO-E formal launch on GPU1 OOM due to same stale-snapshot race during Baseline eval replacement; fixed scheduler to take fresh snapshot inside choose_gpu/check_launch_safe (same-instant free + live other-scheduler counts + potential slot reservation) and restarted pid; no formal episodes completed; dir still empty.
+- 2026-12-27 21:24:04 LAUNCH_TRAIN ppo_e K11-A-PPO-E mode=fresh_ep0_seed42 pid=511534 gpu=1 free_snapshot=11959.0 (free=11959MiB own_pending=0 other_reserved=0 avail=11959 need=11500 kind=train)
+- 2026-12-27 21:24:50 TRAIN_EXIT_UNDONE ppo_e pid=511534 attempts=3 -> auto recovery/retry
+- 2026-12-27 21:24-21:25: third PPO-E formal launch OOM during GPU1 job-turnover race (Baseline eval replacement), no formal episode logged, run dir still empty. Scheduler hardened: fresh same-instant snapshot, steady-state requirement (if Baseline active, 2 live tasks on target GPU before adding ours; wait for pending BB fill), 4s stability recheck before spawn, restart own ops.
+- 2026-12-27 21:42:06 LAUNCH_TRAIN ppo_e K11-A-PPO-E mode=fresh_ep0_seed42 pid=531334 gpu=0 free_snapshot=15297.0 (free=13853MiB own_pending=0 other_reserved=0 base_live=2 bb_live=1 avail=13853 need=11500 kind=train)
+- 2026-12-27 21:42:52 TRAIN_EXIT_UNDONE ppo_e pid=531334 attempts=4 -> auto recovery/retry
+- 2026-12-27 21:42-21:43: fourth PPO-E formal launch (pid=531334, GPU0) OOM during load_pool: scheduler counted a newly spawned Baseline eval replacement (pid=531167, visible in nvidia-smi before CUDA allocation, used_mem≈0) as live=2 steady while its ~8GB was not yet allocated; ours + 2 Baseline + 1 BB jobs exceeded 32GB. No formal episode/checkpoint written (run dir still empty). Hardening: other_reserved_by_gpu now reserves missing growth max(0, 9000MiB - current used_memory_mib) for each live Baseline/BB job (covers freshly-spawned loading jobs and adds conservative margin) and choose_gpu performs two 5s-spaced fresh safety rechecks. Own ops restarted only (own service).
+- 2026-12-27 23:12: scheduler refinement (no failure): DDPG-B64-LR5e5 finished (GPU0 freed ~8GB), Baseline Val-Seen 4 workers all already running (queued=0), GPU0 free≈18.4GB. Previous conservative "base_live<2" and per-GPU 2-slot reservations blocked despite no queued Baseline/BB job that could launch. Changed reservation to count only actually queued/pending Baseline/BB jobs (+ loading growth of visible jobs), kept two 5s fresh safety rechecks and reserve 3000MiB; own ops restarted only.
+- 2026-12-27 23:12:27 LAUNCH_TRAIN ppo_e K11-A-PPO-E mode=fresh_ep0_seed42 pid=625651 gpu=0 free_snapshot=18443.0 (free=18443MiB own_pending=0 other_reserved=882 base_live=1 bb_live=0 base_active=True bb_pending=0 avail=17561 need=11500 kind=train)
+- 2026-12-27 23:17: watchdog false positives fixed (own service only): train_ppo_e.log is append-only and contained historical pre-23:12 OOM tracebacks, so watchdog now scans only the current launch segment; checkpoint cadence allows a 600s first-checkpoint grace after launch (last.pt first appeared at Episode 100/23:16 before next 5-min check). Ep100 checkpoint validated independently: 0 errors, 109,579 params, optimizer param-group LR=2.950487621905476e-4 matches schedule/history, 107 rows logged and live process healthy.
+- 2026-12-27 23:47:26 LAUNCH_SMOKE ppo_lr5_fixed pid=667638 gpu=2 episodes=5 rollout=128 (free=11769MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=True bb_pending=0 avail=11769 need=11500 kind=train)
+- 2026-12-27 23:48:11 SMOKE_PASS ppo_lr5_fixed episodes=5 temp_state_cleared=/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/smoke/ppo_lr5_fixed
+- 2026-12-27 23:49:14 LAUNCH_SMOKE ppo_lr5_decay pid=669673 gpu=2 episodes=5 rollout=128 (free=11538MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=True bb_pending=0 avail=11538 need=11500 kind=train)
+- 2026-12-27 23:50:00 SMOKE_PASS ppo_lr5_decay episodes=5 temp_state_cleared=/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/smoke/ppo_lr5_decay
+- 2026-12-27 23:51:59 LAUNCH_TRAIN ppo_lr5_decay K11-A-PPO-LR5-Decay mode=fresh_ep0_seed42 pid=672460 gpu=2 free_snapshot=11668.0 (free=11768MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=True bb_pending=0 avail=11768 need=11500 kind=train)
+- 2026-12-28 00:15:49 LAUNCH_TRAIN ppo_lr5_fixed K11-A-PPO-LR5-Fixed mode=fresh_ep0_seed42 pid=696089 gpu=1 free_snapshot=18364.0 (free=18438MiB own_pending=0 other_reserved=884 base_live=1 bb_live=0 base_active=True bb_pending=0 avail=17554 need=11500 kind=train)
+- 2026-12-28 03:55:43 DONE_TRAIN ppo_e K11-A-PPO-E verified rows=6000
+- 2026-12-28 03:55:43 INIT_DEV300_JOBS ppo_e candidates=11
+- 2026-12-28 03:55:54 LAUNCH_EVAL dev300:ppo_e:ep1000 pid=944375 gpu=1 ckpt_ep=1000 (free=23903MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=23903 need=11500 kind=train)
+- 2026-12-28 03:56:05 LAUNCH_EVAL dev300:ppo_e:ep1500 pid=944698 gpu=1 ckpt_ep=1500 (free=21894MiB own_pending=8500 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=13394 need=11500 kind=train)
+- 2026-12-28 03:56:16 LAUNCH_EVAL dev300:ppo_e:ep2000 pid=945048 gpu=0 ckpt_ep=2000 (free=24111MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=24111 need=11500 kind=train)
+- 2026-12-28 03:56:27 LAUNCH_EVAL dev300:ppo_e:ep2500 pid=945436 gpu=2 ckpt_ep=2500 (free=18305MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=18305 need=11500 kind=train)
+- 2026-12-28 04:07:46 EVAL_DONE dev300:ppo_e:ep1500 rows=300 audit_pass=True avg_reward=0.6871432382643706
+- 2026-12-28 04:08:34 EVAL_DONE dev300:ppo_e:ep1000 rows=300 audit_pass=True avg_reward=0.6715950983176472
+- 2026-12-28 04:08:44 LAUNCH_EVAL dev300:ppo_e:ep3000 pid=962194 gpu=1 ckpt_ep=3000 (free=12692MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=12692 need=11500 kind=train)
+- 2026-12-28 04:09:33 EVAL_DONE dev300:ppo_e:ep2000 rows=300 audit_pass=True avg_reward=0.6893912412213816
+- 2026-12-28 04:09:44 LAUNCH_EVAL dev300:ppo_e:ep3500 pid=963611 gpu=0 ckpt_ep=3500 (free=18397MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=18397 need=11500 kind=train)
+- 2026-12-28 04:10:31 EVAL_DONE dev300:ppo_e:ep2500 rows=300 audit_pass=True avg_reward=0.6914415268545677
+- 2026-12-28 04:10:42 LAUNCH_EVAL dev300:ppo_e:ep4000 pid=965165 gpu=2 ckpt_ep=4000 (free=12740MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=12740 need=11500 kind=train)
+- 2026-12-28 04:20:15 DONE_TRAIN ppo_lr5_decay K11-A-PPO-LR5-Decay verified rows=6000
+- 2026-12-28 04:20:19 LR5_DECISION ppo_lr5_decay: qualifies=True conditions=['last500_5501_6000:D_joint_sle_train', 'F_mid_learning_potential:2501-3000+3001-3500;3001-3500+3501-4000'] rc=0
+- 2026-12-28 04:20:19 INIT_DEV300_JOBS ppo_lr5_decay candidates=11
+- 2026-12-28 04:20:30 LAUNCH_EVAL dev300:ppo_e:ep4500 pid=979375 gpu=2 ckpt_ep=4500 (free=12612MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=12612 need=11500 kind=train)
+- 2026-12-28 04:23:31 EVAL_DONE dev300:ppo_e:ep3000 rows=300 audit_pass=True avg_reward=0.6907600967400018
+- 2026-12-28 04:23:42 LAUNCH_EVAL dev300:ppo_e:ep5000 pid=983462 gpu=1 ckpt_ep=5000 (free=12498MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=12498 need=11500 kind=train)
+- 2026-12-28 04:24:27 EVAL_DONE dev300:ppo_e:ep3500 rows=300 audit_pass=True avg_reward=0.6832566920290591
+- 2026-12-28 04:24:27 EVAL_DONE dev300:ppo_e:ep4000 rows=300 audit_pass=True avg_reward=0.6895114591219531
+- 2026-12-28 04:24:38 LAUNCH_EVAL dev300:ppo_e:ep5500 pid=984458 gpu=0 ckpt_ep=5500 (free=18568MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=18568 need=11500 kind=train)
+- 2026-12-28 04:24:49 LAUNCH_EVAL dev300:ppo_e:ep6000 pid=984822 gpu=2 ckpt_ep=6000 (free=12662MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=12662 need=11500 kind=train)
+- 2026-12-28 04:32:22 EVAL_DONE dev300:ppo_e:ep4500 rows=300 audit_pass=True avg_reward=0.6874130166708855
+- 2026-12-28 04:32:33 LAUNCH_EVAL dev300:ppo_lr5_decay:ep1000 pid=992242 gpu=0 ckpt_ep=1000 (free=15827MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=15827 need=11500 kind=train)
+- 2026-12-28 04:34:03 DONE_TRAIN ppo_lr5_fixed K11-A-PPO-LR5-Fixed verified rows=6000
+- 2026-12-28 04:34:06 LR5_DECISION ppo_lr5_fixed: qualifies=False conditions=[] rc=0
+- 2026-12-28 04:35:37 EVAL_DONE dev300:ppo_e:ep5000 rows=300 audit_pass=True avg_reward=0.6888281954637557
+- 2026-12-28 04:35:48 LAUNCH_EVAL dev300:ppo_lr5_decay:ep1500 pid=996415 gpu=1 ckpt_ep=1500 (free=20914MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=20914 need=11500 kind=train)
+- 2026-12-28 04:36:33 EVAL_DONE dev300:ppo_e:ep6000 rows=300 audit_pass=True avg_reward=0.6935659760470446
+- 2026-12-28 04:36:44 LAUNCH_EVAL dev300:ppo_lr5_decay:ep2000 pid=998144 gpu=2 ckpt_ep=2000 (free=20669MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=20669 need=11500 kind=train)
+- 2026-12-28 04:37:29 EVAL_DONE dev300:ppo_e:ep5500 rows=300 audit_pass=True avg_reward=0.6911642876632148
+- 2026-12-28 04:37:40 LAUNCH_EVAL dev300:ppo_lr5_decay:ep2500 pid=999144 gpu=1 ckpt_ep=2500 (free=12725MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=12725 need=11500 kind=train)
+- 2026-12-28 04:38:28 C1_DONE ppo_e selected_ep=6000 dev_reward=0.6935659760470446 rc=0
+- 2026-12-28 04:48:28 LAUNCH_EVAL val_seen:ppo_e pid=1010690 gpu=0 ckpt_ep=6000 (free=18410MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=18410 need=11500 kind=train)
+- 2026-12-28 04:50:44 EVAL_DONE dev300:ppo_lr5_decay:ep1000 rows=300 audit_pass=True avg_reward=0.6221121423034659
+- 2026-12-28 04:50:44 EVAL_DONE dev300:ppo_lr5_decay:ep2000 rows=300 audit_pass=True avg_reward=0.6813986499063958
+- 2026-12-28 04:50:55 LAUNCH_EVAL dev300:ppo_lr5_decay:ep3000 pid=1013091 gpu=2 ckpt_ep=3000 (free=20536MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=20536 need=11500 kind=train)
+- 2026-12-28 04:51:40 EVAL_DONE dev300:ppo_lr5_decay:ep1500 rows=300 audit_pass=True avg_reward=0.670814390712372
+- 2026-12-28 04:51:51 LAUNCH_EVAL dev300:ppo_lr5_decay:ep3500 pid=1014353 gpu=1 ckpt_ep=3500 (free=20975MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=20975 need=11500 kind=train)
+- 2026-12-28 04:52:36 EVAL_DONE dev300:ppo_lr5_decay:ep2500 rows=300 audit_pass=True avg_reward=0.6781399345206656
+- 2026-12-28 04:52:47 LAUNCH_EVAL dev300:ppo_lr5_decay:ep4000 pid=1016220 gpu=1 ckpt_ep=4000 (free=12925MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=12925 need=11500 kind=train)
+- 2026-12-28 05:04:53 EVAL_DONE dev300:ppo_lr5_decay:ep3000 rows=300 audit_pass=True avg_reward=0.6908780747650605
+- 2026-12-28 05:05:04 LAUNCH_EVAL dev300:ppo_lr5_decay:ep4500 pid=1028318 gpu=2 ckpt_ep=4500 (free=20816MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=20816 need=11500 kind=train)
+- 2026-12-28 05:05:49 EVAL_DONE dev300:ppo_lr5_decay:ep3500 rows=300 audit_pass=True avg_reward=0.6901285839271923
+- 2026-12-28 05:06:00 LAUNCH_EVAL dev300:ppo_lr5_decay:ep5000 pid=1029342 gpu=1 ckpt_ep=5000 (free=12624MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=12624 need=11500 kind=train)
+- 2026-12-28 05:07:31 EVAL_DONE dev300:ppo_lr5_decay:ep4000 rows=300 audit_pass=True avg_reward=0.6948938816214181
+- 2026-12-28 05:07:42 LAUNCH_EVAL dev300:ppo_lr5_decay:ep5500 pid=1031869 gpu=1 ckpt_ep=5500 (free=12674MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=12674 need=11500 kind=train)
+- 2026-12-28 05:16:00 EVAL_DONE dev300:ppo_lr5_decay:ep4500 rows=300 audit_pass=True avg_reward=0.6896479609169958
+- 2026-12-28 05:16:11 LAUNCH_EVAL dev300:ppo_lr5_decay:ep6000 pid=1039834 gpu=2 ckpt_ep=6000 (free=20906MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=20906 need=11500 kind=train)
+- 2026-12-28 05:20:43 EVAL_DONE dev300:ppo_lr5_decay:ep5000 rows=300 audit_pass=True avg_reward=0.6860454012764343
+- 2026-12-28 05:21:28 EVAL_DONE dev300:ppo_lr5_decay:ep5500 rows=300 audit_pass=True avg_reward=0.7001124425284454
+- 2026-12-28 05:27:31 EVAL_DONE dev300:ppo_lr5_decay:ep6000 rows=300 audit_pass=True avg_reward=0.6843021053737954
+- 2026-12-28 05:28:19 C1_DONE ppo_lr5_decay selected_ep=5500 dev_reward=0.7001124425284454 rc=0
+- 2026-12-28 05:28:30 LAUNCH_EVAL val_seen:ppo_lr5_decay pid=1049997 gpu=0 ckpt_ep=5500 (free=23919MiB own_pending=0 other_reserved=0 base_live=0 bb_live=0 base_active=False bb_pending=0 avail=23919 need=11500 kind=train)
+- 2026-12-28 06:51:40 EVAL_DONE val_seen:ppo_e rows=2498 audit_pass=True avg_reward=0.6837009235989836
+- 2026-12-28 07:34:43 EVAL_DONE val_seen:ppo_lr5_decay rows=2498 audit_pass=True avg_reward=0.6985019334389014
+- 2026-12-28 07:41: Stage4 selective push failed because logs/RECOVERY_LOG.md is ignored by shared .gitignore. Copied recovery log to non-ignored root RECOVERY_LOG.md (inside experiment dir) and pointed Stage4 key list there; own autopilot restarted only. No other experiments affected.

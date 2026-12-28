@@ -284,12 +284,19 @@ def build_report(trigger="cron_30min"):
           f"- K11-A-DDQN-DDPG-B64-LR5e5：{json.dumps(bb, ensure_ascii=False)}"]
     L += ["", "四、本次准备状态/阶段/下一阶段计划"]
     L.append(f"- 三组实验设计/代码/单元测试已完成（11/11 pass）；配置一致性审计通过；PPO-E 10维动作空间不变；PPO-E 已按要求始终执行闭环，两组LR5在训练完成后按预设条件自动判定是否进入C1/Val-Seen。")
-    started = [tasks[tid]["name"] for tid in pc.TASK_ID_ORDER if tasks[tid]["status"] in ("running", "smoke_running", "done")]
+    running = [tasks[tid]["name"] for tid in pc.TASK_ID_ORDER if tasks[tid]["status"] in ("running", "smoke_running")]
+    completed = [tasks[tid]["name"] for tid in pc.TASK_ID_ORDER if tasks[tid]["status"] == "done"]
+    started = running + completed
     waiting = [tasks[tid]["name"] for tid in pc.TASK_ID_ORDER if tasks[tid]["name"] not in started]
-    L.append(f"- 说明：状态 recover/smoke_retry/waiting_gpu 且尚无正式 Episode 记录均视为尚未正式启动（显存安全余量不足等待/恢复排队）；当前正式训练运行中的组：{started if started else '无'}")
+    L.append(f"- 说明：状态 recover/smoke_retry/waiting_gpu 且尚无正式 Episode 记录均视为尚未正式启动（显存安全余量不足等待/恢复排队）；当前正式训练运行中的组：{running if running else '无'}；已完成训练的组：{completed if completed else '无'}")
     L.append(f"- 已启动：{started or '无（当前GPU安全余量不足，调度器每~45s检查并自动启动）'}；等待资源：{waiting or '无'}")
     L.append(f"- 已完成阶段：{sorted((push.get('stages') or {}).keys())}；GitHub最后推送：{push.get('last_stage')} commit={push.get('last_commit')} remote_verified={push.get('remote_verified')}")
-    L.append("- 下一阶段：获得足够安全GPU显存后按优先级 PPO-E → PPO-LR5-Decay → PPO-LR5-Fixed 先做短程smoke（临时状态清除）再正式训练；训练完成→LR5决策/Dev-300 C1→Val-Seen闭环→统计绘图报告→GitHub推送→关闭本实验自身服务。")
+    if completed and running:
+        L.append("- 下一阶段：已完成训练组自动执行 Stage2 导出/审计/统计/推送及后续 LR5 决策/Dev-300 C1 评估；运行中训练组继续至 6000 episodes；全部完成后执行 LR5 决策、PPO-E/达标 LR5 的 Dev-300 C1 与 Val-Seen 闭环、统计绘图报告、GitHub Stage2–4 推送并关闭本实验自身服务。")
+    elif completed and not running:
+        L.append("- 下一阶段：三组训练均已完成；自动执行 Stage2 导出/审计/统计/推送、LR5 决策、PPO-E/达标 LR5 的 Dev-300 C1 与 Val-Seen 闭环、统计绘图报告、GitHub Stage2–4 推送并关闭本实验自身服务。")
+    else:
+        L.append("- 下一阶段：获得足够安全GPU显存后按优先级 PPO-E → PPO-LR5-Decay → PPO-LR5-Fixed 先做短程smoke（临时状态清除）再正式训练；训练完成→LR5决策/Dev-300 C1→Val-Seen闭环→统计绘图报告→GitHub推送→关闭本实验自身服务。")
     L += ["", "五、闭环/评估进度"]
     L.append(f"- Dev-300 C1：{evp['dev300_counts']}；Val-Seen：{evp['val_seen_counts']}")
     for tid in pc.TASK_ID_ORDER:

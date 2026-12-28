@@ -248,6 +248,9 @@ def all_final_ready(state):
 def main():
     pc.ensure_dirs()
     st = load_state()
+    if st.get("final_running"):
+        log("RESET stale final_running flag from previous autopilot process; will rerun Stage4 pipeline if not completed")
+        st["final_running"] = False
     st.setdefault("started_at", pc.now_bjt()); st["pid"] = os.getpid(); st["status"] = "running"
     log(f"PE AUTOPILOT START pid={os.getpid()} experiment={pc.EXP}")
     save_state(st)
@@ -303,7 +306,7 @@ def main():
                              "K11A_PPO_E_LR5_FINAL_REPORT.md", "K11A_PPO_E_LR5_COMPLETION_MANIFEST.json",
                              "ACCEPTANCE_CHECKLIST.md", "reports", "scripts", "tests", "audit", "data",
                              "dev300", "val_seen", "plots", "closed_loop", "ppo_e", "ppo_lr5_decay",
-                             "ppo_lr5_fixed", "stages", "final_status", "logs/RECOVERY_LOG.md", "monitor/latest.md"]
+                             "ppo_lr5_fixed", "stages", "final_status", "RECOVERY_LOG.md", "monitor/latest.md"]
                     ok, c4, info = push_stage("4", "K11-A-PPO-E-LR5 Stage4 final: three trainings, LR5 decisions, C1/Val-Seen closed loop, analysis, figures 1-7, report, manifest, acceptance", keys4, timeout=2400)
                     if not ok:
                         st["final_running"] = False; st["status"] = "stage4_push_retry"; save_state(st); time.sleep(30); continue

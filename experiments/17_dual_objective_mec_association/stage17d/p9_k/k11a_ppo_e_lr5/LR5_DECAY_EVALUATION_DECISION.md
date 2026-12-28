@@ -1,6 +1,6 @@
 # PPO-LR5-Decay — Closed-loop Evaluation Decision Report
 
-- Generated (Beijing): 2026-12-28 04:20:18
+- Generated (Beijing): 2026-12-28 08:11:43
 - Task: `K11-A-PPO-LR5-Decay`; full 6000-episode training completed and integrity checked (continuous rows 1..6000).
 - Original PPO reference: `/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/history.jsonl` first 6000 (Episode 4501–5000 Reward 0.671659/SR 55.80%/L 123.877 ms; Episode 5501–6000 Reward 0.672952/SR 52.60%/L 122.500 ms).
 - **Decision: qualifies = True** → C1: **YES**, Val-Seen: **YES**.

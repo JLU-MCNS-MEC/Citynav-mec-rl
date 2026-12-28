@@ -1,0 +1,99 @@
+{
+  "time": "2026-12-28 08:12:05",
+  "experiment": "K11-A-PPO-E-LR5",
+  "series_loaded": {
+    "original_ppo": {
+      "label": "Original PPO",
+      "kind": "original",
+      "rows": 6000,
+      "max_episode": 6000,
+      "path": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/history.jsonl"
+    },
+    "ppo_e": {
+      "label": "PPO-E",
+      "kind": "new",
+      "rows": 6000,
+      "max_episode": 6000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-E/history.jsonl"
+    },
+    "ppo_lr5_decay": {
+      "label": "PPO-LR5-Decay",
+      "kind": "new",
+      "rows": 6000,
+      "max_episode": 6000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/history.jsonl"
+    },
+    "ppo_lr5_fixed": {
+      "label": "PPO-LR5-Fixed",
+      "kind": "new",
+      "rows": 6000,
+      "max_episode": 6000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Fixed/history.jsonl"
+    },
+    "ppo_a": {
+      "label": "PPO-A",
+      "kind": "reference",
+      "rows": 6000,
+      "max_episode": 6000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/A/history.jsonl"
+    },
+    "ppo_b": {
+      "label": "PPO-B",
+      "kind": "reference",
+      "rows": 6000,
+      "max_episode": 6000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/B/history.jsonl"
+    },
+    "ppo_c": {
+      "label": "PPO-C",
+      "kind": "reference",
+      "rows": 6000,
+      "max_episode": 6000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/C/history.jsonl"
+    },
+    "ppo_d1": {
+      "label": "PPO-D1",
+      "kind": "reference",
+      "rows": 5000,
+      "max_episode": 5000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_d/runs/K11-A-PPO-D1/history.jsonl"
+    },
+    "ppo_d3": {
+      "label": "PPO-D3",
+      "kind": "reference",
+      "rows": 5000,
+      "max_episode": 5000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_d/runs/K11-A-PPO-D3/history.jsonl"
+    },
+    "ppo_fixedlr_2": {
+      "label": "PPO-FixedLR-2",
+      "kind": "reference",
+      "rows": 6000,
+      "max_episode": 6000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_fixedlr/runs/K11-A-PPO-FixedLR-2/history.jsonl"
+    },
+    "ppo_fixedlr_3": {
+      "label": "PPO-FixedLR-3",
+      "kind": "reference",
+      "rows": 6000,
+      "max_episode": 6000,
+      "path": "/data/citynav_mec/runs/p9_k/k11a_ppo_fixedlr/runs/K11-A-PPO-FixedLR-3/history.jsonl"
+    }
+  },
+  "key_windows": [
+    "1-500",
+    "1001-1500",
+    "2501-3000",
+    "3501-4000",
+    "4501-5000",
+    "5001-5500",
+    "5501-6000",
+    "5001-6000"
+  ],
+  "notes": {
+    "sle_train_proxy": "SR*(1-0.9*L_success/400), auxiliary training metric only, NOT Val-Seen closed-loop result",
+    "curves": "exact full backward M100/M150/M200 windows; no extra smoothing",
+    "comparison": "Original PPO historical first 6000 reference; historical PPO-A/B/C/D1/D3/FixedLR read-only, not retrained",
+    "ppo_e_diag": "per-episode diagnostics aggregated; P50/P90/P95 are means of per-episode quantiles here; Val-Seen exact step-level quantiles are reported separately in eval complete.json"
+  }
+}
