@@ -1,0 +1,71 @@
+{
+  "schema": "k11a_td3_sac_hyperparam_services_cleaned_v1",
+  "time": "2026-12-28 19:28:29",
+  "experiment": "K11-A-TD3-SAC-Hyperparam",
+  "training_all_done": true,
+  "final_status": {
+    "stage5_final_delivery_commit": "075ad761f68e28594632d72f2f4ff5114906e31b",
+    "stage5b_final_verification_commit": "a795feb0d6ea70131834a34e76d1de21527401bc",
+    "stage5c_final_correction_commit": "6f228f4167d0a9a3d15e5f6d0cf6eb9c8440789f",
+    "stage5d_final_verification_record_commit": "db3c93a083edd1364996029a89528f4d472fea33",
+    "acceptance_all_pass": true,
+    "final_audit_failed_checks": [],
+    "td3_offline_probe_available": "15/15",
+    "figures": 8
+  },
+  "own_services_stopped": {
+    "pids_terminated": [
+      1641783,
+      1642477,
+      1642786
+    ],
+    "names": [
+      "hp_ops.py pid1641783",
+      "hp_autopilot.py pid1642477",
+      "hp_watchdog.py pid1642786"
+    ],
+    "stop_flags_created": [
+      "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/ops/STOP_OPS",
+      "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/ops/STOP_WATCHDOG",
+      "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/ops/STOP_AUTOPILOT",
+      "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/ops/STOP_PIPELINE"
+    ],
+    "tmux_session_killed": "citynav_k11a_td3_sac_hyperparam",
+    "remaining_own_daemon_processes": [],
+    "note": "only own daemon pids whose cwd verified equal to this experiment root were terminated after all four training tasks were DONE and Stage5/5b/5c/5d remote verified"
+  },
+  "own_scheduled_report_removed": {
+    "crontab_line_removed": "*/30 * * * * cd /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_td3_sac_hyperparam && /home/zhangty/envs/citynav-mec/bin/python -I scripts/hp_state.py --report --trigger cron_30min >> /data/citynav_mec/logs/p9_k/k11a_td3_sac_hyperparam/report_cron.log 2>&1 # K11-A-TD3-SAC-Hyperparam-report",
+    "claude_cron_job_cancelled": "c7abb95b",
+    "other_crontab_lines_preserved": true,
+    "other_experiment_scheduled_reports_untouched": true
+  },
+  "other_tmux_sessions_preserved": [
+    "citynav_k11a_baseline_final",
+    "citynav_k11a_ddqn_ddpg_b64_lr5e5",
+    "citynav_mec_hetero_rl"
+  ],
+  "other_users_or_experiments_touched": false,
+  "final_deliverables": {
+    "final_report": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_td3_sac_hyperparam/K11A_TD3_SAC_HYPERPARAM_FINAL_REPORT.md",
+    "acceptance": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_td3_sac_hyperparam/final_status/acceptance_checklist.json",
+    "final_audit": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_td3_sac_hyperparam/final_status/final_audit.json",
+    "completion_manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_td3_sac_hyperparam/final_status/completion_manifest.json",
+    "checkpoint_manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_td3_sac_hyperparam/final_status/checkpoint_manifest.json",
+    "plots_manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_td3_sac_hyperparam/plots/plots_manifest.json",
+    "td3_offline_probe": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_td3_sac_hyperparam/data/td3_offline_probe.json",
+    "sac_update_alpha_summary": [
+      "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_td3_sac_hyperparam/data/sac_update_alpha_summary_S1.json",
+      "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_td3_sac_hyperparam/data/sac_update_alpha_summary_S3.json",
+      "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_td3_sac_hyperparam/data/sac_update_alpha_summary_S4.json"
+    ],
+    "server_runs": "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/runs",
+    "server_logs": "/data/citynav_mec/logs/p9_k/k11a_td3_sac_hyperparam"
+  },
+  "github": {
+    "repo": "https://github.com/JLU-MCNS-MEC/Citynav-mec-rl",
+    "branch": "exp/citynav-mec-fixed50m-topdown",
+    "experiment_dir": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_td3_sac_hyperparam",
+    "latest_remote_verified_commit": "db3c93a083edd1364996029a89528f4d472fea33"
+  }
+}

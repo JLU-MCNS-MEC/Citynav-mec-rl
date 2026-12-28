@@ -24,3 +24,11 @@
 - Final result commit: 6f228f4167d0a9a3d15e5f6d0cf6eb9c8440789f
 - Stage5b verify commit: a795feb0d6ea70131834a34e76d1de21527401bc
 - Remote verified: True
+
+
+## Services cleaned
+- Time: 2026-12-28 19:28:29
+- Own ops/watchdog/autopilot PIDs 1641783/1642477/1642786 terminated after all done and remote-verified pushes.
+- Own tmux session citynav_k11a_td3_sac_hyperparam killed; own crontab report line and session cron c7abb95b removed; other experiments/users untouched.
+- Cleanup evidence: `/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_td3_sac_hyperparam/final_status/SERVICES_CLEANED.json`, `/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_td3_sac_hyperparam/final_status/CLEANUP_REPORT.md`.
+- Latest remote-verified commit before cleanup: db3c93a083edd1364996029a89528f4d472fea33.
