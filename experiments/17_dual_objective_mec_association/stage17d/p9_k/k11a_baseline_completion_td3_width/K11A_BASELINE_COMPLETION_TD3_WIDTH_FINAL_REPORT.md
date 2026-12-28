@@ -1,7 +1,7 @@
 # K11-A-Baseline-Completion-TD3-Width 最终报告
 
 - 实验：`K11-A-Baseline-Completion-TD3-Width`
-- 生成时间：2026-12-29 03:01:16（Stage5 交付前生成）
+- 生成时间：2026-12-29 03:05:09（post-push 远端验证更新）
 - 分支：`exp/citynav-mec-fixed50m-topdown`；项目根：`/home/zhangty/workspaces/Citynav-mec-rl`
 - 本实验目录：`/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_completion_td3_width`
 - 服务器训练根：`/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width`；日志根：`/data/citynav_mec/logs/p9_k/k11a_baseline_completion_td3_width`
@@ -14,7 +14,7 @@
 3. **Standard DQN 已补齐且与 DDQN-D3 严格单变量对齐。** 仅 TD target 改为 `y_DQN = r + γ(1-done) max_{a'∈feasible} Q_target(s',a')`（DDQN 为 online-argmax/target-eval）；未引入 Dueling/PER/NoisyNet/N-step 变更，9/9 目标单元测试通过。Standard DQN 的 C1 选中 Ep4000（Dev Reward=0.627212）；DDQN 选中 Ep4500（0.669964），本轮未重训 DDQN。
 4. **TD3 网络宽度扩展未能消除策略集中/坍塌。** T3 实际 Linear 隐含层 `[128,128,128]`、T4 `[128,256,128]`；两者训练曲线/指标几乎完全一致（M100 Reward 0.5945，SR 36.00%，max_node_share M100=0.9535，熵=0.095）；25/25 个 T0–T4 Ep3000–5000 checkpoint 的固定离线 probe 全部 `max_node_share=1.0`、`entropy=0.0`、单一动作 `node5`，collapse risk 全为 True。按指令 T3/T4 不做闭环测试，未自动延长至 6000。
 5. **SAC-S3 严格续训 4000→6000 状态连续。** 原 S3 stage_4000 与 last SHA 一致（`d69959e53ec0459ccc5417e828461649e2ee258d590d43179cc90be3ecff43d1`），前缀 Ep1–4000 字节级 SHA 完全一致（`fc24f8c2ffecf530bf1247a6ee32f46ca32c7b298d48bcf0a9b632f89edbb6ec`），alpha/优化器/回放/探索/RNG/配置全部保持、无重置；新 4500–6000 checkpoint 与 1–6000 连续 history 完整。SAC C1 选中 Ep4000（历史 S3 Ep4000，Dev 0.698224）。
-6. **验收状态：** pre-push 强制检查全部通过=True；GitHub 最终远端验证=None；最终报告、图表、源 CSV、脚本、checkpoint SHA 清单、验收/审计与 completion manifest 均在 `final_status/`、`plots/`、`data/`、`audit/`、`dev300/`、`val_seen/`。
+6. **验收状态：** pre-push 强制检查全部通过=True；GitHub 最终远端验证=True；最终报告、图表、源 CSV、脚本、checkpoint SHA 清单、验收/审计与 completion manifest 均在 `final_status/`、`plots/`、`data/`、`audit/`、`dev300/`、`val_seen/`。
 
 ## 第2部分 实验范围、固定协议与补充指令执行
 
@@ -208,5 +208,17 @@
 - 所有历史实验、其他用户进程与全局 GPU 配置均未修改；本实验仅使用自有目录、自有服务和自有 checkpoint。
 
 ### 10.4 GitHub 远端验证
-- Stage5 交付前：最终远端验证将在本次提交推送后执行；权威记录写入 `final_status/GITHUB_VERIFY.json` 与 `final_status/FINAL_PUSHED.json`，随后 `--post-push` 更新本报告、验收清单与审计并推送 Stage5b。
+- 最终交付推送：stage=`stage5_final_delivery`，commit=`7698b11bf694590603bec2c5b58132802554f350`，all_done=True，remote_verified=True，时间=2026-12-29 03:04:46。
+- 远端验证记录：`GITHUB_VERIFY.json` stage5 commit=`7698b11bf694590603bec2c5b58132802554f350` remote_verified=True；stage5b_commit=`None`；authoritative 文件 `final_status/GITHUB_VERIFY.json`、`final_status/FINAL_PUSHED.json`、`FINAL_PUSHED.json` 已选择性推送并由 GitHub API/远端 tree 校验。
+
+---
+
+### Post-push 远端验证记录（2026-12-29 03:05:09）
+
+<!-- GITHUB_POST_PUSH -->
+
+- FINAL_PUSHED: `{"time": "2026-12-29 03:04:46", "stage": "stage5_final_delivery", "all_done": true, "commit": "7698b11bf694590603bec2c5b58132802554f350", "remote_verified": true}`
+- GITHUB_VERIFY: `{"time": "2026-12-29 03:04:46", "stage": "stage5_final_delivery", "commit": "7698b11bf694590603bec2c5b58132802554f350", "remote_verified": true}`
+
+- 结论：Stage5 最终交付提交已由 GitHub API/远端 SHA 与 tree 校验；本 Stage5b 更新验收清单、最终审计与报告，再推送验证记录由远端复核。
 

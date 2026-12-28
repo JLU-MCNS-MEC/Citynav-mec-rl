@@ -1,9 +1,9 @@
 # Final Audit — K11-A-Baseline-Completion-TD3-Width
 
-Generated: 2026-12-29 03:01:16 | status: **pre_push_ready**
+Generated: 2026-12-29 03:05:09 | status: **final_passed_remote_verified**
 
 - Training completed: SAC-S3 resume 4000→6000; Standard DQN 0→6000; TD3-T3 0→5000; TD3-T4 0→5000.
-- Acceptance pre-push all pass: **True**; GitHub remote verified: **False**; final all pass: **False**.
+- Acceptance pre-push all pass: **True**; GitHub remote verified: **True**; final all pass: **True**.
 - Figures: 13 manifest entries (Figures 1–11 + supplement variants).
 - TD3 offline probe: 25/25 available; all T0–T4 deterministic single-node maxshare=1.0 entropy=0.0.
 - C1 candidates: [3500, 4000, 4500, 5000]; selected: PPO=Ep4000, DDQN=Ep4500, DDPG=Ep4500, DQN=Ep4000, SAC=Ep4000
@@ -27,7 +27,7 @@ Generated: 2026-12-29 03:01:16 | status: **pre_push_ready**
 | TD3-T3/T4实际Linear层结构审计与Ep3000–5000固定离线probe（25个checkpoint）完成 | **PASS** |
 | 历史复用与新运行来源、checkpoint路径/SHA、指标重算审计可追溯 | **PASS** |
 | checkpoint SHA清单登记全部新训练与历史对照checkpoint | **PASS** |
-| GitHub最终交付推送并远端验证 | **PENDING** |
+| GitHub最终交付推送并远端验证 | **PASS** |
 | 最终报告包含完整10部分 | **PASS** |
 
 ## Anomalies / limitations

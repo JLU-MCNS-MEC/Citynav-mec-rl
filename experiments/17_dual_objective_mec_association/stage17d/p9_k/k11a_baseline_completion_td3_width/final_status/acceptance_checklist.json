@@ -1,11 +1,11 @@
 {
   "schema": "k11a_bc_acceptance_checklist_v1",
-  "time": "2026-12-29 03:01:16",
+  "time": "2026-12-29 03:05:09",
   "experiment": "K11-A-Baseline-Completion-TD3-Width",
-  "status": "pre_push_acceptance_ready_pending_github_verify",
+  "status": "final_passed_remote_verified",
   "all_pre_push_checks_pass": true,
-  "github_remote_verified": false,
-  "all_mandatory_checks_pass_final": false,
+  "github_remote_verified": true,
+  "all_mandatory_checks_pass_final": true,
   "c1_candidates": [
     3500,
     4000,
@@ -603,11 +603,22 @@
       }
     },
     "GitHub最终交付推送并远端验证": {
-      "pass": null,
-      "status": "pending_stage5_remote_push",
+      "pass": true,
+      "status": "verified_remote",
       "detail": {
-        "FINAL_PUSHED": {},
-        "GITHUB_VERIFY": {},
+        "FINAL_PUSHED": {
+          "time": "2026-12-29 03:04:46",
+          "stage": "stage5_final_delivery",
+          "all_done": true,
+          "commit": "7698b11bf694590603bec2c5b58132802554f350",
+          "remote_verified": true
+        },
+        "GITHUB_VERIFY": {
+          "time": "2026-12-29 03:04:46",
+          "stage": "stage5_final_delivery",
+          "commit": "7698b11bf694590603bec2c5b58132802554f350",
+          "remote_verified": true
+        },
         "note": "pre-push阶段由pipeline执行Stage5推送后写入remote verify；Stage5b再次远端校验并推送验证记录。"
       }
     },
