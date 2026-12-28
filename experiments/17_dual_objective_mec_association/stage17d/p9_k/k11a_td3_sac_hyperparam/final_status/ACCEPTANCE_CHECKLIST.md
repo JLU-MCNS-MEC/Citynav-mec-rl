@@ -1,8 +1,8 @@
 # 最终验收清单（K11-A-TD3-SAC-Hyperparam）
 
-- 更新时间：2026-12-28 19:26:13
+- 更新时间：2026-12-28 19:27:15
 - 总体验收：通过
-- GitHub最终提交：`075ad761f68e28594632d72f2f4ff5114906e31b`；远端验证：True
+- GitHub最终提交：`6f228f4167d0a9a3d15e5f6d0cf6eb9c8440789f`；远端验证：True
 
 | 编号 | 验收项 | 结果 | 证据 |
 |---|---|---|---|
@@ -19,4 +19,4 @@
 | A11_final_report_and_audit | 最终中文报告（结论先行+五部分+15问题+SAC候选+TD3建议+五类基线预算声明）和final audit完成 | 通过 | pre_push_failed_checks=[] |
 | A12_other_experiments_untouched | 不修改/终止其他用户或其他实验；仅操作本实验目录与自有进程 | 通过 | runner process audit; no external processes touched |
 | A13_no_extra_training_started | 未自动启动6000轮/额外训练、未自动调参、未覆盖历史checkpoint | 通过 | tasks stop at 5000/4000; config audit; final audit |
-| stage5_github_push | Stage5/Stage5b最终交付GitHub推送与远端验证 | 通过 | {'time': '2026-12-28 19:14:01', 'stage': 'stage5_final_delivery', 'commit': '075ad761f68e28594632d72f2f4ff5114906e31b', 'remote_verified': True, 'stage5b_commit': 'a795feb0d6ea70131834a34e76d1de21527401bc', 'stage5b_remo |
+| stage5_github_push | Stage5/Stage5b最终交付GitHub推送与远端验证 | 通过 | {'time': '2026-12-28 19:27:15', 'stage': 'stage5c_final_correction', 'commit': '6f228f4167d0a9a3d15e5f6d0cf6eb9c8440789f', 'remote_verified': True, 'stage5b_commit': 'a795feb0d6ea70131834a34e76d1de21527401bc', 'stage5b_r |
