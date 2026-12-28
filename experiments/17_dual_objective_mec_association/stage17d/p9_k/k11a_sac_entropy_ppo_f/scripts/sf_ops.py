@@ -62,20 +62,18 @@ def job_specs():
                          "args":["--split","dev300","--algorithm","sac","--episode",str(ep),"--checkpoint",str(run/f"stage_{ep}.pt"),"--checkpoint-sha256","__SHA__",
                                  "--out",out,"--device","cuda","--seed","42"],
                          "preconditions":[str(run/f"stage_{ep}.pt")]})
-    # PPO-F late C1 Dev-300 candidates (only after PF training DONE)
-    for ep in (3500,4000,4500,5000,5500,6000):
-        out=str(Path(sc.SERVER_ROOT)/"eval"/f"ppo_f_dev300_ep{ep}")
-        ckpath=str(Path(pf["run_dir"])/f"stage_{ep}.pt")
-        jobs.append({"id":f"PFDEV_{ep}","kind":"eval","script":"sf_eval_worker_ppof.py","out":out,"priority":7,"est_mem":EST_EVAL,
-                     "checkpoint":ckpath,"eval_kind":"ppo_f_dev300_c1_late","expected_rows":300,"dev_episode":ep,
-                     "args":["--split","dev300","--episode",str(ep),"--checkpoint",ckpath,"--checkpoint-sha256","__SHA__","--out",out,"--device","cuda","--seed","42"],
-                     "preconditions":[ckpath,str(Path(pf["run_dir"])/"DONE")]})
+    # PPO-F C1 / Val-Seen cancelled by user directive 2026-12-28 12:29: PPO-F is training-only.
+    # Other tasks (SAC Dev-300 diagnostics, TD3 late C1 + new full Val-Seen) remain unchanged.
+    if CFG.get("ppo_f", {}).get("c1_val_seen_enabled", True):
+        raise RuntimeError("PPO-F C1/Val-Seen is disabled by user directive; config flag should be false")
     return jobs
 
 def load_state():
     s=sc.read_json(STATE_P,{}) or {}
     s.setdefault("jobs",{}); s.setdefault("started",sc.now_bjt())
-    for j in job_specs():
+    specs=job_specs(); valid={j["id"] for j in specs}
+    s["jobs"]={k:v for k,v in s["jobs"].items() if k in valid}
+    for j in specs:
         d=s["jobs"].setdefault(j["id"],{"status":"pending","pid":None,"gpu":None,"attempts":0,"resume_count":0,"job":j["id"]})
         d.update({"out":j["out"],"script":j["script"],"kind":j["kind"],"task_name":j.get("task_name"),"key":j.get("key"),"priority":j.get("priority")})
     return s

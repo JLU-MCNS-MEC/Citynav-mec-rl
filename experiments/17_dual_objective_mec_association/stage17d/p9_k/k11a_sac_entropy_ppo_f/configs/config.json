@@ -212,7 +212,8 @@
     ],
     "baseline_ppo_lr5_decay_history": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/history.jsonl",
     "baseline_ppo_c_history": "/data/citynav_mec/runs/p9_k/k11a_ppo_improvement/runs/C/history.jsonl",
-    "original_ppo_history": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/history.jsonl"
+    "original_ppo_history": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/history.jsonl",
+    "c1_val_seen_enabled": false
   },
   "c1_late_protocol": {
     "name": "C1_LATE_3500_6000",
@@ -300,5 +301,13 @@
     "watchdog_interval_sec": 300,
     "stale_report_limit_sec": 2700,
     "server_log_root": "/data/citynav_mec/logs/p9_k/k11a_sac_entropy_ppo_f"
+  },
+  "scope_change_2026_12_28_1229": {
+    "user_directive": "PPO-F可以先不执行C1和闭环测试，只训练就可以了。其他任务照旧",
+    "ppo_f_c1": "cancelled",
+    "ppo_f_val_seen": "cancelled",
+    "ppo_f_dev300": "not_executed",
+    "ppo_f_training_6000": "continues unchanged",
+    "other_tasks": "unchanged (SAC Entropy03/07 4000 + Dev-300 diagnostics at 3000/3500/4000; TD3 late C1 + new full Val-Seen 2498; prior D1-D4 unchanged)"
   }
 }

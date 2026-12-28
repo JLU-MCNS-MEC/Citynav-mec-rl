@@ -137,14 +137,18 @@ def main():
         dev_summary[tid]=parts
     # PPO-F evals
     L.append("\n六、PPO-F C1/Val-Seen 进度")
+    ppo_f_eval_enabled=bool(CFG.get("ppo_f",{}).get("c1_val_seen_enabled",False))
     pfdev=[]
-    for ep in (3500,4000,4500,5000,5500,6000):
-        ev=eval_summary(Path(sc.SERVER_ROOT)/"eval"/f"ppo_f_dev300_ep{ep}",300); jj=jobs.get(f"PFDEV_{ep}",{}) or {}
-        pfdev.append({"ep":ep,"n":ev["n"],"done":ev["done"],"avg_reward":ev.get("avg_reward"),"sr_pct":ev.get("sr_pct"),"status":jj.get("status")})
-        if ev["n"] or jj.get("status"): L.append(f"- PF ep{ep} Dev300: {ev['n']}/300；status={jj.get('status')}；AvgReward={ev.get('avg_reward')}；SR={ev.get('sr_pct')}%；L={ev.get('L_success_ms')}；SLE={ev.get('SLE')}")
-    if not any(x["n"] for x in pfdev): L.append("- 尚未开始（等待 PPO-F 6000轮训练完成）")
+    if not ppo_f_eval_enabled:
+        L.append("- **已按用户2026-12-28指令取消/不执行**：PPO-F 仅训练6000轮，不执行Dev-300 C1筛选、不执行Val-Seen/Val-Unseen/Test闭环测试；当前无C1/Val-Seen结果。")
+    else:
+        for ep in (3500,4000,4500,5000,5500,6000):
+            ev=eval_summary(Path(sc.SERVER_ROOT)/"eval"/f"ppo_f_dev300_ep{ep}",300); jj=jobs.get(f"PFDEV_{ep}",{}) or {}
+            pfdev.append({"ep":ep,"n":ev["n"],"done":ev["done"],"avg_reward":ev.get("avg_reward"),"sr_pct":ev.get("sr_pct"),"status":jj.get("status")})
+            if ev["n"] or jj.get("status"): L.append(f"- PF ep{ep} Dev300: {ev['n']}/300；status={jj.get('status')}；AvgReward={ev.get('avg_reward')}；SR={ev.get('sr_pct')}%；L={ev.get('L_success_ms')}；SLE={ev.get('SLE')}")
+        if not any(x["n"] for x in pfdev): L.append("- 尚未开始（等待 PPO-F 6000轮训练完成）")
     # GitHub
-    ps=sc.read_json(sc.MONITOR/"git_push_status.json",{}) or sc.read_json(Path("/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/ops/push_status.json"),{}) or {}
+    ps=sc.read_json(sc.MONITOR/"git_push_status.json",{}) or sc.read_json(sc.OPS/"push_status.json",{}) or sc.read_json(sc.ROOT/"logs"/"git_push_status.json",{}) or {}
     L.append("\n七、GitHub 推送状态")
     L.append(f"- 本实验最后成功推送：stage={aut.get('last_push',{}).get('stage') if aut.get('last_push') else ps.get('last_stage')}；commit={aut.get('last_push',{}).get('commit') if aut.get('last_push') else ps.get('last_commit')}；remote_verified={aut.get('last_push',{}).get('remote_verified') if aut.get('last_push') else ps.get('remote_verified')}")
     L.append("\n八、自动化/异常")
@@ -158,7 +162,7 @@ def main():
                  "health":{"ops_status":ops.get("status"),"ops_updated":ops.get("updated_at"),"watchdog":wd.get("time"),"watchdog_failed":wd.get("n_failed"),"autopilot":aut.get("updated_at"),"autopilot_phase":aut.get("phase"),"autopilot_errors":len(aut.get("errors",[]))}})
     text="\n".join(L)+"\n"
     sc.write_text_atomic(sc.MONITOR/"latest.md",text)
-    sc.write_text_atomic(sc.MONITOR/"PROGRESS_"+sc.now_bjt_compact()+".md",text)
+    sc.write_text_atomic(sc.MONITOR/f"PROGRESS_{sc.now_bjt_compact()}.md",text)
     sc.write_json_atomic(sc.MONITOR/"report_state.json",{"time":sc.now_bjt(),"epoch":time.time(),"trigger":args.trigger,"report_path":str(sc.MONITOR/"latest.md")})
     sc.write_json_atomic(sc.MONITOR/"progress.json",prog); sc.write_json_atomic(sc.ROOT/"progress.json",prog)
     if args.report: print(text)
