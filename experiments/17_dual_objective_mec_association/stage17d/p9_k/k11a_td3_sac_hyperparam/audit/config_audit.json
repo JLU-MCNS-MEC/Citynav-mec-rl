@@ -1,0 +1,871 @@
+{
+  "time": "2026-12-28 15:09:57",
+  "experiment": "K11-A-TD3-SAC-Hyperparam",
+  "all_pass": true,
+  "smoke_preflight": {
+    "T1": {
+      "dir": "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/smoke/td3_t1_smoke_20261228_1506",
+      "rows": 2,
+      "checks": {
+        "done": true,
+        "rows": true,
+        "nonfinite": true,
+        "actual_batch_matches": true,
+        "actual_lr_matches": true,
+        "reward_identity_ok": true,
+        "update_path_exercised": true,
+        "required_fields_present": true,
+        "first_episode_matches_T0_baseline": true
+      },
+      "pass": true,
+      "reward_identity_max_error": 3.3306690738754696e-16
+    },
+    "T2": {
+      "dir": "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/smoke/td3_t2_smoke_20261228_1508",
+      "rows": 1,
+      "checks": {
+        "done": true,
+        "rows": true,
+        "nonfinite": true,
+        "actual_batch_matches": true,
+        "actual_lr_matches": true,
+        "reward_identity_ok": true,
+        "update_path_exercised": true,
+        "required_fields_present": true,
+        "first_episode_matches_T0_baseline": true
+      },
+      "pass": true,
+      "reward_identity_max_error": 5.551115123125783e-17
+    },
+    "S3": {
+      "dir": "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/smoke/sac_smoke_20261228_1507",
+      "rows": 2,
+      "checks": {
+        "done": true,
+        "rows": true,
+        "nonfinite": true,
+        "actual_batch_matches": true,
+        "actual_lr_matches": true,
+        "reward_identity_ok": true,
+        "update_path_exercised": true,
+        "required_fields_present": true,
+        "alpha_max_runtime_matches": true,
+        "alpha_within_bounds": true
+      },
+      "pass": true,
+      "reward_identity_max_error": 3.3306690738754696e-16
+    },
+    "S4": {
+      "dir": "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/smoke/sac_s4_smoke_20261228_1508",
+      "rows": 1,
+      "checks": {
+        "done": true,
+        "rows": true,
+        "nonfinite": true,
+        "actual_batch_matches": true,
+        "actual_lr_matches": true,
+        "reward_identity_ok": true,
+        "update_path_exercised": true,
+        "required_fields_present": true,
+        "alpha_max_runtime_matches": true,
+        "alpha_within_bounds": true
+      },
+      "pass": true,
+      "reward_identity_max_error": 3.3306690738754696e-16
+    }
+  },
+  "unit_tests": {
+    "td3_update_equivalence_vs_original": {
+      "pass": true,
+      "max_parameter_abs_diff": 0.0,
+      "common_diagnostics_diff": {
+        "loss_q": 0.0,
+        "grad_q": 0.0,
+        "critic_updates_equal": true,
+        "actor_updates_equal": true
+      },
+      "new_diag_keys": [
+        "actor_entropy",
+        "actor_logits_range",
+        "actor_logits_std",
+        "actor_max_prob",
+        "actor_updated_this_step",
+        "grad_pi",
+        "loss_pi",
+        "loss_q1",
+        "loss_q2",
+        "q1_max",
+        "q1_mean",
+        "q1_q2_abs_diff_mean",
+        "q1_q2_signed_diff_mean",
+        "q1_selected_mean",
+        "q2_max",
+        "q2_mean",
+        "q2_selected_mean",
+        "q_action_range",
+        "q_value",
+        "sample_batch_size",
+        "target_q_max",
+        "target_q_mean",
+        "td_error_abs_mean"
+      ]
+    },
+    "sac_update_equivalence_vs_S1_code": {
+      "pass": true,
+      "max_parameter_and_log_alpha_abs_diff": 0.0,
+      "common_diagnostics_abs_diff": {
+        "loss_q": 0.0,
+        "loss_q1": 0.0,
+        "loss_q2": 0.0,
+        "loss_pi": 0.0,
+        "loss_alpha": 0.0,
+        "alpha": 4.9751569509114135e-12,
+        "entropy": 0.0,
+        "sac_target_entropy": 0.0,
+        "mean_bellman_target": 0.0,
+        "mean_q1": 0.0,
+        "mean_q2": 0.0,
+        "grad_q": 0.0,
+        "grad_pi": 0.0
+      },
+      "new_diag_keys": [
+        "Q_action_range",
+        "actor_max_probability",
+        "actual_alpha_lr",
+        "alpha_max",
+        "alpha_min",
+        "entropy_alpha",
+        "entropy_gap",
+        "entropy_regularization_term",
+        "log_alpha",
+        "log_alpha_pre",
+        "q1_q2_abs_diff_mean",
+        "q_value",
+        "sample_batch_size"
+      ]
+    },
+    "sac_alpha_clamp_tests": {
+      "S3": {
+        "alpha_max": 0.003,
+        "start_alpha": 0.006,
+        "pre_alpha": 0.005999999554874606,
+        "post_alpha": 0.0029999997932463884,
+        "within_bounds": true,
+        "clamp_high": true,
+        "clamp_low": false,
+        "log_alpha_bound": -5.809142990314028,
+        "pass": true
+      },
+      "S4": {
+        "alpha_max": 0.01,
+        "start_alpha": 0.006,
+        "pre_alpha": 0.005999999554874606,
+        "post_alpha": 0.00599939888343215,
+        "within_bounds": true,
+        "clamp_high": false,
+        "clamp_low": false,
+        "log_alpha_bound": -4.605170185988091,
+        "pass": true
+      }
+    },
+    "network_and_optimizer_checks": {
+      "T1": {
+        "algorithm": "td3",
+        "state_dim": 159,
+        "action_dim": 10,
+        "modules": {
+          "q1": {
+            "params": 175114,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ]
+            ],
+            "lrs": null
+          },
+          "q2": {
+            "params": 175114,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ]
+            ],
+            "lrs": null
+          },
+          "q1t": {
+            "params": 175114,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ]
+            ],
+            "lrs": null
+          },
+          "q2t": {
+            "params": 175114,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ]
+            ],
+            "lrs": null
+          },
+          "pi": {
+            "params": 175371,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ],
+              [
+                256,
+                1
+              ]
+            ],
+            "lrs": [
+              5e-05
+            ]
+          },
+          "pit": {
+            "params": 175371,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ],
+              [
+                256,
+                1
+              ]
+            ],
+            "lrs": null
+          }
+        },
+        "optimizer_lrs": {
+          "opt_q": [
+            5e-05
+          ],
+          "opt_pi": [
+            5e-05
+          ]
+        },
+        "forward_output_shapes_ok": true,
+        "initial_alpha": null,
+        "expected_initial_alpha_ok": true,
+        "actor_lr_expected_ok": true,
+        "critic_lr_expected_ok": true,
+        "alpha_lr_expected_ok": true,
+        "pass": true
+      },
+      "T2": {
+        "algorithm": "td3",
+        "state_dim": 159,
+        "action_dim": 10,
+        "modules": {
+          "q1": {
+            "params": 175114,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ]
+            ],
+            "lrs": null
+          },
+          "q2": {
+            "params": 175114,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ]
+            ],
+            "lrs": null
+          },
+          "q1t": {
+            "params": 175114,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ]
+            ],
+            "lrs": null
+          },
+          "q2t": {
+            "params": 175114,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ]
+            ],
+            "lrs": null
+          },
+          "pi": {
+            "params": 175371,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ],
+              [
+                256,
+                1
+              ]
+            ],
+            "lrs": [
+              0.0001
+            ]
+          },
+          "pit": {
+            "params": 175371,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ],
+              [
+                256,
+                1
+              ]
+            ],
+            "lrs": null
+          }
+        },
+        "optimizer_lrs": {
+          "opt_q": [
+            0.0001
+          ],
+          "opt_pi": [
+            0.0001
+          ]
+        },
+        "forward_output_shapes_ok": true,
+        "initial_alpha": null,
+        "expected_initial_alpha_ok": true,
+        "actor_lr_expected_ok": true,
+        "critic_lr_expected_ok": true,
+        "alpha_lr_expected_ok": true,
+        "pass": true
+      },
+      "S3": {
+        "algorithm": "sac",
+        "state_dim": 159,
+        "action_dim": 10,
+        "modules": {
+          "q1": {
+            "params": 175114,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ]
+            ],
+            "lrs": null
+          },
+          "q2": {
+            "params": 175114,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ]
+            ],
+            "lrs": null
+          },
+          "q1t": {
+            "params": 175114,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ]
+            ],
+            "lrs": null
+          },
+          "q2t": {
+            "params": 175114,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ]
+            ],
+            "lrs": null
+          },
+          "ac": {
+            "params": 175371,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ],
+              [
+                256,
+                1
+              ]
+            ],
+            "lrs": null
+          }
+        },
+        "optimizer_lrs": {
+          "opt_q": [
+            0.0001
+          ],
+          "opt_pi": [
+            0.0001
+          ],
+          "opt_alpha": [
+            0.0001
+          ]
+        },
+        "forward_output_shapes_ok": true,
+        "initial_alpha": 0.00030000010156072676,
+        "expected_initial_alpha_ok": true,
+        "actor_lr_expected_ok": true,
+        "critic_lr_expected_ok": true,
+        "alpha_lr_expected_ok": true,
+        "pass": true
+      },
+      "S4": {
+        "algorithm": "sac",
+        "state_dim": 159,
+        "action_dim": 10,
+        "modules": {
+          "q1": {
+            "params": 175114,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ]
+            ],
+            "lrs": null
+          },
+          "q2": {
+            "params": 175114,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ]
+            ],
+            "lrs": null
+          },
+          "q1t": {
+            "params": 175114,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ]
+            ],
+            "lrs": null
+          },
+          "q2t": {
+            "params": 175114,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ]
+            ],
+            "lrs": null
+          },
+          "ac": {
+            "params": 175371,
+            "linear_layers": [
+              [
+                159,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                256,
+                10
+              ],
+              [
+                256,
+                1
+              ]
+            ],
+            "lrs": null
+          }
+        },
+        "optimizer_lrs": {
+          "opt_q": [
+            0.0001
+          ],
+          "opt_pi": [
+            0.0001
+          ],
+          "opt_alpha": [
+            0.0001
+          ]
+        },
+        "forward_output_shapes_ok": true,
+        "initial_alpha": 0.00030000010156072676,
+        "expected_initial_alpha_ok": true,
+        "actor_lr_expected_ok": true,
+        "critic_lr_expected_ok": true,
+        "alpha_lr_expected_ok": true,
+        "pass": true
+      }
+    }
+  },
+  "config_differences": {
+    "T1": {
+      "base": "T0",
+      "expected_only_changed": [
+        "actor_lr",
+        "critic_lr"
+      ],
+      "observed_changed": [
+        "actor_lr",
+        "critic_lr"
+      ],
+      "diff_details": {
+        "actor_lr": [
+          0.0001,
+          5e-05
+        ],
+        "critic_lr": [
+          0.0001,
+          5e-05
+        ]
+      },
+      "pass": true
+    },
+    "T2": {
+      "base": "T0",
+      "expected_only_changed": [
+        "batch"
+      ],
+      "observed_changed": [
+        "batch"
+      ],
+      "diff_details": {
+        "batch": [
+          128,
+          64
+        ]
+      },
+      "pass": true
+    },
+    "S3": {
+      "base": "S1",
+      "expected_only_changed": [
+        "sac_alpha_max"
+      ],
+      "observed_changed": [
+        "sac_alpha_max"
+      ],
+      "diff_details": {
+        "sac_alpha_max": [
+          0.001,
+          0.003
+        ]
+      },
+      "pass": true
+    },
+    "S4": {
+      "base": "S1",
+      "expected_only_changed": [
+        "sac_alpha_max"
+      ],
+      "observed_changed": [
+        "sac_alpha_max"
+      ],
+      "diff_details": {
+        "sac_alpha_max": [
+          0.001,
+          0.01
+        ]
+      },
+      "pass": true
+    }
+  },
+  "code_scan": {
+    "hp_sac_train.py": {
+      "uses_cfg_alpha_max": true,
+      "hardcoded_clamp_001": false,
+      "literal_1e-3_lines": [
+        331,
+        340,
+        396,
+        961,
+        1010
+      ]
+    },
+    "hp_updates.py": {
+      "uses_cfg_alpha_max": true,
+      "hardcoded_clamp_001": false,
+      "literal_1e-3_lines": []
+    }
+  },
+  "code_scan_pass": true
+}
