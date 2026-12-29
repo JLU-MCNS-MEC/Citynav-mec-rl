@@ -1,7 +1,7 @@
 # K11A_B128_DDQN_DQN_CLOSED_LOOP_FINAL_REPORT
 
 - 实验：`K11-A-B128-Closed-Loop`（补充闭环测评；目录 `k11a_batch128_ablation/b128_closed_loop`）；branch `exp/citynav-mec-fixed50m-topdown`
-- 生成时间：2026-12-29 21:55:38
+- 生成时间：2026-12-29 21:57:46
 - 范围：仅对已训练完成的 DDQN-D3-B128 与 Standard-DQN-B128 做统一 Dev-300 C1（3500–6000六点）+ 完整 Val-Seen 2498；不重新训练、不修改DDPG（保持D2-B64）、不修改1500×4实验配置。
 - 评价：K10-A reward `R_i=0.1*S_i+0.9*(1-L_i/400)` 原实现；SLE=`SR*(1−0.9*L_succ/400)`并与逐任务 `sum(S_i*R_i)/2498` 独立复核；单seed结果不作统计显著性宣称。
 
@@ -85,7 +85,7 @@ B64参考结果从原正式CSV+逐任务数据读取并独立复算一致（DDQN
 - [PASS] 完成正式六DRL+三固定策略九策略汇总（独立新汇总，未覆盖历史版本）
 - [PASS] 所有图表（Figure1–5及Figure4左右单独高清图）及复现代码完整
 - [PASS] 最终报告已生成
-- [PENDING/FAIL] GitHub推送及远端验证成功（Stage1/2/3）
+- [PASS] GitHub推送及远端验证成功（Stage1/2/3）
 - [PASS] 未影响1500×4正常训练（未暂停/未修改配置，1500×4进程继续运行或按原计划完成）
 
 ## 七、限制与说明

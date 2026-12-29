@@ -1,6 +1,6 @@
 # B128 Closed-Loop Acceptance Checklist
 
-Generated: 2026-12-29 21:55:38
+Generated: 2026-12-29 21:57:46
 
 - [x] DDQN-B128实际配置核验通过（1000×6、6000 ep、batch128、fixed LR1e-3、hidden3×256、true Double DQN）
 - [x] DQN-B128实际配置核验通过（1000×6、6000 ep、batch128、fixed LR1e-3、hidden3×256、Standard DQN target）
@@ -17,7 +17,7 @@ Generated: 2026-12-29 21:55:38
 - [x] 完成正式六DRL+三固定策略九策略汇总（独立新汇总，未覆盖历史版本）
 - [x] 所有图表（Figure1–5及Figure4左右单独高清图）及复现代码完整
 - [x] 最终报告已生成
-- [ ] GitHub推送及远端验证成功（Stage1/2/3） — pending Stage3 push
+- [x] GitHub推送及远端验证成功（Stage1/2/3）
 - [x] 未影响1500×4正常训练（未暂停/未修改配置，1500×4进程继续运行或按原计划完成）
 
-Overall: PENDING
+Overall: PASS

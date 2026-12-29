@@ -1,6 +1,6 @@
 {
   "schema": "k11a_b128_closed_loop_completion_manifest_v1",
-  "time": "2026-12-29 21:55:39",
+  "time": "2026-12-29 21:57:47",
   "experiment": "K11-A-B128-Closed-Loop",
   "complete": true,
   "c1_done": true,
@@ -123,7 +123,7 @@
   "report": "K11A_B128_DDQN_DQN_CLOSED_LOOP_FINAL_REPORT.md",
   "figures_manifest": "plots/plots_manifest.json",
   "checkpoint_manifest": "audit/checkpoint_manifest.csv",
-  "acceptance_pass": false,
+  "acceptance_pass": true,
   "acceptance": [
     {
       "check": "DDQN-B128实际配置核验通过（1000×6、6000 ep、batch128、fixed LR1e-3、hidden3×256、true Double DQN）",
@@ -210,8 +210,14 @@
     },
     {
       "check": "GitHub推送及远端验证成功（Stage1/2/3）",
-      "pass": false,
-      "detail": "pending Stage3 push"
+      "pass": true,
+      "detail": {
+        "time": "2026-12-29 21:57:39",
+        "stage": "Stage3",
+        "commit": "109e225a98a524a058e99b98ede9f4113aa415ea",
+        "remote_verified": true,
+        "verified": true
+      }
     },
     {
       "check": "未影响1500×4正常训练（未暂停/未修改配置，1500×4进程继续运行或按原计划完成）",
@@ -221,5 +227,11 @@
       }
     }
   ],
-  "github": {}
+  "github": {
+    "time": "2026-12-29 21:57:39",
+    "stage": "Stage3",
+    "commit": "109e225a98a524a058e99b98ede9f4113aa415ea",
+    "remote_verified": true,
+    "verified": true
+  }
 }
