@@ -1,0 +1,7 @@
+# Scope & Shared-Scheduling Record (2026-12-29 supplemental closed-loop directive)
+
+- Requested: add Dev-300 C1 (6 candidates each =12 groups/3600 tasks) and full Val-Seen 2498 (2×2498=4996 tasks) for **DDQN-D3-B128** and **Standard-DQN-B128** only; total new closed-loop tasks 8596.
+- Formal six DRL for future 1000×6 baseline: PPO-LR5-Decay [256,256] lr5e-4→1e-4, minibatch128; SAC-S3 [256,256,256] fixed1e-4 batch128 eta0.3 alpha_max0.003; DDPG-D2-B64 [256,256,256] actor/critic fixed5e-5 batch64; DDQN-D3-B128 [256,256,256] fixed1e-3 batch128; Standard-DQN-B128 [256,256,256] fixed1e-3 batch128; TD3-T0 [256,256,256] fixed1e-4 batch128.
+- DDPG remains D2-B64 (not B128). Other algorithms not retrained. 1500×4 configs unchanged and not paused.
+- Resource handling: existing scheduler `ts_ops.py` extended only for custom `eval_script`/`checkpoint`/`checkpoint_sha256` fields; new jobs queued in parent `ops/extra_eval_jobs.json` with group `b128_closed_loop`, priority 0; launched only when GPU own-slot<2 and memory threshold satisfied; never touches other users/experiments; no duplicate scheduler/watchdog. Existing watchdog scans job logs and restarts only own ops/autopilot service if missing; report freshness >45min triggers report refresh.
+- Each dev300/val job = one process = full manifest in exact order (no sharding); resume journal validates order/checkpoint SHA/history-SR continuity; no duplicate or skipped tasks.

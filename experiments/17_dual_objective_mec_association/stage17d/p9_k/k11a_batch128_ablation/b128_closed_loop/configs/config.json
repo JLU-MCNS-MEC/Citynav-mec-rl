@@ -1,0 +1,256 @@
+{
+  "schema": "k11a_b128_closed_loop_config_v1",
+  "experiment_name": "K11-A-B128-Closed-Loop",
+  "experiment_id": "k11a_b128_closed_loop",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "experiment_root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_batch128_ablation/b128_closed_loop",
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/b128_closed_loop",
+  "server_log_root": "/data/citynav_mec/logs/p9_k/k11a_batch128_ablation/b128_closed_loop",
+  "parent_experiment_root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000",
+  "created_at": "2026-12-29T14:25:00+08:00",
+  "scope": "Supplemental closed-loop C1 + full Val-Seen evaluation for DDQN-D3-B128 and Standard-DQN-B128 only. No retraining; no changes to 1500x4; no Dev/Val changes to other algorithms; no Val-Unseen/Test.",
+  "algorithms": [
+    {
+      "id": "ddqn_b128",
+      "algorithm": "ddqn",
+      "base_algorithm": "ddqn",
+      "label": "DDQN-D3-B128",
+      "experiment_name": "K11-A-Batch128-Ablation",
+      "task_name": "K11-A-DDQN-D3-B128",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDQN-D3-B128",
+      "history": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDQN-D3-B128/history.jsonl",
+      "checkpoint_paths": {
+        "3500": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDQN-D3-B128/stage_3500.pt",
+        "4000": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDQN-D3-B128/stage_4000.pt",
+        "4500": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDQN-D3-B128/stage_4500.pt",
+        "5000": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDQN-D3-B128/stage_5000.pt",
+        "5500": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDQN-D3-B128/stage_5500.pt",
+        "6000": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDQN-D3-B128/stage_6000.pt"
+      },
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "batch_size": 128,
+      "fixed_lr": 0.001,
+      "learning_rate": 0.001,
+      "mechanism": "true Double DQN (online q selects argmax next action; target qt evaluates)",
+      "b64_label": "DDQN-D3-B64",
+      "b64_checkpoint_episode": 4500,
+      "b64_history": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000/history.jsonl",
+      "b64_val_metrics": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/val_seen/ddqn/val_seen_metrics.csv",
+      "b64_val_per_task": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/val_seen/ddqn/val_seen_per_task.csv.gz",
+      "b64_dev300_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/dev300/ddqn_dev300_all_candidates.csv"
+    },
+    {
+      "id": "dqn_b128",
+      "algorithm": "dqn",
+      "base_algorithm": "dqn",
+      "label": "Standard-DQN-B128",
+      "experiment_name": "K11-A-Batch128-Ablation",
+      "task_name": "K11-A-DQN-B128",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DQN-B128",
+      "history": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DQN-B128/history.jsonl",
+      "checkpoint_paths": {
+        "3500": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DQN-B128/stage_3500.pt",
+        "4000": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DQN-B128/stage_4000.pt",
+        "4500": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DQN-B128/stage_4500.pt",
+        "5000": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DQN-B128/stage_5000.pt",
+        "5500": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DQN-B128/stage_5500.pt",
+        "6000": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DQN-B128/stage_6000.pt"
+      },
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "batch_size": 128,
+      "fixed_lr": 0.001,
+      "learning_rate": 0.001,
+      "mechanism": "Standard DQN target r+gamma(1-done)max_feasible Q_target",
+      "b64_label": "Standard-DQN-B64",
+      "b64_checkpoint_episode": 6000,
+      "b64_history": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000/history.jsonl",
+      "b64_val_metrics": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/val_seen/dqn/val_seen_metrics.csv",
+      "b64_val_per_task": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/val_seen/dqn/val_seen_per_task.csv.gz",
+      "b64_dev300_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/dev300/dqn_dev300_all_candidates.csv"
+    }
+  ],
+  "eval_protocol": {
+    "candidate_episodes": [
+      3500,
+      4000,
+      4500,
+      5000,
+      5500,
+      6000
+    ],
+    "c1_rule": "maximize unrounded mean K10-A reward over fixed 300 Dev-300 tasks; tie: higher SR -> lower successful single-step latency -> lower episode",
+    "used_val_seen_for_selection": false,
+    "sle_used_for_selection": false,
+    "deterministic_actions": {
+      "ddqn": "epsilon off; masked argmax online Q online q (deterministic)",
+      "dqn": "epsilon off; masked argmax online Q deterministic"
+    },
+    "dev300": {
+      "manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k6_reward_weight_ablation/diagnostics/configs/dev300_manifest.json",
+      "manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+      "n_tasks": 300,
+      "task_ids_sha256": "177618dc50923d2fce93b6e693d8fdc6eb2addff706d22c040194d6f82b9983a"
+    },
+    "val_seen": {
+      "manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/06_closed_loop_success_rate/results/seed42/manifest.json",
+      "manifest_sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+      "n_tasks": 2498,
+      "task_ids_sha256": "6dad0740bad5f6b796d91d894bd6e7cc70e468b5f7d389df323389410967acfa"
+    },
+    "fixed_strategies": {
+      "Min-Latency": {
+        "journal": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/fixed_policies/min_latency/journal.jsonl"
+      },
+      "Max-Quality-SR": {
+        "journal": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/fixed_policies/max_quality_sr/journal.jsonl"
+      },
+      "RAGA-SR": {
+        "journal": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/fixed_policies/raga_sr/journal.jsonl"
+      }
+    },
+    "fixed_strategies_metrics_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/val_seen/fixed_strategies_metrics.csv",
+    "deterministic_eval": true,
+    "sharding": false,
+    "replay_updates": false,
+    "online_learning": false
+  },
+  "task_env_reward": {
+    "variant": "K11-A",
+    "state_dim": 159,
+    "action_dim": 10,
+    "experts": "5 frozen stage14r heterogeneous experts",
+    "predictor_sha": {
+      "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+      "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+    },
+    "env_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+    "reward": "K10-A R_i=0.1*S_i+0.9*(1-L_i/400); zero-service failure reward=0; unchanged",
+    "failure_zero_service_rules": "unchanged historical implementation via co_common/co_eval_worker/k10_common",
+    "no_seml_no_manual_action_correction": true,
+    "no_val_unseen_no_test": true
+  },
+  "formal_six_drl": [
+    {
+      "name": "PPO-LR5-Decay",
+      "batch_or_minibatch": "minibatch128",
+      "configuration": "hidden[256,256], lr5e-4->1e-4 linear over4000, rollout2048/minibatch128/epochs4",
+      "selected_checkpoint_episode": 5500,
+      "val_source": "reused_audited"
+    },
+    {
+      "name": "SAC-S3",
+      "batch_or_minibatch": "batch128",
+      "configuration": "hidden[256,256,256], fixed lr1e-4, eta0.3, alpha_max0.003",
+      "selected_checkpoint_episode": 4000,
+      "val_source": "reused_audited"
+    },
+    {
+      "name": "DDQN-D3-B128",
+      "batch_or_minibatch": "batch128",
+      "configuration": "hidden[256,256,256], fixed lr1e-3, true Double DQN, n-step5 inherited",
+      "selected_checkpoint_episode": null,
+      "val_source": "new_b128"
+    },
+    {
+      "name": "DDPG-D2-B64",
+      "batch_or_minibatch": "batch64",
+      "configuration": "hidden[256,256,256], actor/critic fixed lr5e-5, original D2-B64",
+      "selected_checkpoint_episode": 6000,
+      "val_source": "reused_audited"
+    },
+    {
+      "name": "Standard-DQN-B128",
+      "batch_or_minibatch": "batch128",
+      "configuration": "hidden[256,256,256], fixed lr1e-3, standard DQN target, n-step5 inherited",
+      "selected_checkpoint_episode": null,
+      "val_source": "new_b128"
+    },
+    {
+      "name": "TD3-T0",
+      "batch_or_minibatch": "batch128",
+      "configuration": "hidden[256,256,256], fixed lr1e-4, original T0",
+      "selected_checkpoint_episode": 3500,
+      "val_source": "reused_audited"
+    }
+  ],
+  "formal_fixed": [
+    "Min-Latency",
+    "Max-Quality-SR",
+    "RAGA-SR"
+  ],
+  "reused_seven": {
+    "PPO-LR5-Decay": {
+      "episode": 5500,
+      "val_metrics_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/val_seen/ppo/val_seen_metrics.csv"
+    },
+    "SAC-S3": {
+      "episode": 4000,
+      "val_metrics_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/val_seen/sac/val_seen_metrics.csv"
+    },
+    "DDPG-D2-B64": {
+      "episode": 6000,
+      "val_metrics_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/val_seen/ddpg/val_seen_metrics.csv"
+    },
+    "TD3-T0": {
+      "episode": 3500,
+      "val_metrics_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/val_seen/td3/val_seen_metrics.csv"
+    },
+    "Min-Latency": {
+      "val_metrics_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/val_seen/fixed_strategies_metrics.csv"
+    },
+    "Max-Quality-SR": {
+      "val_metrics_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/val_seen/fixed_strategies_metrics.csv"
+    },
+    "RAGA-SR": {
+      "val_metrics_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/val_seen/fixed_strategies_metrics.csv"
+    }
+  },
+  "training_history_reference_recompute_only": {
+    "ddqn_b128_last500_reference_approx": 0.626741,
+    "dqn_b128_last500_reference_approx": 0.627477,
+    "note": "for provenance sanity only, never hardcode statistics"
+  },
+  "previous_formal_b64_reference": {
+    "DDQN-D3-B64": {
+      "episode": 4500,
+      "avg_reward_approx": 0.655475,
+      "sr_pct_approx": 50.0801,
+      "L_ms_approx": 125.3051,
+      "sle_approx": 0.359607
+    },
+    "Standard-DQN-B64": {
+      "episode": 6000,
+      "avg_reward_approx": 0.634001,
+      "sr_pct_approx": 54.8038,
+      "L_ms_approx": 138.041,
+      "sle_approx": 0.377822
+    },
+    "note": "read and recompute from existing formal CSV/per-task data; values are sanity references only"
+  },
+  "figures": {
+    "Figure1": "1x2 DDQN/DQN dev300 C1 candidates; B64 deep blue vs B128 orange; selected markers/value labels",
+    "Figure2": "2x2 grouped bars AverageReward/SLE/SR/Latency B64 vs B128",
+    "Figure3": "1x3 formal six DRL training M200 reward/SR/latency; DDPG B64, DDQN/DQN B128; colors PPO deepblue,SAC green,DDPG rose,DDQN purple,DQN orange,TD3 grayblue",
+    "Figure4": "1x2 nine-strategy combined (AvgReward/SLE/SR on one panel; latency second); fixed gray background; separate left/right exports",
+    "Figure5": "2x2 horizontal bars nine-strategy four metrics"
+  },
+  "report_title": "K11A_B128_DDQN_DQN_CLOSED_LOOP_FINAL_REPORT.md",
+  "remote_keep_1500x4_running": true,
+  "scheduler": {
+    "shared_with_parent": true,
+    "scheduler_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/scripts/ts_ops.py",
+    "no_duplicate_scheduler_or_watchdog": true,
+    "max_own_per_gpu": 2,
+    "max_own_total": 6,
+    "never_pause_1500x4": true
+  }
+}
