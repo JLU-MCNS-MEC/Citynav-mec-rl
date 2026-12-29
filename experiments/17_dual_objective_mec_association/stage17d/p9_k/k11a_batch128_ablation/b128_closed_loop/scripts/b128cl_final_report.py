@@ -7,7 +7,7 @@ import numpy as np
 HERE=Path(__file__).resolve().parent; sys.path.insert(0,str(HERE))
 import b128cl_common as hc
 CFG=hc.CONFIG
-ALGS=['DDQN','DQN']; AMETA={'DDQN':{'id':'ddqn_b128','base':'ddqn','b64':'DDQN-D3-B64'},'DQN':{'id':'dqn_b128','base':'dqn','b64':'Standard-DQN-B64'}}
+ALGS=['DDQN','DQN']; AMETA={'DDQN':{'id':'ddqn_b128','base':'ddqn','b64':'DDQN-D3-B64','b128':'DDQN-D3-B128'},'DQN':{'id':'dqn_b128','base':'dqn','b64':'Standard-DQN-B64','b128':'Standard-DQN-B128'}}
 ORDER9=['PPO','SAC','DDQN','DDPG','DQN','TD3','Min-Latency','Max-Quality-SR','RAGA-SR']
 DISP9={'PPO':'PPO-LR5-Decay','SAC':'SAC-S3','DDQN':'DDQN-D3-B128','DDPG':'DDPG-D2-B64','DQN':'Standard-DQN-B128','TD3':'TD3-T0','Min-Latency':'Min-Latency','Max-Quality-SR':'Max-Quality-SR','RAGA-SR':'RAGA-SR'}
 def fn(x,d=None):
@@ -99,7 +99,7 @@ def main():
         # B64 selected dev300 average
         b64sel=hc.read_json(hc.PARENT/'dev300'/f"{AMETA[alg]['base']}_selected.json",{}) or {}
         b64ep=b64sel.get('selected_episode') or (4500 if alg=='DDQN' else 6000)
-        b64c1=next((r for r in D['b64_c1'][alg]['rows'] if int(fn(r.get('episode'),r.get('checkpoint_episode'),0) or 0)==int(b64ep)),{})
+        b64c1=next((r for r in D['b64_c1'][alg]['rows'] if int(fn(r.get('checkpoint_episode'),r.get('episode')) or 0)==int(b64ep)),{})
         # B128 selected dev300 average from selm / rows
         tr128=D['train'][alg]['b128']['last500_reward']; tr64=D['train'][alg]['b64']['last500_reward']
         row64={'Algorithm':AMETA[alg]['b64'],'Batch Size':64,'C1 Selected Checkpoint/Episode':f"Ep{b64ep}",'Dev-300 Average Reward':fn(b64c1.get('dev300_avg_reward'),b64c1.get('average_reward')),'Val-Seen Average Reward':fn(m64.get('avg_reward')),'Val-Seen SR (%)':fn(m64.get('sr_pct')),'Successful Single-step Latency (ms)':fn(m64.get('L_success_ms')),'Successful Cumulative Latency (ms)':fn(m64.get('C_success_ms')),'SLE':fn(m64.get('sle')),'Max Node Share':fn(m64.get('max_node_share')),'Action Entropy':fn(m64.get('aggregate_normalized_entropy')),'Training Reward last500':tr64}

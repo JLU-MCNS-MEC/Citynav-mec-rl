@@ -1,0 +1,225 @@
+{
+  "schema": "k11a_b128_closed_loop_completion_manifest_v1",
+  "time": "2026-12-29 21:55:39",
+  "experiment": "K11-A-B128-Closed-Loop",
+  "complete": true,
+  "c1_done": true,
+  "val_done": true,
+  "algorithms": {
+    "DDQN": {
+      "algorithm_id": "ddqn_b128",
+      "selected_episode": 4000,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDQN-D3-B128/stage_4000.pt",
+      "checkpoint_sha256": "2f6b51765b6a11011d509eac0491c171fa8936cd8d12084b1b9854a7b8a33e8a",
+      "val_metrics": {
+        "algorithm_key": "ddqn",
+        "algorithm_id": "ddqn_b128",
+        "algorithm": "DDQN-D3-B128",
+        "batch_size": "128",
+        "selected_checkpoint_episode": "4000",
+        "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDQN-D3-B128/stage_4000.pt",
+        "checkpoint_sha256": "2f6b51765b6a11011d509eac0491c171fa8936cd8d12084b1b9854a7b8a33e8a",
+        "C1_candidates": "3500,4000,4500,5000,5500,6000",
+        "result_source": "new_b128_closed_loop_val_seen_20261229",
+        "source_val_journal_path": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/b128_closed_loop/val_seen/ddqn_b128/ep4000/journal.jsonl",
+        "source_val_journal_sha256": "d7689e0282479fa77635cd2b84bed22d798ca7e4cc554ceac70593dbc4e6c7eb",
+        "source_val_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/b128_closed_loop/val_seen/ddqn_b128/ep4000",
+        "n_tasks": "2498",
+        "n_success": "1127",
+        "n_failure": "1371",
+        "n_zero_service": "0",
+        "avg_reward": "0.6331718730746125",
+        "sr": "0.4511609287429944",
+        "sr_pct": "45.11609287429944",
+        "L_success_ms": "134.912075655411",
+        "C_success_ms": "5946.481817925178",
+        "sle": "0.3142100497024786",
+        "SLE": "0.3142100497024786",
+        "sle_per_task": "0.31421004970247857",
+        "sle_formula_abs_diff": "5.551115123125783e-17",
+        "sle_swse_per_task_sum_div_n": "0.3142100497024783",
+        "sle_swse_sr_formula": "0.3142100497024786",
+        "sle_swse_formula_abs_diff": "3.3306690738754696e-16",
+        "avg_navigation_steps": "64.40272217774219",
+        "success_avg_navigation_steps": "42.47293700088731",
+        "max_node_share": "0.322150946680093",
+        "aggregate_normalized_entropy": "0.8217481274024061",
+        "aggregate_hhi": "0.18911891990291507",
+        "max_node_share_manual": "0.322150946680093",
+        "normalized_entropy_manual": "0.8217481274024061",
+        "most_selected_mec_node": "9",
+        "high_concentration_task_share": "0.2209767814251401",
+        "mec_counts": "{\"0\": 4005, \"1\": 24438, \"2\": 2090, \"3\": 4450, \"4\": 9576, \"5\": 30516, \"6\": 20564, \"7\": 2492, \"8\": 10920, \"9\": 51827}",
+        "expert_counts": "{\"large\": 61403, \"medium\": 45002, \"small\": 34521, \"tm\": 15370, \"ts\": 4582}",
+        "node_selection_ratios": "{\"0\": 0.024894640659381642, \"1\": 0.15190392719949278, \"2\": 0.012991210731113017, \"3\": 0.02766071184375738, \"4\": 0.0595233655316451, \"5\": 0.18968410845485398, \"6\": 0.12782356816966894, \"7\": 0.015489998632504134, \"8\": 0.06787752209749003, \"9\": 0.322150946680093}",
+        "expert_selection_ratios": "{\"large\": 0.3816743122117381, \"medium\": 0.27972749536916175, \"small\": 0.21457874911423563, \"tm\": 0.0955382339412474, \"ts\": 0.02848120936361715}",
+        "failure_reason_distribution": "{\"premature_stop\": 195, \"success\": 1127, \"out_of_bounds\": 1149, \"step_cap\": 27}",
+        "reward_formula_max_abs_error": "6.661338147750939e-16",
+        "recompute_vs_complete_max_abs_diff": "3.3306690738754696e-16",
+        "audit_pass": "True",
+        "unique_task_ids": "2498"
+      },
+      "val_audit": true
+    },
+    "DQN": {
+      "algorithm_id": "dqn_b128",
+      "selected_episode": 6000,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DQN-B128/stage_6000.pt",
+      "checkpoint_sha256": "6dbb7958621496ed6a22f392f582050b83486880e8bb6c522cab2b90766cc2cd",
+      "val_metrics": {
+        "algorithm_key": "dqn",
+        "algorithm_id": "dqn_b128",
+        "algorithm": "Standard-DQN-B128",
+        "batch_size": "128",
+        "selected_checkpoint_episode": "6000",
+        "checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DQN-B128/stage_6000.pt",
+        "checkpoint_sha256": "6dbb7958621496ed6a22f392f582050b83486880e8bb6c522cab2b90766cc2cd",
+        "C1_candidates": "3500,4000,4500,5000,5500,6000",
+        "result_source": "new_b128_closed_loop_val_seen_20261229",
+        "source_val_journal_path": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/b128_closed_loop/val_seen/dqn_b128/ep6000/journal.jsonl",
+        "source_val_journal_sha256": "c2aadad4fc97be7597667543656a78f7cb59dfabaf3781246c4ae99e3de24bcc",
+        "source_val_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/b128_closed_loop/val_seen/dqn_b128/ep6000",
+        "n_tasks": "2498",
+        "n_success": "1265",
+        "n_failure": "1233",
+        "n_zero_service": "0",
+        "avg_reward": "0.6572743291849092",
+        "sr": "0.5064051240992794",
+        "sr_pct": "50.64051240992794",
+        "L_success_ms": "125.8541758744983",
+        "C_success_ms": "6002.569612027079",
+        "sle": "0.3630054251069692",
+        "SLE": "0.3630054251069692",
+        "sle_per_task": "0.36300542510696926",
+        "sle_formula_abs_diff": "5.551115123125783e-17",
+        "sle_swse_per_task_sum_div_n": "0.3630054251069695",
+        "sle_swse_sr_formula": "0.3630054251069692",
+        "sle_swse_formula_abs_diff": "2.7755575615628914e-16",
+        "avg_navigation_steps": "72.53923138510808",
+        "success_avg_navigation_steps": "46.899604743083",
+        "max_node_share": "0.37403354249101833",
+        "aggregate_normalized_entropy": "0.7598325430059645",
+        "aggregate_hhi": "0.2196940352782894",
+        "max_node_share_manual": "0.37403354249101833",
+        "normalized_entropy_manual": "0.7598325430059646",
+        "most_selected_mec_node": "5",
+        "high_concentration_task_share": "0.24739791833466773",
+        "mec_counts": "{\"0\": 15785, \"1\": 1134, \"2\": 21895, \"3\": 2146, \"4\": 234, \"5\": 67776, \"6\": 2956, \"7\": 35343, \"8\": 11876, \"9\": 22058}",
+        "expert_counts": "{\"large\": 22292, \"medium\": 4090, \"small\": 83561, \"tm\": 14022, \"ts\": 57238}",
+        "node_selection_ratios": "{\"0\": 0.08711224427851635, \"1\": 0.006258174533534213, \"2\": 0.12083133281457813, \"3\": 0.011843071030832823, \"4\": 0.0012913693481895994, \"5\": 0.37403354249101833, \"6\": 0.016313195697642974, \"7\": 0.19504643962848298, \"8\": 0.06553975375683625, \"9\": 0.12173087642036831}",
+        "expert_selection_ratios": "{\"large\": 0.12302224576855791, \"medium\": 0.02257137023117719, \"small\": 0.4611457867695347, \"tm\": 0.07738282478766907, \"ts\": 0.3158777724430611}",
+        "failure_reason_distribution": "{\"premature_stop\": 209, \"success\": 1265, \"out_of_bounds\": 841, \"step_cap\": 183}",
+        "reward_formula_max_abs_error": "7.216449660063518e-16",
+        "recompute_vs_complete_max_abs_diff": "2.7755575615628914e-16",
+        "audit_pass": "True",
+        "unique_task_ids": "2498"
+      },
+      "val_audit": true
+    }
+  },
+  "n_tasks_dev300": 3600,
+  "n_tasks_val_seen": 4996,
+  "total_new_closed_loop_tasks": 8596,
+  "report": "K11A_B128_DDQN_DQN_CLOSED_LOOP_FINAL_REPORT.md",
+  "figures_manifest": "plots/plots_manifest.json",
+  "checkpoint_manifest": "audit/checkpoint_manifest.csv",
+  "acceptance_pass": false,
+  "acceptance": [
+    {
+      "check": "DDQN-B128实际配置核验通过（1000×6、6000 ep、batch128、fixed LR1e-3、hidden3×256、true Double DQN）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "DQN-B128实际配置核验通过（1000×6、6000 ep、batch128、fixed LR1e-3、hidden3×256、Standard DQN target）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "DDPG仍使用D2-B64（未替换为B128）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "未重复训练已完成的算法",
+      "pass": true,
+      "detail": {
+        "retrained": [],
+        "note": "only closed-loop C1/Val-Seen evaluations executed on existing B128 checkpoints; 1500x4 untouched"
+      }
+    },
+    {
+      "check": "两算法共12组Dev-300完整记录且每组均为300条任务",
+      "pass": true,
+      "detail": {
+        "DDQN": 6,
+        "DQN": 6
+      }
+    },
+    {
+      "check": "C1候选范围严格为3500,4000,4500,5000,5500,6000六个指定点",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "两算法均按Dev-300未四舍五入平均奖励选择checkpoint（SLE/SR仅用于平局规则且未用于主选择）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "DDQN-B128完成2498条Val-Seen（无分片、无重复遗漏、audit_pass）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "DQN-B128完成2498条Val-Seen（无分片、无重复遗漏、audit_pass）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "全部指标可从逐任务记录独立复算（B128 per-task重算与metrics一致；B64 per-task/CSV核验一致）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "SLE两种计算方式一致（SR*(1-0.9*L/400) 与 per-task sum(S_i*R_i)/2498，误差≤1e-7）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "完成B64与B128闭环效果对比（ΔTrainingReward/ΔAvgReward/ΔSR/ΔL/ΔC/ΔSLE）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "完成正式六DRL+三固定策略九策略汇总（独立新汇总，未覆盖历史版本）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "所有图表（Figure1–5及Figure4左右单独高清图）及复现代码完整",
+      "pass": true,
+      "detail": {
+        "n_figures": 7
+      }
+    },
+    {
+      "check": "最终报告已生成",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "GitHub推送及远端验证成功（Stage1/2/3）",
+      "pass": false,
+      "detail": "pending Stage3 push"
+    },
+    {
+      "check": "未影响1500×4正常训练（未暂停/未修改配置，1500×4进程继续运行或按原计划完成）",
+      "pass": true,
+      "detail": {
+        "scheduler": "shared only; no pause/kill of 1500x4; extra eval jobs wait for free resources"
+      }
+    }
+  ],
+  "github": {}
+}
