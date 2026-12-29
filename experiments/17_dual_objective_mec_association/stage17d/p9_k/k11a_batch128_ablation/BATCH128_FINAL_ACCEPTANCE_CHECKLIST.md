@@ -1,6 +1,6 @@
 # Batch128 Final Acceptance Checklist
 
-Generated: 2026-12-29 13:35:29
+Generated: 2026-12-29 13:39:19
 
 - [x] 三组 Batch128 均 fresh Ep0 seed42（未加载B64权重/优化器/replay/RNG）
 - [x] 三组均完整训练6000 episode、history连续1..6000，总计18000条有效记录
@@ -14,6 +14,6 @@ Generated: 2026-12-29 13:35:29
 - [x] 完整per-episode原始/归一化日志、12个per-500窗口统计、DDQN/DQN/DDPG诊断字段及训练导出齐全
 - [x] B64与B128历史基线数值由原始日志独立重算（非硬编码抄录）
 - [x] 独立最终报告与验收清单已生成
-- [ ] GitHub关键交付物推送并远端验证（Stage C0/C1/C2） — pending Stage C2 push/remote verify
+- [x] GitHub关键交付物推送并远端验证（Stage C0/C1/C2）
 
 Overall: INCOMPLETE

@@ -1,7 +1,7 @@
 # K11A_BATCH128_ABLATION_FINAL_REPORT
 
 - 实验：`K11-A-Batch128-Ablation`（独立目录 `k11a_batch128_ablation`）；branch `exp/citynav-mec-fixed50m-topdown`
-- 生成时间：2026-12-29 13:35:29；范围：DDQN-D3-B128 / DQN-B128 / DDPG-D2-B128 单变量 Batch Size=128 消融（原1000×6任务/order，fresh Ep0 seed42，6000 episodes，共18000条训练记录）
+- 生成时间：2026-12-29 13:39:19；范围：DDQN-D3-B128 / DQN-B128 / DDPG-D2-B128 单变量 Batch Size=128 消融（原1000×6任务/order，fresh Ep0 seed42，6000 episodes，共18000条训练记录）
 - 核心原则：仅将 batch_size 64→128；学习率保持原值（DDQN 1e-3、DQN 1e-3、DDPG 5e-5固定），不得统一为1e-4；不加载B64权重/优化器/replay/exploration；不做Batch128闭环测试；单seed结果不声称统计显著性。
 
 ## 一、结论先行：8个关键问题回答
@@ -79,4 +79,4 @@
 - [PASS] 完整per-episode原始/归一化日志、12个per-500窗口统计、DDQN/DQN/DDPG诊断字段及训练导出齐全
 - [PASS] B64与B128历史基线数值由原始日志独立重算（非硬编码抄录）
 - [PASS] 独立最终报告与验收清单已生成
-- [PENDING/FAIL] GitHub关键交付物推送并远端验证（Stage C0/C1/C2）
+- [PASS] GitHub关键交付物推送并远端验证（Stage C0/C1/C2）
