@@ -1,14 +1,14 @@
 # BATCH128_RUNTIME_VALIDATION — 实际 Batch Size / 优化器 / 更新频率校验
 
-Generated: 2026-12-29 09:52:06
+Generated: 2026-12-29 13:33:37
 
 所有数值直接读取正式训练 `updates.jsonl` / `history.jsonl` / checkpoint config 与 trainer 运行时断言；非静态推断。
 
 | 算法 | 状态 | 已记录更新的batch | 首更新batch | 首更新network shape | tensor首维 | actor/critic batch | optimizer lr(实际/期望) | 更新频率/无梯度累积 | 失败文件 |
 |---|---|---:|---:|---|---|---|---|---|---|
-| DDQN | PASS | 5519 | 128 | [128, 159] | [[128, 159], [128, 10], [128], [128], [128, 159], [128, 10], [128]] | actor=None, critic=128 | {'opt': [0.001]} / 0.001 | {'global_step': 24078, 'updates': 5519, 'warmup_assumed': 2000, 'first_update_global_step': 2004, 'first_update_step_mod_update_every_4': True, 'updates_le_global_step_over_4': True, 'update_every': 4, 'no_grad_accumulation_equivalent_batch': True} | [] |
-| DQN | PASS | 117 | 128 | [128, 159] | [[128, 159], [128, 10], [128], [128], [128, 159], [128, 10], [128]] | actor=None, critic=128 | {'opt': [0.001]} / 0.001 | {'global_step': 2468, 'updates': 117, 'warmup_assumed': 2000, 'first_update_global_step': 2004, 'first_update_step_mod_update_every_4': True, 'updates_le_global_step_over_4': True, 'update_every': 4, 'no_grad_accumulation_equivalent_batch': True} | [] |
-| DDPG | PASS | 5780 | 128 | [128, 159] | [[128, 159], [128, 10], [128], [128], [128, 159], [128, 10], [128]] | actor=128, critic=128 | {'opt_q': [5e-05], 'opt_pi': [5e-05]} / 5e-05 | {'global_step': 24962, 'updates': 5741, 'warmup_assumed': 2000, 'first_update_global_step': 2000, 'first_update_step_mod_update_every_4': True, 'updates_le_global_step_over_4': True, 'update_every': 4, 'no_grad_accumulation_equivalent_batch': True} | [] |
+| DDQN | PASS | 98592 | 128 | [128, 159] | [[128, 159], [128, 10], [128], [128], [128, 159], [128, 10], [128]] | actor=None, critic=128 | {'opt': [0.001]} / 0.001 | {'global_step': 396368, 'updates': 98592, 'warmup_assumed': 2000, 'first_update_global_step': 2004, 'first_update_step_mod_update_every_4': True, 'updates_le_global_step_over_4': True, 'update_every': 4, 'no_grad_accumulation_equivalent_batch': True} | [] |
+| DQN | PASS | 101744 | 128 | [128, 159] | [[128, 159], [128, 10], [128], [128], [128, 159], [128, 10], [128]] | actor=None, critic=128 | {'opt': [0.001]} / 0.001 | {'global_step': 408977, 'updates': 101744, 'warmup_assumed': 2000, 'first_update_global_step': 2004, 'first_update_step_mod_update_every_4': True, 'updates_le_global_step_over_4': True, 'update_every': 4, 'no_grad_accumulation_equivalent_batch': True} | [] |
+| DDPG | PASS | 101774 | 128 | [128, 159] | [[128, 159], [128, 10], [128], [128], [128, 159], [128, 10], [128]] | actor=128, critic=128 | {'opt_q': [5e-05], 'opt_pi': [5e-05]} / 5e-05 | {'global_step': 409092, 'updates': 101774, 'warmup_assumed': 2000, 'first_update_global_step': 2000, 'first_update_step_mod_update_every_4': True, 'updates_le_global_step_over_4': True, 'update_every': 4, 'no_grad_accumulation_equivalent_batch': True} | [] |
 
 ## 单变量证明（行为差异仅 batch_size 64→128）
 
