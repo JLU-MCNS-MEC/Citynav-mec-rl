@@ -1,0 +1,1765 @@
+{
+  "schema": "k11a_task_scale_final_audit_v1",
+  "time": "2026-12-29 19:32:12",
+  "experiment": "K11-A-Task-Scale-1500x4-And-C1-6000",
+  "status": "pre_push_ready",
+  "route_a": {
+    "c1": {
+      "PPO": {
+        "selected_episode": 5500,
+        "selected_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/stage_5500.pt",
+        "selected_checkpoint_sha256": "8a94bfd8b90deebbfe58e6c612a1f7cbcaa38abd55367bac251da74dd4bd0eb9",
+        "dev300_avg_reward": 0.7001124425284454
+      },
+      "SAC": {
+        "selected_episode": 4000,
+        "selected_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_td3_sac_hyperparam/runs/K11-A-SAC-S3-Eta03-AlphaMax003/stage_4000.pt",
+        "selected_checkpoint_sha256": "d69959e53ec0459ccc5417e828461649e2ee258d590d43179cc90be3ecff43d1",
+        "dev300_avg_reward": 0.698223684245143
+      },
+      "DDQN": {
+        "selected_episode": 4500,
+        "selected_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000/stage_4500.pt",
+        "selected_checkpoint_sha256": "e608d0e2b2cb88bb49eae723d3c74b17a81f604c83dd6ad1b3480037bb4da447",
+        "dev300_avg_reward": 0.669964317695947
+      },
+      "DDPG": {
+        "selected_episode": 6000,
+        "selected_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR5e5-6000/stage_6000.pt",
+        "selected_checkpoint_sha256": "8c2e54c88e552c0640da692e86d748765f9bbd8eb791b7ebfb7f2282a687fe61",
+        "dev300_avg_reward": 0.6898962182735826
+      },
+      "DQN": {
+        "selected_episode": 6000,
+        "selected_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000/stage_6000.pt",
+        "selected_checkpoint_sha256": "0cfd17f98f087ec7eec17008c73e5d2463b0d834d388dd4dc184f1d04f5cacb0",
+        "dev300_avg_reward": 0.6418672780011515
+      },
+      "TD3": {
+        "selected_episode": 3500,
+        "selected_checkpoint_path": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/stage_3500.pt",
+        "selected_checkpoint_sha256": "767c64db7564ecdc7a11d681482342428d863c3442ec9e698a67e4304b414433",
+        "dev300_avg_reward": 0.6229209586567609
+      }
+    },
+    "val_seen": {
+      "PPO": {
+        "avg_reward": 0.6985019334389014,
+        "sr_pct": 54.12329863891113,
+        "L_success_ms": 112.80423824405446,
+        "C_success_ms": 5710.219383226449,
+        "sle": 0.4038628932192099,
+        "checkpoint_episode": 5500,
+        "result_source": "reused_k11a_ppo_e_lr5_val_seen_verified"
+      },
+      "SAC": {
+        "avg_reward": 0.697344641718776,
+        "sr_pct": 43.67493995196157,
+        "L_success_ms": 106.91233173209864,
+        "C_success_ms": 4305.602189352545,
+        "sle": 0.3316881319778346,
+        "checkpoint_episode": 4000,
+        "result_source": "reused_k11a_baseline_completion_val_seen_verified"
+      },
+      "DDQN": {
+        "avg_reward": 0.655474772727445,
+        "sr_pct": 50.08006405124099,
+        "L_success_ms": 125.30506750197017,
+        "C_success_ms": 6241.617338611156,
+        "sle": 0.35960670986742577,
+        "checkpoint_episode": 4500,
+        "result_source": "reused_k11a_baseline_completion_val_seen_verified"
+      },
+      "DDPG": {
+        "avg_reward": 0.6868586959591944,
+        "sr_pct": 45.07606084867894,
+        "L_success_ms": 116.09550495655327,
+        "C_success_ms": 4864.568481710289,
+        "sle": 0.33301522745899614,
+        "checkpoint_episode": 6000,
+        "result_source": "new_route_a_val_seen_20261229"
+      },
+      "DQN": {
+        "avg_reward": 0.6340014192894222,
+        "sr_pct": 54.80384307445957,
+        "L_success_ms": 138.04104304488223,
+        "C_success_ms": 7113.3254256333485,
+        "sle": 0.37782188837510067,
+        "checkpoint_episode": 6000,
+        "result_source": "new_route_a_val_seen_20261229"
+      },
+      "TD3": {
+        "avg_reward": 0.6081866908251219,
+        "sr_pct": 41.79343474779824,
+        "L_success_ms": 144.9440854627018,
+        "C_success_ms": 6103.170105613283,
+        "sle": 0.28163584597602614,
+        "checkpoint_episode": 3500,
+        "result_source": "reused_k11a_td3_c1_late_val_seen_verified"
+      },
+      "Min-Latency": {
+        "avg_reward": 0.7450308631622701,
+        "sr_pct": 48.238590872698154,
+        "L_success_ms": 91.03144414844016,
+        "C_success_ms": 4265.801808364822,
+        "sle": 0.3835832654333633,
+        "checkpoint_episode": "",
+        "result_source": "historical_fixed_policy_journal_audited_reused"
+      },
+      "Max-Quality-SR": {
+        "avg_reward": 0.5672150726216132,
+        "sr_pct": 58.32666132906324,
+        "L_success_ms": 171.98983701423293,
+        "C_success_ms": 8887.206871784561,
+        "sle": 0.3575557713403086,
+        "checkpoint_episode": "",
+        "result_source": "historical_fixed_policy_journal_audited_reused"
+      },
+      "RAGA-SR": {
+        "avg_reward": 0.744879345922876,
+        "sr_pct": 49.03923138510808,
+        "L_success_ms": 91.06767850684157,
+        "C_success_ms": 4256.592028314856,
+        "sle": 0.38990981229604393,
+        "checkpoint_episode": "",
+        "result_source": "historical_fixed_policy_journal_audited_reused"
+      }
+    }
+  },
+  "route_b": {
+    "PPO": {
+      "final_training_reward_5501_6000": 0.6705444200969706,
+      "final_window_5501_6000": {
+        "n": 500,
+        "episode_start": 5501,
+        "episode_end": 6000,
+        "reward_mean": 0.6705444200969706,
+        "reward_std": 0.09041901229972024,
+        "sr": 0.546,
+        "successful_single_step_latency_ms": 124.53348900143907,
+        "successful_cumulative_latency_ms": 5754.842440249344,
+        "training_sle": 0.3930106087617321,
+        "max_node_share_mean": 0.6407965622486429,
+        "action_entropy_mean": 0.38981542472700237,
+        "n_success": 273
+      },
+      "final_m100": 0.6776398711450585,
+      "final_m200": 0.6752174830144608,
+      "env_steps": 423809,
+      "updates": 206,
+      "training_time_sec": 13448.608420848846
+    },
+    "SAC": {
+      "final_training_reward_5501_6000": 0.687407921459376,
+      "final_window_5501_6000": {
+        "n": 500,
+        "episode_start": 5501,
+        "episode_end": 6000,
+        "reward_mean": 0.687407921459376,
+        "reward_std": 0.07528429828728847,
+        "sr": 0.458,
+        "successful_single_step_latency_ms": 112.01019724947,
+        "successful_cumulative_latency_ms": 4183.453093655225,
+        "training_sle": 0.34257349173442114,
+        "max_node_share_mean": 0.5724615772720467,
+        "action_entropy_mean": 0.45793374372039614,
+        "n_success": 229
+      },
+      "final_m100": 0.6868466174061993,
+      "final_m200": 0.683787106739618,
+      "env_steps": 364478,
+      "updates": 90620,
+      "training_time_sec": 16417.662172079086
+    },
+    "DDQN": {
+      "final_training_reward_5501_6000": 0.6180276540799027,
+      "final_window_5501_6000": {
+        "n": 500,
+        "episode_start": 5501,
+        "episode_end": 6000,
+        "reward_mean": 0.6180276540799027,
+        "reward_std": 0.10494690808332856,
+        "sr": 0.554,
+        "successful_single_step_latency_ms": 146.8882635321055,
+        "successful_cumulative_latency_ms": 6653.898988184101,
+        "training_sle": 0.3709037795072305,
+        "max_node_share_mean": 0.5776604867647024,
+        "action_entropy_mean": 0.46529417848653865,
+        "n_success": 277
+      },
+      "final_m100": 0.6151440865612593,
+      "final_m200": 0.61670790029293,
+      "env_steps": 403202,
+      "updates": 100300,
+      "training_time_sec": 16153.461114883423
+    },
+    "DDPG": {
+      "final_training_reward_5501_6000": 0.6903355575041196,
+      "final_window_5501_6000": {
+        "n": 500,
+        "episode_start": 5501,
+        "episode_end": 6000,
+        "reward_mean": 0.6903355575041196,
+        "reward_std": 0.08131242489776512,
+        "sr": 0.526,
+        "successful_single_step_latency_ms": 116.02178050799012,
+        "successful_cumulative_latency_ms": 5150.172921991222,
+        "training_sle": 0.3886882227687937,
+        "max_node_share_mean": 0.6621135210572348,
+        "action_entropy_mean": 0.35948837442819614,
+        "n_success": 263
+      },
+      "final_m100": 0.6979473439556798,
+      "final_m200": 0.6925498721265577,
+      "env_steps": 403176,
+      "updates": 100295,
+      "training_time_sec": 17999.15843820572
+    },
+    "DQN": {
+      "final_training_reward_5501_6000": 0.6160999070715623,
+      "final_window_5501_6000": {
+        "n": 500,
+        "episode_start": 5501,
+        "episode_end": 6000,
+        "reward_mean": 0.6160999070715623,
+        "reward_std": 0.10140311706924018,
+        "sr": 0.512,
+        "successful_single_step_latency_ms": 147.23050221240902,
+        "successful_cumulative_latency_ms": 6585.794632463067,
+        "training_sle": 0.34239046145130475,
+        "max_node_share_mean": 0.5458044512422219,
+        "action_entropy_mean": 0.4975779379229912,
+        "n_success": 256
+      },
+      "final_m100": 0.630278719008163,
+      "final_m200": 0.6140497818054135,
+      "env_steps": 416616,
+      "updates": 103654,
+      "training_time_sec": 17855.151640176773
+    },
+    "TD3": {
+      "final_training_reward_5501_6000": 0.6023220219430333,
+      "final_window_5501_6000": {
+        "n": 500,
+        "episode_start": 5501,
+        "episode_end": 6000,
+        "reward_mean": 0.6023220219430333,
+        "reward_std": 0.11070271603967738,
+        "sr": 0.43,
+        "successful_single_step_latency_ms": 151.3885731266196,
+        "successful_cumulative_latency_ms": 6094.826995312412,
+        "training_sle": 0.28353155549999554,
+        "max_node_share_mean": 0.9565023772769792,
+        "action_entropy_mean": 0.08666642773139023,
+        "n_success": 215
+      },
+      "final_m100": 0.5994427383999787,
+      "final_m200": 0.6011533965765578,
+      "env_steps": 370672,
+      "updates": 92169,
+      "training_time_sec": 12665.83294081688
+    }
+  },
+  "comparison_1000x6_vs_1500x4": [
+    {
+      "Algorithm": "PPO",
+      "Network/Hyperparams": "same formal baseline config (only task scale 1500x4)",
+      "1000x6_TrainingReward_5501_6000": 0.6736111802188429,
+      "1500x4_TrainingReward_5501_6000": 0.6705444200969706,
+      "Delta_TrainingReward": -0.0030667601218723473,
+      "1000x6_SR_pct": 53.6,
+      "1500x4_SR_pct": 54.6,
+      "Delta_SR_pp": 1.0000000000000009,
+      "1000x6_L_success_ms": 123.45446919669625,
+      "1500x4_L_success_ms": 124.53348900143907,
+      "Delta_L_success_ms": 1.0790198047428134,
+      "1000x6_TrainingSLE": 0.3871139101487844,
+      "1500x4_TrainingSLE": 0.3930106087617321,
+      "Delta_TrainingSLE": 0.005896698612947726,
+      "1000x6_RewardStd_5501_6000": 0.08013500327839451,
+      "1500x4_RewardStd_5501_6000": 0.09041901229972024,
+      "Delta_RewardStd": 0.01028400902132573,
+      "1000x6_MaxNodeShare": 0.526628137088038,
+      "1500x4_MaxNodeShare": 0.6407965622486429,
+      "Delta_MaxNodeShare": 0.11416842516060488,
+      "1000x6_ActionEntropy": 0.5195582571647092,
+      "1500x4_ActionEntropy": 0.38981542472700237,
+      "Delta_ActionEntropy": -0.1297428324377068,
+      "1000x6_FinalM100": 0.6707127762748047,
+      "1500x4_FinalM100": 0.6776398711450585,
+      "1000x6_FinalM200": 0.6650579992584389,
+      "1500x4_FinalM200": 0.6752174830144608,
+      "1000x6_ConvergenceEp_M200_within0.01": 3044,
+      "1500x4_ConvergenceEp_M200_within0.01": 3434,
+      "1000x6_LateM100Std_last500": 0.008746019547144485,
+      "1500x4_LateM100Std_last500": 0.00665596597359428,
+      "1000x6_TotalEnvSteps": 414314,
+      "1500x4_TotalEnvSteps": 423809,
+      "1000x6_TotalUpdates": 202,
+      "1500x4_TotalUpdates": 206,
+      "1000x6_TrainingTimeSec": 15822.491218328476,
+      "1500x4_TrainingTimeSec": 13448.608420848846
+    },
+    {
+      "Algorithm": "SAC",
+      "Network/Hyperparams": "same formal baseline config (only task scale 1500x4)",
+      "1000x6_TrainingReward_5501_6000": 0.6755371863150467,
+      "1500x4_TrainingReward_5501_6000": 0.687407921459376,
+      "Delta_TrainingReward": 0.011870735144329347,
+      "1000x6_SR_pct": 40.8,
+      "1500x4_SR_pct": 45.800000000000004,
+      "Delta_SR_pp": 5.000000000000004,
+      "1000x6_L_success_ms": 114.88255276709845,
+      "1500x4_L_success_ms": 112.01019724947,
+      "Delta_L_success_ms": -2.872355517628449,
+      "1000x6_TrainingSLE": 0.3025378165598036,
+      "1500x4_TrainingSLE": 0.34257349173442114,
+      "Delta_TrainingSLE": 0.040035675174617535,
+      "1000x6_RewardStd_5501_6000": 0.0853823860994961,
+      "1500x4_RewardStd_5501_6000": 0.07528429828728847,
+      "Delta_RewardStd": -0.010098087812207626,
+      "1000x6_MaxNodeShare": 0.5733794350003432,
+      "1500x4_MaxNodeShare": 0.5724615772720467,
+      "Delta_MaxNodeShare": -0.0009178577282964451,
+      "1000x6_ActionEntropy": 0.44984997552277384,
+      "1500x4_ActionEntropy": 0.45793374372039614,
+      "Delta_ActionEntropy": 0.008083768197622299,
+      "1000x6_FinalM100": 0.6738720467606114,
+      "1500x4_FinalM100": 0.6868466174061993,
+      "1000x6_FinalM200": 0.6688550574477745,
+      "1500x4_FinalM200": 0.683787106739618,
+      "1000x6_ConvergenceEp_M200_within0.01": 1802,
+      "1500x4_ConvergenceEp_M200_within0.01": 2848,
+      "1000x6_LateM100Std_last500": 0.00948929126667893,
+      "1500x4_LateM100Std_last500": 0.004406113337947568,
+      "1000x6_TotalEnvSteps": 325377,
+      "1500x4_TotalEnvSteps": 364478,
+      "1000x6_TotalUpdates": 80845,
+      "1500x4_TotalUpdates": 90620,
+      "1000x6_TrainingTimeSec": 14514.014742612839,
+      "1500x4_TrainingTimeSec": 16417.662172079086
+    },
+    {
+      "Algorithm": "DDQN",
+      "Network/Hyperparams": "same formal baseline config (only task scale 1500x4)",
+      "1000x6_TrainingReward_5501_6000": 0.6233645158760571,
+      "1500x4_TrainingReward_5501_6000": 0.6180276540799027,
+      "Delta_TrainingReward": -0.005336861796154446,
+      "1000x6_SR_pct": 45.0,
+      "1500x4_SR_pct": 55.400000000000006,
+      "Delta_SR_pp": 10.400000000000004,
+      "1000x6_L_success_ms": 136.21469042584556,
+      "1500x4_L_success_ms": 146.8882635321055,
+      "Delta_L_success_ms": 10.673573106259937,
+      "1000x6_TrainingSLE": 0.31208262594383135,
+      "1500x4_TrainingSLE": 0.3709037795072305,
+      "Delta_TrainingSLE": 0.058821153563399176,
+      "1000x6_RewardStd_5501_6000": 0.10441430776019689,
+      "1500x4_RewardStd_5501_6000": 0.10494690808332856,
+      "Delta_RewardStd": 0.0005326003231316684,
+      "1000x6_MaxNodeShare": 0.54772908643347,
+      "1500x4_MaxNodeShare": 0.5776604867647024,
+      "Delta_MaxNodeShare": 0.029931400331232427,
+      "1000x6_ActionEntropy": 0.49429796484305794,
+      "1500x4_ActionEntropy": 0.46529417848653865,
+      "Delta_ActionEntropy": -0.02900378635651929,
+      "1000x6_FinalM100": 0.630205360618486,
+      "1500x4_FinalM100": 0.6151440865612593,
+      "1000x6_FinalM200": 0.6174027810205821,
+      "1500x4_FinalM200": 0.61670790029293,
+      "1000x6_ConvergenceEp_M200_within0.01": 3203,
+      "1500x4_ConvergenceEp_M200_within0.01": 3586,
+      "1000x6_LateM100Std_last500": 0.012354516650148915,
+      "1500x4_LateM100Std_last500": 0.00836837814774428,
+      "1000x6_TotalEnvSteps": 395362,
+      "1500x4_TotalEnvSteps": 403202,
+      "1000x6_TotalUpdates": 98340,
+      "1500x4_TotalUpdates": 100300,
+      "1000x6_TrainingTimeSec": 15372.665153741837,
+      "1500x4_TrainingTimeSec": 16153.461114883423
+    },
+    {
+      "Algorithm": "DDPG",
+      "Network/Hyperparams": "same formal baseline config (only task scale 1500x4)",
+      "1000x6_TrainingReward_5501_6000": 0.6636004241113039,
+      "1500x4_TrainingReward_5501_6000": 0.6903355575041196,
+      "Delta_TrainingReward": 0.026735133392815635,
+      "1000x6_SR_pct": 43.2,
+      "1500x4_SR_pct": 52.6,
+      "Delta_SR_pp": 9.400000000000002,
+      "1000x6_L_success_ms": 122.6411717256411,
+      "1500x4_L_success_ms": 116.02178050799012,
+      "Delta_L_success_ms": -6.6193912176509855,
+      "1000x6_TrainingSLE": 0.31279278108267683,
+      "1500x4_TrainingSLE": 0.3886882227687937,
+      "Delta_TrainingSLE": 0.0758954416861169,
+      "1000x6_RewardStd_5501_6000": 0.08906500215558016,
+      "1500x4_RewardStd_5501_6000": 0.08131242489776512,
+      "Delta_RewardStd": -0.007752577257815044,
+      "1000x6_MaxNodeShare": 0.6554501871728969,
+      "1500x4_MaxNodeShare": 0.6621135210572348,
+      "Delta_MaxNodeShare": 0.006663333884337819,
+      "1000x6_ActionEntropy": 0.3596809186137891,
+      "1500x4_ActionEntropy": 0.35948837442819614,
+      "Delta_ActionEntropy": -0.00019254418559294662,
+      "1000x6_FinalM100": 0.671575476715338,
+      "1500x4_FinalM100": 0.6979473439556798,
+      "1000x6_FinalM200": 0.6640151413257069,
+      "1500x4_FinalM200": 0.6925498721265577,
+      "1000x6_ConvergenceEp_M200_within0.01": 4687,
+      "1500x4_ConvergenceEp_M200_within0.01": 3508,
+      "1000x6_LateM100Std_last500": 0.011918720963943695,
+      "1500x4_LateM100Std_last500": 0.004830629102522035,
+      "1000x6_TotalEnvSteps": 365397,
+      "1500x4_TotalEnvSteps": 403176,
+      "1000x6_TotalUpdates": 90850,
+      "1500x4_TotalUpdates": 100295,
+      "1000x6_TrainingTimeSec": 13173.823895931244,
+      "1500x4_TrainingTimeSec": 17999.15843820572
+    },
+    {
+      "Algorithm": "DQN",
+      "Network/Hyperparams": "same formal baseline config (only task scale 1500x4)",
+      "1000x6_TrainingReward_5501_6000": 0.6133958138312912,
+      "1500x4_TrainingReward_5501_6000": 0.6160999070715623,
+      "Delta_TrainingReward": 0.0027040932402710993,
+      "1000x6_SR_pct": 51.6,
+      "1500x4_SR_pct": 51.2,
+      "Delta_SR_pp": -0.40000000000000036,
+      "1000x6_L_success_ms": 145.20645660426504,
+      "1500x4_L_success_ms": 147.23050221240902,
+      "Delta_L_success_ms": 2.024045608143979,
+      "1000x6_TrainingSLE": 0.3474153038824483,
+      "1500x4_TrainingSLE": 0.34239046145130475,
+      "Delta_TrainingSLE": -0.005024842431143539,
+      "1000x6_RewardStd_5501_6000": 0.10625340438000043,
+      "1500x4_RewardStd_5501_6000": 0.10140311706924018,
+      "Delta_RewardStd": -0.004850287310760246,
+      "1000x6_MaxNodeShare": 0.5188875897661097,
+      "1500x4_MaxNodeShare": 0.5458044512422219,
+      "Delta_MaxNodeShare": 0.026916861476112164,
+      "1000x6_ActionEntropy": 0.5253551467524538,
+      "1500x4_ActionEntropy": 0.4975779379229912,
+      "Delta_ActionEntropy": -0.027777208829462552,
+      "1000x6_FinalM100": 0.6229448165303861,
+      "1500x4_FinalM100": 0.630278719008163,
+      "1000x6_FinalM200": 0.6147623200530262,
+      "1500x4_FinalM200": 0.6140497818054135,
+      "1000x6_ConvergenceEp_M200_within0.01": 3986,
+      "1500x4_ConvergenceEp_M200_within0.01": 3493,
+      "1000x6_LateM100Std_last500": 0.012515604870168983,
+      "1500x4_LateM100Std_last500": 0.010514421708602277,
+      "1000x6_TotalEnvSteps": 411878,
+      "1500x4_TotalEnvSteps": 416616,
+      "1000x6_TotalUpdates": 102469,
+      "1500x4_TotalUpdates": 103654,
+      "1000x6_TrainingTimeSec": 15214.456631422043,
+      "1500x4_TrainingTimeSec": 17855.151640176773
+    },
+    {
+      "Algorithm": "TD3",
+      "Network/Hyperparams": "same formal baseline config (only task scale 1500x4)",
+      "1000x6_TrainingReward_5501_6000": 0.5994555939336617,
+      "1500x4_TrainingReward_5501_6000": 0.6023220219430333,
+      "Delta_TrainingReward": 0.0028664280093716465,
+      "1000x6_SR_pct": 40.400000000000006,
+      "1500x4_SR_pct": 43.0,
+      "Delta_SR_pp": 2.599999999999997,
+      "1000x6_L_success_ms": 147.70224716636199,
+      "1500x4_L_success_ms": 151.3885731266196,
+      "Delta_L_success_ms": 3.6863259602576193,
+      "1000x6_TrainingSLE": 0.26973865732577695,
+      "1500x4_TrainingSLE": 0.28353155549999554,
+      "Delta_TrainingSLE": 0.013792898174218582,
+      "1000x6_RewardStd_5501_6000": 0.11460033502328415,
+      "1500x4_RewardStd_5501_6000": 0.11070271603967738,
+      "Delta_RewardStd": -0.003897618983606771,
+      "1000x6_MaxNodeShare": 0.9545825895019493,
+      "1500x4_MaxNodeShare": 0.9565023772769792,
+      "Delta_MaxNodeShare": 0.0019197877750298797,
+      "1000x6_ActionEntropy": 0.08990118730004683,
+      "1500x4_ActionEntropy": 0.08666642773139023,
+      "Delta_ActionEntropy": -0.0032347595686565978,
+      "1000x6_FinalM100": 0.5995407305264294,
+      "1500x4_FinalM100": 0.5994427383999787,
+      "1000x6_FinalM200": 0.5900151172777485,
+      "1500x4_FinalM200": 0.6011533965765578,
+      "1000x6_ConvergenceEp_M200_within0.01": 1522,
+      "1500x4_ConvergenceEp_M200_within0.01": 2233,
+      "1000x6_LateM100Std_last500": 0.015426467406464365,
+      "1500x4_LateM100Std_last500": 0.0077316269818465564,
+      "1000x6_TotalEnvSteps": 374645,
+      "1500x4_TotalEnvSteps": 370672,
+      "1000x6_TotalUpdates": 93162,
+      "1500x4_TotalUpdates": 92169,
+      "1000x6_TrainingTimeSec": 12105.555815696716,
+      "1500x4_TrainingTimeSec": 12665.83294081688
+    }
+  ],
+  "td3_offline_probe": {
+    "T0_1000x6": {
+      "available_episodes": [
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "max_node_share": {
+        "3000": 1.0,
+        "3500": 1.0,
+        "4000": 1.0,
+        "4500": 1.0,
+        "5000": 1.0,
+        "5500": 1.0,
+        "6000": 1.0
+      },
+      "normalized_action_entropy": {
+        "3000": -0.0,
+        "3500": -0.0,
+        "4000": -0.0,
+        "4500": -0.0,
+        "5000": -0.0,
+        "5500": -0.0,
+        "6000": -0.0
+      },
+      "collapse_risk_flag": {
+        "3000": true,
+        "3500": true,
+        "4000": true,
+        "4500": true,
+        "5000": true,
+        "5500": true,
+        "6000": true
+      },
+      "top1_node": {
+        "3000": "node5",
+        "3500": "node5",
+        "4000": "node5",
+        "4500": "node5",
+        "5000": "node5",
+        "5500": "node5",
+        "6000": "node5"
+      }
+    },
+    "TD3_1500x4": {
+      "available_episodes": [
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "max_node_share": {
+        "3000": 1.0,
+        "3500": 1.0,
+        "4000": 1.0,
+        "4500": 1.0,
+        "5000": 1.0,
+        "5500": 1.0,
+        "6000": 1.0
+      },
+      "normalized_action_entropy": {
+        "3000": -0.0,
+        "3500": -0.0,
+        "4000": -0.0,
+        "4500": -0.0,
+        "5000": -0.0,
+        "5500": -0.0,
+        "6000": -0.0
+      },
+      "collapse_risk_flag": {
+        "3000": true,
+        "3500": true,
+        "4000": true,
+        "4500": true,
+        "5000": true,
+        "5500": true,
+        "6000": true
+      },
+      "top1_node": {
+        "3000": "node5",
+        "3500": "node5",
+        "4000": "node5",
+        "4500": "node5",
+        "5000": "node5",
+        "5500": "node5",
+        "6000": "node5"
+      }
+    }
+  },
+  "manifest_summary": {
+    "n_new_training_files": 120,
+    "n_route_a_candidates": 36,
+    "n_selected_copies": 6,
+    "n_unique_paths": 162,
+    "all_route_b_exist": true,
+    "all_route_a_exist": true,
+    "all_recorded_candidate_sha_match": true,
+    "total_route_b_checkpoint_bytes": 9933260552
+  },
+  "acceptance_summary": {
+    "all_pre_push_checks_pass": true,
+    "github_remote_verified": false,
+    "all_mandatory_checks_pass_final": false
+  },
+  "mandatory_checks": {
+    "路线A：六种正式DRL配置与指定历史配置一致（含环境/奖励/复用/新训练配置审计）": {
+      "pass": true,
+      "detail": {
+        "config_issues": [],
+        "inventory_36_exist": true,
+        "env_consistency_pass": true
+      }
+    },
+    "路线A：六种算法均有Episode 1–6000完整训练记录": {
+      "pass": true,
+      "detail": {
+        "PPO": {
+          "rows": 6000,
+          "ep_min": 1,
+          "ep_max": 6000,
+          "unique": 6000,
+          "contiguous": true
+        },
+        "SAC": {
+          "rows": 6000,
+          "ep_min": 1,
+          "ep_max": 6000,
+          "unique": 6000,
+          "contiguous": true
+        },
+        "DDQN": {
+          "rows": 6000,
+          "ep_min": 1,
+          "ep_max": 6000,
+          "unique": 6000,
+          "contiguous": true
+        },
+        "DDPG": {
+          "rows": 6000,
+          "ep_min": 1,
+          "ep_max": 6000,
+          "unique": 6000,
+          "contiguous": true
+        },
+        "DQN": {
+          "rows": 6000,
+          "ep_min": 1,
+          "ep_max": 6000,
+          "unique": 6000,
+          "contiguous": true
+        },
+        "TD3": {
+          "rows": 6000,
+          "ep_min": 1,
+          "ep_max": 6000,
+          "unique": 6000,
+          "contiguous": true
+        }
+      }
+    },
+    "路线A：每种算法均有六个合法C1候选点[3500,4000,4500,5000,5500,6000]": {
+      "pass": true,
+      "detail": {
+        "PPO": [
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000
+        ],
+        "SAC": [
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000
+        ],
+        "DDQN": [
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000
+        ],
+        "DDPG": [
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000
+        ],
+        "DQN": [
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000
+        ],
+        "TD3": [
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000
+        ]
+      }
+    },
+    "路线A：合计36组Dev-300测评记录完整且每组300条任务、独立审计通过": {
+      "pass": true,
+      "detail": {
+        "total_rows": 36,
+        "detail": {
+          "PPO": {
+            "candidates": [
+              3500,
+              4000,
+              4500,
+              5000,
+              5500,
+              6000
+            ],
+            "best_recomputed": 5500,
+            "selected": 5500,
+            "rows": [
+              {
+                "ep": 3500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 4000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 4500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 5000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 5500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 6000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              }
+            ]
+          },
+          "SAC": {
+            "candidates": [
+              3500,
+              4000,
+              4500,
+              5000,
+              5500,
+              6000
+            ],
+            "best_recomputed": 4000,
+            "selected": 4000,
+            "rows": [
+              {
+                "ep": 3500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 4000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 4500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 5000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 5500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 6000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              }
+            ]
+          },
+          "DDQN": {
+            "candidates": [
+              3500,
+              4000,
+              4500,
+              5000,
+              5500,
+              6000
+            ],
+            "best_recomputed": 4500,
+            "selected": 4500,
+            "rows": [
+              {
+                "ep": 3500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 4000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 4500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 5000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 5500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 6000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              }
+            ]
+          },
+          "DDPG": {
+            "candidates": [
+              3500,
+              4000,
+              4500,
+              5000,
+              5500,
+              6000
+            ],
+            "best_recomputed": 6000,
+            "selected": 6000,
+            "rows": [
+              {
+                "ep": 3500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 4000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 4500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 5000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 5500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 6000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              }
+            ]
+          },
+          "DQN": {
+            "candidates": [
+              3500,
+              4000,
+              4500,
+              5000,
+              5500,
+              6000
+            ],
+            "best_recomputed": 6000,
+            "selected": 6000,
+            "rows": [
+              {
+                "ep": 3500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 4000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 4500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 5000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 5500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 6000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              }
+            ]
+          },
+          "TD3": {
+            "candidates": [
+              3500,
+              4000,
+              4500,
+              5000,
+              5500,
+              6000
+            ],
+            "best_recomputed": 3500,
+            "selected": 3500,
+            "rows": [
+              {
+                "ep": 3500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 4000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 4500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 5000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 5500,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              },
+              {
+                "ep": 6000,
+                "n_tasks": "300",
+                "audit": "True",
+                "sha_match": true,
+                "inventory_match": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "路线A：无3000及以前/6000之后checkpoint参与正式筛选；所有候选符合统一规则": {
+      "pass": true,
+      "detail": {
+        "candidates_strict": [
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000
+        ]
+      }
+    },
+    "路线A：所有正式C1选中checkpoint符合统一C1规则（最高Dev-300未舍入AvgReward，平局规则）": {
+      "pass": true,
+      "detail": {
+        "PPO": {
+          "best": 5500,
+          "selected": 5500,
+          "rule": "max unrounded Dev-300 AvgReward; tie higher SR -> lower L -> lower episode"
+        },
+        "SAC": {
+          "best": 4000,
+          "selected": 4000,
+          "rule": "max unrounded Dev-300 AvgReward; tie higher SR -> lower L -> lower episode"
+        },
+        "DDQN": {
+          "best": 4500,
+          "selected": 4500,
+          "rule": "max unrounded Dev-300 AvgReward; tie higher SR -> lower L -> lower episode"
+        },
+        "DDPG": {
+          "best": 6000,
+          "selected": 6000,
+          "rule": "max unrounded Dev-300 AvgReward; tie higher SR -> lower L -> lower episode"
+        },
+        "DQN": {
+          "best": 6000,
+          "selected": 6000,
+          "rule": "max unrounded Dev-300 AvgReward; tie higher SR -> lower L -> lower episode"
+        },
+        "TD3": {
+          "best": 3500,
+          "selected": 3500,
+          "rule": "max unrounded Dev-300 AvgReward; tie higher SR -> lower L -> lower episode"
+        }
+      }
+    },
+    "路线A：六种DRL均完成或复用合法2498条Val-Seen完整闭环（无分片、确定性、原始journal可审计）": {
+      "pass": true,
+      "detail": {
+        "PPO": {
+          "audit_pass": true,
+          "n_rows": 2498,
+          "unique_task_ids": 2498,
+          "order_match": true,
+          "per_task_rows": 2498,
+          "per_task_unique": 2498,
+          "metrics_n_tasks": "2498",
+          "result_source": "reused_k11a_ppo_e_lr5_val_seen_verified"
+        },
+        "SAC": {
+          "audit_pass": true,
+          "n_rows": 2498,
+          "unique_task_ids": 2498,
+          "order_match": true,
+          "per_task_rows": 2498,
+          "per_task_unique": 2498,
+          "metrics_n_tasks": "2498",
+          "result_source": "reused_k11a_baseline_completion_val_seen_verified"
+        },
+        "DDQN": {
+          "audit_pass": true,
+          "n_rows": 2498,
+          "unique_task_ids": 2498,
+          "order_match": true,
+          "per_task_rows": 2498,
+          "per_task_unique": 2498,
+          "metrics_n_tasks": "2498",
+          "result_source": "reused_k11a_baseline_completion_val_seen_verified"
+        },
+        "DDPG": {
+          "audit_pass": true,
+          "n_rows": 2498,
+          "unique_task_ids": 2498,
+          "order_match": true,
+          "per_task_rows": 2498,
+          "per_task_unique": 2498,
+          "metrics_n_tasks": "2498",
+          "result_source": "new_route_a_val_seen_20261229"
+        },
+        "DQN": {
+          "audit_pass": true,
+          "n_rows": 2498,
+          "unique_task_ids": 2498,
+          "order_match": true,
+          "per_task_rows": 2498,
+          "per_task_unique": 2498,
+          "metrics_n_tasks": "2498",
+          "result_source": "new_route_a_val_seen_20261229"
+        },
+        "TD3": {
+          "audit_pass": true,
+          "n_rows": 2498,
+          "unique_task_ids": 2498,
+          "order_match": true,
+          "per_task_rows": 2498,
+          "per_task_unique": 2498,
+          "metrics_n_tasks": "2498",
+          "result_source": "reused_k11a_td3_c1_late_val_seen_verified"
+        }
+      }
+    },
+    "路线A：三种固定策略Min-Latency/Max-Quality-SR/RAGA-SR历史journal已复核": {
+      "pass": true,
+      "detail": {
+        "Min-Latency": {
+          "n_tasks": "2498",
+          "unique": "2498",
+          "audit_pass": "True"
+        },
+        "Max-Quality-SR": {
+          "n_tasks": "2498",
+          "unique": "2498",
+          "audit_pass": "True"
+        },
+        "RAGA-SR": {
+          "n_tasks": "2498",
+          "unique": "2498",
+          "audit_pass": "True"
+        }
+      }
+    },
+    "路线A：九种策略（6 DRL + 3固定）五项闭环指标齐全可复算且无独立分片": {
+      "pass": true,
+      "detail": {
+        "rows": [
+          {
+            "strategy": "PPO",
+            "n_tasks": 2498,
+            "audit": true,
+            "sle_formula_ok": true
+          },
+          {
+            "strategy": "SAC",
+            "n_tasks": 2498,
+            "audit": true,
+            "sle_formula_ok": true
+          },
+          {
+            "strategy": "DDQN",
+            "n_tasks": 2498,
+            "audit": true,
+            "sle_formula_ok": true
+          },
+          {
+            "strategy": "DDPG",
+            "n_tasks": 2498,
+            "audit": true,
+            "sle_formula_ok": true
+          },
+          {
+            "strategy": "DQN",
+            "n_tasks": 2498,
+            "audit": true,
+            "sle_formula_ok": true
+          },
+          {
+            "strategy": "TD3",
+            "n_tasks": 2498,
+            "audit": true,
+            "sle_formula_ok": true
+          },
+          {
+            "strategy": "Min-Latency",
+            "n_tasks": 2498,
+            "audit": true,
+            "sle_formula_ok": true
+          },
+          {
+            "strategy": "Max-Quality-SR",
+            "n_tasks": 2498,
+            "audit": true,
+            "sle_formula_ok": true
+          },
+          {
+            "strategy": "RAGA-SR",
+            "n_tasks": 2498,
+            "audit": true,
+            "sle_formula_ok": true
+          }
+        ],
+        "sharding": "none; each job 2498 tasks in manifest order"
+      }
+    },
+    "路线A：没有使用Val-Seen反选checkpoint（SLE/SR-only/训练奖励均未用于选择）": {
+      "pass": true,
+      "detail": {
+        "rule": "maximize unrounded Dev-300 mean K10-A reward J_C1=(1/300)sum R_i over C1_CANDIDATES=[3500,4000,4500,5000,5500,6000]; tie: higher SR -> lower success single-step latency -> lower episode -> fixed algorithm order (PPO,SAC,TD3,DDQN,DDPG,DQN); SLE auxiliary only; exclude <=3000 and >6000; no Val-Seen feedback"
+      }
+    },
+    "路线B：Train1500包含1500条唯一任务且Train1500=Train1000∪Extra500（两集合空交）": {
+      "pass": true,
+      "detail": {
+        "n_train1500": 1500,
+        "unique_train1500": 1500,
+        "n_train1000": 1000,
+        "n_extra500": 500,
+        "intersection": 0
+      }
+    },
+    "路线B：原始1000与新增500任务关系已核实；与Dev-300/Val-Seen/Val-Unseen/Test数据隔离检查通过": {
+      "pass": true,
+      "detail": {
+        "n_train1000": 1000,
+        "n_extra500": 500,
+        "n_train1500": 1500,
+        "train1000_unique_keys": 1000,
+        "extra500_unique_keys": 500,
+        "train1500_unique_keys": 1500,
+        "train1000_extra_key_intersection": 0,
+        "train1000_extra_coord_intersection": 0,
+        "extra_vs_dev300_keys": 0,
+        "extra_vs_dev300_coords": 0,
+        "extra_vs_val_seen_keys": 0,
+        "extra_vs_val_seen_coords": 0,
+        "extra_vs_val_unseen_keys": 0,
+        "extra_vs_val_unseen_coords": 0,
+        "extra_vs_test_unseen_keys": 0,
+        "extra_vs_test_unseen_coords": 0,
+        "extra_vs_k4_dev_keys": 0,
+        "extra_vs_k4_dev_coords": 0,
+        "extra_validation_errors": [],
+        "extra_pool_origin": "experiments/17_dual_objective_mec_association/stage17d/p9/configs/train_tasks.json",
+        "extra_pool_sha256": "91e27f80efcee7bd87190da7cdc1c416a7755023109f35098f88b2fa10f3316a",
+        "sampling_seed": 20261229,
+        "distance_quartile_cuts": [
+          114.12832335509546,
+          184.13523571230166,
+          263.0290687172201
+        ],
+        "sampling_method": "map x start-target distance-quartile proportional stratified sampling from validated P9/P8 train4000 pool after exclusions; same design as G1 Train1000; no reward/SR used",
+        "strata_allocation_nonzero": {
+          "('birmingham_block_1', 0)": 13,
+          "('birmingham_block_1', 1)": 10,
+          "('birmingham_block_1', 2)": 17,
+          "('birmingham_block_1', 3)": 22,
+          "('birmingham_block_10', 0)": 3,
+          "('birmingham_block_10', 1)": 1,
+          "('birmingham_block_10', 2)": 1,
+          "('birmingham_block_10', 3)": 1,
+          "('birmingham_block_12', 0)": 8,
+          "('birmingham_block_12', 1)": 5,
+          "('birmingham_block_12', 2)": 4,
+          "('birmingham_block_12', 3)": 2,
+          "('birmingham_block_13', 0)": 0,
+          "('birmingham_block_3', 0)": 8,
+          "('birmingham_block_3', 1)": 10,
+          "('birmingham_block_3', 2)": 9,
+          "('birmingham_block_3', 3)": 10,
+          "('birmingham_block_4', 0)": 5,
+          "('birmingham_block_4', 1)": 4,
+          "('birmingham_block_4', 2)": 3,
+          "('birmingham_block_4', 3)": 6,
+          "('birmingham_block_7', 0)": 4,
+          "('birmingham_block_7', 1)": 1,
+          "('birmingham_block_7', 2)": 1,
+          "('birmingham_block_9', 0)": 4,
+          "('birmingham_block_9', 1)": 4,
+          "('birmingham_block_9', 2)": 5,
+          "('birmingham_block_9', 3)": 8,
+          "('cambridge_block_12', 0)": 7,
+          "('cambridge_block_12', 1)": 9,
+          "('cambridge_block_12', 2)": 9,
+          "('cambridge_block_12', 3)": 8,
+          "('cambridge_block_13', 0)": 9,
+          "('cambridge_block_13', 1)": 12,
+          "('cambridge_block_13', 2)": 10,
+          "('cambridge_block_13', 3)": 9,
+          "('cambridge_block_17', 0)": 4,
+          "('cambridge_block_17', 1)": 2,
+          "('cambridge_block_17', 2)": 2,
+          "('cambridge_block_17', 3)": 2,
+          "('cambridge_block_18', 0)": 6,
+          "('cambridge_block_18', 1)": 6,
+          "('cambridge_block_18', 2)": 2,
+          "('cambridge_block_18', 3)": 0,
+          "('cambridge_block_19', 0)": 1,
+          "('cambridge_block_19', 1)": 1,
+          "('cambridge_block_19', 2)": 2,
+          "('cambridge_block_19', 3)": 4,
+          "('cambridge_block_20', 0)": 10,
+          "('cambridge_block_20', 1)": 11,
+          "('cambridge_block_20', 2)": 12,
+          "('cambridge_block_20', 3)": 13,
+          "('cambridge_block_21', 0)": 7,
+          "('cambridge_block_21', 1)": 9,
+          "('cambridge_block_21', 2)": 10,
+          "('cambridge_block_21', 3)": 14,
+          "('cambridge_block_23', 0)": 5,
+          "('cambridge_block_23', 1)": 1,
+          "('cambridge_block_23', 2)": 1,
+          "('cambridge_block_25', 0)": 1,
+          "('cambridge_block_25', 1)": 1,
+          "('cambridge_block_25', 2)": 1,
+          "('cambridge_block_28', 0)": 7,
+          "('cambridge_block_28', 1)": 9,
+          "('cambridge_block_28', 2)": 11,
+          "('cambridge_block_28', 3)": 5,
+          "('cambridge_block_33', 0)": 9,
+          "('cambridge_block_33', 1)": 6,
+          "('cambridge_block_33', 2)": 4,
+          "('cambridge_block_33', 3)": 2,
+          "('cambridge_block_4', 0)": 3,
+          "('cambridge_block_4', 1)": 3,
+          "('cambridge_block_4', 2)": 1,
+          "('cambridge_block_6', 0)": 0,
+          "('cambridge_block_6', 1)": 1,
+          "('cambridge_block_6', 2)": 2,
+          "('cambridge_block_6', 3)": 2,
+          "('cambridge_block_7', 0)": 6,
+          "('cambridge_block_7', 1)": 8,
+          "('cambridge_block_7', 2)": 8,
+          "('cambridge_block_7', 3)": 6,
+          "('cambridge_block_9', 0)": 6,
+          "('cambridge_block_9', 1)": 8,
+          "('cambridge_block_9', 2)": 10,
+          "('cambridge_block_9', 3)": 13
+        },
+        "all_numeric_finite": true
+      }
+    },
+    "路线B：四轮任务排列均完整、独立且每个独立任务在6000episode中恰好出现4次": {
+      "pass": true,
+      "detail": {
+        "orders_checks": {
+          "len_train_tasks_eq_1500": true,
+          "len_orders_eq_4": true,
+          "each_round_len_1500": true,
+          "each_round_unique": true,
+          "each_round_perm_0_1499": true,
+          "all_4_orders_distinct": true,
+          "all_6000_episodes_each_task_exactly_4": true,
+          "episode_count_6000": true
+        },
+        "mapping_rows": 6000,
+        "n_tasks": 1500,
+        "counts_minmax": [
+          4,
+          4
+        ]
+      }
+    },
+    "路线B：六种算法使用完全相同的1500任务文件、四轮排列与6000 episode任务映射": {
+      "pass": true,
+      "detail": {
+        "PPO": {
+          "rows": 6000,
+          "matches_shared_mapping_exactly": true
+        },
+        "SAC": {
+          "rows": 6000,
+          "matches_shared_mapping_exactly": true
+        },
+        "DDQN": {
+          "rows": 6000,
+          "matches_shared_mapping_exactly": true
+        },
+        "DDPG": {
+          "rows": 6000,
+          "matches_shared_mapping_exactly": true
+        },
+        "DQN": {
+          "rows": 6000,
+          "matches_shared_mapping_exactly": true
+        },
+        "TD3": {
+          "rows": 6000,
+          "matches_shared_mapping_exactly": true
+        }
+      }
+    },
+    "路线B：六种算法均从Episode 0独立初始化（未加载历史权重/优化器/回放/计数器）": {
+      "pass": true,
+      "detail": {
+        "PPO": {
+          "fresh_origin_exists": true,
+          "initialization": "fresh random initialization at Episode 0; no historical weights/optimizer/rollout buffer loaded",
+          "argv_has_resume": false,
+          "resume_origin_file_exists": false
+        },
+        "SAC": {
+          "fresh_origin_exists": true,
+          "initialization": "random from Episode 0; no historical/K10/K11/NetSize/FixedLR/other-task weights or replay loaded",
+          "argv_has_resume": false,
+          "resume_origin_file_exists": false
+        },
+        "DDQN": {
+          "fresh_origin_exists": true,
+          "initialization": "independent random initialization from Episode 0 seed=42; no historical/Baseline-Final/other-task weights, optimizer or replay loaded",
+          "argv_has_resume": false,
+          "resume_origin_file_exists": false
+        },
+        "DDPG": {
+          "fresh_origin_exists": true,
+          "initialization": "independent random initialization from Episode 0 seed=42; no historical/Baseline-Final/other-task weights, optimizer or replay loaded",
+          "argv_has_resume": false,
+          "resume_origin_file_exists": false
+        },
+        "DQN": {
+          "fresh_origin_exists": true,
+          "initialization": "independent random initialization from Episode 0 seed=42; no historical/Baseline-Final/other-task weights, optimizer or replay loaded",
+          "argv_has_resume": false,
+          "resume_origin_file_exists": false
+        },
+        "TD3": {
+          "fresh_origin_exists": true,
+          "initialization": "random from Episode 0; no historical/K10/K11/NetSize/FixedLR/other-task weights or replay loaded",
+          "argv_has_resume": false,
+          "resume_origin_file_exists": false
+        }
+      }
+    },
+    "路线B：六种算法均完成6000 episode，共36000条完整训练episode记录且无重复遗漏": {
+      "pass": true,
+      "detail": {
+        "total_episodes": 36000,
+        "detail": {
+          "PPO": {
+            "rows": 6000,
+            "ep_min": 1,
+            "ep_max": 6000,
+            "unique": 6000,
+            "contiguous": true
+          },
+          "SAC": {
+            "rows": 6000,
+            "ep_min": 1,
+            "ep_max": 6000,
+            "unique": 6000,
+            "contiguous": true
+          },
+          "DDQN": {
+            "rows": 6000,
+            "ep_min": 1,
+            "ep_max": 6000,
+            "unique": 6000,
+            "contiguous": true
+          },
+          "DDPG": {
+            "rows": 6000,
+            "ep_min": 1,
+            "ep_max": 6000,
+            "unique": 6000,
+            "contiguous": true
+          },
+          "DQN": {
+            "rows": 6000,
+            "ep_min": 1,
+            "ep_max": 6000,
+            "unique": 6000,
+            "contiguous": true
+          },
+          "TD3": {
+            "rows": 6000,
+            "ep_min": 1,
+            "ep_max": 6000,
+            "unique": 6000,
+            "contiguous": true
+          }
+        }
+      }
+    },
+    "路线B：六种算法所有关键checkpoint（Ep500–6000及last.pt）完整保存": {
+      "pass": true,
+      "detail": {
+        "PPO": {
+          "missing": [],
+          "n_stage_files": 12
+        },
+        "SAC": {
+          "missing": [],
+          "n_stage_files": 12
+        },
+        "DDQN": {
+          "missing": [],
+          "n_stage_files": 12
+        },
+        "DDPG": {
+          "missing": [],
+          "n_stage_files": 12
+        },
+        "DQN": {
+          "missing": [],
+          "n_stage_files": 12
+        },
+        "TD3": {
+          "missing": [],
+          "n_stage_files": 12
+        }
+      }
+    },
+    "路线B：未执行1500x4组的Dev-300/C1/Val-Seen/Val-Unseen/Test闭环测试": {
+      "pass": true,
+      "detail": {
+        "route_b_closed_loop": false,
+        "no_1500x4_checkpoint_in_formal_val_or_c1": true,
+        "scope": true
+      }
+    },
+    "路线B：无未经授权的算法/超参数修改（与历史正式配置逐项核对一致）": {
+      "pass": true,
+      "detail": {
+        "config_comparison_issues": [],
+        "all_historical_reference_match": true
+      }
+    },
+    "交付物：Figure1–Figure10全部生成（300dpi PNG+矢量PDF+源CSV+可复现脚本）": {
+      "pass": true,
+      "detail": {
+        "Figure1": {
+          "present": true,
+          "png": "fig1_1000x6_reward_m100_m150_m200.png",
+          "pdf": "fig1_1000x6_reward_m100_m150_m200.pdf",
+          "csv_ok": true,
+          "dpi": 300
+        },
+        "Figure2": {
+          "present": true,
+          "png": "fig2_1500x4_reward_m100_m150_m200.png",
+          "pdf": "fig2_1500x4_reward_m100_m150_m200.pdf",
+          "csv_ok": true,
+          "dpi": 300
+        },
+        "Figure3": {
+          "present": true,
+          "png": "fig3_reward_1000x6_vs_1500x4.png",
+          "pdf": "fig3_reward_1000x6_vs_1500x4.pdf",
+          "csv_ok": true,
+          "dpi": 300
+        },
+        "Figure4": {
+          "present": true,
+          "png": "fig4_dual_objective_m100.png",
+          "pdf": "fig4_dual_objective_m100.pdf",
+          "csv_ok": true,
+          "dpi": 300
+        },
+        "Figure5": {
+          "present": true,
+          "png": "fig5_dual_objective_m200.png",
+          "pdf": "fig5_dual_objective_m200.pdf",
+          "csv_ok": true,
+          "dpi": 300
+        },
+        "Figure6": {
+          "present": true,
+          "png": "fig6_per_algorithm_m200.png",
+          "pdf": "fig6_per_algorithm_m200.pdf",
+          "csv_ok": true,
+          "dpi": 300
+        },
+        "Figure7": {
+          "present": true,
+          "png": "fig7_last500_training_bars.png",
+          "pdf": "fig7_last500_training_bars.pdf",
+          "csv_ok": true,
+          "dpi": 300
+        },
+        "Figure8": {
+          "present": true,
+          "png": "fig8_val_seen_9strategies.png",
+          "pdf": "fig8_val_seen_9strategies.pdf",
+          "csv_ok": true,
+          "dpi": 300
+        },
+        "Figure9": {
+          "present": true,
+          "png": "fig9_dev300_c1_candidates.png",
+          "pdf": "fig9_dev300_c1_candidates.pdf",
+          "csv_ok": true,
+          "dpi": 300
+        },
+        "Figure10": {
+          "present": true,
+          "png": "fig10_td3_concentration.png",
+          "pdf": "fig10_td3_concentration.pdf",
+          "csv_ok": true,
+          "dpi": 300
+        }
+      }
+    },
+    "交付物：所有训练奖励曲线横坐标0–6000、纵坐标0.5–0.8且无二次平滑": {
+      "pass": true,
+      "detail": {
+        "Figure1": {
+          "episode_max_ok": true,
+          "script_x0_6000_y0.5_0.8": true
+        },
+        "Figure2": {
+          "episode_max_ok": true,
+          "script_x0_6000_y0.5_0.8": true
+        },
+        "Figure3": {
+          "episode_max_ok": true,
+          "script_x0_6000_y0.5_0.8": true
+        },
+        "Figure4": {
+          "episode_max_ok": true,
+          "script_x0_6000_y0.5_0.8": true
+        },
+        "Figure5": {
+          "episode_max_ok": true,
+          "script_x0_6000_y0.5_0.8": true
+        },
+        "Figure6": {
+          "episode_max_ok": true,
+          "script_x0_6000_y0.5_0.8": true
+        }
+      }
+    },
+    "交付物：训练最终奖励均采用Ep5501–6000原始episode_reward均值（恰500条，非M100/M150/M200）": {
+      "pass": true,
+      "detail": {
+        "PPO": {
+          "n_rows_5501_6000": 500,
+          "raw_mean": 0.6705444200969706,
+          "metric_value": 0.6705444200969706,
+          "match": true
+        },
+        "SAC": {
+          "n_rows_5501_6000": 500,
+          "raw_mean": 0.687407921459376,
+          "metric_value": 0.687407921459376,
+          "match": true
+        },
+        "DDQN": {
+          "n_rows_5501_6000": 500,
+          "raw_mean": 0.6180276540799027,
+          "metric_value": 0.6180276540799027,
+          "match": true
+        },
+        "DDPG": {
+          "n_rows_5501_6000": 500,
+          "raw_mean": 0.6903355575041196,
+          "metric_value": 0.6903355575041196,
+          "match": true
+        },
+        "DQN": {
+          "n_rows_5501_6000": 500,
+          "raw_mean": 0.6160999070715623,
+          "metric_value": 0.6160999070715623,
+          "match": true
+        },
+        "TD3": {
+          "n_rows_5501_6000": 500,
+          "raw_mean": 0.6023220219430333,
+          "metric_value": 0.6023220219430333,
+          "match": true
+        }
+      }
+    },
+    "交付物：完整最终报告生成（结论先行+7部分）": {
+      "pass": true,
+      "detail": {
+        "sections": [
+          "第1部分",
+          "第2部分",
+          "第3部分",
+          "第4部分",
+          "第5部分",
+          "第6部分",
+          "第7部分"
+        ]
+      }
+    },
+    "交付物：checkpoint_manifest / completion_manifest / REPRODUCE.md 生成": {
+      "pass": true,
+      "detail": {
+        "checkpoint_manifest": true,
+        "completion_manifest": true,
+        "REPRODUCE": true
+      }
+    },
+    "GitHub提交并推送成功且远端关键文件/commit核验成功": {
+      "pass": null,
+      "status": "pending_stage5_remote_push",
+      "detail": {
+        "FINAL_PUSHED": {},
+        "GITHUB_VERIFY": {},
+        "note": "pre-push等待Stage5推送后记录；Stage5b再次远端校验并推送验证记录。"
+      }
+    }
+  },
+  "anomalies": [],
+  "notes": [
+    "Route B 1500x4 used ONLY for training/diagnosis; no Dev-300/C1/Val-Seen/Val-Unseen/Test closed-loop was run for 1500x4.",
+    "Route A candidates strictly [3500,4000,4500,5000,5500,6000]; 36 Dev-300 records; fixed policies reused and audited; no Val-Seen reverse selection.",
+    "All route-B training histories raw episode_reward; final training reward = mean raw episode_reward Ep5501..6000 exactly 500 rows; not M100/M150/M200.",
+    "Large checkpoints kept on server; paths/SHA/size/episode recorded in checkpoint_manifest.",
+    "Single seed=42 training results; no statistical significance claim; no Val generalization claim for 1500x4."
+  ]
+}

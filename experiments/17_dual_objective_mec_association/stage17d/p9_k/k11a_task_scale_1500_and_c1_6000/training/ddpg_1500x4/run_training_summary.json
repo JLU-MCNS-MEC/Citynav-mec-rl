@@ -1,0 +1,68 @@
+{
+  "experiment": "K11-A-Task-Scale-1500x4-And-C1-6000",
+  "experiment_name": "K11-A-Task-Scale-1500x4-And-C1-6000",
+  "task_name": "K11-A-1500x4-DDPG-D2",
+  "base_experiment": "K11-A",
+  "historical_three_layer_experiment": "K11-A-NetDepth-FixedLR",
+  "config_name": "K11-A-Task-Scale-1500x4-And-C1-6000",
+  "variant": "K11-A",
+  "algorithm": "ddpg",
+  "base_algorithm": "ddpg",
+  "hidden_dims": [
+    256,
+    256,
+    256
+  ],
+  "double_dqn": false,
+  "ddpg_original_implementation_unchanged": true,
+  "batch_size": 64,
+  "fixed_lr": 5e-05,
+  "learning_rate": 5e-05,
+  "lr_schedule": "fixed_5e-05_all_optimizers_no_scheduler",
+  "research_variables_only_changed": {
+    "episodes": {
+      "previous_b64_lr5e5": 5000,
+      "new": 6000
+    }
+  },
+  "all_other_config_unchanged_vs_3layer_fixed_lr": true,
+  "netdepth_fixedlr": {
+    "hidden_dims": [
+      256,
+      256,
+      256
+    ],
+    "lr_schedule": "fixed_5e-05_all_optimizers",
+    "batch_size": 64,
+    "epsilon_schedule": "linear 1.0->0.05 over 4000 episodes (unchanged)",
+    "train_episodes": 6000,
+    "epsilon_schedule_post_4000": "constant 0.05 (unchanged)"
+  },
+  "episodes": 6000,
+  "final_episode": 6000,
+  "reward_family": "K10",
+  "alpha": 0.1,
+  "beta": 0.9,
+  "lambda_hist": 0.0,
+  "d_ref_ms": 400.0,
+  "gamma": 1.0,
+  "state_dim": 159,
+  "state_mechanism": "K11-A closed-loop SR replaces Macro-F1 at indices 154:159",
+  "max_reward_identity_diff": 7.771561172376096e-16,
+  "max_step_sum_identity_diff": 2.220446049250313e-16,
+  "zero_service_count": 0,
+  "seed": 42,
+  "n_updates": 100295,
+  "n_history_rows": 6000,
+  "first_gradient_update_batch_size": 64,
+  "smoke": false,
+  "final_buffer_audit": {
+    "size": 50000,
+    "max_abs_reward_identity_diff": 0.0,
+    "nonterminal_terminal_bad": 0,
+    "bad_terminal_comp": 0,
+    "bad_zero_service_rows": 0,
+    "finite": true,
+    "pass": true
+  }
+}

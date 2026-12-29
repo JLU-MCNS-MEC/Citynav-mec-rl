@@ -141,6 +141,68 @@ def gpu_snapshot():
         return out
     except Exception: return []
 
+CL_ROOT=ROOT.parent/'k11a_batch128_ablation/b128_closed_loop'
+CL_IDS=[('ddqn_b128','DDQN-D3-B128'),('dqn_b128','Standard-DQN-B128')]
+CL_CANDS=[3500,4000,4500,5000,5500,6000]
+CL_SRV=Path('/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/b128_closed_loop')
+def closed_loop_stats():
+    from datetime import datetime
+    ops=hc.read_json(hc.OPS/'ops_state.json',{}) or {}; jobs=ops.get('jobs',{}) or {}
+    cl_cfg=hc.read_json(CL_ROOT/'configs/config.json',{}) or {}
+    meta_by={a['id']:a for a in cl_cfg.get('algorithms',[])}
+    out={'algorithms':{},'jobs':{},'time':hc.now_bjt()}
+    total_rem_dev=0; total_rem_val=0; running_rates=[]
+    nows=hc.now_bjt()
+    for aid,label in CL_IDS:
+        cands=[]; done_c=0
+        for ep in CL_CANDS:
+            out_dir=CL_SRV/'dev300'/aid/f'ep{ep}'
+            comp=hc.read_json(out_dir/'complete.json',{}) or {}; done=(out_dir/'DONE').exists() and comp.get('audit_pass') is True
+            jrows=hc.count_lines(out_dir/'journal.jsonl') if (out_dir/'journal.jsonl').exists() else 0
+            avg=(comp.get('metrics') or {}).get('avg_reward') if done else None
+            jid=f'b128cl:dev300:{aid}:ep{ep}'; ent=jobs.get(jid,{}) or {}; st=ent.get('status')
+            running=st=='RUNNING' and ent.get('pid') and hc.pid_alive(ent.get('pid'))
+            eta=None; rate=None
+            if running:
+                try:
+                    t0=datetime.strptime(str(ent.get('last_launch') or ent.get('started')),'%Y-%m-%d %H:%M:%S'); el=max(1.0,(datetime.strptime(nows,'%Y-%m-%d %H:%M:%S')-t0).total_seconds()); rate=jrows/el*60.0 if jrows>0 else None; eta=(300-jrows)/rate if (rate and rate>0) else None
+                    if rate: running_rates.append(rate)
+                except Exception: pass
+            if done: done_c+=1
+            else: total_rem_dev += max(0,300-jrows)
+            cands.append({'episode':ep,'status':'COMPLETED' if done else ('RUNNING' if running else (st or 'PENDING')),'completed_tasks':jrows,'n_tasks_expected':300,'avg_reward':avg,'job_id':jid,'pid':ent.get('pid') if running else None,'gpu':ent.get('gpu') if running else None,'speed_tasks_per_min':rate,'eta_min':eta})
+        comp_vals=[(c['episode'],c['avg_reward']) for c in cands if c['avg_reward'] is not None]
+        best_ep,best_val=(None,None)
+        if comp_vals: best_ep,best_val=max(comp_vals,key=lambda x:(x[1],-x[0]))
+        sel=hc.read_json(CL_ROOT/'dev300'/aid/'selected.json',{}) or {}
+        sel_ep=sel.get('selected_episode'); sel_metrics=sel.get('selected_metrics') or {}
+        val_done=0; val_total=2498; val_status='waiting_c1'; val_running_job=None; val_eta=None; val_rate=None; val_metrics={}
+        if sel_ep is not None:
+            vdir=CL_SRV/'val_seen'/aid/f'ep{sel_ep}'; vcomp=hc.read_json(vdir/'complete.json',{}) or {}
+            vrows=hc.count_lines(vdir/'journal.jsonl') if (vdir/'journal.jsonl').exists() else 0
+            vid=f'b128cl:val_seen:{aid}:ep{sel_ep}'; vent=jobs.get(vid,{}) or {}
+            vrunning=vent.get('status')=='RUNNING' and vent.get('pid') and hc.pid_alive(vent.get('pid'))
+            if (vdir/'DONE').exists() and vcomp.get('audit_pass') is True:
+                val_status='complete'; val_done=2498; val_metrics=vcomp.get('metrics') or {}
+            elif vrunning:
+                val_status='running'; val_done=vrows; val_running_job={'job_id':vid,'pid':vent.get('pid'),'gpu':vent.get('gpu'),'completed_tasks':vrows}
+                try:
+                    t0=datetime.strptime(str(vent.get('last_launch') or vent.get('started')),'%Y-%m-%d %H:%M:%S'); el=max(1.0,(datetime.strptime(nows,'%Y-%m-%d %H:%M:%S')-t0).total_seconds()); val_rate=vrows/el*60.0 if vrows>0 else None; val_eta=(val_total-vrows)/val_rate if (val_rate and val_rate>0) else None
+                except Exception: pass
+                total_rem_val += max(0,val_total-vrows)
+            else:
+                val_status='queued'; total_rem_val += val_total
+        else:
+            total_rem_val += val_total
+        out['algorithms'][aid]={'label':label,'dev_completed_candidates':done_c,'candidates':cands,'completed_candidates_avg_rewards':{str(c['episode']):c['avg_reward'] for c in cands if c['avg_reward'] is not None},'current_best_episode':best_ep,'current_best_avg_reward':best_val,'selected_episode':sel_ep,'selected_checkpoint_path':sel.get('selected_checkpoint_path'),'selected_metrics':sel_metrics,'val_status':val_status,'val_completed_tasks':val_done,'val_expected':val_total,'val_running_job':val_running_job,'val_speed_tasks_per_min':val_rate,'val_eta_min':val_eta,'val_metrics':val_metrics}
+    out['jobs']=[{'job_id':jid,'status':e.get('status'),'pid':e.get('pid'),'gpu':e.get('gpu'),'episode':e.get('episode')} for jid,e in sorted(jobs.items()) if jid.startswith('b128cl')]
+    out['total_remaining_dev300_tasks']=total_rem_dev; out['total_remaining_val_tasks']=total_rem_val; out['total_remaining_tasks']=total_rem_dev+total_rem_val
+    avg_rate=float(np.mean(running_rates)) if running_rates else None; out['running_eval_rate_tasks_per_min']=avg_rate
+    if out['jobs'] and all(j.get('status') in ('COMPLETED','FAILED_FINAL') for j in out['jobs']) and len(out['jobs'])>=14: out['eta_min']=0
+    elif avg_rate: out['eta_min']=out['total_remaining_tasks']/avg_rate if avg_rate>0 else None
+    else: out['eta_min']=None
+    return out
+
 def collect():
     now=hc.now_bjt(); gpus=gpu_snapshot(); ops=hc.read_json(hc.OPS/'ops_state.json',{}) or {}; jobs=ops.get('jobs',{})
     pause_reqs=hc.read_json(hc.OPS/'pause_requests.json',[]) or []
@@ -148,7 +210,7 @@ def collect():
     for jid,ent in jobs.items():
         st=ent.get('status')
         if st=='RUNNING' and ent.get('pid') and hc.pid_alive(ent['pid']):
-            active.append({'job_id':jid,'pid':ent.get('pid'),'gpu':ent.get('gpu'),'label':ent.get('label'),'kind':ent.get('kind'),'out':ent.get('out'),'attempts':ent.get('attempts'),'episode':ent.get('episode')})
+            active.append({'job_id':jid,'pid':ent.get('pid'),'gpu':ent.get('gpu'),'label':ent.get('label'),'kind':ent.get('kind'),'out':ent.get('out'),'attempts':ent.get('attempts'),'episode':ent.get('episode'),'last_launch':ent.get('last_launch')})
         elif st=='PAUSED_FOR_PRIORITY':
             pr=hc.read_json(hc.OPS/'pause_results'/f"{jid.replace(':','_')}.json",{}) or {}
             paused.append({'job_id':jid,'label':ent.get('label'),'kind':ent.get('kind'),'out':ent.get('out'),'paused_episode':pr.get('paused_episode',ent.get('paused_episode')),'checkpoint_path':pr.get('checkpoint_path'),'checkpoint_sha256':pr.get('checkpoint_sha256'),'paused_time':ent.get('paused_time'),'resume_supported':pr.get('resume_supported')})
@@ -192,7 +254,8 @@ def collect():
             'routeA':routeA,'routeA_progress':{'done':routeA_done,'total':routeA_steps,'fixed_strategies_audited':fixed_done},
             'routeB':routeB,'routeB_progress':{'done_algos':routeB_done,'total_algos':6,'episodes':routeB_ep,'total_episodes':36000,'pct':100.0*routeB_ep/36000.0},
             'routeC':routeC,'routeC_progress':{'done_algos':routeC_done,'total_algos':3,'episodes':routeC_ep,'total_episodes':18000,'pct':100.0*routeC_ep/18000.0},
-            'push':push,'watchdog':wd,'ops_pid':ops.get('pid'),'ops_time':ops.get('time'),'priority_policy':ops.get('priority_policy')}
+            'push':push,'watchdog':wd,'ops_pid':ops.get('pid'),'ops_time':ops.get('time'),'priority_policy':ops.get('priority_policy'),
+            'closed_loop':closed_loop_stats()}
 
 def fmt(x,d=4,default='—'): return default if x is None else f'{float(x):.{d}f}'
 def pct(x,d=2,default='—'): return default if x is None else f'{float(x):.{d}f}%'
@@ -234,6 +297,20 @@ def report(trigger='manual'):
         eta='已完成' if s['done'] else (f"{s['eta_min']:.1f} min" if s.get('eta_min') is not None else '初始化/估速中')
         st='DONE' if s['done'] else next((f"RUNNING pid={a['pid']} GPU{a.get('gpu')}" for a in d['active_jobs'] if a['job_id']==f'b128:{tid}'),'等待GPU')
         W(f"| {lab} | {s['episode']}/6000 | {fmt(m.get('reward'))} | {pct(m.get('sr_pct'))} | {fmt(m.get('lat'),3)} | {fmt(s.get('actual_batch_size_latest'),0)} | {fmt(s.get('learning_rate_latest'),6)} | {fmt(s.get('speed_ep_per_min'),2)} | {st} | {eta} |")
+    W('')
+    W('三B、路线D 补充闭环测评：DDQN-D3-B128 / Standard-DQN-B128（统一Dev-300 C1 + 完整Val-Seen 2498）')
+    cl=d.get('closed_loop') or {}
+    for aid,lab in [('ddqn_b128','DDQN-D3-B128'),('dqn_b128','Standard-DQN-B128')]:
+        a=(cl.get('algorithms') or {}).get(aid,{})
+        W(f"- {lab}：Dev-300 已完成候选 {a.get('dev_completed_candidates',0)}/6；当前最优 Ep{a.get('current_best_episode')}（AvgReward={fmt(a.get('current_best_avg_reward'),6)}）；C1选中={('Ep'+str(a.get('selected_episode'))) if a.get('selected_episode') else '待6候选完成'}；Val-Seen状态={a.get('val_status','—')} 完成 {a.get('val_completed_tasks',0)}/2498；Val ETA={fmt(a.get('val_eta_min'),1)}min")
+        for c in a.get('candidates',[]):
+            st=c.get('status'); extra=''
+            if st=='RUNNING': extra=f" {c.get('completed_tasks')}/300 pid={c.get('pid')} GPU{c.get('gpu')} 速度{fmt(c.get('speed_tasks_per_min'),1)}任务/min ETA={fmt(c.get('eta_min'),1)}min"
+            elif st=='COMPLETED': extra=f" AvgReward={fmt(c.get('avg_reward'),6)}"
+            W(f"  - Ep{c['episode']}: {st}{extra}")
+        if a.get('val_running_job'):
+            vj=a['val_running_job']; W(f"  - Val-Seen运行中：{vj.get('completed_tasks')}/2498 pid={vj.get('pid')} GPU{vj.get('gpu')} 速度{fmt(a.get('val_speed_tasks_per_min'),1)}任务/min ETA={fmt(a.get('val_eta_min'),1)}min")
+    W(f"- 新增闭环整体：剩余Dev-300任务约{cl.get('total_remaining_dev300_tasks',0)}，剩余Val-Seen任务约{cl.get('total_remaining_val_tasks',0)}，总计剩余约{cl.get('total_remaining_tasks',0)}；ETA={fmt(cl.get('eta_min'),1)}min（无运行worker时待资源释放后动态估算）；不暂停1500×4，空闲资源自动启动。")
     W('')
     W('四、路线B 1500×4（1500独立任务×4轮=6000 episode，六算法共36000 episode；第二优先级）')
     W(f"- 路线B总体训练进度：{d['routeB_progress']['episodes']}/36000 episodes（{d['routeB_progress']['pct']:.2f}%），已完成算法 {d['routeB_progress']['done_algos']}/6")
@@ -282,14 +359,30 @@ def report(trigger='manual'):
         s=d['routeB'][tid]
         if not s['done'] and s.get('eta_min') is not None and s['episode']>0: routeB_etas.append(s['eta_min'])
     active_train=sum(1 for a in d['active_jobs'] if a.get('kind')=='train')
-    pending_train=sum(1 for tid in TRAIN_IDS if d['routeB'][tid]['episode']==0 and tid not in [q['job_id'].split(':')[-1] for q in d['queued_jobs'] if q['job_id'].startswith('train:')])
+    pending_train=sum(1 for tid in TRAIN_IDS if not d['routeB'][tid]['done'] and not any(a['job_id']==f'train:{tid}' for a in d['active_jobs']) and not any(p['job_id']==f'train:{tid}' for p in d['paused_jobs']))
     W(f"- 路线B 1500×4：当前运行{active_train}组、已安全暂停{len([p for p in d['paused_jobs'] if p['job_id'].startswith('train:')])}组、待启动/等待资源{pending_train}组；暂停组需待路线A/C释放约束容量后自动恢复，预计完成时间随资源释放动态更新" + (f"；持续运行组max ETA约{max(routeB_etas):.0f} min" if routeB_etas else ""))
     if d['routeA_progress']['done']>=d['routeA_progress']['total']: W('- 路线A：全部C1/Val-Seen里程碑已完成')
-    else: W('- 路线A：剩余Dev-300候选与Val-Seen作业/导出按调度推进，预计在约数十分钟内（取决于需新跑Val-Seen数量）完成；未完成前不编造精确完成时刻')
+    else:
+        from datetime import datetime
+        val_running=[]; val_queued=[]; dev_running=[]
+        for a in d['active_jobs']:
+            if a.get('kind')=='val_seen':
+                out=Path(a.get('out') or ''); st=hc.read_json(out/'state.json',{}) or {}; comp=int(st.get('completed_tasks',0) or 0)
+                try:
+                    t0=datetime.strptime(str(a.get('last_launch')),'%Y-%m-%d %H:%M:%S'); t1=datetime.strptime(now,'%Y-%m-%d %H:%M:%S'); el=max(1.0,(t1-t0).total_seconds()); rate=comp/el*60.0 if comp>0 else None
+                    eta=(2498-comp)/rate if (rate and rate>0) else None
+                    val_running.append(f"{a['job_id']} {comp}/2498 速度{rate:.1f}任务/min ETA约{eta:.0f}min" if eta else f"{a['job_id']} {comp}/2498 估速中")
+                except Exception: val_running.append(f"{a['job_id']} {comp}/2498")
+            elif a.get('kind')=='dev300':
+                out=Path(a.get('out') or ''); cnt=hc.count_lines(out/'journal.jsonl'); dev_running.append(f"{a['job_id']} {cnt}/300")
+        for a_lab,r in d['routeA'].items():
+            if r['val']['status']=='queued': val_queued.append(f"{a_lab}(Ep{r['val'].get('selected_ep')})")
+        W('- 路线A剩余：'+(f"运行中Dev-300: {', '.join(dev_running)}；" if dev_running else '')+(f"运行中Val-Seen: {'; '.join(val_running)}；" if val_running else '')+(f"排队Val-Seen: {', '.join(val_queued)}" if val_queued else '')+'。新Val-Seen完整2498条每组预计约90–120min（按实际GPU并发/任务速度动态更新）；C1待齐后自动执行。')
     all_etas=[]
     if c_etas: all_etas.append(max(v for _,v in c_etas))
     if routeB_etas: all_etas.append(max(routeB_etas))
-    W(f"- 全部实验整体ETA：Batch128、路线A、1500×4均完成并推送验收前不会停止；当前活跃GPU任务{len(d['active_jobs'])}/6。")
+    W(f"- 新增B128闭环ETA：剩余约{cl.get('total_remaining_tasks',0)}任务；ETA={fmt(cl.get('eta_min'),1)}min（按运行中worker速度/资源释放动态更新）。")
+    W(f"- 全部实验整体ETA：路线A与Batch128主线已完成；新增B128闭环、1500×4及总最终报告/验收/推送/清理全部完成前不会停止；当前活跃GPU任务{len(d['active_jobs'])}/6。")
     text='\n'.join(L)+'\n'
     hc.write_text_atomic(hc.MONITOR/'latest.md',text)
     hc.write_json_atomic(hc.MONITOR/'progress.json',d); hc.write_json_atomic(hc.ROOT/'progress.json',d)

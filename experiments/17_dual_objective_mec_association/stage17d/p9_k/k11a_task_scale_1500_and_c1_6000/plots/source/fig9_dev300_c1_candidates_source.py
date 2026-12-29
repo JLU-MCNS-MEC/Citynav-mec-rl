@@ -38,7 +38,8 @@ def load_plot_hist(key,scale):
     if scale=='1500x4':
         rows,hp=te.load_rows(TID[key]); rws=[r for r in rows]
     else:
-        hp=Path(hc.CONFIG['historical_references'][{'ppo':'PPO_LR5','sac':'SAC_S3','td3':'TD3_T0','ddqn':'DDQN_D3','ddpg':'DDPG_D2','dqn':'DQN'}][key]['history'] if key!='td3' else '/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-TD3/history.jsonl')
+        ref_key={'ppo':'PPO_LR5','sac':'SAC_S3','td3':'TD3_T0','ddqn':'DDQN_D3','ddpg':'DDPG_D2','dqn':'DQN'}[key]
+        hp=Path(hc.CONFIG['historical_references'][ref_key]['history'])
         rws=hc.read_jsonl(hp)
     rws=[r for r in rws if r.get('episode') is not None]; rws.sort(key=lambda r:int(r['episode']))
     # dedupe by episode keeping last

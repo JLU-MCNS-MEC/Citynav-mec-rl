@@ -77,9 +77,33 @@ def stage4(st,ms):
     res=push(name,f'K11-A-Task-Scale-1500x4-And-C1-6000 Stage4: route-B 1500x4 training milestone ep{ms} for six algorithms (training stage exports, curves/window stats, stage report)',keys,
              verify=[f'stages/route_b_ep{ms}/ROUTE_B_STAGE_REPORT.md',f'stages/route_b_ep{ms}/training_stage_metrics.csv'])
     st['stages'][name]={'status':'done','time':now(),'commit':res.get('commit'),'remote_verified':bool(res.get('remote_verified'))}; save(st)
+def _b128cl_done_verified():
+    cldone=ROOT.parent/'k11a_batch128_ablation/b128_closed_loop/final_status/CLOSED_LOOP_COMPLETE.json'
+    if not cldone.exists(): return False
+    try:
+        clj=json.loads(cldone.read_text())
+        return clj.get('complete') is True and clj.get('remote_verified') is True
+    except Exception: return False
 def final_stage(st):
-    if st['stages'].get('stage5_final_delivery',{}).get('status')=='done': return
+    if st['stages'].get('stage5_final_delivery',{}).get('status')=='done':
+        # main 1500x4 final delivery is independent of the supplemental closed-loop;
+        # only gate the global PIPELINE_DONE/cleanup marker on closed-loop completion.
+        if not (OPS/'PIPELINE_DONE.json').exists() and _b128cl_done_verified():
+            hc.write_json_atomic(OPS/'PIPELINE_DONE.json',{'time':now(),'all_done':True,
+                'results_commit':st['stages'].get('stage5_final_delivery',{}).get('commit'),
+                'verify_commit':st['stages'].get('stage5b_final_verification_record',{}).get('commit'),
+                'b128_closed_loop_complete':True})
+            log('PIPELINE_DONE_AFTER_B128CL')
+        return
     if not all(train_done(t) for t in TRAIN_IDS): log('FINAL_WAIT_TRAINING'); return
+    # overall completion requires independent Route C Batch128 ablation complete+pushed (supplement directive)
+    bdone=ROOT.parent/'k11a_batch128_ablation/final_status/B128_COMPLETE.json'
+    if not bdone.exists():
+        log('FINAL_WAIT_B128_COMPLETION'); return
+    try:
+        bj=json.loads(bdone.read_text())
+        if not (bj.get('complete') is True and bj.get('remote_verified') is True): log('FINAL_WAIT_B128_VERIFY'); return
+    except Exception: log('FINAL_WAIT_B128_VERIFY_READ'); return
     if not all((hc.DEV300/f'{a}_selected.json').exists() for a in ALGOS): log('FINAL_WAIT_C1'); return
     if not all((hc.VAL_SEEN/a/'val_seen_completeness_audit.json').exists() for a in ALGOS): log('FINAL_WAIT_VAL'); return
     if not (hc.VAL_SEEN/'fixed_strategies_metrics.csv').exists(): log('FINAL_WAIT_FIXED'); return
@@ -104,7 +128,10 @@ def final_stage(st):
     st['stages']['stage5_final_delivery']={'status':'done','time':now(),'commit':res.get('commit'),'remote_verified':bool(res.get('remote_verified'))}
     st['stages']['stage5b_final_verification_record']={'status':'done','time':now(),'commit':res2.get('commit'),'remote_verified':bool(res2.get('remote_verified'))}
     save(st)
-    hc.write_json_atomic(OPS/'PIPELINE_DONE.json',{'time':now(),'all_done':True,'results_commit':res.get('commit'),'verify_commit':res2.get('commit')})
+    if _b128cl_done_verified():
+        hc.write_json_atomic(OPS/'PIPELINE_DONE.json',{'time':now(),'all_done':True,'results_commit':res.get('commit'),'verify_commit':res2.get('commit'),'b128_closed_loop_complete':True})
+    else:
+        log('MAIN_FINAL_PUSHED_WAIT_B128CL_FOR_PIPELINE_DONE')
     log(f'FINAL_DELIVERY_PUSHED commit={res.get("commit")} verify={res2.get("commit")}')
 def run_once():
     hc.ensure_dirs(); lf=open(OPS/'pipeline.lock','w')

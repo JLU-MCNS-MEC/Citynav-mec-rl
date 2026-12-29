@@ -26,7 +26,7 @@ TASKS_FILE=str(ROOT/'configs/train1500_tasks.json'); ORDERS_FILE=str(ROOT/'confi
 ORIG_TASKS=B_CFG['training_data']['tasks_file']; ORIG_ORDERS=B_CFG['training_data']['orders_file']
 DEV300_JOBS=[('sac',5500),('sac',6000),('ddqn',5500),('ddqn',6000),('ddpg',5500),('ddpg',6000),('dqn',5500),('dqn',6000)]
 VAL_SPLIT='val_seen'
-MIN_FREE_FIRST=12000; MIN_FREE_SECOND=10500; SAFETY=500; OWN_MEM_EST=9000.0
+MIN_FREE_FIRST=15000; MIN_FREE_SECOND=15000; SAFETY=500; OWN_MEM_EST=9000.0
 
 def now(): return hc.now_bjt()
 def log(m):
@@ -107,10 +107,13 @@ def train_cmd(j,resume=False):
 
 def eval_cmd(j):
     split=j.get('split') or ('dev300' if j['kind']=='dev300' else 'val_seen'); algo=j['algo']; ep=int(j['episode'])
-    ck=hc.CONFIG['eval_algorithms'][algo]['checkpoint_paths'][str(ep)]
-    sha=hc.sha256_file(ck) if Path(ck).exists() else ''
-    out=j['out']
-    return [PY,'-I',str(ROOT/'scripts/ts_eval_worker.py'),'--split',split,'--algorithm',algo,'--episode',str(ep),'--checkpoint',ck,'--checkpoint-sha256',sha,'--out',out,'--device','cuda','--seed','42']
+    if j.get('checkpoint'):
+        ck=j['checkpoint']; sha=j.get('checkpoint_sha256') or (hc.sha256_file(ck) if Path(ck).exists() else '')
+    else:
+        ck=hc.CONFIG['eval_algorithms'][algo]['checkpoint_paths'][str(ep)]
+        sha=hc.sha256_file(ck) if Path(ck).exists() else ''
+    out=j['out']; script=j.get('eval_script') or str(ROOT/'scripts/ts_eval_worker.py')
+    return [PY,'-I',str(script),'--split',split,'--algorithm',algo,'--episode',str(ep),'--checkpoint',ck,'--checkpoint-sha256',sha,'--out',out,'--device','cuda','--seed','42']
 
 def build_cmd(j,state,resume_override=False):
     if j['kind'] in ('train','b128_train'):
@@ -235,7 +238,7 @@ def run_loop(interval=8):
                 if j['kind']=='train': active_by_kind['train']+=1
                 elif j['kind']=='b128_train': active_by_kind['b128_train']+=1
                 else: active_by_kind['eval']+=1
-        routeA_unfinished=any(j['kind'] in ('dev300','val_seen') and job_state_auto(j,st)!='COMPLETED' for j in jobs)
+        routeA_unfinished=any(j['kind'] in ('dev300','val_seen') and j.get('group')!='b128_closed_loop' and job_state_auto(j,st)!='COMPLETED' for j in jobs)
         routeB_unfinished=any(j['kind']=='train' and job_state_auto(j,st)!='COMPLETED' for j in jobs)
         routeC_unfinished=any(j['kind']=='b128_train' and job_state_auto(j,st)!='COMPLETED' for j in jobs)
         b_started=all_b128_started(st,jobs)
@@ -268,7 +271,7 @@ def run_loop(interval=8):
                     cands.append((cnt,-gi['mem_free_mib'],g,gi))
             if not cands: continue
             cands.sort(); cnt,maxfree,g,gi=cands[0]
-            if gi['mem_free_mib']<req: continue
+            if gi['mem_free_mib']<(MIN_FREE_FIRST if cnt==0 else MIN_FREE_SECOND): continue
             cmd=build_cmd(j,st,resume_override=is_resume)
             logp=LOG/'jobs'/f"{jid.replace(':','_').replace('/','_')}.log"; logp.parent.mkdir(parents=True,exist_ok=True)
             env=dict(os.environ); env['CUDA_VISIBLE_DEVICES']=str(g); env['S17C_THREADS']=env.get('S17C_THREADS','4')
@@ -278,7 +281,18 @@ def run_loop(interval=8):
             ent=st.get(jid,{}) or {}
             ent.update({'status':'RUNNING','pid':proc.pid,'gpu':g,'started':ent.get('started') or now(),'last_launch':now(),'updated':now(),'updated_epoch':time.time(),
                         'attempts':int(ent.get('attempts',0))+1,'log_path':str(logp),'label':j.get('label'),'kind':j.get('kind'),'out':j.get('out'),'ever_started':True})
-            if is_resume: ent['resumed_from_pause']=True; ent['resume_time']=now(); ent.pop('paused_from',None)
+            if is_resume:
+                ent['resumed_from_pause']=True; ent['resume_time']=now(); ent.pop('paused_from',None)
+                # consume pause request/result so a later crash retries normally instead of being treated as paused
+                try:
+                    reqp=OPS/'pause_requests.json'; arr=hc.read_json(reqp,[]) or []
+                    arr=[r for r in arr if (r.get('job_id') if isinstance(r,dict) else r)!=jid]
+                    hc.write_json_atomic(reqp,arr)
+                    rp=OPS/'pause_results'/f'{jid.replace(":","_")}.json'
+                    if rp.exists():
+                        arc=OPS/'pause_results'/'archive'; arc.mkdir(parents=True,exist_ok=True)
+                        rp.replace(arc/f'{jid.replace(":","_")}_{int(time.time())}.json')
+                except Exception as e: log(f'RESUME_CLEANUP_WARN {jid} {e}')
             st[jid]=ent; active_by_gpu[g].append(jid); active_total+=1; launched+=1
             if j['kind']=='train': active_by_kind['train']+=1
             elif j['kind']=='b128_train': active_by_kind['b128_train']+=1

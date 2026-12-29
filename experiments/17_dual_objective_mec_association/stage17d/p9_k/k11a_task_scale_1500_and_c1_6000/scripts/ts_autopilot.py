@@ -91,10 +91,24 @@ def main_loop(interval=120):
         # refresh report (autopilot heartbeat keeps latest fresh; cron/session triggers provide user reports)
         rc,out,err=run([PY,'-I',str(ROOT/'scripts/ts_state.py'),'--report','--trigger','autopilot_loop'],180)
         if rc!=0: log(f'STATE_FAIL rc={rc} {out} {err}')
-        # pipeline push stages
+        # pipeline push stages (main experiment)
         if (ROOT/'scripts/ts_pipeline.py').exists():
             rc,out,err=run([PY,'-I',str(ROOT/'scripts/ts_pipeline.py'),'--once'],3000)
             if rc!=0: log(f'PIPELINE rc={rc} out={out[-400:]} err={err[-400:]}')
+        # independent Batch128 experiment pipeline stages C0/C1/C2 (same autopilot service; no duplicate scheduler/watchdog)
+        b_pipe=ROOT.parent/'k11a_batch128_ablation/scripts/b128_pipeline.py'
+        if b_pipe.exists():
+            try:
+                rc,out,err=run([PY,'-I',str(b_pipe),'--once'],3600)
+                if rc!=0: log(f'B128_PIPELINE rc={rc} out={out[-400:]} err={err[-400:]}')
+            except Exception as e: log(f'B128_PIPELINE_EXC {type(e).__name__}: {e}')
+        # independent B128 DDQN/DQN closed-loop supplement pipeline (same autopilot service; no duplicate scheduler/watchdog)
+        cl_pipe=ROOT.parent/'k11a_batch128_ablation/b128_closed_loop/scripts/b128cl_pipeline.py'
+        if cl_pipe.exists():
+            try:
+                rc,out,err=run([PY,'-I',str(cl_pipe),'--once'],3600)
+                if rc!=0: log(f'B128CL_PIPELINE rc={rc} out={out[-400:]} err={err[-400:]}')
+            except Exception as e: log(f'B128CL_PIPELINE_EXC {type(e).__name__}: {e}')
         state={'time':now(),'epoch':time.time(),'pid':os.getpid(),'actions':actions}
         hc.write_json_atomic(OPS/'autopilot_state.json',state); hc.write_json_atomic(OPS/'autopilot_heartbeat.json',state)
         log(f'AUTOPILOT_LOOP actions={actions}')

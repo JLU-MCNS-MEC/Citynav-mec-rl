@@ -38,7 +38,8 @@ def load_plot_hist(key,scale):
     if scale=='1500x4':
         rows,hp=te.load_rows(TID[key]); rws=[r for r in rows]
     else:
-        hp=Path(hc.CONFIG['historical_references'][{'ppo':'PPO_LR5','sac':'SAC_S3','td3':'TD3_T0','ddqn':'DDQN_D3','ddpg':'DDPG_D2','dqn':'DQN'}][key]['history'] if key!='td3' else '/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-TD3/history.jsonl')
+        ref_key={'ppo':'PPO_LR5','sac':'SAC_S3','td3':'TD3_T0','ddqn':'DDQN_D3','ddpg':'DDPG_D2','dqn':'DQN'}[key]
+        hp=Path(hc.CONFIG['historical_references'][ref_key]['history'])
         rws=hc.read_jsonl(hp)
     rws=[r for r in rws if r.get('episode') is not None]; rws.sort(key=lambda r:int(r['episode']))
     # dedupe by episode keeping last
@@ -137,7 +138,7 @@ def make_fig7():
         vals=v100+v150; mx=max(vals) if vals else 1
         for b,v in list(zip(b1,v100))+list(zip(b2,v150)):
             ax.text(b.get_x()+b.get_width()/2,b.get_height(),fmt(v),ha='center',va='bottom',fontsize=7,rotation=90)
-        ax.set_xticks(x); ax.set_xticklabels(algs); ax.set_ylim(0,mx*1.22 if mx>0 else 1); axis_clean(ax,title,None,title.split(') ')[1]); ax.legend(loc='upper right',frameon=False); ax.grid(axis='x',visible=False)
+        ax.set_xticks(x); ax.set_xticklabels(algs); ax.set_ylim(0,mx*1.22 if mx>0 else 1); ax_clean(ax,title,None,title.split(') ')[1]); ax.legend(loc='upper right',frameon=False); ax.grid(axis='x',visible=False)
     fig.suptitle('Figure 7. Last-500 training-stage comparison 1000x6 vs 1500x4 (Ep5501–6000 raw; TRAINING metrics only — NOT Val-Seen)',y=1.02); fig.tight_layout()
     c=wcsv('fig7_last500_training_bars_source.csv',list(rows[0].keys()),rows); return [save(fig,'Figure7','fig7_last500_training_bars',[c],'2x2 grouped bars last500 raw training metrics; exact labels; explicitly training-stage not Val-Seen.')]
 def route_a_tables():
@@ -171,7 +172,7 @@ def make_route_a(manifest_list):
         y=np.arange(len(rows))[::-1]; vals=[r[m] for r in rows]; bars=ax.barh(y,vals,color=[colr(r) for r in rows])
         for yy,v in zip(y,vals): ax.text(v,yy,fmt(v),va='center',ha='left',fontsize=8)
         labs=[f"{r['strategy']}"+(f" (Ep{r['checkpoint_episode']})" if r['group']=='DRL' and r.get('checkpoint_episode') else '') for r in rows]
-        ax.set_yticks(y); ax.set_yticklabels(labs,fontsize=8); ax.set_xlim(0,max(vals)*1.22); axis_clean(ax,title,'Value',None); ax.grid(axis='y',visible=False)
+        ax.set_yticks(y); ax.set_yticklabels(labs,fontsize=8); ax.set_xlim(0,max(vals)*1.22); ax_clean(ax,title,'Value',None); ax.grid(axis='y',visible=False)
         # fixed policy light background bands
         for yy,r in zip(y,rows):
             if r['group']=='FIXED': ax.axhspan(yy-0.42,yy+0.42,color='#E8EEF2',zorder=0)

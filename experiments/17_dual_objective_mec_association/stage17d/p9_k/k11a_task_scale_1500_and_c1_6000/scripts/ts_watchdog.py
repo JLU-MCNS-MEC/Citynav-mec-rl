@@ -63,6 +63,18 @@ def main_loop(interval=300):
             ok=run_report(); repairs.append(f'report_refreshed rc_ok={ok}');
             if ok: fixes+=1; append_recovery(f'report stale ({age if age is None else round(age)}s) -> refreshed')
             else: anomalies.append('report_refresh_failed')
+        # 3b B128 closed-loop pipeline heartbeat (runs inside existing autopilot; repair only service if stale)
+        cl_root=ROOT.parent/'k11a_batch128_ablation/b128_closed_loop'
+        cl_hb=Path('/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/b128_closed_loop/ops/pipeline_heartbeat.json')
+        cl_done=cl_root/'final_status/CLOSED_LOOP_COMPLETE.json'
+        if cl_root.exists() and not cl_done.exists() and ap_pid:
+            hb=hc.read_json(cl_hb,{}) or {}; hb_age=time.time()-float(hb.get('epoch',0)) if hb else None
+            if hb_age is None or hb_age>600:
+                try:
+                    r=subprocess.run([PY,'-I',str(cl_root/'scripts/b128cl_pipeline.py'),'--once'],cwd=str(cl_root),capture_output=True,text=True,timeout=900)
+                    repairs.append(f'b128cl_pipeline_repaired rc={r.returncode}'); fixes+=1; append_recovery(f'B128 closed-loop pipeline heartbeat stale ({None if hb_age is None else round(hb_age)}s) -> rerun pipeline --once rc={r.returncode}')
+                except Exception as e:
+                    anomalies.append(f'b128cl_pipeline_repair_failed:{type(e).__name__}')
         # 4 job logs scan for errors since last check
         errs=[]; jobs=hc.read_json(OPS/'ops_state.json',{}).get('jobs',{})
         jobdir=LOG/'jobs'

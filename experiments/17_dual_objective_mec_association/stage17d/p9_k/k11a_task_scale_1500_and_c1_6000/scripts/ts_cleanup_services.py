@@ -8,7 +8,7 @@ import ts_common as hc
 SESSION='citynav_k11a_task_scale_1500_and_c1_6000'
 CRON_MARK='# K11-A-Task-Scale-1500x4-And-C1-6000-report'
 OWN_SCRIPTS=['ts_ops.py','ts_watchdog.py','ts_autopilot.py','ts_pipeline.py']
-WORKER_SCRIPTS=['ts_eval_worker.py','ts_ppo_train.py','ts_sac_train.py','ts_td3_train.py','ts_ddqn_ddpg_train.py','ts_dqn_train.py']
+WORKER_SCRIPTS=['ts_eval_worker.py','ts_ppo_train.py','ts_sac_train.py','ts_td3_train.py','ts_ddqn_ddpg_train.py','ts_dqn_train.py','b128cl_eval_worker.py']
 def ps_lines(): return subprocess.run(['ps','-eo','pid,ppid,args'],capture_output=True,text=True).stdout.splitlines()
 def own_pids(scripts):
     out=[]; me=os.getpid()
