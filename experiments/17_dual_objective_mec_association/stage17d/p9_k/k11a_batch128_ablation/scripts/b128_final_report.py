@@ -8,7 +8,7 @@ HERE=Path(__file__).resolve().parent; ROOT=HERE.parent; sys.path.insert(0,str(HE
 import b128_common as hc
 import b128_train_export as te
 CFG=hc.CONFIG; TASKS={t['id']:t for t in CFG['tasks']}
-IDS=['ddqn_b128','dqn_b128','ddpg_b128']; ALGO_BY={'ddqn_b128':'ddqn','dqn_b128':'dqn','ddpg_b128':'ddpg'}
+IDS=['ddqn_b128','dqn_b128','ddpg_b128']; IDMAP={'ddqn':'ddqn_b128','dqn':'dqn_b128','ddpg':'ddpg_b128'}; ALGO_BY={'ddqn_b128':'ddqn','dqn_b128':'dqn','ddpg_b128':'ddpg'}
 LAB={'ddqn_b128':'DDQN','dqn_b128':'DQN','ddpg_b128':'DDPG'}
 B64_HIST={
  'ddqn':'/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000/history.jsonl',
@@ -18,7 +18,7 @@ B64_RUN={
  'ddqn':'/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000',
  'dqn':'/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000',
  'ddpg':'/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR5e5-6000'}
-B128_RUN={a:str(Path(TASKS[IDS[a]]['run_dir'])) for a in ['ddqn','dqn','ddpg']}
+B128_RUN={a:str(Path(TASKS[IDMAP[a]]['run_dir'])) for a in ['ddqn','dqn','ddpg']}
 PPO='/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/history.jsonl'
 SAC='/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-SAC-S3-Eta03-AlphaMax003-6000/history.jsonl'
 TD3='/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-TD3/history.jsonl'
@@ -114,7 +114,7 @@ def main():
     def chk(name,ok,detail=None): checks.append({'check':name,'pass':bool(ok),'detail':detail})
     config_ok=True; fresh_ok=True; rows_ok=True
     for a in ['ddqn','dqn','ddpg']:
-        t=TASKS[IDS[a]]; run=Path(B128_RUN[a])
+        t=TASKS[IDMAP[a]]; run=Path(B128_RUN[a])
         eff=hc.read_json(run/'effective_config.json',{}) or {}; fo=hc.read_json(run/'fresh_origin.json',{}) or {}
         config_ok &= (eff.get('algorithm')==a and list(eff.get('hidden_dims',[]))==[256,256,256] and abs(float(eff.get('config',{}).get('batch',0))-128)<1e-9 and
                       abs(float(eff.get('fixed_lr_value',0))-t['fixed_lr'])<1e-15 and int(eff.get('episodes',0))==6000 and int(eff.get('seed',0))==42)
@@ -126,7 +126,7 @@ def main():
     # single variable diffs
     diff_ok=True
     for a in ['ddqn','dqn','ddpg']:
-        d=hc.read_json(ROOT/f'{LAB[a+_b128]}_B64_VS_B128_CONFIG_DIFF.json',{}) or {}
+        d=hc.read_json(ROOT/f'{LAB[a+'_b128']}_B64_VS_B128_CONFIG_DIFF.json',{}) or {}
         diff_ok &= bool(d.get('single_variable_batch64_to_128_only')) and not d.get('unexpected_behavioral_differences_excluding_batch') and bool(d.get('b128_source_code_audit',{}).get('no_behavioral_hardcoded_batch64'))
     chk('单变量证明：B64 vs B128行为配置差异仅batch_size 64→128；无其他超参/网络/reward/task变更',diff_ok)
     oa=hc.read_json(ROOT/'configs/task_order_audit.json',{}) or {}
@@ -168,7 +168,9 @@ def main():
         def dd(a): return dm[LAB[a+'_b128']]
         # Q1 DDQN 4000->? 5500 drop
         d64=b64s['ddqn']; d128=stats['ddqn']
-        W(f"1. **DDQN 4000→5500附近奖励下降是否改善？** 原B64 M100 Reward: Ep4000={f(d64['m100_at']['4000'])}，Ep4500={f(d64['m100_at']['4500'])}，Ep5000={f(d64['m100_at']['5000'])}，Ep5500={f(d64['m100_at']['5500'])}，Ep6000={f(d64['m100_at']['6000'])}；B128 M100: Ep4000={f(d128['m100_at']['4000'])}，Ep4500={f(d128['m100_at']['4500'])}，Ep5000={f(d128['m100_at']['5000'])}，Ep5500={f(d128['m100_at']['5500'])}，Ep6000={f(d128['m100_at']['6000'])}。最后500轮Reward {f(d64['last500']['reward_mean'])}→{f(d128['last500']['reward_mean'])}（Δ={dd('ddqn')['delta_reward']:+.4f}）；Ep3000后最大回撤(B64 {f(d64['late_drawdown'])} vs B128 {f(d128['late_drawdown'])})。结论：{'下降幅度/回撤改善或未恶化' if (d128['m100_at']['5500']>=d64['m100_at']['5500'] or d128['late_drawdown']>=d64['late_drawdown']) else '仍存在下降，未改善'}（仅按训练日志）。")
+        dd64=(d64['m100_at']['5500']-d64['m100_at']['4000']) if (d64['m100_at']['5500'] is not None and d64['m100_at']['4000'] is not None) else None
+        dd128=(d128['m100_at']['5500']-d128['m100_at']['4000']) if (d128['m100_at']['5500'] is not None and d128['m100_at']['4000'] is not None) else None
+        W(f"1. **DDQN 4000→5500附近奖励下降是否改善？** 原B64 M100 Reward: Ep4000={f(d64['m100_at']['4000'])}，Ep4500={f(d64['m100_at']['4500'])}，Ep5000={f(d64['m100_at']['5000'])}，Ep5500={f(d64['m100_at']['5500'])}，Ep6000={f(d64['m100_at']['6000'])}（4000→5500变化 {('%+.4f'%dd64) if dd64 is not None else '—'}）；B128 M100: Ep4000={f(d128['m100_at']['4000'])}，Ep4500={f(d128['m100_at']['4500'])}，Ep5000={f(d128['m100_at']['5000'])}，Ep5500={f(d128['m100_at']['5500'])}，Ep6000={f(d128['m100_at']['6000'])}（4000→5500变化 {('%+.4f'%dd128) if dd128 is not None else '—'}）。最后500轮Reward {f(d64['last500']['reward_mean'])}→{f(d128['last500']['reward_mean'])}（Δ={dd('ddqn')['delta_reward']:+.4f}）；Ep3000后最大回撤(B64 {f(d64['late_drawdown'])} vs B128 {f(d128['late_drawdown'])})。结论：{'下降幅度/回撤改善或未恶化' if ((dd128 is not None and dd64 is not None and dd128>=dd64) or (d128['late_drawdown'] is not None and d64['late_drawdown'] is not None and d128['late_drawdown']>=d64['late_drawdown'])) else '仍存在下降，未改善'}（仅按训练日志）。")
         # Q2 DQN final
         q64=b64s['dqn']; q128=stats['dqn']
         W(f"2. **DQN final reward/stability？** B64最后500 Reward={f(q64['last500']['reward_mean'])}，B128={f(q128['last500']['reward_mean'])}（Δ={dd('dqn')['delta_reward']:+.4f}）；最后500 Reward Std B64={f(q64['last500']['reward_std'])}，B128={f(q128['last500']['reward_std'])}（Δ={dd('dqn')['delta_reward_std']:+.4f}）；SR {pct(q64['last500']['sr'])}→{pct(q128['last500']['sr'])}；M100 Ep4000/5000/6000 B64={f(q64['m100_at']['4000'])}/{f(q64['m100_at']['5000'])}/{f(q64['m100_at']['6000'])} vs B128={f(q128['m100_at']['4000'])}/{f(q128['m100_at']['5000'])}/{f(q128['m100_at']['6000'])}。")
@@ -182,7 +184,9 @@ def main():
         # Q6 LR suitability
         def rec(a):
             d=dd(a); return f"{LAB[a+'_b128']}: ΔReward={d['delta_reward']:+.4f}, ΔSR={d['delta_sr_pp']:+.2f}pp, ΔRewardStd={d['delta_reward_std']:+.4f}"
-        W(f"6. **保持原学习率时哪些算法更适合B64 vs B128？** 逐算法数值：{rec('ddqn')}; {rec('dqn')}; {rec('ddpg')}。判定规则（仅训练代理指标）：Reward提升且波动不恶化或SLE提升→B128可考虑；Reward下降或波动显著恶化→保持B64；本次未按单一平均值下结论。")
+        def verdict(a):
+            d=dd(a); b128_ok=(d['delta_reward']>0 and (d['delta_training_sle']>0 or d['delta_reward_std']<=0.002)); return ('倾向可考虑B128' if b128_ok else '倾向保持B64')
+        W(f"6. **保持原学习率时哪些算法更适合B64 vs B128？** 逐算法数值：{rec('ddqn')} → {verdict('ddqn')}; {rec('dqn')} → {verdict('dqn')}; {rec('ddpg')} → {verdict('ddpg')}。判定仅基于训练代理指标与预设方向（Reward提升且Training SLE提升或Reward波动未恶化→B128可考虑；否则保持B64）；本次未按单一平均值下结论。")
         # Q7 six algo convergence/discrimination
         W('7. **六个DRL训练收敛与区分度变化？** 以正式六算法B64（PPO/SAC/TD3复用1000×6；DDQN/DQN/DDPG B64）对比仅将三组替换为B128后的六算法训练最后500 Reward排序：')
         W('   - B64六算法排序：'+' > '.join(f"{x['algorithm']}({f(x['last500_reward'])})" for x in r_old))
@@ -225,6 +229,7 @@ def main():
     W('')
     W('## 六、指标口径、限制与不做的事')
     W('- 单变量证明详见 `DDQN_B64_VS_B128_CONFIG_DIFF.json` / `DQN_B64_VS_B128_CONFIG_DIFF.json` / `DDPG_B64_VS_B128_CONFIG_DIFF.json`；运行时实际batch/LR/张量维度校验见 `BATCH128_RUNTIME_VALIDATION.md`、`batch128_runtime_audit.json`。')
+    W('- **DQN-B128诊断日志修复与干净重启记录**：首个DQN-B128尝试在Ep300因原始日志缺少epsilon/Qmax字段被安全暂停（完整checkpoint校验SHA `98363e1d…`，旧目录完整归档于`runs_archive/K11-A-DQN-B128_pre_logfix_ep300_20261229_094655`，不参与任何最终指标/图表）；补全诊断日志（仅日志，不改超参/网络/奖励/目标/算法）后从Ep0 seed42全新重启，未加载旧权重/优化器/replay/RNG。详见`docs/DQN_LOG_DIAGNOSTICS_RESTART_NOTE.md`。')
     W('- 任务严格复用原 `p9_g_positive_linear_reward/configs/train1000_tasks.json` 与 `round_orders.json`（SHA校验+6000 episode逐条映射与B64历史完全一致；每任务6次）；未使用Train1500任务/order、未重抽。')
     W('- **限制**：单seed（42）结果，不声称统计显著性；训练奖励/SR/时延/SLE均为训练期代理指标，不等同于独立闭环Val-Seen泛化；本路线C不执行Dev-300/C1/Val-Seen/Val-Unseen/Test/固定策略；不据此修改路线B 1500×4的batch/LR配置。')
     W('- 环境/K11-A 159-d状态/K10-A reward/冻结专家与predictor未改；B128仅改变batch与独立输出目录/任务ID元数据。')
@@ -259,7 +264,7 @@ def main():
     hc.write_json_atomic(hc.AUDIT/'checkpoint_manifest.json',{'time':hc.now_bjt(),'rows':cp_rows})
     # completion manifest
     cm={'schema':'k11a_batch128_completion_manifest_v1','time':hc.now_bjt(),'experiment':'K11-A-Batch128-Ablation','complete':bool(complete),'total_episodes':18000,
-        'runs':{a:{'task_id':IDS[a],'task_name':TASKS[IDS[a]]['task_name'],'run_dir':B128_RUN[a],'rows':len(full[a]),'done':(Path(B128_RUN[a])/'DONE').exists(),
+        'runs':{a:{'task_id':IDMAP[a],'task_name':TASKS[IDMAP[a]]['task_name'],'run_dir':B128_RUN[a],'rows':len(full[a]),'done':(Path(B128_RUN[a])/'DONE').exists(),
                    'first500':stats[a].get('first500'),'last500':stats[a].get('last500'),'total_env_steps':stats[a].get('total_env_steps'),'total_updates':stats[a].get('total_updates')} for a in ['ddqn','dqn','ddpg']},
         'checkpoint_manifest':'audit/checkpoint_manifest.csv','report':'K11A_BATCH128_ABLATION_FINAL_REPORT.md','plots_manifest':'plots/plots_manifest.json',
         'acceptance_pass':all(c['pass'] for c in checks),'acceptance':checks,'github':gv}

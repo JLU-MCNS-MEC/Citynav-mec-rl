@@ -88,7 +88,7 @@ def stage_c2(st):
     keys=['configs','scripts','audit','data','docs','plots','reports','training','stages','final_status','README.md','EXPERIMENT_STATE.md','REPRODUCE.md','K11A_BATCH128_ABLATION_FINAL_REPORT.md','BATCH128_FINAL_ACCEPTANCE_CHECKLIST.md','BATCH128_RUNTIME_VALIDATION.md','DDQN_B64_VS_B128_CONFIG_DIFF.json','DQN_B64_VS_B128_CONFIG_DIFF.json','DDPG_B64_VS_B128_CONFIG_DIFF.json','batch128_runtime_audit.json','BATCH128_COMPLETION_MANIFEST.json']
     res=push(name,'K11-A-Batch128-Ablation Stage C2 FINAL: DDQN-D3-B128/DQN-B128/DDPG-D2-B128 full 6000-episode logs/metrics, B64 vs B128 comparisons, Figures C1-C6, independent final report/acceptance/checkpoint & completion manifests, REPRODUCE',keys,
              verify=['K11A_BATCH128_ABLATION_FINAL_REPORT.md','BATCH128_FINAL_ACCEPTANCE_CHECKLIST.md','BATCH128_RUNTIME_VALIDATION.md','plots/plots_manifest.json','audit/checkpoint_manifest.csv','BATCH128_COMPLETION_MANIFEST.json','training/ddqn_b128/training_summary.json','training/dqn_b128/training_summary.json','training/ddpg_b128/training_summary.json'])
-    hc.write_json_atomic(hc.FINAL/'GITHUB_VERIFY.json',{'time':now(),'stage':'C2_final_delivery','commit':res.get('commit'),'remote_verified':bool(res.get('remote_verified'))})
+    hc.write_json_atomic(hc.FINAL/'GITHUB_VERIFY.json',{'time':now(),'stage':'C2','commit':res.get('commit'),'remote_verified':bool(res.get('remote_verified')),'verified':bool(res.get('remote_verified')),'stage_c2_commit':res.get('commit'),'stage_c2_verified':bool(res.get('remote_verified'))})
     # regenerate report/acceptance with verified github check then push status update
     run([PY,'-I',str(ROOT/'scripts/b128_final_report.py'),'--allow-partial'],1200)
     keys2=['K11A_BATCH128_ABLATION_FINAL_REPORT.md','BATCH128_FINAL_ACCEPTANCE_CHECKLIST.md','final_status','reports/K11A_BATCH128_ABLATION_FINAL_REPORT.md','reports/BATCH128_FINAL_ACCEPTANCE_CHECKLIST.md']
@@ -110,6 +110,8 @@ def run_once():
         try: fn()
         except Exception as e:
             log(f'STAGE_EXC {type(e).__name__}: {e}'); st['errors'].append({'time':now(),'error':str(e)[:500]}); save(st)
+    try: run([PY,'-I',str(ROOT/'scripts/b128_state.py')],120)
+    except Exception as e: log(f'B128_STATE_EXC {type(e).__name__}: {e}')
     hc.write_json_atomic(hc.FINAL/'pipeline_heartbeat.json',{'time':now(),'epoch':time.time(),'pid':os.getpid()})
     return 0
 if __name__=='__main__':

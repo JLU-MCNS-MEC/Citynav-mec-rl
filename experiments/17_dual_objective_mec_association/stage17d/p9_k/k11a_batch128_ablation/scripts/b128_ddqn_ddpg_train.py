@@ -152,7 +152,7 @@ def probe_diagnostics(ag, algo, batch, device):
                         "actor_max_prob": float(p.max(1).values.mean()),
                         "q_value_std": float(q.std(unbiased=False)) if q.numel() else None,
                         "q_value_max": float(q.max()) if q.numel() else None})
-        elif algo == "ddqn":
+        elif algo in ("ddqn", "dqn"):
             q = ag["q"](s)
             mf = m > 0.5
             qm = q.masked_fill(~mf, float("nan"))
@@ -846,7 +846,7 @@ def main():
             actor_loss = last_actor_loss_seen
         entropy_v = last.get("policy_entropy", last.get("entropy", last.get("mean_entropy_bonus"))) if last else None
         temp_v = last.get("alpha")
-        eps_val = float(epsilon(ep, args.schedule)) if algo in ("ddqn", "ddpg", "td3") else None
+        eps_val = float(epsilon(ep, args.schedule)) if algo in ("ddqn", "ddpg", "td3", "dqn") else None
         exploration_rate = eps_val if eps_val is not None else (float(ag["log_alpha"].detach().exp()) if algo == "sac" else None)
         exploration_noise = eps_val
         success_single_latency = float(L_now) if success_now and L_now is not None else None
@@ -1000,6 +1000,9 @@ def main():
             "gpu": str(args.device),
             "gpu_name": (torch.cuda.get_device_name(0) if str(args.device).startswith("cuda") and torch.cuda.is_available() else "cpu"),
             "action_distribution": node_shares,
+            "action_entropy": (float(-sum(x*math.log(x) for x in node_shares if x>0)/math.log(10)) if any(x>0 for x in node_shares) else None),
+            "normalized_action_entropy": (float(-sum(x*math.log(x) for x in node_shares if x>0)/math.log(10)) if any(x>0 for x in node_shares) else None),
+            "selected_node_counts": {str(i): int(v) for i, v in enumerate(node_list)},
             "selected_mec_counts": {str(i): int(v) for i, v in enumerate(node_list)},
             "selected_mec_count": int(node_total),
             "expert_selection": ex, "expert_selection_counts": ex,

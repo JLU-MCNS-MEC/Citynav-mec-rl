@@ -8,3 +8,5 @@
 - 调度优先级：与路线A测评同为第一优先级，先于路线B 1500×4；由父实验持久调度器 `../k11a_task_scale_1500_and_c1_6000/scripts/ts_ops.py` 统一调度（无重复调度器/watchdog）。路线B自有1500×4仅允许在完整checkpoint边界安全暂停为 `PAUSED_FOR_PRIORITY`（SIGTERM，禁止kill -9），见 `docs/SCHEDULING_PRIORITY_CHANGE_RECORD.md`。
 - 最终独立报告：`K11A_BATCH128_ABLATION_FINAL_REPORT.md`；图C1–C6：`plots/`；源数据脚本：`plots/source/`；复现：`REPRODUCE.md`。
 - Server: `/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/`; Logs: `/data/citynav_mec/logs/p9_k/k11a_batch128_ablation/`（调度日志沿用父实验日志目录）。
+
+- DQN-B128 diagnostic logging fix / clean restart provenance: `docs/DQN_LOG_DIAGNOSTICS_RESTART_NOTE.md`.
