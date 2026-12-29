@@ -1,11 +1,11 @@
 {
   "schema": "k11a_task_scale_acceptance_checklist_v1",
-  "time": "2026-12-29 19:32:12",
+  "time": "2026-12-29 19:42:28",
   "experiment": "K11-A-Task-Scale-1500x4-And-C1-6000",
-  "status": "pre_push_acceptance_ready_pending_github_verify",
+  "status": "final_passed_remote_verified",
   "all_pre_push_checks_pass": true,
-  "github_remote_verified": false,
-  "all_mandatory_checks_pass_final": false,
+  "github_remote_verified": true,
+  "all_mandatory_checks_pass_final": true,
   "mandatory_checks": {
     "路线A：六种正式DRL配置与指定历史配置一致（含环境/奖励/复用/新训练配置审计）": {
       "pass": true,
@@ -1144,11 +1144,22 @@
       }
     },
     "GitHub提交并推送成功且远端关键文件/commit核验成功": {
-      "pass": null,
-      "status": "pending_stage5_remote_push",
+      "pass": true,
+      "status": "verified_remote",
       "detail": {
-        "FINAL_PUSHED": {},
-        "GITHUB_VERIFY": {},
+        "FINAL_PUSHED": {
+          "time": "2026-12-29 19:40:27",
+          "stage": "stage5_final_delivery",
+          "all_done": true,
+          "commit": "fd2554e286cd123401ce621ae4fb847792389b66",
+          "remote_verified": true
+        },
+        "GITHUB_VERIFY": {
+          "time": "2026-12-29 19:40:27",
+          "stage": "stage5_final_delivery",
+          "commit": "fd2554e286cd123401ce621ae4fb847792389b66",
+          "remote_verified": true
+        },
         "note": "pre-push等待Stage5推送后记录；Stage5b再次远端校验并推送验证记录。"
       }
     }

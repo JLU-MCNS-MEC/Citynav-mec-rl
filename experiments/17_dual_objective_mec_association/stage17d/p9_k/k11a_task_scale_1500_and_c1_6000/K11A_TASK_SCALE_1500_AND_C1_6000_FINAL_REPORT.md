@@ -1,7 +1,7 @@
 # K11-A Task-Scale 1500x4 + C1 6000 最终报告
 
 - 实验：`K11-A-Task-Scale-1500x4-And-C1-6000`；分支：`exp/citynav-mec-fixed50m-topdown`
-- 生成时间：2026-12-29 19:32:12（Stage5 交付前生成）
+- 生成时间：2026-12-29 19:42:28（post-push 远端验证更新）
 - 本实验目录：`/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000`；服务器 runs：`/data/citynav_mec/runs/p9_k/k11a_task_scale_1500_and_c1_6000`；日志：`/data/citynav_mec/logs/p9_k/k11a_task_scale_1500_and_c1_6000`
 - 结论先行；所有指标由原始history/journal独立重算/审计，未硬编码用户参考数值作为结果；参考值仅用于历史核验交叉检查。
 
@@ -251,5 +251,17 @@ C1规则：固定Dev-300 300任务，逐任务闭环、原始K10-A奖励；候�
 - 图表：Figures1–10（300dpi PNG+PDF+源CSV+脚本，见 `plots/plots_manifest.json`；route-A列可见 `plots/route_a_manifest.json`）；源脚本 `scripts/ts_plots.py`。
 
 ### GitHub 远端验证
-- Stage5交付前：最终远端验证将在本次最终交付提交推送后执行并写入 `final_status/GITHUB_VERIFY.json`、`final_status/FINAL_PUSHED.json`，随后 `--post-push` 更新本报告、验收清单与审计并推送Stage5b记录。
+- 最终交付推送：stage=`stage5_final_delivery`，commit=`fd2554e286cd123401ce621ae4fb847792389b66`，all_done=True，remote_verified=True，time=2026-12-29 19:40:27。
+- 验证记录：`final_status/GITHUB_VERIFY.json` stage5 commit=`fd2554e286cd123401ce621ae4fb847792389b66` remote_verified=True；stage5b_commit=`recorded after Stage5b push`；authoritative files `final_status/GITHUB_VERIFY.json`、`final_status/FINAL_PUSHED.json`。
+
+---
+
+### Post-push 远端验证记录（2026-12-29 19:42:28）
+
+<!-- GITHUB_POST_PUSH -->
+
+- FINAL_PUSHED: `{"time": "2026-12-29 19:40:27", "stage": "stage5_final_delivery", "all_done": true, "commit": "fd2554e286cd123401ce621ae4fb847792389b66", "remote_verified": true}`
+- GITHUB_VERIFY: `{"time": "2026-12-29 19:40:27", "stage": "stage5_final_delivery", "commit": "fd2554e286cd123401ce621ae4fb847792389b66", "remote_verified": true}`
+
+- 结论：Stage5最终交付提交已由GitHub API/远端SHA与tree校验；本Stage5b更新验收清单、最终审计、checkpoint/completion清单并推送验证记录由远端复核。
 

@@ -1,10 +1,10 @@
 # Final Audit — K11-A Task-Scale 1500x4 + C1 6000
 
-Generated: 2026-12-29 19:32:12 | status: **pre_push_ready**
+Generated: 2026-12-29 19:42:28 | status: **final_passed_remote_verified**
 
 - Route A: six DRL × six candidates [3500..6000] Dev-300 C1 complete; nine-strategy Val-Seen 2498 (six DRL selected checkpoints + three reused audited fixed policies).
 - Route B: Train1500 (Train1000 ∪ Extra500) × 4 independent rounds; six algorithms fresh 0→6000 = 36000 episodes; all key checkpoints saved; no route-B closed-loop.
-- Acceptance pre-push all pass: **True**; GitHub remote verified: **False**; final all pass: **False**.
+- Acceptance pre-push all pass: **True**; GitHub remote verified: **True**; final all pass: **True**.
 - Figures1–10 manifest entries: 10; checkpoint manifest: {'n_new_training_files': 120, 'n_route_a_candidates': 36, 'n_selected_copies': 6, 'n_unique_paths': 162, 'all_route_b_exist': True, 'all_route_a_exist': True, 'all_recorded_candidate_sha_match': True, 'total_route_b_checkpoint_bytes': 9933260552}.
 
 ## Mandatory checks
@@ -35,7 +35,7 @@ Generated: 2026-12-29 19:32:12 | status: **pre_push_ready**
 | 交付物：训练最终奖励均采用Ep5501–6000原始episode_reward均值（恰500条，非M100/M150/M200） | **PASS** |
 | 交付物：完整最终报告生成（结论先行+7部分） | **PASS** |
 | 交付物：checkpoint_manifest / completion_manifest / REPRODUCE.md 生成 | **PASS** |
-| GitHub提交并推送成功且远端关键文件/commit核验成功 | **PENDING** |
+| GitHub提交并推送成功且远端关键文件/commit核验成功 | **PASS** |
 
 ## Anomalies / limits / notes
 

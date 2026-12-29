@@ -1,6 +1,6 @@
 # Final Acceptance Checklist — K11-A Task-Scale 1500x4 + C1 6000
 
-Generated: 2026-12-29 19:32:12 | status: **pre_push_acceptance_ready_pending_github_verify** | pre-push all pass: **True** | GitHub remote verified: **False** | final pass: **False**
+Generated: 2026-12-29 19:42:28 | status: **final_passed_remote_verified** | pre-push all pass: **True** | GitHub remote verified: **True** | final pass: **True**
 
 | # | Mandatory check | Result | Detail |
 |---:|---|---|---|
@@ -28,4 +28,4 @@ Generated: 2026-12-29 19:32:12 | status: **pre_push_acceptance_ready_pending_git
 | 22 | 交付物：训练最终奖励均采用Ep5501–6000原始episode_reward均值（恰500条，非M100/M150/M200） | **PASS** | `{"PPO": {"n_rows_5501_6000": 500, "raw_mean": 0.6705444200969706, "metric_value": 0.6705444200969706, "match": true}, "SAC": {"n_rows_5501_6000": 500, "raw_mean": 0.687407921459376, "metric_value": 0.687407921459376, "match": true}, "DDQN": {"n_rows_5501_6000": 500, "raw_mean": 0.6180276540799027, "metric_value": 0.6180276540799027, "match": true}, "DDPG": {"n_rows_5501_6000": 500, "raw_mean": 0.6903355575041196, "metric_value": 0.6903355575041196, "match": true}, "DQN": {"n_rows_5501_6000": 500, "raw_mean": 0.6160999070715623, "metric_value": 0.6160999070715623, "match": true}, "TD3": {"n_rows_5501_6000": 500, "raw_mean": 0.6023220219430333, "metric_value": 0.6023220219430333, "match": true}}` |
 | 23 | 交付物：完整最终报告生成（结论先行+7部分） | **PASS** | `{"sections": ["第1部分", "第2部分", "第3部分", "第4部分", "第5部分", "第6部分", "第7部分"]}` |
 | 24 | 交付物：checkpoint_manifest / completion_manifest / REPRODUCE.md 生成 | **PASS** | `{"checkpoint_manifest": true, "completion_manifest": true, "REPRODUCE": true}` |
-| 25 | GitHub提交并推送成功且远端关键文件/commit核验成功 | **PENDING (Stage5 push/verify)** | `{"FINAL_PUSHED": {}, "GITHUB_VERIFY": {}, "note": "pre-push等待Stage5推送后记录；Stage5b再次远端校验并推送验证记录。"}` |
+| 25 | GitHub提交并推送成功且远端关键文件/commit核验成功 | **PASS** | `{"FINAL_PUSHED": {"time": "2026-12-29 19:40:27", "stage": "stage5_final_delivery", "all_done": true, "commit": "fd2554e286cd123401ce621ae4fb847792389b66", "remote_verified": true}, "GITHUB_VERIFY": {"time": "2026-12-29 19:40:27", "stage": "stage5_final_delivery", "commit": "fd2554e286cd123401ce621ae4fb847792389b66", "remote_verified": true}, "note": "pre-push等待Stage5推送后记录；Stage5b再次远端校验并推送验证记录。"}` |
