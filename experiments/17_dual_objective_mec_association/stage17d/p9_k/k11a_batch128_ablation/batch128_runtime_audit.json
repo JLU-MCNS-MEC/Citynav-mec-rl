@@ -1,0 +1,1988 @@
+{
+  "schema": "k11a_batch128_runtime_audit_v1",
+  "time": "2026-12-29 09:39:58",
+  "formal": {
+    "ddqn": {
+      "algorithm": "ddqn",
+      "task_id": "ddqn_b128",
+      "experiment_name": "K11-A-DDQN-D3-B128",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDQN-D3-B128",
+      "smoke": false,
+      "n_updates_logged": 951,
+      "n_history_rows": 73,
+      "status": "PASS",
+      "first_effective_update": {
+        "update_id": 1,
+        "episode": 27,
+        "global_step": 2004,
+        "batch_size": 128,
+        "configured_batch_size": 128,
+        "network_input_batch_size": 128,
+        "network_input_shape": [
+          128,
+          159
+        ],
+        "sample_tensor_shapes": [
+          [
+            128,
+            159
+          ],
+          [
+            128,
+            10
+          ],
+          [
+            128
+          ],
+          [
+            128
+          ],
+          [
+            128,
+            159
+          ],
+          [
+            128,
+            10
+          ],
+          [
+            128
+          ]
+        ],
+        "actor_batch_size": null,
+        "critic_batch_size": 128,
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "optimizer_param_group_lrs": {
+          "opt": [
+            0.001
+          ]
+        },
+        "loss_q": 0.02297883853316307,
+        "loss_pi": null,
+        "grad_q": 0.06958399713039398,
+        "grad_pi": null,
+        "td_error": 0.10718469321727753,
+        "mean_q": -0.0001567695289850235,
+        "mean_target_q": 0.08587311208248138
+      },
+      "later_updates": [
+        {
+          "update_id": 476,
+          "episode": 55,
+          "global_step": 3904,
+          "batch_size": 128,
+          "configured_batch_size": 128,
+          "network_input_batch_size": 128,
+          "network_input_shape": [
+            128,
+            159
+          ],
+          "sample_tensor_shapes": [
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ],
+            [
+              128
+            ],
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ]
+          ],
+          "actor_batch_size": null,
+          "critic_batch_size": 128,
+          "actor_lr": 0.001,
+          "critic_lr": 0.001,
+          "optimizer_param_group_lrs": {
+            "opt": [
+              0.001
+            ]
+          },
+          "loss_q": 0.012588614597916603,
+          "loss_pi": null,
+          "grad_q": 0.05988248065114021,
+          "grad_pi": null,
+          "td_error": 0.10310226678848267,
+          "mean_q": 0.2598521113395691,
+          "mean_target_q": 0.25370484590530396
+        },
+        {
+          "update_id": 951,
+          "episode": 73,
+          "global_step": 5804,
+          "batch_size": 128,
+          "configured_batch_size": 128,
+          "network_input_batch_size": 128,
+          "network_input_shape": [
+            128,
+            159
+          ],
+          "sample_tensor_shapes": [
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ],
+            [
+              128
+            ],
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ]
+          ],
+          "actor_batch_size": null,
+          "critic_batch_size": 128,
+          "actor_lr": 0.001,
+          "critic_lr": 0.001,
+          "optimizer_param_group_lrs": {
+            "opt": [
+              0.001
+            ]
+          },
+          "loss_q": 0.0063616083934903145,
+          "loss_pi": null,
+          "grad_q": 0.10301434993743896,
+          "grad_pi": null,
+          "td_error": 0.0766170471906662,
+          "mean_q": 0.37866243720054626,
+          "mean_target_q": 0.36033955216407776
+        }
+      ],
+      "all_updates_checks_count": 951,
+      "all_updates_checks_pass": true,
+      "failure_files_present": [],
+      "update_frequency_check": {
+        "global_step": 5807,
+        "updates": 951,
+        "warmup_assumed": 2000,
+        "first_update_global_step": 2004,
+        "first_update_step_mod_update_every_4": true,
+        "updates_le_global_step_over_4": true,
+        "update_every": 4,
+        "no_grad_accumulation_equivalent_batch": true
+      },
+      "history_first_gradient_update_batch_size_128": true,
+      "history_actual_batch_size_128": true,
+      "expected_fixed_lr": 0.001,
+      "first_update_runtime_audit_file": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDQN-D3-B128/audit_ep1.json",
+      "sample_tensor_legends": [
+        "s",
+        "mask",
+        "action",
+        "reward",
+        "s2",
+        "mask2",
+        "done"
+      ],
+      "observed_tensor_shapes_first": [
+        [
+          128,
+          159
+        ],
+        [
+          128,
+          10
+        ],
+        [
+          128
+        ],
+        [
+          128
+        ],
+        [
+          128,
+          159
+        ],
+        [
+          128,
+          10
+        ],
+        [
+          128
+        ]
+      ]
+    },
+    "dqn": {
+      "algorithm": "dqn",
+      "task_id": "dqn_b128",
+      "experiment_name": "K11-A-DQN-B128",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DQN-B128",
+      "smoke": false,
+      "n_updates_logged": 1450,
+      "n_history_rows": 110,
+      "status": "PASS",
+      "first_effective_update": {
+        "update_id": 1,
+        "episode": 27,
+        "global_step": 2004,
+        "batch_size": 128,
+        "configured_batch_size": 128,
+        "network_input_batch_size": 128,
+        "network_input_shape": [
+          128,
+          159
+        ],
+        "sample_tensor_shapes": [
+          [
+            128,
+            159
+          ],
+          [
+            128,
+            10
+          ],
+          [
+            128
+          ],
+          [
+            128
+          ],
+          [
+            128,
+            159
+          ],
+          [
+            128,
+            10
+          ],
+          [
+            128
+          ]
+        ],
+        "actor_batch_size": null,
+        "critic_batch_size": 128,
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "optimizer_param_group_lrs": {
+          "opt": [
+            0.001
+          ]
+        },
+        "loss_q": 0.02297883853316307,
+        "loss_pi": null,
+        "grad_q": 0.06958399713039398,
+        "grad_pi": null,
+        "td_error": 0.10718469321727753,
+        "mean_q": -0.0001567695289850235,
+        "mean_target_q": 0.08587311208248138
+      },
+      "later_updates": [
+        {
+          "update_id": 726,
+          "episode": 64,
+          "global_step": 4904,
+          "batch_size": 128,
+          "configured_batch_size": 128,
+          "network_input_batch_size": 128,
+          "network_input_shape": [
+            128,
+            159
+          ],
+          "sample_tensor_shapes": [
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ],
+            [
+              128
+            ],
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ]
+          ],
+          "actor_batch_size": null,
+          "critic_batch_size": 128,
+          "actor_lr": 0.001,
+          "critic_lr": 0.001,
+          "optimizer_param_group_lrs": {
+            "opt": [
+              0.001
+            ]
+          },
+          "loss_q": 0.005517052486538887,
+          "loss_pi": null,
+          "grad_q": 0.10840856283903122,
+          "grad_pi": null,
+          "td_error": 0.06952190399169922,
+          "mean_q": 0.4282071590423584,
+          "mean_target_q": 0.4596688747406006
+        },
+        {
+          "update_id": 1450,
+          "episode": 111,
+          "global_step": 7800,
+          "batch_size": 128,
+          "configured_batch_size": 128,
+          "network_input_batch_size": 128,
+          "network_input_shape": [
+            128,
+            159
+          ],
+          "sample_tensor_shapes": [
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ],
+            [
+              128
+            ],
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ]
+          ],
+          "actor_batch_size": null,
+          "critic_batch_size": 128,
+          "actor_lr": 0.001,
+          "critic_lr": 0.001,
+          "optimizer_param_group_lrs": {
+            "opt": [
+              0.001
+            ]
+          },
+          "loss_q": 0.0032720016315579414,
+          "loss_pi": null,
+          "grad_q": 0.08472899347543716,
+          "grad_pi": null,
+          "td_error": 0.061017993837594986,
+          "mean_q": 0.6202725172042847,
+          "mean_target_q": 0.6291055083274841
+        }
+      ],
+      "all_updates_checks_count": 1450,
+      "all_updates_checks_pass": true,
+      "failure_files_present": [],
+      "update_frequency_check": {
+        "global_step": 7645,
+        "updates": 1411,
+        "warmup_assumed": 2000,
+        "first_update_global_step": 2004,
+        "first_update_step_mod_update_every_4": true,
+        "updates_le_global_step_over_4": true,
+        "update_every": 4,
+        "no_grad_accumulation_equivalent_batch": true
+      },
+      "history_first_gradient_update_batch_size_128": true,
+      "history_actual_batch_size_128": true,
+      "expected_fixed_lr": 0.001,
+      "first_update_runtime_audit_file": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DQN-B128/audit_ep1.json",
+      "sample_tensor_legends": [
+        "s",
+        "mask",
+        "action",
+        "reward",
+        "s2",
+        "mask2",
+        "done"
+      ],
+      "observed_tensor_shapes_first": [
+        [
+          128,
+          159
+        ],
+        [
+          128,
+          10
+        ],
+        [
+          128
+        ],
+        [
+          128
+        ],
+        [
+          128,
+          159
+        ],
+        [
+          128,
+          10
+        ],
+        [
+          128
+        ]
+      ]
+    },
+    "ddpg": {
+      "algorithm": "ddpg",
+      "task_id": "ddpg_b128",
+      "experiment_name": "K11-A-DDPG-D2-B128",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDPG-D2-B128",
+      "smoke": false,
+      "n_updates_logged": 365,
+      "n_history_rows": 50,
+      "status": "PASS",
+      "first_effective_update": {
+        "update_id": 1,
+        "episode": 27,
+        "global_step": 2000,
+        "batch_size": 128,
+        "configured_batch_size": 128,
+        "network_input_batch_size": 128,
+        "network_input_shape": [
+          128,
+          159
+        ],
+        "sample_tensor_shapes": [
+          [
+            128,
+            159
+          ],
+          [
+            128,
+            10
+          ],
+          [
+            128
+          ],
+          [
+            128
+          ],
+          [
+            128,
+            159
+          ],
+          [
+            128,
+            10
+          ],
+          [
+            128
+          ]
+        ],
+        "actor_batch_size": 128,
+        "critic_batch_size": 128,
+        "actor_lr": 5e-05,
+        "critic_lr": 5e-05,
+        "optimizer_param_group_lrs": {
+          "opt_q": [
+            5e-05
+          ],
+          "opt_pi": [
+            5e-05
+          ]
+        },
+        "loss_q": 0.00728293601423502,
+        "loss_pi": -0.002714035101234913,
+        "grad_q": 0.033065427802637506,
+        "grad_pi": 0.02443486993605468,
+        "td_error": null,
+        "mean_q": null,
+        "mean_target_q": null
+      },
+      "later_updates": [
+        {
+          "update_id": 183,
+          "episode": 39,
+          "global_step": 2728,
+          "batch_size": 128,
+          "configured_batch_size": 128,
+          "network_input_batch_size": 128,
+          "network_input_shape": [
+            128,
+            159
+          ],
+          "sample_tensor_shapes": [
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ],
+            [
+              128
+            ],
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ]
+          ],
+          "actor_batch_size": 128,
+          "critic_batch_size": 128,
+          "actor_lr": 5e-05,
+          "critic_lr": 5e-05,
+          "optimizer_param_group_lrs": {
+            "opt_q": [
+              5e-05
+            ],
+            "opt_pi": [
+              5e-05
+            ]
+          },
+          "loss_q": 0.008180540055036545,
+          "loss_pi": -0.05163870006799698,
+          "grad_q": 0.02686349351225691,
+          "grad_pi": 0.006818279300131951,
+          "td_error": null,
+          "mean_q": null,
+          "mean_target_q": null
+        },
+        {
+          "update_id": 365,
+          "episode": 51,
+          "global_step": 3456,
+          "batch_size": 128,
+          "configured_batch_size": 128,
+          "network_input_batch_size": 128,
+          "network_input_shape": [
+            128,
+            159
+          ],
+          "sample_tensor_shapes": [
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ],
+            [
+              128
+            ],
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ]
+          ],
+          "actor_batch_size": 128,
+          "critic_batch_size": 128,
+          "actor_lr": 5e-05,
+          "critic_lr": 5e-05,
+          "optimizer_param_group_lrs": {
+            "opt_q": [
+              5e-05
+            ],
+            "opt_pi": [
+              5e-05
+            ]
+          },
+          "loss_q": 0.0020578184630721807,
+          "loss_pi": -0.05428192391991615,
+          "grad_q": 0.02143694249037854,
+          "grad_pi": 0.0008944138198907867,
+          "td_error": null,
+          "mean_q": null,
+          "mean_target_q": null
+        }
+      ],
+      "all_updates_checks_count": 365,
+      "all_updates_checks_pass": true,
+      "failure_files_present": [],
+      "update_frequency_check": {
+        "global_step": 3354,
+        "updates": 339,
+        "warmup_assumed": 2000,
+        "first_update_global_step": 2000,
+        "first_update_step_mod_update_every_4": true,
+        "updates_le_global_step_over_4": true,
+        "update_every": 4,
+        "no_grad_accumulation_equivalent_batch": true
+      },
+      "history_first_gradient_update_batch_size_128": true,
+      "history_actual_batch_size_128": true,
+      "expected_fixed_lr": 5e-05,
+      "first_update_runtime_audit_file": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDPG-D2-B128/audit_ep1.json",
+      "sample_tensor_legends": [
+        "s",
+        "mask",
+        "action",
+        "reward",
+        "s2",
+        "mask2",
+        "done"
+      ],
+      "observed_tensor_shapes_first": [
+        [
+          128,
+          159
+        ],
+        [
+          128,
+          10
+        ],
+        [
+          128
+        ],
+        [
+          128
+        ],
+        [
+          128,
+          159
+        ],
+        [
+          128,
+          10
+        ],
+        [
+          128
+        ]
+      ]
+    }
+  },
+  "smoke": {
+    "ddqn": {
+      "algorithm": "ddqn",
+      "task_id": "ddqn_b128",
+      "experiment_name": "K11-A-DDQN-D3-B128",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/smoke/ddqn_smoke",
+      "smoke": true,
+      "n_updates_logged": 14,
+      "n_history_rows": 1,
+      "status": "PASS",
+      "first_effective_update": {
+        "update_id": 1,
+        "episode": 1,
+        "global_step": 64,
+        "batch_size": 128,
+        "configured_batch_size": 128,
+        "network_input_batch_size": 128,
+        "network_input_shape": [
+          128,
+          159
+        ],
+        "sample_tensor_shapes": [
+          [
+            128,
+            159
+          ],
+          [
+            128,
+            10
+          ],
+          [
+            128
+          ],
+          [
+            128
+          ],
+          [
+            128,
+            159
+          ],
+          [
+            128,
+            10
+          ],
+          [
+            128
+          ]
+        ],
+        "actor_batch_size": null,
+        "critic_batch_size": 128,
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "optimizer_param_group_lrs": {
+          "opt": [
+            0.001
+          ]
+        },
+        "loss_q": 0.003503049025312066,
+        "loss_pi": null,
+        "grad_q": 0.047995779663324356,
+        "grad_pi": null,
+        "td_error": 0.06345605105161667,
+        "mean_q": 0.0017593232914805412,
+        "mean_target_q": 0.059297118335962296
+      },
+      "later_updates": [
+        {
+          "update_id": 8,
+          "episode": 1,
+          "global_step": 92,
+          "batch_size": 128,
+          "configured_batch_size": 128,
+          "network_input_batch_size": 128,
+          "network_input_shape": [
+            128,
+            159
+          ],
+          "sample_tensor_shapes": [
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ],
+            [
+              128
+            ],
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ]
+          ],
+          "actor_batch_size": null,
+          "critic_batch_size": 128,
+          "actor_lr": 0.001,
+          "critic_lr": 0.001,
+          "optimizer_param_group_lrs": {
+            "opt": [
+              0.001
+            ]
+          },
+          "loss_q": 0.004735509864985943,
+          "loss_pi": null,
+          "grad_q": 0.06597457826137543,
+          "grad_pi": null,
+          "td_error": 0.09419766068458557,
+          "mean_q": -0.06500176340341568,
+          "mean_target_q": 0.026486577466130257
+        },
+        {
+          "update_id": 14,
+          "episode": 1,
+          "global_step": 116,
+          "batch_size": 128,
+          "configured_batch_size": 128,
+          "network_input_batch_size": 128,
+          "network_input_shape": [
+            128,
+            159
+          ],
+          "sample_tensor_shapes": [
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ],
+            [
+              128
+            ],
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ]
+          ],
+          "actor_batch_size": null,
+          "critic_batch_size": 128,
+          "actor_lr": 0.001,
+          "critic_lr": 0.001,
+          "optimizer_param_group_lrs": {
+            "opt": [
+              0.001
+            ]
+          },
+          "loss_q": 0.00048081809654831886,
+          "loss_pi": null,
+          "grad_q": 0.010986787267029285,
+          "grad_pi": null,
+          "td_error": 0.024152617901563644,
+          "mean_q": 0.0055131795816123486,
+          "mean_target_q": 0.013507761061191559
+        }
+      ],
+      "all_updates_checks_count": 14,
+      "all_updates_checks_pass": true,
+      "failure_files_present": [],
+      "update_frequency_check": {
+        "global_step": 119,
+        "updates": 14,
+        "warmup_assumed": 2000,
+        "first_update_global_step": 64,
+        "first_update_step_mod_update_every_4": true,
+        "updates_le_global_step_over_4": true,
+        "update_every": 4,
+        "no_grad_accumulation_equivalent_batch": true
+      },
+      "history_first_gradient_update_batch_size_128": true,
+      "history_actual_batch_size_128": true,
+      "expected_fixed_lr": 0.001,
+      "first_update_runtime_audit_file": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/smoke/ddqn_smoke/audit_ep1.json",
+      "sample_tensor_legends": [
+        "s",
+        "mask",
+        "action",
+        "reward",
+        "s2",
+        "mask2",
+        "done"
+      ],
+      "observed_tensor_shapes_first": [
+        [
+          128,
+          159
+        ],
+        [
+          128,
+          10
+        ],
+        [
+          128
+        ],
+        [
+          128
+        ],
+        [
+          128,
+          159
+        ],
+        [
+          128,
+          10
+        ],
+        [
+          128
+        ]
+      ]
+    },
+    "dqn": {
+      "algorithm": "dqn",
+      "task_id": "dqn_b128",
+      "experiment_name": "K11-A-DQN-B128",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/smoke/dqn_smoke",
+      "smoke": true,
+      "n_updates_logged": 14,
+      "n_history_rows": 1,
+      "status": "PASS",
+      "first_effective_update": {
+        "update_id": 1,
+        "episode": 1,
+        "global_step": 64,
+        "batch_size": 128,
+        "configured_batch_size": 128,
+        "network_input_batch_size": 128,
+        "network_input_shape": [
+          128,
+          159
+        ],
+        "sample_tensor_shapes": [
+          [
+            128,
+            159
+          ],
+          [
+            128,
+            10
+          ],
+          [
+            128
+          ],
+          [
+            128
+          ],
+          [
+            128,
+            159
+          ],
+          [
+            128,
+            10
+          ],
+          [
+            128
+          ]
+        ],
+        "actor_batch_size": null,
+        "critic_batch_size": 128,
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "optimizer_param_group_lrs": {
+          "opt": [
+            0.001
+          ]
+        },
+        "loss_q": 0.003503049025312066,
+        "loss_pi": null,
+        "grad_q": 0.047995779663324356,
+        "grad_pi": null,
+        "td_error": 0.06345605105161667,
+        "mean_q": 0.0017593232914805412,
+        "mean_target_q": 0.059297118335962296
+      },
+      "later_updates": [
+        {
+          "update_id": 8,
+          "episode": 1,
+          "global_step": 92,
+          "batch_size": 128,
+          "configured_batch_size": 128,
+          "network_input_batch_size": 128,
+          "network_input_shape": [
+            128,
+            159
+          ],
+          "sample_tensor_shapes": [
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ],
+            [
+              128
+            ],
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ]
+          ],
+          "actor_batch_size": null,
+          "critic_batch_size": 128,
+          "actor_lr": 0.001,
+          "critic_lr": 0.001,
+          "optimizer_param_group_lrs": {
+            "opt": [
+              0.001
+            ]
+          },
+          "loss_q": 0.00048036110820248723,
+          "loss_pi": null,
+          "grad_q": 0.015145070850849152,
+          "grad_pi": null,
+          "td_error": 0.021859239786863327,
+          "mean_q": 0.049043282866477966,
+          "mean_target_q": 0.058903612196445465
+        },
+        {
+          "update_id": 14,
+          "episode": 1,
+          "global_step": 116,
+          "batch_size": 128,
+          "configured_batch_size": 128,
+          "network_input_batch_size": 128,
+          "network_input_shape": [
+            128,
+            159
+          ],
+          "sample_tensor_shapes": [
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ],
+            [
+              128
+            ],
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ]
+          ],
+          "actor_batch_size": null,
+          "critic_batch_size": 128,
+          "actor_lr": 0.001,
+          "critic_lr": 0.001,
+          "optimizer_param_group_lrs": {
+            "opt": [
+              0.001
+            ]
+          },
+          "loss_q": 0.00019155362679157406,
+          "loss_pi": null,
+          "grad_q": 0.013674767687916756,
+          "grad_pi": null,
+          "td_error": 0.014427654445171356,
+          "mean_q": 0.07312293350696564,
+          "mean_target_q": 0.06365363299846649
+        }
+      ],
+      "all_updates_checks_count": 14,
+      "all_updates_checks_pass": true,
+      "failure_files_present": [],
+      "update_frequency_check": {
+        "global_step": 119,
+        "updates": 14,
+        "warmup_assumed": 2000,
+        "first_update_global_step": 64,
+        "first_update_step_mod_update_every_4": true,
+        "updates_le_global_step_over_4": true,
+        "update_every": 4,
+        "no_grad_accumulation_equivalent_batch": true
+      },
+      "history_first_gradient_update_batch_size_128": true,
+      "history_actual_batch_size_128": true,
+      "expected_fixed_lr": 0.001,
+      "first_update_runtime_audit_file": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/smoke/dqn_smoke/audit_ep1.json",
+      "sample_tensor_legends": [
+        "s",
+        "mask",
+        "action",
+        "reward",
+        "s2",
+        "mask2",
+        "done"
+      ],
+      "observed_tensor_shapes_first": [
+        [
+          128,
+          159
+        ],
+        [
+          128,
+          10
+        ],
+        [
+          128
+        ],
+        [
+          128
+        ],
+        [
+          128,
+          159
+        ],
+        [
+          128,
+          10
+        ],
+        [
+          128
+        ]
+      ]
+    },
+    "ddpg": {
+      "algorithm": "ddpg",
+      "task_id": "ddpg_b128",
+      "experiment_name": "K11-A-DDPG-D2-B128",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/smoke/ddpg_smoke",
+      "smoke": true,
+      "n_updates_logged": 15,
+      "n_history_rows": 1,
+      "status": "PASS",
+      "first_effective_update": {
+        "update_id": 1,
+        "episode": 1,
+        "global_step": 60,
+        "batch_size": 128,
+        "configured_batch_size": 128,
+        "network_input_batch_size": 128,
+        "network_input_shape": [
+          128,
+          159
+        ],
+        "sample_tensor_shapes": [
+          [
+            128,
+            159
+          ],
+          [
+            128,
+            10
+          ],
+          [
+            128
+          ],
+          [
+            128
+          ],
+          [
+            128,
+            159
+          ],
+          [
+            128,
+            10
+          ],
+          [
+            128
+          ]
+        ],
+        "actor_batch_size": 128,
+        "critic_batch_size": 128,
+        "actor_lr": 5e-05,
+        "critic_lr": 5e-05,
+        "optimizer_param_group_lrs": {
+          "opt_q": [
+            5e-05
+          ],
+          "opt_pi": [
+            5e-05
+          ]
+        },
+        "loss_q": 0.001933540916070342,
+        "loss_pi": -0.0015975187998265028,
+        "grad_q": 0.03297383538964463,
+        "grad_pi": 0.024360852805832507,
+        "td_error": null,
+        "mean_q": null,
+        "mean_target_q": null
+      },
+      "later_updates": [
+        {
+          "update_id": 8,
+          "episode": 1,
+          "global_step": 88,
+          "batch_size": 128,
+          "configured_batch_size": 128,
+          "network_input_batch_size": 128,
+          "network_input_shape": [
+            128,
+            159
+          ],
+          "sample_tensor_shapes": [
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ],
+            [
+              128
+            ],
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ]
+          ],
+          "actor_batch_size": 128,
+          "critic_batch_size": 128,
+          "actor_lr": 5e-05,
+          "critic_lr": 5e-05,
+          "optimizer_param_group_lrs": {
+            "opt_q": [
+              5e-05
+            ],
+            "opt_pi": [
+              5e-05
+            ]
+          },
+          "loss_q": 0.0014016563072800636,
+          "loss_pi": -0.003117697313427925,
+          "grad_q": 0.018281980417713582,
+          "grad_pi": 0.013474564660689832,
+          "td_error": null,
+          "mean_q": null,
+          "mean_target_q": null
+        },
+        {
+          "update_id": 15,
+          "episode": 1,
+          "global_step": 116,
+          "batch_size": 128,
+          "configured_batch_size": 128,
+          "network_input_batch_size": 128,
+          "network_input_shape": [
+            128,
+            159
+          ],
+          "sample_tensor_shapes": [
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ],
+            [
+              128
+            ],
+            [
+              128,
+              159
+            ],
+            [
+              128,
+              10
+            ],
+            [
+              128
+            ]
+          ],
+          "actor_batch_size": 128,
+          "critic_batch_size": 128,
+          "actor_lr": 5e-05,
+          "critic_lr": 5e-05,
+          "optimizer_param_group_lrs": {
+            "opt_q": [
+              5e-05
+            ],
+            "opt_pi": [
+              5e-05
+            ]
+          },
+          "loss_q": 0.0017366306856274605,
+          "loss_pi": 0.002077766228467226,
+          "grad_q": 0.015773430028677256,
+          "grad_pi": 0.010305571367271858,
+          "td_error": null,
+          "mean_q": null,
+          "mean_target_q": null
+        }
+      ],
+      "all_updates_checks_count": 15,
+      "all_updates_checks_pass": true,
+      "failure_files_present": [],
+      "update_frequency_check": {
+        "global_step": 119,
+        "updates": 15,
+        "warmup_assumed": 2000,
+        "first_update_global_step": 60,
+        "first_update_step_mod_update_every_4": true,
+        "updates_le_global_step_over_4": true,
+        "update_every": 4,
+        "no_grad_accumulation_equivalent_batch": true
+      },
+      "history_first_gradient_update_batch_size_128": true,
+      "history_actual_batch_size_128": true,
+      "expected_fixed_lr": 5e-05,
+      "first_update_runtime_audit_file": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/smoke/ddpg_smoke/audit_ep1.json",
+      "sample_tensor_legends": [
+        "s",
+        "mask",
+        "action",
+        "reward",
+        "s2",
+        "mask2",
+        "done"
+      ],
+      "observed_tensor_shapes_first": [
+        [
+          128,
+          159
+        ],
+        [
+          128,
+          10
+        ],
+        [
+          128
+        ],
+        [
+          128
+        ],
+        [
+          128,
+          159
+        ],
+        [
+          128,
+          10
+        ],
+        [
+          128
+        ]
+      ]
+    }
+  },
+  "static_diff_audit": {
+    "ddqn": {
+      "schema": "k11a_batch128_ddqn_config_diff_v1",
+      "time": "2026-12-29 09:32:42",
+      "algorithm": "ddqn",
+      "baseline_b64": {
+        "task": "K11-A-DDQN-B64-LR1e3-6000",
+        "run": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000",
+        "script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/scripts/bb_train.py"
+      },
+      "candidate_b128": {
+        "task_id": "ddqn_b128",
+        "task_name": "K11-A-DDQN-D3-B128",
+        "run_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDQN-D3-B128"
+      },
+      "b64_effective_config_source": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000/effective_config.json",
+      "b64_effective_config_sha256": "043c86e697fcba8aa8a656fcafb76f74e7563b4c1742a9a7c1c61c12a39eeb2f",
+      "b64_training_command": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/scripts/bb_train.py --task-id D3 --variant K11-A --algorithm ddqn --hidden-dims 256,256,256 --episodes 6000 --seed 42 --device cuda --out /data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000 --save-every 100 --schedule 4000 --batch 64",
+      "b128_config_source": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_batch128_ablation/configs/config.json",
+      "effective_behavior_config_b64": {
+        "algorithm": "ddqn",
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "activation": "ReLU",
+        "optimizer": "Adam",
+        "batch_size": 64,
+        "seed": 42,
+        "episodes": 6000,
+        "schedule": 4000,
+        "lr_fixed": 0.001,
+        "lr_actor": 0.001,
+        "lr_critic": 0.001,
+        "lr_dqn": 0.001,
+        "warmup": 2000,
+        "replay_cap": 50000,
+        "gamma": 1.0,
+        "tau": 0.005,
+        "target_sync_steps": 200,
+        "update_every": 4,
+        "state_dim": 159,
+        "action_dim": 10,
+        "double_dqn": true,
+        "standard_dqn": false,
+        "n_step": 5,
+        "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+        "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+        "orders_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+        "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+        "grad_clip": 1.0,
+        "target_rule": "true_double_dqn_online_argmax_target_eval",
+        "epsilon_schedule": "linear 1.0->0.05 over 4000 episodes then 0.05"
+      },
+      "effective_behavior_config_b128": {
+        "algorithm": "ddqn",
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "activation": "ReLU",
+        "optimizer": "Adam",
+        "batch_size": 128,
+        "seed": 42,
+        "episodes": 6000,
+        "schedule": 4000,
+        "lr_fixed": 0.001,
+        "lr_actor": 0.001,
+        "lr_critic": 0.001,
+        "lr_dqn": 0.001,
+        "warmup": 2000,
+        "replay_cap": 50000,
+        "gamma": 1.0,
+        "tau": 0.005,
+        "target_sync_steps": 200,
+        "update_every": 4,
+        "state_dim": 159,
+        "action_dim": 10,
+        "double_dqn": true,
+        "standard_dqn": false,
+        "n_step": 5,
+        "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+        "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+        "orders_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+        "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+        "grad_clip": 1.0,
+        "target_rule": "true_double_dqn_online_argmax_target_eval",
+        "epsilon_schedule": "linear 1.0->0.05 over 4000 episodes then 0.05"
+      },
+      "behavior_differences": [
+        {
+          "field": "batch_size",
+          "b64": 64,
+          "b128": 128,
+          "classification": "intended_single_variable_batch_change"
+        }
+      ],
+      "unexpected_behavioral_differences_excluding_batch": [],
+      "single_variable_batch64_to_128_only": true,
+      "allowed_metadata_differences": {
+        "experiment_name": {
+          "b64": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+          "b128": "K11-A-Batch128-Ablation"
+        },
+        "task_name": {
+          "b64": "K11-A-DDQN-B64-LR1e3-6000",
+          "b128": "K11-A-DDQN-D3-B128"
+        },
+        "run_dir": {
+          "b64": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000",
+          "b128": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDQN-D3-B128"
+        },
+        "log_dir": {
+          "b64": "historical",
+          "b128": "/data/citynav_mec/logs/p9_k/k11a_batch128_ablation"
+        },
+        "checkpoint_output_dir": {
+          "b64": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000",
+          "b128": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDQN-D3-B128"
+        }
+      },
+      "internal_batch_variables_synchronized": {
+        "config_batch": 128,
+        "BATCH_SIZE": 128,
+        "arg_default": 128,
+        "formal_validation_expected": 128,
+        "resume_validation_expected": 128,
+        "sampler_uses_cfg_batch": true,
+        "runtime_assert_actual_eq_cfg_eq_BATCH_SIZE": true
+      },
+      "historical_source_code_audit": {
+        "script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/scripts/bb_train.py",
+        "script_sha256": "8ac8a6ed22f8747752bd31e0504d2fd7c097a284f72b8dc89fe7aa2569b67f5f",
+        "nstep_lines": [
+          "nstep = K10NStep(5, replay) if algo == \"ddqn\" else None"
+        ],
+        "batch_size_line": [
+          "BATCH_SIZE = 64"
+        ],
+        "update_every_line": [
+          "UPDATE_EVERY = 4"
+        ]
+      },
+      "b128_source_code_audit": {
+        "script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_batch128_ablation/scripts/b128_ddqn_ddpg_train.py",
+        "script_sha256": "aa89d887dcd165862a4f7b3317cfe5e093e8a31293b1cdc0a1254543a498b04d",
+        "batch_size_constant_128": true,
+        "batch_arg_default_128": true,
+        "formal_batch_validation_128": true,
+        "resume_batch_check_uses_BATCH_SIZE": true,
+        "runtime_batch_assert_128": true,
+        "lr_failure_guard": true,
+        "batch_failure_guard": true,
+        "numeric_failure_guard": true,
+        "runtime_sample_tensor_shapes_logged": true,
+        "network_input_shape_logged": true,
+        "update_frequency_update_every_4": true,
+        "warmup_unchanged_2000": true,
+        "target_sync_unchanged_200": true,
+        "gamma_tau_update_unchanged": true,
+        "no_grad_accumulation_or_equivalent_batch_change": true,
+        "no_lr_linear_scaling": true,
+        "nstep_line": [
+          "nstep = K10NStep(5, replay) if algo == \"ddqn\" else None"
+        ],
+        "hardcoded64_lines": [
+          {
+            "line": 5,
+            "text": "original historical 1000x6 task/order files. ONLY batch_size changes 64 -> 128 vs the"
+          },
+          {
+            "line": 571,
+            "text": "\"research_variables_only_changed\": {\"batch_size\": {\"previous_b64\": 64, \"new\": 128}},"
+          },
+          {
+            "line": 631,
+            "text": "\"research_variables_only_changed\": {\"batch_size\": {\"previous_b64\": 64, \"new\": 128}},"
+          },
+          {
+            "line": 668,
+            "text": "\"research_variables_only_changed\": {\"batch_size\": {\"previous_b64\": 64, \"new\": 128}},"
+          },
+          {
+            "line": 1181,
+            "text": "\"research_variables_only_changed\": {\"batch_size\": {\"previous_b64\": 64, \"new\": 128}},"
+          }
+        ],
+        "non_provenance_64_hits": [],
+        "no_behavioral_hardcoded_batch64": true
+      },
+      "nstep_provenance": "DDQN-D3 B64 uses K10NStep(5); B128 keeps n-step5 unchanged, only batch64->128."
+    },
+    "dqn": {
+      "schema": "k11a_batch128_dqn_config_diff_v1",
+      "time": "2026-12-29 09:32:42",
+      "algorithm": "dqn",
+      "baseline_b64": {
+        "task": "K11-A-DQN-B64-LR1e3-6000",
+        "run": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000",
+        "script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_completion_td3_width/scripts/bc_dqn_train.py"
+      },
+      "candidate_b128": {
+        "task_id": "dqn_b128",
+        "task_name": "K11-A-DQN-B128",
+        "run_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DQN-B128"
+      },
+      "b64_effective_config_source": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000/effective_config.json",
+      "b64_effective_config_sha256": "ce2a7fd3a9bbeea8a3d3c875f0681b43e69805a37a89fa43c97efef0593ed36c",
+      "b64_training_command": "scripts/bc_dqn_train.py --variant K11-A --algorithm dqn --hidden-dims 256,256,256 --task-id dqn --task-name K11-A-DQN-B64-LR1e3-6000 --episodes 6000 --seed 42 --device cuda --out /data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000 --save-every 100 --schedule 4000 --batch 64",
+      "b128_config_source": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_batch128_ablation/configs/config.json",
+      "effective_behavior_config_b64": {
+        "algorithm": "dqn",
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "activation": "ReLU",
+        "optimizer": "Adam",
+        "batch_size": 64,
+        "seed": 42,
+        "episodes": 6000,
+        "schedule": 4000,
+        "lr_fixed": 0.001,
+        "lr_actor": 0.001,
+        "lr_critic": 0.001,
+        "lr_dqn": 0.001,
+        "warmup": 2000,
+        "replay_cap": 50000,
+        "gamma": 1.0,
+        "tau": 0.005,
+        "target_sync_steps": 200,
+        "update_every": 4,
+        "state_dim": 159,
+        "action_dim": 10,
+        "double_dqn": false,
+        "standard_dqn": false,
+        "n_step": 5,
+        "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+        "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+        "orders_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+        "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+        "grad_clip": 1.0,
+        "target_rule": "standard_dqn_target_max_feasible",
+        "epsilon_schedule": "linear 1.0->0.05 over 4000 episodes then 0.05"
+      },
+      "effective_behavior_config_b128": {
+        "algorithm": "dqn",
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "activation": "ReLU",
+        "optimizer": "Adam",
+        "batch_size": 128,
+        "seed": 42,
+        "episodes": 6000,
+        "schedule": 4000,
+        "lr_fixed": 0.001,
+        "lr_actor": 0.001,
+        "lr_critic": 0.001,
+        "lr_dqn": 0.001,
+        "warmup": 2000,
+        "replay_cap": 50000,
+        "gamma": 1.0,
+        "tau": 0.005,
+        "target_sync_steps": 200,
+        "update_every": 4,
+        "state_dim": 159,
+        "action_dim": 10,
+        "double_dqn": false,
+        "standard_dqn": false,
+        "n_step": 5,
+        "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+        "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+        "orders_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+        "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+        "grad_clip": 1.0,
+        "target_rule": "standard_dqn_target_max_feasible",
+        "epsilon_schedule": "linear 1.0->0.05 over 4000 episodes then 0.05"
+      },
+      "behavior_differences": [
+        {
+          "field": "batch_size",
+          "b64": 64,
+          "b128": 128,
+          "classification": "intended_single_variable_batch_change"
+        }
+      ],
+      "unexpected_behavioral_differences_excluding_batch": [],
+      "single_variable_batch64_to_128_only": true,
+      "allowed_metadata_differences": {
+        "experiment_name": {
+          "b64": "K11-A-Baseline-Completion-TD3-Width",
+          "b128": "K11-A-Batch128-Ablation"
+        },
+        "task_name": {
+          "b64": "K11-A-DQN-B64-LR1e3-6000",
+          "b128": "K11-A-DQN-B128"
+        },
+        "run_dir": {
+          "b64": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000",
+          "b128": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DQN-B128"
+        },
+        "log_dir": {
+          "b64": "historical",
+          "b128": "/data/citynav_mec/logs/p9_k/k11a_batch128_ablation"
+        },
+        "checkpoint_output_dir": {
+          "b64": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000",
+          "b128": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DQN-B128"
+        }
+      },
+      "internal_batch_variables_synchronized": {
+        "config_batch": 128,
+        "BATCH_SIZE": 128,
+        "arg_default": 128,
+        "formal_validation_expected": 128,
+        "resume_validation_expected": 128,
+        "sampler_uses_cfg_batch": true,
+        "runtime_assert_actual_eq_cfg_eq_BATCH_SIZE": true
+      },
+      "historical_source_code_audit": {
+        "script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_completion_td3_width/scripts/bc_dqn_train.py",
+        "script_sha256": "e9628ecbea275a1851b76a1c0a7ddc15736d73649eb788377f5009a82aa775ee",
+        "nstep_lines": [
+          "nstep = K10NStep(5, replay) if algo in (\"ddqn\", \"dqn\") else None"
+        ],
+        "batch_size_line": [
+          "BATCH_SIZE = 64"
+        ],
+        "update_every_line": [
+          "UPDATE_EVERY = 4"
+        ]
+      },
+      "b128_source_code_audit": {
+        "script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_batch128_ablation/scripts/b128_dqn_train.py",
+        "script_sha256": "9b25d9faa80f136426d39104565fa607f79782570ed11648a5f801756ee228a8",
+        "batch_size_constant_128": true,
+        "batch_arg_default_128": true,
+        "formal_batch_validation_128": true,
+        "resume_batch_check_uses_BATCH_SIZE": true,
+        "runtime_batch_assert_128": true,
+        "lr_failure_guard": true,
+        "batch_failure_guard": true,
+        "numeric_failure_guard": true,
+        "runtime_sample_tensor_shapes_logged": true,
+        "network_input_shape_logged": true,
+        "update_frequency_update_every_4": true,
+        "warmup_unchanged_2000": true,
+        "target_sync_unchanged_200": true,
+        "gamma_tau_update_unchanged": true,
+        "no_grad_accumulation_or_equivalent_batch_change": true,
+        "no_lr_linear_scaling": true,
+        "nstep_line": [
+          "nstep = K10NStep(5, replay) if algo in (\"ddqn\", \"dqn\") else None"
+        ],
+        "hardcoded64_lines": [
+          {
+            "line": 5,
+            "text": "original historical 1000x6 task/order files. ONLY batch_size changes 64 -> 128 vs the"
+          },
+          {
+            "line": 573,
+            "text": "\"research_variables_only_changed\": {\"batch_size\": {\"previous_b64\": 64, \"new\": 128}},"
+          },
+          {
+            "line": 633,
+            "text": "\"research_variables_only_changed\": {\"batch_size\": {\"previous_b64\": 64, \"new\": 128}},"
+          },
+          {
+            "line": 671,
+            "text": "\"research_variables_only_changed\": {\"batch_size\": {\"previous_b64\": 64, \"new\": 128}},"
+          },
+          {
+            "line": 1184,
+            "text": "\"research_variables_only_changed\": {\"batch_size\": {\"previous_b64\": 64, \"new\": 128}},"
+          }
+        ],
+        "non_provenance_64_hits": [],
+        "no_behavioral_hardcoded_batch64": true
+      },
+      "nstep_provenance": "IMPORTANT INHERITED PROVENANCE: historical Standard DQN-B64 (bc_dqn_train.py) already used K10NStep(5) aligned with DDQN-D3; historical DQN_DDQN_IMPLEMENTATION_AUDIT documents n-step5; B128 keeps the same n-step5 unchanged and does NOT switch standard target/Dueling/PER/NoisyNet; only batch64->128."
+    },
+    "ddpg": {
+      "schema": "k11a_batch128_ddpg_config_diff_v1",
+      "time": "2026-12-29 09:32:43",
+      "algorithm": "ddpg",
+      "baseline_b64": {
+        "task": "K11-A-DDPG-B64-LR5e5-6000",
+        "run": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR5e5-6000",
+        "script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/scripts/bb_train.py"
+      },
+      "candidate_b128": {
+        "task_id": "ddpg_b128",
+        "task_name": "K11-A-DDPG-D2-B128",
+        "run_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDPG-D2-B128"
+      },
+      "b64_effective_config_source": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR5e5-6000/effective_config.json",
+      "b64_effective_config_sha256": "3225f1e724fbde794a32f909c393e75e09f386c11ad729562b5d39baad399b28",
+      "b64_training_command": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/scripts/bb_train.py --task-id D2 --variant K11-A --algorithm ddpg --hidden-dims 256,256,256 --episodes 6000 --seed 42 --device cuda --out /data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR5e5-6000 --save-every 100 --schedule 4000 --batch 64 --resume /data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr5e5/runs/K11-A-DDPG-B64-LR5e5/stage_5000.pt",
+      "b128_config_source": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_batch128_ablation/configs/config.json",
+      "effective_behavior_config_b64": {
+        "algorithm": "ddpg",
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "activation": "ReLU",
+        "optimizer": "Adam",
+        "batch_size": 64,
+        "seed": 42,
+        "episodes": 6000,
+        "schedule": 4000,
+        "lr_fixed": 5e-05,
+        "lr_actor": 5e-05,
+        "lr_critic": 5e-05,
+        "lr_dqn": 5e-05,
+        "warmup": 2000,
+        "replay_cap": 50000,
+        "gamma": 1.0,
+        "tau": 0.005,
+        "target_sync_steps": 200,
+        "update_every": 4,
+        "state_dim": 159,
+        "action_dim": 10,
+        "double_dqn": false,
+        "standard_dqn": false,
+        "n_step": 0,
+        "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+        "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+        "orders_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+        "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+        "grad_clip": 1.0,
+        "target_rule": "original_discrete_ddpg",
+        "epsilon_schedule": "linear 1.0->0.05 over 4000 episodes then 0.05"
+      },
+      "effective_behavior_config_b128": {
+        "algorithm": "ddpg",
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "activation": "ReLU",
+        "optimizer": "Adam",
+        "batch_size": 128,
+        "seed": 42,
+        "episodes": 6000,
+        "schedule": 4000,
+        "lr_fixed": 5e-05,
+        "lr_actor": 5e-05,
+        "lr_critic": 5e-05,
+        "lr_dqn": 5e-05,
+        "warmup": 2000,
+        "replay_cap": 50000,
+        "gamma": 1.0,
+        "tau": 0.005,
+        "target_sync_steps": 200,
+        "update_every": 4,
+        "state_dim": 159,
+        "action_dim": 10,
+        "double_dqn": false,
+        "standard_dqn": false,
+        "n_step": 0,
+        "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+        "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+        "orders_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+        "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+        "grad_clip": 1.0,
+        "target_rule": "original_discrete_ddpg",
+        "epsilon_schedule": "linear 1.0->0.05 over 4000 episodes then 0.05"
+      },
+      "behavior_differences": [
+        {
+          "field": "batch_size",
+          "b64": 64,
+          "b128": 128,
+          "classification": "intended_single_variable_batch_change"
+        }
+      ],
+      "unexpected_behavioral_differences_excluding_batch": [],
+      "single_variable_batch64_to_128_only": true,
+      "allowed_metadata_differences": {
+        "experiment_name": {
+          "b64": "K11-A-DDQN-DDPG-B64-LR-Compare-6000",
+          "b128": "K11-A-Batch128-Ablation"
+        },
+        "task_name": {
+          "b64": "K11-A-DDPG-B64-LR5e5-6000",
+          "b128": "K11-A-DDPG-D2-B128"
+        },
+        "run_dir": {
+          "b64": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR5e5-6000",
+          "b128": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDPG-D2-B128"
+        },
+        "log_dir": {
+          "b64": "historical",
+          "b128": "/data/citynav_mec/logs/p9_k/k11a_batch128_ablation"
+        },
+        "checkpoint_output_dir": {
+          "b64": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR5e5-6000",
+          "b128": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDPG-D2-B128"
+        }
+      },
+      "internal_batch_variables_synchronized": {
+        "config_batch": 128,
+        "BATCH_SIZE": 128,
+        "arg_default": 128,
+        "formal_validation_expected": 128,
+        "resume_validation_expected": 128,
+        "sampler_uses_cfg_batch": true,
+        "runtime_assert_actual_eq_cfg_eq_BATCH_SIZE": true
+      },
+      "historical_source_code_audit": {
+        "script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/scripts/bb_train.py",
+        "script_sha256": "8ac8a6ed22f8747752bd31e0504d2fd7c097a284f72b8dc89fe7aa2569b67f5f",
+        "nstep_lines": [
+          "nstep = K10NStep(5, replay) if algo == \"ddqn\" else None"
+        ],
+        "batch_size_line": [
+          "BATCH_SIZE = 64"
+        ],
+        "update_every_line": [
+          "UPDATE_EVERY = 4"
+        ]
+      },
+      "b128_source_code_audit": {
+        "script": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_batch128_ablation/scripts/b128_ddqn_ddpg_train.py",
+        "script_sha256": "aa89d887dcd165862a4f7b3317cfe5e093e8a31293b1cdc0a1254543a498b04d",
+        "batch_size_constant_128": true,
+        "batch_arg_default_128": true,
+        "formal_batch_validation_128": true,
+        "resume_batch_check_uses_BATCH_SIZE": true,
+        "runtime_batch_assert_128": true,
+        "lr_failure_guard": true,
+        "batch_failure_guard": true,
+        "numeric_failure_guard": true,
+        "runtime_sample_tensor_shapes_logged": true,
+        "network_input_shape_logged": true,
+        "update_frequency_update_every_4": true,
+        "warmup_unchanged_2000": true,
+        "target_sync_unchanged_200": true,
+        "gamma_tau_update_unchanged": true,
+        "no_grad_accumulation_or_equivalent_batch_change": true,
+        "no_lr_linear_scaling": true,
+        "nstep_line": [
+          "nstep = K10NStep(5, replay) if algo == \"ddqn\" else None"
+        ],
+        "hardcoded64_lines": [
+          {
+            "line": 5,
+            "text": "original historical 1000x6 task/order files. ONLY batch_size changes 64 -> 128 vs the"
+          },
+          {
+            "line": 571,
+            "text": "\"research_variables_only_changed\": {\"batch_size\": {\"previous_b64\": 64, \"new\": 128}},"
+          },
+          {
+            "line": 631,
+            "text": "\"research_variables_only_changed\": {\"batch_size\": {\"previous_b64\": 64, \"new\": 128}},"
+          },
+          {
+            "line": 668,
+            "text": "\"research_variables_only_changed\": {\"batch_size\": {\"previous_b64\": 64, \"new\": 128}},"
+          },
+          {
+            "line": 1181,
+            "text": "\"research_variables_only_changed\": {\"batch_size\": {\"previous_b64\": 64, \"new\": 128}},"
+          }
+        ],
+        "non_provenance_64_hits": [],
+        "no_behavioral_hardcoded_batch64": true
+      },
+      "nstep_provenance": "DDPG-D2 has no n-step buffer (K10NStep only for ddqn/dqn); unchanged."
+    }
+  },
+  "all_formal_pass": true
+}

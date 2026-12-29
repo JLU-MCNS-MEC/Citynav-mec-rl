@@ -1,0 +1,489 @@
+{
+  "schema": "k11a_batch128_ablation_config_v1",
+  "experiment_name": "K11-A-Batch128-Ablation",
+  "experiment_id": "k11a_batch128_ablation",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "experiment_root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_batch128_ablation",
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation",
+  "server_log_root": "/data/citynav_mec/logs/p9_k/k11a_batch128_ablation",
+  "created_at": "2026-12-29T09:30:00+08:00",
+  "priority": "Route C / first-priority alongside Route A; ahead of Route B initial launches",
+  "scope": "Single-variable Batch Size=128 ablation for DDQN-D3 / DQN / DDPG-D2 only. No Dev-300, C1, Val-Seen, Val-Unseen, Test, fixed strategies, or closed-loop evaluation.",
+  "state_dim": 159,
+  "action_dim": 10,
+  "variant": "K11-A",
+  "reward": "K10-A unchanged R_i=0.1*S_i+0.9*(1-L_i/400)",
+  "tasks": [
+    {
+      "id": "ddqn_b128",
+      "algorithm": "ddqn",
+      "task_name": "K11-A-DDQN-D3-B128",
+      "label": "DDQN-D3-B128",
+      "lr_group": "1e-3",
+      "fixed_lr": 0.001,
+      "batch_size": 128,
+      "target_rule": "true_double_dqn_online_argmax_target_eval",
+      "inherit_nstep": 5,
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDQN-D3-B128",
+      "local_dir": "ddqn_b128",
+      "b64_baseline_task_id": "D3",
+      "b64_baseline_experiment": "K11-A-DDQN-B64-LR1e3-6000",
+      "b64_run_dir": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "seed": 42,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "milestones": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "save_checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ]
+    },
+    {
+      "id": "dqn_b128",
+      "algorithm": "dqn",
+      "task_name": "K11-A-DQN-B128",
+      "label": "DQN-B128",
+      "lr_group": "1e-3",
+      "fixed_lr": 0.001,
+      "batch_size": 128,
+      "target_rule": "standard_dqn_target_max_feasible",
+      "inherit_nstep": 5,
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DQN-B128",
+      "local_dir": "dqn_b128",
+      "b64_baseline_task_id": "dqn",
+      "b64_baseline_experiment": "K11-A-DQN-B64-LR1e3-6000",
+      "b64_run_dir": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "seed": 42,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "milestones": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "save_checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ]
+    },
+    {
+      "id": "ddpg_b128",
+      "algorithm": "ddpg",
+      "task_name": "K11-A-DDPG-D2-B128",
+      "label": "DDPG-D2-B128",
+      "lr_group": "5e-5",
+      "fixed_lr": 5e-05,
+      "batch_size": 128,
+      "target_rule": "original_discrete_ddpg",
+      "inherit_nstep": 0,
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDPG-D2-B128",
+      "local_dir": "ddpg_b128",
+      "b64_baseline_task_id": "D2",
+      "b64_baseline_experiment": "K11-A-DDPG-B64-LR5e5-6000",
+      "b64_run_dir": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR5e5-6000",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "seed": 42,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "milestones": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "save_checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ]
+    }
+  ],
+  "training_tasks": [
+    {
+      "id": "ddqn_b128",
+      "algorithm": "ddqn",
+      "task_name": "K11-A-DDQN-D3-B128",
+      "label": "DDQN-D3-B128",
+      "lr_group": "1e-3",
+      "fixed_lr": 0.001,
+      "batch_size": 128,
+      "target_rule": "true_double_dqn_online_argmax_target_eval",
+      "inherit_nstep": 5,
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDQN-D3-B128",
+      "local_dir": "ddqn_b128",
+      "b64_baseline_task_id": "D3",
+      "b64_baseline_experiment": "K11-A-DDQN-B64-LR1e3-6000",
+      "b64_run_dir": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "seed": 42,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "milestones": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "save_checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ]
+    },
+    {
+      "id": "dqn_b128",
+      "algorithm": "dqn",
+      "task_name": "K11-A-DQN-B128",
+      "label": "DQN-B128",
+      "lr_group": "1e-3",
+      "fixed_lr": 0.001,
+      "batch_size": 128,
+      "target_rule": "standard_dqn_target_max_feasible",
+      "inherit_nstep": 5,
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DQN-B128",
+      "local_dir": "dqn_b128",
+      "b64_baseline_task_id": "dqn",
+      "b64_baseline_experiment": "K11-A-DQN-B64-LR1e3-6000",
+      "b64_run_dir": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "seed": 42,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "milestones": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "save_checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ]
+    },
+    {
+      "id": "ddpg_b128",
+      "algorithm": "ddpg",
+      "task_name": "K11-A-DDPG-D2-B128",
+      "label": "DDPG-D2-B128",
+      "lr_group": "5e-5",
+      "fixed_lr": 5e-05,
+      "batch_size": 128,
+      "target_rule": "original_discrete_ddpg",
+      "inherit_nstep": 0,
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/runs/K11-A-DDPG-D2-B128",
+      "local_dir": "ddpg_b128",
+      "b64_baseline_task_id": "D2",
+      "b64_baseline_experiment": "K11-A-DDPG-B64-LR5e5-6000",
+      "b64_run_dir": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR5e5-6000",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "seed": 42,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "milestones": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "save_checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ]
+    }
+  ],
+  "training_data": {
+    "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/train1000_tasks.json",
+    "orders_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/round_orders.json",
+    "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+    "orders_sha256": "83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d",
+    "copied_tasks_reference": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_batch128_ablation/configs/train1000_tasks_reference.json",
+    "copied_orders_reference": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_batch128_ablation/configs/round_orders_reference.json",
+    "train_tasks": 1000,
+    "rounds": 4,
+    "round_size": 1000,
+    "episode_order_cycle": "Ep1-1000 order1; Ep1001-2000 order2; Ep2001-3000 order3; Ep3001-4000 order4; Ep4001-5000 reuse order1; Ep5001-6000 reuse order2",
+    "source": "original historical K11-A 1000x6 p9_g_positive_linear_reward configs; no Train1500 tasks/orders/redraw allowed"
+  },
+  "training_protocol": {
+    "algorithms": [
+      "ddqn",
+      "dqn",
+      "ddpg"
+    ],
+    "variant": "K11-A",
+    "state_dim": 159,
+    "action_dim": 10,
+    "hidden_dims": [
+      256,
+      256,
+      256
+    ],
+    "activation": "ReLU",
+    "optimizer": "Adam",
+    "gamma": 1.0,
+    "seed": 42,
+    "warmup": 2000,
+    "replay_cap": 50000,
+    "update_every": 4,
+    "tau": 0.005,
+    "target_sync_steps": 200,
+    "epsilon_schedule": "linear 1.0->0.05 over 4000 episodes then 0.05 (unchanged train_p6.epsilon)",
+    "batch_size": 128,
+    "lr_schedule": "fixed no scheduler/no warmup/no decay; DDQN 1e-3, DQN 1e-3, DDPG 5e-5",
+    "nstep_provenance": "DDQN uses K10NStep(5); historical DQN-B64 already inherited K10NStep(5) in bc_dqn_train.py; B128 keeps nstep5 unchanged as part of strict single-variable batch ablation; DDPG uses no n-step buffer.",
+    "fresh_from_episode0": true,
+    "no_loading_b64_weights_or_optimizer_or_replay": true,
+    "smoke": {
+      "root": "/data/citynav_mec/runs/p9_k/k11a_batch128_ablation/smoke",
+      "episodes": 2,
+      "warmup_override_allowed": true,
+      "not_formal": true
+    }
+  },
+  "historical_b64_baselines": {
+    "ddqn": {
+      "experiment": "K11-A-DDQN-B64-LR1e3-6000",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000",
+      "epochs_expected": 6000,
+      "fixed_lr": 0.001,
+      "batch_size": 64,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "nstep": 5,
+      "target_rule": "true Double DQN"
+    },
+    "dqn": {
+      "experiment": "K11-A-DQN-B64-LR1e3-6000",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000",
+      "epochs_expected": 6000,
+      "fixed_lr": 0.001,
+      "batch_size": 64,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "nstep": 5,
+      "nstep_note": "inherited from DDQN-D3 alignment in historical Standard DQN-B64 implementation; retained unchanged in B128",
+      "target_rule": "standard target r+gamma*(1-done)*max_feasible Q_target"
+    },
+    "ddpg": {
+      "experiment": "K11-A-DDPG-B64-LR5e5-6000",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR5e5-6000",
+      "epochs_expected": 6000,
+      "fixed_lr": 5e-05,
+      "batch_size": 64,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "nstep": 0,
+      "target_rule": "original discrete DDPG"
+    },
+    "historical_fixed_lr1e-4_batch128_reference_only": {
+      "note": "Historical fixed1e-4 Batch128 experiments are supplementary reference ONLY, not strict controlled comparison, not mixed into core B64 vs B128 conclusions."
+    },
+    "user_reference_values_to_independently_recompute": {
+      "ddqn_b64": {
+        "training_reward": 0.623365,
+        "sr": 0.45,
+        "L_succ_ms": 136.21,
+        "training_sle": 0.31208
+      },
+      "dqn_b64": {
+        "training_reward": 0.613396
+      },
+      "ddpg_b64": {
+        "training_reward": 0.6636,
+        "sr": 0.432,
+        "L_succ_ms": 122.64,
+        "training_sle": 0.31279
+      }
+    }
+  },
+  "scheduler_priority": {
+    "tier1_parallel": [
+      "routeA_existing_C1_Val_Seen",
+      "routeC_batch128_ablation_ddqn_dqn_ddpg"
+    ],
+    "tier2": [
+      "routeB_1500x4_six_trainings"
+    ],
+    "rule_no_new_routeB_before_all_3_batch128_started": true,
+    "own_routeB_may_be_safely_paused_PAUSED_FOR_PRIORITY_only_if_needed": true,
+    "never_kill9": true,
+    "suggested_gpu_layout": "GPU0 DDQN-B128 + routeA eval; GPU1 DQN-B128 + routeA eval; GPU2 DDPG-B128 + routeA eval",
+    "max_own_workers_per_gpu": 2,
+    "max_own_total": 6
+  },
+  "scope_flags": {
+    "routeC_batch128_closed_loop_evaluation": false,
+    "dev300": false,
+    "c1": false,
+    "val_seen": false,
+    "val_unseen": false,
+    "test": false,
+    "fixed_strategies": false
+  },
+  "figures": {
+    "C1": "2x3 Reward M100/M200 DDQN/DQN/DDPG B64 vs B128",
+    "C2": "3x3 Reward/SR/Latency M200",
+    "C3": "1x3 Reward M100/M150/M200 six algos (shared y0.5-0.8 and y0.5-1.0)",
+    "C4": "2x3 core ablation formal6 vs 3 replaced B128",
+    "C5": "2x2 last500 bars B64 vs B128",
+    "C6": "training stability and policy concentration"
+  },
+  "reporting": {
+    "report_title": "K11A_BATCH128_ABLATION_FINAL_REPORT.md",
+    "interval_min": 30,
+    "include_route_c_focus": true
+  }
+}
