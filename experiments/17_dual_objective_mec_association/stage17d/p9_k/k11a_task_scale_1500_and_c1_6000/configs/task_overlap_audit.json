@@ -1,0 +1,490 @@
+{
+ "schema": "k11a_task_scale_overlap_audit_v1",
+ "checks_definition": "composite key = map+index; coordinate identity includes map+start_x,start_y,start_yaw,target_x,target_y rounded 3 decimals",
+ "source_exclusions": {
+  "train1000": {
+   "n": 1000,
+   "unique_keys": 1000,
+   "pool_key_overlap": 1000,
+   "pool_coord_overlap": 1000,
+   "train1000_key_overlap": 1000
+  },
+  "dev300": {
+   "n": 300,
+   "unique_keys": 300,
+   "pool_key_overlap": 50,
+   "pool_coord_overlap": 50,
+   "train1000_key_overlap": 0
+  },
+  "val_seen": {
+   "n": 2498,
+   "unique_keys": 2498,
+   "pool_key_overlap": 39,
+   "pool_coord_overlap": 0,
+   "train1000_key_overlap": 7
+  },
+  "val_unseen": {
+   "n": 2826,
+   "unique_keys": 2826,
+   "pool_key_overlap": 0,
+   "pool_coord_overlap": 0,
+   "train1000_key_overlap": 0
+  },
+  "test_unseen": {
+   "n": 5311,
+   "unique_keys": 5311,
+   "pool_key_overlap": 0,
+   "pool_coord_overlap": 0,
+   "train1000_key_overlap": 0
+  },
+  "k4_dev_300": {
+   "n": 300,
+   "unique_keys": 300,
+   "pool_key_overlap": 53,
+   "pool_coord_overlap": 53,
+   "train1000_key_overlap": 0
+  },
+  "p9_dev300_build": {
+   "n": 300,
+   "unique_keys": 300,
+   "pool_key_overlap": 0,
+   "pool_coord_overlap": 0,
+   "train1000_key_overlap": 0
+  },
+  "p9j_dev_val": {
+   "n": 100,
+   "unique_keys": 100,
+   "pool_key_overlap": 100,
+   "pool_coord_overlap": 100,
+   "train1000_key_overlap": 100
+  },
+  "p9j_dev_test": {
+   "n": 100,
+   "unique_keys": 100,
+   "pool_key_overlap": 100,
+   "pool_coord_overlap": 100,
+   "train1000_key_overlap": 100
+  },
+  "pool_excluded_non_train1000": 135,
+  "pool_available_for_extra": 2865
+ },
+ "excluded_pool_examples": [
+  {
+   "task": {
+    "map": "birmingham_block_3",
+    "index": 4405,
+    "start_x": 434.6054063836,
+    "start_y": 193.7688327491,
+    "start_yaw": 0.8135356977,
+    "target_x": 660.78125,
+    "target_y": 330.5
+   },
+   "reasons": [
+    "dev300:coord",
+    "dev300:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "birmingham_block_10",
+    "index": 6727,
+    "start_x": 989.6755897685,
+    "start_y": 1229.1512514027,
+    "start_yaw": 0.0791409168,
+    "target_x": 822.171875,
+    "target_y": 1228.3125
+   },
+   "reasons": [
+    "k4_dev_300:coord",
+    "k4_dev_300:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "cambridge_block_7",
+    "index": 9468,
+    "start_x": 663.2233806223,
+    "start_y": 663.8899561982,
+    "start_yaw": -0.4511422517,
+    "target_x": 594.03125,
+    "target_y": 628.4296875
+   },
+   "reasons": [
+    "dev300:coord",
+    "dev300:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "birmingham_block_1",
+    "index": 55,
+    "start_x": 23.7066871929,
+    "start_y": 736.5049614354,
+    "start_yaw": 0.6816480696,
+    "target_x": 311.84375,
+    "target_y": 458.5625
+   },
+   "reasons": [
+    "val_seen:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "birmingham_block_9",
+    "index": 6408,
+    "start_x": 916.8897378428,
+    "start_y": 1072.2066176772,
+    "start_yaw": 0.4472537716,
+    "target_x": 1084.6875,
+    "target_y": 961.984375
+   },
+   "reasons": [
+    "k4_dev_300:coord",
+    "k4_dev_300:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "cambridge_block_7",
+    "index": 9166,
+    "start_x": 643.6078970856,
+    "start_y": 761.5640577902,
+    "start_yaw": -0.2198665055,
+    "target_x": 702.21875,
+    "target_y": 700.6796875
+   },
+   "reasons": [
+    "k4_dev_300:coord",
+    "k4_dev_300:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "birmingham_block_1",
+    "index": 2538,
+    "start_x": 391.8334189161,
+    "start_y": 416.6970665035,
+    "start_yaw": -0.6399463141,
+    "target_x": 231.25,
+    "target_y": 720.15625
+   },
+   "reasons": [
+    "dev300:coord",
+    "dev300:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "cambridge_block_28",
+    "index": 20958,
+    "start_x": 1640.5722861718,
+    "start_y": 1914.8052950704,
+    "start_yaw": 0.6101419933,
+    "target_x": 1610.53125,
+    "target_y": 1644.2734375
+   },
+   "reasons": [
+    "k4_dev_300:coord",
+    "k4_dev_300:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "birmingham_block_1",
+    "index": 314,
+    "start_x": 308.6509070708,
+    "start_y": 445.5596223999,
+    "start_yaw": -0.4468341259,
+    "target_x": 219.984375,
+    "target_y": 532.21875
+   },
+   "reasons": [
+    "val_seen:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "cambridge_block_19",
+    "index": 15593,
+    "start_x": 1404.5295893766,
+    "start_y": 540.548302774,
+    "start_yaw": -0.0370938396,
+    "target_x": 1571.1875,
+    "target_y": 586.3359375
+   },
+   "reasons": [
+    "dev300:coord",
+    "dev300:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "cambridge_block_18",
+    "index": 15191,
+    "start_x": 1360.6454750399,
+    "start_y": 223.4262040845,
+    "start_yaw": -0.1303928655,
+    "target_x": 1210.125,
+    "target_y": 368.4140625
+   },
+   "reasons": [
+    "dev300:coord",
+    "dev300:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "birmingham_block_9",
+    "index": 6018,
+    "start_x": 833.8952139063,
+    "start_y": 822.1383401375,
+    "start_yaw": 0.6235189647,
+    "target_x": 959.0625,
+    "target_y": 833.140625
+   },
+   "reasons": [
+    "k4_dev_300:coord",
+    "k4_dev_300:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "birmingham_block_7",
+    "index": 5662,
+    "start_x": 1032.6935205738,
+    "start_y": 397.0996846536,
+    "start_yaw": -0.4644783798,
+    "target_x": 890.671875,
+    "target_y": 364.671875
+   },
+   "reasons": [
+    "k4_dev_300:coord",
+    "k4_dev_300:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "cambridge_block_21",
+    "index": 18469,
+    "start_x": 1516.496126879,
+    "start_y": 1340.5567938709,
+    "start_yaw": -0.6136938069,
+    "target_x": 1489.5,
+    "target_y": 1246.578125
+   },
+   "reasons": [
+    "k4_dev_300:coord",
+    "k4_dev_300:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "cambridge_block_12",
+    "index": 11492,
+    "start_x": 1151.3747451796,
+    "start_y": 265.442677012,
+    "start_yaw": -0.7354905102,
+    "target_x": 990.40625,
+    "target_y": 170.6640625
+   },
+   "reasons": [
+    "k4_dev_300:coord",
+    "k4_dev_300:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "cambridge_block_28",
+    "index": 20771,
+    "start_x": 1834.7652054808,
+    "start_y": 1688.3515241621,
+    "start_yaw": -0.2224849966,
+    "target_x": 1716.40625,
+    "target_y": 1822.6484375
+   },
+   "reasons": [
+    "dev300:coord",
+    "dev300:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "birmingham_block_4",
+    "index": 5134,
+    "start_x": 562.2618163257,
+    "start_y": 749.8988123851,
+    "start_yaw": 0.2311972701,
+    "target_x": 493.15625,
+    "target_y": 524.328125
+   },
+   "reasons": [
+    "dev300:coord",
+    "dev300:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "cambridge_block_20",
+    "index": 17047,
+    "start_x": 1330.7159395899,
+    "start_y": 958.8210146005,
+    "start_yaw": 0.4948444363,
+    "target_x": 1453.09375,
+    "target_y": 1045.7265625
+   },
+   "reasons": [
+    "dev300:coord",
+    "dev300:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "birmingham_block_9",
+    "index": 5747,
+    "start_x": 887.0670894125,
+    "start_y": 1083.451369952,
+    "start_yaw": 0.5754204896,
+    "target_x": 881,
+    "target_y": 1197.6875
+   },
+   "reasons": [
+    "k4_dev_300:coord",
+    "k4_dev_300:key"
+   ]
+  },
+  {
+   "task": {
+    "map": "cambridge_block_18",
+    "index": 15201,
+    "start_x": 1475.180470231,
+    "start_y": 350.2128275659,
+    "start_yaw": -0.6491865405,
+    "target_x": 1225.3125,
+    "target_y": 231.0625
+   },
+   "reasons": [
+    "dev300:coord",
+    "dev300:key"
+   ]
+  }
+ ],
+ "excluded_pool_total": 135,
+ "final_checks": {
+  "n_train1000": 1000,
+  "n_extra500": 500,
+  "n_train1500": 1500,
+  "train1000_unique_keys": 1000,
+  "extra500_unique_keys": 500,
+  "train1500_unique_keys": 1500,
+  "train1000_extra_key_intersection": 0,
+  "train1000_extra_coord_intersection": 0,
+  "extra_vs_dev300_keys": 0,
+  "extra_vs_dev300_coords": 0,
+  "extra_vs_val_seen_keys": 0,
+  "extra_vs_val_seen_coords": 0,
+  "extra_vs_val_unseen_keys": 0,
+  "extra_vs_val_unseen_coords": 0,
+  "extra_vs_test_unseen_keys": 0,
+  "extra_vs_test_unseen_coords": 0,
+  "extra_vs_k4_dev_keys": 0,
+  "extra_vs_k4_dev_coords": 0,
+  "extra_validation_errors": [],
+  "extra_pool_origin": "experiments/17_dual_objective_mec_association/stage17d/p9/configs/train_tasks.json",
+  "extra_pool_sha256": "91e27f80efcee7bd87190da7cdc1c416a7755023109f35098f88b2fa10f3316a",
+  "sampling_seed": 20261229,
+  "distance_quartile_cuts": [
+   114.12832335509546,
+   184.13523571230166,
+   263.0290687172201
+  ],
+  "sampling_method": "map x start-target distance-quartile proportional stratified sampling from validated P9/P8 train4000 pool after exclusions; same design as G1 Train1000; no reward/SR used",
+  "strata_allocation_nonzero": {
+   "('birmingham_block_1', 0)": 13,
+   "('birmingham_block_1', 1)": 10,
+   "('birmingham_block_1', 2)": 17,
+   "('birmingham_block_1', 3)": 22,
+   "('birmingham_block_10', 0)": 3,
+   "('birmingham_block_10', 1)": 1,
+   "('birmingham_block_10', 2)": 1,
+   "('birmingham_block_10', 3)": 1,
+   "('birmingham_block_12', 0)": 8,
+   "('birmingham_block_12', 1)": 5,
+   "('birmingham_block_12', 2)": 4,
+   "('birmingham_block_12', 3)": 2,
+   "('birmingham_block_13', 0)": 0,
+   "('birmingham_block_3', 0)": 8,
+   "('birmingham_block_3', 1)": 10,
+   "('birmingham_block_3', 2)": 9,
+   "('birmingham_block_3', 3)": 10,
+   "('birmingham_block_4', 0)": 5,
+   "('birmingham_block_4', 1)": 4,
+   "('birmingham_block_4', 2)": 3,
+   "('birmingham_block_4', 3)": 6,
+   "('birmingham_block_7', 0)": 4,
+   "('birmingham_block_7', 1)": 1,
+   "('birmingham_block_7', 2)": 1,
+   "('birmingham_block_9', 0)": 4,
+   "('birmingham_block_9', 1)": 4,
+   "('birmingham_block_9', 2)": 5,
+   "('birmingham_block_9', 3)": 8,
+   "('cambridge_block_12', 0)": 7,
+   "('cambridge_block_12', 1)": 9,
+   "('cambridge_block_12', 2)": 9,
+   "('cambridge_block_12', 3)": 8,
+   "('cambridge_block_13', 0)": 9,
+   "('cambridge_block_13', 1)": 12,
+   "('cambridge_block_13', 2)": 10,
+   "('cambridge_block_13', 3)": 9,
+   "('cambridge_block_17', 0)": 4,
+   "('cambridge_block_17', 1)": 2,
+   "('cambridge_block_17', 2)": 2,
+   "('cambridge_block_17', 3)": 2,
+   "('cambridge_block_18', 0)": 6,
+   "('cambridge_block_18', 1)": 6,
+   "('cambridge_block_18', 2)": 2,
+   "('cambridge_block_18', 3)": 0,
+   "('cambridge_block_19', 0)": 1,
+   "('cambridge_block_19', 1)": 1,
+   "('cambridge_block_19', 2)": 2,
+   "('cambridge_block_19', 3)": 4,
+   "('cambridge_block_20', 0)": 10,
+   "('cambridge_block_20', 1)": 11,
+   "('cambridge_block_20', 2)": 12,
+   "('cambridge_block_20', 3)": 13,
+   "('cambridge_block_21', 0)": 7,
+   "('cambridge_block_21', 1)": 9,
+   "('cambridge_block_21', 2)": 10,
+   "('cambridge_block_21', 3)": 14,
+   "('cambridge_block_23', 0)": 5,
+   "('cambridge_block_23', 1)": 1,
+   "('cambridge_block_23', 2)": 1,
+   "('cambridge_block_25', 0)": 1,
+   "('cambridge_block_25', 1)": 1,
+   "('cambridge_block_25', 2)": 1,
+   "('cambridge_block_28', 0)": 7,
+   "('cambridge_block_28', 1)": 9,
+   "('cambridge_block_28', 2)": 11,
+   "('cambridge_block_28', 3)": 5,
+   "('cambridge_block_33', 0)": 9,
+   "('cambridge_block_33', 1)": 6,
+   "('cambridge_block_33', 2)": 4,
+   "('cambridge_block_33', 3)": 2,
+   "('cambridge_block_4', 0)": 3,
+   "('cambridge_block_4', 1)": 3,
+   "('cambridge_block_4', 2)": 1,
+   "('cambridge_block_6', 0)": 0,
+   "('cambridge_block_6', 1)": 1,
+   "('cambridge_block_6', 2)": 2,
+   "('cambridge_block_6', 3)": 2,
+   "('cambridge_block_7', 0)": 6,
+   "('cambridge_block_7', 1)": 8,
+   "('cambridge_block_7', 2)": 8,
+   "('cambridge_block_7', 3)": 6,
+   "('cambridge_block_9', 0)": 6,
+   "('cambridge_block_9', 1)": 8,
+   "('cambridge_block_9', 2)": 10,
+   "('cambridge_block_9', 3)": 13
+  },
+  "all_numeric_finite": true
+ }
+}

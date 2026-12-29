@@ -1,0 +1,249 @@
+{
+  "schema": "k11a_task_scale_1500_and_c1_6000_compare_config_v1",
+  "experiment_name": "K11-A-Task-Scale-1500x4-And-C1-6000",
+  "base_experiment": "K11-A",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "repo_root": "/home/zhangty/workspaces/Citynav-mec-rl",
+  "experiment_root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000",
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k11a_task_scale_1500_and_c1_6000",
+  "server_log_root": "/data/citynav_mec/logs/p9_k/k11a_task_scale_1500_and_c1_6000",
+  "historical": {
+    "netdepth_3layer_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_netdepth_fixedlr",
+    "netdepth_3layer_server_runs_dir": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs",
+    "baseline_final_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_baseline_final",
+    "original_k11a_7000_dir": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000",
+    "original_a_histories": {
+      "ddqn": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_dqn/history.jsonl",
+      "ddpg": "/data/citynav_mec/runs/p9_k/k11/K11-A/D_ddpg/history.jsonl"
+    },
+    "all_three_layer_histories": {
+      "ddqn": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-DDQN/history.jsonl",
+      "ddpg": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-DDPG/history.jsonl",
+      "td3": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-TD3/history.jsonl",
+      "sac": "/data/citynav_mec/runs/p9_k/k11a_netdepth_fixedlr/runs/K11-A-NetDepth-FixedLR-SAC/history.jsonl"
+    },
+    "original_ppo_history": "/data/citynav_mec/runs/p9_k/k10a_k11a_extended_training_7000/K11-A-7000/ppo/history.jsonl",
+    "previous_b5e5_experiment_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_ddqn_ddpg_b64_lr5e5",
+    "previous_b5e5_server_runs_dir": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr5e5/runs",
+    "previous_b5e5_histories": {
+      "ddqn": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr5e5/runs/K11-A-DDQN-B64-LR5e5/history.jsonl",
+      "ddpg": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr5e5/runs/K11-A-DDPG-B64-LR5e5/history.jsonl"
+    },
+    "previous_b5e5_checkpoints": {
+      "ddqn": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr5e5/runs/K11-A-DDQN-B64-LR5e5/stage_5000.pt",
+      "ddpg": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr5e5/runs/K11-A-DDPG-B64-LR5e5/stage_5000.pt"
+    }
+  },
+  "training_protocol": {
+    "algorithms": [
+      "ddqn",
+      "ddpg"
+    ],
+    "variants": [
+      "K11-A"
+    ],
+    "hidden_dims": [
+      256,
+      256,
+      256
+    ],
+    "activation": "ReLU",
+    "state_dim": 159,
+    "action_dim": 10,
+    "optimizer": "Adam",
+    "batch_size": 64,
+    "fixed_lr": {
+      "1e-3": 0.001,
+      "5e-5": 5e-05
+    },
+    "lr_schedule": "fixed (no scheduler/warmup/decay) for all four tasks",
+    "ddqn_q_lr": 5e-05,
+    "ddpg_actor_lr": 5e-05,
+    "ddpg_critic_lr": 5e-05,
+    "episodes": 6000,
+    "seed": 42,
+    "gamma": 1.0,
+    "warmup": 2000,
+    "replay_cap": 50000,
+    "update_every": 4,
+    "tau": 0.005,
+    "target_sync_steps": 200,
+    "n_step": 5,
+    "epsilon_schedule": "linear 1.0->0.05 over 4000 episodes; constant 0.05 after 4000",
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay_episodes": 4000,
+    "reward": {
+      "name": "K10-A",
+      "formula": "G_i = 0.1*S_i + 0.9*(1 - L_i/400)",
+      "alpha": 0.1,
+      "beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "zero_service_reward": 0.0
+    },
+    "ddqn_implementation": "true Double DQN: online q selects argmax next action; target qt evaluates selected action (updates_p9.dqn_update_p9 unchanged)",
+    "ddpg_implementation": "original three-layer DDPG: discrete MEC mapping via pi logits/masked_softmax/masked_expectation; actor/critic target soft update tau=0.005; no twin critic, no policy delay, no TD3 changes",
+    "research_variables_only_changed": {
+      "batch_size": {
+        "historical_3layer": 128,
+        "new": 64
+      },
+      "fixed_lr": {
+        "historical_3layer": 0.0001,
+        "new": 5e-05
+      }
+    },
+    "all_other_config_unchanged_vs_3layer_fixed_lr": true,
+    "fresh_from_episode": 0,
+    "initialization": "independent random initialization seed=42; no historical weights/optimizer/replay loaded",
+    "save_frequency": {
+      "last_every": 100,
+      "stage_every": 500,
+      "milestone_every": 1000
+    },
+    "audit_episodes": [
+      1,
+      100,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      5500,
+      6000
+    ],
+    "smoke": {
+      "root": "/data/citynav_mec/runs/p9_k/k11a_task_scale_1500_and_c1_6000/smoke",
+      "episodes": 1,
+      "warmup_override": 8,
+      "batch": 64
+    },
+    "forbidden": "no Dev-300/C1/Val-Seen/Val-Unseen/Test; no TD3/SAC/PPO; no other architectures/LR/batch/hyperparam changes; no warm-start from historical; no modifying Baseline-Final/historical data/other users",
+    "fixed_lrs": {
+      "5e-5": 5e-05,
+      "1e-3": 0.001
+    },
+    "resume_5e5_from_episode": 5000,
+    "fresh_1e3_from_episode": 0,
+    "tasks": [
+      "K11-A-1500x4-DDQN-D3",
+      "K11-A-1500x4-DDPG-D2"
+    ],
+    "task_scale": {
+      "n_tasks": 1500,
+      "n_rounds": 4,
+      "episodes": 6000,
+      "fresh_ep0": true
+    }
+  },
+  "tasks": [
+    {
+      "id": "ddqn_1500x4",
+      "algorithm": "ddqn",
+      "label": "DDQN-D3-1500x4",
+      "task_name": "K11-A-1500x4-DDQN-D3",
+      "lr_group": "1e-3",
+      "fixed_lr": 0.001,
+      "mode": "fresh_ep0",
+      "local_dir": "ddqn_1500x4",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_task_scale_1500_and_c1_6000/runs/K11-A-1500x4-DDQN-D3",
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "preferred_gpu": 0
+    },
+    {
+      "id": "ddpg_1500x4",
+      "algorithm": "ddpg",
+      "label": "DDPG-D2-1500x4",
+      "task_name": "K11-A-1500x4-DDPG-D2",
+      "lr_group": "5e-5",
+      "fixed_lr": 5e-05,
+      "mode": "fresh_ep0",
+      "local_dir": "ddpg_1500x4",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k11a_task_scale_1500_and_c1_6000/runs/K11-A-1500x4-DDPG-D2",
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "preferred_gpu": 1
+    }
+  ],
+  "launch_priority": [
+    "D3",
+    "D4",
+    "D1",
+    "D2"
+  ],
+  "environment": {
+    "env_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "env_config_sha256": "251e71b36eb063e5aecfb82addfffd106c81f569afd89f1c214dbef9616c2ac5",
+    "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+    "norm_file_sha256": "e69d30a88319a4b138629e9af945ec21c4fca613161eaa244f4ec3ae4b919932",
+    "pool_version": "stage14r",
+    "pool_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/configs/expert_pool_stage14r.json",
+    "pool_config_sha256": "13b7055dd03142ae872f9f2e7eba1d2d2287d652023d7039cdcd1a4faac417f7",
+    "deployment_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json",
+    "deployment_file_sha256": "19441011d609b4f2f4bca3f245fbc0ed280e36c80a3b3a13fe72c5fb95008ff2",
+    "expert_prior": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k7_reward_mechanism_ablation/k7d_sr/reports/K7D_EXPERT_SR_PRIOR.json",
+    "expert_prior_sha256": "a6e3f1ec39b6d79d6c11c410dfc07f9c1ba3b3eac8ec6a86f674cc353228f914",
+    "expert_order": [
+      "small",
+      "medium",
+      "ts",
+      "tm",
+      "large"
+    ]
+  },
+  "training_data": {
+    "train_tasks": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/configs/train1500_tasks.json",
+    "train_tasks_sha256": "a74b18b217a46475a488128d95f5398a9b6f0a099fa3c19514c33f0111995bbc",
+    "round_orders": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/configs/round_orders_1500.json",
+    "round_orders_sha256": "ab45bc1c323aaa8d2ef20e53ac34ad9888b9dd987ec852f5f2d50a103a1cc555"
+  },
+  "gpu_scheduler": {
+    "max_per_gpu": 1,
+    "max_concurrent": 3,
+    "required_free_mib": 12000,
+    "estimated_task_memory_mib": 9000,
+    "reserve_for_other_users_mib": 3000,
+    "policy": "Only own four compare tasks; never modify/kill others; launch when fresh snapshot free - own pending - other reserves >= need; max 1 own task per GPU to avoid memory races with concurrent other-user tasks and prior experiments; dynamic retry during wait; no GPU config changes. Other scheduler reservations checked read-only for k11a_ddqn_ddpg_b64_lr5e5/k11a_baseline_final activity."
+  },
+  "figures": {
+    "dpi": 320,
+    "line_style": "all solid",
+    "colors": {
+      "original_ddqn": "#56B4E9",
+      "original_ddpg": "#E69F00",
+      "b128_lr1e4_ddqn": "#1F77B4",
+      "b128_lr1e4_ddpg": "#FF7F0E",
+      "b64_lr5e5_ddqn": "#0072B2",
+      "b64_lr5e5_ddpg": "#D55E00",
+      "b64_lr1e3_ddqn": "#9467BD",
+      "b64_lr1e3_ddpg": "#8C564B",
+      "td3_3layer": "#009E73",
+      "sac_3layer": "#CC79A7",
+      "original_ppo": "#000000"
+    },
+    "figures": [
+      "fig1",
+      "fig2",
+      "fig3",
+      "fig4",
+      "fig5",
+      "fig6"
+    ]
+  },
+  "scope": {
+    "route_b_training_only": true,
+    "no_dev300_c1_val_seen_for_route_b": true,
+    "no_reward_env_change": true,
+    "fresh_from_ep0": true
+  }
+}

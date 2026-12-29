@@ -1,0 +1,874 @@
+{
+  "schema": "k11a_task_scale_env_reward_consistency_v1",
+  "time": "2026-12-29 09:19:33",
+  "device": "cpu",
+  "module_provenance": {
+    "k11_common": {
+      "file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/scripts/k11_common.py",
+      "sha256": "bad5e587f7a00b3978a0e5d9f06960053aaa9f242068f1b6304b8092e31fbfa0"
+    },
+    "k10_common": {
+      "file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/scripts/k10_common.py",
+      "sha256": "9405e4104af9b674897b68f7f01b69cf4e918c596d084803527e21a601a3d796"
+    },
+    "cew": {
+      "file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/scripts/co_eval_worker.py",
+      "sha256": "7beb4fdcfebc15a6583792f1cf3db8f8a49447fa219b56b6df62b274e9dd722c"
+    },
+    "co_common": {
+      "file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10a_k11a_6000_closed_loop_evaluation/scripts/co_common.py",
+      "sha256": "7ad1cde68da7e08eaafb0dbdaf5aef720ccb0b6bab17d29993553c772e841da1"
+    },
+    "ts_env_consistency": {
+      "file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_task_scale_1500_and_c1_6000/scripts/ts_env_consistency.py",
+      "sha256": "802a978d87dac7de8b53056615bbb03874707ab19236a0e18885ae4b71d29da3"
+    }
+  },
+  "source_note": "All six route-B trainers and route-A eval worker import the original historical K11-A/K10-A environment, reward, frozen predictor/expert modules read-only; only task count/order configuration and independent output directories changed.",
+  "frozen_identity": {
+    "predictor_sha": {
+      "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+      "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+    },
+    "pool_version": "stage14r",
+    "pool_sha256": {
+      "small": "7c683276568610e8beb1119655ce368d95ba888ac4e6d6707e3df07f2a214c7b",
+      "medium": "ed025abc40ebc56f8a35fa182073373fc4feed7143c3072da680bd54a4e9c2a9",
+      "ts": "92f7e9caf135ee8c2a5cc19b219b19ec3e619730abb3a764b85dde88eb37e938",
+      "tm": "2adda2fd88f3eb4c79d27acc7ae2c5410be4a6bbf2bf26d1f8c5446f3b292fe9",
+      "large": "3296183d2426ba16a6d037fd69e17c3b06190140ceb54ebd8507d80805a38d0b"
+    },
+    "pool_checkpoints": {
+      "small": "/data/citynav_mec/runs/stage14/small_r3/checkpoints/Small-R3/best.pt",
+      "medium": "/data/citynav_mec/runs/stage14/medium/checkpoints/Medium/best.pt",
+      "ts": "/data/citynav_mec/runs/stage14/ts_ext/ts/seed42/checkpoints/best.pt",
+      "tm": "/data/citynav_mec/runs/stage14/tm_r3/tm/seed42/checkpoints/best.pt",
+      "large": "/data/citynav_mec/runs/stage14/large_r4/large/seed42/checkpoints/best.pt"
+    }
+  },
+  "env_config": {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "sha256": "251e71b36eb063e5aecfb82addfffd106c81f569afd89f1c214dbef9616c2ac5",
+    "d_max_ms": 400.0,
+    "max_steps": 200,
+    "coverage_m": 500.0
+  },
+  "predictor_config_sha_match": true,
+  "reward_identity_checks": [
+    {
+      "success": true,
+      "D_ms": 400.0,
+      "T": 2,
+      "reward_components": 0.55,
+      "ref_k10a": 0.55,
+      "match": true
+    },
+    {
+      "success": true,
+      "D_ms": 123.4,
+      "T": 3,
+      "reward_components": 0.90745,
+      "ref_k10a": 0.90745,
+      "match": true
+    },
+    {
+      "success": false,
+      "D_ms": 80.0,
+      "T": 1,
+      "reward_components": 0.7200000000000001,
+      "ref_k10a": 0.7200000000000001,
+      "match": true
+    },
+    {
+      "success": false,
+      "D_ms": 0.0,
+      "T": 0,
+      "reward_components": 0.0,
+      "ref_k10a": 0.0,
+      "match": true
+    },
+    {
+      "success": true,
+      "D_ms": 0.0,
+      "T": 1,
+      "reward_components": 1.0,
+      "ref_k10a": 1.0,
+      "match": true
+    }
+  ],
+  "sampled_task_comparisons": [
+    {
+      "label": "Train1000",
+      "task": {
+        "map": "cambridge_block_21",
+        "index": 18045
+      },
+      "fields": {
+        "success": {
+          "old": true,
+          "new": true,
+          "new_second": true,
+          "match": true
+        },
+        "actual_episode_reward": {
+          "old": 0.6904426229672176,
+          "new": 0.6904426229672176,
+          "new_second": 0.6904426229672176,
+          "match": true
+        },
+        "sum_step_rewards": {
+          "old": 0.6904426229672176,
+          "new": 0.6904426229672176,
+          "new_second": 0.6904426229672176,
+          "match": true
+        },
+        "valid_mec_service_count": {
+          "old": 38,
+          "new": 38,
+          "new_second": 38,
+          "match": true
+        },
+        "cumulative_e2e_ms": {
+          "old": 5228.080145442547,
+          "new": 5228.080145442547,
+          "new_second": 5228.080145442547,
+          "match": true
+        },
+        "success_single_step_latency_ms": {
+          "old": null,
+          "new": null,
+          "new_second": null,
+          "match": true
+        },
+        "navigation_steps": {
+          "old": 38,
+          "new": 38,
+          "new_second": 38,
+          "match": true
+        },
+        "termination_reason": {
+          "old": "success",
+          "new": "success",
+          "new_second": "success",
+          "match": true
+        },
+        "selected_mec_counts": {
+          "old": {
+            "0": 9,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 1,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 27
+          },
+          "new": {
+            "0": 9,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 1,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 27
+          },
+          "new_second": {
+            "0": 9,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 1,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 27
+          },
+          "match": true
+        },
+        "expert_selection_counts": {
+          "old": {
+            "small": 10,
+            "medium": 0,
+            "ts": 0,
+            "tm": 1,
+            "large": 27
+          },
+          "new": {
+            "small": 10,
+            "medium": 0,
+            "ts": 0,
+            "tm": 1,
+            "large": 27
+          },
+          "new_second": {
+            "small": 10,
+            "medium": 0,
+            "ts": 0,
+            "tm": 1,
+            "large": 27
+          },
+          "match": true
+        },
+        "history_sr_before": {
+          "old": 0.5,
+          "new": 0.5,
+          "new_second": 0.5,
+          "match": true
+        },
+        "history_sr_after": {
+          "old": 0.5238095238095238,
+          "new": 0.5238095238095238,
+          "new_second": 0.5238095238095238,
+          "match": true
+        },
+        "no_feasible_mec_count": {
+          "old": 0,
+          "new": 0,
+          "new_second": 0,
+          "match": true
+        },
+        "zero_service_task": {
+          "old": false,
+          "new": false,
+          "new_second": false,
+          "match": true
+        }
+      },
+      "all_match": true,
+      "old_row": {
+        "success": true,
+        "failure": "success",
+        "termination_reason": "success",
+        "terminal_reason": "success",
+        "navigation_steps": 38,
+        "decision_steps": 38,
+        "service_attempt_count": 38,
+        "valid_mec_service_count": 38,
+        "valid_service_steps": 38,
+        "cumulative_e2e_ms": 5228.080145442547,
+        "cumulative_e2e_latency_ms": 5228.080145442547,
+        "avg_single_step_latency_ms": 137.5810564590144,
+        "actual_episode_reward": 0.6904426229672176,
+        "original_reward": 0.6904426229672176,
+        "formula_episode_reward": 0.6904426229672176,
+        "sum_step_rewards": 0.6904426229672176,
+        "reward_identity_error": 0.0,
+        "swse_contribution": 0.6904426229672176,
+        "lcsr_120_contribution": 0.0,
+        "history_sr_before": 0.5,
+        "history_sr_clipped_before": 0.5,
+        "history_sr_after": 0.5238095238095238,
+        "history_len_before": 0,
+        "history_len_after": 1,
+        "no_feasible_mec_count": 0,
+        "no_feasible_initial": false,
+        "no_feasible_after_action": false,
+        "expert_selection_counts": {
+          "small": 10,
+          "medium": 0,
+          "ts": 0,
+          "tm": 1,
+          "large": 27
+        },
+        "selected_expert_counts": {
+          "small": 10,
+          "medium": 0,
+          "ts": 0,
+          "tm": 1,
+          "large": 27
+        },
+        "zero_service_task": false,
+        "selected_mec_counts": {
+          "0": 9,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 1,
+          "6": 0,
+          "7": 0,
+          "8": 1,
+          "9": 27
+        }
+      },
+      "new_row": {
+        "success": true,
+        "failure": "success",
+        "termination_reason": "success",
+        "terminal_reason": "success",
+        "navigation_steps": 38,
+        "decision_steps": 38,
+        "service_attempt_count": 38,
+        "valid_mec_service_count": 38,
+        "valid_service_steps": 38,
+        "cumulative_e2e_ms": 5228.080145442547,
+        "cumulative_e2e_latency_ms": 5228.080145442547,
+        "avg_single_step_latency_ms": 137.5810564590144,
+        "actual_episode_reward": 0.6904426229672176,
+        "original_reward": 0.6904426229672176,
+        "formula_episode_reward": 0.6904426229672176,
+        "sum_step_rewards": 0.6904426229672176,
+        "reward_identity_error": 0.0,
+        "swse_contribution": 0.6904426229672176,
+        "lcsr_120_contribution": 0.0,
+        "history_sr_before": 0.5,
+        "history_sr_clipped_before": 0.5,
+        "history_sr_after": 0.5238095238095238,
+        "history_len_before": 0,
+        "history_len_after": 1,
+        "no_feasible_mec_count": 0,
+        "no_feasible_initial": false,
+        "no_feasible_after_action": false,
+        "expert_selection_counts": {
+          "small": 10,
+          "medium": 0,
+          "ts": 0,
+          "tm": 1,
+          "large": 27
+        },
+        "selected_expert_counts": {
+          "small": 10,
+          "medium": 0,
+          "ts": 0,
+          "tm": 1,
+          "large": 27
+        },
+        "zero_service_task": false,
+        "selected_mec_counts": {
+          "0": 9,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 1,
+          "6": 0,
+          "7": 0,
+          "8": 1,
+          "9": 27
+        }
+      }
+    },
+    {
+      "label": "Extra500",
+      "task": {
+        "map": "cambridge_block_21",
+        "index": 17657
+      },
+      "fields": {
+        "success": {
+          "old": false,
+          "new": false,
+          "new_second": false,
+          "match": true
+        },
+        "actual_episode_reward": {
+          "old": 0.5361267253145268,
+          "new": 0.5361267253145268,
+          "new_second": 0.5361267253145268,
+          "match": true
+        },
+        "sum_step_rewards": {
+          "old": 0.5361267253145268,
+          "new": 0.5361267253145268,
+          "new_second": 0.5361267253145268,
+          "match": true
+        },
+        "valid_mec_service_count": {
+          "old": 146,
+          "new": 146,
+          "new_second": 146,
+          "match": true
+        },
+        "cumulative_e2e_ms": {
+          "old": 23611.33249070181,
+          "new": 23611.33249070181,
+          "new_second": 23611.33249070181,
+          "match": true
+        },
+        "success_single_step_latency_ms": {
+          "old": null,
+          "new": null,
+          "new_second": null,
+          "match": true
+        },
+        "navigation_steps": {
+          "old": 146,
+          "new": 146,
+          "new_second": 146,
+          "match": true
+        },
+        "termination_reason": {
+          "old": "out_of_bounds",
+          "new": "out_of_bounds",
+          "new_second": "out_of_bounds",
+          "match": true
+        },
+        "selected_mec_counts": {
+          "old": {
+            "0": 19,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 2,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 10,
+            "9": 115
+          },
+          "new": {
+            "0": 19,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 2,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 10,
+            "9": 115
+          },
+          "new_second": {
+            "0": 19,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 2,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 10,
+            "9": 115
+          },
+          "match": true
+        },
+        "expert_selection_counts": {
+          "old": {
+            "small": 19,
+            "medium": 0,
+            "ts": 0,
+            "tm": 10,
+            "large": 117
+          },
+          "new": {
+            "small": 19,
+            "medium": 0,
+            "ts": 0,
+            "tm": 10,
+            "large": 117
+          },
+          "new_second": {
+            "small": 19,
+            "medium": 0,
+            "ts": 0,
+            "tm": 10,
+            "large": 117
+          },
+          "match": true
+        },
+        "history_sr_before": {
+          "old": 0.5,
+          "new": 0.5,
+          "new_second": 0.5,
+          "match": true
+        },
+        "history_sr_after": {
+          "old": 0.47619047619047616,
+          "new": 0.47619047619047616,
+          "new_second": 0.47619047619047616,
+          "match": true
+        },
+        "no_feasible_mec_count": {
+          "old": 0,
+          "new": 0,
+          "new_second": 0,
+          "match": true
+        },
+        "zero_service_task": {
+          "old": false,
+          "new": false,
+          "new_second": false,
+          "match": true
+        }
+      },
+      "all_match": true,
+      "old_row": {
+        "success": false,
+        "failure": "out_of_bounds",
+        "termination_reason": "out_of_bounds",
+        "terminal_reason": "out_of_bounds",
+        "navigation_steps": 146,
+        "decision_steps": 146,
+        "service_attempt_count": 146,
+        "valid_mec_service_count": 146,
+        "valid_service_steps": 146,
+        "cumulative_e2e_ms": 23611.33249070181,
+        "cumulative_e2e_latency_ms": 23611.33249070181,
+        "avg_single_step_latency_ms": 161.72145541576583,
+        "actual_episode_reward": 0.5361267253145268,
+        "original_reward": 0.5361267253145268,
+        "formula_episode_reward": 0.536126725314527,
+        "sum_step_rewards": 0.5361267253145268,
+        "reward_identity_error": 2.220446049250313e-16,
+        "swse_contribution": 0.0,
+        "lcsr_120_contribution": 0.0,
+        "history_sr_before": 0.5,
+        "history_sr_clipped_before": 0.5,
+        "history_sr_after": 0.47619047619047616,
+        "history_len_before": 0,
+        "history_len_after": 1,
+        "no_feasible_mec_count": 0,
+        "no_feasible_initial": false,
+        "no_feasible_after_action": false,
+        "expert_selection_counts": {
+          "small": 19,
+          "medium": 0,
+          "ts": 0,
+          "tm": 10,
+          "large": 117
+        },
+        "selected_expert_counts": {
+          "small": 19,
+          "medium": 0,
+          "ts": 0,
+          "tm": 10,
+          "large": 117
+        },
+        "zero_service_task": false,
+        "selected_mec_counts": {
+          "0": 19,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 2,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 10,
+          "9": 115
+        }
+      },
+      "new_row": {
+        "success": false,
+        "failure": "out_of_bounds",
+        "termination_reason": "out_of_bounds",
+        "terminal_reason": "out_of_bounds",
+        "navigation_steps": 146,
+        "decision_steps": 146,
+        "service_attempt_count": 146,
+        "valid_mec_service_count": 146,
+        "valid_service_steps": 146,
+        "cumulative_e2e_ms": 23611.33249070181,
+        "cumulative_e2e_latency_ms": 23611.33249070181,
+        "avg_single_step_latency_ms": 161.72145541576583,
+        "actual_episode_reward": 0.5361267253145268,
+        "original_reward": 0.5361267253145268,
+        "formula_episode_reward": 0.536126725314527,
+        "sum_step_rewards": 0.5361267253145268,
+        "reward_identity_error": 2.220446049250313e-16,
+        "swse_contribution": 0.0,
+        "lcsr_120_contribution": 0.0,
+        "history_sr_before": 0.5,
+        "history_sr_clipped_before": 0.5,
+        "history_sr_after": 0.47619047619047616,
+        "history_len_before": 0,
+        "history_len_after": 1,
+        "no_feasible_mec_count": 0,
+        "no_feasible_initial": false,
+        "no_feasible_after_action": false,
+        "expert_selection_counts": {
+          "small": 19,
+          "medium": 0,
+          "ts": 0,
+          "tm": 10,
+          "large": 117
+        },
+        "selected_expert_counts": {
+          "small": 19,
+          "medium": 0,
+          "ts": 0,
+          "tm": 10,
+          "large": 117
+        },
+        "zero_service_task": false,
+        "selected_mec_counts": {
+          "0": 19,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 2,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 10,
+          "9": 115
+        }
+      }
+    },
+    {
+      "label": "Dev300",
+      "task": {
+        "map": "birmingham_block_1",
+        "index": 2503
+      },
+      "fields": {
+        "success": {
+          "old": true,
+          "new": true,
+          "new_second": true,
+          "match": true
+        },
+        "actual_episode_reward": {
+          "old": 0.7192602339683182,
+          "new": 0.7192602339683182,
+          "new_second": 0.7192602339683182,
+          "match": true
+        },
+        "sum_step_rewards": {
+          "old": 0.7192602339683183,
+          "new": 0.7192602339683183,
+          "new_second": 0.7192602339683183,
+          "match": true
+        },
+        "valid_mec_service_count": {
+          "old": 19,
+          "new": 19,
+          "new_second": 19,
+          "match": true
+        },
+        "cumulative_e2e_ms": {
+          "old": 2370.6913576008683,
+          "new": 2370.6913576008683,
+          "new_second": 2370.6913576008683,
+          "match": true
+        },
+        "success_single_step_latency_ms": {
+          "old": null,
+          "new": null,
+          "new_second": null,
+          "match": true
+        },
+        "navigation_steps": {
+          "old": 19,
+          "new": 19,
+          "new_second": 19,
+          "match": true
+        },
+        "termination_reason": {
+          "old": "success",
+          "new": "success",
+          "new_second": "success",
+          "match": true
+        },
+        "selected_mec_counts": {
+          "old": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 18
+          },
+          "new": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 18
+          },
+          "new_second": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 18
+          },
+          "match": true
+        },
+        "expert_selection_counts": {
+          "old": {
+            "small": 0,
+            "medium": 0,
+            "ts": 0,
+            "tm": 1,
+            "large": 18
+          },
+          "new": {
+            "small": 0,
+            "medium": 0,
+            "ts": 0,
+            "tm": 1,
+            "large": 18
+          },
+          "new_second": {
+            "small": 0,
+            "medium": 0,
+            "ts": 0,
+            "tm": 1,
+            "large": 18
+          },
+          "match": true
+        },
+        "history_sr_before": {
+          "old": 0.5,
+          "new": 0.5,
+          "new_second": 0.5,
+          "match": true
+        },
+        "history_sr_after": {
+          "old": 0.5238095238095238,
+          "new": 0.5238095238095238,
+          "new_second": 0.5238095238095238,
+          "match": true
+        },
+        "no_feasible_mec_count": {
+          "old": 0,
+          "new": 0,
+          "new_second": 0,
+          "match": true
+        },
+        "zero_service_task": {
+          "old": false,
+          "new": false,
+          "new_second": false,
+          "match": true
+        }
+      },
+      "all_match": true,
+      "old_row": {
+        "success": true,
+        "failure": "success",
+        "termination_reason": "success",
+        "terminal_reason": "success",
+        "navigation_steps": 19,
+        "decision_steps": 19,
+        "service_attempt_count": 19,
+        "valid_mec_service_count": 19,
+        "valid_service_steps": 19,
+        "cumulative_e2e_ms": 2370.6913576008683,
+        "cumulative_e2e_latency_ms": 2370.6913576008683,
+        "avg_single_step_latency_ms": 124.77322934741412,
+        "actual_episode_reward": 0.7192602339683182,
+        "original_reward": 0.7192602339683182,
+        "formula_episode_reward": 0.7192602339683183,
+        "sum_step_rewards": 0.7192602339683183,
+        "reward_identity_error": 1.1102230246251565e-16,
+        "swse_contribution": 0.7192602339683182,
+        "lcsr_120_contribution": 0.0,
+        "history_sr_before": 0.5,
+        "history_sr_clipped_before": 0.5,
+        "history_sr_after": 0.5238095238095238,
+        "history_len_before": 0,
+        "history_len_after": 1,
+        "no_feasible_mec_count": 0,
+        "no_feasible_initial": false,
+        "no_feasible_after_action": false,
+        "expert_selection_counts": {
+          "small": 0,
+          "medium": 0,
+          "ts": 0,
+          "tm": 1,
+          "large": 18
+        },
+        "selected_expert_counts": {
+          "small": 0,
+          "medium": 0,
+          "ts": 0,
+          "tm": 1,
+          "large": 18
+        },
+        "zero_service_task": false,
+        "selected_mec_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 1,
+          "9": 18
+        }
+      },
+      "new_row": {
+        "success": true,
+        "failure": "success",
+        "termination_reason": "success",
+        "terminal_reason": "success",
+        "navigation_steps": 19,
+        "decision_steps": 19,
+        "service_attempt_count": 19,
+        "valid_mec_service_count": 19,
+        "valid_service_steps": 19,
+        "cumulative_e2e_ms": 2370.6913576008683,
+        "cumulative_e2e_latency_ms": 2370.6913576008683,
+        "avg_single_step_latency_ms": 124.77322934741412,
+        "actual_episode_reward": 0.7192602339683182,
+        "original_reward": 0.7192602339683182,
+        "formula_episode_reward": 0.7192602339683183,
+        "sum_step_rewards": 0.7192602339683183,
+        "reward_identity_error": 1.1102230246251565e-16,
+        "swse_contribution": 0.7192602339683182,
+        "lcsr_120_contribution": 0.0,
+        "history_sr_before": 0.5,
+        "history_sr_clipped_before": 0.5,
+        "history_sr_after": 0.5238095238095238,
+        "history_len_before": 0,
+        "history_len_after": 1,
+        "no_feasible_mec_count": 0,
+        "no_feasible_initial": false,
+        "no_feasible_after_action": false,
+        "expert_selection_counts": {
+          "small": 0,
+          "medium": 0,
+          "ts": 0,
+          "tm": 1,
+          "large": 18
+        },
+        "selected_expert_counts": {
+          "small": 0,
+          "medium": 0,
+          "ts": 0,
+          "tm": 1,
+          "large": 18
+        },
+        "zero_service_task": false,
+        "selected_mec_counts": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 1,
+          "9": 18
+        }
+      }
+    }
+  ],
+  "all_checks_pass": true,
+  "reward_identity_note": "fixed argument order ref_k10a(success,D_ms,T) verified; reward components match exact K10-A formula"
+}

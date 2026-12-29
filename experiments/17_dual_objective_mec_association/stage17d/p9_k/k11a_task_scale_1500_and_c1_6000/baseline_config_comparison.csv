@@ -1,0 +1,181 @@
+algorithm,label,field,historical_runtime,route_b_smoke_raw_note,route_b_formal_effective,match,note
+ppo,PPO,hidden_structure,"[256, 256]",formalized smoke overrides,"[256, 256]",True,
+ppo,PPO,lr_effective_fixed,"{""lr_start"": 0.0005, ""lr_end"": 0.0001, ""schedule_episodes"": 4000, ""mode"": ""linear_decay_5e-4_to_1e-4_over_4000_then_1e-4""}",formalized smoke overrides,"{""lr_start"": 0.0005, ""lr_end"": 0.0001, ""schedule_episodes"": 4000, ""mode"": ""linear_decay_5e-4_to_1e-4_over_4000_then_1e-4""}",True,
+ppo,PPO,alpha_lr,null,formalized smoke overrides,null,True,
+ppo,PPO,batch,128,formalized smoke overrides,128,True,
+ppo,PPO,gamma,1.0,formalized smoke overrides,1.0,True,
+ppo,PPO,tau,0.005,formalized smoke overrides,0.005,True,not used by effective PPO update (carried base defaults)
+ppo,PPO,warmup,2000,formalized smoke overrides,2000,True,
+ppo,PPO,replay_cap,50000,formalized smoke overrides,50000,True,
+ppo,PPO,update_every,4,formalized smoke overrides,4,True,
+ppo,PPO,target_sync_steps,200,formalized smoke overrides,200,True,not used by effective PPO update (carried base defaults)
+ppo,PPO,policy_delay,2,formalized smoke overrides,2,True,not used by effective PPO update (carried base defaults)
+ppo,PPO,n_step,null,formalized smoke overrides,null,True,not used by effective PPO update (carried base defaults)
+ppo,PPO,epsilon_schedule,null,formalized smoke overrides,null,True,not used by effective PPO update (carried base defaults)
+ppo,PPO,seed,42,formalized smoke overrides,42,True,
+ppo,PPO,ppo_rollout,2048,formalized smoke overrides,2048,True,
+ppo,PPO,ppo_minibatch,128,formalized smoke overrides,128,True,
+ppo,PPO,ppo_epochs,4,formalized smoke overrides,4,True,
+ppo,PPO,ppo_clip,0.2,formalized smoke overrides,0.2,True,
+ppo,PPO,ppo_entropy,0.001,formalized smoke overrides,0.001,True,
+ppo,PPO,ppo_target_kl,0.02,formalized smoke overrides,0.02,True,
+ppo,PPO,ppo_gae_lambda,0.99,formalized smoke overrides,0.99,True,
+ppo,PPO,value_loss_coef,0.5,formalized smoke overrides,0.5,True,
+ppo,PPO,grad_clip_norm,1.0,formalized smoke overrides,1.0,True,
+ppo,PPO,sac_eta,0.5,formalized smoke overrides,0.5,True,not used by effective PPO update (carried base defaults)
+ppo,PPO,sac_alpha_init,0.0003,formalized smoke overrides,0.0003,True,not used by effective PPO update (carried base defaults)
+ppo,PPO,sac_alpha_min,1e-05,formalized smoke overrides,1e-05,True,not used by effective PPO update (carried base defaults)
+ppo,PPO,sac_alpha_max,0.001,formalized smoke overrides,0.001,True,not used by effective PPO update (carried base defaults)
+ppo,PPO,sac_auto_alpha,true,formalized smoke overrides,true,True,not used by effective PPO update (carried base defaults)
+ppo,PPO,target_rule,"""clipped_ppo_gae""",formalized smoke overrides,"""clipped_ppo_gae""",True,
+ppo,PPO,reward,"{""alpha"": null, ""beta"": null, ""lambda_hist"": null, ""d_ref_ms"": null, ""gamma"": 1.0}",formalized smoke overrides,"{""alpha"": null, ""beta"": null, ""lambda_hist"": null, ""d_ref_ms"": null, ""gamma"": 1.0}",True,
+sac,SAC,hidden_structure,"[256, 256, 256]",formalized smoke overrides,"[256, 256, 256]",True,
+sac,SAC,lr_effective_fixed,0.0001,formalized smoke overrides,0.0001,True,
+sac,SAC,alpha_lr,0.0001,formalized smoke overrides,0.0001,True,
+sac,SAC,batch,128,formalized smoke overrides,128,True,
+sac,SAC,gamma,1.0,formalized smoke overrides,1.0,True,
+sac,SAC,tau,0.005,formalized smoke overrides,0.005,True,
+sac,SAC,warmup,2000,formalized smoke overrides,2000,True,
+sac,SAC,replay_cap,50000,formalized smoke overrides,50000,True,
+sac,SAC,update_every,4,formalized smoke overrides,4,True,
+sac,SAC,target_sync_steps,200,formalized smoke overrides,200,True,
+sac,SAC,policy_delay,2,formalized smoke overrides,2,True,
+sac,SAC,n_step,null,formalized smoke overrides,null,True,not used by effective SAC update
+sac,SAC,epsilon_schedule,null,formalized smoke overrides,null,True,not used by effective SAC update
+sac,SAC,seed,42,formalized smoke overrides,42,True,
+sac,SAC,ppo_rollout,null,formalized smoke overrides,null,True,not used by effective SAC update
+sac,SAC,ppo_minibatch,null,formalized smoke overrides,null,True,not used by effective SAC update
+sac,SAC,ppo_epochs,4,formalized smoke overrides,4,True,not used by effective SAC update
+sac,SAC,ppo_clip,0.2,formalized smoke overrides,0.2,True,not used by effective SAC update
+sac,SAC,ppo_entropy,null,formalized smoke overrides,null,True,not used by effective SAC update
+sac,SAC,ppo_target_kl,null,formalized smoke overrides,null,True,not used by effective SAC update
+sac,SAC,ppo_gae_lambda,null,formalized smoke overrides,null,True,not used by effective SAC update
+sac,SAC,value_loss_coef,null,formalized smoke overrides,null,True,not used by effective SAC update
+sac,SAC,grad_clip_norm,null,formalized smoke overrides,null,True,not used by effective SAC update
+sac,SAC,sac_eta,0.3,formalized smoke overrides,0.3,True,
+sac,SAC,sac_alpha_init,0.0003,formalized smoke overrides,0.0003,True,
+sac,SAC,sac_alpha_min,1e-05,formalized smoke overrides,1e-05,True,
+sac,SAC,sac_alpha_max,0.003,formalized smoke overrides,0.003,True,
+sac,SAC,sac_auto_alpha,true,formalized smoke overrides,true,True,
+sac,SAC,target_rule,"""auto_entropy_max0.003_eta0.3""",formalized smoke overrides,"""auto_entropy_max0.003_eta0.3""",True,
+sac,SAC,reward,"{""alpha"": null, ""beta"": null, ""lambda_hist"": null, ""d_ref_ms"": null, ""gamma"": 1.0}",formalized smoke overrides,"{""alpha"": null, ""beta"": null, ""lambda_hist"": null, ""d_ref_ms"": null, ""gamma"": 1.0}",True,
+td3,TD3,hidden_structure,"[256, 256, 256]",formalized smoke overrides,"[256, 256, 256]",True,
+td3,TD3,lr_effective_fixed,0.0001,formalized smoke overrides,0.0001,True,
+td3,TD3,alpha_lr,null,formalized smoke overrides,null,True,
+td3,TD3,batch,128,formalized smoke overrides,128,True,
+td3,TD3,gamma,1.0,formalized smoke overrides,1.0,True,
+td3,TD3,tau,0.005,formalized smoke overrides,0.005,True,
+td3,TD3,warmup,2000,formalized smoke overrides,2000,True,
+td3,TD3,replay_cap,50000,formalized smoke overrides,50000,True,
+td3,TD3,update_every,4,formalized smoke overrides,4,True,
+td3,TD3,target_sync_steps,200,formalized smoke overrides,200,True,
+td3,TD3,policy_delay,2,formalized smoke overrides,2,True,
+td3,TD3,n_step,null,formalized smoke overrides,null,True,
+td3,TD3,epsilon_schedule,"""linear_1.0_to_0.05_over_4000_then_0.05""",formalized smoke overrides,"""linear_1.0_to_0.05_over_4000_then_0.05""",True,
+td3,TD3,seed,42,formalized smoke overrides,42,True,
+td3,TD3,ppo_rollout,null,formalized smoke overrides,null,True,not used by effective TD3 update (carried base defaults)
+td3,TD3,ppo_minibatch,128,formalized smoke overrides,128,True,not used by effective TD3 update (carried base defaults)
+td3,TD3,ppo_epochs,4,formalized smoke overrides,4,True,not used by effective TD3 update (carried base defaults)
+td3,TD3,ppo_clip,0.2,formalized smoke overrides,0.2,True,not used by effective TD3 update (carried base defaults)
+td3,TD3,ppo_entropy,0.001,formalized smoke overrides,0.001,True,not used by effective TD3 update (carried base defaults)
+td3,TD3,ppo_target_kl,0.02,formalized smoke overrides,0.02,True,not used by effective TD3 update (carried base defaults)
+td3,TD3,ppo_gae_lambda,0.99,formalized smoke overrides,0.99,True,not used by effective TD3 update (carried base defaults)
+td3,TD3,value_loss_coef,null,formalized smoke overrides,null,True,not used by effective TD3 update (carried base defaults)
+td3,TD3,grad_clip_norm,null,formalized smoke overrides,null,True,not used by effective TD3 update (carried base defaults)
+td3,TD3,sac_eta,0.5,formalized smoke overrides,0.5,True,not used by effective TD3 update (carried base defaults)
+td3,TD3,sac_alpha_init,0.0003,formalized smoke overrides,0.0003,True,not used by effective TD3 update (carried base defaults)
+td3,TD3,sac_alpha_min,1e-05,formalized smoke overrides,1e-05,True,not used by effective TD3 update (carried base defaults)
+td3,TD3,sac_alpha_max,0.001,formalized smoke overrides,0.001,True,not used by effective TD3 update (carried base defaults)
+td3,TD3,sac_auto_alpha,true,formalized smoke overrides,true,True,not used by effective TD3 update (carried base defaults)
+td3,TD3,target_rule,"""twin_critic_delayed_policy_target_smoothing""",formalized smoke overrides,"""twin_critic_delayed_policy_target_smoothing""",True,
+td3,TD3,reward,"{""alpha"": null, ""beta"": null, ""lambda_hist"": null, ""d_ref_ms"": null, ""gamma"": 1.0}",formalized smoke overrides,"{""alpha"": null, ""beta"": null, ""lambda_hist"": null, ""d_ref_ms"": null, ""gamma"": 1.0}",True,
+ddqn,DDQN,hidden_structure,"[256, 256, 256]",formalized smoke overrides,"[256, 256, 256]",True,
+ddqn,DDQN,lr_effective_fixed,0.001,formalized smoke overrides,0.001,True,
+ddqn,DDQN,alpha_lr,null,formalized smoke overrides,null,True,not used by effective DDQN update
+ddqn,DDQN,batch,64,formalized smoke overrides,64,True,
+ddqn,DDQN,gamma,1.0,formalized smoke overrides,1.0,True,
+ddqn,DDQN,tau,0.005,formalized smoke overrides,0.005,True,
+ddqn,DDQN,warmup,2000,formalized smoke overrides,2000,True,
+ddqn,DDQN,replay_cap,50000,formalized smoke overrides,50000,True,
+ddqn,DDQN,update_every,4,formalized smoke overrides,4,True,
+ddqn,DDQN,target_sync_steps,200,formalized smoke overrides,200,True,
+ddqn,DDQN,policy_delay,2,formalized smoke overrides,2,True,not used by effective DDQN update
+ddqn,DDQN,n_step,5,formalized smoke overrides,5,True,
+ddqn,DDQN,epsilon_schedule,"""linear_1.0_to_0.05_over_4000_then_0.05""",formalized smoke overrides,"""linear_1.0_to_0.05_over_4000_then_0.05""",True,
+ddqn,DDQN,seed,42,formalized smoke overrides,42,True,
+ddqn,DDQN,ppo_rollout,null,formalized smoke overrides,null,True,not used by effective DDQN update
+ddqn,DDQN,ppo_minibatch,null,formalized smoke overrides,null,True,not used by effective DDQN update
+ddqn,DDQN,ppo_epochs,4,formalized smoke overrides,4,True,not used by effective DDQN update
+ddqn,DDQN,ppo_clip,0.2,formalized smoke overrides,0.2,True,not used by effective DDQN update
+ddqn,DDQN,ppo_entropy,null,formalized smoke overrides,null,True,not used by effective DDQN update
+ddqn,DDQN,ppo_target_kl,null,formalized smoke overrides,null,True,not used by effective DDQN update
+ddqn,DDQN,ppo_gae_lambda,null,formalized smoke overrides,null,True,not used by effective DDQN update
+ddqn,DDQN,value_loss_coef,null,formalized smoke overrides,null,True,not used by effective DDQN update
+ddqn,DDQN,grad_clip_norm,null,formalized smoke overrides,null,True,not used by effective DDQN update
+ddqn,DDQN,sac_eta,0.5,formalized smoke overrides,0.5,True,not used by effective DDQN update
+ddqn,DDQN,sac_alpha_init,0.0003,formalized smoke overrides,0.0003,True,not used by effective DDQN update
+ddqn,DDQN,sac_alpha_min,1e-05,formalized smoke overrides,1e-05,True,not used by effective DDQN update
+ddqn,DDQN,sac_alpha_max,0.001,formalized smoke overrides,0.001,True,not used by effective DDQN update
+ddqn,DDQN,sac_auto_alpha,true,formalized smoke overrides,true,True,not used by effective DDQN update
+ddqn,DDQN,target_rule,"""true_double_dqn_online_select_target_eval""",formalized smoke overrides,"""true_double_dqn_online_select_target_eval""",True,
+ddqn,DDQN,reward,"{""alpha"": null, ""beta"": null, ""lambda_hist"": null, ""d_ref_ms"": null, ""gamma"": 1.0}",formalized smoke overrides,"{""alpha"": null, ""beta"": null, ""lambda_hist"": null, ""d_ref_ms"": null, ""gamma"": 1.0}",True,
+ddpg,DDPG,hidden_structure,"[256, 256, 256]",formalized smoke overrides,"[256, 256, 256]",True,
+ddpg,DDPG,lr_effective_fixed,5e-05,formalized smoke overrides,5e-05,True,
+ddpg,DDPG,alpha_lr,null,formalized smoke overrides,null,True,not used by effective DDPG update
+ddpg,DDPG,batch,64,formalized smoke overrides,64,True,
+ddpg,DDPG,gamma,1.0,formalized smoke overrides,1.0,True,
+ddpg,DDPG,tau,0.005,formalized smoke overrides,0.005,True,
+ddpg,DDPG,warmup,2000,formalized smoke overrides,2000,True,
+ddpg,DDPG,replay_cap,50000,formalized smoke overrides,50000,True,
+ddpg,DDPG,update_every,4,formalized smoke overrides,4,True,
+ddpg,DDPG,target_sync_steps,200,formalized smoke overrides,200,True,
+ddpg,DDPG,policy_delay,2,formalized smoke overrides,2,True,not used by effective DDPG update
+ddpg,DDPG,n_step,null,formalized smoke overrides,null,True,not used by effective DDPG update
+ddpg,DDPG,epsilon_schedule,"""linear_1.0_to_0.05_over_4000_then_0.05""",formalized smoke overrides,"""linear_1.0_to_0.05_over_4000_then_0.05""",True,
+ddpg,DDPG,seed,42,formalized smoke overrides,42,True,
+ddpg,DDPG,ppo_rollout,null,formalized smoke overrides,null,True,not used by effective DDPG update
+ddpg,DDPG,ppo_minibatch,null,formalized smoke overrides,null,True,not used by effective DDPG update
+ddpg,DDPG,ppo_epochs,4,formalized smoke overrides,4,True,not used by effective DDPG update
+ddpg,DDPG,ppo_clip,0.2,formalized smoke overrides,0.2,True,not used by effective DDPG update
+ddpg,DDPG,ppo_entropy,null,formalized smoke overrides,null,True,not used by effective DDPG update
+ddpg,DDPG,ppo_target_kl,null,formalized smoke overrides,null,True,not used by effective DDPG update
+ddpg,DDPG,ppo_gae_lambda,null,formalized smoke overrides,null,True,not used by effective DDPG update
+ddpg,DDPG,value_loss_coef,null,formalized smoke overrides,null,True,not used by effective DDPG update
+ddpg,DDPG,grad_clip_norm,null,formalized smoke overrides,null,True,not used by effective DDPG update
+ddpg,DDPG,sac_eta,0.5,formalized smoke overrides,0.5,True,not used by effective DDPG update
+ddpg,DDPG,sac_alpha_init,null,formalized smoke overrides,0.0003,True,not used by effective DDPG update
+ddpg,DDPG,sac_alpha_min,null,formalized smoke overrides,1e-05,True,not used by effective DDPG update
+ddpg,DDPG,sac_alpha_max,null,formalized smoke overrides,0.001,True,not used by effective DDPG update
+ddpg,DDPG,sac_auto_alpha,null,formalized smoke overrides,true,True,not used by effective DDPG update
+ddpg,DDPG,target_rule,"""actor_critic_td3""",formalized smoke overrides,"""actor_critic_td3""",True,
+ddpg,DDPG,reward,"{""alpha"": null, ""beta"": null, ""lambda_hist"": null, ""d_ref_ms"": null, ""gamma"": 1.0}",formalized smoke overrides,"{""alpha"": null, ""beta"": null, ""lambda_hist"": null, ""d_ref_ms"": null, ""gamma"": 1.0}",True,
+dqn,DQN,hidden_structure,"[256, 256, 256]",formalized smoke overrides,"[256, 256, 256]",True,
+dqn,DQN,lr_effective_fixed,0.001,formalized smoke overrides,0.001,True,
+dqn,DQN,alpha_lr,null,formalized smoke overrides,null,True,not used by effective DQN update
+dqn,DQN,batch,64,formalized smoke overrides,64,True,
+dqn,DQN,gamma,1.0,formalized smoke overrides,1.0,True,
+dqn,DQN,tau,0.005,formalized smoke overrides,0.005,True,
+dqn,DQN,warmup,2000,formalized smoke overrides,2000,True,
+dqn,DQN,replay_cap,50000,formalized smoke overrides,50000,True,
+dqn,DQN,update_every,4,formalized smoke overrides,4,True,
+dqn,DQN,target_sync_steps,200,formalized smoke overrides,200,True,
+dqn,DQN,policy_delay,2,formalized smoke overrides,2,True,not used by effective DQN update
+dqn,DQN,n_step,5,formalized smoke overrides,5,True,
+dqn,DQN,epsilon_schedule,"""linear_1.0_to_0.05_over_4000_then_0.05""",formalized smoke overrides,"""linear_1.0_to_0.05_over_4000_then_0.05""",True,
+dqn,DQN,seed,42,formalized smoke overrides,42,True,
+dqn,DQN,ppo_rollout,null,formalized smoke overrides,null,True,not used by effective DQN update
+dqn,DQN,ppo_minibatch,null,formalized smoke overrides,null,True,not used by effective DQN update
+dqn,DQN,ppo_epochs,4,formalized smoke overrides,4,True,not used by effective DQN update
+dqn,DQN,ppo_clip,0.2,formalized smoke overrides,0.2,True,not used by effective DQN update
+dqn,DQN,ppo_entropy,null,formalized smoke overrides,null,True,not used by effective DQN update
+dqn,DQN,ppo_target_kl,null,formalized smoke overrides,null,True,not used by effective DQN update
+dqn,DQN,ppo_gae_lambda,null,formalized smoke overrides,null,True,not used by effective DQN update
+dqn,DQN,value_loss_coef,null,formalized smoke overrides,null,True,not used by effective DQN update
+dqn,DQN,grad_clip_norm,null,formalized smoke overrides,null,True,not used by effective DQN update
+dqn,DQN,sac_eta,0.5,formalized smoke overrides,0.5,True,not used by effective DQN update
+dqn,DQN,sac_alpha_init,0.0003,formalized smoke overrides,0.0003,True,not used by effective DQN update
+dqn,DQN,sac_alpha_min,1e-05,formalized smoke overrides,1e-05,True,not used by effective DQN update
+dqn,DQN,sac_alpha_max,0.001,formalized smoke overrides,0.001,True,not used by effective DQN update
+dqn,DQN,sac_auto_alpha,true,formalized smoke overrides,true,True,not used by effective DQN update
+dqn,DQN,target_rule,"""standard_dqn_max_target""",formalized smoke overrides,"""standard_dqn_max_target""",True,
+dqn,DQN,reward,"{""alpha"": null, ""beta"": null, ""lambda_hist"": null, ""d_ref_ms"": null, ""gamma"": 1.0}",formalized smoke overrides,"{""alpha"": null, ""beta"": null, ""lambda_hist"": null, ""d_ref_ms"": null, ""gamma"": 1.0}",True,

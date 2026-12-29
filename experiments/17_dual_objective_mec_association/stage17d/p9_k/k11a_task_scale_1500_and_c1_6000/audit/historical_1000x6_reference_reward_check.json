@@ -1,0 +1,85 @@
+{
+  "time": "2026-12-29 09:18:56",
+  "rows": [
+    {
+      "algorithm": "PPO",
+      "history_path": "/data/citynav_mec/runs/p9_k/k11a_ppo_e_lr5/runs/K11-A-PPO-LR5-Decay/history.jsonl",
+      "history_rows": 6000,
+      "episode_min": 1,
+      "episode_max": 6000,
+      "unique_episodes": 6000,
+      "n_rows_5501_6000": 500,
+      "recomputed_mean_5501_6000": 0.6736111802188429,
+      "reference_expected": 0.673611,
+      "abs_diff_vs_reference": 1.8021884296004487e-07,
+      "reference_match": true
+    },
+    {
+      "algorithm": "SAC",
+      "history_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-SAC-S3-Eta03-AlphaMax003-6000/history.jsonl",
+      "history_rows": 6000,
+      "episode_min": 1,
+      "episode_max": 6000,
+      "unique_episodes": 6000,
+      "n_rows_5501_6000": 500,
+      "recomputed_mean_5501_6000": 0.6755371863150467,
+      "reference_expected": 0.675537,
+      "abs_diff_vs_reference": 1.8631504661303921e-07,
+      "reference_match": true
+    },
+    {
+      "algorithm": "TD3",
+      "history_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_final/runs/K11-A-NetDepth-FixedLR-TD3/history.jsonl",
+      "history_rows": 6000,
+      "episode_min": 1,
+      "episode_max": 6000,
+      "unique_episodes": 6000,
+      "n_rows_5501_6000": 500,
+      "recomputed_mean_5501_6000": 0.5994555939336617,
+      "reference_expected": 0.599456,
+      "abs_diff_vs_reference": 4.060663383320673e-07,
+      "reference_match": true
+    },
+    {
+      "algorithm": "DDQN",
+      "history_path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDQN-B64-LR1e3-6000/history.jsonl",
+      "history_rows": 6000,
+      "episode_min": 1,
+      "episode_max": 6000,
+      "unique_episodes": 6000,
+      "n_rows_5501_6000": 500,
+      "recomputed_mean_5501_6000": 0.6233645158760571,
+      "reference_expected": 0.623365,
+      "abs_diff_vs_reference": 4.841239428232669e-07,
+      "reference_match": true
+    },
+    {
+      "algorithm": "DDPG",
+      "history_path": "/data/citynav_mec/runs/p9_k/k11a_ddqn_ddpg_b64_lr_compare_6000/runs/K11-A-DDPG-B64-LR5e5-6000/history.jsonl",
+      "history_rows": 6000,
+      "episode_min": 1,
+      "episode_max": 6000,
+      "unique_episodes": 6000,
+      "n_rows_5501_6000": 500,
+      "recomputed_mean_5501_6000": 0.6636004241113039,
+      "reference_expected": 0.6636,
+      "abs_diff_vs_reference": 4.241113039649136e-07,
+      "reference_match": true
+    },
+    {
+      "algorithm": "DQN",
+      "history_path": "/data/citynav_mec/runs/p9_k/k11a_baseline_completion_td3_width/runs/K11-A-DQN-B64-LR1e3-6000/history.jsonl",
+      "history_rows": 6000,
+      "episode_min": 1,
+      "episode_max": 6000,
+      "unique_episodes": 6000,
+      "n_rows_5501_6000": 500,
+      "recomputed_mean_5501_6000": 0.6133958138312912,
+      "reference_expected": 0.613396,
+      "abs_diff_vs_reference": 1.861687088933195e-07,
+      "reference_match": true
+    }
+  ],
+  "all_reference_match": true,
+  "definition": "mean raw episode_reward over episodes 5501..6000 exactly 500 rows; not M100/M200"
+}
