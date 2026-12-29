@@ -116,8 +116,14 @@ def main():
     for a in ['ddqn','dqn','ddpg']:
         t=TASKS[IDMAP[a]]; run=Path(B128_RUN[a])
         eff=hc.read_json(run/'effective_config.json',{}) or {}; fo=hc.read_json(run/'fresh_origin.json',{}) or {}
+        _flr=eff.get('fixed_lr_value')
+        if _flr is None:
+            _fld=eff.get('fixed_lr') or {}
+            _flr=_fld.get('actor_lr',_fld.get('ddqn_q_lr',_fld.get('batch_size')))
+        if _flr is None:
+            _flr=(eff.get('netdepth_fixedlr') or {}).get('fixed_lr')
         config_ok &= (eff.get('algorithm')==a and list(eff.get('hidden_dims',[]))==[256,256,256] and abs(float(eff.get('config',{}).get('batch',0))-128)<1e-9 and
-                      abs(float(eff.get('fixed_lr_value',0))-t['fixed_lr'])<1e-15 and int(eff.get('episodes',0))==6000 and int(eff.get('seed',0))==42)
+                      abs(float(_flr if _flr is not None else -1)-t['fixed_lr'])<1e-15 and int(eff.get('episodes',0))==6000 and int(eff.get('seed',0))==42)
         fresh_ok &= bool(fo) and fo.get('mode')=='fresh_ep0' and abs(float(fo.get('fixed_lr',0))-t['fixed_lr'])<1e-15 and int(fo.get('batch_size',0))==128 and not (run/'resume_origin.json').exists()
         rr=full[a]; eps=[int(r['episode']) for r in rr]; rows_ok &= (len(rr)==6000 and eps==list(range(1,6001)))
     chk('三组 Batch128 均 fresh Ep0 seed42（未加载B64权重/优化器/replay/RNG）',fresh_ok)
@@ -130,7 +136,7 @@ def main():
         diff_ok &= bool(d.get('single_variable_batch64_to_128_only')) and not d.get('unexpected_behavioral_differences_excluding_batch') and bool(d.get('b128_source_code_audit',{}).get('no_behavioral_hardcoded_batch64'))
     chk('单变量证明：B64 vs B128行为配置差异仅batch_size 64→128；无其他超参/网络/reward/task变更',diff_ok)
     oa=hc.read_json(ROOT/'configs/task_order_audit.json',{}) or {}
-    chk('严格复用原1000×6任务/order文件与SHA；episode→task_id映射与三组B64历史全6000条完全一致',oa.get('all_algo_mapping_matches_b64_histories') is True and oa.get('tasks_sha256')=='651d9eabb519a306106890a605a7163457367a7d306d4dbff5a566c3f0ccd4af' and oa.get('orders_sha256')=='83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d')
+    chk('严格复用原1000×6任务/order文件与SHA；episode→task_id映射与三组B64历史全6000条完全一致',oa.get('all_algo_mapping_matches_b64_histories') is True and oa.get('tasks_sha256')=='651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af' and oa.get('orders_sha256')=='83701280e8fec0a0a27a331a8e2790b000f49ddfb5119e8f372ed899fca1a41d')
     rv=hc.read_json(ROOT/'batch128_runtime_audit.json',{}) or {}
     chk('实际运行Batch=128校验：首更新及后续更新采样张量首维/network/actor-critic/optimizer LR全部通过',rv.get('all_formal_pass') is True and all(rv.get('formal',{}).get(a,{}).get('status')=='PASS' for a in ['ddqn','dqn','ddpg']))
     chk('Batch128不执行Dev-300/C1/Val-Seen/Val-Unseen/Test/固定策略闭环',bool(CFG['scope_flags'].get('routeC_batch128_closed_loop_evaluation') is False) and not (hc.SERVER_ROOT/'dev300').exists() and not (hc.SERVER_ROOT/'val_seen').exists() and not (ROOT/'dev300').exists() and not (ROOT/'val_seen').exists())

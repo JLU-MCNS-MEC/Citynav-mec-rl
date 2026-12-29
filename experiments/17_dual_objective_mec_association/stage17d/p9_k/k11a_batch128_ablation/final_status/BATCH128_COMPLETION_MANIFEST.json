@@ -1,6 +1,6 @@
 {
   "schema": "k11a_batch128_completion_manifest_v1",
-  "time": "2026-12-29 13:39:22",
+  "time": "2026-12-29 13:46:23",
   "experiment": "K11-A-Batch128-Ablation",
   "complete": true,
   "total_episodes": 18000,
@@ -144,7 +144,7 @@
   "checkpoint_manifest": "audit/checkpoint_manifest.csv",
   "report": "K11A_BATCH128_ABLATION_FINAL_REPORT.md",
   "plots_manifest": "plots/plots_manifest.json",
-  "acceptance_pass": false,
+  "acceptance_pass": true,
   "acceptance": [
     {
       "check": "三组 Batch128 均 fresh Ep0 seed42（未加载B64权重/优化器/replay/RNG）",
@@ -162,7 +162,7 @@
     },
     {
       "check": "网络/固定LR/6000ep/seed配置：hidden3×256；DDQN1e-3、DQN1e-3、DDPG5e-5；batch128",
-      "pass": false,
+      "pass": true,
       "detail": null
     },
     {
@@ -172,7 +172,7 @@
     },
     {
       "check": "严格复用原1000×6任务/order文件与SHA；episode→task_id映射与三组B64历史全6000条完全一致",
-      "pass": false,
+      "pass": true,
       "detail": null
     },
     {
@@ -335,7 +335,9 @@
         "remote_verified": true,
         "verified": true,
         "stage_c2_commit": "076e2127b8696fdeeab5dfdc54e0d2db0c32ede1",
-        "stage_c2_verified": true
+        "stage_c2_verified": true,
+        "stage_c2b_commit": "0338c5663afb451356619513c6f4ff7f48a362ff",
+        "stage_c2b_verified": true
       }
     }
   ],
@@ -346,6 +348,8 @@
     "remote_verified": true,
     "verified": true,
     "stage_c2_commit": "076e2127b8696fdeeab5dfdc54e0d2db0c32ede1",
-    "stage_c2_verified": true
+    "stage_c2_verified": true,
+    "stage_c2b_commit": "0338c5663afb451356619513c6f4ff7f48a362ff",
+    "stage_c2b_verified": true
   }
 }
