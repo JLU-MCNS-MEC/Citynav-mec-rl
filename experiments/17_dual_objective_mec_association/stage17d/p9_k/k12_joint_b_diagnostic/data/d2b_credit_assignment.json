@@ -1,0 +1,1676 @@
+{
+  "time": "2026-12-30 23:06:30",
+  "formula": "r_lat=-0.9*(c_t-c_{t-1}), c_t=D_t/(T_t*400); 5-step return=sum of next up to5 step rewards (gamma=1); resource reward diffs computed at same real step/MEC using physical model",
+  "results": [
+    {
+      "algorithm": "dqn",
+      "label": "DQN",
+      "steps_total": 269524,
+      "reconstructed_rlat_max_error": 1.1102230246251565e-16,
+      "reward_step_formula_check": "K10-A r_latency,t = -beta*(c_t-c_{t-1}), c_t=D_t/(T_t*400), beta=0.9; terminal_comp=beta+alpha*success for T>0; zero-service none in steps",
+      "bins": [
+        {
+          "algorithm": "dqn",
+          "label": "DQN",
+          "nav_step_bin": "1-10",
+          "steps": 39221,
+          "abs_immediate_latency_reward": {
+            "mean": 0.06936992923838464,
+            "std": 0.13994128557841634,
+            "median": 0.019386081022806218,
+            "n": 39221
+          },
+          "immediate_latency_reward": {
+            "mean": -0.04255092272628069,
+            "std": 0.15028388469678428,
+            "median": -4.9960036108132046e-17,
+            "n": 39221
+          },
+          "terminal_reward": {
+            "mean": 0.005920297799648148,
+            "std": 0.07614589629764021,
+            "median": 0.0,
+            "n": 39221
+          },
+          "total_immediate_reward": {
+            "mean": -0.03663062492663255,
+            "std": 0.16880745647075868,
+            "median": 0.0,
+            "n": 39221
+          },
+          "five_step_return": {
+            "mean": -0.006396554881337035,
+            "std": 0.2428542203346598,
+            "median": -0.0024120289212999683,
+            "n": 39221
+          },
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P": {
+            "mean": 0.14146594297645265,
+            "std": 0.13815506755370296,
+            "median": 0.0876557027241318,
+            "n": 39221
+          },
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B": {
+            "mean": 0.04673057942794398,
+            "std": 0.060624827386893045,
+            "median": 0.02665350548581807,
+            "n": 39221
+          },
+          "q_action_range_updates_mapped": {
+            "mean": 12.74150192134853,
+            "std": 15.366247850627163,
+            "median": 6.1018476486206055,
+            "n": 9726
+          },
+          "td_error_abs_updates_mapped": {
+            "mean": 46.33991087603883,
+            "std": 64.43688588018011,
+            "median": 14.704317092895508,
+            "n": 9726
+          },
+          "updates_mapped": 9726,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.0030527884128840215,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.0010084304985598525,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.011102768248962376,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.0036675879905211724
+        },
+        {
+          "algorithm": "dqn",
+          "label": "DQN",
+          "nav_step_bin": "11-20",
+          "steps": 35862,
+          "abs_immediate_latency_reward": {
+            "mean": 0.008797359218932778,
+            "std": 0.008007994786262027,
+            "median": 0.006410319239862222,
+            "n": 35862
+          },
+          "immediate_latency_reward": {
+            "mean": 0.00024128462771830532,
+            "std": 0.011893924835051339,
+            "median": 0.0012650095250644811,
+            "n": 35862
+          },
+          "terminal_reward": {
+            "mean": 0.011011655791645753,
+            "std": 0.10313691968716397,
+            "median": 0.0,
+            "n": 35862
+          },
+          "total_immediate_reward": {
+            "mean": 0.01125294041936406,
+            "std": 0.10387576305302046,
+            "median": 0.0013613643291996325,
+            "n": 35862
+          },
+          "five_step_return": {
+            "mean": 0.057364502534526504,
+            "std": 0.22866907989683266,
+            "median": 0.0044900855758280124,
+            "n": 35862
+          },
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P": {
+            "mean": 0.03165791961263455,
+            "std": 0.010954973617599605,
+            "median": 0.030491233350293377,
+            "n": 35862
+          },
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B": {
+            "mean": 0.010074473818592881,
+            "std": 0.0073052660287084865,
+            "median": 0.008582181705858366,
+            "n": 35862
+          },
+          "q_action_range_updates_mapped": {
+            "mean": 12.760170476698894,
+            "std": 15.403869348957416,
+            "median": 6.077444791793823,
+            "n": 8888
+          },
+          "td_error_abs_updates_mapped": {
+            "mean": 46.88246394643597,
+            "std": 65.53795458966543,
+            "median": 14.641016006469727,
+            "n": 8888
+          },
+          "updates_mapped": 8888,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.0006752614292799029,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.00021488789134681418,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.0024809950361119387,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.0007895250174744058
+        },
+        {
+          "algorithm": "dqn",
+          "label": "DQN",
+          "nav_step_bin": "21-40",
+          "steps": 59023,
+          "abs_immediate_latency_reward": {
+            "mean": 0.0048693576679292435,
+            "std": 0.004080391487708447,
+            "median": 0.0037979557456566614,
+            "n": 59023
+          },
+          "immediate_latency_reward": {
+            "mean": 1.359544945515537e-05,
+            "std": 0.00635298793303868,
+            "median": 0.0006722512464577696,
+            "n": 59023
+          },
+          "terminal_reward": {
+            "mean": 0.0140267353404605,
+            "std": 0.11569998923914913,
+            "median": 0.0,
+            "n": 59023
+          },
+          "total_immediate_reward": {
+            "mean": 0.014040330789915656,
+            "std": 0.11587418490193892,
+            "median": 0.0007823860510953184,
+            "n": 59023
+          },
+          "five_step_return": {
+            "mean": 0.06942318093201508,
+            "std": 0.2503830363285794,
+            "median": 0.0022342279870776137,
+            "n": 59023
+          },
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P": {
+            "mean": 0.01627901304483123,
+            "std": 0.00548373353192438,
+            "median": 0.015732256912142237,
+            "n": 59023
+          },
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B": {
+            "mean": 0.00517640452447015,
+            "std": 0.0036492838156932292,
+            "median": 0.004472996578094611,
+            "n": 59023
+          },
+          "q_action_range_updates_mapped": {
+            "mean": 12.658219751625998,
+            "std": 15.370970961315157,
+            "median": 5.947324752807617,
+            "n": 14625
+          },
+          "td_error_abs_updates_mapped": {
+            "mean": 46.39826249380524,
+            "std": 65.0768992708478,
+            "median": 14.196927070617676,
+            "n": 14625
+          },
+          "updates_mapped": 14625,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.0003508539365456699,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.00011156462001483687,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.0012860428531222838,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.00040893621899752627
+        },
+        {
+          "algorithm": "dqn",
+          "label": "DQN",
+          "nav_step_bin": "41-60",
+          "steps": 42054,
+          "abs_immediate_latency_reward": {
+            "mean": 0.0030599976998123817,
+            "std": 0.002340452778227935,
+            "median": 0.0025625949036488403,
+            "n": 42054
+          },
+          "immediate_latency_reward": {
+            "mean": -0.0001562156006442214,
+            "std": 0.003849301741528274,
+            "median": 0.00027572109211664584,
+            "n": 42054
+          },
+          "terminal_reward": {
+            "mean": 0.017603557331050554,
+            "std": 0.12873558406817723,
+            "median": 0.0,
+            "n": 42054
+          },
+          "total_immediate_reward": {
+            "mean": 0.017447341730406334,
+            "std": 0.12876439001982087,
+            "median": 0.00037646315590656734,
+            "n": 42054
+          },
+          "five_step_return": {
+            "mean": 0.0852793596341236,
+            "std": 0.2739187178611545,
+            "median": 0.000982834779689263,
+            "n": 42054
+          },
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P": {
+            "mean": 0.009835603673067926,
+            "std": 0.002848395609661433,
+            "median": 0.009821395112112958,
+            "n": 42054
+          },
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B": {
+            "mean": 0.003266784441506649,
+            "std": 0.002175516847695175,
+            "median": 0.0029112338752390523,
+            "n": 42054
+          },
+          "q_action_range_updates_mapped": {
+            "mean": 12.684825748881211,
+            "std": 15.333985904889142,
+            "median": 5.875130653381348,
+            "n": 10426
+          },
+          "td_error_abs_updates_mapped": {
+            "mean": 46.37616405978659,
+            "std": 64.63289902113459,
+            "median": 14.320860862731934,
+            "n": 10426
+          },
+          "updates_mapped": 10426,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.00021208316540341683,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 7.044102305001228e-05,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.0007753834280249881,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.00025753482989662025
+        },
+        {
+          "algorithm": "dqn",
+          "label": "DQN",
+          "nav_step_bin": "61-100",
+          "steps": 47844,
+          "abs_immediate_latency_reward": {
+            "mean": 0.002007347677621984,
+            "std": 0.0015338067039219548,
+            "median": 0.0016803294840555289,
+            "n": 47844
+          },
+          "immediate_latency_reward": {
+            "mean": -0.00023828746450864322,
+            "std": 0.0025150168634687506,
+            "median": 2.4389511569880563e-05,
+            "n": 47844
+          },
+          "terminal_reward": {
+            "mean": 0.019028509321963046,
+            "std": 0.132530976354363,
+            "median": 0.0,
+            "n": 47844
+          },
+          "total_immediate_reward": {
+            "mean": 0.018790221857454405,
+            "std": 0.13254054750770952,
+            "median": 9.397659330163678e-05,
+            "n": 47844
+          },
+          "five_step_return": {
+            "mean": 0.09064876581923155,
+            "std": 0.27937593772193586,
+            "median": 6.292273051442768e-05,
+            "n": 47844
+          },
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P": {
+            "mean": 0.006673699152060129,
+            "std": 0.001992311314953302,
+            "median": 0.006634788252197869,
+            "n": 47844
+          },
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B": {
+            "mean": 0.002399187881353725,
+            "std": 0.0015637570356773565,
+            "median": 0.002157554740056692,
+            "n": 47844
+          },
+          "q_action_range_updates_mapped": {
+            "mean": 12.593553362163032,
+            "std": 15.215900252340795,
+            "median": 5.806064605712891,
+            "n": 11871
+          },
+          "td_error_abs_updates_mapped": {
+            "mean": 46.205134177577655,
+            "std": 64.59544971601751,
+            "median": 13.957231521606445,
+            "n": 11871
+          },
+          "updates_mapped": 11871,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.0001444363114802637,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 5.192470326204456e-05,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.0005299297950418455,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.0001905092083511414
+        },
+        {
+          "algorithm": "dqn",
+          "label": "DQN",
+          "nav_step_bin": "101-150",
+          "steps": 28161,
+          "abs_immediate_latency_reward": {
+            "mean": 0.0012811720102494223,
+            "std": 0.0009370199797588293,
+            "median": 0.001104152476222936,
+            "n": 28161
+          },
+          "immediate_latency_reward": {
+            "mean": -3.3000277514590364e-05,
+            "std": 0.0015869396314096402,
+            "median": 0.00016307053384733152,
+            "n": 28161
+          },
+          "terminal_reward": {
+            "mean": 0.011146621213735306,
+            "std": 0.10125474799491173,
+            "median": 0.0,
+            "n": 28161
+          },
+          "total_immediate_reward": {
+            "mean": 0.011113620936220718,
+            "std": 0.10125633810982271,
+            "median": 0.00018323790641786575,
+            "n": 28161
+          },
+          "five_step_return": {
+            "mean": 0.05207513525091339,
+            "std": 0.21419072074758128,
+            "median": 0.00045836646073236197,
+            "n": 28161
+          },
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P": {
+            "mean": 0.004106620346773543,
+            "std": 0.0012355325708367521,
+            "median": 0.004075599784202743,
+            "n": 28161
+          },
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B": {
+            "mean": 0.0014365335662892022,
+            "std": 0.0009561014712084492,
+            "median": 0.0012739157971088772,
+            "n": 28161
+          },
+          "q_action_range_updates_mapped": {
+            "mean": 11.830882140589857,
+            "std": 14.9391713075517,
+            "median": 5.1132330894470215,
+            "n": 7019
+          },
+          "td_error_abs_updates_mapped": {
+            "mean": 43.384070931790916,
+            "std": 63.34180255268127,
+            "median": 11.963430404663086,
+            "n": 7019
+          },
+          "updates_mapped": 7019,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 9.465733064169885e-05,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 3.311200483116738e-05,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.00034711024063742814,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.00012142235458170653
+        },
+        {
+          "algorithm": "dqn",
+          "label": "DQN",
+          "nav_step_bin": "151-200",
+          "steps": 17359,
+          "abs_immediate_latency_reward": {
+            "mean": 0.00095529086447956,
+            "std": 0.0006783403236253254,
+            "median": 0.0008368507657931957,
+            "n": 17359
+          },
+          "immediate_latency_reward": {
+            "mean": -8.147190023515109e-05,
+            "std": 0.0011688202391958455,
+            "median": 5.561152086825394e-05,
+            "n": 17359
+          },
+          "terminal_reward": {
+            "mean": 0.021856097701480504,
+            "std": 0.13864598728358818,
+            "median": 0.0,
+            "n": 17359
+          },
+          "total_immediate_reward": {
+            "mean": 0.02177462580124535,
+            "std": 0.13863965748055643,
+            "median": 9.803584353708094e-05,
+            "n": 17359
+          },
+          "five_step_return": {
+            "mean": 0.1075292821969339,
+            "std": 0.29264307998079603,
+            "median": 0.0003882328391071391,
+            "n": 17359
+          },
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P": {
+            "mean": 0.0029076012328195133,
+            "std": 0.0008022025588327335,
+            "median": 0.0029046619539366604,
+            "n": 17359
+          },
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B": {
+            "mean": 0.0010295604224249625,
+            "std": 0.0006632442800008101,
+            "median": 0.000926610297129903,
+            "n": 17359
+          },
+          "q_action_range_updates_mapped": {
+            "mean": 11.206920711026525,
+            "std": 14.135345628068926,
+            "median": 4.51530385017395,
+            "n": 4326
+          },
+          "td_error_abs_updates_mapped": {
+            "mean": 40.646336783455205,
+            "std": 59.98680044536655,
+            "median": 10.96036672592163,
+            "n": 4326
+          },
+          "updates_mapped": 4326,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 7.153415197806853e-05,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 2.5329722280016444e-05,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.0002594469353172505,
+          "ratio_mean_dR_P_to_mean_q_action_range": 9.186827041721486e-05
+        },
+        {
+          "algorithm": "dqn",
+          "label": "DQN",
+          "nav_step_bin": "201+",
+          "steps": 0,
+          "abs_immediate_latency_reward": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "immediate_latency_reward": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "terminal_reward": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "total_immediate_reward": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "five_step_return": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "q_action_range_updates_mapped": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "td_error_abs_updates_mapped": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "updates_mapped": 0,
+          "ratio_mean_dR_B_to_mean_abs_td_error": null,
+          "ratio_mean_dR_P_to_mean_abs_td_error": null,
+          "ratio_mean_dR_B_to_mean_q_action_range": null,
+          "ratio_mean_dR_P_to_mean_q_action_range": null
+        }
+      ],
+      "flat": [
+        {
+          "algorithm": "dqn",
+          "label": "DQN",
+          "nav_step_bin": "1-10",
+          "steps": 39221,
+          "updates_mapped": 9726,
+          "abs_immediate_latency_reward_mean": 0.06936992923838464,
+          "abs_immediate_latency_reward_std": 0.13994128557841634,
+          "abs_immediate_latency_reward_median": 0.019386081022806218,
+          "immediate_latency_reward_mean": -0.04255092272628069,
+          "immediate_latency_reward_std": 0.15028388469678428,
+          "immediate_latency_reward_median": -4.9960036108132046e-17,
+          "terminal_reward_mean": 0.005920297799648148,
+          "terminal_reward_std": 0.07614589629764021,
+          "terminal_reward_median": 0.0,
+          "total_immediate_reward_mean": -0.03663062492663255,
+          "total_immediate_reward_std": 0.16880745647075868,
+          "total_immediate_reward_median": 0.0,
+          "five_step_return_mean": -0.006396554881337035,
+          "five_step_return_std": 0.2428542203346598,
+          "five_step_return_median": -0.0024120289212999683,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_mean": 0.14146594297645265,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_std": 0.13815506755370296,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_median": 0.0876557027241318,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_mean": 0.04673057942794398,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_std": 0.060624827386893045,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_median": 0.02665350548581807,
+          "q_action_range_updates_mapped_mean": 12.74150192134853,
+          "q_action_range_updates_mapped_std": 15.366247850627163,
+          "q_action_range_updates_mapped_median": 6.1018476486206055,
+          "td_error_abs_updates_mapped_mean": 46.33991087603883,
+          "td_error_abs_updates_mapped_std": 64.43688588018011,
+          "td_error_abs_updates_mapped_median": 14.704317092895508,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.0030527884128840215,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.0010084304985598525,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.011102768248962376,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.0036675879905211724
+        },
+        {
+          "algorithm": "dqn",
+          "label": "DQN",
+          "nav_step_bin": "11-20",
+          "steps": 35862,
+          "updates_mapped": 8888,
+          "abs_immediate_latency_reward_mean": 0.008797359218932778,
+          "abs_immediate_latency_reward_std": 0.008007994786262027,
+          "abs_immediate_latency_reward_median": 0.006410319239862222,
+          "immediate_latency_reward_mean": 0.00024128462771830532,
+          "immediate_latency_reward_std": 0.011893924835051339,
+          "immediate_latency_reward_median": 0.0012650095250644811,
+          "terminal_reward_mean": 0.011011655791645753,
+          "terminal_reward_std": 0.10313691968716397,
+          "terminal_reward_median": 0.0,
+          "total_immediate_reward_mean": 0.01125294041936406,
+          "total_immediate_reward_std": 0.10387576305302046,
+          "total_immediate_reward_median": 0.0013613643291996325,
+          "five_step_return_mean": 0.057364502534526504,
+          "five_step_return_std": 0.22866907989683266,
+          "five_step_return_median": 0.0044900855758280124,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_mean": 0.03165791961263455,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_std": 0.010954973617599605,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_median": 0.030491233350293377,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_mean": 0.010074473818592881,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_std": 0.0073052660287084865,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_median": 0.008582181705858366,
+          "q_action_range_updates_mapped_mean": 12.760170476698894,
+          "q_action_range_updates_mapped_std": 15.403869348957416,
+          "q_action_range_updates_mapped_median": 6.077444791793823,
+          "td_error_abs_updates_mapped_mean": 46.88246394643597,
+          "td_error_abs_updates_mapped_std": 65.53795458966543,
+          "td_error_abs_updates_mapped_median": 14.641016006469727,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.0006752614292799029,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.00021488789134681418,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.0024809950361119387,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.0007895250174744058
+        },
+        {
+          "algorithm": "dqn",
+          "label": "DQN",
+          "nav_step_bin": "21-40",
+          "steps": 59023,
+          "updates_mapped": 14625,
+          "abs_immediate_latency_reward_mean": 0.0048693576679292435,
+          "abs_immediate_latency_reward_std": 0.004080391487708447,
+          "abs_immediate_latency_reward_median": 0.0037979557456566614,
+          "immediate_latency_reward_mean": 1.359544945515537e-05,
+          "immediate_latency_reward_std": 0.00635298793303868,
+          "immediate_latency_reward_median": 0.0006722512464577696,
+          "terminal_reward_mean": 0.0140267353404605,
+          "terminal_reward_std": 0.11569998923914913,
+          "terminal_reward_median": 0.0,
+          "total_immediate_reward_mean": 0.014040330789915656,
+          "total_immediate_reward_std": 0.11587418490193892,
+          "total_immediate_reward_median": 0.0007823860510953184,
+          "five_step_return_mean": 0.06942318093201508,
+          "five_step_return_std": 0.2503830363285794,
+          "five_step_return_median": 0.0022342279870776137,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_mean": 0.01627901304483123,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_std": 0.00548373353192438,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_median": 0.015732256912142237,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_mean": 0.00517640452447015,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_std": 0.0036492838156932292,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_median": 0.004472996578094611,
+          "q_action_range_updates_mapped_mean": 12.658219751625998,
+          "q_action_range_updates_mapped_std": 15.370970961315157,
+          "q_action_range_updates_mapped_median": 5.947324752807617,
+          "td_error_abs_updates_mapped_mean": 46.39826249380524,
+          "td_error_abs_updates_mapped_std": 65.0768992708478,
+          "td_error_abs_updates_mapped_median": 14.196927070617676,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.0003508539365456699,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.00011156462001483687,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.0012860428531222838,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.00040893621899752627
+        },
+        {
+          "algorithm": "dqn",
+          "label": "DQN",
+          "nav_step_bin": "41-60",
+          "steps": 42054,
+          "updates_mapped": 10426,
+          "abs_immediate_latency_reward_mean": 0.0030599976998123817,
+          "abs_immediate_latency_reward_std": 0.002340452778227935,
+          "abs_immediate_latency_reward_median": 0.0025625949036488403,
+          "immediate_latency_reward_mean": -0.0001562156006442214,
+          "immediate_latency_reward_std": 0.003849301741528274,
+          "immediate_latency_reward_median": 0.00027572109211664584,
+          "terminal_reward_mean": 0.017603557331050554,
+          "terminal_reward_std": 0.12873558406817723,
+          "terminal_reward_median": 0.0,
+          "total_immediate_reward_mean": 0.017447341730406334,
+          "total_immediate_reward_std": 0.12876439001982087,
+          "total_immediate_reward_median": 0.00037646315590656734,
+          "five_step_return_mean": 0.0852793596341236,
+          "five_step_return_std": 0.2739187178611545,
+          "five_step_return_median": 0.000982834779689263,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_mean": 0.009835603673067926,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_std": 0.002848395609661433,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_median": 0.009821395112112958,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_mean": 0.003266784441506649,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_std": 0.002175516847695175,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_median": 0.0029112338752390523,
+          "q_action_range_updates_mapped_mean": 12.684825748881211,
+          "q_action_range_updates_mapped_std": 15.333985904889142,
+          "q_action_range_updates_mapped_median": 5.875130653381348,
+          "td_error_abs_updates_mapped_mean": 46.37616405978659,
+          "td_error_abs_updates_mapped_std": 64.63289902113459,
+          "td_error_abs_updates_mapped_median": 14.320860862731934,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.00021208316540341683,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 7.044102305001228e-05,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.0007753834280249881,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.00025753482989662025
+        },
+        {
+          "algorithm": "dqn",
+          "label": "DQN",
+          "nav_step_bin": "61-100",
+          "steps": 47844,
+          "updates_mapped": 11871,
+          "abs_immediate_latency_reward_mean": 0.002007347677621984,
+          "abs_immediate_latency_reward_std": 0.0015338067039219548,
+          "abs_immediate_latency_reward_median": 0.0016803294840555289,
+          "immediate_latency_reward_mean": -0.00023828746450864322,
+          "immediate_latency_reward_std": 0.0025150168634687506,
+          "immediate_latency_reward_median": 2.4389511569880563e-05,
+          "terminal_reward_mean": 0.019028509321963046,
+          "terminal_reward_std": 0.132530976354363,
+          "terminal_reward_median": 0.0,
+          "total_immediate_reward_mean": 0.018790221857454405,
+          "total_immediate_reward_std": 0.13254054750770952,
+          "total_immediate_reward_median": 9.397659330163678e-05,
+          "five_step_return_mean": 0.09064876581923155,
+          "five_step_return_std": 0.27937593772193586,
+          "five_step_return_median": 6.292273051442768e-05,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_mean": 0.006673699152060129,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_std": 0.001992311314953302,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_median": 0.006634788252197869,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_mean": 0.002399187881353725,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_std": 0.0015637570356773565,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_median": 0.002157554740056692,
+          "q_action_range_updates_mapped_mean": 12.593553362163032,
+          "q_action_range_updates_mapped_std": 15.215900252340795,
+          "q_action_range_updates_mapped_median": 5.806064605712891,
+          "td_error_abs_updates_mapped_mean": 46.205134177577655,
+          "td_error_abs_updates_mapped_std": 64.59544971601751,
+          "td_error_abs_updates_mapped_median": 13.957231521606445,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.0001444363114802637,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 5.192470326204456e-05,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.0005299297950418455,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.0001905092083511414
+        },
+        {
+          "algorithm": "dqn",
+          "label": "DQN",
+          "nav_step_bin": "101-150",
+          "steps": 28161,
+          "updates_mapped": 7019,
+          "abs_immediate_latency_reward_mean": 0.0012811720102494223,
+          "abs_immediate_latency_reward_std": 0.0009370199797588293,
+          "abs_immediate_latency_reward_median": 0.001104152476222936,
+          "immediate_latency_reward_mean": -3.3000277514590364e-05,
+          "immediate_latency_reward_std": 0.0015869396314096402,
+          "immediate_latency_reward_median": 0.00016307053384733152,
+          "terminal_reward_mean": 0.011146621213735306,
+          "terminal_reward_std": 0.10125474799491173,
+          "terminal_reward_median": 0.0,
+          "total_immediate_reward_mean": 0.011113620936220718,
+          "total_immediate_reward_std": 0.10125633810982271,
+          "total_immediate_reward_median": 0.00018323790641786575,
+          "five_step_return_mean": 0.05207513525091339,
+          "five_step_return_std": 0.21419072074758128,
+          "five_step_return_median": 0.00045836646073236197,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_mean": 0.004106620346773543,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_std": 0.0012355325708367521,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_median": 0.004075599784202743,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_mean": 0.0014365335662892022,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_std": 0.0009561014712084492,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_median": 0.0012739157971088772,
+          "q_action_range_updates_mapped_mean": 11.830882140589857,
+          "q_action_range_updates_mapped_std": 14.9391713075517,
+          "q_action_range_updates_mapped_median": 5.1132330894470215,
+          "td_error_abs_updates_mapped_mean": 43.384070931790916,
+          "td_error_abs_updates_mapped_std": 63.34180255268127,
+          "td_error_abs_updates_mapped_median": 11.963430404663086,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 9.465733064169885e-05,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 3.311200483116738e-05,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.00034711024063742814,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.00012142235458170653
+        },
+        {
+          "algorithm": "dqn",
+          "label": "DQN",
+          "nav_step_bin": "151-200",
+          "steps": 17359,
+          "updates_mapped": 4326,
+          "abs_immediate_latency_reward_mean": 0.00095529086447956,
+          "abs_immediate_latency_reward_std": 0.0006783403236253254,
+          "abs_immediate_latency_reward_median": 0.0008368507657931957,
+          "immediate_latency_reward_mean": -8.147190023515109e-05,
+          "immediate_latency_reward_std": 0.0011688202391958455,
+          "immediate_latency_reward_median": 5.561152086825394e-05,
+          "terminal_reward_mean": 0.021856097701480504,
+          "terminal_reward_std": 0.13864598728358818,
+          "terminal_reward_median": 0.0,
+          "total_immediate_reward_mean": 0.02177462580124535,
+          "total_immediate_reward_std": 0.13863965748055643,
+          "total_immediate_reward_median": 9.803584353708094e-05,
+          "five_step_return_mean": 0.1075292821969339,
+          "five_step_return_std": 0.29264307998079603,
+          "five_step_return_median": 0.0003882328391071391,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_mean": 0.0029076012328195133,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_std": 0.0008022025588327335,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_median": 0.0029046619539366604,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_mean": 0.0010295604224249625,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_std": 0.0006632442800008101,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_median": 0.000926610297129903,
+          "q_action_range_updates_mapped_mean": 11.206920711026525,
+          "q_action_range_updates_mapped_std": 14.135345628068926,
+          "q_action_range_updates_mapped_median": 4.51530385017395,
+          "td_error_abs_updates_mapped_mean": 40.646336783455205,
+          "td_error_abs_updates_mapped_std": 59.98680044536655,
+          "td_error_abs_updates_mapped_median": 10.96036672592163,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 7.153415197806853e-05,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 2.5329722280016444e-05,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.0002594469353172505,
+          "ratio_mean_dR_P_to_mean_q_action_range": 9.186827041721486e-05
+        },
+        {
+          "algorithm": "dqn",
+          "label": "DQN",
+          "nav_step_bin": "201+",
+          "steps": 0,
+          "updates_mapped": 0,
+          "abs_immediate_latency_reward_mean": null,
+          "abs_immediate_latency_reward_std": null,
+          "abs_immediate_latency_reward_median": null,
+          "immediate_latency_reward_mean": null,
+          "immediate_latency_reward_std": null,
+          "immediate_latency_reward_median": null,
+          "terminal_reward_mean": null,
+          "terminal_reward_std": null,
+          "terminal_reward_median": null,
+          "total_immediate_reward_mean": null,
+          "total_immediate_reward_std": null,
+          "total_immediate_reward_median": null,
+          "five_step_return_mean": null,
+          "five_step_return_std": null,
+          "five_step_return_median": null,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_mean": null,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_std": null,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_median": null,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_mean": null,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_std": null,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_median": null,
+          "q_action_range_updates_mapped_mean": null,
+          "q_action_range_updates_mapped_std": null,
+          "q_action_range_updates_mapped_median": null,
+          "td_error_abs_updates_mapped_mean": null,
+          "td_error_abs_updates_mapped_std": null,
+          "td_error_abs_updates_mapped_median": null,
+          "ratio_mean_dR_B_to_mean_abs_td_error": null,
+          "ratio_mean_dR_P_to_mean_abs_td_error": null,
+          "ratio_mean_dR_B_to_mean_q_action_range": null,
+          "ratio_mean_dR_P_to_mean_q_action_range": null
+        }
+      ]
+    },
+    {
+      "algorithm": "ddqn",
+      "label": "DDQN",
+      "steps_total": 272010,
+      "reconstructed_rlat_max_error": 1.1102230246251565e-16,
+      "reward_step_formula_check": "K10-A r_latency,t = -beta*(c_t-c_{t-1}), c_t=D_t/(T_t*400), beta=0.9; terminal_comp=beta+alpha*success for T>0; zero-service none in steps",
+      "bins": [
+        {
+          "algorithm": "ddqn",
+          "label": "DDQN",
+          "nav_step_bin": "1-10",
+          "steps": 39248,
+          "abs_immediate_latency_reward": {
+            "mean": 0.06884682916506099,
+            "std": 0.13069632035897005,
+            "median": 0.02183324804168811,
+            "n": 39248
+          },
+          "immediate_latency_reward": {
+            "mean": -0.03935660454501442,
+            "std": 0.14238171590581608,
+            "median": 0.0,
+            "n": 39248
+          },
+          "terminal_reward": {
+            "mean": 0.0060843864655523855,
+            "std": 0.07714407104703538,
+            "median": 0.0,
+            "n": 39248
+          },
+          "total_immediate_reward": {
+            "mean": -0.033272218079462026,
+            "std": 0.16191358112270662,
+            "median": 0.0,
+            "n": 39248
+          },
+          "five_step_return": {
+            "mean": -0.0007181435949124862,
+            "std": 0.23907861569404978,
+            "median": -0.00147544636397068,
+            "n": 39248
+          },
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P": {
+            "mean": 0.14004393737082663,
+            "std": 0.13736773872414648,
+            "median": 0.08672879326346584,
+            "n": 39248
+          },
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B": {
+            "mean": 0.04417369476265087,
+            "std": 0.05873949764972742,
+            "median": 0.02475856703296595,
+            "n": 39248
+          },
+          "q_action_range_updates_mapped": {
+            "mean": 0.7776772942495898,
+            "std": 0.6475377114765115,
+            "median": 0.4259732663631439,
+            "n": 9763
+          },
+          "td_error_abs_updates_mapped": {
+            "mean": 0.2795232268645375,
+            "std": 0.26014455413608795,
+            "median": 0.16834363341331482,
+            "n": 9763
+          },
+          "updates_mapped": 9763,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.5010100196009604,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.15803228682638346,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.18007975596841908,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.056802088847429884
+        },
+        {
+          "algorithm": "ddqn",
+          "label": "DDQN",
+          "nav_step_bin": "11-20",
+          "steps": 35862,
+          "abs_immediate_latency_reward": {
+            "mean": 0.008704601791066793,
+            "std": 0.007615207774115153,
+            "median": 0.006633623369622435,
+            "n": 35862
+          },
+          "immediate_latency_reward": {
+            "mean": 0.00034906363562584296,
+            "std": 0.011560352323671605,
+            "median": 0.001620256736984918,
+            "n": 35862
+          },
+          "terminal_reward": {
+            "mean": 0.0106881936311416,
+            "std": 0.10176398164758636,
+            "median": 0.0,
+            "n": 35862
+          },
+          "total_immediate_reward": {
+            "mean": 0.011037257266767441,
+            "std": 0.10224975555359378,
+            "median": 0.0017598199640147193,
+            "n": 35862
+          },
+          "five_step_return": {
+            "mean": 0.05609205204973088,
+            "std": 0.22603138716825272,
+            "median": 0.004760814091561896,
+            "n": 35862
+          },
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P": {
+            "mean": 0.031130768770220925,
+            "std": 0.010892725901986098,
+            "median": 0.029937054545058246,
+            "n": 35862
+          },
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B": {
+            "mean": 0.009357129668240179,
+            "std": 0.007130010611133712,
+            "median": 0.007608369958390829,
+            "n": 35862
+          },
+          "q_action_range_updates_mapped": {
+            "mean": 0.7791984030848325,
+            "std": 0.6508250730649915,
+            "median": 0.4192653298377991,
+            "n": 8881
+          },
+          "td_error_abs_updates_mapped": {
+            "mean": 0.2806410408101564,
+            "std": 0.2582089172156012,
+            "median": 0.16693010926246643,
+            "n": 8881
+          },
+          "updates_mapped": 8881,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.11092735645592496,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.03334198605162885,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.03995230052697082,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.012008661248769842
+        },
+        {
+          "algorithm": "ddqn",
+          "label": "DDQN",
+          "nav_step_bin": "21-40",
+          "steps": 59207,
+          "abs_immediate_latency_reward": {
+            "mean": 0.00472101459314568,
+            "std": 0.003965475310190117,
+            "median": 0.0037141335012017443,
+            "n": 59207
+          },
+          "immediate_latency_reward": {
+            "mean": 4.892885943657709e-05,
+            "std": 0.006165302555323229,
+            "median": 0.0009121297822520497,
+            "n": 59207
+          },
+          "terminal_reward": {
+            "mean": 0.014212846453966591,
+            "std": 0.11652401030265068,
+            "median": 0.0,
+            "n": 59207
+          },
+          "total_immediate_reward": {
+            "mean": 0.014261775313403169,
+            "std": 0.11659869567414985,
+            "median": 0.0010142729506913972,
+            "n": 59207
+          },
+          "five_step_return": {
+            "mean": 0.07008916366545462,
+            "std": 0.2508107490792851,
+            "median": 0.0025352938099624804,
+            "n": 59207
+          },
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P": {
+            "mean": 0.01607058180826425,
+            "std": 0.005468488343235385,
+            "median": 0.015513340446756813,
+            "n": 59207
+          },
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B": {
+            "mean": 0.004781428370399748,
+            "std": 0.0035247072334986997,
+            "median": 0.004006533874400416,
+            "n": 59207
+          },
+          "q_action_range_updates_mapped": {
+            "mean": 0.7749074196594913,
+            "std": 0.6465684744656661,
+            "median": 0.4208969175815582,
+            "n": 14673
+          },
+          "td_error_abs_updates_mapped": {
+            "mean": 0.2778823726109722,
+            "std": 0.2547843248552383,
+            "median": 0.16785955429077148,
+            "n": 14673
+          },
+          "updates_mapped": 14673,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.05783231824749387,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.017206663112368095,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.020738712006790727,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.006170322091501752
+        },
+        {
+          "algorithm": "ddqn",
+          "label": "DDQN",
+          "nav_step_bin": "41-60",
+          "steps": 42429,
+          "abs_immediate_latency_reward": {
+            "mean": 0.002906666072633259,
+            "std": 0.002331101540297169,
+            "median": 0.002374575191567141,
+            "n": 42429
+          },
+          "immediate_latency_reward": {
+            "mean": -0.00022106409014094623,
+            "std": 0.0037194180587394447,
+            "median": 0.0003643807186218151,
+            "n": 42429
+          },
+          "terminal_reward": {
+            "mean": 0.01702609064554904,
+            "std": 0.12692009336538776,
+            "median": 0.0,
+            "n": 42429
+          },
+          "total_immediate_reward": {
+            "mean": 0.016805026555408088,
+            "std": 0.1268908497740917,
+            "median": 0.00045326115313019114,
+            "n": 42429
+          },
+          "five_step_return": {
+            "mean": 0.08224597389318809,
+            "std": 0.27067512549020245,
+            "median": 0.0007373812378281388,
+            "n": 42429
+          },
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P": {
+            "mean": 0.009774934567711032,
+            "std": 0.0028684228449854725,
+            "median": 0.009766381222589595,
+            "n": 42429
+          },
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B": {
+            "mean": 0.003071737107768196,
+            "std": 0.002117243771935911,
+            "median": 0.0026918022685782283,
+            "n": 42429
+          },
+          "q_action_range_updates_mapped": {
+            "mean": 0.776220948724171,
+            "std": 0.6509403454018201,
+            "median": 0.40511220693588257,
+            "n": 10503
+          },
+          "td_error_abs_updates_mapped": {
+            "mean": 0.28002591544712063,
+            "std": 0.2630156424432162,
+            "median": 0.16293008625507355,
+            "n": 10503
+          },
+          "updates_mapped": 10503,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.03490724975246799,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.010969474389013419,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.012592979593973761,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.003957297355621584
+        },
+        {
+          "algorithm": "ddqn",
+          "label": "DDQN",
+          "nav_step_bin": "61-100",
+          "steps": 48328,
+          "abs_immediate_latency_reward": {
+            "mean": 0.0019785569844144317,
+            "std": 0.0015497780870378315,
+            "median": 0.0016506916731171494,
+            "n": 48328
+          },
+          "immediate_latency_reward": {
+            "mean": -0.00035690153754664556,
+            "std": 0.0024878101857902057,
+            "median": -3.6202627191311845e-06,
+            "n": 48328
+          },
+          "terminal_reward": {
+            "mean": 0.0190324449594438,
+            "std": 0.13261497339058975,
+            "median": 0.0,
+            "n": 48328
+          },
+          "total_immediate_reward": {
+            "mean": 0.018675543421897155,
+            "std": 0.13261154988057727,
+            "median": 5.787912799612438e-05,
+            "n": 48328
+          },
+          "five_step_return": {
+            "mean": 0.09066507704328343,
+            "std": 0.28034127277506143,
+            "median": -0.00033436305962303064,
+            "n": 48328
+          },
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P": {
+            "mean": 0.0066278886426498875,
+            "std": 0.002017967875871246,
+            "median": 0.006574940366791699,
+            "n": 48328
+          },
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B": {
+            "mean": 0.0022803626473038336,
+            "std": 0.0015434928252168049,
+            "median": 0.002017800172391873,
+            "n": 48328
+          },
+          "q_action_range_updates_mapped": {
+            "mean": 0.7793291250916936,
+            "std": 0.652779907712069,
+            "median": 0.39027857780456543,
+            "n": 11973
+          },
+          "td_error_abs_updates_mapped": {
+            "mean": 0.2812573116641079,
+            "std": 0.26549391972489844,
+            "median": 0.15811267495155334,
+            "n": 11973
+          },
+          "updates_mapped": 11973,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.023565213659375698,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.008107745301992552,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.008504607911146097,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.002926058546872102
+        },
+        {
+          "algorithm": "ddqn",
+          "label": "DDQN",
+          "nav_step_bin": "101-150",
+          "steps": 28408,
+          "abs_immediate_latency_reward": {
+            "mean": 0.001236738439858929,
+            "std": 0.0009391567446997515,
+            "median": 0.0010425166581552903,
+            "n": 28408
+          },
+          "immediate_latency_reward": {
+            "mean": -0.00010287742441013713,
+            "std": 0.0015495183334980872,
+            "median": 0.00011583384138274534,
+            "n": 28408
+          },
+          "terminal_reward": {
+            "mean": 0.01055688538439876,
+            "std": 0.09855933947024657,
+            "median": 0.0,
+            "n": 28408
+          },
+          "total_immediate_reward": {
+            "mean": 0.010454007959988625,
+            "std": 0.09856956219429944,
+            "median": 0.00013702512990815263,
+            "n": 28408
+          },
+          "five_step_return": {
+            "mean": 0.04915079595895402,
+            "std": 0.20909261777261823,
+            "median": 8.708796160779308e-05,
+            "n": 28408
+          },
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P": {
+            "mean": 0.004106192967557576,
+            "std": 0.0012312336530010968,
+            "median": 0.004087735529925945,
+            "n": 28408
+          },
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B": {
+            "mean": 0.001394896358005584,
+            "std": 0.0009537370581780431,
+            "median": 0.0012388927132711773,
+            "n": 28408
+          },
+          "q_action_range_updates_mapped": {
+            "mean": 0.7935265990074825,
+            "std": 0.6718981818747325,
+            "median": 0.390582337975502,
+            "n": 7104
+          },
+          "td_error_abs_updates_mapped": {
+            "mean": 0.28456050392239235,
+            "std": 0.26743740450491715,
+            "median": 0.15989408642053604,
+            "n": 7104
+          },
+          "updates_mapped": 7104,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.01442994692145689,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.004901932414278791,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.0051746128897106865,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.0017578444878199643
+        },
+        {
+          "algorithm": "ddqn",
+          "label": "DDQN",
+          "nav_step_bin": "151-200",
+          "steps": 18528,
+          "abs_immediate_latency_reward": {
+            "mean": 0.0008775701160793762,
+            "std": 0.0006517340382681812,
+            "median": 0.0007545196841446362,
+            "n": 18528
+          },
+          "immediate_latency_reward": {
+            "mean": -8.703894381508859e-05,
+            "std": 0.0010896568021961331,
+            "median": 6.696193040014176e-05,
+            "n": 18528
+          },
+          "terminal_reward": {
+            "mean": 0.021524179620034545,
+            "std": 0.1377079054341482,
+            "median": 0.0,
+            "n": 18528
+          },
+          "total_immediate_reward": {
+            "mean": 0.021437140676219456,
+            "std": 0.13769592771211348,
+            "median": 0.00010532287014181074,
+            "n": 18528
+          },
+          "five_step_return": {
+            "mean": 0.1052611644658297,
+            "std": 0.29013198352250347,
+            "median": 0.0003683852697784178,
+            "n": 18528
+          },
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P": {
+            "mean": 0.002921103001777112,
+            "std": 0.0008150816493085789,
+            "median": 0.0029409496524697328,
+            "n": 18528
+          },
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B": {
+            "mean": 0.0010183255458141559,
+            "std": 0.0006702533693090036,
+            "median": 0.0009177362748364539,
+            "n": 18528
+          },
+          "q_action_range_updates_mapped": {
+            "mean": 0.807878198417209,
+            "std": 0.6706723368275258,
+            "median": 0.4301784038543701,
+            "n": 4605
+          },
+          "td_error_abs_updates_mapped": {
+            "mean": 0.2911637013294733,
+            "std": 0.27301582464805857,
+            "median": 0.17820478975772858,
+            "n": 4605
+          },
+          "updates_mapped": 4605,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.010032510881092404,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.0034974330287769894,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.0036157715451370104,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.0012604939058981834
+        },
+        {
+          "algorithm": "ddqn",
+          "label": "DDQN",
+          "nav_step_bin": "201+",
+          "steps": 0,
+          "abs_immediate_latency_reward": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "immediate_latency_reward": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "terminal_reward": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "total_immediate_reward": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "five_step_return": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "q_action_range_updates_mapped": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "td_error_abs_updates_mapped": {
+            "mean": null,
+            "std": null,
+            "median": null,
+            "n": 0
+          },
+          "updates_mapped": 0,
+          "ratio_mean_dR_B_to_mean_abs_td_error": null,
+          "ratio_mean_dR_P_to_mean_abs_td_error": null,
+          "ratio_mean_dR_B_to_mean_q_action_range": null,
+          "ratio_mean_dR_P_to_mean_q_action_range": null
+        }
+      ],
+      "flat": [
+        {
+          "algorithm": "ddqn",
+          "label": "DDQN",
+          "nav_step_bin": "1-10",
+          "steps": 39248,
+          "updates_mapped": 9763,
+          "abs_immediate_latency_reward_mean": 0.06884682916506099,
+          "abs_immediate_latency_reward_std": 0.13069632035897005,
+          "abs_immediate_latency_reward_median": 0.02183324804168811,
+          "immediate_latency_reward_mean": -0.03935660454501442,
+          "immediate_latency_reward_std": 0.14238171590581608,
+          "immediate_latency_reward_median": 0.0,
+          "terminal_reward_mean": 0.0060843864655523855,
+          "terminal_reward_std": 0.07714407104703538,
+          "terminal_reward_median": 0.0,
+          "total_immediate_reward_mean": -0.033272218079462026,
+          "total_immediate_reward_std": 0.16191358112270662,
+          "total_immediate_reward_median": 0.0,
+          "five_step_return_mean": -0.0007181435949124862,
+          "five_step_return_std": 0.23907861569404978,
+          "five_step_return_median": -0.00147544636397068,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_mean": 0.14004393737082663,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_std": 0.13736773872414648,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_median": 0.08672879326346584,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_mean": 0.04417369476265087,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_std": 0.05873949764972742,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_median": 0.02475856703296595,
+          "q_action_range_updates_mapped_mean": 0.7776772942495898,
+          "q_action_range_updates_mapped_std": 0.6475377114765115,
+          "q_action_range_updates_mapped_median": 0.4259732663631439,
+          "td_error_abs_updates_mapped_mean": 0.2795232268645375,
+          "td_error_abs_updates_mapped_std": 0.26014455413608795,
+          "td_error_abs_updates_mapped_median": 0.16834363341331482,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.5010100196009604,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.15803228682638346,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.18007975596841908,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.056802088847429884
+        },
+        {
+          "algorithm": "ddqn",
+          "label": "DDQN",
+          "nav_step_bin": "11-20",
+          "steps": 35862,
+          "updates_mapped": 8881,
+          "abs_immediate_latency_reward_mean": 0.008704601791066793,
+          "abs_immediate_latency_reward_std": 0.007615207774115153,
+          "abs_immediate_latency_reward_median": 0.006633623369622435,
+          "immediate_latency_reward_mean": 0.00034906363562584296,
+          "immediate_latency_reward_std": 0.011560352323671605,
+          "immediate_latency_reward_median": 0.001620256736984918,
+          "terminal_reward_mean": 0.0106881936311416,
+          "terminal_reward_std": 0.10176398164758636,
+          "terminal_reward_median": 0.0,
+          "total_immediate_reward_mean": 0.011037257266767441,
+          "total_immediate_reward_std": 0.10224975555359378,
+          "total_immediate_reward_median": 0.0017598199640147193,
+          "five_step_return_mean": 0.05609205204973088,
+          "five_step_return_std": 0.22603138716825272,
+          "five_step_return_median": 0.004760814091561896,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_mean": 0.031130768770220925,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_std": 0.010892725901986098,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_median": 0.029937054545058246,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_mean": 0.009357129668240179,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_std": 0.007130010611133712,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_median": 0.007608369958390829,
+          "q_action_range_updates_mapped_mean": 0.7791984030848325,
+          "q_action_range_updates_mapped_std": 0.6508250730649915,
+          "q_action_range_updates_mapped_median": 0.4192653298377991,
+          "td_error_abs_updates_mapped_mean": 0.2806410408101564,
+          "td_error_abs_updates_mapped_std": 0.2582089172156012,
+          "td_error_abs_updates_mapped_median": 0.16693010926246643,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.11092735645592496,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.03334198605162885,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.03995230052697082,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.012008661248769842
+        },
+        {
+          "algorithm": "ddqn",
+          "label": "DDQN",
+          "nav_step_bin": "21-40",
+          "steps": 59207,
+          "updates_mapped": 14673,
+          "abs_immediate_latency_reward_mean": 0.00472101459314568,
+          "abs_immediate_latency_reward_std": 0.003965475310190117,
+          "abs_immediate_latency_reward_median": 0.0037141335012017443,
+          "immediate_latency_reward_mean": 4.892885943657709e-05,
+          "immediate_latency_reward_std": 0.006165302555323229,
+          "immediate_latency_reward_median": 0.0009121297822520497,
+          "terminal_reward_mean": 0.014212846453966591,
+          "terminal_reward_std": 0.11652401030265068,
+          "terminal_reward_median": 0.0,
+          "total_immediate_reward_mean": 0.014261775313403169,
+          "total_immediate_reward_std": 0.11659869567414985,
+          "total_immediate_reward_median": 0.0010142729506913972,
+          "five_step_return_mean": 0.07008916366545462,
+          "five_step_return_std": 0.2508107490792851,
+          "five_step_return_median": 0.0025352938099624804,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_mean": 0.01607058180826425,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_std": 0.005468488343235385,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_median": 0.015513340446756813,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_mean": 0.004781428370399748,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_std": 0.0035247072334986997,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_median": 0.004006533874400416,
+          "q_action_range_updates_mapped_mean": 0.7749074196594913,
+          "q_action_range_updates_mapped_std": 0.6465684744656661,
+          "q_action_range_updates_mapped_median": 0.4208969175815582,
+          "td_error_abs_updates_mapped_mean": 0.2778823726109722,
+          "td_error_abs_updates_mapped_std": 0.2547843248552383,
+          "td_error_abs_updates_mapped_median": 0.16785955429077148,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.05783231824749387,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.017206663112368095,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.020738712006790727,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.006170322091501752
+        },
+        {
+          "algorithm": "ddqn",
+          "label": "DDQN",
+          "nav_step_bin": "41-60",
+          "steps": 42429,
+          "updates_mapped": 10503,
+          "abs_immediate_latency_reward_mean": 0.002906666072633259,
+          "abs_immediate_latency_reward_std": 0.002331101540297169,
+          "abs_immediate_latency_reward_median": 0.002374575191567141,
+          "immediate_latency_reward_mean": -0.00022106409014094623,
+          "immediate_latency_reward_std": 0.0037194180587394447,
+          "immediate_latency_reward_median": 0.0003643807186218151,
+          "terminal_reward_mean": 0.01702609064554904,
+          "terminal_reward_std": 0.12692009336538776,
+          "terminal_reward_median": 0.0,
+          "total_immediate_reward_mean": 0.016805026555408088,
+          "total_immediate_reward_std": 0.1268908497740917,
+          "total_immediate_reward_median": 0.00045326115313019114,
+          "five_step_return_mean": 0.08224597389318809,
+          "five_step_return_std": 0.27067512549020245,
+          "five_step_return_median": 0.0007373812378281388,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_mean": 0.009774934567711032,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_std": 0.0028684228449854725,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_median": 0.009766381222589595,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_mean": 0.003071737107768196,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_std": 0.002117243771935911,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_median": 0.0026918022685782283,
+          "q_action_range_updates_mapped_mean": 0.776220948724171,
+          "q_action_range_updates_mapped_std": 0.6509403454018201,
+          "q_action_range_updates_mapped_median": 0.40511220693588257,
+          "td_error_abs_updates_mapped_mean": 0.28002591544712063,
+          "td_error_abs_updates_mapped_std": 0.2630156424432162,
+          "td_error_abs_updates_mapped_median": 0.16293008625507355,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.03490724975246799,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.010969474389013419,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.012592979593973761,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.003957297355621584
+        },
+        {
+          "algorithm": "ddqn",
+          "label": "DDQN",
+          "nav_step_bin": "61-100",
+          "steps": 48328,
+          "updates_mapped": 11973,
+          "abs_immediate_latency_reward_mean": 0.0019785569844144317,
+          "abs_immediate_latency_reward_std": 0.0015497780870378315,
+          "abs_immediate_latency_reward_median": 0.0016506916731171494,
+          "immediate_latency_reward_mean": -0.00035690153754664556,
+          "immediate_latency_reward_std": 0.0024878101857902057,
+          "immediate_latency_reward_median": -3.6202627191311845e-06,
+          "terminal_reward_mean": 0.0190324449594438,
+          "terminal_reward_std": 0.13261497339058975,
+          "terminal_reward_median": 0.0,
+          "total_immediate_reward_mean": 0.018675543421897155,
+          "total_immediate_reward_std": 0.13261154988057727,
+          "total_immediate_reward_median": 5.787912799612438e-05,
+          "five_step_return_mean": 0.09066507704328343,
+          "five_step_return_std": 0.28034127277506143,
+          "five_step_return_median": -0.00033436305962303064,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_mean": 0.0066278886426498875,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_std": 0.002017967875871246,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_median": 0.006574940366791699,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_mean": 0.0022803626473038336,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_std": 0.0015434928252168049,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_median": 0.002017800172391873,
+          "q_action_range_updates_mapped_mean": 0.7793291250916936,
+          "q_action_range_updates_mapped_std": 0.652779907712069,
+          "q_action_range_updates_mapped_median": 0.39027857780456543,
+          "td_error_abs_updates_mapped_mean": 0.2812573116641079,
+          "td_error_abs_updates_mapped_std": 0.26549391972489844,
+          "td_error_abs_updates_mapped_median": 0.15811267495155334,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.023565213659375698,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.008107745301992552,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.008504607911146097,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.002926058546872102
+        },
+        {
+          "algorithm": "ddqn",
+          "label": "DDQN",
+          "nav_step_bin": "101-150",
+          "steps": 28408,
+          "updates_mapped": 7104,
+          "abs_immediate_latency_reward_mean": 0.001236738439858929,
+          "abs_immediate_latency_reward_std": 0.0009391567446997515,
+          "abs_immediate_latency_reward_median": 0.0010425166581552903,
+          "immediate_latency_reward_mean": -0.00010287742441013713,
+          "immediate_latency_reward_std": 0.0015495183334980872,
+          "immediate_latency_reward_median": 0.00011583384138274534,
+          "terminal_reward_mean": 0.01055688538439876,
+          "terminal_reward_std": 0.09855933947024657,
+          "terminal_reward_median": 0.0,
+          "total_immediate_reward_mean": 0.010454007959988625,
+          "total_immediate_reward_std": 0.09856956219429944,
+          "total_immediate_reward_median": 0.00013702512990815263,
+          "five_step_return_mean": 0.04915079595895402,
+          "five_step_return_std": 0.20909261777261823,
+          "five_step_return_median": 8.708796160779308e-05,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_mean": 0.004106192967557576,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_std": 0.0012312336530010968,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_median": 0.004087735529925945,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_mean": 0.001394896358005584,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_std": 0.0009537370581780431,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_median": 0.0012388927132711773,
+          "q_action_range_updates_mapped_mean": 0.7935265990074825,
+          "q_action_range_updates_mapped_std": 0.6718981818747325,
+          "q_action_range_updates_mapped_median": 0.390582337975502,
+          "td_error_abs_updates_mapped_mean": 0.28456050392239235,
+          "td_error_abs_updates_mapped_std": 0.26743740450491715,
+          "td_error_abs_updates_mapped_median": 0.15989408642053604,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.01442994692145689,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.004901932414278791,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.0051746128897106865,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.0017578444878199643
+        },
+        {
+          "algorithm": "ddqn",
+          "label": "DDQN",
+          "nav_step_bin": "151-200",
+          "steps": 18528,
+          "updates_mapped": 4605,
+          "abs_immediate_latency_reward_mean": 0.0008775701160793762,
+          "abs_immediate_latency_reward_std": 0.0006517340382681812,
+          "abs_immediate_latency_reward_median": 0.0007545196841446362,
+          "immediate_latency_reward_mean": -8.703894381508859e-05,
+          "immediate_latency_reward_std": 0.0010896568021961331,
+          "immediate_latency_reward_median": 6.696193040014176e-05,
+          "terminal_reward_mean": 0.021524179620034545,
+          "terminal_reward_std": 0.1377079054341482,
+          "terminal_reward_median": 0.0,
+          "total_immediate_reward_mean": 0.021437140676219456,
+          "total_immediate_reward_std": 0.13769592771211348,
+          "total_immediate_reward_median": 0.00010532287014181074,
+          "five_step_return_mean": 0.1052611644658297,
+          "five_step_return_std": 0.29013198352250347,
+          "five_step_return_median": 0.0003683852697784178,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_mean": 0.002921103001777112,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_std": 0.0008150816493085789,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_median": 0.0029409496524697328,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_mean": 0.0010183255458141559,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_std": 0.0006702533693090036,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_median": 0.0009177362748364539,
+          "q_action_range_updates_mapped_mean": 0.807878198417209,
+          "q_action_range_updates_mapped_std": 0.6706723368275258,
+          "q_action_range_updates_mapped_median": 0.4301784038543701,
+          "td_error_abs_updates_mapped_mean": 0.2911637013294733,
+          "td_error_abs_updates_mapped_std": 0.27301582464805857,
+          "td_error_abs_updates_mapped_median": 0.17820478975772858,
+          "ratio_mean_dR_B_to_mean_abs_td_error": 0.010032510881092404,
+          "ratio_mean_dR_P_to_mean_abs_td_error": 0.0034974330287769894,
+          "ratio_mean_dR_B_to_mean_q_action_range": 0.0036157715451370104,
+          "ratio_mean_dR_P_to_mean_q_action_range": 0.0012604939058981834
+        },
+        {
+          "algorithm": "ddqn",
+          "label": "DDQN",
+          "nav_step_bin": "201+",
+          "steps": 0,
+          "updates_mapped": 0,
+          "abs_immediate_latency_reward_mean": null,
+          "abs_immediate_latency_reward_std": null,
+          "abs_immediate_latency_reward_median": null,
+          "immediate_latency_reward_mean": null,
+          "immediate_latency_reward_std": null,
+          "immediate_latency_reward_median": null,
+          "terminal_reward_mean": null,
+          "terminal_reward_std": null,
+          "terminal_reward_median": null,
+          "total_immediate_reward_mean": null,
+          "total_immediate_reward_std": null,
+          "total_immediate_reward_median": null,
+          "five_step_return_mean": null,
+          "five_step_return_std": null,
+          "five_step_return_median": null,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_mean": null,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_std": null,
+          "latency_reward_diff_B2MHz_vs_B10MHz_fixed_P_median": null,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_mean": null,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_std": null,
+          "latency_reward_diff_Pmin_vs_Pmax_fixed_B_median": null,
+          "q_action_range_updates_mapped_mean": null,
+          "q_action_range_updates_mapped_std": null,
+          "q_action_range_updates_mapped_median": null,
+          "td_error_abs_updates_mapped_mean": null,
+          "td_error_abs_updates_mapped_std": null,
+          "td_error_abs_updates_mapped_median": null,
+          "ratio_mean_dR_B_to_mean_abs_td_error": null,
+          "ratio_mean_dR_P_to_mean_abs_td_error": null,
+          "ratio_mean_dR_B_to_mean_q_action_range": null,
+          "ratio_mean_dR_P_to_mean_q_action_range": null
+        }
+      ]
+    }
+  ]
+}
