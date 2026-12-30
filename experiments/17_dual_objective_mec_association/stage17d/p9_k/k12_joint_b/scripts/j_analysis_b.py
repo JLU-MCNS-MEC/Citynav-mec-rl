@@ -222,17 +222,26 @@ def audit_completeness(aid, route, require_done=True):
             prefix_detail = {"error": f"{type(e).__name__}: {e}"}
         src_ck_sha_now = jc.sha256_file(src_ck)
         src_hist_sha_now = jc.sha256_file(src_hist)
+        byep = {int(r.get("episode", 0)): r for r in rows}
+        r4000 = byep.get(4000, {}); r4001 = byep.get(4001, {})
+        ctr_ok = (r4000.get("global_step") is not None and r4001.get("global_step") is not None and int(r4001["global_step"]) >= int(r4000["global_step"])
+                  and r4000.get("updates") is not None and r4001.get("updates") is not None and int(r4001["updates"]) >= int(r4000["updates"]))
         out["route_b_continuation"] = {"resume_origin": ro, "prefix": prefix_detail,
             "source_checkpoint_now_sha256": src_ck_sha_now, "source_checkpoint_sha_recorded": ro.get("source_checkpoint_sha256"),
             "source_checkpoint_unchanged": (src_ck_sha_now == ro.get("source_checkpoint_sha256")),
             "source_history_now_sha256": src_hist_sha_now, "source_history_sha_recorded": ro.get("source_history_sha256"),
             "source_history_unchanged": (src_hist_sha_now == ro.get("source_history_sha256")),
+            "counter_continuity": {"ep4000_global_step": r4000.get("global_step"), "ep4001_global_step": r4001.get("global_step"),
+                                   "ep4000_updates": r4000.get("updates"), "ep4001_updates": r4001.get("updates"),
+                                   "ep4000_epsilon": r4000.get("epsilon"), "ep4001_epsilon": r4001.get("epsilon"),
+                                   "non_reset_ok": bool(ctr_ok)},
             "new_episodes_4001_to_end": max(0, len(rows) - 4000), "new_target": end - 4000}
         out["route_b_ok"] = bool(contiguous and duplicated == 0 and len(task_bad) == 0 and done_ok and prefix_ok
                                  and ec.get("route") == "B" and ec.get("fresh_episode0_seed42") is False
                                  and ec.get("resumed_from_k12a_ep4000") is True and ro.get("route") == "B"
                                  and out["route_b_continuation"]["source_checkpoint_unchanged"]
-                                 and out["route_b_continuation"]["source_history_unchanged"])
+                                 and out["route_b_continuation"]["source_history_unchanged"]
+                                 and bool(ctr_ok))
     else:
         out["route_a_ok"] = bool(contiguous and duplicated == 0 and len(task_bad) == 0 and done_ok
                                  and ec.get("route") == "A" and ec.get("fresh_episode0_seed42") is True

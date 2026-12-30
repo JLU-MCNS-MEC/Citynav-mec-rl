@@ -238,7 +238,9 @@ def build_final(scope="all", post_push=False):
         rr = {int(r["episode"]): r for r in ab.rows_new(a)}
         r4000 = rr.get(4000, {}); r4001 = rr.get(4001, {}); r6000 = rr.get(6000, {})
         gs0, gs1 = r4000.get("global_step"), r4001.get("global_step"); up0, up1 = r4000.get("updates"), r4001.get("updates")
-        ok = (gs0 is not None and gs1 is not None and int(gs1) >= int(gs0) and up0 is not None and up1 is not None and int(up1) >= int(up0) and float(r4001.get("epsilon", 1)) <= float(r4000.get("epsilon", 0)) + 1e-12)
+        eps0, eps1 = r4000.get("epsilon"), r4001.get("epsilon")
+        eps_ok = True if (a == "ppo" and eps0 is None and eps1 is None) else (eps0 is not None and eps1 is not None and float(eps1) <= float(eps0) + 1e-12)
+        ok = (gs0 is not None and gs1 is not None and int(gs1) >= int(gs0) and up0 is not None and up1 is not None and int(up1) >= int(up0) and eps_ok)
         cnt_detail[a] = {"gstep_4000": gs0, "gstep_4001": gs1, "updates_4000": up0, "updates_4001": up1, "epsilon_4000": r4000.get("epsilon"), "epsilon_4001": r4001.get("epsilon"), "non_reset_ok": ok}
         cnt_ok = cnt_ok and ok
     # 21 acceptance conditions
@@ -392,7 +394,7 @@ def build_final(scope="all", post_push=False):
              "- Environment: `/home/zhangty/envs/citynav-mec/bin/python` (torch cu128, RTX5090 sm_120); repo branch `exp/citynav-mec-fixed50m-topdown`.",
              "- Config: `configs/config.json` (Route A fresh SAC/DDQN/DQN Ep0→4000; Route B full-state continuation PPO/DDPG/TD3 Ep4000→6000; shared tasks/mapping SHA in config).",
              "- Validation: `python scripts/j_validate_b.py`; Route B continuation smoke: `python scripts/j_smoke_route_b.py`; Route B resume audit: `python scripts/j01_route_b_audit.py`.",
-             "- For server-only rerun (do not overwrite existing histories): per algorithm `python -I scripts/j_train.py --algorithm <aid> --episodes <end_episode> --out <new_dir> [--resume <source_checkpoint> for Route B initial]`; scheduling via `j_ops_b.py` is resource-aware and limits 2 own processes/GPU, 6 total.",
+             "- For server-only rerun (do not overwrite existing histories): per algorithm `python -I scripts/j_train.py --algorithm <aid> --episodes <end_episode> --out <new_dir> [--resume <source_checkpoint> for Route B initial]`; scheduling via `j_ops_b.py` is memory-aware, max 6 own total, and permits multiple own processes per GPU when free memory headroom suffices (per user directive 2026-12-30 ~17:52 BJT).",
              "- Analysis/plots/reports: `python -I scripts/j_train_export_b.py --final`; `python -I scripts/j_analysis_b.py --mode all`; `python -I scripts/j_plots_b.py --scope all`; `python -I scripts/j_final_report_b.py --scope all`; post-push refresh `python -I scripts/j_final_report_b.py --scope all --post-push`.",
              "- Expected: six algorithms (PPO/DDPG/TD3 6000 merged rows each; SAC/DDQN/DQN 4000 rows each), total new18000, merged30000, Route B prefix Ep1–4000 byte-identical to K12-A source, LR/optimizer/counters/reward/task sequence audits pass, Figures1–9 and final reports present.",
              "- Scope: training basic statistics only; no closed-loop/Dev-300/C1/Val-Seen/Val-Unseen; no full counterfactual/deterministic offline diagnostic; no average budgets/penalties/extra rules. Raw checkpoints/logs remain server-side; large .pt files are not in Git.", ""]
