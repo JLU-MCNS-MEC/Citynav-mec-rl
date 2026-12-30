@@ -1,9 +1,9 @@
 # K12-Joint-A 最终实验报告
 
 - 实验：**K12-Joint-A — Joint Optimization of MEC Association, UAV Transmit Power and Communication Bandwidth**
-- 目录：`k12_joint_a`；分支：`exp/citynav-mec-fixed50m-topdown`；生成时间：2026-12-30 17:13:11
+- 目录：`k12_joint_a`；分支：`exp/citynav-mec-fixed50m-topdown`；生成时间：2026-12-30 17:18:26
 - 运行状态：全部六算法训练已完成目标4000 episodes（24000/24000，100%）；剩余训练/交付ETA：0
-- 训练开始时间（北京时间）：2026-12-30 12:19:14；全部六算法训练完成时间：2026-12-30 16:58:15；训练总耗时：279.0分钟；本报告生成时间：2026-12-30 17:13:11（自训练开始已用294.0分钟）
+- 训练开始时间（北京时间）：2026-12-30 12:19:14；全部六算法训练完成时间：2026-12-30 16:58:15；训练总耗时：279.0分钟；本报告生成时间：2026-12-30 17:18:26（自训练开始已用299.2分钟）
 - 范围：**目标已按用户2026-12-30 13:23指令由6000调整为4000 episode/算法**（原1000×6官方映射前4000条=1000任务×4完整轮，共24000 episode；保留原6000计划配置副本`configs/config_original_6000_plan.json`与`TARGET_CHANGE_4000.md`）。六算法各 fresh Ep0 seed42→4000。**仅训练与训练行为诊断**；未开展Dev-300、C1、Val-Seen、Val-Unseen、Test或任何额外闭环评测；未重训专家/预测器。
 - 奖励：K10-A `R_i=0.1*S_i+0.9*(1-L_i/400)` 保持不变；状态：K11-A 159维保持；联合动作：MEC关联(10) + 发射功率[0.05,0.2]W + 带宽[2,10]MHz。
 
@@ -119,4 +119,25 @@
 - 本阶段仅做训练与训练行为诊断：**未开展Dev-300、C1、Val-Seen、Val-Unseen、Test或任何闭环评测**；报告中的SR/SLE均为训练指标，不代表Val-Seen泛化。
 - DDPG保持Batch64；DDQN/DQN使用Batch128；PPO-LR5-Decay/SAC-S3/TD3-T0/DDPG-D2-B64与指定正式超参数一致；SAC alpha_max=0.003为自动温度上限clamp，非固定/初始alpha。
 - 新实验允许更大的最大通信资源(0.2W,10MHz)相对固定基线(0.1W,5MHz)，且固定资源反事实为同状态离线重算，不是闭环结果。
+
+---
+
+## 十一、GitHub远端验证记录（2026-12-30 17:18:26）
+
+- GITHUB_VERIFY: `{"time": "2026-12-30 17:17:48", "stage": "Stage5_final_figures_report_acceptance", "commit": "5045419a93173f19440e4236c522a529e368c32a", "remote_verified": true}`
+- push_status 各阶段：
+  - Stage0_historical_config_audit_and_joint_design: commit=02a7ef646d904c10eb84cd502d90ac090b46c96e (https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/commit/02a7ef646d904c10eb84cd502d90ac090b46c96e), remote_verified=True, time=2026-12-30 12:20:17
+  - Stage1_code_validation_and_smoke: commit=96f1f0ee22abe934d78c463e579d739a04ba716c (https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/commit/96f1f0ee22abe934d78c463e579d739a04ba716c), remote_verified=True, time=2026-12-30 12:21:06
+  - Stage2_training_start_configs_and_manifest: commit=1d8f2cbfad1f1b60f15e70fd443347167af8ffee (https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/commit/1d8f2cbfad1f1b60f15e70fd443347167af8ffee), remote_verified=True, time=2026-12-30 12:23:10
+  - Stage2b_all_six_launch_records: commit=b5c7a2ba8dc889532221d6af774d701c7a825348 (https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/commit/b5c7a2ba8dc889532221d6af774d701c7a825348), remote_verified=True, time=2026-12-30 12:25:52
+  - Stage3_stage_ep1500: commit=245d50c3e744b47e60bde76b313155caca183c8f (https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/commit/245d50c3e744b47e60bde76b313155caca183c8f), remote_verified=True, time=2026-12-30 14:00:57
+  - Stage3_stage_ep3000: commit=374a14f9fc1089035d89f1847e881f95fb3413c4 (https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/commit/374a14f9fc1089035d89f1847e881f95fb3413c4), remote_verified=True, time=2026-12-30 15:41:16
+  - Stage4_final_training_diagnostics_and_counterfactual: commit=1a94467f8807bc3eab09ff3be2fe06a3539b9248 (https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/commit/1a94467f8807bc3eab09ff3be2fe06a3539b9248), remote_verified=True, time=2026-12-30 17:16:51
+  - Stage4_training_complete_results_export: commit=bef20c2e999ced9dfa53328c4b68988af76a4bfa (https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/commit/bef20c2e999ced9dfa53328c4b68988af76a4bfa), remote_verified=True, time=2026-12-30 17:00:55
+  - Stage5_final_figures_report_acceptance: commit=5045419a93173f19440e4236c522a529e368c32a (https://github.com/JLU-MCNS-MEC/Citynav-mec-rl/commit/5045419a93173f19440e4236c522a529e368c32a), remote_verified=True, time=2026-12-30 17:17:43
+
+## 十二、Stage6 服务清理记录
+
+- Cleanup time: 2026-12-30 17:01:43；own services terminated: 6；tmux killed: False；remaining own processes: 0；remaining own GPU processes: 0；cron report removed: True。
+- 仅停止/清理本实验专属服务与定时任务；日志与checkpoint全部保留；未影响其他用户或实验；未启动下一阶段或额外闭环测试。
 

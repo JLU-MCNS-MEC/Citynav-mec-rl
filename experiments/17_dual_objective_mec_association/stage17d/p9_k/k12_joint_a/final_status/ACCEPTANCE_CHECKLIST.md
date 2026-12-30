@@ -1,6 +1,6 @@
 # K12-Joint-A Acceptance Checklist
 
-Generated: 2026-12-30 17:13:11 | status: **pre_push_acceptance_ready_pending_GitHub_verify**
+Generated: 2026-12-30 17:18:26 | status: **pre_push_acceptance_ready_pending_GitHub_verify**
 
 - [x] 六算法配置与指定正式基线一致
 - [x] 六算法使用原1000任务×4完整轮（原映射前4000条；用户将目标由6000调整为4000）
