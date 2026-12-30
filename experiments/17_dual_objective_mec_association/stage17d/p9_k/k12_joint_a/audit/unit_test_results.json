@@ -1,0 +1,785 @@
+{
+  "time": "2026-12-30 12:18:46",
+  "device": "cuda",
+  "all_pass": true,
+  "n_tests": 22,
+  "n_pass": 22,
+  "tests": [
+    {
+      "test": "T01_physics_reproduces_comm17_latency17_energy17",
+      "pass": true,
+      "detail": {
+        "max_abs_or_rel_errors": {
+          "latency": 0.0,
+          "rate": 0.0,
+          "energy": 0.0,
+          "uplink": 0.0,
+          "snr_rel": 0.0
+        }
+      }
+    },
+    {
+      "test": "T02_dynamic_resources_change_rate_and_latency",
+      "pass": true,
+      "detail": {
+        "low": {
+          "uplink_rate_bps": 9479752.674259845,
+          "uplink_snr": 25.72052293197554,
+          "noise_power_w": 6.324555320336759e-14,
+          "channel_gain_linear": 3.2534174030253907e-11,
+          "uplink_latency_ms": 451.66410423616895,
+          "uav_compute_latency_ms": 7.664742570666666,
+          "mec_inference_latency_ms": 19.9723981,
+          "service_latency_ms": 479.3048949068356,
+          "hovering_energy_j": 80.75808174285274,
+          "transmission_energy_j": 0.022583205211808448,
+          "encoding_energy_j": 0.11497113855999999,
+          "e_coll_j": 80.89563608662453,
+          "total_service_energy_j": 80.89569083662454,
+          "distance_m": 250.0
+        },
+        "ref": {
+          "uplink_rate_bps": 22156917.47142968,
+          "uplink_snr": 20.57641834558044,
+          "noise_power_w": 1.5811388300841893e-13,
+          "channel_gain_linear": 3.2534174030253907e-11,
+          "uplink_latency_ms": 193.24276517800854,
+          "uav_compute_latency_ms": 7.664742570666666,
+          "mec_inference_latency_ms": 19.9723981,
+          "service_latency_ms": 220.8835558486752,
+          "hovering_energy_j": 37.21667032494329,
+          "transmission_energy_j": 0.019324276517800856,
+          "encoding_energy_j": 0.11497113855999999,
+          "e_coll_j": 37.35096574002109,
+          "total_service_energy_j": 37.351020490021085,
+          "distance_m": 250.0
+        },
+        "high": {
+          "uplink_rate_bps": 44313834.94285936,
+          "uplink_snr": 20.576418345580436,
+          "noise_power_w": 3.162277660168379e-13,
+          "channel_gain_linear": 3.2534174030253907e-11,
+          "uplink_latency_ms": 96.62138258900427,
+          "uav_compute_latency_ms": 7.664742570666666,
+          "mec_inference_latency_ms": 19.9723981,
+          "service_latency_ms": 124.26217325967093,
+          "hovering_energy_j": 20.936933572521955,
+          "transmission_energy_j": 0.019324276517800856,
+          "encoding_energy_j": 0.11497113855999999,
+          "e_coll_j": 21.071228987599756,
+          "total_service_energy_j": 21.071283737599757,
+          "distance_m": 250.0
+        }
+      }
+    },
+    {
+      "test": "T03_bandwidth_updates_noise_power",
+      "pass": true,
+      "detail": {
+        "noise_2MHz": 6.324555320336759e-14,
+        "noise_5MHz": 1.5811388300841893e-13,
+        "noise_10MHz": 3.162277660168379e-13
+      }
+    },
+    {
+      "test": "T04_transmit_power_updates_energy",
+      "pass": true,
+      "detail": {
+        "e_tx_low": 0.022583205211808448,
+        "e_tx_ref": 0.019324276517800856,
+        "e_tx_high": 0.019324276517800856,
+        "e_total_low": 80.89569083662454,
+        "e_total_high": 21.071283737599757
+      }
+    },
+    {
+      "test": "T05_encode_decode_all_240_actions",
+      "pass": true,
+      "detail": {
+        "n_actions": 240,
+        "mismatches": []
+      }
+    },
+    {
+      "test": "T06_continuous_mapping_within_feasible_bounds_and_monotonicity",
+      "pass": true,
+      "detail": {
+        "monotonicity_bad_cells": 0,
+        "bounds_checked": 82,
+        "bounds_bad": []
+      }
+    },
+    {
+      "test": "T07_network_output_dimensions",
+      "pass": true,
+      "detail": {
+        "QNetJoint_out": [
+          3,
+          240
+        ],
+        "PPO_actor": {
+          "logits": [
+            3,
+            10
+          ],
+          "mu_p": [
+            3
+          ],
+          "logstd_p": [
+            3
+          ],
+          "mu_b": [
+            3
+          ],
+          "logstd_b": [
+            3
+          ],
+          "value": [
+            3
+          ]
+        },
+        "critic_out": [
+          3
+        ],
+        "param_counts": {
+          "QJoint240": 234224,
+          "PPO_actor": 110607,
+          "SAC_actor": 176142,
+          "CriticJoint": 175873
+        }
+      }
+    },
+    {
+      "test": "T08_reference_resource_regression_vs_historical_K11A",
+      "pass": true,
+      "detail": {
+        "rows": [
+          {
+            "episode": 1,
+            "task_id": "cambridge_block_12:11971",
+            "node": 0,
+            "state_max_abs_diff_all": 0.0,
+            "state_max_abs_diff_nonmask": 0.0,
+            "feasible_mask_changed_count": 0,
+            "feasible_mask_old_sum": 10.0,
+            "feasible_mask_joint_sum": 10.0,
+            "ref_candidate_latency_maxdiff": 0.0,
+            "ref_candidate_energy_maxdiff": 0.0,
+            "old_reward": -0.46797479346115933,
+            "new_reward": -0.46797479346115933,
+            "old_cumulative_latency_ms": 207.98879709384858,
+            "new_cumulative_latency_ms": 207.98879709384858,
+            "all_physics_reward_state_nonmask_match": true,
+            "checks_json": "{\"selected_mec\": 1.0, \"selected_model\": 1.0, \"navigation_action\": 1.0, \"uplink_rate_bps\": 1.0, \"uplink_latency_ms\": 1.0, \"service_latency_ms\": 1.0, \"transmission_energy_j\": 1.0, \"hovering_energy_j\": 1.0, \"total_service_energy_exact\": 1.0, \"cumulative_latency_ms\": 1.0, \"cumulative_energy_j\": 1.0, \"remaining_energy_j\": 1.0, \"step_reward\": 1.0, \"success\": 1.0, \"done\": 1.0, \"state_all_nonmask_features\": 1.0, \"ref_candidate_latency\": 1.0, \"ref_candidate_energy\": 1.0}"
+          },
+          {
+            "episode": 2,
+            "task_id": "cambridge_block_20:17409",
+            "node": 0,
+            "state_max_abs_diff_all": 0.0,
+            "state_max_abs_diff_nonmask": 0.0,
+            "feasible_mask_changed_count": 0,
+            "feasible_mask_old_sum": 10.0,
+            "feasible_mask_joint_sum": 10.0,
+            "ref_candidate_latency_maxdiff": 0.0,
+            "ref_candidate_energy_maxdiff": 0.0,
+            "old_reward": -0.26294328552237556,
+            "new_reward": -0.26294328552237556,
+            "old_cumulative_latency_ms": 116.86368245438914,
+            "new_cumulative_latency_ms": 116.86368245438914,
+            "all_physics_reward_state_nonmask_match": true,
+            "checks_json": "{\"selected_mec\": 1.0, \"selected_model\": 1.0, \"navigation_action\": 1.0, \"uplink_rate_bps\": 1.0, \"uplink_latency_ms\": 1.0, \"service_latency_ms\": 1.0, \"transmission_energy_j\": 1.0, \"hovering_energy_j\": 1.0, \"total_service_energy_exact\": 1.0, \"cumulative_latency_ms\": 1.0, \"cumulative_energy_j\": 1.0, \"remaining_energy_j\": 1.0, \"step_reward\": 1.0, \"success\": 1.0, \"done\": 1.0, \"state_all_nonmask_features\": 1.0, \"ref_candidate_latency\": 1.0, \"ref_candidate_energy\": 1.0}"
+          }
+        ],
+        "note": "Intentional mask semantics difference: feasible_mec_mask is joint-feasible node mask; all physics/reward/state non-mask features exact."
+      }
+    },
+    {
+      "test": "T09_mec_node_index_mapping",
+      "pass": true,
+      "detail": {
+        "node_count": 10,
+        "model_types": [
+          "small",
+          "medium",
+          "ts",
+          "tm",
+          "large",
+          "small",
+          "medium",
+          "ts",
+          "tm",
+          "large"
+        ]
+      }
+    },
+    {
+      "test": "T10_no_feasible_MEC_handling",
+      "pass": true,
+      "detail": {
+        "candidate_count": 0,
+        "reason": "no_feasible_mec",
+        "done": true
+      }
+    },
+    {
+      "test": "T11_joint_action_feasibility_240_and_continuous_bounds",
+      "pass": true,
+      "detail": {
+        "time": "2026-12-30 12:18:45",
+        "task_id": "cambridge_block_12:11971",
+        "state_dim": 159,
+        "n_joint_actions": 240,
+        "node_mask_sum": 10,
+        "discrete_feasible_count": 229,
+        "discrete_infeasible_count": 11,
+        "discrete_240_consistent_with_node_mask": true,
+        "all_feasible_discrete_actions_satisfy_deadline_and_energy": true,
+        "all_infeasible_discrete_actions_violate_constraint": true,
+        "continuous_bounds_all_corners_feasible": true,
+        "bounds_sample": [
+          {
+            "node": 0,
+            "P_lo": 0.05,
+            "B_lo": 2578408.5510465503,
+            "distance": 262.03311194622745,
+            "model": "small"
+          },
+          {
+            "node": 1,
+            "P_lo": 0.05,
+            "B_lo": 2544359.3147083446,
+            "distance": 257.7122576862346,
+            "model": "medium"
+          },
+          {
+            "node": 2,
+            "P_lo": 0.05,
+            "B_lo": 3204683.50749843,
+            "distance": 307.291170988117,
+            "model": "ts"
+          },
+          {
+            "node": 3,
+            "P_lo": 0.05,
+            "B_lo": 5022189.008098621,
+            "distance": 390.0030485188753,
+            "model": "tm"
+          },
+          {
+            "node": 4,
+            "P_lo": 0.05,
+            "B_lo": 2000000.0,
+            "distance": 147.36340083026784,
+            "model": "large"
+          },
+          {
+            "node": 5,
+            "P_lo": 0.05,
+            "B_lo": 2000000.0,
+            "distance": 139.53575853441362,
+            "model": "small"
+          },
+          {
+            "node": 6,
+            "P_lo": 0.05,
+            "B_lo": 2134209.4505000655,
+            "distance": 217.90475881743882,
+            "model": "medium"
+          },
+          {
+            "node": 7,
+            "P_lo": 0.05,
+            "B_lo": 2000000.0,
+            "distance": 70.9125662509839,
+            "model": "ts"
+          },
+          {
+            "node": 8,
+            "P_lo": 0.05,
+            "B_lo": 2000000.0,
+            "distance": 52.75270663968045,
+            "model": "tm"
+          },
+          {
+            "node": 9,
+            "P_lo": 0.05,
+            "B_lo": 2000000.0,
+            "distance": 175.48533859933767,
+            "model": "large"
+          }
+        ],
+        "monotonicity_audit": {
+          "cells_checked": 30,
+          "cells_violating_strict_monotonicity": 0,
+          "monotone_property": "service_latency_ms and total_service_energy_j strictly decrease in P and B over full domain"
+        },
+        "reference_resource": {
+          "P_REF_W": 0.1,
+          "B_REF_HZ": 5000000.0
+        }
+      }
+    },
+    {
+      "test": "T12_reward_K10A_identity_audit",
+      "pass": true,
+      "detail": {
+        "max_abs": 3.3306690738754696e-16,
+        "sum_abs": 4.773959005888173e-15,
+        "n": 56,
+        "abnormal": 0,
+        "per_algo": {
+          "ppo": {
+            "n": 30,
+            "max_abs_err": 3.3306690738754696e-16,
+            "mean_abs_err": 9.251858538542972e-17
+          },
+          "sac": {
+            "n": 6,
+            "max_abs_err": 2.220446049250313e-16,
+            "mean_abs_err": 5.551115123125783e-17
+          },
+          "ddpg": {
+            "n": 6,
+            "max_abs_err": 2.220446049250313e-16,
+            "mean_abs_err": 9.251858538542972e-17
+          },
+          "td3": {
+            "n": 6,
+            "max_abs_err": 2.220446049250313e-16,
+            "mean_abs_err": 9.251858538542972e-17
+          },
+          "dqn": {
+            "n": 4,
+            "max_abs_err": 2.220446049250313e-16,
+            "mean_abs_err": 6.938893903907228e-17
+          },
+          "ddqn": {
+            "n": 4,
+            "max_abs_err": 2.220446049250313e-16,
+            "mean_abs_err": 6.938893903907228e-17
+          }
+        }
+      }
+    },
+    {
+      "test": "T13_six_smoke_tests_actual_updates_and_no_formal_pollution",
+      "pass": true,
+      "detail": {
+        "ppo": {
+          "dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/smoke/ppo_test",
+          "n_episodes": 30,
+          "n_updates": 17,
+          "formal_dir_polluted": false,
+          "max_episode": 30
+        },
+        "sac": {
+          "dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/smoke/sac_test",
+          "n_episodes": 6,
+          "n_updates": 181,
+          "formal_dir_polluted": false,
+          "max_episode": 6
+        },
+        "ddpg": {
+          "dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/smoke/ddpg_test",
+          "n_episodes": 6,
+          "n_updates": 102,
+          "formal_dir_polluted": false,
+          "max_episode": 6
+        },
+        "td3": {
+          "dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/smoke/td3_test",
+          "n_episodes": 6,
+          "n_updates": 102,
+          "formal_dir_polluted": false,
+          "max_episode": 6
+        },
+        "dqn": {
+          "dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/smoke/dqn_test5",
+          "n_episodes": 4,
+          "n_updates": 78,
+          "formal_dir_polluted": false,
+          "max_episode": 4
+        },
+        "ddqn": {
+          "dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/smoke/ddqn_test5",
+          "n_episodes": 4,
+          "n_updates": 78,
+          "formal_dir_polluted": false,
+          "max_episode": 4
+        }
+      }
+    },
+    {
+      "test": "T14_PPO_joint_logprob_ratio_and_gradients",
+      "pass": true,
+      "detail": {
+        "ratio_error_before_update": 0.0,
+        "update_metrics": {
+          "loss_pi": -0.15161465108394623,
+          "loss_v": 2.227318525314331,
+          "loss": 0.9620445966720581,
+          "grad_pi": 3.853578622818309,
+          "approx_kl": 0.009126702323584368,
+          "clip_frac": 0.4375,
+          "policy_entropy": 3.6327459812164307,
+          "mec_entropy": 2.2926323413848877,
+          "power_entropy": 0.4880210757255554,
+          "bandwidth_entropy": 0.8520925045013428,
+          "ratio_mean": 1.003296136856079,
+          "ratio_std": 0.21995945274829865,
+          "learning_rate": 0.0005,
+          "ppo_epochs_done": 4,
+          "target_kl_early_stop": false,
+          "explained_variance": 0.013645529747009277
+        },
+        "param_deltas": {
+          "ac": {
+            "sum_abs_delta": 186.06353049864992,
+            "max_abs_delta": 0.0020058415830135345
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "test": "T15_SAC_hybrid_gradients_and_entropy_terms",
+      "pass": true,
+      "detail": {
+        "update_metrics": {
+          "loss_q": 0.640454888343811,
+          "loss_q1": 0.31675106287002563,
+          "loss_q2": 0.3237038254737854,
+          "loss_pi": -0.002912607043981552,
+          "loss_alpha": -32.53105163574219,
+          "grad_q": 0.8439386459020983,
+          "grad_pi": 0.00170540334210887,
+          "alpha": 0.0002999700664076954,
+          "alpha_pre": 0.00030000011063087005,
+          "log_alpha": -8.111827850341797,
+          "alpha_clamp_low": false,
+          "alpha_clamp_high": false,
+          "alpha_bound_hit": false,
+          "alpha_min": 1e-05,
+          "alpha_max": 0.003,
+          "sac_eta": 0.3,
+          "sac_target_entropy_coef": 0.3,
+          "mec_entropy": 2.3015174865722656,
+          "power_entropy": 1.4135814905166626,
+          "bandwidth_entropy": 1.40193772315979,
+          "entropy": 5.11703634262085,
+          "total_entropy": 5.11703634262085,
+          "sac_target_entropy": 1.1066639423370361,
+          "entropy_gap": 4.010372638702393,
+          "entropy_regularization_term": 0.0015349577879533172,
+          "mean_entropy_bonus": 0.0015349577879533172,
+          "mean_env_reward": 0.3156908452510834,
+          "mean_bellman_target": 0.3123989701271057,
+          "mean_q1": 0.013766856864094734,
+          "mean_q2": -0.010834550485014915,
+          "q_value": -0.0018075928092002869,
+          "critic_td_error": 0.7420935034751892,
+          "actor_max_prob": 0.10893626511096954,
+          "feasible_action_count_mean": 10.0,
+          "critic_updates": 1
+        },
+        "param_deltas": {
+          "ac": {
+            "sum_abs_delta": 14.085775827610632,
+            "max_abs_delta": 9.999848407460377e-05
+          },
+          "q1": {
+            "sum_abs_delta": 14.006005136296153,
+            "max_abs_delta": 0.00010000169277191162
+          },
+          "q2": {
+            "sum_abs_delta": 14.403960166499019,
+            "max_abs_delta": 0.00010000169277191162
+          },
+          "q1t": {
+            "sum_abs_delta": 0.07003372798499186,
+            "max_abs_delta": 5.066394805908203e-07
+          },
+          "q2t": {
+            "sum_abs_delta": 0.0720241525414167,
+            "max_abs_delta": 5.066394805908203e-07
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "test": "T16_ddpg_MEC_power_bandwidth_gradient_flow",
+      "pass": true,
+      "detail": {
+        "update_metrics": {
+          "loss_q": 0.5369755625724792,
+          "loss_pi": -0.052042342722415924,
+          "grad_q": 0.7650115476581653,
+          "grad_pi": 0.002053718167062213,
+          "mean_q": 0.04399895668029785,
+          "mean_target_q": 0.41928791999816895,
+          "actor_max_prob": 0.10673850774765015,
+          "actor_entropy": 2.30155086517334,
+          "critic_updates": 1,
+          "actor_updates": 1,
+          "target_updates": 0
+        },
+        "param_deltas": {
+          "pi": {
+            "sum_abs_delta": 6.761474860511953,
+            "max_abs_delta": 4.9999478505924344e-05
+          },
+          "pit": {
+            "sum_abs_delta": 0.03381163956510136,
+            "max_abs_delta": 2.5331974029541016e-07
+          },
+          "q": {
+            "sum_abs_delta": 7.16986851207912,
+            "max_abs_delta": 5.000084638595581e-05
+          },
+          "qt": {
+            "sum_abs_delta": 0.035853626250172965,
+            "max_abs_delta": 2.5331974029541016e-07
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "test": "T16_td3_MEC_power_bandwidth_gradient_flow",
+      "pass": true,
+      "detail": {
+        "update_metrics": {
+          "loss_q": 0.852230429649353,
+          "loss_q1": 0.4315122663974762,
+          "loss_q2": 0.42071813344955444,
+          "grad_q": 1.1668420742213699,
+          "critic_updates": 2,
+          "actor_updated_this_step": true,
+          "loss_pi": 0.01281723752617836,
+          "grad_pi": 0.0017337632338532802,
+          "actor_max_prob": 0.10938884317874908,
+          "actor_entropy": 2.3008527755737305,
+          "mean_target_q": -0.5310187935829163,
+          "actor_updates": 1,
+          "target_updates": 1
+        },
+        "param_deltas": {
+          "pi": {
+            "sum_abs_delta": 13.339242971051135,
+            "max_abs_delta": 9.999816393246874e-05
+          },
+          "pit": {
+            "sum_abs_delta": 0.06670131981320537,
+            "max_abs_delta": 5.066394805908203e-07
+          },
+          "q1": {
+            "sum_abs_delta": 13.52488336339593,
+            "max_abs_delta": 0.00010000169277191162
+          },
+          "q2": {
+            "sum_abs_delta": 14.126943254843354,
+            "max_abs_delta": 0.00010000169277191162
+          },
+          "q1t": {
+            "sum_abs_delta": 0.06762962031643838,
+            "max_abs_delta": 5.066394805908203e-07
+          },
+          "q2t": {
+            "sum_abs_delta": 0.07064001316030044,
+            "max_abs_delta": 5.066394805908203e-07
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "test": "T17_dqn_240_action_Q_gradient_update",
+      "pass": true,
+      "detail": {
+        "update_metrics": {
+          "loss_q": 0.8854979872703552,
+          "grad_q": 0.7838863220467198,
+          "critic_updates": 1,
+          "target_updates": 0,
+          "mean_q": -0.0017270231619477272,
+          "mean_target_q": 0.8300285339355469,
+          "td_error": 1.324172854423523,
+          "q_action_range": 0.34548771381378174
+        },
+        "param_deltas": {
+          "q": {
+            "sum_abs_delta": 140.154567678459,
+            "max_abs_delta": 0.0010000020265579224
+          },
+          "qt": {
+            "sum_abs_delta": 0.0,
+            "max_abs_delta": 0.0
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "test": "T17_ddqn_240_action_Q_gradient_update",
+      "pass": true,
+      "detail": {
+        "update_metrics": {
+          "loss_q": 0.43581342697143555,
+          "grad_q": 0.6754362829312262,
+          "critic_updates": 1,
+          "target_updates": 0,
+          "mean_q": -0.011329557746648788,
+          "mean_target_q": 0.4910731911659241,
+          "td_error": 0.8413370847702026,
+          "q_action_range": 0.29720139503479004
+        },
+        "param_deltas": {
+          "q": {
+            "sum_abs_delta": 138.20908533781767,
+            "max_abs_delta": 0.0010000020265579224
+          },
+          "qt": {
+            "sum_abs_delta": 0.0,
+            "max_abs_delta": 0.0
+          }
+        },
+        "pass": true
+      }
+    },
+    {
+      "test": "T18_Standard_vs_Double_DQN_target_difference",
+      "pass": true,
+      "detail": {
+        "double_target": 2.0,
+        "standard_target": 9.0,
+        "pass": true
+      }
+    },
+    {
+      "test": "T19_finiteness_units_and_constraint_sanity",
+      "pass": true,
+      "detail": {
+        "steps_checked": 3,
+        "finite_ok": true,
+        "units_and_bounds_ok": true
+      }
+    },
+    {
+      "test": "T20_baseline_config_and_SAC_0p003_semantics_audit",
+      "pass": true,
+      "detail": {
+        "files_present": {
+          "BASELINE_CONFIG_AUDIT.md": true,
+          "baseline_vs_joint_config.csv": true,
+          "ACTION_SPACE_CHANGELOG.md": true,
+          "baseline_config_registry.json": true,
+          "audit/STATE_SEMANTICS_AUDIT.md": true
+        },
+        "sac_semantics": {
+          "sac_eta_is_target_entropy_coefficient": true,
+          "target_entropy_formula": "H_target(s) = sac_eta * log(K_feasible(s)); K_feasible = number of feasible MEC actions (historical discrete SAC)",
+          "sac_alpha_max_meaning": "upper clamp (max value) of auto-tuned temperature alpha in log-space after each alpha optimizer step",
+          "sac_alpha_init": 0.0003,
+          "sac_alpha_min": 1e-05,
+          "sac_alpha_max": 0.003,
+          "sac_auto_alpha": true,
+          "alpha_optimizer": "Adam lr=sac_alpha_optimizer_lr=1e-4, loss=(log_alpha*(entropy-H_target))[valid].mean(), then log_alpha clamped to [log(1e-5), log(0.003)]",
+          "final_log_alpha": -7.170596122741699,
+          "final_alpha": 0.0007688642363063991,
+          "alpha_bound_hit_historical": "see training history alpha_clamp_high/low; alpha_max=0.003 is clamp not fixed alpha"
+        }
+      }
+    }
+  ],
+  "smoke_runs": {
+    "ppo": {
+      "dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/smoke/ppo_test",
+      "n_episodes": 30,
+      "n_updates": 17,
+      "formal_dir_polluted": false,
+      "max_episode": 30
+    },
+    "sac": {
+      "dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/smoke/sac_test",
+      "n_episodes": 6,
+      "n_updates": 181,
+      "formal_dir_polluted": false,
+      "max_episode": 6
+    },
+    "ddpg": {
+      "dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/smoke/ddpg_test",
+      "n_episodes": 6,
+      "n_updates": 102,
+      "formal_dir_polluted": false,
+      "max_episode": 6
+    },
+    "td3": {
+      "dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/smoke/td3_test",
+      "n_episodes": 6,
+      "n_updates": 102,
+      "formal_dir_polluted": false,
+      "max_episode": 6
+    },
+    "dqn": {
+      "dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/smoke/dqn_test5",
+      "n_episodes": 4,
+      "n_updates": 78,
+      "formal_dir_polluted": false,
+      "max_episode": 4
+    },
+    "ddqn": {
+      "dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/smoke/ddqn_test5",
+      "n_episodes": 4,
+      "n_updates": 78,
+      "formal_dir_polluted": false,
+      "max_episode": 4
+    }
+  },
+  "reference_resource_note": "At P=0.1W,B=5MHz all physical/state(non-mask)/energy/reward fields match historical K11-A exactly. The 10-d feasible_mec_mask state feature intentionally uses joint-feasible node existence instead of reference-only feasibility; reported separately per directive.",
+  "reward_consistency_audit": {
+    "max_abs": 3.3306690738754696e-16,
+    "sum_abs": 4.773959005888173e-15,
+    "n": 56,
+    "abnormal": 0,
+    "per_algo": {
+      "ppo": {
+        "n": 30,
+        "max_abs_err": 3.3306690738754696e-16,
+        "mean_abs_err": 9.251858538542972e-17
+      },
+      "sac": {
+        "n": 6,
+        "max_abs_err": 2.220446049250313e-16,
+        "mean_abs_err": 5.551115123125783e-17
+      },
+      "ddpg": {
+        "n": 6,
+        "max_abs_err": 2.220446049250313e-16,
+        "mean_abs_err": 9.251858538542972e-17
+      },
+      "td3": {
+        "n": 6,
+        "max_abs_err": 2.220446049250313e-16,
+        "mean_abs_err": 9.251858538542972e-17
+      },
+      "dqn": {
+        "n": 4,
+        "max_abs_err": 2.220446049250313e-16,
+        "mean_abs_err": 6.938893903907228e-17
+      },
+      "ddqn": {
+        "n": 4,
+        "max_abs_err": 2.220446049250313e-16,
+        "mean_abs_err": 6.938893903907228e-17
+      }
+    }
+  },
+  "evidence_files": [
+    "audit/unit_test_results.json",
+    "audit/reference_resource_regression.csv",
+    "audit/gradient_flow_audit.json",
+    "audit/joint_action_feasibility_audit.json"
+  ]
+}

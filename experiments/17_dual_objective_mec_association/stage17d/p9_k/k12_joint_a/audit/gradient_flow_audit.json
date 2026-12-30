@@ -1,0 +1,221 @@
+{
+  "ppo": {
+    "ratio_error_before_update": 0.0,
+    "update_metrics": {
+      "loss_pi": -0.15161465108394623,
+      "loss_v": 2.227318525314331,
+      "loss": 0.9620445966720581,
+      "grad_pi": 3.853578622818309,
+      "approx_kl": 0.009126702323584368,
+      "clip_frac": 0.4375,
+      "policy_entropy": 3.6327459812164307,
+      "mec_entropy": 2.2926323413848877,
+      "power_entropy": 0.4880210757255554,
+      "bandwidth_entropy": 0.8520925045013428,
+      "ratio_mean": 1.003296136856079,
+      "ratio_std": 0.21995945274829865,
+      "learning_rate": 0.0005,
+      "ppo_epochs_done": 4,
+      "target_kl_early_stop": false,
+      "explained_variance": 0.013645529747009277
+    },
+    "param_deltas": {
+      "ac": {
+        "sum_abs_delta": 186.06353049864992,
+        "max_abs_delta": 0.0020058415830135345
+      }
+    },
+    "pass": true
+  },
+  "sac": {
+    "update_metrics": {
+      "loss_q": 0.640454888343811,
+      "loss_q1": 0.31675106287002563,
+      "loss_q2": 0.3237038254737854,
+      "loss_pi": -0.002912607043981552,
+      "loss_alpha": -32.53105163574219,
+      "grad_q": 0.8439386459020983,
+      "grad_pi": 0.00170540334210887,
+      "alpha": 0.0002999700664076954,
+      "alpha_pre": 0.00030000011063087005,
+      "log_alpha": -8.111827850341797,
+      "alpha_clamp_low": false,
+      "alpha_clamp_high": false,
+      "alpha_bound_hit": false,
+      "alpha_min": 1e-05,
+      "alpha_max": 0.003,
+      "sac_eta": 0.3,
+      "sac_target_entropy_coef": 0.3,
+      "mec_entropy": 2.3015174865722656,
+      "power_entropy": 1.4135814905166626,
+      "bandwidth_entropy": 1.40193772315979,
+      "entropy": 5.11703634262085,
+      "total_entropy": 5.11703634262085,
+      "sac_target_entropy": 1.1066639423370361,
+      "entropy_gap": 4.010372638702393,
+      "entropy_regularization_term": 0.0015349577879533172,
+      "mean_entropy_bonus": 0.0015349577879533172,
+      "mean_env_reward": 0.3156908452510834,
+      "mean_bellman_target": 0.3123989701271057,
+      "mean_q1": 0.013766856864094734,
+      "mean_q2": -0.010834550485014915,
+      "q_value": -0.0018075928092002869,
+      "critic_td_error": 0.7420935034751892,
+      "actor_max_prob": 0.10893626511096954,
+      "feasible_action_count_mean": 10.0,
+      "critic_updates": 1
+    },
+    "param_deltas": {
+      "ac": {
+        "sum_abs_delta": 14.085775827610632,
+        "max_abs_delta": 9.999848407460377e-05
+      },
+      "q1": {
+        "sum_abs_delta": 14.006005136296153,
+        "max_abs_delta": 0.00010000169277191162
+      },
+      "q2": {
+        "sum_abs_delta": 14.403960166499019,
+        "max_abs_delta": 0.00010000169277191162
+      },
+      "q1t": {
+        "sum_abs_delta": 0.07003372798499186,
+        "max_abs_delta": 5.066394805908203e-07
+      },
+      "q2t": {
+        "sum_abs_delta": 0.0720241525414167,
+        "max_abs_delta": 5.066394805908203e-07
+      }
+    },
+    "pass": true
+  },
+  "ddpg": {
+    "update_metrics": {
+      "loss_q": 0.5369755625724792,
+      "loss_pi": -0.052042342722415924,
+      "grad_q": 0.7650115476581653,
+      "grad_pi": 0.002053718167062213,
+      "mean_q": 0.04399895668029785,
+      "mean_target_q": 0.41928791999816895,
+      "actor_max_prob": 0.10673850774765015,
+      "actor_entropy": 2.30155086517334,
+      "critic_updates": 1,
+      "actor_updates": 1,
+      "target_updates": 0
+    },
+    "param_deltas": {
+      "pi": {
+        "sum_abs_delta": 6.761474860511953,
+        "max_abs_delta": 4.9999478505924344e-05
+      },
+      "pit": {
+        "sum_abs_delta": 0.03381163956510136,
+        "max_abs_delta": 2.5331974029541016e-07
+      },
+      "q": {
+        "sum_abs_delta": 7.16986851207912,
+        "max_abs_delta": 5.000084638595581e-05
+      },
+      "qt": {
+        "sum_abs_delta": 0.035853626250172965,
+        "max_abs_delta": 2.5331974029541016e-07
+      }
+    },
+    "pass": true
+  },
+  "td3": {
+    "update_metrics": {
+      "loss_q": 0.852230429649353,
+      "loss_q1": 0.4315122663974762,
+      "loss_q2": 0.42071813344955444,
+      "grad_q": 1.1668420742213699,
+      "critic_updates": 2,
+      "actor_updated_this_step": true,
+      "loss_pi": 0.01281723752617836,
+      "grad_pi": 0.0017337632338532802,
+      "actor_max_prob": 0.10938884317874908,
+      "actor_entropy": 2.3008527755737305,
+      "mean_target_q": -0.5310187935829163,
+      "actor_updates": 1,
+      "target_updates": 1
+    },
+    "param_deltas": {
+      "pi": {
+        "sum_abs_delta": 13.339242971051135,
+        "max_abs_delta": 9.999816393246874e-05
+      },
+      "pit": {
+        "sum_abs_delta": 0.06670131981320537,
+        "max_abs_delta": 5.066394805908203e-07
+      },
+      "q1": {
+        "sum_abs_delta": 13.52488336339593,
+        "max_abs_delta": 0.00010000169277191162
+      },
+      "q2": {
+        "sum_abs_delta": 14.126943254843354,
+        "max_abs_delta": 0.00010000169277191162
+      },
+      "q1t": {
+        "sum_abs_delta": 0.06762962031643838,
+        "max_abs_delta": 5.066394805908203e-07
+      },
+      "q2t": {
+        "sum_abs_delta": 0.07064001316030044,
+        "max_abs_delta": 5.066394805908203e-07
+      }
+    },
+    "pass": true
+  },
+  "dqn": {
+    "update_metrics": {
+      "loss_q": 0.8854979872703552,
+      "grad_q": 0.7838863220467198,
+      "critic_updates": 1,
+      "target_updates": 0,
+      "mean_q": -0.0017270231619477272,
+      "mean_target_q": 0.8300285339355469,
+      "td_error": 1.324172854423523,
+      "q_action_range": 0.34548771381378174
+    },
+    "param_deltas": {
+      "q": {
+        "sum_abs_delta": 140.154567678459,
+        "max_abs_delta": 0.0010000020265579224
+      },
+      "qt": {
+        "sum_abs_delta": 0.0,
+        "max_abs_delta": 0.0
+      }
+    },
+    "pass": true
+  },
+  "ddqn": {
+    "update_metrics": {
+      "loss_q": 0.43581342697143555,
+      "grad_q": 0.6754362829312262,
+      "critic_updates": 1,
+      "target_updates": 0,
+      "mean_q": -0.011329557746648788,
+      "mean_target_q": 0.4910731911659241,
+      "td_error": 0.8413370847702026,
+      "q_action_range": 0.29720139503479004
+    },
+    "param_deltas": {
+      "q": {
+        "sum_abs_delta": 138.20908533781767,
+        "max_abs_delta": 0.0010000020265579224
+      },
+      "qt": {
+        "sum_abs_delta": 0.0,
+        "max_abs_delta": 0.0
+      }
+    },
+    "pass": true
+  },
+  "dqn_target_rule_test": {
+    "double_target": 2.0,
+    "standard_target": 9.0,
+    "pass": true
+  }
+}

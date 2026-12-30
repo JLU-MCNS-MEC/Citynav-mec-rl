@@ -1,0 +1,94 @@
+{
+  "time": "2026-12-30 12:18:45",
+  "task_id": "cambridge_block_12:11971",
+  "state_dim": 159,
+  "n_joint_actions": 240,
+  "node_mask_sum": 10,
+  "discrete_feasible_count": 229,
+  "discrete_infeasible_count": 11,
+  "discrete_240_consistent_with_node_mask": true,
+  "all_feasible_discrete_actions_satisfy_deadline_and_energy": true,
+  "all_infeasible_discrete_actions_violate_constraint": true,
+  "continuous_bounds_all_corners_feasible": true,
+  "bounds_sample": [
+    {
+      "node": 0,
+      "P_lo": 0.05,
+      "B_lo": 2578408.5510465503,
+      "distance": 262.03311194622745,
+      "model": "small"
+    },
+    {
+      "node": 1,
+      "P_lo": 0.05,
+      "B_lo": 2544359.3147083446,
+      "distance": 257.7122576862346,
+      "model": "medium"
+    },
+    {
+      "node": 2,
+      "P_lo": 0.05,
+      "B_lo": 3204683.50749843,
+      "distance": 307.291170988117,
+      "model": "ts"
+    },
+    {
+      "node": 3,
+      "P_lo": 0.05,
+      "B_lo": 5022189.008098621,
+      "distance": 390.0030485188753,
+      "model": "tm"
+    },
+    {
+      "node": 4,
+      "P_lo": 0.05,
+      "B_lo": 2000000.0,
+      "distance": 147.36340083026784,
+      "model": "large"
+    },
+    {
+      "node": 5,
+      "P_lo": 0.05,
+      "B_lo": 2000000.0,
+      "distance": 139.53575853441362,
+      "model": "small"
+    },
+    {
+      "node": 6,
+      "P_lo": 0.05,
+      "B_lo": 2134209.4505000655,
+      "distance": 217.90475881743882,
+      "model": "medium"
+    },
+    {
+      "node": 7,
+      "P_lo": 0.05,
+      "B_lo": 2000000.0,
+      "distance": 70.9125662509839,
+      "model": "ts"
+    },
+    {
+      "node": 8,
+      "P_lo": 0.05,
+      "B_lo": 2000000.0,
+      "distance": 52.75270663968045,
+      "model": "tm"
+    },
+    {
+      "node": 9,
+      "P_lo": 0.05,
+      "B_lo": 2000000.0,
+      "distance": 175.48533859933767,
+      "model": "large"
+    }
+  ],
+  "monotonicity_audit": {
+    "cells_checked": 30,
+    "cells_violating_strict_monotonicity": 0,
+    "monotone_property": "service_latency_ms and total_service_energy_j strictly decrease in P and B over full domain"
+  },
+  "reference_resource": {
+    "P_REF_W": 0.1,
+    "B_REF_HZ": 5000000.0
+  }
+}
