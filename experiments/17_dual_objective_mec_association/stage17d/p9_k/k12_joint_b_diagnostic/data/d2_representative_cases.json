@@ -1,0 +1,215 @@
+{
+  "rule": "At Ep4000 checkpoints, for each algorithm select feasible state-MEC-p combinations with all 6 bandwidth levels feasible; compute bandwidth Spearman(Q, -latency) across the 6 levels; take the best (max Spearman), median (50th percentile), and worst (min Spearman) cases after deterministic ordering by public state hash. Same public states for DQN and DDQN; case records include state_id, mec, power_index, bandwidth levels, Q, physical latency.",
+  "cases": [
+    {
+      "algorithm": "dqn",
+      "label": "DQN",
+      "case": "worst",
+      "state_id": "000352defa2d45131147f2c613e69273e8a65a5657344d5a71dd7609b30328e1",
+      "mec": 7,
+      "power_index": 3,
+      "power_w": 0.2,
+      "bandwidth_mhz": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        10
+      ],
+      "q_values": [
+        2462.845458984375,
+        2467.990966796875,
+        2461.5771484375,
+        2456.37744140625,
+        2457.41552734375,
+        2448.59130859375
+      ],
+      "physical_latency_ms": [
+        330.1203308105469,
+        198.26446533203125,
+        169.6201171875,
+        149.82386779785156,
+        124.01852416992188,
+        107.77366638183594
+      ],
+      "spearman_Q_vs_neg_latency": -0.8857142857142858,
+      "n_candidate_state_mec_p": 290602
+    },
+    {
+      "algorithm": "dqn",
+      "label": "DQN",
+      "case": "median",
+      "state_id": "db85fe6d770a3cf209e75f98508b2ef60c382499c34a0f4b839abeff8f90d636",
+      "mec": 7,
+      "power_index": 1,
+      "power_w": 0.1,
+      "bandwidth_mhz": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        10
+      ],
+      "q_values": [
+        2410.07763671875,
+        2410.91357421875,
+        2429.9287109375,
+        2398.513916015625,
+        2415.39306640625,
+        2395.248291015625
+      ],
+      "physical_latency_ms": [
+        177.79995727539062,
+        101.7074966430664,
+        85.69882202148438,
+        74.79117584228516,
+        60.80759048461914,
+        52.17139434814453
+      ],
+      "spearman_Q_vs_neg_latency": -0.3142857142857143,
+      "n_candidate_state_mec_p": 290602
+    },
+    {
+      "algorithm": "dqn",
+      "label": "DQN",
+      "case": "best",
+      "state_id": "fbfc569056407d80762c2af8fe3e981ca1ce91650e40229cfc45e9942b3e1f1f",
+      "mec": 0,
+      "power_index": 2,
+      "power_w": 0.15,
+      "bandwidth_mhz": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        10
+      ],
+      "q_values": [
+        597.1800537109375,
+        622.06591796875,
+        626.054931640625,
+        633.4273681640625,
+        626.2658081054688,
+        643.6990356445312
+      ],
+      "physical_latency_ms": [
+        306.2479248046875,
+        180.8739013671875,
+        153.7237548828125,
+        134.985595703125,
+        110.59718322753906,
+        95.2702865600586
+      ],
+      "spearman_Q_vs_neg_latency": 0.942857142857143,
+      "n_candidate_state_mec_p": 290602
+    },
+    {
+      "algorithm": "ddqn",
+      "label": "DDQN",
+      "case": "worst",
+      "state_id": "0048adea72ccc9f45e21b3f282415423825923e3b83be016baf0137c8aa1de69",
+      "mec": 5,
+      "power_index": 1,
+      "power_w": 0.1,
+      "bandwidth_mhz": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        10
+      ],
+      "q_values": [
+        2.187941312789917,
+        2.1122193336486816,
+        2.0728983879089355,
+        2.047001838684082,
+        2.0412049293518066,
+        2.010183572769165
+      ],
+      "physical_latency_ms": [
+        241.8321075439453,
+        139.0884246826172,
+        117.11312866210938,
+        102.02920532226562,
+        82.52191162109375,
+        70.35128021240234
+      ],
+      "spearman_Q_vs_neg_latency": -1.0,
+      "n_candidate_state_mec_p": 290602
+    },
+    {
+      "algorithm": "ddqn",
+      "label": "DDQN",
+      "case": "median",
+      "state_id": "9ed4ad5b630ceca6e7d9425ac2e349bc0553333f20a3a8f75311370c577da996",
+      "mec": 7,
+      "power_index": 2,
+      "power_w": 0.15,
+      "bandwidth_mhz": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        10
+      ],
+      "q_values": [
+        1.6607903242111206,
+        1.7113324403762817,
+        1.7296812534332275,
+        1.6879327297210693,
+        1.6956787109375,
+        1.685793161392212
+      ],
+      "physical_latency_ms": [
+        333.43658447265625,
+        200.5238494873047,
+        171.63555908203125,
+        151.66650390625,
+        125.62973022460938,
+        109.2349853515625
+      ],
+      "spearman_Q_vs_neg_latency": -0.028571428571428574,
+      "n_candidate_state_mec_p": 290602
+    },
+    {
+      "algorithm": "ddqn",
+      "label": "DDQN",
+      "case": "best",
+      "state_id": "ff77520ea2e44b9a7a04f0408aeecf5f344ae8d44906aa5ea192ad5ac638c249",
+      "mec": 0,
+      "power_index": 1,
+      "power_w": 0.1,
+      "bandwidth_mhz": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        10
+      ],
+      "q_values": [
+        3.1735453605651855,
+        3.2084338665008545,
+        3.3627755641937256,
+        3.3924994468688965,
+        3.443474054336548,
+        3.4635891914367676
+      ],
+      "physical_latency_ms": [
+        322.0166015625,
+        191.48834228515625,
+        163.15032958984375,
+        143.57106018066406,
+        118.0562973022461,
+        101.99967193603516
+      ],
+      "spearman_Q_vs_neg_latency": 1.0,
+      "n_candidate_state_mec_p": 290602
+    }
+  ]
+}

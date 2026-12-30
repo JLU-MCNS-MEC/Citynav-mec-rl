@@ -1,0 +1,64 @@
+{
+  "time": "2026-12-30 22:57:52",
+  "target": 10000,
+  "n_states": 9992,
+  "unique_ids": 9992,
+  "seed": 42,
+  "state_sha256_order_sensitive": "87bff2edd338eefff41b4ced557759083ea36488d26c51574d506ef9cec47a81",
+  "states_from_offline_states": 298,
+  "states_from_replay_stage4000": 9694,
+  "sources": {
+    "dqn_offline": 150,
+    "ddqn_offline": 148,
+    "dqn_replay": 4847,
+    "ddqn_replay": 4847
+  },
+  "stratification": {
+    "note": "offline_states included in full; replay states stratified by nav-step proxy tertile (state[2]) × candidate MEC count tertile × feasible-action-count quartile; task_id is not stored in replay buffer and is therefore unavailable for replay-sampled states; offline_states retain task_id",
+    "nav_phase_tertile_counts": [
+      7014,
+      2068,
+      910
+    ],
+    "candidate_count_counts": {
+      "9": 260,
+      "10": 9732
+    },
+    "feasible_action_quantiles": {
+      "min": 171,
+      "p25": 222.0,
+      "median": 230.0,
+      "p75": 235.0,
+      "max": 240
+    },
+    "reference_latency_ms_quantiles": {
+      "min": 91.60433197021484,
+      "median": 177.11593627929688,
+      "max": 298.3889465332031
+    }
+  },
+  "state_ids": [
+    "b4201714ee1e304fb0953f234033827aff9a29000d7d64b07538fa1c2acad417",
+    "2e730f04189e4f61cde6c3024fba16ac51a3c84c36cb3ae182878a57af4c8680",
+    "8732352ff644240fd9be84da69219a48c846ca55fc2dd4dc5defcd00bc1ba5a8",
+    "a9f538b171f9a5c4fc2bab55310461bd394fe249fa6d51ee9dc3d99e3e91dd88",
+    "a6d8b259e11f3ea2bc05c4d2362a15d8daa782d798f065310755d3c737a54e02",
+    "dc475632cbf0173cb51eadb72eb76e54d59299f107f18a46984cc37ce8d8d721",
+    "cc6bc7d9be40bc36b897ee45ad0fe6e9f0255934994e7d5d80530ef1079bf0a9",
+    "4e29a80aceb9a09ca492b8c47de57ad00ae924b9396c225c31d662e97e4c1cd9",
+    "362ef116dafef74baa5b01696ddd67ddb93167b37f89d03a6ffdbc3f364d8c0d",
+    "700ad0671f5b815bc1fb8027512aeadea3423d838dbc3b7add7bd052af679f9e",
+    "7cbe336503c6598f73244a2c95f65a7b2c95aaa6f3c607a9fd6cd7ac110e2e03",
+    "a68796c3df6ab8704b4cd6ba34dfb160d2dcd2d8ea4dd644ac92d7e21c27e755",
+    "991a38e046a05059bed09c051a0a61c509469111057a81888f13138427ed222e",
+    "8013d62fc642a090f2f34c6d54662a167d821d852e1544519d8e0de3fc66544f",
+    "c43db09e48422d5422994e6986f6afaff36c175fe2fb4e4c425482070151b56f",
+    "5406845928fa09047119c84bb2e84d35f1e5a86d14a203653c7a64b0f17d5ea7",
+    "dfe98f84aebe4a5b4557ef5f9595bc5546f7a0db742044b3c8658094b480c19b",
+    "23ba99f439529889a9475075ae47476cb4e9d73016274bf6e2134b5fcbf2bffb",
+    "97af0c95ce23b0704e14d833cfa11fa7066b02534b26315e681e48aac6ae2202",
+    "f2f586017e8382ea7846f9bd11842ac57a8f3971bb5258e96733b97f1fcf5318",
+    "..."
+  ],
+  "npz_path": "/data/citynav_mec/runs/p9_k/k12_joint_b_diagnostic/data/d2_public_states.npz"
+}
