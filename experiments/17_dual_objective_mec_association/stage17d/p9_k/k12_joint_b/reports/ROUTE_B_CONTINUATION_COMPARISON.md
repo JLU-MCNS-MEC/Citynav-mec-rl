@@ -1,6 +1,6 @@
 # K12-Joint-B Route B — Continuation Window Comparison (Ep3501–4000 vs 4001–4500, 4501–5000, 5001–5500, 5501–6000)
 
-- Time: 2026-12-30 19:28:17 (Beijing); training-only basic stats; no closed-loop; no reset at Ep4001; windows use raw histories; M200 curves not reset at4000 in figures.
+- Time: 2026-12-30 19:47:01 (Beijing); training-only basic stats; no closed-loop; no reset at Ep4001; windows use raw histories; M200 curves not reset at4000 in figures.
 - Focus: Ep3501–4000 (pre-continuation last500 of K12-A) vs Ep5501–6000 (continuation last500).
 
 | Algorithm | Window | Reward mean | Reward std | SR% | L_succ(ms) | SLE | MeanP(W) | MeanBw(MHz) | JointSat95 | MaxNodeShare | Entropy |

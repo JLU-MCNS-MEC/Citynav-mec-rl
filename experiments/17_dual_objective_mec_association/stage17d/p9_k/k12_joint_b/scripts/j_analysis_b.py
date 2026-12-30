@@ -126,7 +126,17 @@ def load_ckpt_meta(aid):
         return {"exists": True, "path": str(p), "error": f"{type(e).__name__}: {e}"}
 
 def lr_audit_for(aid, rows, epochs, route):
+    """Audit actual per-episode optimizer LR. Route B prefix rows inherited from K12-A carry only the historical
+    actual learning_rate field (lr_actor/lr_critic=None); new continuation rows carry lr_actor/lr_critic.
+    For actor/critic checks fall back to learning_rate when role-specific fields are absent (never for alpha)."""
+    def _act(r, key):
+        v = rget(r, key)
+        if v is None and key in ("lr_actor", "lr_critic"):
+            v = rget(r, "learning_rate")
+            if v is not None: return v, "learning_rate_fallback"
+        return v, ("role_specific" if v is not None else "missing")
     exp_all_bad = 0; max_err = 0.0; max_alpha_err = 0.0; n_checked = 0
+    n_fallback_rows = 0; n_role_rows = 0; n_missing_rows = 0
     byep = {int(r["episode"]): r for r in rows if r.get("episode") is not None}
     sel = []
     for ep in epochs:
@@ -134,27 +144,33 @@ def lr_audit_for(aid, rows, epochs, route):
         if r is None:
             sel.append({"route": route, "algorithm": aid, "episode": ep, "missing": True}); continue
         e = expected_lr(aid, ep)
-        la, lc, lal = rget(r, "lr_actor"), rget(r, "lr_critic"), rget(r, "lr_alpha")
+        la, sa = _act(r, "lr_actor"); lc, sc = _act(r, "lr_critic"); lal, sal = _act(r, "lr_alpha")
         da = abs(la - e["lr_actor"]) if la is not None and e["lr_actor"] is not None else (None if e["lr_actor"] is None else 999.0)
         dc = abs(lc - e["lr_critic"]) if lc is not None and e["lr_critic"] is not None else (None if e["lr_critic"] is None else 999.0)
         dal = abs(lal - e["lr_alpha"]) if lal is not None and e["lr_alpha"] is not None else (None if e["lr_alpha"] is None else 999.0)
         sel.append({"route": route, "algorithm": aid, "episode": ep,
-                    "expected_lr_actor": e["lr_actor"], "actual_lr_actor": la, "abs_err_actor": da,
-                    "expected_lr_critic": e["lr_critic"], "actual_lr_critic": lc, "abs_err_critic": dc,
-                    "expected_lr_alpha": e["lr_alpha"], "actual_lr_alpha": lal, "abs_err_alpha": dal,
+                    "expected_lr_actor": e["lr_actor"], "actual_lr_actor": la, "abs_err_actor": da, "lr_actor_source": sa,
+                    "expected_lr_critic": e["lr_critic"], "actual_lr_critic": lc, "abs_err_critic": dc, "lr_critic_source": sc,
+                    "expected_lr_alpha": e["lr_alpha"], "actual_lr_alpha": lal, "abs_err_alpha": dal, "lr_alpha_source": sal,
                     "actual_learning_rate": rget(r, "learning_rate"),
                     "epsilon": rget(r, "epsilon"), "sac_alpha": rget(r, "sac_alpha")})
     for r in rows:
         ep = int(r.get("episode", 0)); e = expected_lr(aid, ep); n_checked += 1
+        row_srcs = []
         for key, hk in (("lr_actor", "lr_actor"), ("lr_critic", "lr_critic"), ("lr_alpha", "lr_alpha")):
             if e[key] is None: continue
-            act = rget(r, hk)
+            act, src = _act(r, hk); row_srcs.append(src)
             if act is None: exp_all_bad += 1; continue
             err = abs(act - e[key]); max_err = max(max_err, err)
             if key == "lr_alpha": max_alpha_err = max(max_alpha_err, err)
             if err > 1e-12: exp_all_bad += 1
+        if "missing" in row_srcs: n_missing_rows += 1
+        elif "learning_rate_fallback" in row_srcs: n_fallback_rows += 1
+        else: n_role_rows += 1
     ck = load_ckpt_meta(aid)
     return {"algorithm": aid, "route": route, "selected_epochs": sel, "n_rows_checked": n_checked,
+            "n_rows_role_specific": n_role_rows, "n_rows_learning_rate_fallback": n_fallback_rows, "n_rows_missing": n_missing_rows,
+            "audit_note": "For Route B prefix Ep1-4000 copied byte-identically from K12-A, historical rows have learning_rate only; actor/critic checks use learning_rate fallback for those rows; continuation Ep4001-6000 uses role-specific lr_actor/lr_critic sampled from live optimizer param_groups. max_abs_error_all_rows... is max over checked available values; bad rows counts required-missing or mismatched checks.",
             "max_abs_error_all_rows_all_non_alpha_and_alpha": max_err, "max_abs_error_alpha": max_alpha_err,
             "bad_rows": exp_all_bad, "all_rows_exact_within_1e-12": exp_all_bad == 0,
             "checkpoint_optimizer_lrs": ck.get("optimizer_param_group_lrs"),

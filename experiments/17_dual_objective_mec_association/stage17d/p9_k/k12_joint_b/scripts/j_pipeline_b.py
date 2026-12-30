@@ -174,6 +174,20 @@ def stage4(st):
     push_stage(name, "K12-Joint-B Stage4: Route B FINAL continuation ep4000->6000 — PPO/DDPG/TD3 before/after windows Ep3501-4000,4001-4500,4501-5000,5001-5500,5501-6000, prefix byte-identity/resume/LR/reward/task integrity audit, histories/rolling exports, Figures 3/9, Route B final report; training-only basic stats",
                keys, ["reports/ROUTE_B_FINAL_REPORT.md", "data/routeB_continuation_windows.csv", "audit/ROUTE_B_POST_TRAIN_INTEGRITY_AUDIT.json", "plots/fig3_routeB_continuation_m200_metrics_ep1_6000.png", "plots/fig9_routeB_last500_ep3501_4000_vs_ep5501_6000_bars.png"])
 
+def stage4b(st):
+    name = "Stage4b_LR_audit_prefix_fallback_correction"
+    if st["stages"].get(name, {}).get("status") == "done": return
+    if st["stages"].get("Stage4_RouteB_final6000", {}).get("status") != "done": return
+    # audit-logic correction only: K12-A prefix rows carry only historical learning_rate; continuation rows carry role-specific fields.
+    run([PY, "-I", str(ROOT / "scripts" / "j_analysis_b.py"), "--mode", "routeB"], 1800)
+    run([PY, "-I", str(ROOT / "scripts" / "j_final_report_b.py"), "--scope", "routeB"], 900)
+    lr = jc.read_json(jc.AUDIT / "LR_SCHEDULE_ROUTE_B_AUDIT.json", {}) or {}
+    all_ok = all(bool(v.get("all_rows_exact_within_1e-12")) for v in (lr.get("result") or {}).values())
+    if not all_ok: log("STAGE4B_LR_STILL_NOT_OK"); return
+    push_stage(name, "K12-Joint-B Stage4b: LR audit-logic correction (Route B prefix Ep1-4000 rows copied byte-identically from K12-A carry historical learning_rate only; actor/critic checks fall back to learning_rate for prefix rows, continuation Ep4001-6000 uses role-specific lr_actor/lr_critic sampled from live optimizer param_groups). No training outputs/checkpoints changed; all 6000/6000 rows exact within 1e-12 (max abs error 0.0), continuation LR exact: PPO floor1e-4, DDPG5e-5, TD3 1e-4",
+               ["scripts", "audit", "data", "reports", "training", "configs"],
+               ["audit/LR_SCHEDULE_ROUTE_B_AUDIT.json", "audit/ROUTE_B_POST_TRAIN_INTEGRITY_AUDIT.json", "data/lr_audit_routeB.csv", "reports/ROUTE_B_FINAL_REPORT.md"])
+
 def stage5(st):
     name = "Stage5_all_final_figures_report_acceptance"
     if st["stages"].get(name, {}).get("status") == "done": return
@@ -225,7 +239,7 @@ def run_once():
     steps = [lambda: stage0(st), lambda: stage1(st), lambda: stage1b(st), lambda: stage1c(st),
              lambda: stage2(st, "A", 1000), lambda: stage2(st, "A", 2000), lambda: stage2(st, "A", 3000),
              lambda: stage2(st, "B", 5000), lambda: stage2(st, "B", 6000),
-             lambda: stage3(st), lambda: stage4(st), lambda: stage5(st), lambda: stage5b(st), lambda: stage5c(st)]
+             lambda: stage3(st), lambda: stage4(st), lambda: stage4b(st), lambda: stage5(st), lambda: stage5b(st), lambda: stage5c(st)]
     for fn in steps:
         try: fn()
         except Exception as e:

@@ -1,6 +1,6 @@
 # K12-Joint-B Route B — Full-State Continuation Ep4000→6000: Final Report
 
-- Generated: 2026-12-30 19:28:30 (Beijing); K12-Joint-A Ep1–4000 history preserved byte-identically; new Ep4001–6000 (2000 new each; 6000 new total).
+- Generated: 2026-12-30 19:47:03 (Beijing); K12-Joint-A Ep1–4000 history preserved byte-identically; new Ep4001–6000 (2000 new each; 6000 new total).
 - Scope: training-only basic stats; no closed-loop; no full counterfactual/deterministic offline diagnostic; single seed.
 
 ## Conclusions first
