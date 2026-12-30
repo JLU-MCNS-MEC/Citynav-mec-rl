@@ -1,0 +1,411 @@
+{
+  "time": "2026-12-30 21:32:50",
+  "experiment": "K12-Joint-B",
+  "n_checks": 21,
+  "n_pass": 18,
+  "n_failed": 3,
+  "n_pending": 3,
+  "all_mandatory_checks_pass_final": false,
+  "status": "failed",
+  "checks": [
+    {
+      "id": 1,
+      "category": "routes_complete",
+      "name": "Route A SAC/DDQN/DQN each complete fresh Ep0→4000 (DONE, contiguous, no dup)",
+      "pass": true,
+      "detail": {
+        "routeA_done": true
+      }
+    },
+    {
+      "id": 2,
+      "category": "routes_complete",
+      "name": "Route B PPO/DDPG/TD3 each complete continuation Ep4001–6000 merged Ep1–6000 (DONE, contiguous, no dup)",
+      "pass": true,
+      "detail": {
+        "routeB_done": true
+      }
+    },
+    {
+      "id": 3,
+      "category": "counts",
+      "name": "Route A new episodes = 12000 (3×4000); Route B new episodes = 6000 (3×2000); total new = 18000",
+      "pass": false,
+      "detail": {
+        "total_new": 18000
+      }
+    },
+    {
+      "id": 4,
+      "category": "counts",
+      "name": "Merged records total = 30000 (3×6000 + 3×4000)",
+      "pass": true,
+      "detail": {
+        "total_merged": 30000
+      }
+    },
+    {
+      "id": 5,
+      "category": "route_b",
+      "name": "Route B Ep1–4000 prefix byte-identical to K12-A source history and preserved as prefix (no rewrite)",
+      "pass": true,
+      "detail": {
+        "ppo": true,
+        "ddpg": true,
+        "td3": true
+      }
+    },
+    {
+      "id": 6,
+      "category": "route_b",
+      "name": "K12-A source checkpoints and histories unchanged (read-only)",
+      "pass": true,
+      "detail": {
+        "ppo": {
+          "ck": true,
+          "hist": true
+        },
+        "ddpg": {
+          "ck": true,
+          "hist": true
+        },
+        "td3": {
+          "ck": true,
+          "hist": true
+        }
+      }
+    },
+    {
+      "id": 7,
+      "category": "lr",
+      "name": "Route A actual optimizer LR matches exact linear formula at ALL rows incl. Ep1/500/…/4000; SAC alpha opt LR fixed 3e-4",
+      "pass": true,
+      "detail": {
+        "sac": {
+          "max_err": 0.0,
+          "checkpoint_lrs": {
+            "opt_q": 9.999999999999999e-05,
+            "opt_pi": 9.999999999999999e-05,
+            "opt_alpha": 0.0003
+          }
+        },
+        "ddqn": {
+          "max_err": 0.0,
+          "checkpoint_lrs": {
+            "opt": 2.9999999999999997e-05
+          }
+        },
+        "dqn": {
+          "max_err": 0.0,
+          "checkpoint_lrs": {
+            "opt": 2.9999999999999997e-05
+          }
+        }
+      }
+    },
+    {
+      "id": 8,
+      "category": "lr",
+      "name": "Route B LR continuity exact: PPO floor 1e-4 after Ep4000; DDPG fixed 5e-5; TD3 fixed 1e-4; no reset",
+      "pass": true,
+      "detail": {
+        "ppo": {
+          "max_err": 0.0,
+          "checkpoint_lrs": {
+            "opt": 9.999999999999999e-05
+          }
+        },
+        "ddpg": {
+          "max_err": 0.0,
+          "checkpoint_lrs": {
+            "opt_q": 5e-05,
+            "opt_pi": 5e-05
+          }
+        },
+        "td3": {
+          "max_err": 0.0,
+          "checkpoint_lrs": {
+            "opt_q": 0.0001,
+            "opt_pi": 0.0001
+          }
+        }
+      }
+    },
+    {
+      "id": 9,
+      "category": "resume",
+      "name": "Route B full state restored from K12-A Ep4000 checkpoints (policy/optimizers/counters/RNG/replay or PPO buffer; targets) and counters do not reset",
+      "pass": true,
+      "detail": {
+        "resume_audit": true,
+        "smoke": true,
+        "counters": {
+          "ppo": {
+            "gstep_4000": 270108,
+            "gstep_4001": 270180,
+            "updates_4000": 131,
+            "updates_4001": 131,
+            "epsilon_4000": null,
+            "epsilon_4001": null,
+            "non_reset_ok": true
+          },
+          "ddpg": {
+            "gstep_4000": 276362,
+            "gstep_4001": 276559,
+            "updates_4000": 68591,
+            "updates_4001": 68640,
+            "epsilon_4000": 0.050000000000000044,
+            "epsilon_4001": 0.05,
+            "non_reset_ok": true
+          },
+          "td3": {
+            "gstep_4000": 231736,
+            "gstep_4001": 231808,
+            "updates_4000": 57435,
+            "updates_4001": 57453,
+            "epsilon_4000": 0.050000000000000044,
+            "epsilon_4001": 0.05,
+            "non_reset_ok": true
+          }
+        }
+      }
+    },
+    {
+      "id": 10,
+      "category": "invariants",
+      "name": "State(159)/10 MEC/action space (joint m,P,B; P∈[0.05,0.2]W; B∈[2,10]MHz; 240 discrete)/K10-A reward unchanged and validated",
+      "pass": true,
+      "detail": {
+        "validation_14_tests": true,
+        "reward_identity": true,
+        "action_bounds": true
+      }
+    },
+    {
+      "id": 11,
+      "category": "tasks",
+      "name": "Task sequence matches shared 1000-task mapping for Ep1–4000/6000; no duplicate episodes; mapping/tasks SHA unchanged from K12-A",
+      "pass": true,
+      "detail": {
+        "mapping_sha256": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642",
+        "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af"
+      }
+    },
+    {
+      "id": 12,
+      "category": "metrics",
+      "name": "Per-episode required metrics present (Reward/SR/success-task latency/cumulative latency/SLE/mean P/B/saturation/max node share/entropy/std/LR/epsilon/alpha/global_step/updates/termination_reason)",
+      "pass": false,
+      "detail": {
+        "missing_per_algo": {
+          "ppo": [
+            "missing:lr_actor",
+            "missing:lr_critic",
+            "missing:route",
+            "missing:episode_segment"
+          ],
+          "ddpg": [
+            "missing:lr_actor",
+            "missing:lr_critic",
+            "missing:route",
+            "missing:episode_segment"
+          ],
+          "td3": [
+            "missing:lr_actor",
+            "missing:lr_critic",
+            "missing:route",
+            "missing:episode_segment"
+          ]
+        },
+        "checked_fields": [
+          "episode",
+          "task_id",
+          "success",
+          "D_i_ms",
+          "T_i",
+          "episode_reward",
+          "success_single_step_latency_ms",
+          "mean_power_w",
+          "mean_bandwidth_hz",
+          "power_sat95",
+          "bandwidth_sat95",
+          "joint_sat95",
+          "max_node_share",
+          "node_entropy_norm",
+          "action_entropy",
+          "learning_rate",
+          "lr_actor",
+          "lr_critic",
+          "epsilon",
+          "global_step",
+          "updates",
+          "termination_reason",
+          "steps",
+          "route",
+          "episode_segment"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "category": "scope",
+      "name": "No Dev-300/C1/Val-Seen/Val-Unseen/any closed-loop evaluation; no full counterfactual/deterministic offline diagnostic; no prior 90-min workflow resumed",
+      "pass": true,
+      "detail": {
+        "scope_flags": {
+          "routes": {
+            "A": [
+              "sac",
+              "ddqn",
+              "dqn"
+            ],
+            "B": [
+              "ppo",
+              "ddpg",
+              "td3"
+            ]
+          },
+          "route_a": "original hyperparameters restored, fresh Ep0 ->4000 (SAC, DDQN, DQN)",
+          "route_b": "K12-Joint-A Ep4000 full-state resume ->6000 (PPO, DDPG, TD3); +2000 new episodes each",
+          "route_a_new_episodes": 12000,
+          "route_b_new_episodes": 6000,
+          "total_new_episodes": 18000,
+          "merged_total_records": 30000,
+          "episodes_per_algorithm": {
+            "ppo": 6000,
+            "sac": 4000,
+            "ddqn": 4000,
+            "ddpg": 6000,
+            "dqn": 4000,
+            "td3": 6000
+          },
+          "closed_loop_eval": false,
+          "dev300": false,
+          "c1": false,
+          "val_seen": false,
+          "val_unseen": false,
+          "test": false,
+          "fixed_max_resource_training": false,
+          "extra_ppo_improvement": false,
+          "hyperparameter_search": false,
+          "average_resource_constraints": false,
+          "resource_penalties": false,
+          "new_reward_terms": false,
+          "full_counterfactual_diagnostic": false,
+          "deterministic_offline_policy_diagnostic": false,
+          "basic_training_statistics_and_plots_only": true,
+          "retrain_experts": false,
+          "retrain_predictors": false
+        }
+      }
+    },
+    {
+      "id": 14,
+      "category": "scope",
+      "name": "No fixed max-resource restore training; no average resource budgets/penalties/extra heuristics; no passive suppression of P/B maxima; no extra PPO improvements/hparam search",
+      "pass": true,
+      "detail": {
+        "P_MAX_W": 0.2,
+        "B_MAX_HZ": 10000000.0,
+        "scope_flags": {
+          "fixed_max_resource_training": false,
+          "average_resource_constraints": false,
+          "resource_penalties": false,
+          "new_reward_terms": false,
+          "extra_ppo_improvement": false,
+          "hyperparameter_search": false
+        }
+      }
+    },
+    {
+      "id": 15,
+      "category": "figures",
+      "name": "Figures 1–9 present: exact required layouts/colors, no secondary smoothing, PNG300dpi + PDF + source CSV + reproducible script (reward y0.4–0.8 plus full-range extras where exceeded)",
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "n_manifest_entries": 12
+      }
+    },
+    {
+      "id": 16,
+      "category": "report",
+      "name": "K12_JOINT_B_FINAL_REPORT.md conclusions-first, answers 16 questions with actual data and limitation caveats",
+      "pass": true,
+      "detail": {
+        "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_b/K12_JOINT_B_FINAL_REPORT.md",
+        "bytes": 24931
+      }
+    },
+    {
+      "id": 17,
+      "category": "manifests",
+      "name": "checkpoint weights SHA256 manifest saved; resume audit saved",
+      "pass": true,
+      "detail": {
+        "n_checkpoint_rows": 42
+      }
+    },
+    {
+      "id": 18,
+      "category": "endpoints",
+      "name": "Actual endpoints exact: PPO/DDPG/TD3=6000 merged; SAC/DDQN/DQN=4000; budget caveat documented",
+      "pass": true,
+      "detail": {
+        "endpoints": {
+          "ppo": 6000,
+          "sac": 4000,
+          "ddqn": 4000,
+          "ddpg": 6000,
+          "dqn": 4000,
+          "td3": 6000
+        },
+        "new_targets": {
+          "ppo": 2000,
+          "sac": 4000,
+          "ddqn": 4000,
+          "ddpg": 2000,
+          "dqn": 4000,
+          "td3": 2000
+        }
+      }
+    },
+    {
+      "id": 19,
+      "category": "stability",
+      "name": "No NaN/Inf in histories; training termination reasons/sac_alpha/epsilon/global_step/updates recorded",
+      "pass": true,
+      "detail": {
+        "histories_finite": true
+      }
+    },
+    {
+      "id": 20,
+      "category": "deliverables",
+      "name": "final_status files present: acceptance_checklist.json, completion_manifest.json, final_audit.json, checkpoint_manifest.csv/json, GITHUB_VERIFY.json, REPRODUCE.md",
+      "pass": true,
+      "detail": {
+        "final_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_b/final_status"
+      }
+    },
+    {
+      "id": 21,
+      "category": "github",
+      "name": "Staged selective GitHub pushes only k12_joint_b, remote verified each stage (Stage0/1/2A/2B/3/4/5/5b/5c), no force push, no overwrite others; GitHub verified final record",
+      "pass": false,
+      "detail": {
+        "remote_verified": false,
+        "final_commit": null,
+        "stages": {}
+      }
+    }
+  ],
+  "github_verify": {
+    "time": "2026-12-30 21:31:40",
+    "experiment": "K12-Joint-B",
+    "remote_verified": false,
+    "status": "pending_stage5_push",
+    "stages": {}
+  },
+  "report": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_b/K12_JOINT_B_FINAL_REPORT.md"
+}

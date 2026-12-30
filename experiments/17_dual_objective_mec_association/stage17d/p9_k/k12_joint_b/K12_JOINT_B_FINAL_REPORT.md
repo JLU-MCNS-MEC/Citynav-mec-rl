@@ -1,0 +1,123 @@
+# K12-Joint-B — Original Hyperparameter Restoration and Extended Joint Optimization Training: Final Report
+
+- Generated: 2026-12-30 21:32:44 (Beijing); experiment: K12-Joint-B; branch `exp/citynav-mec-fixed50m-topdown`; reference K12-A commit `bef20c2e999ced9dfa53328c4b68988af76a4bfa`.
+- Scope: training-only basic statistics (no closed-loop, no full counterfactual/deterministic offline diagnostic, no average resource budgets/penalties/extra rules, no fixed-resource restore); total new episodes=18000/18000; merged history records=30000/30000; single seed=42; all results are not statistical significance tests.
+- Endpoint/budget note: Route A SAC/DDQN/DQN = fresh Ep0→4000 (4000 new each); Route B PPO/DDPG/TD3 = full-state continuation from K12-A Ep4000 to Ep6000 (2000 new each, merged 6000 rows including preserved K12-A prefix; NOT fresh 6000-from-zero).
+
+## Conclusions first
+
+- **Unified 4000-episode fair comparison (Ep3501–4000, all six)**: Reward ranking DDPG-Continue6000 0.7606 > TD3-Continue6000 0.7519 > PPO-Continue6000 0.7343 > SAC-Original 0.6493 > DDQN-Original 0.5514 > DQN-Original 0.4590; SR ranking SAC-Original 55.00% > DDPG-Continue6000 54.00% > DDQN-Original 52.40% > PPO-Continue6000 52.00% > DQN-Original 45.60% > TD3-Continue6000 39.80%; SLE ranking DDPG-Continue6000 0.4354 > PPO-Continue6000 0.4078 > SAC-Original 0.3830 > TD3-Continue6000 0.3229 > DDQN-Original 0.3183 > DQN-Original 0.2366.
+- **Actual endpoints (Route B Ep5501–6000 vs Route A Ep3501–4000; budget caveat 2000 vs 4000 new episodes)**: Reward ranking DDPG-Continue6000 0.7866 > TD3-Continue6000 0.7750 > PPO-Continue6000 0.7532 > SAC-Original 0.6493 > DDQN-Original 0.5514 > DQN-Original 0.4590; SR ranking SAC-Original 55.00% > DDQN-Original 52.40% > DDPG-Continue6000 51.20% > PPO-Continue6000 50.20% > DQN-Original 45.60% > TD3-Continue6000 42.40%.
+- **Route A restored SAC-Original vs K12-A old (Ep3501–4000)**: Reward 0.6508→0.6493 (Δ-0.0014), SR 55.40%→55.00% (Δ-0.40 pp), L_success 132.94→134.93 ms, SLE 0.3883→0.3830; JointSat95 4.53%→4.72%.
+- **Route A restored DDQN-Original vs K12-A old (Ep3501–4000)**: Reward 0.5576→0.5514 (Δ-0.0062), SR 46.00%→52.40% (Δ6.40 pp), L_success 168.93→174.46 ms, SLE 0.2852→0.3183; JointSat95 3.16%→3.90%.
+- **Route A restored DQN-Original vs K12-A old (Ep3501–4000)**: Reward 0.4557→0.4590 (Δ0.0033), SR 48.60%→45.60% (Δ-3.00 pp), L_success 216.95→213.84 ms, SLE 0.2488→0.2366; JointSat95 2.06%→2.08%.
+- **Route B PPO-Continue6000 continuation focus Ep3501–4000→Ep5501–6000**: Reward 0.7343→0.7532 (Δ0.0189), SR 52.00%→50.20%, L_success 95.87→86.14 ms, SLE 0.4078→0.4047, JointSat95 6.24%→11.05%, MaxNodeShare 0.5660→0.6025, Entropy 0.5306→0.4763.
+- **Route B DDPG-Continue6000 continuation focus Ep3501–4000→Ep5501–6000**: Reward 0.7606→0.7866 (Δ0.0260), SR 54.00%→51.20%, L_success 86.13→71.38 ms, SLE 0.4354→0.4298, JointSat95 63.27%→70.38%, MaxNodeShare 0.6598→0.6515, Entropy 0.3975→0.3756.
+- **Route B TD3-Continue6000 continuation focus Ep3501–4000→Ep5501–6000**: Reward 0.7519→0.7750 (Δ0.0232), SR 39.80%→42.40%, L_success 83.85→73.87 ms, SLE 0.3229→0.3535, JointSat95 68.10%→82.13%, MaxNodeShare 0.7167→0.7337, Entropy 0.3413→0.2837.
+- **Best unified-4000 Reward**: DDPG-Continue6000 (0.7606), but training-only and single seed; see resource saturation and variance metrics.
+
+## 16 Questions and Answers (actual data)
+
+**Q1. How did Route A restored SAC-Original compare with K12-A old on Ep3501–4000?**
+Old K12-A: Reward 0.6508±0.1006, SR 55.40%, L 132.94 ms, cum latency(success) 6613.51 ms, SLE 0.3883, MeanP 0.1266 W, MeanB 7.4726 MHz, PowerSat95 14.06%, BwSat95 26.37%, JointSat95 4.53%, MaxNodeShare 0.5423, Entropy 0.4843. New K12-B restored: Reward 0.6493±0.1231, SR 55.00%, L 134.93 ms, cum latency 6485.47 ms, SLE 0.3830, MeanP 0.1370 W, MeanB 6.9528 MHz, PowerSat95 18.69%, BwSat95 26.33%, JointSat95 4.72%, MaxNodeShare 0.5478, Entropy 0.4802. Δ(new−old): Reward -0.0014, SR -0.40 pp, L 1.99 ms, SLE -0.0053, JointSat95 0.20 pp. M200 trend in last500: -0.0129.
+
+**Q2. How did Route A restored DDQN-Original compare with K12-A old on Ep3501–4000?**
+Old K12-A: Reward 0.5576±0.1312, SR 46.00%, L 168.93 ms, cum latency(success) 7227.88 ms, SLE 0.2852, MeanP 0.1219 W, MeanB 5.9153 MHz, PowerSat95 22.63%, BwSat95 14.11%, JointSat95 3.16%, MaxNodeShare 0.6280, Entropy 0.4457. New K12-B restored: Reward 0.5514±0.1184, SR 52.40%, L 174.46 ms, cum latency 7921.68 ms, SLE 0.3183, MeanP 0.1268 W, MeanB 5.7666 MHz, PowerSat95 27.18%, BwSat95 13.81%, JointSat95 3.90%, MaxNodeShare 0.4886, Entropy 0.5923. Δ(new−old): Reward -0.0062, SR 6.40 pp, L 5.53 ms, SLE 0.0332, JointSat95 0.74 pp. M200 trend in last500: 0.0007.
+
+**Q3. How did Route A restored DQN-Original compare with K12-A old on Ep3501–4000?**
+Old K12-A: Reward 0.4557±0.1310, SR 48.60%, L 216.95 ms, cum latency(success) 9714.10 ms, SLE 0.2488, MeanP 0.1222 W, MeanB 4.6833 MHz, PowerSat95 22.41%, BwSat95 8.25%, JointSat95 2.06%, MaxNodeShare 0.5305, Entropy 0.5410. New K12-B restored: Reward 0.4590±0.1449, SR 45.60%, L 213.84 ms, cum latency 9445.34 ms, SLE 0.2366, MeanP 0.1327 W, MeanB 4.5707 MHz, PowerSat95 29.82%, BwSat95 7.40%, JointSat95 2.08%, MaxNodeShare 0.6328, Entropy 0.4306. Δ(new−old): Reward 0.0033, SR -3.00 pp, L -3.11 ms, SLE -0.0122, JointSat95 0.02 pp. M200 trend in last500: -0.0278.
+
+**Q4. Did restoring original hyperparameters improve Route A algorithms overall?** SAC-Original: Reward Δ-0.0014, SR Δ-0.40 pp, SLE Δ-0.0053; DDQN-Original: Reward Δ-0.0062, SR Δ6.40 pp, SLE Δ0.0332; DQN-Original: Reward Δ0.0033, SR Δ-3.00 pp, SLE Δ-0.0122; The comparison is mixed across metrics/algorithms as shown; restoration changed multiple hyperparameters jointly (network width/depth, LR schedule/value, SAC eta/alpha limits, N-step/epsilon/target configuration), so single-hyperparameter attribution is not possible with this single-seed training-only experiment. Any perceived drop/worse result is reported as a research observation, not retuned or reselected.
+
+**Q5. Did restored SAC resolve its K12-A reward drop / instability?** Restored SAC Ep3501–4000 Reward 0.6493±0.1231 (M200 change over last500 -0.0129), SR 55.00%, L 134.93 ms, SLE 0.3830, MeanP 0.1370 W, MeanB 6.9528 MHz, JointSat95 4.72%, MaxNodeShare 0.5478, Entropy 0.4802; actual final actor/critic LR 9.999999999999999e-05/9.999999999999999e-05 and alpha LR 0.0003 at epoch 4000. Compare with old K12-A SAC Reward 0.6508±0.1006; raw curves are in Fig1/Fig2/Fig8 and the answer follows the observed data above without post-hoc selection.
+
+**Q6. DDQN-Original vs Standard-DQN-Original under the same restored configuration?** Ep3501–4000: DDQN Reward 0.5514±0.1184, SR 52.40%, L 174.46 ms, SLE 0.3183, JointSat95 3.90%; Standard DQN Reward 0.4590±0.1449, SR 45.60%, L 213.84 ms, SLE 0.2366, JointSat95 2.08%. Δ(DDQN−DQN): Reward 0.0925, SR 6.80 pp, SLE 0.0817. Target implementation validation T08 (Standard vs Double target differs): see audit. Both use 240 actions, feasible mask, N-step5, hidden[256,256], LR 1e-4→3e-5, eps 1→0.05; no Dueling/Prioritized.
+
+**Q7. Unified 4000-episode fair comparison (Ep3501–4000, all six algorithms)?**
+Reward: DDPG-Continue6000 0.7606 > TD3-Continue6000 0.7519 > PPO-Continue6000 0.7343 > SAC-Original 0.6493 > DDQN-Original 0.5514 > DQN-Original 0.4590. SR: SAC-Original 55.00% > DDPG-Continue6000 54.00% > DDQN-Original 52.40% > PPO-Continue6000 52.00% > DQN-Original 45.60% > TD3-Continue6000 39.80%. L_success: DQN-Original 213.84 ms > DDQN-Original 174.46 ms > SAC-Original 134.93 ms > PPO-Continue6000 95.87 ms > DDPG-Continue6000 86.13 ms > TD3-Continue6000 83.85 ms. SLE: DDPG-Continue6000 0.4354 > PPO-Continue6000 0.4078 > SAC-Original 0.3830 > TD3-Continue6000 0.3229 > DDQN-Original 0.3183 > DQN-Original 0.2366. JointSat95: TD3-Continue6000 68.10% > DDPG-Continue6000 63.27% > PPO-Continue6000 6.24% > SAC-Original 4.72% > DDQN-Original 3.90% > DQN-Original 2.08%.
+
+| Algorithm | Route | Reward mean | Reward std | SR% | L_success(ms) | Cum latency succ(ms) | SLE | MeanP(W) | MeanB(MHz) | PowerSat95 | BwSat95 | JointSat95 | MaxNodeShare | Entropy | M200 trend |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| PPO-Continue6000 | B | 0.7343 | 0.0679 | 52.00 | 95.87 | 4279.09 | 0.4078 | 0.1596 | 8.9506 | 21.28% | 25.68% | 6.24% | 0.5660 | 0.5306 | 0.0060 |
+| SAC-Original | A | 0.6493 | 0.1231 | 55.00 | 134.93 | 6485.47 | 0.3830 | 0.1370 | 6.9528 | 18.69% | 26.33% | 4.72% | 0.5478 | 0.4802 | -0.0129 |
+| DDQN-Original | A | 0.5514 | 0.1184 | 52.40 | 174.46 | 7921.68 | 0.3183 | 0.1268 | 5.7666 | 27.18% | 13.81% | 3.90% | 0.4886 | 0.5923 | 0.0007 |
+| DDPG-Continue6000 | B | 0.7606 | 0.0701 | 54.00 | 86.13 | 4097.04 | 0.4354 | 0.1729 | 9.2091 | 72.45% | 78.66% | 63.27% | 0.6598 | 0.3975 | 0.0051 |
+| DQN-Original | A | 0.4590 | 0.1449 | 45.60 | 213.84 | 9445.34 | 0.2366 | 0.1327 | 4.5707 | 29.82% | 7.40% | 2.08% | 0.6328 | 0.4306 | -0.0278 |
+| TD3-Continue6000 | B | 0.7519 | 0.0666 | 39.80 | 83.85 | 2746.90 | 0.3229 | 0.1720 | 9.4832 | 69.72% | 87.19% | 68.10% | 0.7167 | 0.3413 | 0.0199 |
+
+**Q8. Actual endpoints (PPO/DDPG/TD3=6000 merged, SAC/DDQN/DQN=4000) ranking with budget caveat?**
+Reward: DDPG-Continue6000 0.7866 > TD3-Continue6000 0.7750 > PPO-Continue6000 0.7532 > SAC-Original 0.6493 > DDQN-Original 0.5514 > DQN-Original 0.4590. SR: SAC-Original 55.00% > DDQN-Original 52.40% > DDPG-Continue6000 51.20% > PPO-Continue6000 50.20% > DQN-Original 45.60% > TD3-Continue6000 42.40%. SLE: DDPG-Continue6000 0.4298 > PPO-Continue6000 0.4047 > SAC-Original 0.3830 > TD3-Continue6000 0.3535 > DDQN-Original 0.3183 > DQN-Original 0.2366. Budget caveat: Route B algorithms have 2000 new episodes (merged 6000 including K12-A prefix), Route A algorithms have 4000 new episodes; endpoint ranking is not equal-budget.
+
+| Algorithm | Route | Endpoint | Window | Reward mean | Reward std | SR% | L_success(ms) | Cum latency succ(ms) | SLE | MeanP(W) | MeanB(MHz) | PowerSat95 | BwSat95 | JointSat95 | MaxNodeShare | Entropy |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| PPO-Continue6000 | B | 6000 | 5501-6000 | 0.7532 | 0.0681 | 50.20 | 86.14 | 3951.80 | 0.4047 | 0.1742 | 9.0426 | 36.41% | 23.50% | 11.05% | 0.6025 | 0.4763 |
+| SAC-Original | A | 4000 | 3501-4000 | 0.6493 | 0.1231 | 55.00 | 134.93 | 6485.47 | 0.3830 | 0.1370 | 6.9528 | 18.69% | 26.33% | 4.72% | 0.5478 | 0.4802 |
+| DDQN-Original | A | 4000 | 3501-4000 | 0.5514 | 0.1184 | 52.40 | 174.46 | 7921.68 | 0.3183 | 0.1268 | 5.7666 | 27.18% | 13.81% | 3.90% | 0.4886 | 0.5923 |
+| DDPG-Continue6000 | B | 6000 | 5501-6000 | 0.7866 | 0.0655 | 51.20 | 71.38 | 3322.81 | 0.4298 | 0.1728 | 9.6474 | 73.79% | 89.90% | 70.38% | 0.6515 | 0.3756 |
+| DQN-Original | A | 4000 | 3501-4000 | 0.4590 | 0.1449 | 45.60 | 213.84 | 9445.34 | 0.2366 | 0.1327 | 4.5707 | 29.82% | 7.40% | 2.08% | 0.6328 | 0.4306 |
+| TD3-Continue6000 | B | 6000 | 5501-6000 | 0.7750 | 0.0647 | 42.40 | 73.87 | 2741.05 | 0.3535 | 0.1830 | 9.7730 | 82.75% | 94.68% | 82.13% | 0.7337 | 0.2837 |
+
+**Q9. Route B PPO-Continue6000 continuation Ep4000→6000: before vs after windows and late degradation/concentration?**
+Windows: 3501-4000: Reward 0.7343±0.0679, SR 52.00%, L 95.87 ms, SLE 0.4078, MeanP 0.1596 W, MeanB 8.9506 MHz, JointSat95 6.24%, MaxNodeShare 0.5660, Entropy 0.5306; 4001-4500: Reward 0.7407±0.0668, SR 49.40%, L 92.19 ms, SLE 0.3915, MeanP 0.1690 W, MeanB 8.9135 MHz, JointSat95 6.96%, MaxNodeShare 0.5763, Entropy 0.5066; 4501-5000: Reward 0.7505±0.0691, SR 53.80%, L 87.98 ms, SLE 0.4315, MeanP 0.1672 W, MeanB 8.8501 MHz, JointSat95 6.51%, MaxNodeShare 0.5779, Entropy 0.4958; 5001-5500: Reward 0.7528±0.0638, SR 51.80%, L 89.34 ms, SLE 0.4139, MeanP 0.1680 W, MeanB 9.0497 MHz, JointSat95 8.37%, MaxNodeShare 0.5913, Entropy 0.4900; 5501-6000: Reward 0.7532±0.0681, SR 50.20%, L 86.14 ms, SLE 0.4047, MeanP 0.1742 W, MeanB 9.0426 MHz, JointSat95 11.05%, MaxNodeShare 0.6025, Entropy 0.4763. Focus Δ(Ep5501–6000 − Ep3501–4000): Reward 0.0189, SR -1.80 pp, L -9.73 ms, SLE -0.0031, JointSat95 4.81 pp, MaxNodeShare 0.0365, Entropy -0.0544. These observations (including any degradation/concentration/saturation) are reported, not adjusted by retuning.
+
+**Q10. Route B DDPG-Continue6000 continuation Ep4000→6000: before vs after windows and late degradation/concentration?**
+Windows: 3501-4000: Reward 0.7606±0.0701, SR 54.00%, L 86.13 ms, SLE 0.4354, MeanP 0.1729 W, MeanB 9.2091 MHz, JointSat95 63.27%, MaxNodeShare 0.6598, Entropy 0.3975; 4001-4500: Reward 0.7701±0.0637, SR 50.00%, L 80.18 ms, SLE 0.4098, MeanP 0.1799 W, MeanB 9.8014 MHz, JointSat95 79.13%, MaxNodeShare 0.6591, Entropy 0.3685; 4501-5000: Reward 0.7944±0.0582, SR 53.60%, L 70.70 ms, SLE 0.4507, MeanP 0.1753 W, MeanB 9.8180 MHz, JointSat95 77.62%, MaxNodeShare 0.6493, Entropy 0.3688; 5001-5500: Reward 0.7900±0.0613, SR 47.80%, L 70.45 ms, SLE 0.4022, MeanP 0.1825 W, MeanB 9.8158 MHz, JointSat95 82.98%, MaxNodeShare 0.6568, Entropy 0.3674; 5501-6000: Reward 0.7866±0.0655, SR 51.20%, L 71.38 ms, SLE 0.4298, MeanP 0.1728 W, MeanB 9.6474 MHz, JointSat95 70.38%, MaxNodeShare 0.6515, Entropy 0.3756. Focus Δ(Ep5501–6000 − Ep3501–4000): Reward 0.0260, SR -2.80 pp, L -14.74 ms, SLE -0.0056, JointSat95 7.11 pp, MaxNodeShare -0.0083, Entropy -0.0219. These observations (including any degradation/concentration/saturation) are reported, not adjusted by retuning.
+
+**Q11. Route B TD3-Continue6000 continuation Ep4000→6000: before vs after windows and late degradation/concentration?**
+Windows: 3501-4000: Reward 0.7519±0.0666, SR 39.80%, L 83.85 ms, SLE 0.3229, MeanP 0.1720 W, MeanB 9.4832 MHz, JointSat95 68.10%, MaxNodeShare 0.7167, Entropy 0.3413; 4001-4500: Reward 0.7577±0.0690, SR 35.40%, L 75.93 ms, SLE 0.2935, MeanP 0.1749 W, MeanB 9.7600 MHz, JointSat95 75.03%, MaxNodeShare 0.7542, Entropy 0.2675; 4501-5000: Reward 0.7724±0.0636, SR 39.60%, L 73.24 ms, SLE 0.3307, MeanP 0.1819 W, MeanB 9.7381 MHz, JointSat95 80.27%, MaxNodeShare 0.7524, Entropy 0.2669; 5001-5500: Reward 0.7680±0.0607, SR 38.40%, L 76.83 ms, SLE 0.3176, MeanP 0.1824 W, MeanB 9.7418 MHz, JointSat95 80.68%, MaxNodeShare 0.7661, Entropy 0.2513; 5501-6000: Reward 0.7750±0.0647, SR 42.40%, L 73.87 ms, SLE 0.3535, MeanP 0.1830 W, MeanB 9.7730 MHz, JointSat95 82.13%, MaxNodeShare 0.7337, Entropy 0.2837. Focus Δ(Ep5501–6000 − Ep3501–4000): Reward 0.0232, SR 2.60 pp, L -9.98 ms, SLE 0.0306, JointSat95 14.03 pp, MaxNodeShare 0.0171, Entropy -0.0576. These observations (including any degradation/concentration/saturation) are reported, not adjusted by retuning.
+
+**Q12. Route B overall continuation effect across PPO/DDPG/TD3?** PPO-Continue6000: focus Reward Δ0.0189, SR Δ-1.80 pp, SLE Δ-0.0031, JointSat95 Δ4.81 pp; DDPG-Continue6000: focus Reward Δ0.0260, SR Δ-2.80 pp, SLE Δ-0.0056, JointSat95 Δ7.11 pp; TD3-Continue6000: focus Reward Δ0.0232, SR Δ2.60 pp, SLE Δ0.0306, JointSat95 Δ14.03 pp; Intermediate windows are listed in the Route B table and Fig3/Fig9.
+
+**Q13. Resource optimization and saturation behavior?** PPO-Continue6000 (unified4000): MeanP 0.1596 W, MeanB 8.9506 MHz, PowerSat95 21.28%, BwSat95 25.68%, JointSat95 6.24%, MaxNodeShare 0.5660, Entropy 0.5306; SAC-Original (unified4000): MeanP 0.1370 W, MeanB 6.9528 MHz, PowerSat95 18.69%, BwSat95 26.33%, JointSat95 4.72%, MaxNodeShare 0.5478, Entropy 0.4802; DDQN-Original (unified4000): MeanP 0.1268 W, MeanB 5.7666 MHz, PowerSat95 27.18%, BwSat95 13.81%, JointSat95 3.90%, MaxNodeShare 0.4886, Entropy 0.5923; DDPG-Continue6000 (unified4000): MeanP 0.1729 W, MeanB 9.2091 MHz, PowerSat95 72.45%, BwSat95 78.66%, JointSat95 63.27%, MaxNodeShare 0.6598, Entropy 0.3975; DQN-Original (unified4000): MeanP 0.1327 W, MeanB 4.5707 MHz, PowerSat95 29.82%, BwSat95 7.40%, JointSat95 2.08%, MaxNodeShare 0.6328, Entropy 0.4306; TD3-Continue6000 (unified4000): MeanP 0.1720 W, MeanB 9.4832 MHz, PowerSat95 69.72%, BwSat95 87.19%, JointSat95 68.10%, MaxNodeShare 0.7167, Entropy 0.3413; Actual endpoints show the same statistics in the endpoint table; saturation trends and concentration are visualized in Fig7 and reported without suppressing P/B maxima or altering action bounds.
+
+**Q14. Stability/trend/last-row optimizer and exploration state?** PPO-Continue6000: Reward std 0.0679, M200 trend(last500) 0.0060, eps None, alpha None, last LR actor/critic None/None, alpha LR None, global_step 270108, updates 131, termination_reasons {"premature_stop": 26, "out_of_bounds": 179, "success": 260, "step_cap": 35}; SAC-Original: Reward std 0.1231, M200 trend(last500) -0.0129, eps None, alpha 0.0009999999310821295, last LR actor/critic 9.999999999999999e-05/9.999999999999999e-05, alpha LR 0.0003, global_step 289990, updates 71998, termination_reasons {"success": 275, "step_cap": 60, "out_of_bounds": 129, "premature_stop": 36}; DDQN-Original: Reward std 0.1184, M200 trend(last500) 0.0007, eps 0.050000000000000044, alpha None, last LR actor/critic 2.9999999999999997e-05/2.9999999999999997e-05, alpha LR None, global_step 272010, updates 67502, termination_reasons {"success": 262, "out_of_bounds": 171, "premature_stop": 32, "step_cap": 35}; DDPG-Continue6000: Reward std 0.0701, M200 trend(last500) 0.0051, eps 0.050000000000000044, alpha None, last LR actor/critic None/None, alpha LR None, global_step 276362, updates 68591, termination_reasons {"success": 270, "out_of_bounds": 154, "step_cap": 42, "premature_stop": 34}; DQN-Original: Reward std 0.1449, M200 trend(last500) -0.0278, eps 0.050000000000000044, alpha None, last LR actor/critic 2.9999999999999997e-05/2.9999999999999997e-05, alpha LR None, global_step 269524, updates 66881, termination_reasons {"out_of_bounds": 201, "success": 228, "step_cap": 27, "premature_stop": 44}; TD3-Continue6000: Reward std 0.0666, M200 trend(last500) 0.0199, eps 0.050000000000000044, alpha None, last LR actor/critic None/None, alpha LR None, global_step 231736, updates 57435, termination_reasons {"out_of_bounds": 281, "success": 199, "premature_stop": 20}; all histories finite (no NaN/Inf).
+
+**Q15. Best training-only algorithm/route and practical reading?** On unified Ep3501–4000, best Reward is DDPG-Continue6000 (0.7606), best SR is SAC-Original (55.00%), best SLE is DDPG-Continue6000 (0.4354). Resource saturation and concentration differ materially across algorithms (see table), so a higher training reward/SR can coexist with heavy P/B saturation or node concentration (Fig7). Practical implication: use these as training-only diagnostics for subsequent closed-loop evaluation selection, not as closed-loop deployment claims.
+
+**Q16. Limitations and engineering integrity?** (1) Route A restores several hyperparameters jointly; no single-factor attribution. (2) Single seed (42); no confidence intervals/significance testing. (3) Training-only metrics; no Dev-300/C1/Val-Seen/Val-Unseen or other closed-loop evaluation; not a closed-loop performance claim. (4) No full counterfactual/deterministic offline diagnostic and no resumed prior 90-min diagnostic workflow. (5) Action space (joint (m,P,B), P∈[0.05,0.2]W, B∈[2,10]MHz, 240 discrete actions), 159-d state, 10 MEC, frozen expert pool/predictors, channel/pathloss/latency/energy/feasibility/400ms and K10-A reward G=0.1*S+0.9*(1-L/400), gamma1 unchanged; no fixed-resource restore, no average budgets/penalties/extra rules/heuristics. (6) Engineering audits: validation 14/14 pass=True; Route B resume checkpoint audit pass=True; continuation smoke pass=True; Route B integrity/prefix pass=True; LR all exact=True; reward identity all pass=True; completeness/task sequence/no-dup pass=True; source K12-A unchanged=True; total new 18000/18000, merged 30000/30000. Detailed evidence in audit/, data/, final_status/.
+
+## Actual training tables
+
+### Unified Ep3501–4000 all six
+
+| Algorithm | Route | Reward mean | Reward std | SR% | L_success(ms) | Cum latency succ(ms) | SLE | MeanP(W) | MeanB(MHz) | PowerSat95 | BwSat95 | JointSat95 | MaxNodeShare | Entropy | M200 trend |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| PPO-Continue6000 | B | 0.7343 | 0.0679 | 52.00 | 95.87 | 4279.09 | 0.4078 | 0.1596 | 8.9506 | 21.28% | 25.68% | 6.24% | 0.5660 | 0.5306 | 0.0060 |
+| SAC-Original | A | 0.6493 | 0.1231 | 55.00 | 134.93 | 6485.47 | 0.3830 | 0.1370 | 6.9528 | 18.69% | 26.33% | 4.72% | 0.5478 | 0.4802 | -0.0129 |
+| DDQN-Original | A | 0.5514 | 0.1184 | 52.40 | 174.46 | 7921.68 | 0.3183 | 0.1268 | 5.7666 | 27.18% | 13.81% | 3.90% | 0.4886 | 0.5923 | 0.0007 |
+| DDPG-Continue6000 | B | 0.7606 | 0.0701 | 54.00 | 86.13 | 4097.04 | 0.4354 | 0.1729 | 9.2091 | 72.45% | 78.66% | 63.27% | 0.6598 | 0.3975 | 0.0051 |
+| DQN-Original | A | 0.4590 | 0.1449 | 45.60 | 213.84 | 9445.34 | 0.2366 | 0.1327 | 4.5707 | 29.82% | 7.40% | 2.08% | 0.6328 | 0.4306 | -0.0278 |
+| TD3-Continue6000 | B | 0.7519 | 0.0666 | 39.80 | 83.85 | 2746.90 | 0.3229 | 0.1720 | 9.4832 | 69.72% | 87.19% | 68.10% | 0.7167 | 0.3413 | 0.0199 |
+
+### Actual endpoint last500
+
+| Algorithm | Route | Endpoint | Window | Reward mean | Reward std | SR% | L_success(ms) | Cum latency succ(ms) | SLE | MeanP(W) | MeanB(MHz) | PowerSat95 | BwSat95 | JointSat95 | MaxNodeShare | Entropy |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| PPO-Continue6000 | B | 6000 | 5501-6000 | 0.7532 | 0.0681 | 50.20 | 86.14 | 3951.80 | 0.4047 | 0.1742 | 9.0426 | 36.41% | 23.50% | 11.05% | 0.6025 | 0.4763 |
+| SAC-Original | A | 4000 | 3501-4000 | 0.6493 | 0.1231 | 55.00 | 134.93 | 6485.47 | 0.3830 | 0.1370 | 6.9528 | 18.69% | 26.33% | 4.72% | 0.5478 | 0.4802 |
+| DDQN-Original | A | 4000 | 3501-4000 | 0.5514 | 0.1184 | 52.40 | 174.46 | 7921.68 | 0.3183 | 0.1268 | 5.7666 | 27.18% | 13.81% | 3.90% | 0.4886 | 0.5923 |
+| DDPG-Continue6000 | B | 6000 | 5501-6000 | 0.7866 | 0.0655 | 51.20 | 71.38 | 3322.81 | 0.4298 | 0.1728 | 9.6474 | 73.79% | 89.90% | 70.38% | 0.6515 | 0.3756 |
+| DQN-Original | A | 4000 | 3501-4000 | 0.4590 | 0.1449 | 45.60 | 213.84 | 9445.34 | 0.2366 | 0.1327 | 4.5707 | 29.82% | 7.40% | 2.08% | 0.6328 | 0.4306 |
+| TD3-Continue6000 | B | 6000 | 5501-6000 | 0.7750 | 0.0647 | 42.40 | 73.87 | 2741.05 | 0.3535 | 0.1830 | 9.7730 | 82.75% | 94.68% | 82.13% | 0.7337 | 0.2837 |
+
+## Figures 1–9
+
+- Fig1: `plots/fig1_routeA_old_vs_new_reward_m100_m200.png` — 2×3 M100/M200 old-vs-new SAC/DDQN/DQN Reward x0–4000 (reward y0.4–0.8 + full-range extra if exceeded).
+- Fig2: `plots/fig2_routeA_restored_training_curves_m200.png` — 3×3 SAC/DDQN/DQN × Reward/SR/Latency M200.
+- Fig3: `plots/fig3_routeB_continuation_m200_metrics_ep1_6000.png` — 1×3 PPO/DDPG/TD3 M200 metrics Ep1–6000, vertical line at4000, no window reset.
+- Fig4: `plots/fig4_all_six_reward_m100_m150_m200_to_actual_endpoints.png` — 1×3 Reward M100/M150/M200 all six x0–6000 (RouteB to6000, RouteA to4000, no extrapolation).
+- Fig5: `plots/fig5_all_six_m200_metrics_to_actual_endpoints.png` — 1×3 six-algo M200 Reward/SR/Latency.
+- Fig6: `plots/fig6_old_k12a_vs_new_k12b_six_m200_unified_ep1_4000.png` — 2×3 old K12-A six vs new K12-B six unified0–4000.
+- Fig7: `plots/fig7_resource_curves_meanP_meanB_jointSat95_m200_to_endpoints.png` — 1×3 MeanP y0.05–0.2 W, MeanB y2–10 MHz, JointSat95 y0–100% six to endpoints.
+- Fig8: `plots/fig8_routeA_last500_old_vs_new_bars.png` — 2×2 SAC/DDQN/DQN old-vs-new labeled bars Reward/SR/Latency/SLE Ep3501–4000.
+- Fig9: `plots/fig9_routeB_last500_ep3501_4000_vs_ep5501_6000_bars.png` — 2×2 PPO/DDPG/TD3 labeled bars Ep3501–4000 vs Ep5501–6000.
+- All figures: PNG 300dpi + PDF + source CSV + reproducible script in `plots/` and `plots/source/`; algorithm colors PPO dark blue, SAC green, DDPG red, DDQN purple, DQN orange, TD3 dark gray-blue; solid lines lw2.0–2.2; white background; no secondary smoothing.
+
+## Evidence and final status files
+
+- `final_status/acceptance_checklist.json` (21 conditions), `completion_manifest.json`, `final_audit.json`, `checkpoint_manifest.csv/json`, `GITHUB_VERIFY.json`, `REPRODUCE.md`.
+- `audit/`: hyperparameter audit, Route B resume checkpoint audit, validation report, continuation smoke, LR audits, reward identity audit, completeness task sequence audit, Route B post-train integrity audit.
+- `data/`: unified4000_all_six.csv, final_actual_endpoint_metrics.csv, routeA_old_vs_new_last500.csv, routeB_continuation_windows.csv, lr_audit_all_six.csv, resource_saturation_and_stability.csv.
+- `training/`: per-algorithm history.csv.gz, rolling_windows.csv.gz, run_manifest.json, effective_config_*.json, resume_origin_*.json; raw histories/checkpoints remain on server `/data/citynav_mec/runs/p9_k/k12_joint_b/`.
+- GitHub remote verification: {"remote_verified": false}.
+

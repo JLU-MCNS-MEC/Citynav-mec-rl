@@ -1,0 +1,107 @@
+{
+  "time": "2026-12-30 21:32:44",
+  "experiment": "K12-Joint-B",
+  "all_checks_summary": {
+    "validation_14_pass": true,
+    "resume_audit_pass": true,
+    "continuation_smoke_pass": true,
+    "route_b_integrity_pass": true,
+    "lr_all_exact": true,
+    "reward_identity_all_pass": true,
+    "completeness_all_pass": true,
+    "source_k12a_unchanged": true,
+    "prefix_byte_identical": true,
+    "figures_1_9_present": true,
+    "figures_missing": [],
+    "required_metrics_fields_all_present": false,
+    "scope_flags_ok": true,
+    "counters_non_reset": true
+  },
+  "counts": {
+    "route_a_new": 0,
+    "route_b_new": 6000,
+    "total_new": 18000,
+    "merged_total": 30000
+  },
+  "endpoints": {
+    "ppo": {
+      "route": "B",
+      "endpoint": 6000,
+      "new_episodes": 2000,
+      "rows": 6000
+    },
+    "sac": {
+      "route": "A",
+      "endpoint": 4000,
+      "new_episodes": 4000,
+      "rows": 4000
+    },
+    "ddqn": {
+      "route": "A",
+      "endpoint": 4000,
+      "new_episodes": 4000,
+      "rows": 4000
+    },
+    "ddpg": {
+      "route": "B",
+      "endpoint": 6000,
+      "new_episodes": 2000,
+      "rows": 6000
+    },
+    "dqn": {
+      "route": "A",
+      "endpoint": 4000,
+      "new_episodes": 4000,
+      "rows": 4000
+    },
+    "td3": {
+      "route": "B",
+      "endpoint": 6000,
+      "new_episodes": 2000,
+      "rows": 6000
+    }
+  },
+  "scope_exclusions": {
+    "closed_loop_evaluation": false,
+    "dev300_c1_val_seen_val_unseen": false,
+    "full_counterfactual_or_deterministic_offline_diagnostic": false,
+    "fixed_max_resource_training": false,
+    "average_resource_budgets_or_penalties": false,
+    "extra_heuristics_or_passive_suppression": false
+  },
+  "audits": {
+    "pretrain_validation": {
+      "all_pass": true
+    },
+    "route_b_resume_checkpoint_audit": {
+      "all_pass": true
+    },
+    "route_b_continuation_smoke": {
+      "all_pass": true
+    },
+    "final_lr_audit": {
+      "all_pass": null
+    },
+    "final_reward_identity_audit": {
+      "all_pass": true
+    },
+    "completeness_task_sequence_audit": {
+      "all_pass": true
+    },
+    "route_b_integrity": {
+      "all_pass": true
+    },
+    "route_a_post_train": {
+      "all_pass": true
+    }
+  },
+  "checkpoint_manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_b/final_status/checkpoint_manifest.json",
+  "report": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_b/K12_JOINT_B_FINAL_REPORT.md",
+  "github_verify": {
+    "time": "2026-12-30 21:31:40",
+    "experiment": "K12-Joint-B",
+    "remote_verified": false,
+    "status": "pending_stage5_push",
+    "stages": {}
+  }
+}
