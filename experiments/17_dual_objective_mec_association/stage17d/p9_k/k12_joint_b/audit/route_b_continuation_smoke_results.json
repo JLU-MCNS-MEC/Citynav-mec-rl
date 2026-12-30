@@ -1,0 +1,85 @@
+{
+  "time": "2026-12-30 17:42:10",
+  "algos": {
+    "ppo": {
+      "checks": {
+        "rc0": true,
+        "history_rows_4005": true,
+        "prefix_bytes_identical_to_source": true,
+        "new_episodes_4001_4005": true,
+        "new_tasks_match_mapping": true,
+        "lr_continuity_exact": true,
+        "epsilon_floor_0p05": true,
+        "updates_ge1": true,
+        "resume_origin_present": true,
+        "resume_origin_ckpt_sha_match": true,
+        "source_checkpoint_unchanged": true,
+        "no_formal_dir_pollution": true
+      },
+      "lr_values": [
+        0.0001
+      ],
+      "epsilon_values": [],
+      "updates": 4,
+      "history_rows": 4005,
+      "rc": 0,
+      "stderr_tail": "me/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_b/scripts/j_train.py:210: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n  if float(p.sum()) < 1e-12:\n",
+      "dir": "/data/citynav_mec/runs/p9_k/k12_joint_b/smoke/val_routeB_ppo"
+    },
+    "ddpg": {
+      "checks": {
+        "rc0": true,
+        "history_rows_4005": true,
+        "prefix_bytes_identical_to_source": true,
+        "new_episodes_4001_4005": true,
+        "new_tasks_match_mapping": true,
+        "lr_continuity_exact": true,
+        "epsilon_floor_0p05": true,
+        "updates_ge1": true,
+        "resume_origin_present": true,
+        "resume_origin_ckpt_sha_match": true,
+        "source_checkpoint_unchanged": true,
+        "no_formal_dir_pollution": true
+      },
+      "lr_values": [
+        5e-05
+      ],
+      "epsilon_values": [
+        0.05
+      ],
+      "updates": 147,
+      "history_rows": 4005,
+      "rc": 0,
+      "stderr_tail": "me/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_b/scripts/j_train.py:293: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n  if float(p.sum()) < 1e-12:\n",
+      "dir": "/data/citynav_mec/runs/p9_k/k12_joint_b/smoke/val_routeB_ddpg"
+    },
+    "td3": {
+      "checks": {
+        "rc0": true,
+        "history_rows_4005": true,
+        "prefix_bytes_identical_to_source": true,
+        "new_episodes_4001_4005": true,
+        "new_tasks_match_mapping": true,
+        "lr_continuity_exact": true,
+        "epsilon_floor_0p05": true,
+        "updates_ge1": true,
+        "resume_origin_present": true,
+        "resume_origin_ckpt_sha_match": true,
+        "source_checkpoint_unchanged": true,
+        "no_formal_dir_pollution": true
+      },
+      "lr_values": [
+        0.0001
+      ],
+      "epsilon_values": [
+        0.05
+      ],
+      "updates": 79,
+      "history_rows": 4005,
+      "rc": 0,
+      "stderr_tail": "me/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_b/scripts/j_train.py:293: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n  if float(p.sum()) < 1e-12:\n",
+      "dir": "/data/citynav_mec/runs/p9_k/k12_joint_b/smoke/val_routeB_td3"
+    }
+  },
+  "all_pass": true
+}

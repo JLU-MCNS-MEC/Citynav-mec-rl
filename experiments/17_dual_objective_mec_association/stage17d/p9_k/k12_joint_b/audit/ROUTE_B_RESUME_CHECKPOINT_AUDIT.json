@@ -1,0 +1,301 @@
+{
+  "time": "2026-12-30 17:30:23",
+  "reference_A_commit": "bef20c2e999ced9dfa53328c4b68988af76a4bfa",
+  "algorithms": {
+    "ppo": {
+      "source_checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-PPO-LR5-Decay/last.pt",
+      "checkpoint_exists": true,
+      "checkpoint_sha256": "2b6ef4f863796ee165d778f7b04f3db6372d2a7a43c5c3f9154d36812b0b8534",
+      "checkpoint_size_bytes": 5207523,
+      "stage_4000_sha256": "82c3bbcb911e8775ced39abf7f4f01f6b6e906045bbe2966f0c05811b15f8e02",
+      "source_history": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-PPO-LR5-Decay/history.jsonl",
+      "source_history_sha256": "f6d0a95d9056dab35cf66c1283d5940d256ae7b019615a7713636612a8abb4cd",
+      "source_history_rows": 4000,
+      "checks": {
+        "episode_4000": true,
+        "algorithm_match": true,
+        "task_id_match": true,
+        "state_dim_159": true,
+        "hidden_match": true,
+        "ppo_rollout_buffer_restored": true,
+        "policy_modules_present": true,
+        "optimizer_states_present": true,
+        "rng_states_present": true,
+        "hist_sr_present": true,
+        "counters_present": true,
+        "target_network_params_equal_online_at_snapshot": true,
+        "history_4000_contiguous": true,
+        "history_task_order_matches_mapping_first4000": true,
+        "stage_4000_exists": true
+      },
+      "checkpoint_meta": {
+        "schema": "k12_joint_a_checkpoint_v1",
+        "experiment": "K12-Joint-A",
+        "algorithm": "ppo",
+        "task_id": "ppo_joint_a",
+        "episode": 4000,
+        "global_step": 270108,
+        "updates": 131,
+        "hidden_dims": [
+          256,
+          256
+        ],
+        "state_dim": 159,
+        "action_space": "joint_3var",
+        "action_dim": "hybrid_10x2cont",
+        "counters": {
+          "critic_updates": 0,
+          "actor_updates": 0,
+          "target_updates": 0
+        },
+        "fresh_episode0_seed42": true
+      },
+      "config_snapshot": {
+        "hidden_dims": [
+          256,
+          256
+        ],
+        "fixed_lr": null,
+        "lr_start": 0.0005,
+        "lr_end": 0.0001,
+        "lr_schedule_episodes": 4000,
+        "episodes": 6000,
+        "update_every": null
+      },
+      "buffer": {
+        "type": "JointPPOBuffer",
+        "length_at_checkpoint": 1820,
+        "keys": [
+          "done",
+          "log_scale_b",
+          "log_scale_p",
+          "logp",
+          "mask",
+          "mec",
+          "r",
+          "s",
+          "s2",
+          "u_b",
+          "u_p",
+          "val",
+          "z_b",
+          "z_p"
+        ],
+        "note": "partial rollout preserved from Ep4000 checkpoint; resumed and continued without reset"
+      },
+      "policy_modules": {
+        "ac": 10
+      },
+      "optimizer_state_entries": {
+        "opt": 10
+      },
+      "rng_summary": {
+        "rng": 4,
+        "torch": 5056,
+        "cuda": 1,
+        "numpy": 5,
+        "python": 3
+      },
+      "history_first_last": {
+        "first": 1,
+        "last": 4000,
+        "first_task": "cambridge_block_12:11971",
+        "last_task": "cambridge_block_20:16751"
+      },
+      "pass": true
+    },
+    "ddpg": {
+      "source_checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-DDPG-D2-B64/last.pt",
+      "checkpoint_exists": true,
+      "checkpoint_sha256": "4a8709f967cb93614999a06da4c00d998356b243e1648fdeb2e21cc8ab8d3562",
+      "checkpoint_size_bytes": 109100757,
+      "stage_4000_sha256": "ebb911fefb78ac7ecd126e07b34fded2c2ea4bb07d1b4db0e6701ed02649ab6e",
+      "source_history": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-DDPG-D2-B64/history.jsonl",
+      "source_history_sha256": "ed2993652cfc69d8ea76893d286c364de29b404137e03a69492d345e3991c85b",
+      "source_history_rows": 4000,
+      "checks": {
+        "episode_4000": true,
+        "algorithm_match": true,
+        "task_id_match": true,
+        "state_dim_159": true,
+        "hidden_match": true,
+        "replay_restored": true,
+        "policy_modules_present": true,
+        "optimizer_states_present": true,
+        "rng_states_present": true,
+        "hist_sr_present": true,
+        "counters_present": true,
+        "target_network_params_equal_online_at_snapshot": true,
+        "target_network_shapes_match": true,
+        "history_4000_contiguous": true,
+        "history_task_order_matches_mapping_first4000": true,
+        "stage_4000_exists": true
+      },
+      "checkpoint_meta": {
+        "schema": "k12_joint_a_checkpoint_v1",
+        "experiment": "K12-Joint-A",
+        "algorithm": "ddpg",
+        "task_id": "ddpg_joint_a",
+        "episode": 4000,
+        "global_step": 276362,
+        "updates": 68591,
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "state_dim": 159,
+        "action_space": "joint_3var",
+        "action_dim": "hybrid_10x2cont",
+        "counters": {
+          "critic_updates": 68591,
+          "actor_updates": 68591,
+          "target_updates": 0
+        },
+        "fresh_episode0_seed42": true
+      },
+      "config_snapshot": {
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "fixed_lr": 5e-05,
+        "lr_start": null,
+        "lr_end": null,
+        "lr_schedule_episodes": null,
+        "episodes": 6000,
+        "update_every": 4
+      },
+      "buffer": {
+        "type": "JointReplay",
+        "capacity": 50000,
+        "size": 50000,
+        "ptr": 26362,
+        "rng_state_present": true
+      },
+      "policy_modules": {
+        "pi": 10,
+        "pit": 10,
+        "q": 8,
+        "qt": 8
+      },
+      "optimizer_state_entries": {
+        "opt_q": 8,
+        "opt_pi": 10
+      },
+      "rng_summary": {
+        "rng": 4,
+        "torch": 5056,
+        "cuda": 1,
+        "numpy": 5,
+        "python": 3
+      },
+      "history_first_last": {
+        "first": 1,
+        "last": 4000,
+        "first_task": "cambridge_block_12:11971",
+        "last_task": "cambridge_block_20:16751"
+      },
+      "pass": true
+    },
+    "td3": {
+      "source_checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-TD3-T0/last.pt",
+      "checkpoint_exists": true,
+      "checkpoint_sha256": "204f71af254113cde06661cbd9c7dc2920e75e1c49661046c9559615d0596207",
+      "checkpoint_size_bytes": 111910427,
+      "stage_4000_sha256": "524da27b947c7ec40a4fbeb99e63f4c70e0487d6d0420cd61a560483c7b7fcf8",
+      "source_history": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-TD3-T0/history.jsonl",
+      "source_history_sha256": "1ede94a455d697d3be4bd2a40f3aa9d529d48540bc45b25096bf02fb89b02365",
+      "source_history_rows": 4000,
+      "checks": {
+        "episode_4000": true,
+        "algorithm_match": true,
+        "task_id_match": true,
+        "state_dim_159": true,
+        "hidden_match": true,
+        "replay_restored": true,
+        "policy_modules_present": true,
+        "optimizer_states_present": true,
+        "rng_states_present": true,
+        "hist_sr_present": true,
+        "counters_present": true,
+        "target_network_params_equal_online_at_snapshot": true,
+        "target_network_shapes_match": true,
+        "history_4000_contiguous": true,
+        "history_task_order_matches_mapping_first4000": true,
+        "stage_4000_exists": true
+      },
+      "checkpoint_meta": {
+        "schema": "k12_joint_a_checkpoint_v1",
+        "experiment": "K12-Joint-A",
+        "algorithm": "td3",
+        "task_id": "td3_joint_a",
+        "episode": 4000,
+        "global_step": 231736,
+        "updates": 57435,
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "state_dim": 159,
+        "action_space": "joint_3var",
+        "action_dim": "hybrid_10x2cont",
+        "counters": {
+          "critic_updates": 57435,
+          "actor_updates": 28717,
+          "target_updates": 28717
+        },
+        "fresh_episode0_seed42": true
+      },
+      "config_snapshot": {
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "fixed_lr": 0.0001,
+        "lr_start": null,
+        "lr_end": null,
+        "lr_schedule_episodes": null,
+        "episodes": 6000,
+        "update_every": 4
+      },
+      "buffer": {
+        "type": "JointReplay",
+        "capacity": 50000,
+        "size": 50000,
+        "ptr": 31736,
+        "rng_state_present": true
+      },
+      "policy_modules": {
+        "pi": 10,
+        "pit": 10,
+        "q1": 8,
+        "q2": 8,
+        "q1t": 8,
+        "q2t": 8
+      },
+      "optimizer_state_entries": {
+        "opt_q": 16,
+        "opt_pi": 10
+      },
+      "rng_summary": {
+        "rng": 4,
+        "torch": 5056,
+        "cuda": 1,
+        "numpy": 5,
+        "python": 3
+      },
+      "history_first_last": {
+        "first": 1,
+        "last": 4000,
+        "first_task": "cambridge_block_12:11971",
+        "last_task": "cambridge_block_20:16751"
+      },
+      "pass": true
+    }
+  },
+  "all_pass": true
+}

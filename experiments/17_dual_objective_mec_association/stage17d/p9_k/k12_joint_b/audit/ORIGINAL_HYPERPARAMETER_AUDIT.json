@@ -1,0 +1,152 @@
+{
+  "time": "2026-12-30 17:30:04",
+  "k12a_reference_commit": "bef20c2e999ced9dfa53328c4b68988af76a4bfa",
+  "references": {
+    "sac_k10": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k10_additive_single_step_latency/K10-A/sac/effective_config.json",
+      "exists": true,
+      "sha256": "7d4eddc1cec87a8ee2cd7506d23fa2ca5dae2e8077d3c45cc92f3f9cc889b8b3"
+    },
+    "sac_k11ext": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_extension/sac/training/effective_config.json",
+      "exists": true,
+      "sha256": "bf12583cc813e4d9b7234508327a51fc797871be68cc972df11654445e0bea70"
+    },
+    "dqn_k11sr": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/k11a_sr_replace/training/dqn/effective_config.json",
+      "exists": true,
+      "sha256": "db8b81dee9dc4c986fbf2f10e2225f2d2520a00f24406cdf9e33584868178343"
+    },
+    "train_p9k11": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/scripts/train_p9k11.py",
+      "exists": true,
+      "sha256": "38d146bc6744df1e7af9bf7dbec98a4546a7f611c325c26a938140a4bbc9e06f"
+    },
+    "updates_p9": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9/scripts/updates_p9.py",
+      "exists": true,
+      "sha256": "abd6df77351997dd86ae98718948d2c5758cb9b87fc589075ca3b5f1cf86ac9a"
+    },
+    "train_p7": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p7/train_p7.py",
+      "exists": true,
+      "sha256": "786cc18647e23f358e94b1308f8d4ed5260acf26f2fe2a50220e8714a49a3ba8"
+    },
+    "dqn_impl_audit": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/dqn_comparison/DQN_IMPLEMENTATION_AUDIT.md",
+      "exists": true,
+      "sha256": "da88cd33861cee4028c78e7202ec9307262063119853dbdf79c5c7af25b98c2c"
+    },
+    "dqn_identity_audit": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/dqn_comparison/DQN_CONFIG_IDENTITY_AUDIT.md",
+      "exists": true,
+      "sha256": "855e0326b2ee81812228d4a092879739a266c767f03a2ac580d7ee2800dfec7b"
+    },
+    "dqn_standard_cfg": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/dqn_comparison/data/effective_configs/K11-A-DQN_standard_effective_config.json",
+      "exists": true,
+      "sha256": "6257e50e14ac71ac153f3c8c888b65b5e49fa06faacdfcd355e6bda562925b3c"
+    },
+    "network_arch_audit": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_network_size/audit/NETWORK_ARCHITECTURE_AUDIT.md",
+      "exists": true,
+      "sha256": "2f5b693d5fb71c9ee39f49982ce937e85bd87ad38e2257529aec5619a68b38dc"
+    },
+    "controlled_vars": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11a_network_size/audit/controlled_variables.csv",
+      "exists": true,
+      "sha256": "1f629735da7d3bb8ca07e878ea1424fb63520e0beea61bc4148899e45f138129"
+    },
+    "dqn_compare_train": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/dqn_comparison/scripts/dqn_compare_train.py",
+      "exists": true,
+      "sha256": "2a6b6b4c578b4d51ed8f1ae94b9c83586986ef709a227c16c0ffad81e268a991"
+    },
+    "dqn_updates": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/dqn_comparison/scripts/dqn_updates.py",
+      "exists": true,
+      "sha256": "dd6f28cb2b540d941b75a84f00c74e8c32204b81068800b7f73a9e9ee327c4c9"
+    }
+  },
+  "findings": {
+    "sac": {
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "actor_lr": "3e-4 -> 1e-4 linear over 4000 episodes (frac=min((ep-1)/(4000-1),1))",
+      "critic_lr": "3e-4 -> 1e-4 linear over 4000 episodes",
+      "alpha_optimizer_lr": "fixed 3e-4 (excluded from decay)",
+      "batch_size": 128,
+      "replay_cap": 50000,
+      "warmup": 2000,
+      "update_every": 4,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "gradient_clip": 1.0,
+      "optimizer": "Adam",
+      "sac_eta": 0.5,
+      "sac_alpha_init": 0.0003,
+      "sac_alpha_min": 1e-05,
+      "sac_alpha_max": 0.001,
+      "sac_auto_alpha": true,
+      "source_evidence": [
+        "k10 K10-A/sac effective_config config.hidden=256,lr_actor=3e-4,sac_eta=0.5,alpha_init3e-4,min1e-5,max1e-3,batch128,warmup2000,replay50000,update_every4,tau0.005",
+        "k11a_extension/sac/training/effective_config.json identical core settings",
+        "p7/train_p7.py make_agents SAC: opt_q/opt_pi/opt_alpha all Adam with lr_actor initial3e-4; train_p9k11.py lines311-315 decays opt* except opt_alpha for ep1..schedule4000",
+        "hybrid K12 Joint-A target entropy adaptation retained: H_target=eta*(log(K_feasible)+2*log2)"
+      ],
+      "note": "Restores network/lr/temperature hyperparameters only; joint action space (10 MEC+continuous P/B), hybrid SAC implementation/conditional bounds/curriculum remain K12-Joint-A."
+    },
+    "ddqn": {
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "activation": "ReLU",
+      "lr": "1e-4 -> 3e-5 linear over 4000 (frac=(ep-1)/(4000-1))",
+      "batch_size": 128,
+      "replay_cap": 50000,
+      "warmup": 2000,
+      "update_every": 4,
+      "gamma": 1.0,
+      "gradient_clip": 1.0,
+      "target_sync_steps": 200,
+      "n_step": 5,
+      "n_step_impl": "K10NStep(5, K10Replay) original undiscounted n-step with terminal flush",
+      "epsilon": "1.0 -> 0.05 linear over 4000 eps (train_p6.epsilon)",
+      "optimizer": "Adam",
+      "algorithm_identity": "historical DQN is truly Double DQN: online Q selects feasible argmax, target Q evaluates; ordinary QNet17 no Dueling/Prioritized",
+      "source_evidence": [
+        "dqn_comparison/DQN_IMPLEMENTATION_AUDIT.md: historical DQN=DDQN; QNet17; dqn_target online q argmax + target qt gather",
+        "dqn_comparison/scripts/dqn_compare_train.py: K10Replay + K10NStep(5), lr schedule, epsilon, target_sync",
+        "k11a_network_size/audit/controlled_variables.csv: hidden [256,256], lr 1e-4->3e-5, N-step5, target_sync200, warmup2000, replay50000"
+      ]
+    },
+    "dqn": {
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "activation": "ReLU",
+      "lr": "1e-4 -> 3e-5 linear over 4000",
+      "batch_size": 128,
+      "replay_cap": 50000,
+      "warmup": 2000,
+      "update_every": 4,
+      "gamma": 1.0,
+      "gradient_clip": 1.0,
+      "target_sync_steps": 200,
+      "n_step": 5,
+      "epsilon": "1.0 -> 0.05 linear over 4000 eps",
+      "optimizer": "Adam",
+      "algorithm_identity": "Standard DQN: target Q max over feasible next actions; no Double selection; ordinary QNet17 no Dueling/Prioritized",
+      "source_evidence": [
+        "dqn_comparison/data/effective_configs/K11-A-DQN_standard_effective_config.json: target_mode=standard, dueling_double=false, hidden=256, lr_dqn=1e-4, batch128,warmup2000,replay50000,target_sync200,update_every4",
+        "dqn_comparison/scripts/dqn_updates.py dqn_target_standard: qt masked max over feasible m2",
+        "dqn_comparison/scripts/dqn_compare_train.py: K10NStep(5), epsilon/lr schedules unchanged"
+      ]
+    }
+  },
+  "joint_action_retained": "K12-Joint-A three-variable joint action (MEC association + continuous power/bandwidth or 240 discrete) unchanged; no restoration to single-variable MEC association."
+}

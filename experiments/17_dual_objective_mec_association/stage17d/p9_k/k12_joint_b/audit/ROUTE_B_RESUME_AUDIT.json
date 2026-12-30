@@ -1,0 +1,58 @@
+{
+  "time": "2026-12-30 17:30:04",
+  "reference_A_commit": "bef20c2e999ced9dfa53328c4b68988af76a4bfa",
+  "integrity_note": "Full-state resume from K12-A Ep4000 last.pt: policy/actor/critics/targets/optimizers/replay buffer/PPO rollout buffer/RNG/global_step/updates/hist_sr; prefix history Ep1-4000 copied byte-identically into new K12-B run dir; new records Ep4001-6000 appended; no reset of optimizer/target/replay/epsilon/lr schedule. Detailed loaded-state verification in ROUTE_B_RESUME_CHECKPOINT_AUDIT.json after j01_route_b_audit.py and post-start prefix/continuation audit.",
+  "routes": [
+    {
+      "algorithm": "PPO-Continue6000",
+      "algorithm_id": "ppo",
+      "source_checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-PPO-LR5-Decay/last.pt",
+      "source_checkpoint_exists": true,
+      "source_checkpoint_sha256": "2b6ef4f863796ee165d778f7b04f3db6372d2a7a43c5c3f9154d36812b0b8534",
+      "source_checkpoint_size": 5207523,
+      "source_history": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-PPO-LR5-Decay/history.jsonl",
+      "source_history_sha256": "f6d0a95d9056dab35cf66c1283d5940d256ae7b019615a7713636612a8abb4cd",
+      "source_history_rows": 4000,
+      "new_run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-PPO-Continue6000",
+      "start_episode": 4000,
+      "end_episode": 6000,
+      "new_episodes": 2000,
+      "task_range": "4001-6000",
+      "lr_policy": "PPO original schedule capped at Ep4000; Ep4001-6000 lr=1e-4 (floor), no reset/no stretch to 6000"
+    },
+    {
+      "algorithm": "DDPG-Continue6000",
+      "algorithm_id": "ddpg",
+      "source_checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-DDPG-D2-B64/last.pt",
+      "source_checkpoint_exists": true,
+      "source_checkpoint_sha256": "4a8709f967cb93614999a06da4c00d998356b243e1648fdeb2e21cc8ab8d3562",
+      "source_checkpoint_size": 109100757,
+      "source_history": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-DDPG-D2-B64/history.jsonl",
+      "source_history_sha256": "ed2993652cfc69d8ea76893d286c364de29b404137e03a69492d345e3991c85b",
+      "source_history_rows": 4000,
+      "new_run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DDPG-Continue6000",
+      "start_episode": 4000,
+      "end_episode": 6000,
+      "new_episodes": 2000,
+      "task_range": "4001-6000",
+      "lr_policy": "fixed LR unchanged; no hyperparameter/network/batch change"
+    },
+    {
+      "algorithm": "TD3-Continue6000",
+      "algorithm_id": "td3",
+      "source_checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-TD3-T0/last.pt",
+      "source_checkpoint_exists": true,
+      "source_checkpoint_sha256": "204f71af254113cde06661cbd9c7dc2920e75e1c49661046c9559615d0596207",
+      "source_checkpoint_size": 111910427,
+      "source_history": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-TD3-T0/history.jsonl",
+      "source_history_sha256": "1ede94a455d697d3be4bd2a40f3aa9d529d48540bc45b25096bf02fb89b02365",
+      "source_history_rows": 4000,
+      "new_run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-TD3-Continue6000",
+      "start_episode": 4000,
+      "end_episode": 6000,
+      "new_episodes": 2000,
+      "task_range": "4001-6000",
+      "lr_policy": "fixed LR unchanged; no hyperparameter/network/batch change"
+    }
+  ]
+}

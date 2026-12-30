@@ -1,0 +1,29 @@
+algorithm,algorithm_id,item,k12a_used,k12b_route_a,historical_original,changed,note
+SAC-Original,sac,hidden_dims,"[256,256,256]","[256,256]","[256,256]",True,restored original network width/depth
+SAC-Original,sac,actor_lr,fixed 1e-4,3e-4 -> 1e-4 linear over4000 (frac=(ep-1)/3999),3e-4 -> 1e-4 linear over4000,True,restored schedule
+SAC-Original,sac,critic_lr,fixed 1e-4,3e-4 -> 1e-4 linear over4000,3e-4 -> 1e-4 linear over4000,True,restored schedule
+SAC-Original,sac,alpha_optimizer_lr,fixed 1e-4,fixed 3e-4 (excluded from decay),fixed 3e-4,True,restored fixed alpha lr
+SAC-Original,sac,sac_eta,0.3,0.5,0.5,True,restored; adapted hybrid H_target=eta*(log K+2log2) retained
+SAC-Original,sac,sac_alpha_max,0.003,0.001,0.001,True,restored
+SAC-Original,sac,sac_alpha_init,0.0003,0.0003,0.0003,False,unchanged
+SAC-Original,sac,sac_alpha_min,1e-05,1e-05,1e-05,False,unchanged
+SAC-Original,sac,batch_size,128,128,128,False,unchanged
+SAC-Original,sac,warmup/replay_cap/update_every/tau/gamma,2000/50000/4/0.005/1.0,2000/50000/4/0.005/1.0,same,False,unchanged
+DDQN-Original,ddqn,hidden_dims,"[256,256,256]","[256,256]","[256,256]",True,restored
+DDQN-Original,ddqn,lr,fixed 1e-3,1e-4 -> 3e-5 linear over4000,1e-4 -> 3e-5 linear over4000,True,restored schedule
+DDQN-Original,ddqn,batch_size,128,128,128,False,unchanged
+DDQN-Original,ddqn,n_step,5,5,5,False,K10NStep(5) retained
+DDQN-Original,ddqn,epsilon,1.0->0.05 over4000,1.0->0.05 over4000,1.0->0.05 over4000,False,unchanged
+DDQN-Original,ddqn,target_rule,Double DQN (240 feasible mask),Double DQN (online argmax + target evaluate; feasible mask),Double DQN,True,historical identity preserved
+DQN-Original,dqn,hidden_dims,"[256,256,256]","[256,256]","[256,256]",True,restored
+DQN-Original,dqn,lr,fixed 1e-3,1e-4 -> 3e-5 linear over4000,1e-4 -> 3e-5 linear over4000,True,restored schedule
+DQN-Original,dqn,batch_size,128,128,128,False,unchanged
+DQN-Original,dqn,n_step,5,5,5,False,K10NStep(5) retained
+DQN-Original,dqn,epsilon,1.0->0.05 over4000,1.0->0.05 over4000,1.0->0.05 over4000,False,unchanged
+DQN-Original,dqn,target_rule,Standard DQN max target over feasible,Standard DQN max target over feasible,Standard DQN,False,historical standard target preserved; NOT Double
+SAC-Original,sac,joint_action_space,"K12-A joint 3-var (MEC,P,B)","K12-A joint 3-var (MEC,P,B)",historical K10/K11 single MEC,False,MUST NOT restore to single-variable
+SAC-Original,sac,state/reward/env,159-d K11-A / K10-A / Stage17 dynamic physics,same,same core,True,unchanged
+DDQN-Original,ddqn,joint_action_space,"K12-A joint 3-var (MEC,P,B)","K12-A joint 3-var (MEC,P,B)",historical K10/K11 single MEC,False,MUST NOT restore to single-variable
+DDQN-Original,ddqn,state/reward/env,159-d K11-A / K10-A / Stage17 dynamic physics,same,same core,True,unchanged
+DQN-Original,dqn,joint_action_space,"K12-A joint 3-var (MEC,P,B)","K12-A joint 3-var (MEC,P,B)",historical K10/K11 single MEC,False,MUST NOT restore to single-variable
+DQN-Original,dqn,state/reward/env,159-d K11-A / K10-A / Stage17 dynamic physics,same,same core,True,unchanged
