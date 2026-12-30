@@ -43,7 +43,7 @@ def job_done(jid):
     out = Path(meta["run_dir"])
     if not (out / "DONE").exists(): return False
     n = count_history(out / "history.jsonl")
-    return n >= 6000
+    return n >= int(jc.TARGET_EPISODES)
 
 def save_state(st, gpu_snap=None):
     payload = {"time": now(), "pid": os.getpid(), "jobs": st}
@@ -71,7 +71,7 @@ def main_loop(interval=10):
             if done:
                 if ent.get("status") != "COMPLETED":
                     ent.update({"status": "COMPLETED", "completed_at": now(), "updated": now()})
-                    log(f"JOB_COMPLETED {jid} ep=6000")
+                    log(f"JOB_COMPLETED {jid} ep={int(jc.TARGET_EPISODES)}")
                 st[jid] = ent; continue
             pid = ent.get("pid")
             if ent.get("status") == "RUNNING" and not jc.pid_alive(pid, marker="j_train.py"):
@@ -112,9 +112,18 @@ def main_loop(interval=10):
             ent = st.get(aid, {}) or {}
             attempts = int(ent.get("attempts", 0))
             cmd = [PY, "-I", str(ROOT / "scripts" / "j_train.py"), "--algorithm", aid,
-                   "--episodes", "6000", "--seed", "42", "--device", "cuda", "--out", str(out)]
+                   "--episodes", str(int(jc.TARGET_EPISODES)), "--seed", "42", "--device", "cuda", "--out", str(out)]
             if attempts > 0 and (out / "last.pt").exists():
                 cmd += ["--resume", str(out / "last.pt")]
+            elif attempts > 0:
+                # no complete checkpoint yet: preserve partial attempt files and relaunch clean (never mix partial episodes)
+                partial = [out / fn for fn in ("history.jsonl", "updates.jsonl", "steps.jsonl.gz", "offline_states.jsonl", "effective_config.json", "fresh_origin.json") if (out / fn).exists() and (out / fn).stat().st_size > 0]
+                if partial:
+                    arch = out / "partial_attempts" / f"attempt_{attempts}_{now().replace(' ', '_').replace(':', '')}"
+                    arch.mkdir(parents=True, exist_ok=True)
+                    for fp in partial:
+                        os.replace(fp, arch / fp.name)
+                    log(f"ARCHIVED_PARTIAL {aid} attempt={attempts} files={[p.name for p in partial]} -> {arch}")
             logp = LOG / "jobs" / f"{aid}.log"; logp.parent.mkdir(parents=True, exist_ok=True)
             env = dict(os.environ); env["CUDA_VISIBLE_DEVICES"] = str(g)
             env.setdefault("S17C_THREADS", "4")
@@ -128,6 +137,7 @@ def main_loop(interval=10):
             gmap[g]["mem_free_mib"] = max(0.0, float(gmap[g].get("mem_free_mib", 0.0)) - 9000.0)
             log(f"LAUNCH {aid} pid={proc.pid} gpu={g} free_before={float(gmap[g].get('mem_free_mib',0))+9000.0:.0f} attempts={attempts+1} resume={attempts>0}")
         save_state(st, snap.get("gpus", []))
+        # report target-aware active counts
         # write heartbeat/pipeline-style status
         jc.write_json_atomic(OPS / "ops_heartbeat.json", {"time": now(), "epoch": time.time(), "pid": os.getpid(),
                                                           "active_total": active_total,

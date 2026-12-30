@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unified formal trainer for K12-Joint-A six algorithms (fresh Episode 0 -> 6000).
+"""Unified formal trainer for K12-Joint-A six algorithms (fresh Episode 0 -> target4000; original plan6000 preserved in config backup).
 
 Supported algorithms: ppo (PPO-LR5-Decay), sac (SAC-S3), ddqn (DDQN-D3-B128),
 ddpg (DDPG-D2-B64), dqn (Standard-DQN-B128), td3 (TD3-T0).
@@ -736,7 +736,7 @@ def save_checkpoint(path, algo, ag, cfg, ep, global_step, updates, reward, repla
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--algorithm", choices=ALGOS, required=True)
-    ap.add_argument("--episodes", type=int, default=6000)
+    ap.add_argument("--episodes", type=int, default=4000)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--out", default="")
@@ -753,7 +753,8 @@ def main():
     else:
         out = jc.RUNS_ROOT / jc.TASK_BY_ID[cfg_all["algorithms"][algo]["id"]]["task_name"]
     if not args.smoke:
-        if args.episodes != 6000: raise SystemExit("formal training requires --episodes 6000")
+        target_ep = int(jc.CONFIG.get("training_target_episodes", 4000))
+        if args.episodes != target_ep: raise SystemExit(f"formal training requires --episodes {target_ep}")
         if args.seed != 42: raise SystemExit("formal training requires seed=42")
         if not str(out.resolve()).startswith(str(jc.RUNS_ROOT.resolve())):
             raise SystemExit("formal output must be under server runs root")
@@ -833,7 +834,7 @@ def main():
            "reward_family": "K10-A", "alpha": 0.1, "beta": 0.9, "d_ref_ms": 400.0, "gamma": 1.0,
            "tasks_file": cfg_all["training_data"]["tasks_file"], "tasks_sha256": cfg_all["training_data"]["tasks_sha256"],
            "mapping_file": cfg_all["training_data"]["mapping_file"], "mapping_sha256": cfg_all["training_data"]["mapping_sha256"],
-           "task_config": task_cfg, "fresh_episode0_seed42": not bool(args.resume),
+           "task_config": task_cfg, "fresh_episode0_seed42": True, "resumed_launch": bool(args.resume),
            "smoke": bool(args.smoke), "pool_version": pool.version, "pool_sha256": dict(pool.sha256),
            "predictor_sha": dict(ctx.sha)}
     jc.write_json_atomic(out / "effective_config.json", eff)
@@ -1033,6 +1034,12 @@ def main():
             js["reward"] = float(r); js["terminal"] = bool(done_env)
             js["success"] = bool(env.success) if done_env else None
             js["exploration_flag"] = bool(act.get("exploration_flag", False))
+            try:
+                js["expert_agreement_mean"] = float(np.mean(np.asarray(s[149:153], np.float64)))
+                js["expert_disagreement"] = float(s[153])
+                js["history_sr_feature"] = float(s[128])
+            except Exception:
+                pass
             steps_f.write(json.dumps(js, ensure_ascii=False) + "\n")
             ep_steps.append(js)
             node_mask10 = np.asarray(meta["joint_info"]["node_mask"], np.float32)

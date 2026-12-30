@@ -25,6 +25,10 @@ STAGES = ROOT / "stages"; TRAINING = ROOT / "training"; CHECKPOINTS = ROOT / "ch
 PY = "/home/zhangty/envs/citynav-mec/bin/python"
 EXP = CONFIG["experiment_name"]
 ALGO_IDS = ["ppo", "sac", "ddqn", "ddpg", "dqn", "td3"]
+TARGET_EPISODES = int(CONFIG.get("training_target_episodes", 4000))
+TARGET_TOTAL_EPISODES = TARGET_EPISODES * len(ALGO_IDS)
+TARGET_LAST500_START = TARGET_EPISODES - 499
+TARGET_LAST1000_START = TARGET_EPISODES - 999
 ALGO_LABEL = {"ppo": "PPO-Joint-A", "sac": "SAC-Joint-A", "ddqn": "DDQN-Joint-A",
               "ddpg": "DDPG-Joint-A", "dqn": "DQN-Joint-A", "td3": "TD3-Joint-A"}
 TASK_BY_ID = {t["id"]: t for t in CONFIG["training_tasks"]}
