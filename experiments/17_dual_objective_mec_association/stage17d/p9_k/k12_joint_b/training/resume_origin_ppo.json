@@ -1,0 +1,30 @@
+{
+  "experiment": "K12-Joint-B",
+  "algorithm": "ppo",
+  "route": "B",
+  "task_name": "K12-Joint-B-PPO-Continue6000",
+  "time": "2026-12-30 17:45:03",
+  "source_experiment": "K12-Joint-A",
+  "source_task_id": "ppo_joint_a",
+  "source_run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-PPO-LR5-Decay",
+  "source_checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-PPO-LR5-Decay/last.pt",
+  "source_checkpoint_sha256": "2b6ef4f863796ee165d778f7b04f3db6372d2a7a43c5c3f9154d36812b0b8534",
+  "source_checkpoint_episode": 4000,
+  "source_checkpoint_global_step": 270108,
+  "source_checkpoint_updates": 131,
+  "source_history": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-PPO-LR5-Decay/history.jsonl",
+  "source_history_sha256": "f6d0a95d9056dab35cf66c1283d5940d256ae7b019615a7713636612a8abb4cd",
+  "prefix_history_rows": 4000,
+  "prefix_copy_sha256": "f6d0a95d9056dab35cf66c1283d5940d256ae7b019615a7713636612a8abb4cd",
+  "continuation_start_episode": 4001,
+  "continuation_end_episode": 6000,
+  "complete_state_loaded": [
+    "policy",
+    "optimizers",
+    "counters",
+    "hist_sr",
+    "rng_state",
+    "ppo_buf"
+  ],
+  "note": "true full-state continuation; prefix history copied read-only and byte-identical; no optimizer/target/replay/epsilon/lr reset"
+}
