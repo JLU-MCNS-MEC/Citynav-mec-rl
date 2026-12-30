@@ -1,0 +1,477 @@
+{
+  "time": "2026-12-30 19:28:17",
+  "result": {
+    "ppo": {
+      "algorithm": "ppo",
+      "route": "B",
+      "expected_end": 6000,
+      "start_episode": 4000,
+      "rows": 6000,
+      "unique_episodes": 6000,
+      "duplicates": 0,
+      "contiguous_1_to_end": true,
+      "first_episode": 1,
+      "last_episode": 6000,
+      "task_sequence_matches_mapping": true,
+      "task_mismatch_episodes": [],
+      "task_mismatch_count": 0,
+      "done_exists": true,
+      "done_ok": true,
+      "done_json": {
+        "episode": 6000,
+        "time": "2026-12-30 19:11:10",
+        "route": "B",
+        "start_episode": 4000,
+        "new_episodes_completed": 2000,
+        "hist_rows": 6000,
+        "global_step": 405460,
+        "updates": 197
+      },
+      "history_sha256": "ca5592416ee7acf37cdc76f55e6542917535e6a6962c13dfd6acf9252275f63b",
+      "history_bytes": 32381034,
+      "fresh_origin_exists": false,
+      "resume_origin_exists": true,
+      "effective_config": {
+        "route": "B",
+        "start_episode": 4000,
+        "end_episode": 6000,
+        "fresh_episode0_seed42": false,
+        "resumed_from_k12a_ep4000": true,
+        "hidden_dims": [
+          256,
+          256
+        ],
+        "has_resume_origin": true,
+        "reward_family": "K10-A",
+        "P_MAX_W": 0.2,
+        "B_MAX_HZ": 10000000.0,
+        "P_SET_W": [
+          0.05,
+          0.1,
+          0.15,
+          0.2
+        ],
+        "B_SET_MHZ": [
+          2,
+          4,
+          5,
+          6,
+          8,
+          10
+        ]
+      },
+      "route_b_continuation": {
+        "resume_origin": {
+          "experiment": "K12-Joint-B",
+          "algorithm": "ppo",
+          "route": "B",
+          "task_name": "K12-Joint-B-PPO-Continue6000",
+          "time": "2026-12-30 17:45:03",
+          "source_experiment": "K12-Joint-A",
+          "source_task_id": "ppo_joint_a",
+          "source_run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-PPO-LR5-Decay",
+          "source_checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-PPO-LR5-Decay/last.pt",
+          "source_checkpoint_sha256": "2b6ef4f863796ee165d778f7b04f3db6372d2a7a43c5c3f9154d36812b0b8534",
+          "source_checkpoint_episode": 4000,
+          "source_checkpoint_global_step": 270108,
+          "source_checkpoint_updates": 131,
+          "source_history": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-PPO-LR5-Decay/history.jsonl",
+          "source_history_sha256": "f6d0a95d9056dab35cf66c1283d5940d256ae7b019615a7713636612a8abb4cd",
+          "prefix_history_rows": 4000,
+          "prefix_copy_sha256": "f6d0a95d9056dab35cf66c1283d5940d256ae7b019615a7713636612a8abb4cd",
+          "continuation_start_episode": 4001,
+          "continuation_end_episode": 6000,
+          "complete_state_loaded": [
+            "policy",
+            "optimizers",
+            "counters",
+            "hist_sr",
+            "rng_state",
+            "ppo_buf"
+          ],
+          "note": "true full-state continuation; prefix history copied read-only and byte-identical; no optimizer/target/replay/epsilon/lr reset"
+        },
+        "prefix": {
+          "source_lines": 4000,
+          "new_lines": 6000,
+          "prefix_rows": 4000,
+          "source_prefix_sha256": "f6d0a95d9056dab35cf66c1283d5940d256ae7b019615a7713636612a8abb4cd",
+          "new_prefix_sha256": "f6d0a95d9056dab35cf66c1283d5940d256ae7b019615a7713636612a8abb4cd",
+          "byte_identical_prefix": true,
+          "first_continuation_episode": 4001
+        },
+        "source_checkpoint_now_sha256": "2b6ef4f863796ee165d778f7b04f3db6372d2a7a43c5c3f9154d36812b0b8534",
+        "source_checkpoint_sha_recorded": "2b6ef4f863796ee165d778f7b04f3db6372d2a7a43c5c3f9154d36812b0b8534",
+        "source_checkpoint_unchanged": true,
+        "source_history_now_sha256": "f6d0a95d9056dab35cf66c1283d5940d256ae7b019615a7713636612a8abb4cd",
+        "source_history_sha_recorded": "f6d0a95d9056dab35cf66c1283d5940d256ae7b019615a7713636612a8abb4cd",
+        "source_history_unchanged": true,
+        "counter_continuity": {
+          "ep4000_global_step": 270108,
+          "ep4001_global_step": 270180,
+          "ep4000_updates": 131,
+          "ep4001_updates": 131,
+          "ep4000_epsilon": null,
+          "ep4001_epsilon": null,
+          "non_reset_ok": true
+        },
+        "new_episodes_4001_to_end": 2000,
+        "new_target": 2000
+      },
+      "route_b_ok": true,
+      "checkpoint_last": {
+        "exists": true,
+        "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-PPO-Continue6000/last.pt",
+        "size_bytes": 5589219,
+        "sha256": "718e6cf6878a8f1e89d052aab3c29223d263dfa1c657ca98637f36c7d4312787",
+        "episode": 6000,
+        "route": "B",
+        "schema": "k12_joint_b_checkpoint_v1",
+        "task_id": "ppo_continue6000",
+        "task_name": "K12-Joint-B-PPO-Continue6000",
+        "algorithm": "ppo",
+        "hidden_dims": [
+          256,
+          256
+        ],
+        "global_step": 405460,
+        "updates": 197,
+        "fresh_episode0_seed42_top_level": true,
+        "resumed_from_k12a_ep4000_top_level": null,
+        "config_route": "B",
+        "optimizer_param_group_lrs": {
+          "opt": 9.999999999999999e-05
+        },
+        "checkpoint_fresh_flag_note": "For Route B processes launched before the route-aware top-level flag patch, the legacy top-level fresh_episode0_seed42 field may read true; authoritative continuation evidence is effective_config.route=B, fresh_episode0_seed42=false, resume_origin.json, byte-identical 4000-row source prefix, and continuous LR/epsilon/counters."
+      },
+      "all_checks_pass": true
+    },
+    "ddpg": {
+      "algorithm": "ddpg",
+      "route": "B",
+      "expected_end": 6000,
+      "start_episode": 4000,
+      "rows": 6000,
+      "unique_episodes": 6000,
+      "duplicates": 0,
+      "contiguous_1_to_end": true,
+      "first_episode": 1,
+      "last_episode": 6000,
+      "task_sequence_matches_mapping": true,
+      "task_mismatch_episodes": [],
+      "task_mismatch_count": 0,
+      "done_exists": true,
+      "done_ok": true,
+      "done_json": {
+        "episode": 6000,
+        "time": "2026-12-30 19:24:50",
+        "route": "B",
+        "start_episode": 4000,
+        "new_episodes_completed": 2000,
+        "hist_rows": 6000,
+        "global_step": 418389,
+        "updates": 104098
+      },
+      "history_sha256": "ace34b955d87ff2d4c7b72cafe2806fdf166a743ed47f60b244552fdbf522ae5",
+      "history_bytes": 31793008,
+      "fresh_origin_exists": false,
+      "resume_origin_exists": true,
+      "effective_config": {
+        "route": "B",
+        "start_episode": 4000,
+        "end_episode": 6000,
+        "fresh_episode0_seed42": false,
+        "resumed_from_k12a_ep4000": true,
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "has_resume_origin": true,
+        "reward_family": "K10-A",
+        "P_MAX_W": 0.2,
+        "B_MAX_HZ": 10000000.0,
+        "P_SET_W": [
+          0.05,
+          0.1,
+          0.15,
+          0.2
+        ],
+        "B_SET_MHZ": [
+          2,
+          4,
+          5,
+          6,
+          8,
+          10
+        ]
+      },
+      "route_b_continuation": {
+        "resume_origin": {
+          "experiment": "K12-Joint-B",
+          "algorithm": "ddpg",
+          "route": "B",
+          "task_name": "K12-Joint-B-DDPG-Continue6000",
+          "time": "2026-12-30 17:45:15",
+          "source_experiment": "K12-Joint-A",
+          "source_task_id": "ddpg_joint_a",
+          "source_run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-DDPG-D2-B64",
+          "source_checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-DDPG-D2-B64/last.pt",
+          "source_checkpoint_sha256": "4a8709f967cb93614999a06da4c00d998356b243e1648fdeb2e21cc8ab8d3562",
+          "source_checkpoint_episode": 4000,
+          "source_checkpoint_global_step": 276362,
+          "source_checkpoint_updates": 68591,
+          "source_history": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-DDPG-D2-B64/history.jsonl",
+          "source_history_sha256": "ed2993652cfc69d8ea76893d286c364de29b404137e03a69492d345e3991c85b",
+          "prefix_history_rows": 4000,
+          "prefix_copy_sha256": "ed2993652cfc69d8ea76893d286c364de29b404137e03a69492d345e3991c85b",
+          "continuation_start_episode": 4001,
+          "continuation_end_episode": 6000,
+          "complete_state_loaded": [
+            "policy",
+            "optimizers",
+            "counters",
+            "hist_sr",
+            "rng_state",
+            "replay"
+          ],
+          "note": "true full-state continuation; prefix history copied read-only and byte-identical; no optimizer/target/replay/epsilon/lr reset"
+        },
+        "prefix": {
+          "source_lines": 4000,
+          "new_lines": 6000,
+          "prefix_rows": 4000,
+          "source_prefix_sha256": "ed2993652cfc69d8ea76893d286c364de29b404137e03a69492d345e3991c85b",
+          "new_prefix_sha256": "ed2993652cfc69d8ea76893d286c364de29b404137e03a69492d345e3991c85b",
+          "byte_identical_prefix": true,
+          "first_continuation_episode": 4001
+        },
+        "source_checkpoint_now_sha256": "4a8709f967cb93614999a06da4c00d998356b243e1648fdeb2e21cc8ab8d3562",
+        "source_checkpoint_sha_recorded": "4a8709f967cb93614999a06da4c00d998356b243e1648fdeb2e21cc8ab8d3562",
+        "source_checkpoint_unchanged": true,
+        "source_history_now_sha256": "ed2993652cfc69d8ea76893d286c364de29b404137e03a69492d345e3991c85b",
+        "source_history_sha_recorded": "ed2993652cfc69d8ea76893d286c364de29b404137e03a69492d345e3991c85b",
+        "source_history_unchanged": true,
+        "counter_continuity": {
+          "ep4000_global_step": 276362,
+          "ep4001_global_step": 276559,
+          "ep4000_updates": 68591,
+          "ep4001_updates": 68640,
+          "ep4000_epsilon": 0.050000000000000044,
+          "ep4001_epsilon": 0.05,
+          "non_reset_ok": true
+        },
+        "new_episodes_4001_to_end": 2000,
+        "new_target": 2000
+      },
+      "route_b_ok": true,
+      "checkpoint_last": {
+        "exists": true,
+        "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DDPG-Continue6000/last.pt",
+        "size_bytes": 109079637,
+        "sha256": "946ae8705b9027514a541ecab38ff5a92586a117506c75a6289a09bb985369a3",
+        "episode": 6000,
+        "route": "B",
+        "schema": "k12_joint_b_checkpoint_v1",
+        "task_id": "ddpg_continue6000",
+        "task_name": "K12-Joint-B-DDPG-Continue6000",
+        "algorithm": "ddpg",
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "global_step": 418389,
+        "updates": 104098,
+        "fresh_episode0_seed42_top_level": true,
+        "resumed_from_k12a_ep4000_top_level": null,
+        "config_route": "B",
+        "optimizer_param_group_lrs": {
+          "opt_q": 5e-05,
+          "opt_pi": 5e-05
+        },
+        "checkpoint_fresh_flag_note": "For Route B processes launched before the route-aware top-level flag patch, the legacy top-level fresh_episode0_seed42 field may read true; authoritative continuation evidence is effective_config.route=B, fresh_episode0_seed42=false, resume_origin.json, byte-identical 4000-row source prefix, and continuous LR/epsilon/counters."
+      },
+      "all_checks_pass": true
+    },
+    "td3": {
+      "algorithm": "td3",
+      "route": "B",
+      "expected_end": 6000,
+      "start_episode": 4000,
+      "rows": 6000,
+      "unique_episodes": 6000,
+      "duplicates": 0,
+      "contiguous_1_to_end": true,
+      "first_episode": 1,
+      "last_episode": 6000,
+      "task_sequence_matches_mapping": true,
+      "task_mismatch_episodes": [],
+      "task_mismatch_count": 0,
+      "done_exists": true,
+      "done_ok": true,
+      "done_json": {
+        "episode": 6000,
+        "time": "2026-12-30 18:54:37",
+        "route": "B",
+        "start_episode": 4000,
+        "new_episodes_completed": 2000,
+        "hist_rows": 6000,
+        "global_step": 332787,
+        "updates": 82697
+      },
+      "history_sha256": "3da0abd48f3d70a077fca739f1cfb7b5d9b71ae312f340687254edc39ee5630f",
+      "history_bytes": 31714626,
+      "fresh_origin_exists": false,
+      "resume_origin_exists": true,
+      "effective_config": {
+        "route": "B",
+        "start_episode": 4000,
+        "end_episode": 6000,
+        "fresh_episode0_seed42": false,
+        "resumed_from_k12a_ep4000": true,
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "has_resume_origin": true,
+        "reward_family": "K10-A",
+        "P_MAX_W": 0.2,
+        "B_MAX_HZ": 10000000.0,
+        "P_SET_W": [
+          0.05,
+          0.1,
+          0.15,
+          0.2
+        ],
+        "B_SET_MHZ": [
+          2,
+          4,
+          5,
+          6,
+          8,
+          10
+        ]
+      },
+      "route_b_continuation": {
+        "resume_origin": {
+          "experiment": "K12-Joint-B",
+          "algorithm": "td3",
+          "route": "B",
+          "task_name": "K12-Joint-B-TD3-Continue6000",
+          "time": "2026-12-30 17:45:27",
+          "source_experiment": "K12-Joint-A",
+          "source_task_id": "td3_joint_a",
+          "source_run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-TD3-T0",
+          "source_checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-TD3-T0/last.pt",
+          "source_checkpoint_sha256": "204f71af254113cde06661cbd9c7dc2920e75e1c49661046c9559615d0596207",
+          "source_checkpoint_episode": 4000,
+          "source_checkpoint_global_step": 231736,
+          "source_checkpoint_updates": 57435,
+          "source_history": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-TD3-T0/history.jsonl",
+          "source_history_sha256": "1ede94a455d697d3be4bd2a40f3aa9d529d48540bc45b25096bf02fb89b02365",
+          "prefix_history_rows": 4000,
+          "prefix_copy_sha256": "1ede94a455d697d3be4bd2a40f3aa9d529d48540bc45b25096bf02fb89b02365",
+          "continuation_start_episode": 4001,
+          "continuation_end_episode": 6000,
+          "complete_state_loaded": [
+            "policy",
+            "optimizers",
+            "counters",
+            "hist_sr",
+            "rng_state",
+            "replay"
+          ],
+          "note": "true full-state continuation; prefix history copied read-only and byte-identical; no optimizer/target/replay/epsilon/lr reset"
+        },
+        "prefix": {
+          "source_lines": 4000,
+          "new_lines": 6000,
+          "prefix_rows": 4000,
+          "source_prefix_sha256": "1ede94a455d697d3be4bd2a40f3aa9d529d48540bc45b25096bf02fb89b02365",
+          "new_prefix_sha256": "1ede94a455d697d3be4bd2a40f3aa9d529d48540bc45b25096bf02fb89b02365",
+          "byte_identical_prefix": true,
+          "first_continuation_episode": 4001
+        },
+        "source_checkpoint_now_sha256": "204f71af254113cde06661cbd9c7dc2920e75e1c49661046c9559615d0596207",
+        "source_checkpoint_sha_recorded": "204f71af254113cde06661cbd9c7dc2920e75e1c49661046c9559615d0596207",
+        "source_checkpoint_unchanged": true,
+        "source_history_now_sha256": "1ede94a455d697d3be4bd2a40f3aa9d529d48540bc45b25096bf02fb89b02365",
+        "source_history_sha_recorded": "1ede94a455d697d3be4bd2a40f3aa9d529d48540bc45b25096bf02fb89b02365",
+        "source_history_unchanged": true,
+        "counter_continuity": {
+          "ep4000_global_step": 231736,
+          "ep4001_global_step": 231808,
+          "ep4000_updates": 57435,
+          "ep4001_updates": 57453,
+          "ep4000_epsilon": 0.050000000000000044,
+          "ep4001_epsilon": 0.05,
+          "non_reset_ok": true
+        },
+        "new_episodes_4001_to_end": 2000,
+        "new_target": 2000
+      },
+      "route_b_ok": true,
+      "checkpoint_last": {
+        "exists": true,
+        "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-TD3-Continue6000/last.pt",
+        "size_bytes": 111880603,
+        "sha256": "89fdb24d41397559df64476a39b4909ef54e0b1de55cf2a2568714aac9ae5bfe",
+        "episode": 6000,
+        "route": "B",
+        "schema": "k12_joint_b_checkpoint_v1",
+        "task_id": "td3_continue6000",
+        "task_name": "K12-Joint-B-TD3-Continue6000",
+        "algorithm": "td3",
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "global_step": 332787,
+        "updates": 82697,
+        "fresh_episode0_seed42_top_level": true,
+        "resumed_from_k12a_ep4000_top_level": null,
+        "config_route": "B",
+        "optimizer_param_group_lrs": {
+          "opt_q": 0.0001,
+          "opt_pi": 0.0001
+        },
+        "checkpoint_fresh_flag_note": "For Route B processes launched before the route-aware top-level flag patch, the legacy top-level fresh_episode0_seed42 field may read true; authoritative continuation evidence is effective_config.route=B, fresh_episode0_seed42=false, resume_origin.json, byte-identical 4000-row source prefix, and continuous LR/epsilon/counters."
+      },
+      "all_checks_pass": true
+    }
+  },
+  "all_pass": true,
+  "reward_identity": {
+    "ppo": {
+      "algorithm": "ppo",
+      "route": "B",
+      "n_rows": 6000,
+      "max_abs_error": 6.661338147750939e-16,
+      "abnormal_rows": 0,
+      "missing_rows": 0,
+      "pass": true
+    },
+    "ddpg": {
+      "algorithm": "ddpg",
+      "route": "B",
+      "n_rows": 6000,
+      "max_abs_error": 6.661338147750939e-16,
+      "abnormal_rows": 0,
+      "missing_rows": 0,
+      "pass": true
+    },
+    "td3": {
+      "algorithm": "td3",
+      "route": "B",
+      "n_rows": 6000,
+      "max_abs_error": 7.771561172376096e-16,
+      "abnormal_rows": 0,
+      "missing_rows": 0,
+      "pass": true
+    }
+  },
+  "reward_identity_all_pass": true
+}

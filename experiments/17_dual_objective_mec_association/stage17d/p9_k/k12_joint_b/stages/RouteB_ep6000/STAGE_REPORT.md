@@ -1,6 +1,6 @@
 # K12-Joint-B Route B Stage Report — Episode 6000
 
-- Generated: 2026-12-30 19:26:42 (Beijing)
+- Generated: 2026-12-30 19:28:05 (Beijing)
 - Route B (full-state continuation Ep4000->6000); all algorithms in this route completed at least 6000 episodes.
 - Metrics window Ep5501–6000 (500 raw episodes); basic training/resource statistics only (no closed-loop tests, no full counterfactual/deterministic diagnostic).
 
