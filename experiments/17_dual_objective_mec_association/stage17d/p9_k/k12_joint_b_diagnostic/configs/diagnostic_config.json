@@ -1,0 +1,40 @@
+{
+  "experiment_name": "K12-Joint-B-Diagnostic",
+  "title": "Offline Policy Diagnostics for K12-Joint-B (no new DRL training, no closed-loop tests)",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
+  "server_output_root": "/data/citynav_mec/runs/p9_k/k12_joint_b_diagnostic",
+  "server_log_root": "/data/citynav_mec/logs/p9_k/k12_joint_b_diagnostic",
+  "k12b_runs": {
+    "ppo": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-PPO-Continue6000",
+    "sac": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-SAC-Original",
+    "ddqn": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DDQN-Original",
+    "ddpg": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DDPG-Continue6000",
+    "dqn": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DQN-Original",
+    "td3": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-TD3-Continue6000"
+  },
+  "k12a_runs": {
+    "ppo": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-PPO-LR5-Decay",
+    "sac": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-SAC-S3",
+    "ddqn": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-DDQN-D3-B128",
+    "ddpg": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-DDPG-D2-B64",
+    "dqn": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-DQN-Standard-B128",
+    "td3": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-TD3-T0"
+  },
+  "action_space": {"n_mec": 10, "P_SET_W": [0.05, 0.10, 0.15, 0.20], "B_SET_MHZ": [2, 4, 5, 6, 8, 10], "n_joint": 240, "encode": "id = m*24 + p*6 + b"},
+  "reward": {"family": "K10-A", "alpha": 0.1, "beta": 0.9, "d_ref_ms": 400.0, "gamma": 1.0},
+  "diagnostics": {
+    "D1_exploration": {"steps_files": "all real steps.jsonl.gz for K12-B DQN/DDQN; K12-A DQN/DDQN control", "windows_500": [[1,500],[501,1000],[1001,1500],[1501,2000],[2001,2500],[2501,3000],[3001,3500],[3501,4000]], "windows_1000": [[1,1000],[1001,2000],[2001,3000],[3001,4000]]},
+    "D2_qvalue": {"public_state_target": 10000, "self_state_target_per_checkpoint": 2000, "seed": 42, "checkpoints": [500,1000,1500,2000,2500,3000,3500,4000], "algos": ["dqn","ddqn"], "tolerance_values": [0.0, 1e-6, 1e-4, 1e-2]},
+    "D3_sac": {"checkpoints": [500,1000,1500,2000,2500,3000,3500,4000], "states_per_checkpoint_target": 2000, "stochastic_samples": 32, "seed": 42},
+    "D4_counterfactual": {"algos": ["dqn","ddqn","sac","ppo","ddpg","td3"], "fair_episode_cap": 4000, "extra_b_episodes": [4001,6000]},
+    "D5_state_info": {"states_source": "offline_states and replay buffers", "seed": 42}
+  },
+  "scope_exclusions": {
+    "new_drl_training": false, "resume_training": false, "optimizer_step": false, "target_update": false,
+    "closed_loop_navigation_tests": false, "dev300": false, "c1": false, "val_seen": false, "val_unseen": false, "test": false,
+    "reward_modification": false, "state_action_space_modification": false, "hyperparameter_change": false,
+    "resource_penalties_or_budgets": false, "heuristic_training": false, "retrain_missing_logs": false
+  },
+  "reporting": {"interval_minutes": 30, "watchdog_interval_seconds": 300, "stuck_minutes": 45}
+}

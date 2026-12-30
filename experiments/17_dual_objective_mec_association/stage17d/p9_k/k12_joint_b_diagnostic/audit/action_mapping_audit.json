@@ -1,0 +1,334 @@
+{
+  "time": "2026-12-30 22:54:29",
+  "encode_decode_bijective": true,
+  "id_order_matches_m24_p6_b": true,
+  "P_SET_W": [
+    0.05,
+    0.1,
+    0.15,
+    0.2
+  ],
+  "B_SET_MHZ": [
+    2,
+    4,
+    5,
+    6,
+    8,
+    10
+  ],
+  "P_SET_HZ": [
+    2000000.0,
+    4000000.0,
+    5000000.0,
+    6000000.0,
+    8000000.0,
+    10000000.0
+  ],
+  "id_encoding": "id = m*24 + p*6 + b",
+  "step_action_id_checks": {
+    "dqn": {
+      "invalid_action_ids": 0,
+      "action_id_decode_mismatch": 0,
+      "exploration_flag_mismatch": 0,
+      "pb_not_in_set": 0
+    },
+    "ddqn": {
+      "invalid_action_ids": 0,
+      "action_id_decode_mismatch": 0,
+      "exploration_flag_mismatch": 0,
+      "pb_not_in_set": 0
+    }
+  },
+  "offline_mask_physical_feasibility_check": {
+    "dqn": {
+      "states": 150,
+      "mask240_available": true,
+      "checked_actions": 36000,
+      "match": 35944,
+      "match_rate": 0.9984444444444445,
+      "mask_ones": 34598,
+      "mismatch_examples": [
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 1,
+          "b": 2,
+          "obs": false,
+          "pred": true,
+          "lat": 368.7856197357178,
+          "energy": 62.28767689526737,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 1,
+          "b": 3,
+          "obs": false,
+          "pred": true,
+          "lat": 337.6356659036117,
+          "energy": 57.03610617871261,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 1,
+          "b": 4,
+          "obs": false,
+          "pred": true,
+          "lat": 296.8491739959476,
+          "energy": 50.15991150799951,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 1,
+          "b": 5,
+          "obs": false,
+          "pred": true,
+          "lat": 271.115418854158,
+          "energy": 45.82145772864521,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 2,
+          "b": 1,
+          "obs": false,
+          "pred": true,
+          "lat": 348.6874481451553,
+          "energy": 58.91630220695305,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 2,
+          "b": 2,
+          "obs": false,
+          "pred": true,
+          "lat": 307.4579328748332,
+          "energy": 51.96335675176593,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 2,
+          "b": 3,
+          "obs": false,
+          "pred": true,
+          "lat": 278.7918311724213,
+          "energy": 47.1291053606712,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 2,
+          "b": 4,
+          "obs": false,
+          "pred": true,
+          "lat": 241.21415399161125,
+          "energy": 40.79200588089938,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 2,
+          "b": 5,
+          "obs": false,
+          "pred": true,
+          "lat": 217.45317625915953,
+          "energy": 36.78495459609872,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 3,
+          "b": 1,
+          "obs": false,
+          "pred": true,
+          "lat": 312.6906017449743,
+          "energy": 52.86097024784512,
+          "rem": 359999.99046325684
+        }
+      ]
+    },
+    "ddqn": {
+      "states": 149,
+      "mask240_available": true,
+      "checked_actions": 35760,
+      "match": 35704,
+      "match_rate": 0.9984340044742729,
+      "mask_ones": 34376,
+      "mismatch_examples": [
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 1,
+          "b": 2,
+          "obs": false,
+          "pred": true,
+          "lat": 368.7856197357178,
+          "energy": 62.28767689526737,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 1,
+          "b": 3,
+          "obs": false,
+          "pred": true,
+          "lat": 337.6356659036117,
+          "energy": 57.03610617871261,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 1,
+          "b": 4,
+          "obs": false,
+          "pred": true,
+          "lat": 296.8491739959476,
+          "energy": 50.15991150799951,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 1,
+          "b": 5,
+          "obs": false,
+          "pred": true,
+          "lat": 271.115418854158,
+          "energy": 45.82145772864521,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 2,
+          "b": 1,
+          "obs": false,
+          "pred": true,
+          "lat": 348.6874481451553,
+          "energy": 58.91630220695305,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 2,
+          "b": 2,
+          "obs": false,
+          "pred": true,
+          "lat": 307.4579328748332,
+          "energy": 51.96335675176593,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 2,
+          "b": 3,
+          "obs": false,
+          "pred": true,
+          "lat": 278.7918311724213,
+          "energy": 47.1291053606712,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 2,
+          "b": 4,
+          "obs": false,
+          "pred": true,
+          "lat": 241.21415399161125,
+          "energy": 40.79200588089938,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 2,
+          "b": 5,
+          "obs": false,
+          "pred": true,
+          "lat": 217.45317625915953,
+          "energy": 36.78495459609872,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 3,
+          "b": 1,
+          "obs": false,
+          "pred": true,
+          "lat": 312.6906017449743,
+          "energy": 52.86097024784512,
+          "rem": 359999.99046325684
+        }
+      ]
+    },
+    "sac": {
+      "states": 146,
+      "mask240_available": false,
+      "note": "SAC continuous hybrid offline_states store node_mask,p_lo,b_lo conditional feasible rectangle (no 240 discrete mask); bounds checked within global ranges",
+      "bounds_checked": 1460,
+      "bounds_in_global_range": 1460,
+      "bounds_in_global_range_rate": 1.0,
+      "p_lo_out_of_range": 0,
+      "b_lo_out_of_range": 0
+    }
+  },
+  "dqn_vs_ddqn_target_logic_actual_check": {
+    "dqn": {
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DQN-Original/last.pt",
+      "n_target_rows": 5000,
+      "mean_abs_double_vs_standard_target_diff": 8.983861923217773,
+      "max_abs_diff": 24.14306640625,
+      "fraction_rows_different_gt_1e-8": 0.925599992275238,
+      "terminal_rows_in_replay_sampled_full": 1525,
+      "terminal_rows_with_nonzero_m2_mask": 0,
+      "algorithm_uses": "Standard DQN target (max over feasible next actions of target Q)",
+      "gamma_from_config": 1.0,
+      "target_sync_steps_from_config": null,
+      "n_step_from_config": null
+    },
+    "ddqn": {
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DDQN-Original/last.pt",
+      "n_target_rows": 5000,
+      "mean_abs_double_vs_standard_target_diff": 0.009724298492074013,
+      "max_abs_diff": 0.2727975845336914,
+      "fraction_rows_different_gt_1e-8": 0.460999995470047,
+      "terminal_rows_in_replay_sampled_full": 1528,
+      "terminal_rows_with_nonzero_m2_mask": 0,
+      "algorithm_uses": "Double DQN target (online argmax + target evaluate)",
+      "gamma_from_config": 1.0,
+      "target_sync_steps_from_config": null,
+      "n_step_from_config": null
+    }
+  },
+  "five_step_return_and_termination_audit": {
+    "nstep_class_source": "k10_common.K10NStep",
+    "config_n_step": {
+      "dqn": 5,
+      "ddqn": 5
+    },
+    "replay_reward_formula_verified": "reward = r_latency + terminal_comp; n-step sum of r_latency over suffix + terminal_comp at terminal; legal-terminal suffix flush per K10NStep.add",
+    "terminal_bootstrap_disabled_in_source": "dqn_target_values uses torch.where(done<0.5, ...)",
+    "gamma": 1.0,
+    "target_sync_steps_config": 200
+  },
+  "action_space_continuous_note": "PPO/SAC/DDPG/TD3 use discrete MEC 10 + continuous P/B; discrete DQN/DDQN use 240 joint actions P_SET_W x B_SET_HZ."
+}

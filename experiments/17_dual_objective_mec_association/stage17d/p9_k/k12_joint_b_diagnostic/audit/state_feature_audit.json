@@ -1,0 +1,209 @@
+{
+  "time": "2026-12-30 22:54:29",
+  "state_dim": 159,
+  "variant": "K11-A (159-d)",
+  "layout": [
+    {
+      "name": "stage16_base_state_74",
+      "start": 0,
+      "end": 74,
+      "dim": 74,
+      "source": "Stage-16 state_features: UAV pos/steps/recent e2e + 10 MEC relative dx,dy,distance,comm,inf,e2e,available",
+      "varies": true,
+      "normalized": "partially scaled in state_features (no extra input standardization)",
+      "expert_quality": false,
+      "predictor": false
+    },
+    {
+      "name": "normalized_remaining_energy",
+      "start": 74,
+      "end": 75,
+      "dim": 1,
+      "source": "env.remaining_energy_j/initial_energy_j",
+      "varies": true,
+      "normalized": "ratio in [0,1]",
+      "expert_quality": false,
+      "predictor": false
+    },
+    {
+      "name": "normalized_consumed_energy",
+      "start": 75,
+      "end": 76,
+      "dim": 1,
+      "source": "env.cumulative_energy_j/task_budget",
+      "varies": true,
+      "normalized": "ratio",
+      "expert_quality": false,
+      "predictor": false
+    },
+    {
+      "name": "remaining_energy_scaled_1e5",
+      "start": 76,
+      "end": 77,
+      "dim": 1,
+      "source": "env.remaining_energy_j/1e5",
+      "varies": true,
+      "normalized": "scaled raw energy",
+      "expert_quality": false,
+      "predictor": false
+    },
+    {
+      "name": "candidate_service_latency_10",
+      "start": 77,
+      "end": 87,
+      "dim": 10,
+      "source": "pre-decision candidate d_coll_ms / d_max_ms for 10 MEC nodes",
+      "varies": true,
+      "normalized": "divided by d_max_ms=400",
+      "expert_quality": false,
+      "predictor": false
+    },
+    {
+      "name": "candidate_energy_cost_10",
+      "start": 87,
+      "end": 97,
+      "dim": 10,
+      "source": "candidate service energy / task_energy_budget",
+      "varies": true,
+      "normalized": "divided by task budget",
+      "expert_quality": false,
+      "predictor": false
+    },
+    {
+      "name": "deadline_valid_mask_10",
+      "start": 97,
+      "end": 107,
+      "dim": 10,
+      "source": "candidate deadline_valid (d_coll<=400ms)",
+      "varies": true,
+      "normalized": "binary",
+      "expert_quality": false,
+      "predictor": false
+    },
+    {
+      "name": "coverage_valid_mask_10",
+      "start": 107,
+      "end": 117,
+      "dim": 10,
+      "source": "candidate coverage_valid (distance<=500m)",
+      "varies": true,
+      "normalized": "binary",
+      "expert_quality": false,
+      "predictor": false
+    },
+    {
+      "name": "feasible_mec_mask_10",
+      "start": 117,
+      "end": 127,
+      "dim": 10,
+      "source": "coverage & deadline & energy feasible mask",
+      "varies": true,
+      "normalized": "binary",
+      "expert_quality": false,
+      "predictor": false
+    },
+    {
+      "name": "cumulative_coll_latency_scaled",
+      "start": 127,
+      "end": 128,
+      "dim": 1,
+      "source": "env.cumulative_coll_latency_ms/10000",
+      "varies": true,
+      "normalized": "divided by 10000",
+      "expert_quality": false,
+      "predictor": false
+    },
+    {
+      "name": "history_task_sr_feature",
+      "start": 128,
+      "end": 129,
+      "dim": 1,
+      "source": "reward.sr_base = H_raw of previous tasks (DRL history SR, NOT expert SR)",
+      "varies": true,
+      "normalized": "raw Beta-smoothed [0,1]",
+      "expert_quality": false,
+      "predictor": false
+    },
+    {
+      "name": "predictor_action_probabilities_5x4",
+      "start": 129,
+      "end": 149,
+      "dim": 20,
+      "source": "frozen predictor J1A_M softmax over 4 nav actions for 5 experts (order small,medium,ts,tm,large)",
+      "varies": true,
+      "normalized": "softmax probabilities",
+      "expert_quality": false,
+      "predictor": true
+    },
+    {
+      "name": "predictor_agreement_4",
+      "start": 149,
+      "end": 153,
+      "dim": 4,
+      "source": "frozen J1BC_M sigmoid agreement vs Transformer-S for small,medium,tm,large",
+      "varies": true,
+      "normalized": "sigmoid [0,1]",
+      "expert_quality": false,
+      "predictor": true
+    },
+    {
+      "name": "predictor_disagreement",
+      "start": 153,
+      "end": 154,
+      "dim": 1,
+      "source": "frozen J1BC_M sigmoid disagreement among experts",
+      "varies": true,
+      "normalized": "sigmoid [0,1]",
+      "expert_quality": false,
+      "predictor": true
+    },
+    {
+      "name": "expert_closed_loop_sr_5",
+      "start": 154,
+      "end": 159,
+      "dim": 5,
+      "source": "frozen K7-D-SR expert closed-loop navigation SR prior Q_SR (Small, Medium, Transformer-S, Transformer-M, Large), from fixed Dev-300 calibration",
+      "varies": false,
+      "normalized": "raw [0,1] probability",
+      "expert_quality": true,
+      "predictor": false
+    }
+  ],
+  "expanded_base_0_74": {
+    "0:4": "UAV pos_x/1500, pos_y/1500, step_idx/MAX_STEPS, episode mean e2e/100",
+    "4:74": "10 nodes × 7: [dx/500, dy/500, distance/500, comm_ms_old_stage12/100, inf_ms/25, e2e_ms_old/100, available]",
+    "74:77": "remaining energy ratios/scales",
+    "77:87": "pre-decision candidate service latency d_coll_ms/400 at reference P_ref=0.1W, B_ref=5MHz (Stage17 current payload/physics)",
+    "87:97": "candidate service energy / task energy budget at reference resources",
+    "97:107": "deadline_valid 10",
+    "107:117": "coverage_valid 10",
+    "117:127": "joint-feasible node mask 10",
+    "127:128": "cumulative service latency/10000",
+    "128:129": "history SR raw",
+    "129:149": "frozen predictor 5x4 action probs",
+    "149:153": "predictor agreement 4",
+    "153:154": "predictor disagreement",
+    "154:159": "frozen expert closed-loop SR prior 5"
+  },
+  "reference_resources_for_candidate_latency": {
+    "P_ref_W": 0.1,
+    "B_ref_Hz": 5000000.0,
+    "source": "j_env.py docstring + build_state_joint/k11c.build_state_k11 + state[77:87]; independent reconstruction validated below"
+  },
+  "has_explicit_selected_action_resource_info": false,
+  "has_explicit_per_node_channel_gain": false,
+  "has_explicit_feasible_p_lower_bound": false,
+  "has_explicit_feasible_b_lower_bound": false,
+  "has_explicit_latency_sensitivity_to_resource_change": false,
+  "action_mask_use_note": "DQN/DDQN 240 mask stored in replay/offline_states as feasibility filter only, not in 159-d state; continuous agents receive per-node p_lo/b_lo in meta and conditional bounds",
+  "state_reference_latency_reconstruction": {
+    "max_abs_error_ms": 5.684341886080802e-14,
+    "note": "recovered channel gain/inference from state features and validated against state[77:87]*400",
+    "n_nodes_checked": 300
+  },
+  "q_sr_const_indices_154_159": {
+    "min": 0.3166666626930237,
+    "max": 0.6033333539962769,
+    "std_across_states": 0.0
+  }
+}

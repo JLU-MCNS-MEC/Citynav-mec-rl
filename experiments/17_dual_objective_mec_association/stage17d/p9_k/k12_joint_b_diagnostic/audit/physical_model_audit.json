@@ -1,0 +1,166 @@
+{
+  "time": "2026-12-30 22:54:35",
+  "constants": {
+    "payload_bits": 4281664.0,
+    "d_uav_ms": 7.664742570666666,
+    "extra_uav_ms": 0.00365,
+    "hover_power_w": 168.49,
+    "p_enc_w": 15.0,
+    "extra_energy_j": 5.475e-05,
+    "noise_power_5MHz_w": 1.5811388300841893e-13
+  },
+  "formula": "service_latency_ms = d_uav_ms + payload_bits/(B*log2(1+P*g/(N0*F*B)))*1000 + d_inf_ms + extra_uav_ms; total_service_energy_j = e_hover+e_enc+P*d_up/1000+extra_energy_j; noise W = dbm_to_watt(NOISE_PSD +10log10(B)+NOISE_FIGURE_DB)",
+  "case0_recompute_checks": {
+    "ppo": {
+      "steps_total": 135352,
+      "max_abs_error": {
+        "rate": 0.0,
+        "uplink": 0.0,
+        "service": 0.0,
+        "total_energy": 0.0
+      }
+    },
+    "sac": {
+      "steps_total": 289990,
+      "max_abs_error": {
+        "rate": 0.0,
+        "uplink": 0.0,
+        "service": 0.0,
+        "total_energy": 0.0
+      }
+    },
+    "ddqn": {
+      "steps_total": 272010,
+      "max_abs_error": {
+        "rate": 0.0,
+        "uplink": 0.0,
+        "service": 0.0,
+        "total_energy": 0.0
+      }
+    },
+    "ddpg": {
+      "steps_total": 142027,
+      "max_abs_error": {
+        "rate": 0.0,
+        "uplink": 0.0,
+        "service": 0.0,
+        "total_energy": 0.0
+      }
+    },
+    "dqn": {
+      "steps_total": 269524,
+      "max_abs_error": {
+        "rate": 0.0,
+        "uplink": 0.0,
+        "service": 0.0,
+        "total_energy": 0.0
+      }
+    },
+    "td3": {
+      "steps_total": 101051,
+      "max_abs_error": {
+        "rate": 0.0,
+        "uplink": 0.0,
+        "service": 0.0,
+        "total_energy": 0.0
+      }
+    }
+  },
+  "dynamic_bandwidth_noise": {
+    "noise_2MHz": 6.324555320336759e-14,
+    "noise_5MHz": 1.5811388300841893e-13,
+    "noise_10MHz": 3.162277660168379e-13,
+    "strictly_increasing": true
+  },
+  "offline_mask_physical_match": {
+    "dqn": {
+      "states": 150,
+      "match240_available": true,
+      "match_rate": 0.9984444444444445,
+      "examples": [
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 1,
+          "b": 2,
+          "obs": false,
+          "pred": true,
+          "lat": 368.7856197357178,
+          "energy": 62.28767689526737,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 1,
+          "b": 3,
+          "obs": false,
+          "pred": true,
+          "lat": 337.6356659036117,
+          "energy": 57.03610617871261,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 1,
+          "b": 4,
+          "obs": false,
+          "pred": true,
+          "lat": 296.8491739959476,
+          "energy": 50.15991150799951,
+          "rem": 359999.99046325684
+        }
+      ],
+      "bounds_note": null
+    },
+    "ddqn": {
+      "states": 149,
+      "match240_available": true,
+      "match_rate": 0.9984340044742729,
+      "examples": [
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 1,
+          "b": 2,
+          "obs": false,
+          "pred": true,
+          "lat": 368.7856197357178,
+          "energy": 62.28767689526737,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 1,
+          "b": 3,
+          "obs": false,
+          "pred": true,
+          "lat": 337.6356659036117,
+          "energy": 57.03610617871261,
+          "rem": 359999.99046325684
+        },
+        {
+          "episode": 3000,
+          "m": 1,
+          "p": 1,
+          "b": 4,
+          "obs": false,
+          "pred": true,
+          "lat": 296.8491739959476,
+          "energy": 50.15991150799951,
+          "rem": 359999.99046325684
+        }
+      ],
+      "bounds_note": null
+    },
+    "sac": {
+      "states": 146,
+      "match240_available": false,
+      "match_rate": null,
+      "examples": [],
+      "bounds_note": "SAC continuous hybrid offline_states store node_mask,p_lo,b_lo conditional feasible rectangle (no 240 discrete mask); bounds checked within global ranges"
+    }
+  }
+}
