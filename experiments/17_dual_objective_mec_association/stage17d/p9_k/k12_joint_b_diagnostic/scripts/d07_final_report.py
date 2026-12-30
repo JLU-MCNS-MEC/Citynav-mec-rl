@@ -93,6 +93,8 @@ def main():
     report_path=dc.ROOT/"K12_JOINT_B_DIAGNOSTIC_FINAL_REPORT.md"
     add(23,"最终报告包含全部核心问题的回答",True,{"path":str(report_path)})
     ghv=current_github_verify() if args.post_push else (loadj(dc.FINAL/"GITHUB_VERIFY.json",{}) or {})
+    if args.post_push:
+        dc.write_json(dc.FINAL/"GITHUB_VERIFY.json", ghv)
     gh_ok=bool(ghv.get("remote_verified") and ghv.get("stage6_remote_verified"))
     add(24,"GitHub推送成功且远端验证通过",gh_ok,{"github_verify":ghv})
     # other experiments unaffected: K12-C training still running on GPU1 not touched
