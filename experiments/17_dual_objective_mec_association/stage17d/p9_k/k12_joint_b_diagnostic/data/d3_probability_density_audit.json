@@ -1,0 +1,125 @@
+{
+  "time": "2026-12-30 23:08:56",
+  "checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-SAC-Original/stage_4000.pt",
+  "n_transitions": 2000,
+  "alpha_checkpoint": 0.0009999999040736945,
+  "log_prob_cases": {
+    "CaseA_physical_W_Hz": {
+      "mean": -15.492675084352493,
+      "std": 4.213595722095996,
+      "min": -33.603126525878906,
+      "max": 30.27153778076172,
+      "median": -14.431838989257812
+    },
+    "CaseB_physical_W_MHz": {
+      "mean": -1.6771643296104157,
+      "std": 4.213595686224791,
+      "min": -19.787614822387695,
+      "max": 44.0870475769043,
+      "median": -0.616328239440918
+    },
+    "CaseC_normalized_no_affine_scale": {
+      "mean": -2.9443552771068644,
+      "std": 4.100438139308964,
+      "min": -21.849010467529297,
+      "max": 8.042451858520508,
+      "median": -1.8936017751693726
+    },
+    "delta_B_minus_A_mean": 13.815510749816895,
+    "expected_constant_log1e6": 13.815510557964274,
+    "delta_C_minus_A_mean": 12.548320770263672,
+    "delta_C_minus_A_std": 0.9650084972381592
+  },
+  "continuous_density_components": {
+    "gzp_mean": -0.43688517808914185,
+    "gzb_mean": -0.3070712387561798,
+    "neg_log_sp_mean": 2.590268611907959,
+    "neg_log_sb_mean": -15.138588905334473,
+    "minus_log_sp_minus_log_sb_scale_bias_selected": {
+      "mean": -12.548319801330566,
+      "std": 0.9650085227968517,
+      "min": -12.61153793334961,
+      "max": 30.224456787109375,
+      "median": -12.61153793334961
+    }
+  },
+  "scale_bias_across_all_feasible_mec": {
+    "mean": -12.426518440246582,
+    "std": 1.879703164100647,
+    "min": -12.61153793334961,
+    "max": 30.2553653717041,
+    "mean_within_state_range_max_minus_min": 1.2584891242980958,
+    "note": "-log(sp_m)-log(sb_m) varies by MEC/state conditional feasible bounds; differs from constant unit shift"
+  },
+  "entropy": {
+    "formal_proxy_entropy": {
+      "mean": 0.8304325191807002,
+      "std": 1.404391050311594,
+      "min": -5.854360580444336,
+      "max": 3.796743869781494,
+      "median": 1.067948341369629
+    },
+    "entropy_components": {
+      "mec": 0.3342131972312927,
+      "power_proxy": 0.4115263819694519,
+      "bandwidth_proxy": 0.08469298481941223
+    },
+    "formal_target_entropy": {
+      "mean": 1.8427539768218995,
+      "std": 0.009271724700927707,
+      "min": 1.7917594909667969,
+      "max": 1.8444397449493408,
+      "median": 1.8444397449493408
+    },
+    "formal_entropy_gap": {
+      "mean": -1.0123214574158192,
+      "std": 1.4044096286450218,
+      "min": -7.698800086975098,
+      "max": 1.9523041248321533,
+      "median": -0.7532556056976318
+    },
+    "physical_entropy_proxy_with_log_scales_selected_mec": {
+      "mean": 13.378752314329148,
+      "std": 1.700932663324501,
+      "min": -29.49788475036621,
+      "max": 16.408281326293945,
+      "median": 13.629222869873047
+    },
+    "strict_physical_target_with_log_scales_selected_mec": {
+      "mean": 14.391073546886444,
+      "std": 0.965196555807716,
+      "min": -28.38001823425293,
+      "max": 14.455977439880371,
+      "median": 14.455977439880371
+    },
+    "physical_entropy_gap_selected_mec": {
+      "mean": -1.0123212325572968,
+      "std": 1.4044096365059775,
+      "min": -7.698800086975098,
+      "max": 1.9523038864135742,
+      "median": -0.7532558441162109
+    },
+    "log_scale_gap_physical_minus_formal_mean": 12.548320770263672
+  },
+  "actor_objective_cases_on_stored_actions": {
+    "objective_A_formal": -1.4025388956069946,
+    "objective_B_MHz": -1.3887234926223755,
+    "objective_C_normalized": -1.3899905681610107,
+    "diff_B_minus_A": 0.01381540298461914,
+    "diff_C_minus_A": 0.012548327445983887
+  },
+  "temperature_loss": {
+    "loss_alpha_formal_proxy": 6.9928693771362305,
+    "grad_log_alpha_formal_proxy_mean": -1.0123214721679688,
+    "grad_sign_formal": "increase_alpha",
+    "loss_alpha_physical_consistent": 6.992867469787598,
+    "grad_log_alpha_physical_consistent_mean": -1.0123212337493896,
+    "grad_sign_physical": "increase_alpha"
+  },
+  "bellman_target_value_shifts": {
+    "alpha_times_log1e6_MHz_case_B": 0.013815511018037796,
+    "alpha_times_neg_log_sc_Hz_case_C_vs_A_mean": 0.012548319064080715,
+    "note": "Case B changes differential density by a constant log(1e6) for all actions: actor gradient unaffected but Q/V targets shift by alpha*log(1e6); Case C removes state/MEC-dependent affine scale terms; exact density transformation proof: q_PB(P,B)=q_U(u)/|dP/du dB/du| = q_U/(sp*sb), so logq_physical=logq_U-logsp-logsb."
+  },
+  "joint_entropy_vs_target_note": "formal entropy proxy = H(mec)+continuous_entropy_proxy(tanh(mu),logstd); physical coordinate entropy adds log(sp)+log(sb) per MEC; formal target eta*(log K+2log2) lacks these MEC/state-dependent scales, so coordinate definitions are not matched."
+}
