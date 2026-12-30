@@ -25,7 +25,11 @@ MAN = []
 
 def run_dir(aid): return Path(jc.TASK_BY_ID[jc.CONFIG["algorithms"][aid]["id"]]["run_dir"])
 def rows_new(aid): return je.load_rows(run_dir(aid))
-def rows_old(aid): return je.load_rows(jc.SOURCE_K12A_ROOT / "runs" / OLD_DIRS[aid])
+def rows_old(aid):
+    t = jc.TASK_BY_ID[jc.CONFIG["algorithms"][aid]["id"]]
+    sd = t.get("source_tasks_dir")
+    p = Path(sd) if sd else (Path(jc.SERVER_ROOT).parent / "k12_joint_a" / "runs" / OLD_DIRS[aid])
+    return je.load_rows(p)
 def curves(rows, windows=(100, 150, 200)):
     return je.rolling_series(rows, windows=windows)
 def in_reward_range(vals):

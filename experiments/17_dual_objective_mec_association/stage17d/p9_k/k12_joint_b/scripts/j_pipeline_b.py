@@ -124,17 +124,25 @@ def stage1b(st):
                ["training/run_manifest.json", "training/launch_records.json", "scripts/j_ops_b.py", "configs/config.json", "docs/RESOURCE_POLICY_CHANGE.md"],
                ["training/run_manifest.json", "training/launch_records.json"])
 
+def stage1c(st):
+    name = "Stage1c_code_analysis_plot_refresh"
+    if st["stages"].get(name, {}).get("status") == "done": return
+    if st["stages"].get("Stage1_code_validation_resume_and_initial_launch_records", {}).get("status") != "done": return
+    push_stage(name, "K12-Joint-B Stage1c: refresh complete analysis/plot/final-report/pipeline scripts (server K12-A source path resolution for old-vs-new comparisons, milestone/final-report acceptance fixes, memory-aware scheduler docs) so GitHub carries latest validated code",
+               ["scripts", "docs", "README.md", "audit"],
+               ["scripts/j_analysis_b.py", "scripts/j_plots_b.py", "scripts/j_final_report_b.py", "scripts/j_pipeline_b.py", "docs/RESOURCE_POLICY_CHANGE.md"])
+
 def stage2(st, route, ms):
     name = f"Stage2_Route{route}_ep{ms}"
     if st["stages"].get(name, {}).get("status") == "done": return
     algos = ROUTE_A if route == "A" else ROUTE_B
     c = counts()
-    if not all(c[a] >= ms + 1 for a in algos):
+    if not all(c[a] >= ms for a in algos):
         log(f"STAGE2_ROUTE{route}_EP{ms}_WAIT counts={ {a: c[a] for a in algos} }"); return
     res = jte.stage(route, ms)
     if not res.get("ok"): log(f"STAGE2_EXPORT_NOT_OK {res}"); return
     make_run_manifest()
-    keys = ["training", f"stages/Route{route}_ep{ms}", f"data/Route{route}_ep{ms}_metrics.csv", f"reports/Route{route}_EP{ms}_STAGE_REPORT.md", "configs/config.json"]
+    keys = ["training", "scripts", "docs", f"stages/Route{route}_ep{ms}", f"data/Route{route}_ep{ms}_metrics.csv", f"reports/Route{route}_EP{ms}_STAGE_REPORT.md", "configs/config.json", "README.md"]
     push_stage(name, f"K12-Joint-B Stage2: Route {route} intermediate milestone ep{ms} ({'restored original hyperparameters fresh Ep0->4000' if route=='A' else 'full-state continuation Ep4000->6000'}) — per-episode exports, M100/M150/M200 rolling windows, stage metrics/report (basic stats only)",
                keys, [f"stages/Route{route}_ep{ms}/STAGE_REPORT.md", f"stages/Route{route}_ep{ms}/stage_metrics.csv", f"data/Route{route}_ep{ms}_metrics.csv"])
 
@@ -214,7 +222,7 @@ def run_once():
     try: fcntl.flock(lf, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError: log("ANOTHER PIPELINE HOLDS LOCK"); return 3
     st = load(); st["time"] = now(); save(st)
-    steps = [lambda: stage0(st), lambda: stage1(st), lambda: stage1b(st),
+    steps = [lambda: stage0(st), lambda: stage1(st), lambda: stage1b(st), lambda: stage1c(st),
              lambda: stage2(st, "A", 1000), lambda: stage2(st, "A", 2000), lambda: stage2(st, "A", 3000),
              lambda: stage2(st, "B", 5000), lambda: stage2(st, "B", 6000),
              lambda: stage3(st), lambda: stage4(st), lambda: stage5(st), lambda: stage5b(st), lambda: stage5c(st)]

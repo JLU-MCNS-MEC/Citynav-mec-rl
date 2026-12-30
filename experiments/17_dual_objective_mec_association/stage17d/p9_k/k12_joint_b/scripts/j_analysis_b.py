@@ -25,7 +25,11 @@ METRICS = ["reward_mean", "reward_std", "sr_pct", "L_success_ms", "L_success_cum
 
 def run_dir(aid): return Path(jc.TASK_BY_ID[jc.CONFIG["algorithms"][aid]["id"]]["run_dir"])
 def rows_new(aid): return je.load_rows(run_dir(aid))
-def old_dir(aid): return jc.SOURCE_K12A_ROOT / "runs" / OLD_DIRS[aid]
+def old_dir(aid):
+    t = jc.TASK_BY_ID[jc.CONFIG["algorithms"][aid]["id"]]
+    sd = t.get("source_tasks_dir")
+    if sd: return Path(sd)
+    return Path(jc.SERVER_ROOT).parent / "k12_joint_a" / "runs" / OLD_DIRS[aid]
 def rows_old(aid): return je.load_rows(old_dir(aid))
 def frac(ep): return min(max((float(ep) - 1.0) / 3999.0, 0.0), 1.0)
 

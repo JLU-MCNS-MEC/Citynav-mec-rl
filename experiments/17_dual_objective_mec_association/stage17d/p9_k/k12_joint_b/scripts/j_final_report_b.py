@@ -415,6 +415,10 @@ def build_final(scope="all", post_push=False):
         c20 = all((jc.FINAL / f).exists() for f in ["acceptance_checklist.json", "completion_manifest.json", "final_audit.json", "checkpoint_manifest.csv", "checkpoint_manifest.json", "GITHUB_VERIFY.json", "REPRODUCE.md"])
         for c in checks:
             if c["id"] == 20: c["pass"] = bool(c20); c["detail"] = {"final_dir": str(jc.FINAL)}
+            if c["id"] == 16:
+                rp = ROOT / "K12_JOINT_B_FINAL_REPORT.md"
+                c["pass"] = bool(rp.exists() and rp.stat().st_size > 4000)
+                c["detail"] = {"path": str(rp), "bytes": rp.stat().st_size if rp.exists() else 0}
         n_pass = sum(1 for c in checks if c["pass"]); n_fail = sum(1 for c in checks if not c["pass"])
         acc = {"time": jc.now_bjt(), "experiment": jc.EXP, "n_checks": len(checks), "n_pass": n_pass, "n_failed": n_fail, "n_pending": n_fail,
                "all_mandatory_checks_pass_final": n_fail == 0 and gh_ok,
