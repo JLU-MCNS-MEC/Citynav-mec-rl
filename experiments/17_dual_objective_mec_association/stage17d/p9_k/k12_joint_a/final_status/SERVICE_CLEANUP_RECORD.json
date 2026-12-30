@@ -1,0 +1,143 @@
+{
+  "time": "2026-12-30 17:01:42",
+  "completed_time": "2026-12-30 17:01:43",
+  "experiment": "K12-Joint-A",
+  "checks": {
+    "pipeline_done": true,
+    "github_verify_remote_verified": true,
+    "acceptance_all_mandatory_pass": true,
+    "no_active_own_trainers": true,
+    "light_final_diagnostics_deferred": true
+  },
+  "terminated_service_processes": [
+    {
+      "pid": 120936,
+      "ppid": 7035,
+      "uid": 1003,
+      "args": "sh -c bash -lc 'cd /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_a && exec /home/zhangty/envs/citynav-mec/bin/python -I scripts/j_autopilot.py --interval 120'",
+      "marker": "scripts/j_autopilot.py",
+      "cwd": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_a",
+      "signal": "SIGTERM",
+      "time": "2026-12-30 17:01:42"
+    },
+    {
+      "pid": 120938,
+      "ppid": 120936,
+      "uid": 1003,
+      "args": "/home/zhangty/envs/citynav-mec/bin/python -I scripts/j_autopilot.py --interval 120",
+      "marker": "scripts/j_autopilot.py",
+      "cwd": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_a",
+      "signal": "SIGTERM",
+      "time": "2026-12-30 17:01:42"
+    },
+    {
+      "pid": 122299,
+      "ppid": 7035,
+      "uid": 1003,
+      "args": "sh -c bash -lc 'cd /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_a && exec /home/zhangty/envs/citynav-mec/bin/python -I scripts/j_watchdog.py --interval 300'",
+      "marker": "scripts/j_watchdog.py",
+      "cwd": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_a",
+      "signal": "SIGTERM",
+      "time": "2026-12-30 17:01:42"
+    },
+    {
+      "pid": 122301,
+      "ppid": 122299,
+      "uid": 1003,
+      "args": "/home/zhangty/envs/citynav-mec/bin/python -I scripts/j_watchdog.py --interval 300",
+      "marker": "scripts/j_watchdog.py",
+      "cwd": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_a",
+      "signal": "SIGTERM",
+      "time": "2026-12-30 17:01:42"
+    },
+    {
+      "pid": 195524,
+      "ppid": 7035,
+      "uid": 1003,
+      "args": "sh -c bash -lc 'cd /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_a && exec /home/zhangty/envs/citynav-mec/bin/python -I scripts/j_ops.py --interval 10'",
+      "marker": "scripts/j_ops.py",
+      "cwd": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_a",
+      "signal": "SIGTERM",
+      "time": "2026-12-30 17:01:42"
+    },
+    {
+      "pid": 195526,
+      "ppid": 195524,
+      "uid": 1003,
+      "args": "/home/zhangty/envs/citynav-mec/bin/python -I scripts/j_ops.py --interval 10",
+      "marker": "scripts/j_ops.py",
+      "cwd": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_a",
+      "signal": "SIGTERM",
+      "time": "2026-12-30 17:01:42"
+    }
+  ],
+  "tmux_session": "citynav_k12_joint_a",
+  "tmux_killed": false,
+  "cron_cleanup": {
+    "before_lines": 16,
+    "after_lines": 15,
+    "removed_lines": [
+      "*/30 * * * * cd /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_a && /home/zhangty/envs/citynav-mec/bin/python -I scripts/j_state.py --report --trigger cron_30min >> /data/citynav_mec/logs/p9_k/k12_joint_a/report_cron.log 2>&1 # K12-Joint-A-report"
+    ],
+    "changed": true,
+    "only_own_markers": true,
+    "other_cron_intact": true
+  },
+  "remaining_own_processes": [],
+  "remaining_own_gpu_processes": [],
+  "retained_server_files": {
+    "ppo": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-PPO-LR5-Decay",
+      "history_exists": true,
+      "last_pt_exists": true,
+      "stage_4000_exists": true,
+      "steps_exists": true,
+      "history_bytes": 21246270
+    },
+    "sac": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-SAC-S3",
+      "history_exists": true,
+      "last_pt_exists": true,
+      "stage_4000_exists": true,
+      "steps_exists": true,
+      "history_bytes": 21521828
+    },
+    "ddqn": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-DDQN-D3-B128",
+      "history_exists": true,
+      "last_pt_exists": true,
+      "stage_4000_exists": true,
+      "steps_exists": true,
+      "history_bytes": 20169887
+    },
+    "ddpg": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-DDPG-D2-B64",
+      "history_exists": true,
+      "last_pt_exists": true,
+      "stage_4000_exists": true,
+      "steps_exists": true,
+      "history_bytes": 20974521
+    },
+    "dqn": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-DQN-Standard-B128",
+      "history_exists": true,
+      "last_pt_exists": true,
+      "stage_4000_exists": true,
+      "steps_exists": true,
+      "history_bytes": 20200443
+    },
+    "td3": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-TD3-T0",
+      "history_exists": true,
+      "last_pt_exists": true,
+      "stage_4000_exists": true,
+      "steps_exists": true,
+      "history_bytes": 20951221
+    }
+  },
+  "session_cron_note": "Claude harness session CronCreate job (id 22cfc2ed) deleted separately via CronDelete after cleanup; only own 30min report job removed.",
+  "other_users_or_experiments_touched": false,
+  "logs_and_checkpoints_retained": true,
+  "next_stage_started": false,
+  "closed_loop_tests_run": false
+}

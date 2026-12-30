@@ -1,0 +1,630 @@
+{
+  "time": "2026-12-30 17:13:11",
+  "status": "pre_push_acceptance_ready_pending_GitHub_verify",
+  "pre_push_all_pass": true,
+  "all_mandatory_checks_pass_final": false,
+  "n_checks": 27,
+  "n_pass": 26,
+  "n_pending": 1,
+  "n_failed": 0,
+  "checks": [
+    {
+      "check": "六算法配置与指定正式基线一致",
+      "pass": true,
+      "detail": {
+        "ppo": {
+          "ok": true,
+          "hidden_dims": [
+            256,
+            256
+          ],
+          "batch_size": null,
+          "lr": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4"
+        },
+        "sac": {
+          "ok": true,
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "batch_size": 128,
+          "lr": null
+        },
+        "ddqn": {
+          "ok": true,
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "batch_size": 128,
+          "lr": 0.001
+        },
+        "ddpg": {
+          "ok": true,
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "batch_size": 64,
+          "lr": 5e-05
+        },
+        "dqn": {
+          "ok": true,
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "batch_size": 128,
+          "lr": 0.001
+        },
+        "td3": {
+          "ok": true,
+          "hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "batch_size": 128,
+          "lr": 0.0001
+        }
+      }
+    },
+    {
+      "check": "六算法使用原1000任务×4完整轮（原映射前4000条；用户将目标由6000调整为4000）",
+      "pass": true,
+      "detail": {
+        "mapping_sha256": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642",
+        "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+        "target_episodes": 4000,
+        "total_target_episodes": 24000,
+        "route": "1000x4_prefix_of_1000x6",
+        "target_change_doc": "TARGET_CHANGE_4000.md"
+      }
+    },
+    {
+      "check": "六算法均从Episode 0随机初始化（seed=42，无历史权重/replay/optimizer）",
+      "pass": true,
+      "detail": {
+        "ppo": {
+          "fresh_origin": true,
+          "fresh_episode0_seed42": true,
+          "smoke": false
+        },
+        "sac": {
+          "fresh_origin": true,
+          "fresh_episode0_seed42": true,
+          "smoke": false
+        },
+        "ddqn": {
+          "fresh_origin": true,
+          "fresh_episode0_seed42": true,
+          "smoke": false
+        },
+        "ddpg": {
+          "fresh_origin": true,
+          "fresh_episode0_seed42": true,
+          "smoke": false
+        },
+        "dqn": {
+          "fresh_origin": true,
+          "fresh_episode0_seed42": true,
+          "smoke": false
+        },
+        "td3": {
+          "fresh_origin": true,
+          "fresh_episode0_seed42": true,
+          "smoke": false
+        }
+      }
+    },
+    {
+      "check": "六算法全部达到4000 episode（用户指令目标4000）",
+      "pass": true,
+      "detail": {
+        "ppo": 4000,
+        "sac": 4000,
+        "ddqn": 4000,
+        "ddpg": 4000,
+        "dqn": 4000,
+        "td3": 4000
+      }
+    },
+    {
+      "check": "共24000条完整episode记录",
+      "pass": true,
+      "detail": {
+        "total": 24000,
+        "target": 24000
+      }
+    },
+    {
+      "check": "无重复、缺失或错误拼接（episode连续1..4000且task序列与官方mapping前4000条一致）",
+      "pass": true,
+      "detail": {
+        "per_algo": {
+          "ppo": {
+            "n_rows": 4000,
+            "target_episodes": 4000,
+            "episodes_1_target_contiguous_unique": true,
+            "task_sequence_matches_official_mapping": true,
+            "done_marker": true,
+            "n_unique_tasks": 1000,
+            "n_zero_service": 0
+          },
+          "sac": {
+            "n_rows": 4000,
+            "target_episodes": 4000,
+            "episodes_1_target_contiguous_unique": true,
+            "task_sequence_matches_official_mapping": true,
+            "done_marker": true,
+            "n_unique_tasks": 1000,
+            "n_zero_service": 0
+          },
+          "ddqn": {
+            "n_rows": 4000,
+            "target_episodes": 4000,
+            "episodes_1_target_contiguous_unique": true,
+            "task_sequence_matches_official_mapping": true,
+            "done_marker": true,
+            "n_unique_tasks": 1000,
+            "n_zero_service": 0
+          },
+          "ddpg": {
+            "n_rows": 4000,
+            "target_episodes": 4000,
+            "episodes_1_target_contiguous_unique": true,
+            "task_sequence_matches_official_mapping": true,
+            "done_marker": true,
+            "n_unique_tasks": 1000,
+            "n_zero_service": 0
+          },
+          "dqn": {
+            "n_rows": 4000,
+            "target_episodes": 4000,
+            "episodes_1_target_contiguous_unique": true,
+            "task_sequence_matches_official_mapping": true,
+            "done_marker": true,
+            "n_unique_tasks": 1000,
+            "n_zero_service": 0
+          },
+          "td3": {
+            "n_rows": 4000,
+            "target_episodes": 4000,
+            "episodes_1_target_contiguous_unique": true,
+            "task_sequence_matches_official_mapping": true,
+            "done_marker": true,
+            "n_unique_tasks": 1000,
+            "n_zero_service": 0
+          }
+        },
+        "all_pass": true
+      }
+    },
+    {
+      "check": "PPO、SAC、DDPG、TD3连续资源动作正确（tanh+条件可行区间映射并经梯度/smoke验证）",
+      "pass": true,
+      "detail": {
+        "unit_all_pass": true,
+        "action_space": {
+          "ppo": "joint_3var",
+          "sac": "joint_3var",
+          "ddpg": "joint_3var",
+          "td3": "joint_3var"
+        },
+        "network_dims_test": true
+      }
+    },
+    {
+      "check": "DQN、DDQN为240维离散联合动作（10×4×6）",
+      "pass": true,
+      "detail": {
+        "dqn": {
+          "n_steps": "269483",
+          "unique_actions_used": "240",
+          "coverage_ratio": "1.0",
+          "never_selected_actions": "0"
+        },
+        "ddqn": {
+          "n_steps": "266476",
+          "unique_actions_used": "240",
+          "coverage_ratio": "1.0",
+          "never_selected_actions": "0"
+        }
+      }
+    },
+    {
+      "check": "Standard DQN与Double DQN实现正确（目标规则差异测试PASS）",
+      "pass": true,
+      "detail": {
+        "double_target": 2.0,
+        "standard_target": 9.0,
+        "pass": true
+      }
+    },
+    {
+      "check": "159维K11-A状态空间已核验（参考资源特征+联合节点mask语义审计）",
+      "pass": true,
+      "detail": {
+        "state_dim": 159,
+        "semantics_audit": "audit/STATE_SEMANTICS_AUDIT.md"
+      }
+    },
+    {
+      "check": "实际功率/带宽影响通信速率、噪声功率随带宽变化、服务时延与UAV能耗正确更新",
+      "pass": true,
+      "detail": {
+        "T01_physics_reproduces_comm17_latency17_energy17": true,
+        "T02_dynamic_resources_change_rate_and_latency": true,
+        "T03_bandwidth_updates_noise_power": true,
+        "T04_transmit_power_updates_energy": true
+      }
+    },
+    {
+      "check": "联合动作满足原物理可行性要求（400ms/覆盖/剩余能量；训练逐步审计）",
+      "pass": true,
+      "detail": {
+        "step_audit": true,
+        "per_algo": {
+          "ppo": {
+            "n_valid_steps": 270108,
+            "violations": 0,
+            "examples": [],
+            "conditional_rectangle_outside_action_steps": 0,
+            "conditional_rectangle_applies_to_action": true,
+            "note": "continuous action must lie inside conditional feasible rectangle"
+          },
+          "sac": {
+            "n_valid_steps": 284217,
+            "violations": 0,
+            "examples": [],
+            "conditional_rectangle_outside_action_steps": 0,
+            "conditional_rectangle_applies_to_action": true,
+            "note": "continuous action must lie inside conditional feasible rectangle"
+          },
+          "ddqn": {
+            "n_valid_steps": 266476,
+            "violations": 0,
+            "examples": [],
+            "conditional_rectangle_outside_action_steps": 17580,
+            "conditional_rectangle_applies_to_action": false,
+            "note": "discrete 240-action mask evaluates exact per-action physics (coverage/deadline/energy); node conditional rectangle is logged for diagnostics only"
+          },
+          "ddpg": {
+            "n_valid_steps": 276362,
+            "violations": 0,
+            "examples": [],
+            "conditional_rectangle_outside_action_steps": 0,
+            "conditional_rectangle_applies_to_action": true,
+            "note": "continuous action must lie inside conditional feasible rectangle"
+          },
+          "dqn": {
+            "n_valid_steps": 269483,
+            "violations": 0,
+            "examples": [],
+            "conditional_rectangle_outside_action_steps": 23637,
+            "conditional_rectangle_applies_to_action": false,
+            "note": "discrete 240-action mask evaluates exact per-action physics (coverage/deadline/energy); node conditional rectangle is logged for diagnostics only"
+          },
+          "td3": {
+            "n_valid_steps": 231736,
+            "violations": 0,
+            "examples": [],
+            "conditional_rectangle_outside_action_steps": 0,
+            "conditional_rectangle_applies_to_action": true,
+            "note": "continuous action must lie inside conditional feasible rectangle"
+          }
+        }
+      }
+    },
+    {
+      "check": "K10-A奖励函数保持不变（全量24000 ep逐条复算一致）",
+      "pass": true,
+      "detail": {
+        "per_algo": {
+          "ppo": {
+            "n": 4000,
+            "max_abs_error": 6.661338147750939e-16,
+            "mean_abs_error": 9.135747713884257e-17,
+            "abnormal": 0
+          },
+          "sac": {
+            "n": 4000,
+            "max_abs_error": 6.661338147750939e-16,
+            "mean_abs_error": 9.189871086334733e-17,
+            "abnormal": 0
+          },
+          "ddqn": {
+            "n": 4000,
+            "max_abs_error": 8.326672684688674e-16,
+            "mean_abs_error": 1.1607381722456013e-16,
+            "abnormal": 0
+          },
+          "ddpg": {
+            "n": 4000,
+            "max_abs_error": 6.661338147750939e-16,
+            "mean_abs_error": 9.553469126899473e-17,
+            "abnormal": 0
+          },
+          "dqn": {
+            "n": 4000,
+            "max_abs_error": 8.881784197001252e-16,
+            "mean_abs_error": 1.296879270640261e-16,
+            "abnormal": 0
+          },
+          "td3": {
+            "n": 4000,
+            "max_abs_error": 7.771561172376096e-16,
+            "mean_abs_error": 9.22595333463505e-17,
+            "abnormal": 0
+          }
+        },
+        "max_abs_error": 8.881784197001252e-16,
+        "sum_abs_error": 2.4672486276244854e-12,
+        "n_episodes": 24000,
+        "abnormal_episodes": 0
+      }
+    },
+    {
+      "check": "未引入平均资源约束及额外惩罚（无功率/带宽惩罚，无Lagrange，无新奖励项）",
+      "pass": true,
+      "detail": {
+        "route": "1000x4_prefix_of_1000x6",
+        "episodes_per_algorithm": 4000,
+        "total_episodes": 24000,
+        "closed_loop_eval": false,
+        "dev300": false,
+        "val_seen": false,
+        "val_unseen": false,
+        "test": false,
+        "retrain_experts": false,
+        "retrain_predictors": false,
+        "new_reward_terms": false,
+        "average_resource_constraints": false,
+        "resource_penalties": false,
+        "target_revised_from_episodes": 6000
+      }
+    },
+    {
+      "check": "未开展Dev-300或Val-Seen/Val-Unseen/Test闭环评测（本阶段仅训练）",
+      "pass": true,
+      "detail": {
+        "scope": {
+          "route": "1000x4_prefix_of_1000x6",
+          "episodes_per_algorithm": 4000,
+          "total_episodes": 24000,
+          "closed_loop_eval": false,
+          "dev300": false,
+          "val_seen": false,
+          "val_unseen": false,
+          "test": false,
+          "retrain_experts": false,
+          "retrain_predictors": false,
+          "new_reward_terms": false,
+          "average_resource_constraints": false,
+          "resource_penalties": false,
+          "target_revised_from_episodes": 6000
+        },
+        "dev300_dir_exists": false,
+        "val_seen_dir_exists": false
+      }
+    },
+    {
+      "check": "完成功率和带宽饱和率诊断（8个500-ep窗口、步级/任务级/成功失败分解、可行界压缩区分）",
+      "pass": true,
+      "detail": {
+        "files": [
+          "resource_saturation_summary.csv",
+          "resource_stats_by_scope.csv",
+          "window_metrics_8.csv"
+        ],
+        "target": 4000
+      }
+    },
+    {
+      "check": "完成确定性策略离线前向诊断（固定训练状态样本，无额外导航任务）",
+      "pass": true,
+      "detail": {
+        "ppo": {
+          "n_fixed_states": "145",
+          "actual_training_last1000_joint_sat95": "0.05398667398756437",
+          "deterministic_joint_sat95": "0.006896551724137931",
+          "delta_joint_sat95_det_minus_actual": "-0.04709012226342644"
+        },
+        "sac": {
+          "n_fixed_states": "149",
+          "actual_training_last1000_joint_sat95": "0.04394961224842705",
+          "deterministic_joint_sat95": "0.10738255033557047",
+          "delta_joint_sat95_det_minus_actual": "0.06343293808714343"
+        },
+        "ddqn": {
+          "n_fixed_states": "135",
+          "actual_training_last1000_joint_sat95": "0.03222438859634309",
+          "deterministic_joint_sat95": "0.0",
+          "delta_joint_sat95_det_minus_actual": "-0.03222438859634309"
+        },
+        "ddpg": {
+          "n_fixed_states": "149",
+          "actual_training_last1000_joint_sat95": "0.6696544910436862",
+          "deterministic_joint_sat95": "0.4899328859060403",
+          "delta_joint_sat95_det_minus_actual": "-0.17972160513764596"
+        },
+        "dqn": {
+          "n_fixed_states": "146",
+          "actual_training_last1000_joint_sat95": "0.02540183265735316",
+          "deterministic_joint_sat95": "0.0",
+          "delta_joint_sat95_det_minus_actual": "-0.02540183265735316"
+        },
+        "td3": {
+          "n_fixed_states": "146",
+          "actual_training_last1000_joint_sat95": "0.5985024829298572",
+          "deterministic_joint_sat95": "0.6917808219178082",
+          "delta_joint_sat95_det_minus_actual": "0.09327833898795101"
+        }
+      }
+    },
+    {
+      "check": "完成相同状态下固定资源反事实分析（Actual/Historical/Max/Min，仅离线同状态；全4000训练步）",
+      "pass": true,
+      "detail": {
+        "settings": [
+          "A_actual",
+          "B_historical_fixed",
+          "C_max_fixed",
+          "D_min_fixed"
+        ],
+        "n_rows": 24
+      }
+    },
+    {
+      "check": "完成新旧六算法逐项对比（固定资源 vs 联合优化，匹配Ep3501–4000，逐算法不按均值判断）",
+      "pass": true,
+      "detail": {
+        "ppo": {
+          "delta_reward": "0.07628450331038916",
+          "delta_SR_pp": "-0.4000000000000057",
+          "delta_L": "-33.18762250121519",
+          "delta_SLE": "0.03599104758818611"
+        },
+        "sac": {
+          "delta_reward": "-0.024344991168872898",
+          "delta_SR_pp": "15.200000000000003",
+          "delta_L": "15.371873967388723",
+          "delta_SLE": "0.09262989511231401"
+        },
+        "ddqn": {
+          "delta_reward": "-0.059365496595606526",
+          "delta_SR_pp": "-4.399999999999999",
+          "delta_L": "23.45325380061925",
+          "delta_SLE": "-0.05387234360630144"
+        },
+        "ddpg": {
+          "delta_reward": "0.13114047704619813",
+          "delta_SR_pp": "11.200000000000003",
+          "delta_L": "-54.35854902908952",
+          "delta_SLE": "0.1426433499247154"
+        },
+        "dqn": {
+          "delta_reward": "-0.13283483782981403",
+          "delta_SR_pp": "-3.8000000000000043",
+          "delta_L": "59.24486153048761",
+          "delta_SLE": "-0.08930040320369537"
+        },
+        "td3": {
+          "delta_reward": "0.15608320455591052",
+          "delta_SR_pp": "-0.19999999999999574",
+          "delta_L": "-68.66391654516963",
+          "delta_SLE": "0.06017484922782346"
+        }
+      }
+    },
+    {
+      "check": "完成全部10组图表（Figure1-10 + PNG/PDF）",
+      "pass": true,
+      "detail": {
+        "n_figures": 12,
+        "stems": [
+          "fig1_training_reward_old_vs_new_m100_m150_m200",
+          "fig1_training_reward_old_vs_new_m100_m150_m200_fullrange",
+          "fig2_dual_objective_training_old_vs_new",
+          "fig2_dual_objective_training_old_vs_new_fullrange",
+          "fig3_resource_learning_curves_m100_m150_m200",
+          "fig4_resource_saturation_curves",
+          "fig5_resource_distribution_last1000",
+          "fig6_resource_vs_distance",
+          "fig7_mec_selection_concentration",
+          "fig8_last500_fixed_vs_joint_bars",
+          "fig9_counterfactual_latency_energy",
+          "fig10_actual_vs_deterministic_saturation"
+        ]
+      }
+    },
+    {
+      "check": "原始绘图数据与可复现代码完整（每图source CSV+脚本+300dpi PNG+PDF）",
+      "pass": true,
+      "detail": {
+        "n_figures": 12
+      }
+    },
+    {
+      "check": "原始逐步日志/状态/checkpoint保留服务器并生成路径大小SHA清单",
+      "pass": true,
+      "detail": {
+        "n_entries": 30,
+        "files_per_algo": {
+          "ppo": 5,
+          "sac": 5,
+          "ddqn": 5,
+          "ddpg": 5,
+          "dqn": 5,
+          "td3": 5
+        }
+      }
+    },
+    {
+      "check": "最终报告完成（结论先行，回答20问，训练/闭环口径明确）",
+      "pass": true,
+      "detail": {
+        "report": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_a/K12_JOINT_A_FINAL_REPORT.md",
+        "bytes": 22038
+      }
+    },
+    {
+      "check": "checkpoint路径及SHA清单完整（每算法last.pt + stage_500..4000）",
+      "pass": true,
+      "detail": {
+        "n_files": 54,
+        "per_algo": {
+          "ppo": 9,
+          "sac": 9,
+          "ddqn": 9,
+          "ddpg": 9,
+          "dqn": 9,
+          "td3": 9
+        }
+      }
+    },
+    {
+      "check": "最终验收/审计/清单/复现交付物齐全（final_status + REPRODUCE + 顶层最终报告）",
+      "pass": true,
+      "detail": {
+        "present": {
+          "acceptance_checklist.json": true,
+          "final_audit.json": true,
+          "completion_manifest.json": true,
+          "checkpoint_manifest.json": true,
+          "checkpoint_manifest.csv": true,
+          "REPRODUCE.md": true,
+          "GITHUB_VERIFY.json": false
+        },
+        "top_report": true,
+        "reproduce": true
+      }
+    },
+    {
+      "check": "GitHub推送成功并完成远端验证（Stage0-5/5b）",
+      "pass": null,
+      "detail": {
+        "GITHUB_VERIFY": {},
+        "stage5": {},
+        "stage5b": {}
+      }
+    },
+    {
+      "check": "无遗留异常及重复训练进程",
+      "pass": true,
+      "detail": {
+        "active_own_j_train_processes": 0,
+        "all_DONE_markers": true,
+        "watchdog_state": {
+          "time": "2026-12-30 16:59:32",
+          "n_failed": 0,
+          "anomalies": []
+        }
+      }
+    }
+  ]
+}
