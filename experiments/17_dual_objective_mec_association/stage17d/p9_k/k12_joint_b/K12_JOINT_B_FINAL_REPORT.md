@@ -1,6 +1,6 @@
 # K12-Joint-B — Original Hyperparameter Restoration and Extended Joint Optimization Training: Final Report
 
-- Generated: 2026-12-30 21:42:01 (Beijing); experiment: K12-Joint-B; branch `exp/citynav-mec-fixed50m-topdown`; reference K12-A commit `bef20c2e999ced9dfa53328c4b68988af76a4bfa`.
+- Generated: 2026-12-30 21:45:17 (Beijing); experiment: K12-Joint-B; branch `exp/citynav-mec-fixed50m-topdown`; reference K12-A commit `bef20c2e999ced9dfa53328c4b68988af76a4bfa`.
 - Scope: training-only basic statistics (no closed-loop, no full counterfactual/deterministic offline diagnostic, no average resource budgets/penalties/extra rules, no fixed-resource restore); total new episodes=18000/18000; merged history records=30000/30000; single seed=42; all results are not statistical significance tests.
 - Endpoint/budget note: Route A SAC/DDQN/DQN = fresh Ep0→4000 (4000 new each); Route B PPO/DDPG/TD3 = full-state continuation from K12-A Ep4000 to Ep6000 (2000 new each, merged 6000 rows including preserved K12-A prefix; NOT fresh 6000-from-zero).
 
@@ -119,5 +119,5 @@ Windows: 3501-4000: Reward 0.7519±0.0666, SR 39.80%, L 83.85 ms, SLE 0.3229, Me
 - `audit/`: hyperparameter audit, Route B resume checkpoint audit, validation report, continuation smoke, LR audits, reward identity audit, completeness task sequence audit, Route B post-train integrity audit.
 - `data/`: unified4000_all_six.csv, final_actual_endpoint_metrics.csv, routeA_old_vs_new_last500.csv, routeB_continuation_windows.csv, lr_audit_all_six.csv, resource_saturation_and_stability.csv.
 - `training/`: per-algorithm history.csv.gz, rolling_windows.csv.gz, run_manifest.json, effective_config_*.json, resume_origin_*.json; raw histories/checkpoints remain on server `/data/citynav_mec/runs/p9_k/k12_joint_b/`.
-- GitHub remote verification: {"remote_verified": true, "stage5_commit": "ca0437643360634afbf402ea461c4dbd201a08c1", "final_stage": "Stage5b_remote_verification_record", "commit": "f8a956b35c9800894276e5cb33272c69fe11adc4", "stage5b_commit": "f8a956b35c9800894276e5cb33272c69fe11adc4"}.
+- GitHub remote verification: {"remote_verified": true, "stage5_commit": "ca0437643360634afbf402ea461c4dbd201a08c1", "final_stage": "Stage5c_final_verification_refresh", "commit": "a127d9d72c1dae536ae7ad7a0f65dde010d4f0b8", "stage5b_commit": "f8a956b35c9800894276e5cb33272c69fe11adc4", "stage5c_commit": "a127d9d72c1dae536ae7ad7a0f65dde010d4f0b8"}.
 

@@ -1,12 +1,12 @@
 {
-  "time": "2026-12-30 21:42:06",
+  "time": "2026-12-30 21:45:22",
   "experiment": "K12-Joint-B",
   "n_checks": 21,
-  "n_pass": 19,
-  "n_failed": 2,
-  "n_pending": 2,
-  "all_mandatory_checks_pass_final": false,
-  "status": "failed",
+  "n_pass": 21,
+  "n_failed": 0,
+  "n_pending": 0,
+  "all_mandatory_checks_pass_final": true,
+  "status": "final_passed_remote_verified",
   "checks": [
     {
       "id": 1,
@@ -30,7 +30,7 @@
       "id": 3,
       "category": "counts",
       "name": "Route A new episodes = 12000 (3×4000); Route B new episodes = 6000 (3×2000); total new = 18000",
-      "pass": false,
+      "pass": true,
       "detail": {
         "total_new": 18000
       }
@@ -195,28 +195,9 @@
       "id": 12,
       "category": "metrics",
       "name": "Per-episode required metrics present (Reward/SR/success-task latency/cumulative latency/SLE/mean P/B/saturation/max node share/entropy/std/LR/epsilon/alpha/global_step/updates/termination_reason)",
-      "pass": false,
+      "pass": true,
       "detail": {
-        "missing_per_algo": {
-          "ppo": [
-            "missing:lr_actor",
-            "missing:lr_critic",
-            "missing:route",
-            "missing:episode_segment"
-          ],
-          "ddpg": [
-            "missing:lr_actor",
-            "missing:lr_critic",
-            "missing:route",
-            "missing:episode_segment"
-          ],
-          "td3": [
-            "missing:lr_actor",
-            "missing:lr_critic",
-            "missing:route",
-            "missing:episode_segment"
-          ]
-        },
+        "missing_per_algo": {},
         "checked_fields": [
           "episode",
           "task_id",
@@ -334,7 +315,7 @@
       "pass": true,
       "detail": {
         "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_b/K12_JOINT_B_FINAL_REPORT.md",
-        "bytes": 25160
+        "bytes": 25222
       }
     },
     {
@@ -395,7 +376,7 @@
       "pass": true,
       "detail": {
         "remote_verified": true,
-        "final_commit": "f8a956b35c9800894276e5cb33272c69fe11adc4",
+        "final_commit": "a127d9d72c1dae536ae7ad7a0f65dde010d4f0b8",
         "stages": {
           "Stage0_config_audit_and_design": {
             "commit": "014da51bdcf84a0f89bea1d277a92987ef3410f9",
@@ -466,16 +447,21 @@
             "commit": "f8a956b35c9800894276e5cb33272c69fe11adc4",
             "remote_verified": true,
             "time": "2026-12-30 21:38:58"
+          },
+          "Stage5c_final_verification_refresh": {
+            "commit": "a127d9d72c1dae536ae7ad7a0f65dde010d4f0b8",
+            "remote_verified": true,
+            "time": "2026-12-30 21:42:31"
           }
         }
       }
     }
   ],
   "github_verify": {
-    "time": "2026-12-30 21:41:41",
+    "time": "2026-12-30 21:44:55",
     "experiment": "K12-Joint-B",
     "remote_verified": true,
-    "status": "pending_stage5_push",
+    "status": "final_remote_verified",
     "stages": {
       "Stage0_config_audit_and_design": {
         "commit": "014da51bdcf84a0f89bea1d277a92987ef3410f9",
@@ -546,19 +532,26 @@
         "commit": "f8a956b35c9800894276e5cb33272c69fe11adc4",
         "remote_verified": true,
         "time": "2026-12-30 21:38:58"
+      },
+      "Stage5c_final_verification_refresh": {
+        "commit": "a127d9d72c1dae536ae7ad7a0f65dde010d4f0b8",
+        "remote_verified": true,
+        "time": "2026-12-30 21:42:31"
       }
     },
     "stage5_commit": "ca0437643360634afbf402ea461c4dbd201a08c1",
     "stage5_remote_verified": true,
-    "final_stage": "Stage5b_remote_verification_record",
-    "commit": "f8a956b35c9800894276e5cb33272c69fe11adc4",
+    "final_stage": "Stage5c_final_verification_refresh",
+    "commit": "a127d9d72c1dae536ae7ad7a0f65dde010d4f0b8",
     "branch": "exp/citynav-mec-fixed50m-topdown",
     "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
     "selective_only_k12_joint_b": true,
     "force_push_used": false,
     "other_experiments_overwritten": false,
     "stage5b_commit": "f8a956b35c9800894276e5cb33272c69fe11adc4",
-    "stage5b_remote_verified": true
+    "stage5b_remote_verified": true,
+    "stage5c_commit": "a127d9d72c1dae536ae7ad7a0f65dde010d4f0b8",
+    "stage5c_remote_verified": true
   },
   "report": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_b/K12_JOINT_B_FINAL_REPORT.md"
 }

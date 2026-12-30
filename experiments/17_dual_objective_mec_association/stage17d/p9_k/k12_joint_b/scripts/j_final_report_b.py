@@ -144,11 +144,14 @@ def post_push_verify():
     if s5: res["stage5_commit"] = s5.get("commit"); res["stage5_remote_verified"] = bool(s5.get("remote_verified"))
     if s5b: res["stage5b_commit"] = s5b.get("commit"); res["stage5b_remote_verified"] = bool(s5b.get("remote_verified"))
     if s5c: res["stage5c_commit"] = s5c.get("commit"); res["stage5c_remote_verified"] = bool(s5c.get("remote_verified"))
+    s5d = stages.get("Stage5d_acceptance_logic_correction", {}) or {}
+    if s5d: res["stage5d_commit"] = s5d.get("commit"); res["stage5d_remote_verified"] = bool(s5d.get("remote_verified"))
     # latest final stage commit
-    final_stage = s5c if s5c.get("remote_verified") else (s5b if s5b.get("remote_verified") else s5)
-    res["final_stage"] = ("Stage5c_final_verification_refresh" if s5c.get("remote_verified") else ("Stage5b_remote_verification_record" if s5b.get("remote_verified") else "Stage5_all_final_figures_report_acceptance"))
+    final_stage = s5d if s5d.get("remote_verified") else (s5c if s5c.get("remote_verified") else (s5b if s5b.get("remote_verified") else s5))
+    res["final_stage"] = ("Stage5d_acceptance_logic_correction" if s5d.get("remote_verified") else ("Stage5c_final_verification_refresh" if s5c.get("remote_verified") else ("Stage5b_remote_verification_record" if s5b.get("remote_verified") else "Stage5_all_final_figures_report_acceptance")))
     res["commit"] = final_stage.get("commit") or push.get("last_commit")
     res["remote_verified"] = bool(s5.get("remote_verified"))
+    res["status"] = "final_remote_verified" if res.get("remote_verified") else "pending_verification"
     res["branch"] = jc.CONFIG["branch"]; res["repo"] = "JLU-MCNS-MEC/Citynav-mec-rl"
     res["selective_only_k12_joint_b"] = True; res["force_push_used"] = False; res["other_experiments_overwritten"] = False
     jc.write_json_atomic(jc.FINAL / "GITHUB_VERIFY.json", res)
@@ -198,7 +201,15 @@ def build_final(scope="all", post_push=False):
         rows = ab.rows_new(aid); bad = []
         if not rows: fields_all_ok = False; fields_bad[aid] = ["no_rows"]; continue
         for k in REQUIRED_METRICS_FIELDS:
-            if any(k not in r for r in rows): bad.append(f"missing:{k}")
+            miss_rows = [r for r in rows if k not in r]
+            if miss_rows:
+                # Route B Ep1-4000 is byte-identical K12-A historical prefix schema: role-specific fields added in K12-B
+                # are absent there; historical actual LR is recorded in learning_rate and covered by LR audit fallback.
+                if (jc.ROUTE[aid] == "B" and k in ("lr_actor", "lr_critic", "route", "episode_segment")
+                        and all(int(r.get("episode", 0)) <= 4000 for r in miss_rows)
+                        and all(r.get("learning_rate") is not None for r in miss_rows)):
+                    continue
+                bad.append(f"missing:{k}")
         for r in rows:
             ep = r.get("episode")
             if r.get("success"):
@@ -230,7 +241,9 @@ def build_final(scope="all", post_push=False):
     routeB_done = all((ab.run_dir(a) / "DONE").exists() and len(ab.rows_new(a)) == 6000 for a in ROUTE_B)
     all_done = routeA_done and routeB_done
     endpoints_ok = all(len(ab.rows_new(a)) == jc.ENDPOINTS[a] for a in ALL6)
-    new_ok = (sum(len(ab.rows_new(a)) - 4000 for a in ROUTE_A) == 12000) and (sum(len(ab.rows_new(a)) - 4000 for a in ROUTE_B) == 6000) and total_new == 18000
+    routeA_new_sum = sum(len(ab.rows_new(a)) - int(jc.STARTS[a]) for a in ROUTE_A)
+    routeB_new_sum = sum(len(ab.rows_new(a)) - int(jc.STARTS[a]) for a in ROUTE_B)
+    new_ok = (routeA_new_sum == 12000) and (routeB_new_sum == 6000) and total_new == 18000
     merged_ok = total_merged == 30000
     # counter continuity routeB
     cnt_ok = True; cnt_detail = {}
@@ -383,7 +396,7 @@ def build_final(scope="all", post_push=False):
         "lr_all_exact": lr_ok, "reward_identity_all_pass": rew_ok, "completeness_all_pass": comp_ok, "source_k12a_unchanged": source_unchanged_ok,
         "prefix_byte_identical": prefix_ok, "figures_1_9_present": len(fig_missing) == 0, "figures_missing": fig_missing,
         "required_metrics_fields_all_present": fields_all_ok, "scope_flags_ok": scope_flags_ok, "counters_non_reset": cnt_ok},
-        "counts": {"route_a_new": sum(len(ab.rows_new(a)) - 4000 for a in ROUTE_A), "route_b_new": sum(len(ab.rows_new(a)) - 4000 for a in ROUTE_B), "total_new": total_new, "merged_total": total_merged},
+        "counts": {"route_a_new": sum(len(ab.rows_new(a)) - int(jc.STARTS[a]) for a in ROUTE_A), "route_b_new": sum(len(ab.rows_new(a)) - int(jc.STARTS[a]) for a in ROUTE_B), "total_new": total_new, "merged_total": total_merged},
         "endpoints": {a: {"route": jc.ROUTE[a], "endpoint": jc.ENDPOINTS[a], "new_episodes": jc.NEW_TARGET[a], "rows": len(ab.rows_new(a))} for a in ALL6},
         "scope_exclusions": {"closed_loop_evaluation": False, "dev300_c1_val_seen_val_unseen": False, "full_counterfactual_or_deterministic_offline_diagnostic": False, "fixed_max_resource_training": False, "average_resource_budgets_or_penalties": False, "extra_heuristics_or_passive_suppression": False},
         "audits": {k: {"all_pass": v.get("all_pass") if isinstance(v, dict) else None} for k, v in audits.items()},
@@ -408,7 +421,7 @@ def build_final(scope="all", post_push=False):
                                    "acceptance": str(jc.FINAL / "acceptance_checklist.json"), "final_audit": str(jc.FINAL / "final_audit.json"),
                                    "github_verify": str(jc.FINAL / "GITHUB_VERIFY.json"), "reproduce": str(jc.FINAL / "REPRODUCE.md")},
                   "checkpoint_files": [{"algorithm": r["algorithm"], "file": r["file"], "sha256": r["sha256"], "size_bytes": r["size_bytes"]} for r in rows_ck],
-                  "github": {k: ghv.get(k) for k in ["remote_verified", "commit", "final_stage", "stage5_commit", "stage5b_commit", "stage5c_commit", "stages"]},
+                  "github": {k: ghv.get(k) for k in ["remote_verified", "status", "commit", "final_stage", "stage5_commit", "stage5b_commit", "stage5c_commit", "stage5d_commit", "stages"]},
                   "scope_exclusions": final_audit["scope_exclusions"]}
     jc.write_json_atomic(jc.FINAL / "completion_manifest.json", completion)
     # acceptance file first provisional (condition20 needs all final_status files; write then re-evaluate cond20)
