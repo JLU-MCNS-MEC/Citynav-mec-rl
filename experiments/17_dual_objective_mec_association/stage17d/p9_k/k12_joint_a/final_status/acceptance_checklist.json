@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-30 17:18:26",
-  "status": "pre_push_acceptance_ready_pending_GitHub_verify",
+  "time": "2026-12-30 17:19:37",
+  "status": "final_passed_remote_verified",
   "pre_push_all_pass": true,
-  "all_mandatory_checks_pass_final": false,
+  "all_mandatory_checks_pass_final": true,
   "n_checks": 27,
-  "n_pass": 26,
-  "n_pending": 1,
+  "n_pass": 27,
+  "n_pending": 0,
   "n_failed": 0,
   "checks": [
     {
@@ -569,7 +569,7 @@
       "pass": true,
       "detail": {
         "report": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_a/K12_JOINT_A_FINAL_REPORT.md",
-        "bytes": 24813
+        "bytes": 25403
       }
     },
     {
@@ -606,13 +606,29 @@
     },
     {
       "check": "GitHub推送成功并完成远端验证（Stage0-5/5b）",
-      "pass": null,
+      "pass": true,
       "detail": {
         "GITHUB_VERIFY": {
-          "time": "2026-12-30 17:17:48",
+          "time": "2026-12-30 17:18:58",
           "stage": "Stage5_final_figures_report_acceptance",
           "commit": "5045419a93173f19440e4236c522a529e368c32a",
-          "remote_verified": true
+          "remote_verified": true,
+          "stage5_commit": "5045419a93173f19440e4236c522a529e368c32a",
+          "stage5b_commit": "2c87dd5a550567e98fc64ccd9a515dd11ee26a69",
+          "stage5_remote_verified": true,
+          "stage5b_remote_verified": true,
+          "stages_verified": [
+            "Stage0",
+            "Stage1",
+            "Stage2",
+            "Stage2b",
+            "Stage3_1500",
+            "Stage3_3000",
+            "Stage4_training_results_export",
+            "Stage4_diagnostics",
+            "Stage5",
+            "Stage5b"
+          ]
         },
         "stage5": {
           "status": "done",
@@ -621,7 +637,13 @@
           "remote_verified": true,
           "experiment": "k12_joint_a"
         },
-        "stage5b": {}
+        "stage5b": {
+          "status": "done",
+          "commit": "2c87dd5a550567e98fc64ccd9a515dd11ee26a69",
+          "time": "2026-12-30 17:18:53",
+          "remote_verified": true,
+          "experiment": "k12_joint_a"
+        }
       }
     },
     {

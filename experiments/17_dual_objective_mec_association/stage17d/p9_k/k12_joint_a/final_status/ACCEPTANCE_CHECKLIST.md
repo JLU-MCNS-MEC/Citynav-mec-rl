@@ -1,6 +1,6 @@
 # K12-Joint-A Acceptance Checklist
 
-Generated: 2026-12-30 17:18:26 | status: **pre_push_acceptance_ready_pending_GitHub_verify**
+Generated: 2026-12-30 17:19:37 | status: **final_passed_remote_verified**
 
 - [x] 六算法配置与指定正式基线一致
 - [x] 六算法使用原1000任务×4完整轮（原映射前4000条；用户将目标由6000调整为4000）
@@ -27,5 +27,5 @@ Generated: 2026-12-30 17:18:26 | status: **pre_push_acceptance_ready_pending_Git
 - [x] 最终报告完成（结论先行，回答20问，训练/闭环口径明确）
 - [x] checkpoint路径及SHA清单完整（每算法last.pt + stage_500..4000）
 - [x] 最终验收/审计/清单/复现交付物齐全（final_status + REPRODUCE + 顶层最终报告）
-- [ ] GitHub推送成功并完成远端验证（Stage0-5/5b）
+- [x] GitHub推送成功并完成远端验证（Stage0-5/5b）
 - [x] 无遗留异常及重复训练进程
