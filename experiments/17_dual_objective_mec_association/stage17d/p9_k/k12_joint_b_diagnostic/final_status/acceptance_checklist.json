@@ -1,0 +1,331 @@
+{
+  "time": "2026-12-30 23:22:42",
+  "experiment": "K12-Joint-B-Diagnostic",
+  "n_checks": 25,
+  "n_pass": 24,
+  "n_failed": 1,
+  "n_pending": 1,
+  "all_mandatory_checks_pass_final": false,
+  "status": "failed",
+  "checks": [
+    {
+      "id": 1,
+      "name": "原始训练数据未被修改",
+      "pass": true,
+      "detail": {
+        "history_sha_check": {
+          "ppo": {
+            "current": "ca5592416ee7acf37cdc76f55e6542917535e6a6962c13dfd6acf9252275f63b",
+            "recorded_K12B": "ca5592416ee7acf37cdc76f55e6542917535e6a6962c13dfd6acf9252275f63b",
+            "unchanged": true
+          },
+          "sac": {
+            "current": "094f267eaa0fd99512d7c2f4a59e25e013aa55d4d1d19ac12a4c89d31882cefd",
+            "recorded_K12B": "094f267eaa0fd99512d7c2f4a59e25e013aa55d4d1d19ac12a4c89d31882cefd",
+            "unchanged": true
+          },
+          "ddqn": {
+            "current": "07c47b3c01c759afe72cc4ff58202e1bf6677f103abfa709f061f14281ece11a",
+            "recorded_K12B": "07c47b3c01c759afe72cc4ff58202e1bf6677f103abfa709f061f14281ece11a",
+            "unchanged": true
+          },
+          "ddpg": {
+            "current": "ace34b955d87ff2d4c7b72cafe2806fdf166a743ed47f60b244552fdbf522ae5",
+            "recorded_K12B": "ace34b955d87ff2d4c7b72cafe2806fdf166a743ed47f60b244552fdbf522ae5",
+            "unchanged": true
+          },
+          "dqn": {
+            "current": "d5fea2fcbc12b0f29fae31c193bd65fdaed96d5288c6eb6df2916411ddcc7834",
+            "recorded_K12B": "d5fea2fcbc12b0f29fae31c193bd65fdaed96d5288c6eb6df2916411ddcc7834",
+            "unchanged": true
+          },
+          "td3": {
+            "current": "3da0abd48f3d70a077fca739f1cfb7b5d9b71ae312f340687254edc39ee5630f",
+            "recorded_K12B": "3da0abd48f3d70a077fca739f1cfb7b5d9b71ae312f340687254edc39ee5630f",
+            "unchanged": true
+          }
+        },
+        "note": "read-only access; histories/checkpoint files never opened for write; checkpoint manifest SHA index and sizes verified"
+      }
+    },
+    {
+      "id": 2,
+      "name": "原始checkpoint未被修改",
+      "pass": true,
+      "detail": {
+        "checkpoint_index_rows": 42,
+        "manifest_sha_source": "K12-A/B final checkpoint manifests; no write to server run dirs"
+      }
+    },
+    {
+      "id": 3,
+      "name": "没有启动任何新增训练",
+      "pass": true,
+      "detail": {
+        "diag_scripts_no_optimizer_step_or_train_launch": true,
+        "note": "diagnostic scripts contain no optimizer.step / j_train launch; all model calls eval/no_grad or inference"
+      }
+    },
+    {
+      "id": 4,
+      "name": "没有执行任何闭环测试",
+      "pass": true,
+      "detail": {
+        "diag_scripts_no_env_step_or_make_joint_env": true,
+        "scope_exclusions": {
+          "new_drl_training": false,
+          "resume_training": false,
+          "optimizer_step": false,
+          "target_update": false,
+          "closed_loop_navigation_tests": false,
+          "dev300": false,
+          "c1": false,
+          "val_seen": false,
+          "val_unseen": false,
+          "test": false,
+          "reward_modification": false,
+          "state_action_space_modification": false,
+          "hyperparameter_change": false,
+          "resource_penalties_or_budgets": false,
+          "heuristic_training": false,
+          "retrain_missing_logs": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "DQN/DDQN动作编码解码审计完成",
+      "pass": true,
+      "detail": {
+        "file": "audit/action_mapping_audit.json",
+        "encode_decode_bijective": true,
+        "order": "id=m*24+p*6+b"
+      }
+    },
+    {
+      "id": 6,
+      "name": "联合动作掩码审计完成",
+      "pass": true,
+      "detail": {
+        "file": "audit/action_mapping_audit.json",
+        "offline_mask_physical_match": {
+          "dqn": 0.9984444444444445,
+          "ddqn": 0.9984340044742729,
+          "sac": "SAC continuous bounds checked separately"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "动作探索覆盖率统计完成",
+      "pass": true,
+      "detail": {
+        "file": "data/d1_all_summaries.json",
+        "coverage": {
+          "dqn": 1.0,
+          "ddqn": 1.0
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "功率和带宽真实分布统计完成",
+      "pass": true,
+      "detail": {
+        "file": "data/d1_resource_distributions.csv",
+        "last500_2MHz": {
+          "dqn": 0.3736227446035606,
+          "ddqn": 0.14773792780121894
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "随机探索与贪心决策分开统计",
+      "pass": true,
+      "detail": {
+        "file": "data/d1_all_summaries.json",
+        "last500_2MHz_greedy": {
+          "dqn": 0.403393947572619,
+          "ddqn": 0.15105421189824134
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Q值排序与单调性诊断完成",
+      "pass": true,
+      "detail": {
+        "file": "data/d2_checkpoint_metrics.csv",
+        "checkpoints_evaluated": 16,
+        "public_states": 9992
+      }
+    },
+    {
+      "id": 11,
+      "name": "DQN与DDQN目标值差异分析完成",
+      "pass": true,
+      "detail": {
+        "file": "data/d2_transition_value_metrics.csv",
+        "file_audit": "audit/action_mapping_audit.json"
+      }
+    },
+    {
+      "id": 12,
+      "name": "奖励信用分配分析完成",
+      "pass": true,
+      "detail": {
+        "file": "data/d2b_credit_assignment.csv",
+        "rows": 16
+      }
+    },
+    {
+      "id": 13,
+      "name": "SAC温度系数统计完成",
+      "pass": true,
+      "detail": {
+        "file": "data/d3_temperature_entropy_updates_B.json",
+        "updates": 71998,
+        "clamp_high_fraction": 0.7806466846301287
+      }
+    },
+    {
+      "id": 14,
+      "name": "SAC概率密度及熵尺度审计完成",
+      "pass": true,
+      "detail": {
+        "file": "data/d3_probability_density_audit.json",
+        "case_delta_B_minus_A": 13.815510749816895,
+        "delta_C_minus_A_std": 0.9650084972381592
+      }
+    },
+    {
+      "id": 15,
+      "name": "SAC随机与确定性行为分析完成",
+      "pass": true,
+      "detail": {
+        "file": "data/d3_random_vs_deterministic_actions.csv",
+        "checkpoints": 8
+      }
+    },
+    {
+      "id": 16,
+      "name": "六算法资源反事实分析完成",
+      "pass": true,
+      "detail": {
+        "file": "data/d4_counterfactual_summary.json",
+        "algos": [
+          "dqn",
+          "ddqn",
+          "sac",
+          "ppo",
+          "ddpg",
+          "td3"
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "name": "关联和资源时延损失分解完成",
+      "pass": true,
+      "detail": {
+        "file": "data/d4_state_regret_summary.json",
+        "identity_max_abs_err": 5.684341886080802e-14
+      }
+    },
+    {
+      "id": 18,
+      "name": "159维状态信息审计完成",
+      "pass": true,
+      "detail": {
+        "file": "data/d5_state_info.json",
+        "feature_layout": "audit/state_feature_audit.json"
+      }
+    },
+    {
+      "id": 19,
+      "name": "所有图表与源数据数值一致",
+      "pass": true,
+      "detail": {
+        "figures_manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_b_diagnostic/plots/plots_manifest.json",
+        "n_figures": 17,
+        "missing": []
+      }
+    },
+    {
+      "id": 20,
+      "name": "时延单位、功率单位和带宽单位一致",
+      "pass": true,
+      "detail": {
+        "units": {
+          "latency": "ms",
+          "power": "W",
+          "bandwidth": "Hz internal / MHz plots",
+          "energy": "J",
+          "reward": "K10-A dimensionless"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "name": "所有统计分母正确",
+      "pass": true,
+      "detail": {
+        "note": "SR over all tasks; successful-task latency over successful tasks only; joint action freq over real steps; case improvements on common feasible samples; feasibility denominators reported per group; task-equal and service-step-weighting both saved"
+      }
+    },
+    {
+      "id": 22,
+      "name": "所有数据缺失情况均明确记录",
+      "pass": true,
+      "detail": {
+        "limitations": [
+          "steps logs lack full 159-d state & 240 mask per arbitrary step; offline_states/replay used for masks/states",
+          "PPO/DDPG/TD3 offline_states only Ep4500-6000; Ep1-4000 counterfactual uses complete steps logs and is separated",
+          "offline_states do not store historical selected action; deterministic checkpoint policy used for state regret decomposition (flagged)",
+          "per-step action masks unavailable in steps logs; feasible-set coverage uses offline_states/replay masks",
+          "DDPG/TD3 per-step Q not stored in steps (only q_selected for DQN/DDQN greedy; updates have TD/Q ranges)"
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "name": "最终报告包含全部核心问题的回答",
+      "pass": true,
+      "detail": {
+        "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_b_diagnostic/K12_JOINT_B_DIAGNOSTIC_FINAL_REPORT.md"
+      }
+    },
+    {
+      "id": 24,
+      "name": "GitHub推送成功且远端验证通过",
+      "pass": false,
+      "detail": {
+        "github_verify": {
+          "time": "2026-12-30 23:22:28",
+          "experiment": "K12-Joint-B-Diagnostic",
+          "remote_verified": false,
+          "status": "pending_stage6_push",
+          "stages": {}
+        }
+      }
+    },
+    {
+      "id": 25,
+      "name": "确认其他实验及用户任务未受影响",
+      "pass": true,
+      "detail": {
+        "k12_joint_c_train_processes_still_running": 3,
+        "note": "only own diagnostic processes/GPUs used; no B/C processes or data modified"
+      }
+    }
+  ],
+  "github_verify": {
+    "time": "2026-12-30 23:22:28",
+    "experiment": "K12-Joint-B-Diagnostic",
+    "remote_verified": false,
+    "status": "pending_stage6_push",
+    "stages": {}
+  },
+  "report": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_b_diagnostic/K12_JOINT_B_DIAGNOSTIC_FINAL_REPORT.md"
+}
