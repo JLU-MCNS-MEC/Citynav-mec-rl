@@ -242,8 +242,8 @@ def main():
         return {}
     def rowval(a, k, n=4):
         return final.get(a, {}).get(k)
-    def rank_text(key, n=4):
-        return " > ".join([f"{r['label']}({f(r['value'],n)})" for r in ranks[key]])
+    def rank_text(key, n=4, sep=" > "):
+        return sep.join([f"{r['label']}({f(r['value'],n)})" for r in ranks[key]])
     w_rew = winner("training_reward_last500"); w_sr = winner("SR_percent"); w_l = winner("L_success_ms", False); w_sle = winner("training_SLE")
     # fixed-vs-new per algorithm text
     # build report markdown
@@ -289,7 +289,7 @@ def main():
     # 3-6
     L.append(f"3. **哪种算法训练奖励最高（Ep{LAST_START}–{TARGET}原始奖励均值）？** **{w_rew['label']} = {f(w_rew['value'])}**。排序：{rank_text('training_reward_last500')}。")
     L.append(f"4. **哪种算法SR最高（最后500轮）？** **{w_sr['label']} = {f(w_sr['value'],2)}%**。排序：{rank_text('SR_percent',2)}。")
-    L.append(f"5. **哪种算法成功任务平均单步时延最低？** **{w_l['label']} = {f(w_l['value'],2)} ms**。从低到高（<表示更低）：{rank_text('L_success_ms',2)}。")
+    L.append(f"5. **哪种算法成功任务平均单步时延最低？** **{w_l['label']} = {f(w_l['value'],2)} ms**。从低到高：{rank_text('L_success_ms',2,sep=' < ')}。")
     L.append(f"6. **哪种算法训练SLE最高？** **{w_sle['label']} = {f(w_sle['value'])}**。排序：{rank_text('training_SLE')}。")
     # 7 PPO
     pp, pn = comp.get("ppo", {}), final.get("ppo", {})
@@ -345,8 +345,8 @@ def main():
     for a in ["dqn", "ddqn"]:
         r = disco.get(a, {})
         L.append(f"| {LABEL[a]} | {r.get('n_steps')} | {r.get('unique_actions_used')} | {f(r.get('coverage_ratio'),4)} | {r.get('never_selected_actions')} | {r.get('most_frequent_action_id')} | {r.get('most_frequent_action_mec')} | {f(r.get('most_frequent_action_power_w'),2)} | {f(float(r.get('most_frequent_action_bandwidth_hz'))/1e6 if r.get('most_frequent_action_bandwidth_hz') not in (None,'') else None,2)} | {f(r.get('most_frequent_action_share'),4)} |")
-    L += ["", "## 七、12窗口训练与资源诊断", "",
-          f"- 完整12窗口（500-episode窗口）指标见`reports/window_metrics_12.csv`；最后500/1000见`reports/window_metrics_last500_last1000.csv`。",
+    L += ["", f"## 七、{TARGET//500}个500-episode窗口训练与资源诊断", "",
+          f"- 完整{TARGET//500}个500-episode窗口（Ep1–{TARGET}）指标见`reports/window_metrics_{TARGET//500}.csv`；最后500/1000见`reports/window_metrics_last500_last1000.csv`。",
           f"- 任务等权/步加权/成功/失败资源统计见`reports/resource_stats_by_scope.csv`；距离分组见`reports/distance_resource_diagnostics.csv`；节点/专家差异见`reports/resource_by_mec_expert.csv`；Spearman相关见`reports/resource_correlation_spearman.csv`。",
           "- 资源统计均区分：全部有效服务步、逐episode先平均再任务等权、成功任务、失败任务；并记录可行下界压缩/投影标志，避免把物理约束被迫资源增加误读为主动最大化。", "",
           "## 八、图表与源数据（Figures1–10）", ""]

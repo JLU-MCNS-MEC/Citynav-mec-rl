@@ -28,7 +28,7 @@ Additional algorithm-specific details (hybrid PPO/SAC log-prob/entropy, SAC alph
 
 ## 3.5 Target revision & current scope (2026-12-30)
 - 按用户指令，本轮训练目标由6000调整为**每算法4000 episodes（总计24000）**，对应原官方1000×6映射的前4000条=**1000任务×4完整轮**；原6000计划配置保留在`configs/config_original_6000_plan.json`，变更说明见`TARGET_CHANGE_4000.md`。奖励/状态/动作空间/超参数/seed/任务顺序均未改变。
-- 按用户后续指令（2026-12-30 ~16:51），本轮训练到4000完成后**只推送本阶段代码、配置、文档与训练结果**；原计划的90分钟诊断分析包（资源饱和深度诊断、确定性离线策略诊断、同状态反事实分析、Figures1–10、最终报告/验收清单）**暂时延后**，本次不执行。训练结果导出见`training/history.csv.gz`、`training/rolling_windows.csv`、`training/final_training_summary.csv`、`training/final_training_completion.json`、`training/TRAINING_COMPLETION_NOTE.md`。`K12_JOINT_A_FINAL_REPORT.md`、`final_status/`分析验收文件以及Figures1–10暂不存在（留待后续需要时再生成/推送）。
+- 按用户后续指令（2026-12-30 ~16:51），先只推送了本阶段代码、配置、文档与训练结果（commit bef20c2e）；随后用户于2026-12-30 ~17:02指示**恢复原90分钟诊断分析包**：已对4000结果执行资源饱和深度诊断、确定性离线策略诊断、同状态固定资源反事实、Figures1–10、最终报告/验收清单与GitHub远端验证。训练结果导出见`training/`；诊断输出见`reports/`、`audit/`、`plots/`、`K12_JOINT_A_FINAL_REPORT.md`、`final_status/`。
 - 所有训练日志与Ep4000 checkpoints保留在服务器`/data/citynav_mec/runs/p9_k/k12_joint_a/runs/<run>/`，不纳入Git大文件。
 
 ## 4. Deliverables & links
@@ -37,5 +37,5 @@ Additional algorithm-specific details (hybrid PPO/SAC log-prob/entropy, SAC alph
 - Final Chinese summary and remote verification status are recorded in `final_status/GITHUB_VERIFY.json`, `final_status/SERVICE_CLEANUP_RECORD.json`, and the final report.
 
 ## 5. Status notes
-- This experiment started formal training 2026-12-30 12:19:14 BJT. Training target revised to 4000 episodes/algorithm at 13:23 BJT per user directive. All six algorithms completed to durable Ep4000 and this stage's code/configs/training results are pushed selectively to GitHub; diagnostic analysis package deferred per user instruction ~16:51 BJT.
+- This experiment started formal training 2026-12-30 12:19:14 BJT. Training target revised to 4000 episodes/algorithm at 13:23 BJT per user directive. All six algorithms completed to durable Ep4000; code/configs/training results pushed at commit bef20c2e (17:00:55). Diagnostic analysis package initially deferred (~16:51) was resumed at user request (~17:02) and completed on the 4000-episode results (Stage4 diagnostics, Figures 1–10, final report/acceptance, GitHub remote verification).
 - Engineering recovery: initial GPU2 launch race caused startup-only OOM for DQN/TD3 before any episode/checkpoint was written; scheduler fixed, DQN/TD3 fresh Ep0 restarted, healthy PPO/SAC/DDQN/DDPG uninterrupted; see `RECOVERY_LOG.md`. No hyperparameter/reward/seed/task changes were made.

@@ -8,3 +8,5 @@
 - **Status**: in progress; this file and configs are committed in the next eligible stage (Stage3/Stage4/Stage5) with Git remote verification.
 
 - **Diagnostics deferred (2026-12-30 ~16:51 BJT)**: user instructed that after SAC reaches 4000, push this stage's code/configs/training results to GitHub and temporarily skip the 90-minute diagnostic analysis/figures/final-report package. Pipeline Stage4 was switched to a lightweight training-results export/push; Stage5 diagnostics remain unimplemented for this round.
+
+- **Diagnostic analysis resumed (2026-12-30 ~17:02 BJT)**: user asked to continue the original ~90-minute analysis package on the 4000-episode results. Stage4 diagnostics/counterfactual/deterministic audit, Figures 1–10, final report/acceptance and GitHub remote verification are being produced now; initial training-results commit `bef20c2e999ced9dfa53328c4b68988af76a4bfa` remains intact.

@@ -185,3 +185,32 @@ def load_tasks(path=None):
 
 def mapping_for_episode(mapping):
     return {int(r["episode"]): r for r in mapping}
+
+
+class TolerantGzipLines:
+    """Read a gzip text file line-by-line; if the deflate stream lacks a final trailer
+    (e.g., training stopped by SIGTERM at target checkpoint), yield all complete decoded
+    lines and treat the missing end-of-stream marker as a clean end. Other errors still raise."""
+    def __init__(self, path, encoding="utf-8", errors="replace"):
+        self.path = path; self.encoding = encoding; self.errors = errors; self._f = None
+    def __enter__(self):
+        self._f = gzip.open(self.path, "rt", encoding=self.encoding, errors=self.errors)
+        return self
+    def __iter__(self): return self
+    def __next__(self):
+        try:
+            return next(self._f)
+        except EOFError:
+            raise StopIteration
+        except Exception as e:
+            if isinstance(e, gzip.BadGzipFile) or "end-of-stream" in str(e).lower() or "unexpected end of file" in str(e).lower():
+                raise StopIteration
+            raise
+    def __exit__(self, *a):
+        try: self._f.close()
+        except Exception: pass
+        return False
+
+
+def tolerant_gzip_lines(path, encoding="utf-8", errors="replace"):
+    return TolerantGzipLines(path, encoding=encoding, errors=errors)

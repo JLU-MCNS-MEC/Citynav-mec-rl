@@ -1,0 +1,53 @@
+{
+  "per_algo": {
+    "ppo": {
+      "n_valid_steps": 270108,
+      "violations": 0,
+      "examples": [],
+      "conditional_rectangle_outside_action_steps": 0,
+      "conditional_rectangle_applies_to_action": true,
+      "note": "continuous action must lie inside conditional feasible rectangle"
+    },
+    "sac": {
+      "n_valid_steps": 284217,
+      "violations": 0,
+      "examples": [],
+      "conditional_rectangle_outside_action_steps": 0,
+      "conditional_rectangle_applies_to_action": true,
+      "note": "continuous action must lie inside conditional feasible rectangle"
+    },
+    "ddqn": {
+      "n_valid_steps": 266476,
+      "violations": 0,
+      "examples": [],
+      "conditional_rectangle_outside_action_steps": 17580,
+      "conditional_rectangle_applies_to_action": false,
+      "note": "discrete 240-action mask evaluates exact per-action physics (coverage/deadline/energy); node conditional rectangle is logged for diagnostics only"
+    },
+    "ddpg": {
+      "n_valid_steps": 276362,
+      "violations": 0,
+      "examples": [],
+      "conditional_rectangle_outside_action_steps": 0,
+      "conditional_rectangle_applies_to_action": true,
+      "note": "continuous action must lie inside conditional feasible rectangle"
+    },
+    "dqn": {
+      "n_valid_steps": 269483,
+      "violations": 0,
+      "examples": [],
+      "conditional_rectangle_outside_action_steps": 23637,
+      "conditional_rectangle_applies_to_action": false,
+      "note": "discrete 240-action mask evaluates exact per-action physics (coverage/deadline/energy); node conditional rectangle is logged for diagnostics only"
+    },
+    "td3": {
+      "n_valid_steps": 231736,
+      "violations": 0,
+      "examples": [],
+      "conditional_rectangle_outside_action_steps": 0,
+      "conditional_rectangle_applies_to_action": true,
+      "note": "continuous action must lie inside conditional feasible rectangle"
+    }
+  },
+  "all_pass": true
+}

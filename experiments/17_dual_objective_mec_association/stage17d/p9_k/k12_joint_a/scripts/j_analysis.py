@@ -217,7 +217,7 @@ def main():
         # completeness/order
         eps = [int(r["episode"]) for r in rows]
         tids = [r["task_id"] for r in rows]
-        ref_tids = [mapping[e]["task_id"] for e in range(1, 6001)]
+        ref_tids = [mapping[e]["task_id"] for e in range(1, TARGET + 1)]
         contig = (len(rows) == TARGET and eps == list(range(1, TARGET + 1)) and len(set(eps)) == TARGET)
         order_ok = (tids == ref_tids)
         tasks_list = jc.load_tasks()
@@ -243,7 +243,7 @@ def main():
         steps_path = run_dir(aid) / "steps.jsonl.gz"
         if not steps_path.exists():
             raise SystemExit(f"missing step log {steps_path}")
-        with gzip.open(steps_path, "rt", encoding="utf-8", errors="replace") as f:
+        with jc.tolerant_gzip_lines(steps_path, encoding="utf-8", errors="replace") as f:
             for ln in f:
                 if not ln.strip(): continue
                 try: rec = json.loads(ln)
@@ -381,7 +381,7 @@ def main():
             row.update(hs)
             row.update(acc.out(prefix="step_weighted_"))
             sat_rows.append(row)
-        actual_last1000[aid] = last1000_acc.out()
+        actual_last1000[aid] = last1000_acc.out(prefix="step_weighted_")
         # distance rows
         for bi, lab in enumerate(bin_labels):
             d = dist_acc[bi]; n = d["n"]

@@ -212,7 +212,7 @@ def main():
     for ax, aid in zip(axes.ravel(), ALGOS):
         P_list = []; B_list = []
         sp = Path(jc.TASK_BY_ID[jc.CONFIG["algorithms"][aid]["id"]]["run_dir"]) / "steps.jsonl.gz"
-        with gzip.open(sp, "rt", encoding="utf-8", errors="replace") as f:
+        with jc.tolerant_gzip_lines(sp, encoding="utf-8", errors="replace") as f:
             for ln in f:
                 if not ln.strip(): continue
                 try: r = json.loads(ln)
