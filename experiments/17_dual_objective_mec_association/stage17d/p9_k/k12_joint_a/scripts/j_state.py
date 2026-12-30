@@ -135,7 +135,7 @@ def main():
         }
         # scan tail of own job log for new fatal strings
         lp = Path(ent.get("log_path", "")) if ent.get("log_path") else None
-        if lp and lp.exists():
+        if ent.get("status") == "RUNNING" and lp and lp.exists():
             try:
                 with open(lp, "rb") as f:
                     f.seek(max(0, lp.stat().st_size - 12000)); txt = f.read().decode("utf-8", "replace")

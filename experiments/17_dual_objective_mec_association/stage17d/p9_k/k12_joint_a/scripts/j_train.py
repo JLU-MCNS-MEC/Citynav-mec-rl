@@ -793,7 +793,7 @@ def main():
         replay = k10c.K10Replay(159, 240, int(task_cfg["replay_cap"]), args.seed,
                                 alpha=0.1, beta=0.9, d_ref=400.0, lambda_hist=0.0)
         ppo_buf = None; nstep = k10c.K10NStep(int(task_cfg["n_step"]), replay)
-    start_ep = 0; global_step = 0; updates = 0
+    start_ep = 0; global_step = 0; updates = 0; rng_state = {}
     if args.resume:
         ck = torch.load(args.resume, map_location="cpu", weights_only=False)
         if ck.get("experiment") != jc.EXP or ck.get("algorithm") != algo or ck.get("task_id") != task_cfg["id"]:
@@ -805,9 +805,13 @@ def main():
         start_ep = int(ck["episode"]); global_step = int(ck["global_step"]); updates = int(ck["updates"])
         reward.hist.clear(); reward.hist.extend(ck.get("hist_sr", []))
         rs = ck.get("rng_state") or {}
+        rng_state = rs or {}
         if rs.get("rng"): rng.bit_generator.state = rs["rng"]
-        if rs.get("torch") is not None: torch.set_rng_state(rs["torch"])
-        if rs.get("cuda") is not None and torch.cuda.is_available(): torch.cuda.set_rng_state_all(rs["cuda"])
+        if rs.get("torch") is not None:
+            torch.set_rng_state(torch.tensor(rs["torch"], dtype=torch.uint8))
+        if rs.get("cuda") is not None and torch.cuda.is_available():
+            _cuda_states = [torch.tensor(x, dtype=torch.uint8) for x in rs["cuda"]]
+            if _cuda_states: torch.cuda.set_rng_state_all(_cuda_states)
         if rs.get("numpy") is not None: np.random.set_state(rs["numpy"])
         if rs.get("python") is not None: random.setstate(rs["python"])
         if replay is not None and ck.get("replay") is not None: replay.load_state_dict(ck["replay"])

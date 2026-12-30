@@ -134,24 +134,33 @@ def stage3(st, ms):
                 f"plots/stage_ep{ms}_reward_m100_m150_m200.png", f"plots/stage_ep{ms}_resource_m200.png"])
 
 def stage4(st):
-    name = "Stage4_final_training_diagnostics_and_counterfactual"
+    """Lightweight final push after all six reach target 4000 (diagnostics deferred per user directive)."""
+    name = "Stage4_training_complete_results_export"
     if st["stages"].get(name, {}).get("status") == "done": return
     c = counts()
     if not all(c[a] >= int(jc.TARGET_EPISODES) for a in ALGOS):
         log(f"STAGE4_WAIT counts={c} target={int(jc.TARGET_EPISODES)}"); return
-    if not all((jc.TASK_BY_ID[jc.CONFIG["algorithms"][a]["id"]]["run_dir"] and Path(jc.TASK_BY_ID[jc.CONFIG["algorithms"][a]["id"]]["run_dir"], "DONE").exists()) for a in ALGOS):
+    if not all((Path(jc.TASK_BY_ID[jc.CONFIG["algorithms"][a]["id"]]["run_dir"]) / "DONE").exists() for a in ALGOS):
         log("STAGE4_WAIT_DONE"); return
     make_run_manifest()
-    run([PY, "-I", str(ROOT / "scripts" / "j_train_export.py"), "--final"], 3600)
-    if not (ROOT / "scripts" / "j_analysis.py").exists(): log("STAGE4_ANALYSIS_SCRIPT_MISSING"); return
-    run([PY, "-I", str(ROOT / "scripts" / "j_analysis.py")], 7200)
-    keys = ["training", "data", "reports", "audit", "plots", "scripts", "configs", "monitor", "README.md",
-            "STATE_SEMANTICS_AUDIT.md", "BASELINE_CONFIG_AUDIT.md", "ACTION_SPACE_CHANGELOG.md",
-            "PRETRAIN_VALIDATION_REPORT.md", "RECOVERY_LOG.md", "baseline_config_registry.json", "baseline_vs_joint_config.csv", "TARGET_CHANGE_4000.md"]
-    push_stage(name, "K12-Joint-A Stage4: all six algorithms 4000-episode (1000x4 prefix; user-revised from6000) final training results, per-algorithm resource saturation/concentration diagnostics, deterministic offline policy audit, same-state fixed-resource counterfactual analysis, B64/fixed-resource comparison",
-               keys, ["reports/final_algo_metrics.csv", "reports/resource_saturation_summary.csv",
-                      "reports/deterministic_offline_resource_audit.csv", "reports/counterfactual_summary.csv",
-                      "reports/fixed_vs_joint_comparison.csv"])
+    run([PY, "-I", str(ROOT / "scripts" / "j_train_export.py"), "--final"], 1800)
+    run([PY, "-I", str(ROOT / "scripts" / "j_export_final_summary.py")], 900)
+    keys = ["scripts", "configs", "training", "audit", "stages", "docs", "README.md", "REPRODUCE.md",
+            "TARGET_CHANGE_4000.md", "RECOVERY_LOG.md", "STATE_SEMANTICS_AUDIT.md", "BASELINE_CONFIG_AUDIT.md",
+            "ACTION_SPACE_CHANGELOG.md", "PRETRAIN_VALIDATION_REPORT.md", "baseline_config_registry.json",
+            "baseline_vs_joint_config.csv", "plots"]
+    res = push_stage(name,
+               f"K12-Joint-A Stage4 training complete at target {int(jc.TARGET_EPISODES)} episodes/algorithm (user-revised from 6000; 1000 tasks x 4 complete rounds): six algorithms final histories/rolling exports, completion summary, code/configs/docs, checkpoint references; diagnostic analysis/figures/final report temporarily deferred per user directive",
+               keys,
+               ["training/final_training_completion.json", "training/final_training_summary.csv",
+                "training/run_manifest.json", "TARGET_CHANGE_4000.md", "README.md", "REPRODUCE.md"])
+    if res.get("remote_verified"):
+        jc.write_json_atomic(OPS / "PIPELINE_DONE.json", {"time": now(), "all_done": True, "light_final": True,
+                                                          "analysis_deferred": True,
+                                                          "stage": name, "commit": res.get("commit"),
+                                                          "remote_verified": True,
+                                                          "note": "Training results/code pushed and remote verified; 90-min diagnostic analysis package deferred per user directive 2026-12-30."})
+        log("PIPELINE_DONE (light training results push; diagnostics deferred) written")
 
 def stage5(st):
     name = "Stage5_final_figures_report_acceptance"
@@ -206,7 +215,7 @@ def run_once():
     st = load(); st["time"] = now(); save(st)
     for fn in (lambda: stage2(st), lambda: stage2b(st),
                lambda: stage3(st, 1500), lambda: stage3(st, 3000),
-               lambda: stage4(st), lambda: stage5(st)):
+               lambda: stage4(st)):
         try: fn()
         except Exception as e:
             log(f"STAGE_EXC {type(e).__name__}: {e}")

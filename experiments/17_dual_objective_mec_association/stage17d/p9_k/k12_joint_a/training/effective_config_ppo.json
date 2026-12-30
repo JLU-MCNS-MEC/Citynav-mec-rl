@@ -3,7 +3,7 @@
   "algorithm": "ppo",
   "task_name": "K12-Joint-A-PPO-LR5-Decay",
   "task_id": "ppo_joint_a",
-  "episodes": 6000,
+  "episodes": 4000,
   "seed": 42,
   "hidden_dims": [
     256,
@@ -45,7 +45,7 @@
     "label": "PPO-Joint-A",
     "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-PPO-LR5-Decay",
     "mode": "fresh_ep0",
-    "episodes": 6000,
+    "episodes": 4000,
     "start_episode": 0,
     "hidden_dims": [
       256,
@@ -75,11 +75,7 @@
       2500,
       3000,
       3500,
-      4000,
-      4500,
-      5000,
-      5500,
-      6000
+      4000
     ]
   },
   "fresh_episode0_seed42": true,
@@ -95,5 +91,8 @@
   "predictor_sha": {
     "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
     "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
-  }
+  },
+  "resumed_launch": true,
+  "finalized_by": "j_complete_target4000.py",
+  "target_revision_note": "Stopped at durable Ep4000 checkpoint per user directive 2026-12-30 13:23 BJT (original launch plan 6000); no reward/hyperparam/seed/task change."
 }
