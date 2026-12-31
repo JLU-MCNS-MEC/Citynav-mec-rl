@@ -4,7 +4,7 @@
 - **Progress**: Dev-300 5400/5400 tasks (18×300); Val-Seen 7494/7494 tasks (3×2498); total 12894/12894 (100%); Figures1–7 and final report complete.
 - **ETA**: 已全部交付；无后续自动任务。
 - **Final acceptance**: final_passed_remote_verified (21/21)
-- **GitHub**: repo `JLU-MCNS-MEC/Citynav-mec-rl`, branch `exp/citynav-mec-fixed50m-topdown`, final recorded stage commit `36ee9917ab0f8fc4e3e3705fdd43ed461baaec60`
+- **GitHub**: repo `JLU-MCNS-MEC/Citynav-mec-rl`, branch `exp/citynav-mec-fixed50m-topdown`, final recorded stage commit `9023df39d06fb6ebc1e7b6f633d704eefc861f09`
 - **Final report**: [K12_JOINT_D_FINAL_REPORT.md](K12_JOINT_D_FINAL_REPORT.md)
 - **Plots**: [plots/](plots/) + `plots/plots_manifest.json` + `plots/source/`; **data**: [data/](data/); **audit**: [audit/](audit/); **dev300**: [dev300/](dev300/); **val_seen**: [val_seen/](val_seen/); **final_status**: [final_status/](final_status/)
 
