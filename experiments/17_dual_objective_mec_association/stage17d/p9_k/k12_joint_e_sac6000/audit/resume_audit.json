@@ -1,0 +1,387 @@
+{
+  "time": "2026-12-31 16:23:17",
+  "experiment": "K12-Joint-E-SAC6000",
+  "source_experiment": "K12-Joint-E",
+  "source_task": "K12-Joint-E-SAC-Hybrid",
+  "checks": {
+    "source_files_and_shas": true,
+    "source_checkpoint_complete_full_state": true,
+    "stage4000_equals_last_pt_state": true,
+    "strict_load_cpu_policy_opt_replay": true,
+    "source_history_4000_unique_1_to_4000": true,
+    "mapping_has_ep4001_to_6000": true,
+    "config_diff_only_termination_changed": true
+  },
+  "all_checks_passed": true,
+  "source_checkpoint_state": {
+    "schema": "k12_joint_e_checkpoint_v1",
+    "experiment": "K12-Joint-E",
+    "algorithm": "sac_hybrid",
+    "variant": "sac_hybrid",
+    "task_id": "sac_hybrid",
+    "episode": 4000,
+    "global_step": 258157,
+    "updates": 64040,
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "state_dim": 159,
+    "action_space": "joint_3var",
+    "action_dim": "hybrid_10x2cont",
+    "seed": null,
+    "policy_keys": [
+      "ac",
+      "log_alpha",
+      "q1",
+      "q1t",
+      "q2",
+      "q2t"
+    ],
+    "optimizer_keys": [
+      "opt_alpha",
+      "opt_pi",
+      "opt_q"
+    ],
+    "log_alpha": -7.661628246307373,
+    "counters": {
+      "critic_updates": 64040,
+      "actor_updates": 0,
+      "target_updates": 0
+    },
+    "replay_size": 50000,
+    "replay_ptr": 8157,
+    "replay_keys": [
+      "b_lo",
+      "b_lo2",
+      "bn",
+      "d",
+      "mask",
+      "mask2",
+      "mec",
+      "nav_step",
+      "p_lo",
+      "p_lo2",
+      "pn",
+      "ptr",
+      "r",
+      "r_lat",
+      "r_nav",
+      "rng",
+      "s",
+      "s2",
+      "size",
+      "ub",
+      "up"
+    ],
+    "replay_has_rng": true,
+    "hist_sr_len": 100,
+    "hist_sr_last5": [
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    "rng_state_keys": [
+      "cuda",
+      "numpy",
+      "python",
+      "rng",
+      "torch"
+    ],
+    "task_position": {
+      "last_episode": 4000,
+      "next_episode": 4001,
+      "last_task_meta": {}
+    },
+    "lr_at_episode": {
+      "lr_actor": 9.999999999999999e-05,
+      "lr_critic": 9.999999999999999e-05,
+      "lr_alpha": 0.0003,
+      "learning_rate": 9.999999999999999e-05
+    },
+    "metrics_last_present": true,
+    "all_finite": true
+  },
+  "stage4000_lastpt_diffs": [],
+  "strict_load_cpu_report": {
+    "log_alpha_match": true,
+    "optimizer_states": {
+      "opt_q": 12,
+      "opt_pi": 8,
+      "opt_alpha": 1
+    },
+    "replay_size": 50000,
+    "replay_ptr": 8157,
+    "target_q1_max_diff": 0.0046317726373672485,
+    "critic_updates_loaded": 0,
+    "actor_updates_loaded": 0,
+    "target_updates_loaded": 0,
+    "lr_after_load": {
+      "lr_actor": 9.999999999999999e-05,
+      "lr_critic": 9.999999999999999e-05,
+      "lr_alpha": 0.0003,
+      "learning_rate": 9.999999999999999e-05
+    },
+    "lr_at_ep4001_scheduled": {
+      "lr_actor": 9.999999999999999e-05,
+      "lr_critic": 9.999999999999999e-05,
+      "lr_alpha": 0.0003,
+      "learning_rate": 9.999999999999999e-05
+    }
+  },
+  "source_history": {
+    "rows": 4000,
+    "first_episode": 1,
+    "last_episode": 4000,
+    "sha256": "308dc1c9674f1e7c8334f2f7db58c71cc1c6811974cb5bcd7a72ea72c2400e1c",
+    "seed_all_42": true,
+    "last100": {
+      "n": 100,
+      "reward_mean": 0.7562267664215718,
+      "sr": 0.48,
+      "success_single_step_latency_ms": 79.87814365225867,
+      "cumulative_latency_ms_mean": 6252.099490398607,
+      "sle_train": 0.39373160485556064
+    },
+    "last500_3501_4000": {
+      "n": 500,
+      "reward_mean": 0.7566857638094622,
+      "sr": 0.486,
+      "success_single_step_latency_ms": 81.51557211794066,
+      "cumulative_latency_ms_mean": 6414.086009713866,
+      "sle_train": 0.39686272188903193
+    },
+    "last1000_3001_4000": {
+      "n": 1000,
+      "reward_mean": 0.7576800011255947,
+      "sr": 0.5,
+      "success_single_step_latency_ms": 80.91585751659751,
+      "cumulative_latency_ms_mean": 6335.588368169468,
+      "sle_train": 0.4089696602938278
+    },
+    "reference_report_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e/reports/SAC_HYBRID_REPORT.md",
+    "reference_report_exists": false
+  },
+  "source_checkpoint_manifest": {
+    "source_checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-SAC-Hybrid/stage_4000.pt",
+    "exists": true,
+    "stage_4000.pt": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-SAC-Hybrid/stage_4000.pt",
+      "exists": true,
+      "size": 108997247,
+      "sha256": "7fa90880a1dcd77c8d8cd9454031fc42882c7acf092d4b915520b6a33a17783f"
+    },
+    "last.pt": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-SAC-Hybrid/last.pt",
+      "exists": true,
+      "size": 108996635,
+      "sha256": "7629d3cfc0565a79da0a61ceac0ae2c322d122476cb4adb06da1760660c80b47"
+    },
+    "history.jsonl": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-SAC-Hybrid/history.jsonl",
+      "exists": true,
+      "size": 37389772,
+      "sha256": "308dc1c9674f1e7c8334f2f7db58c71cc1c6811974cb5bcd7a72ea72c2400e1c"
+    },
+    "effective_config.json": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-SAC-Hybrid/effective_config.json",
+      "exists": true,
+      "size": 4212,
+      "sha256": "1f8958dcb9289c3d1e2534cbf3c36701a9155da6c6f798b71e8e47e8ca196264"
+    },
+    "DONE": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-SAC-Hybrid/DONE",
+      "exists": true,
+      "size": 192,
+      "sha256": "48366084f8cc5d0c2619d0505437f848813236d4890a5651112635d92d9864bd"
+    },
+    "stage_4000_sha_matches_config": true,
+    "source_history_sha_matches_config": true,
+    "source_effective_config_summary": {
+      "algorithm": "sac_hybrid",
+      "experiment": "K12-Joint-E",
+      "route": "E",
+      "episode_start": null,
+      "episode_end": null,
+      "seed": 42,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "lr_start": null,
+      "lr_end": null,
+      "alpha_lr": null,
+      "sac_alpha_min": null,
+      "sac_alpha_max": null,
+      "sac_eta": null,
+      "sac_auto_alpha": null,
+      "batch_size": null,
+      "warmup": null,
+      "update_every": null,
+      "replay_cap": null,
+      "gamma": 1.0,
+      "tau": null
+    }
+  },
+  "config_diff": {
+    "source_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e/configs/config.json",
+    "new_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e_sac6000/configs/config.json",
+    "algorithm": "sac_hybrid",
+    "termination_and_identity_changes": {
+      "route": {
+        "original_E": "E",
+        "new": "E6000"
+      },
+      "mode": {
+        "original_E": "fresh_ep0",
+        "new": "continuation_ep4000_to_6000"
+      },
+      "episodes": {
+        "original_E": 4000,
+        "new": 6000
+      },
+      "start_episode": {
+        "original_E": 0,
+        "new": 4000
+      },
+      "end_episode": {
+        "original_E": 4000,
+        "new": 6000
+      },
+      "new_episodes_target": {
+        "original_E": 4000,
+        "new": 2000
+      },
+      "checkpoints": {
+        "original_E": [
+          500,
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000
+        ],
+        "new": [
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000
+        ]
+      },
+      "task_name": {
+        "original_E": "K12-Joint-E-SAC-Hybrid",
+        "new": "K12-Joint-E-SAC-Hybrid-6000"
+      }
+    },
+    "algorithm_hyperparameter_diffs": {},
+    "restricted_params_audited": [
+      "activation",
+      "actor",
+      "algorithm",
+      "alpha_lr",
+      "base_algorithm",
+      "batch_size",
+      "fixed_lr",
+      "gamma",
+      "grad_clip_norm",
+      "hidden_dims",
+      "label",
+      "lr_actor_end",
+      "lr_actor_start",
+      "lr_critic_end",
+      "lr_critic_start",
+      "lr_end",
+      "lr_schedule_episodes",
+      "lr_start",
+      "modification",
+      "optimizer",
+      "replay_cap",
+      "sac_alpha_init",
+      "sac_alpha_max",
+      "sac_alpha_min",
+      "sac_auto_alpha",
+      "sac_critic_clip",
+      "sac_eta",
+      "save_every",
+      "seed",
+      "tau",
+      "update_every",
+      "variant",
+      "warmup"
+    ],
+    "unchanged_hyperparameters": {
+      "activation": "ReLU",
+      "actor": "shared JointActorCritic(hidden=[256,256], stochastic=True, with_value=False): 10 MEC logits + 4 resource Gaussian params (mu_p,logstd_p,mu_b,logstd_b)",
+      "algorithm": "sac_hybrid",
+      "alpha_lr": 0.0003,
+      "base_algorithm": "sac",
+      "batch_size": 128,
+      "fixed_lr": null,
+      "gamma": 1.0,
+      "grad_clip_norm": 1.0,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "label": "SAC-Hybrid",
+      "lr_actor_end": 0.0001,
+      "lr_actor_start": 0.0003,
+      "lr_critic_end": 0.0001,
+      "lr_critic_start": 0.0003,
+      "lr_end": 0.0001,
+      "lr_schedule_episodes": 4000,
+      "lr_start": 0.0003,
+      "modification": "Hybrid SAC unified normalized [-1,1] resource probability density: log_pi=log_pi_MEC+log_pi_P+log_pi_B with log_pi_P=logNormal(z_p)-log(1-tanh(z_p)^2) using stable 2*(log2-z-softplus(-2z)); no physical affine scale term in entropy/logp; Actor/Critic/Temperature all use same normalized joint logp and same reparameterized sample; H_mec=-sum p log p, H_p= -log_pi_P, H_b=-log_pi_B at actual sample (no tanh(mu) proxy); target H=eta*(log(K_feasible)+2*log2); alpha loss uses same pre-update sample detached; actual physical mapping/bounds/Critic normalized physical inputs unchanged",
+      "optimizer": "Adam",
+      "replay_cap": 50000,
+      "sac_alpha_init": 0.0003,
+      "sac_alpha_max": 0.001,
+      "sac_alpha_min": 1e-05,
+      "sac_auto_alpha": true,
+      "sac_critic_clip": 1.0,
+      "sac_eta": 0.5,
+      "save_every": 100,
+      "seed": 42,
+      "tau": 0.005,
+      "update_every": 4,
+      "variant": "sac_hybrid",
+      "warmup": 2000
+    },
+    "verdict": "only termination episode/start/checkpoint-list/identity metadata changed"
+  },
+  "continuation_plan": {
+    "start_episode": 4001,
+    "end_episode": 6000,
+    "new_episodes": 2000,
+    "seed": 42,
+    "prefix_history": "Ep1-4000 byte-identical read-only copy",
+    "checkpoint_outputs": [
+      "stage_4500.pt",
+      "stage_5000.pt",
+      "stage_5500.pt",
+      "stage_6000.pt",
+      "last.pt"
+    ],
+    "preserved_original_checkpoints": [
+      "stage_3500.pt",
+      "stage_4000.pt"
+    ]
+  },
+  "scope_guarantees": {
+    "new_algorithm": false,
+    "reward_change": false,
+    "env_change": false,
+    "hyperparameter_change": false,
+    "retrain_ppo_ddpg_td3": false,
+    "val_unseen_or_test": false,
+    "fixed_resource_ablation": false,
+    "source_run_modified": false,
+    "existing_E_results_untouched": true
+  }
+}
