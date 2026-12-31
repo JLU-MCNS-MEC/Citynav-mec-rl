@@ -1,7 +1,8 @@
 {
-  "time": "2027-01-01 02:14:49",
+  "time": "2027-01-01 04:15:25",
   "experiment": "K12-Joint-E-Branch-6000",
   "algorithms": [
+    "ddqn_branch",
     "dqn_branch"
   ],
   "candidates_episodes": [
@@ -14,6 +15,344 @@
   ],
   "note": "Large checkpoints/replay buffers remain server-side only; repo records path/size/SHA256/state metadata.",
   "checkpoints": {
+    "ddqn_branch": {
+      "ep3500": {
+        "algorithm": "ddqn_branch",
+        "Algorithm": "DDQN-Branch",
+        "episode": 3500,
+        "experiment": "K12-Joint-E",
+        "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/stage_3500.pt",
+        "exists": true,
+        "size_bytes": 208867459,
+        "sha256": "5a63bf717bdcfb55a89fb14597cf471fce3c24fc77de0ddc89f8d34c8f8f49c9",
+        "chain_note": "original K12-Joint-E DDQN-Branch Ep3500 (completed 4000 episodes)",
+        "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/effective_config.json",
+        "effective_config_sha256": "5399987a491438a832ce1495adcdcd788d7dcc9a2e7273ae3ca6f435d948ecfa",
+        "state": {
+          "schema": "k12_joint_e_checkpoint_v1",
+          "experiment": "K12-Joint-E",
+          "algorithm": "ddqn_branch",
+          "task_id": "ddqn_branch",
+          "episode": 3500,
+          "global_step": 242953,
+          "updates": 60238,
+          "policy_keys": [
+            "q",
+            "qt"
+          ],
+          "optimizer_keys": [
+            "opt"
+          ],
+          "counters": {
+            "critic_updates": 60238,
+            "actor_updates": 0,
+            "target_updates": 301
+          },
+          "replay_size": 50000,
+          "replay_ptr": 42953,
+          "nstep_n": 5,
+          "hist_sr_len": 100,
+          "rng_state_keys": [
+            "cuda",
+            "numpy",
+            "python",
+            "rng",
+            "torch"
+          ],
+          "epsilon_at_episode": 0.16877969492373102,
+          "lr_at_episode": {
+            "lr_actor": 3.875218804701174e-05,
+            "lr_critic": 3.875218804701174e-05,
+            "lr_alpha": null,
+            "learning_rate": 3.875218804701174e-05
+          },
+          "double_dqn": true,
+          "standard_dqn": false,
+          "recoverable_state_complete": true
+        },
+        "recoverable_state_complete": true
+      },
+      "ep4000": {
+        "algorithm": "ddqn_branch",
+        "Algorithm": "DDQN-Branch",
+        "episode": 4000,
+        "experiment": "K12-Joint-E",
+        "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/stage_4000.pt",
+        "exists": true,
+        "size_bytes": 208828291,
+        "sha256": "31d63460d862aa13aba32d6c7939206e460fd933cd9f34dca4ce5a1a8b935060",
+        "chain_note": "original K12-Joint-E DDQN-Branch Ep4000 (completed 4000 episodes)",
+        "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/effective_config.json",
+        "effective_config_sha256": "5399987a491438a832ce1495adcdcd788d7dcc9a2e7273ae3ca6f435d948ecfa",
+        "state": {
+          "schema": "k12_joint_e_checkpoint_v1",
+          "experiment": "K12-Joint-E",
+          "algorithm": "ddqn_branch",
+          "task_id": "ddqn_branch",
+          "episode": 4000,
+          "global_step": 276806,
+          "updates": 68701,
+          "policy_keys": [
+            "q",
+            "qt"
+          ],
+          "optimizer_keys": [
+            "opt"
+          ],
+          "counters": {
+            "critic_updates": 68701,
+            "actor_updates": 0,
+            "target_updates": 343
+          },
+          "replay_size": 50000,
+          "replay_ptr": 26806,
+          "nstep_n": 5,
+          "hist_sr_len": 100,
+          "rng_state_keys": [
+            "cuda",
+            "numpy",
+            "python",
+            "rng",
+            "torch"
+          ],
+          "epsilon_at_episode": 0.050000000000000044,
+          "lr_at_episode": {
+            "lr_actor": 2.9999999999999997e-05,
+            "lr_critic": 2.9999999999999997e-05,
+            "lr_alpha": null,
+            "learning_rate": 2.9999999999999997e-05
+          },
+          "double_dqn": true,
+          "standard_dqn": false,
+          "recoverable_state_complete": true
+        },
+        "recoverable_state_complete": true
+      },
+      "ep4500": {
+        "algorithm": "ddqn_branch",
+        "Algorithm": "DDQN-Branch",
+        "episode": 4500,
+        "experiment": "K12-Joint-E-Branch-6000",
+        "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/stage_4500.pt",
+        "exists": true,
+        "size_bytes": 208806659,
+        "sha256": "b3b5f76cf2a72e03a0b2b9285155bb666b73d5921fafa794817600011374de5b",
+        "chain_note": "K12-Joint-E-Branch-6000 DDQN-Branch continuation Ep4500 from Ep4000",
+        "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/effective_config.json",
+        "effective_config_sha256": "47dcc6df38c98dcb0d880820070f252835657e4b1367914fa7d8a55c4666bf6e",
+        "state": {
+          "schema": "k12_joint_e_branch6000_checkpoint_v1",
+          "experiment": "K12-Joint-E-Branch-6000",
+          "algorithm": "ddqn_branch",
+          "task_id": "ddqn_branch",
+          "episode": 4500,
+          "global_step": 312823,
+          "updates": 77705,
+          "policy_keys": [
+            "q",
+            "qt"
+          ],
+          "optimizer_keys": [
+            "opt"
+          ],
+          "counters": {
+            "critic_updates": 77705,
+            "actor_updates": 0,
+            "target_updates": 388
+          },
+          "replay_size": 50000,
+          "replay_ptr": 12823,
+          "nstep_n": 5,
+          "hist_sr_len": 100,
+          "rng_state_keys": [
+            "cuda",
+            "numpy",
+            "python",
+            "rng",
+            "torch"
+          ],
+          "epsilon_at_episode": 0.05,
+          "lr_at_episode": {
+            "lr_actor": 2.9999999999999997e-05,
+            "lr_critic": 2.9999999999999997e-05,
+            "lr_alpha": null,
+            "learning_rate": 2.9999999999999997e-05
+          },
+          "double_dqn": true,
+          "standard_dqn": false,
+          "recoverable_state_complete": true
+        },
+        "recoverable_state_complete": true
+      },
+      "ep5000": {
+        "algorithm": "ddqn_branch",
+        "Algorithm": "DDQN-Branch",
+        "episode": 5000,
+        "experiment": "K12-Joint-E-Branch-6000",
+        "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/stage_5000.pt",
+        "exists": true,
+        "size_bytes": 208823235,
+        "sha256": "2a4cfb806087b1d786dbd1e15202ff8a3de8034ca818da986b75c98779dff5e6",
+        "chain_note": "K12-Joint-E-Branch-6000 DDQN-Branch continuation Ep5000 from Ep4000",
+        "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/effective_config.json",
+        "effective_config_sha256": "47dcc6df38c98dcb0d880820070f252835657e4b1367914fa7d8a55c4666bf6e",
+        "state": {
+          "schema": "k12_joint_e_branch6000_checkpoint_v1",
+          "experiment": "K12-Joint-E-Branch-6000",
+          "algorithm": "ddqn_branch",
+          "task_id": "ddqn_branch",
+          "episode": 5000,
+          "global_step": 349062,
+          "updates": 86765,
+          "policy_keys": [
+            "q",
+            "qt"
+          ],
+          "optimizer_keys": [
+            "opt"
+          ],
+          "counters": {
+            "critic_updates": 86765,
+            "actor_updates": 0,
+            "target_updates": 433
+          },
+          "replay_size": 50000,
+          "replay_ptr": 49062,
+          "nstep_n": 5,
+          "hist_sr_len": 100,
+          "rng_state_keys": [
+            "cuda",
+            "numpy",
+            "python",
+            "rng",
+            "torch"
+          ],
+          "epsilon_at_episode": 0.05,
+          "lr_at_episode": {
+            "lr_actor": 2.9999999999999997e-05,
+            "lr_critic": 2.9999999999999997e-05,
+            "lr_alpha": null,
+            "learning_rate": 2.9999999999999997e-05
+          },
+          "double_dqn": true,
+          "standard_dqn": false,
+          "recoverable_state_complete": true
+        },
+        "recoverable_state_complete": true
+      },
+      "ep5500": {
+        "algorithm": "ddqn_branch",
+        "Algorithm": "DDQN-Branch",
+        "episode": 5500,
+        "experiment": "K12-Joint-E-Branch-6000",
+        "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/stage_5500.pt",
+        "exists": true,
+        "size_bytes": 209011267,
+        "sha256": "03f1ce02d6115ce6a700cb116c7069e7c3b158c4db4187ff7f2d882b109b7ad6",
+        "chain_note": "K12-Joint-E-Branch-6000 DDQN-Branch continuation Ep5500 from Ep4000",
+        "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/effective_config.json",
+        "effective_config_sha256": "47dcc6df38c98dcb0d880820070f252835657e4b1367914fa7d8a55c4666bf6e",
+        "state": {
+          "schema": "k12_joint_e_branch6000_checkpoint_v1",
+          "experiment": "K12-Joint-E-Branch-6000",
+          "algorithm": "ddqn_branch",
+          "task_id": "ddqn_branch",
+          "episode": 5500,
+          "global_step": 387149,
+          "updates": 96287,
+          "policy_keys": [
+            "q",
+            "qt"
+          ],
+          "optimizer_keys": [
+            "opt"
+          ],
+          "counters": {
+            "critic_updates": 96287,
+            "actor_updates": 0,
+            "target_updates": 481
+          },
+          "replay_size": 50000,
+          "replay_ptr": 37149,
+          "nstep_n": 5,
+          "hist_sr_len": 100,
+          "rng_state_keys": [
+            "cuda",
+            "numpy",
+            "python",
+            "rng",
+            "torch"
+          ],
+          "epsilon_at_episode": 0.05,
+          "lr_at_episode": {
+            "lr_actor": 2.9999999999999997e-05,
+            "lr_critic": 2.9999999999999997e-05,
+            "lr_alpha": null,
+            "learning_rate": 2.9999999999999997e-05
+          },
+          "double_dqn": true,
+          "standard_dqn": false,
+          "recoverable_state_complete": true
+        },
+        "recoverable_state_complete": true
+      },
+      "ep6000": {
+        "algorithm": "ddqn_branch",
+        "Algorithm": "DDQN-Branch",
+        "episode": 6000,
+        "experiment": "K12-Joint-E-Branch-6000",
+        "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/stage_6000.pt",
+        "exists": true,
+        "size_bytes": 208937603,
+        "sha256": "41a5558a9cb409fda23ab54d42cd54fba8974d962874f40ac8ae36971ce690f8",
+        "chain_note": "K12-Joint-E-Branch-6000 DDQN-Branch continuation Ep6000 from Ep4000",
+        "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/effective_config.json",
+        "effective_config_sha256": "47dcc6df38c98dcb0d880820070f252835657e4b1367914fa7d8a55c4666bf6e",
+        "state": {
+          "schema": "k12_joint_e_branch6000_checkpoint_v1",
+          "experiment": "K12-Joint-E-Branch-6000",
+          "algorithm": "ddqn_branch",
+          "task_id": "ddqn_branch",
+          "episode": 6000,
+          "global_step": 423734,
+          "updates": 105433,
+          "policy_keys": [
+            "q",
+            "qt"
+          ],
+          "optimizer_keys": [
+            "opt"
+          ],
+          "counters": {
+            "critic_updates": 105433,
+            "actor_updates": 0,
+            "target_updates": 527
+          },
+          "replay_size": 50000,
+          "replay_ptr": 23734,
+          "nstep_n": 5,
+          "hist_sr_len": 100,
+          "rng_state_keys": [
+            "cuda",
+            "numpy",
+            "python",
+            "rng",
+            "torch"
+          ],
+          "epsilon_at_episode": 0.05,
+          "lr_at_episode": {
+            "lr_actor": 2.9999999999999997e-05,
+            "lr_critic": 2.9999999999999997e-05,
+            "lr_alpha": null,
+            "learning_rate": 2.9999999999999997e-05
+          },
+          "double_dqn": true,
+          "standard_dqn": false,
+          "recoverable_state_complete": true
+        },
+        "recoverable_state_complete": true
+      }
+    },
     "dqn_branch": {
       "ep3500": {
         "algorithm": "dqn_branch",
@@ -350,6 +689,47 @@
           "recoverable_state_complete": true
         },
         "recoverable_state_complete": true
+      }
+    }
+  },
+  "ddqn_branch": {
+    "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000",
+    "files": {
+      "last.pt": {
+        "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/last.pt",
+        "exists": true,
+        "size_bytes": 208937207,
+        "sha256": "98079cb5366b7ff76458848cb9a3d62939a74296959f46631d5c41b6ff0c8e25"
+      },
+      "DONE": {
+        "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/DONE",
+        "exists": true,
+        "size_bytes": 200,
+        "sha256": "a0648c580c8bd19003ce251ce2339355d1b51ee7e672d566883c25e964b7145b"
+      },
+      "effective_config.json": {
+        "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/effective_config.json",
+        "exists": true,
+        "size_bytes": 10317,
+        "sha256": "47dcc6df38c98dcb0d880820070f252835657e4b1367914fa7d8a55c4666bf6e"
+      },
+      "resume_origin.json": {
+        "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/resume_origin.json",
+        "exists": true,
+        "size_bytes": 1633,
+        "sha256": "816553ee54799a7e5b317c8e9b6023c8695ae6f35964ae83b55ac7d2f01eb09d"
+      },
+      "resume_load_report.json": {
+        "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/resume_load_report.json",
+        "exists": true,
+        "size_bytes": 1469,
+        "sha256": "c33f3d72f9a54278f428835d547ae94035bb97c329f19b293867f4d7e372fcae"
+      },
+      "fresh_origin.json": {
+        "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/fresh_origin.json",
+        "exists": false,
+        "size_bytes": null,
+        "sha256": null
       }
     }
   },

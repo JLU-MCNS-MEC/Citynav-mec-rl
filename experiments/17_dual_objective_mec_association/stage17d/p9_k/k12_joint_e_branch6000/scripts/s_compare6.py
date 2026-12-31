@@ -40,9 +40,11 @@ def load_hist(path):
 def meta_for(a):
     if a in ("ppo","ddpg","td3"):
         ent=D_SEL[a]; ep=int(ent["selected_episode"])
+        vp=D_ROOT/"val_seen"/a/"journal.jsonl"
+        if not vp.exists(): vp=D_ROOT/"val_seen"/a/f"ep{ep}"/"journal.jsonl"
         return {"label":LABELS[a],"selected_episode":ep,"selected_checkpoint":ent["selected_checkpoint"],
                 "selected_checkpoint_sha256":ent["selected_checkpoint_sha256"],"dev_journal":str(D_ROOT/"dev300"/a/f"ep{ep}"/"journal.jsonl"),
-                "val_journal":str(D_ROOT/"val_seen"/a/"journal.jsonl"),"history":D_CFG["algorithms"][a]["full_history"],
+                "val_journal":str(vp),"history":D_CFG["algorithms"][a]["full_history"],
                 "c1_reward":float(ent["selected_metrics"]["dev300_c1_score"]),"source":"K12-Joint-D original raw records"}
     if a=="sac_hybrid":
         sel=dc.read_json(SAC_ROOT/"dev300/c1_selected_checkpoint.json",{}) or {}

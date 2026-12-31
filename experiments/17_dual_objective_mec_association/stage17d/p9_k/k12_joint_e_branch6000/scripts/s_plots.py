@@ -369,10 +369,11 @@ def fig8_9_10_11():
     xl,xr=xmin-xpad,xmax+xpad; yl,yr=max(0,ymin-ypad),min(100,ymax+ypad)
     ax.add_patch(Rectangle((xl,(yl+yr)/2),(xl+xr)/2-xl,yr-(yl+yr)/2,facecolor="#E8F5E9",alpha=0.55,edgecolor="none",zorder=0))
     ax.text(xl+(xr-xl)*0.02,yr-(yr-yl)*0.04,"左上角更优区域\n（更低成功单步时延 × 更高SR）",fontsize=10,color="#2E7D32",va="top")
+    offs={"ppo":(12,10),"ddpg":(12,-42),"td3":(12,10),"sac_hybrid":(12,-42),"ddqn_branch":(-255,-55),"dqn_branch":(12,-42)}
     for i,a in enumerate(keys):
         ax.scatter(xs[i],ys[i],s=170,color=COL[a],zorder=5,edgecolor="white",linewidth=1.2)
         ax.annotate(f"{LAB[a]}\nSR={ys[i]:.2f}%  时延={xs[i]:.2f} ms\nSLE={vm[a]['sle']:.4f}",
-                    (xs[i],ys[i]),textcoords="offset points",xytext=(12,10 if i%2==0 else -42),fontsize=8.5,color="#222222",
+                    (xs[i],ys[i]),textcoords="offset points",xytext=offs.get(a,(12,10)),fontsize=8.5,color="#222222",
                     bbox=dict(boxstyle="round,pad=0.25",fc="white",ec=COL[a],alpha=0.88,lw=1.0))
     style(ax,"Figure 11. 六算法 SR–时延双目标权衡散点图（标注SLE）","成功任务平均单步时延 (ms)","SR (%)"); ax.set_xlim(xl,xr); ax.set_ylim(yl,yr)
     fig.tight_layout(); save_fig(fig,"Figure 11","fig11_six_algo_double_objective_scatter",[csvp])
