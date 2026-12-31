@@ -1,0 +1,43 @@
+{
+  "time": "2026-12-31 18:46:24",
+  "experiment": "K12-Joint-E-SAC6000",
+  "algo": "sac_hybrid",
+  "label": "SAC-Hybrid",
+  "history_rows": 6000,
+  "episodes": "1..6000 contiguous unique",
+  "prefix_4000_identical_to_source": true,
+  "source_history": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-SAC-Hybrid/history.jsonl",
+  "source_history_sha256": "308dc1c9674f1e7c8334f2f7db58c71cc1c6811974cb5bcd7a72ea72c2400e1c",
+  "files": {
+    "per_episode_csv_gz": {
+      "path": "training/per_episode_sac_hybrid.csv.gz",
+      "sha256": "033804beb3864808f0d5b68071278ff6c4c6a020e29fcc39340455116bbdcc94",
+      "bytes": 4417873
+    },
+    "rolling_csv_gz": {
+      "100": {
+        "path": "training/rolling_m100_sac_hybrid.csv.gz",
+        "sha256": "75a8138420395a0d4c3819c60a03a2fcc795507b538c758b96202bf49bf3b91b",
+        "rows": 6000,
+        "first_valid_episode": 100
+      },
+      "150": {
+        "path": "training/rolling_m150_sac_hybrid.csv.gz",
+        "sha256": "d1c77848f3cc5c0307474ea0da8d4a7be30116acc44afe6c1714ae3c5977b506",
+        "rows": 6000,
+        "first_valid_episode": 150
+      },
+      "200": {
+        "path": "training/rolling_m200_sac_hybrid.csv.gz",
+        "sha256": "0ffc14a3a7c89fd33e569f3673d012ac1ab8a576bb3e85814d106644d5dd49aa",
+        "rows": 6000,
+        "first_valid_episode": 200
+      }
+    },
+    "update_stats_json": "training/update_stats_sac_hybrid.json",
+    "update_sample_csv_gz": "training/update_sample_sac_hybrid.csv.gz",
+    "resource_energy_stats_csv": "training/resource_energy_stats_sac_hybrid.csv",
+    "checkpoint_manifest": "training/checkpoint_manifest.json"
+  },
+  "missing_training_fields_note": "Training history does not contain per-episode mean MEC inference latency or UAV encoding latency fields (not saved historically); not fabricated/interpolated. Val-Seen step logs contain exact latency components."
+}

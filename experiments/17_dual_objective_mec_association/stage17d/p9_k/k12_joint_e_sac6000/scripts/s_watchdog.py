@@ -7,6 +7,7 @@ import argparse, json, os, subprocess, sys, time
 from pathlib import Path
 HERE=Path(__file__).resolve().parent; ROOT=HERE.parent; sys.path.insert(0,str(HERE))
 import s_common as dc
+ROOT=dc.ROOT
 
 STATE_P=dc.OPS/"ops_state.json"; WATCH_P=dc.OPS/"watchdog_state.json"; OPS_HB=dc.OPS/"heartbeat.json"
 REP_HB=ROOT/"reports"/"reporter_heartbeat.json"; ALERT_P=dc.OPS/"watchdog_alerts.json"
@@ -17,7 +18,12 @@ HB=dc.OPS/"watchdog_heartbeat.json"
 
 def now(): return dc.now_bjt()
 def pid_alive(pid):
-    try: return pid is not None and int(pid)>0 and Path(f"/proc/{int(pid)}").exists()
+    try:
+        if pid is None or int(pid)<=0: return False
+        sp=Path(f"/proc/{int(pid)}/stat")
+        if not sp.exists(): return False
+        st=sp.read_text().split(")",1)[1].strip().split()[0]
+        return st not in ("Z","X")
     except Exception: return False
 def tail(path,n=40):
     try:

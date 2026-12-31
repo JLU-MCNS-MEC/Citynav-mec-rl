@@ -7,6 +7,7 @@ from collections import Counter
 import numpy as np
 HERE=Path(__file__).resolve().parent; sys.path.insert(0,str(HERE))
 import s_common as dc
+ROOT=dc.ROOT
 
 def checkpoint_audit(algo,ep):
     out=dc.server_job_dir("dev300",algo,ep); tasks,mpath,msha,isha=dc.load_tasks("dev300")

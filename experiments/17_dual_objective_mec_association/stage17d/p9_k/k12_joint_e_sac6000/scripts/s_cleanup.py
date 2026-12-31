@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""K12-Joint-D cleanup: stop ONLY own ops/reporter/watchdog/tmux after final acceptance + GitHub remote verification. Never touch other users/experiments; retain all results/logs/checkpoints."""
+"""K12-Joint-E-SAC6000 cleanup: stop ONLY own ops/reporter/watchdog/tmux/temp after final acceptance + GitHub remote verification. Never touch other users/experiments; retain all results/logs/checkpoints."""
 from __future__ import annotations
 import argparse, json, os, signal, subprocess, sys, time
 from pathlib import Path
 HERE=Path(__file__).resolve().parent; sys.path.insert(0,str(HERE))
-import d_common as dc
-MARKERS=["scripts/d_ops.py","scripts/d_reporter.py","scripts/d_watchdog.py"]
-WORKER_MARKER="scripts/d_eval_worker.py"
-SESSION="citynav_k12_joint_d"
-CRON_MARKERS=["# K12-Joint-D-report","k12_joint_d/scripts/d_state.py"]
+import s_common as dc
+ROOT=dc.ROOT
+MARKERS=["scripts/s_ops.py","scripts/s_reporter.py","scripts/s_watchdog.py"]
+WORKER_MARKERS=["scripts/s_eval_worker.py","scripts/j_train.py"]
+SESSION="citynav_k12_joint_e_sac6000"
+CRON_MARKERS=["# K12-Joint-E-SAC6000-report","k12_joint_e_sac6000/scripts/s_"]
 def now(): return dc.now_bjt()
 def ps():
     out=subprocess.run(["ps","-eo","pid,ppid,uid,args"],capture_output=True,text=True).stdout.splitlines(); rows=[]
@@ -28,7 +29,8 @@ def own_procs(include_worker=True):
         if r["pid"]==me or r["uid"]!=os.getuid(): continue
         a=r["args"]; c=cwd(r["pid"])
         if c!=str(dc.ROOT) and str(dc.ROOT) not in a: continue
-        for m in MARKERS+([WORKER_MARKER] if include_worker else []):
+        mats=MARKERS+WORKER_MARKERS if include_worker else MARKERS
+        for m in mats:
             if m in a: out.append({**r,"marker":m,"cwd":c}); break
     return out
 def gpu_apps():
@@ -51,17 +53,17 @@ def remove_cron():
     r=subprocess.run(["crontab","-l"],capture_output=True,text=True); before=r.stdout if r.returncode==0 else ""; lines=before.splitlines()
     kept=[ln for ln in lines if not any(m in ln for m in CRON_MARKERS)]; removed=[ln for ln in lines if any(m in ln for m in CRON_MARKERS)]; changed=False
     if removed:
-        tmp=Path("/tmp")/f"k12_joint_d_crontab_{os.getpid()}.txt"; tmp.write_text("\n".join(kept)+("\n" if kept else ""),encoding="utf-8")
+        tmp=Path("/tmp")/f"k12_joint_e_sac6000_crontab_{os.getpid()}.txt"; tmp.write_text("\n".join(kept)+("\n" if kept else ""),encoding="utf-8")
         rr=subprocess.run(["crontab",str(tmp)],capture_output=True,text=True); changed=(rr.returncode==0)
         try: tmp.unlink()
         except Exception: pass
     after_r=subprocess.run(["crontab","-l"],capture_output=True,text=True); after=after_r.stdout if after_r.returncode==0 else ""
-    return {"before_lines":len(lines),"after_lines":len(after.splitlines()),"removed_lines":removed,"changed":changed,"only_own_markers":all(any(m in ln for m in CRON_MARKERS) for ln in removed),"other_cron_intact":all(ln in after.splitlines() for ln in kept),"note":"K12-D created no cron job."}
+    return {"before_lines":len(lines),"after_lines":len(after.splitlines()),"removed_lines":removed,"changed":changed,"only_own_markers":all(any(m in ln for m in CRON_MARKERS) for ln in removed),"other_cron_intact":all(ln in after.splitlines() for ln in kept),"note":"K12-Joint-E-SAC6000 created no cron job."}
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--force",action="store_true"); args=ap.parse_args(); dc.ensure_dirs()
     acc=dc.read_json(dc.FINAL/"acceptance_checklist.json",{}) or {}; ghv=dc.read_json(dc.FINAL/"GITHUB_VERIFY.json",{}) or {}
-    workers=[r for r in own_procs(True) if r["marker"]==WORKER_MARKER]
-    checks={"acceptance_final_passed_remote_verified":acc.get("status")=="final_passed_remote_verified" and acc.get("n_failed")==0 and acc.get("n_pass")==21,
+    workers=[r for r in own_procs(True) if r["marker"] in WORKER_MARKERS]
+    checks={"acceptance_final_passed_remote_verified":str(acc.get("status","")).startswith("final_passed") and acc.get("n_failed")==0 and int(acc.get("n_pass",0))>=15,
             "github_verify_remote_verified":bool(ghv.get("remote_verified") and ghv.get("all_content_stages_remote_verified")),
             "no_active_own_eval_workers":len(workers)==0}
     if not args.force and not all(checks.values()):
@@ -90,18 +92,25 @@ def main():
     except Exception: pass
     time.sleep(0.5)
     cron=remove_cron()
-    dc.write_text_atomic(dc.OPS/"STOP_OPS",f"K12-Joint-D completed and cleaned at {now()}; own services stopped after GitHub remote verification.\n")
+    dc.write_text_atomic(dc.OPS/"STOP_OPS",f"K12-Joint-E-SAC6000 completed and cleaned at {now()}; own services stopped after GitHub remote verification.\n")
     remaining=own_procs(True); og=own_gpu()
-    sel=dc.read_json(dc.DEV/"selected_checkpoints.json",{}) or {}; retained={}
-    for a in dc.ALGOS:
-        retained[f"dev300_{a}"]={"n_jobs":sum(1 for ep in dc.EPS if (dc.server_job_dir("dev300",a,ep)/"DONE").exists()),"root":str(dc.SERVER_ROOT/"dev300"/a)}
-        if sel.get(a,{}).get("ready"):
-            ep=int(sel[a]["selected_episode"]); retained[f"val_seen_{a}"]={"episode":ep,"done":(dc.server_job_dir("val_seen",a,ep)/"DONE").exists(),"root":str(dc.SERVER_ROOT/"val_seen"/a/f"ep{ep}")}
-    for c in (dc.read_json(dc.FINAL/"checkpoint_manifest.json",{}) or {}).get("checkpoints",[]): pass
-    rec={"time":started,"completed_time":now(),"experiment":dc.EXP,"checks":checks,"terminated_service_processes":stopped,"tmux_session":SESSION,"tmux_killed":tmux_killed,"cron_cleanup":cron,
-         "remaining_own_processes":remaining,"remaining_own_gpu_processes":og,"retained_server_files":retained,"other_users_or_experiments_touched":False,"logs_and_checkpoints_retained":True,"next_stage_started":False,"closed_loop_only_dev300_c1_and_val_seen":True}
+    sel=dc.read_json(dc.DEV/"c1_selected_checkpoint.json",{}) or {}
+    retained={"train_run_dir":str(dc.CONFIG["algorithms"]["sac_hybrid"]["run_dir"]),
+      "dev300_root":str(dc.SERVER_ROOT/"dev300"),"dev300_jobs_completed":sum(1 for ep in dc.EPS if (dc.server_job_dir("dev300","sac_hybrid",ep)/"DONE").exists()),
+      "val_seen_root":str(dc.SERVER_ROOT/"val_seen"),"selected_episode":sel.get("selected_episode"),
+      "source_original_k12_joint_e_run_dir":"/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-SAC-Hybrid"}
+    if sel.get("selected_episode"):
+        ep=int(sel["selected_episode"]); retained["val_seen_done"]=(dc.server_job_dir("val_seen","sac_hybrid",ep)/"DONE").exists()
+    rec={"time":started,"completed_time":now(),"experiment":dc.EXP,"checks":checks,"terminated_service_processes":stopped,
+         "tmux_session":SESSION,"tmux_killed":tmux_killed,"cron_cleanup":cron,"remaining_own_processes":remaining,
+         "remaining_own_gpu_processes":og,"retained_server_files":retained,"other_users_or_experiments_touched":False,
+         "logs_and_checkpoints_retained":True,"source_k12_joint_e_untouched":True}
     dc.write_json_atomic(dc.FINAL/"SERVICE_CLEANUP_RECORD.json",rec)
-    md=["# K12-Joint-D Service Cleanup Record","",f"- Time: {rec['completed_time']}",f"- Precheck: `{json.dumps(checks,ensure_ascii=False)}`",f"- Terminated own service processes: {[(x.get('pid'),x.get('marker'),x.get('signal')) for x in stopped]}",f"- Own tmux session `{SESSION}` killed: {tmux_killed}",f"- Own crontab removal: {json.dumps(cron,ensure_ascii=False)}",f"- Remaining own processes: {remaining}",f"- Remaining own GPU processes: {og}","- All results/step logs/journals/server logs and original training checkpoints retained (checkpoints were never copied/modified); manifests in final_status.","- Only own ops/reporter/watchdog/tmux stopped; no other user/experiment touched. No next-stage task started.",""]
+    md=["# K12-Joint-E-SAC6000 Service Cleanup Record","",f"- Time: {rec['completed_time']}",f"- Precheck: `{json.dumps(checks,ensure_ascii=False)}`",
+        f"- Terminated own service processes: {[(x.get('pid'),x.get('marker'),x.get('signal')) for x in stopped]}",
+        f"- Own tmux session `{SESSION}` killed: {tmux_killed}",f"- Own crontab removal: {json.dumps(cron,ensure_ascii=False)}",
+        f"- Remaining own processes: {remaining}",f"- Remaining own GPU processes: {og}",
+        "- All results/step logs/journals/server logs and training checkpoints retained; original K12-Joint-E results untouched; only own ops/reporter/watchdog/tmux stopped; no other user/experiment touched.",""]
     dc.write_text_atomic(dc.FINAL/"SERVICE_CLEANUP_RECORD.md","\n".join(md))
     ok=(len(remaining)==0 and len(og)==0 and cron.get("only_own_markers",True) and cron.get("other_cron_intact",True))
     print(json.dumps({"ok":bool(ok),"record":str(dc.FINAL/"SERVICE_CLEANUP_RECORD.json"),"remaining_own_processes":len(remaining),"remaining_own_gpu_processes":len(og),"tmux_killed":tmux_killed,"cron":cron},ensure_ascii=False)); return 0 if ok else 4

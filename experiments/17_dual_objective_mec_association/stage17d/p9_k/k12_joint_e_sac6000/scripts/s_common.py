@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Shared utilities for K12-Joint-E-SAC6000: Dev-300 C1 screening + Val-Seen full closed-loop evaluation."""
 from __future__ import annotations
-import hashlib, json, math, os, sys, time
+import csv, gzip, hashlib, json, math, os, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import numpy as np
@@ -37,6 +37,22 @@ def sha256_file(path):
     with open(path,"rb") as f:
         for c in iter(lambda:f.read(1<<20),b""): h.update(c)
     return h.hexdigest()
+def write_csv(path, rows, fieldnames=None, gzip_out=False):
+    rows=list(rows); p=Path(path); p.parent.mkdir(parents=True,exist_ok=True)
+    if fieldnames is None: fieldnames=list(rows[0].keys()) if rows else []
+    tmp=p.with_name(p.name+f".tmp.{os.getpid()}")
+    if gzip_out or str(p).endswith(".gz"):
+        with gzip.open(tmp,"wt",encoding="utf-8",newline="") as f:
+            w=csv.DictWriter(f,fieldnames=fieldnames,extrasaction="ignore"); w.writeheader()
+            for r in rows: w.writerow(r)
+    else:
+        with open(tmp,"w",encoding="utf-8",newline="") as f:
+            w=csv.DictWriter(f,fieldnames=fieldnames,extrasaction="ignore"); w.writeheader()
+            for r in rows: w.writerow(r)
+    os.replace(tmp,p)
+def count_lines(path):
+    try: return sum(1 for ln in open(path,encoding="utf-8",errors="replace") if ln.strip())
+    except Exception: return 0
 def write_json_atomic(path,obj):
     p=Path(path); p.parent.mkdir(parents=True,exist_ok=True)
     tmp=p.with_name(p.name+f".tmp.{os.getpid()}")

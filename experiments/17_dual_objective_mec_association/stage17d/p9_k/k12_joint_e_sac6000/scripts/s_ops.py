@@ -15,6 +15,7 @@ from pathlib import Path
 
 HERE=Path(__file__).resolve().parent; ROOT=HERE.parent
 sys.path.insert(0,str(HERE)); import s_common as dc
+ROOT=dc.ROOT
 
 STATE_PATH=dc.OPS/"ops_state.json"; HEARTBEAT=dc.OPS/"heartbeat.json"; LOCK_PATH=dc.OPS/"ops.lock"
 LOG_PATH=dc.SERVER_LOG/"ops.log"
@@ -40,7 +41,12 @@ def append_recovery(text):
         with open(ROOT/"RECOVERY_LOG.md","a",encoding="utf-8") as f: f.write("\n"+text.rstrip()+"\n")
     except Exception: pass
 def pid_alive(pid):
-    try: return pid is not None and int(pid)>0 and Path(f"/proc/{int(pid)}").exists()
+    try:
+        if pid is None or int(pid)<=0: return False
+        sp=Path(f"/proc/{int(pid)}/stat")
+        if not sp.exists(): return False
+        st=sp.read_text().split(")",1)[1].strip().split()[0]
+        return st not in ("Z","X")
     except Exception: return False
 def cmdline(pid):
     try: return Path(f"/proc/{int(pid)}/cmdline").read_bytes().decode("utf-8","replace").replace("\x00"," ")
@@ -298,7 +304,7 @@ def main():
             # reconcile
             for jid,j in list(st["jobs"].items()):
                 if j.get("status")=="running":
-                    p=procs.get(jid); logp=Path(j.get("log_path",""))
+                    p=procs.get(j.get("job_id")) or procs.get(jid); logp=Path(j.get("log_path",""))
                     if p is not None:
                         rc=p.poll()
                         if rc is not None:

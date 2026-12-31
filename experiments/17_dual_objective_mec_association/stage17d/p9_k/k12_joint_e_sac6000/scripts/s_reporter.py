@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 HERE=Path(__file__).resolve().parent; ROOT=HERE.parent; sys.path.insert(0,str(HERE))
 import s_common as dc
+ROOT=dc.ROOT
 
 REP=ROOT/"reports"; REP.mkdir(parents=True,exist_ok=True)
 LATEST=REP/"PROGRESS_LATEST.md"; LOG=REP/"PROGRESS_LOG.md"; HB=REP/"reporter_heartbeat.json"
@@ -52,9 +53,14 @@ def build_report():
         last_upd=int(rows[-1].get("updates",0) or 0)
         alpha=rows[-1].get("sac_alpha")
         # speed from last up to 50 rows over wall timestamps unavailable in hist? use recent episode_time_sec
-        recent=rows[-50:]
-        et=[float(r.get("episode_time_sec")) for r in recent if isinstance(r.get("episode_time_sec"),(int,float)) and float(r.get("episode_time_sec"))>0]
-        if et: speed=60.0/float(np.mean(et))
+        # accurate wall speed from cumulative_elapsed_sec over recent rows (last up to 100 rows)
+        recent=rows[-100:]
+        ce=[(int(r.get("episode",0)),float(r.get("cumulative_elapsed_sec"))) for r in recent if isinstance(r.get("cumulative_elapsed_sec"),(int,float))]
+        if len(ce)>=2 and ce[-1][1]>ce[0][1] and ce[-1][0]>ce[0][0]:
+            speed=float(ce[-1][0]-ce[0][0])/(float(ce[-1][1])-float(ce[0][1]))*60.0
+        else:
+            et=[float(r.get("episode_time_sec")) for r in recent if isinstance(r.get("episode_time_sec"),(int,float)) and float(r.get("episode_time_sec"))>0]
+            if et: speed=60.0/float(np.mean(et))
         if alpha is None: alpha=rows[-1].get("alpha")
         for r in rows[-100:]:
             for k in ("episode_reward","avg_single_step_latency_ms","sac_alpha","loss_q","loss_pi"):
@@ -114,7 +120,7 @@ def build_report():
     if not push:
         p=ROOT/"final_status"/"GITHUB_VERIFY.json"
         if p.exists(): push=dc.read_json(p,{}) or {}
-    push_txt=json.dumps({k:push.get(k) for k in ("stage","status","commit","remote_verified","time","last_push_commit","last_remote_verified") if k in push},ensure_ascii=False) if push else "尚无推送（Stage0即将推送）"
+    push_txt=json.dumps({k:push.get(k) for k in ("last_stage","stage","last_commit","commit","remote_verified","time") if push.get(k) is not None},ensure_ascii=False) if push else "尚无推送"
     alerts=wd.get("alerts",[]) or []
     if alerts: anom.extend([str(a)[:160] for a in alerts[-3:]])
     if not anom: anom=["无"]

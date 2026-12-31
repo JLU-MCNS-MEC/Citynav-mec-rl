@@ -17,6 +17,7 @@ import numpy as np
 import torch
 HERE=Path(__file__).resolve().parent; sys.path.insert(0,str(HERE))
 import s_common as dc
+ROOT=dc.ROOT
 import j_env as je
 import j_nets as jn
 import j_train as jt

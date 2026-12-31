@@ -1,0 +1,44 @@
+{
+  "time": "2026-12-31 18:46:31",
+  "answers": {
+    "q1_reward_further_improved": {
+      "answer": "基本持平",
+      "evidence": "5501-6000 avg_reward=0.755168 vs 3501-4000=0.756686, delta=-0.001518; 4501-5000=0.754076 (delta vs 3501-4000=-0.002609)"
+    },
+    "q2_sr_recover_above50": {
+      "answer": "是",
+      "evidence": "5501-6000 SR=51.8000% vs 3501-4000=48.6000% (delta=+3.2000pp); 4501-5000 SR=51.4000%"
+    },
+    "q3_latency_further_lowered": {
+      "answer": "否",
+      "evidence": "5501-6000 success single-step L=83.471167 ms vs 3501-4000=81.515572 ms, delta=+1.955595 ms"
+    },
+    "q4_policy_degradation_or_collapse": {
+      "answer": "未出现明显策略坍塌，但需关注后期趋势",
+      "evidence": "M200 slope last1000=+1.114e-05/ep, M200 max drawdown=0.053287 at ep488, best500-last500=0.009060, last500-prev500=+0.004012, hard_collapse=False"
+    },
+    "q5_alpha_bounds_long_term": {
+      "answer": "未长期触及上下界",
+      "evidence": "post4000 alpha range [0.00039151,0.00050867] within [1e-5,1e-3]; post4000 clamp_high=0/2000, clamp_low=0/2000, mean=0.00046174"
+    },
+    "q6_mec_action_over_concentrated": {
+      "answer": "未过度集中，保持一定分布",
+      "evidence": "post4000 mean max_node_share=0.4958, node_entropy_norm=0.5620, expert_entropy_norm=0.6642; 5501-6000 max_node_share=0.5022, entropy=0.5578"
+    },
+    "q7_power_bandwidth_near_limits": {
+      "answer": "未明显逼近上限",
+      "evidence": "5501-6000 mean P=0.142023 W, mean B=8.1865 MHz, JointSat95=4.3418%, P_sat95=13.5081%, B_sat95=27.9571% (3501-4000: P=0.139483, B=8.2011, JointSat95=4.3583%)"
+    },
+    "q8_actual_benefit_6000_vs_4000": {
+      "answer": "训练指标层面：reward -0.001518, SR +3.2000pp, 单步时延 +1.9556 ms, SLE_train +0.023852; 最终收益需结合Dev-300 C1与Val-Seen闭环结果判断（本阶段不预判闭环）。",
+      "evidence": "3501-4000 -> 5501-6000; 4001-6000后段指标见12窗口表；SLE_train仅训练趋势分析不作为正式Val-Seen SLE。"
+    }
+  },
+  "validation": {
+    "rows": 6000,
+    "unique": 6000,
+    "contiguous_1_6000": true,
+    "prefix_4000_identical_to_source": true,
+    "all_finite": true
+  }
+}
