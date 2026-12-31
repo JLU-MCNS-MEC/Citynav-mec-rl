@@ -403,9 +403,11 @@
     "max_workers": 4,
     "min_free_after_launch_mib": 5000,
     "startup_reserve_seconds": 90,
-    "memory_note": "measured E worker peak ~8.1 GiB; require free>=estimate(8400MiB)+safety(5000MiB)=13400MiB before each launch (post-launch headroom >=~5.3GiB); loading reservation 8400MiB for 90s; emergency per-worker yield flag if GPU free <1800MiB to protect other users/D and avoid OOM; max2/GPU but dynamic memory headroom applies",
+    "memory_note": "measured E worker peak ~8.1 GiB; require free>=estimate(8400MiB)+safety(5000MiB)=13400MiB before each launch (post-launch headroom >=~5.3GiB); loading reservation 8400MiB for 90s; emergency per-worker yield flag if GPU free <1800MiB to protect other users/D and avoid OOM; max2/GPU but dynamic memory headroom applies; require sustained safe free memory over 3 consecutive polls (30s); after cooperative yield wait 600s cooldown before relaunch to avoid external-memory thrash",
     "emergency_free_mib": 1800,
-    "emergency_recover_free_mib": 3500
+    "emergency_recover_free_mib": 3500,
+    "sustained_checks": 3,
+    "yield_cooldown_sec": 600
   },
   "reporting": {
     "progress_interval_minutes": 30,

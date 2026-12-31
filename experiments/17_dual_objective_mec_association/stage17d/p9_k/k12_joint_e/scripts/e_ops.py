@@ -227,8 +227,11 @@ def choose_launch(st, gpus, dstat, sched):
     max_per_gpu = int(sched.get("max_per_gpu", 2))
     max_total = int(sched.get("max_workers", sched.get("max_own_e_workers", 4)))
     est = float(sched.get("worker_memory_estimate_mib", 8400))
-    safety = float(sched.get("min_free_after_launch_mib", sched.get("min_free_mib_after_launch", 3000)))
+    safety = float(sched.get("min_free_after_launch_mib", sched.get("min_free_mib_after_launch", 5000)))
     startup_s = float(sched.get("startup_reserve_seconds", 90))
+    sustained = max(1, int(sched.get("sustained_checks", 3)))
+    fhist = st.get("gpu_free_history", {}) or {}
+    nowt_chk = time.time()
     running = [j for j in st["jobs"].values() if j.get("status") == "running" and pid_alive(j.get("pid"))]
     if len(running) >= max_total: return None
     own = Counter(int(j["gpu"]) for j in running if j.get("gpu") is not None)
@@ -238,14 +241,21 @@ def choose_launch(st, gpus, dstat, sched):
         if j.get("gpu") is not None and j.get("started_epoch") and (nowt - float(j["started_epoch"])) < startup_s:
             loading[int(j["gpu"])] += 1
     # pending job by priority
-    pending_jobs = [st["jobs"][a] for a in PRIORITY if st["jobs"][a].get("status") in ("pending", "yielded", "retry")]
+    pending_jobs = [st["jobs"][a] for a in PRIORITY if st["jobs"][a].get("status") in ("pending", "yielded", "retry")
+                    and nowt_chk >= float(st["jobs"][a].get("not_before_epoch", 0) or 0)]
     if not pending_jobs: return None
     job = pending_jobs[0]
     cands = []
     for g in gpus:
         gi = int(g["index"])
         if own.get(gi, 0) >= max_per_gpu: continue
-        eff_free = float(g.get("memory_free_mib", 0)) - float(loading.get(gi, 0) * est)
+        cur_free = float(g.get("memory_free_mib", 0))
+        hist_g = fhist.get(str(gi), []) or []
+        if len(hist_g) >= sustained:
+            sustained_free = min(float(x) for x in hist_g[-sustained:])
+        else:
+            sustained_free = cur_free
+        eff_free = sustained_free - float(loading.get(gi, 0) * est)
         if eff_free < est + safety: continue
         cands.append((own.get(gi, 0), -eff_free, float(g.get("utilization_pct", 0)), gi, g))
     if not cands: return None
@@ -301,6 +311,10 @@ def resume_retried_pid(st, job, code, logp):
         job["status"] = "yielded"; job["yield_count"] = int(job.get("yield_count", 0)) + 1
         job["yielded_at"] = now(); job["last_error"] = None
         try:
+            job["not_before_epoch"] = time.time() + float(jc.CONFIG.get("scheduler", {}).get("yield_cooldown_sec", 600))
+        except Exception:
+            job["not_before_epoch"] = time.time() + 600
+        try:
             yf = jc.OPS / f"E_YIELD_{job['algorithm']}"
             if yf.exists(): yf.unlink()
         except Exception: pass
@@ -346,6 +360,11 @@ def main():
         try:
             st["time"] = now(); st["pid"] = os.getpid()
             gpus = gpu_snapshot()
+            fh = st.setdefault("gpu_free_history", {})
+            for g in gpus:
+                arr = fh.setdefault(str(int(g["index"])), [])
+                arr.append(round(float(g.get("memory_free_mib", 0)), 1))
+                fh[str(int(g["index"]))] = arr[-6:]
             dstat = d_priority_status(st)
             st["d_priority"] = dstat
             st["gpus"] = gpus
@@ -401,10 +420,10 @@ def main():
             val_ok = validation_ok()
             st["validation_passed"] = val_ok
             if not dstat.get("needs_gpu") and val_ok:
-                # promote yielded/retry to pending for launch consideration
+                # promote yielded/retry to pending for launch consideration (respect cooldown)
                 for aid in PRIORITY:
                     job = st["jobs"][aid]
-                    if job.get("status") in ("yielded", "retry"):
+                    if job.get("status") in ("yielded", "retry") and time.time() >= float(job.get("not_before_epoch", 0) or 0):
                         job["status"] = "pending"
                 while True:
                     running_n = sum(1 for j in st["jobs"].values() if j.get("status") == "running" and pid_alive(j.get("pid")))

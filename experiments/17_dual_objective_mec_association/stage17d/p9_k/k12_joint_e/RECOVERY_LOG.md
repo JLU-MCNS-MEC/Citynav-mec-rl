@@ -137,3 +137,14 @@ Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/cs
 
 - After adding per-worker emergency yield handling to `e_ops.py`, the first restarted scheduler loop raised `NameError: name 'sch' is not defined` (local variable named `sched`), so it did not reconcile/relaunch for ~30s. No training process was running during this window; D unaffected.
 - Fixed to `sch = sched`, recompiled, restarted E ops/reporter/watchdog. Scheduler reconciled old pids, resumed SAC-Hybrid from Ep109 `last.pt` (`resume_count=1`) on GPU0 under the new 13400 MiB pre-launch threshold; DDQN-Branch remains pending at Ep18 until GPU headroom is safe; DDPG-A/B pending.
+
+### 2026-12-31 11:57–11:59 CST — Scheduler thrash guard (sustained free memory + yield cooldown)
+
+- Observed DDQN-Branch repeatedly resumed/loaded on GPU2 during transient external-memory dips (attempts 4, yields 2, safe Ep21 checkpoint) because other users' memory fluctuated above/below threshold between 10s polls. Emergency per-worker yield worked (no OOM occurred, no D/other user impact), but launch/load thrash is wasteful.
+- Added scheduler guards: require safe GPU free memory sustained over 3 consecutive polls (`sustained_checks=3`, 30s) before launch; after cooperative yield set 600s `yield_cooldown_sec` (`not_before_epoch`) for that job. Threshold remains prelaunch free >=13400 MiB (8400 estimate + 5000 safety).
+- Config SHA256 updated `b7e34b21...`; restarted own E scheduler/reporter/watchdog only; SAC-Hybrid continues uninterrupted (no restart of trainer); DDQN-Branch remains checkpointed at Ep21 awaiting sustained safe GPU headroom. No hyperparameter/reward/network/task changes.
+
+### 2026-12-31 13:47–13:51 CST — DDPG-B early resume attempt yielded at episode boundary under GPU1 memory pressure
+
+- DDPG-B was launched on GPU1 on a transient external-memory headroom window (status running while D DDPG Val-Seen continued on GPU1). After loading, external users reallocated memory and GPU1 free dropped to ~1.5 GiB; emergency signal triggered (`free<1800 MiB`), the worker yielded cooperatively at Ep58 with full `last.pt` saved (58/6000 completed, no OOM, D operator untouched). It is now yielded/cooldown awaiting sustained safe GPU1 headroom (expected after D DDPG Val-Seen completes and frees ~8 GiB).
+- No hyperparameter/reward/network/task changes; 58 completed episodes preserved for strict resume.
