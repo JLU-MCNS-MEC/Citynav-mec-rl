@@ -1,0 +1,661 @@
+{
+  "time": "2026-12-31 09:27:35",
+  "experiment": "K12-Joint-C",
+  "n_checks": 21,
+  "n_pass": 20,
+  "n_failed": 1,
+  "n_pending": 1,
+  "all_mandatory_checks_pass_final": false,
+  "status": "pending_github_verification",
+  "checks": [
+    {
+      "id": 1,
+      "category": "complete_6000",
+      "name": "PPO-3x256完成6000 episode",
+      "pass": true,
+      "detail": {
+        "rows": 6000,
+        "unique": 6000,
+        "DONE_episode": 6000,
+        "contiguous": true
+      }
+    },
+    {
+      "id": 2,
+      "category": "complete_6000",
+      "name": "DDPG-2x256完成6000 episode",
+      "pass": true,
+      "detail": {
+        "rows": 6000,
+        "unique": 6000,
+        "DONE_episode": 6000,
+        "contiguous": true
+      }
+    },
+    {
+      "id": 3,
+      "category": "complete_6000",
+      "name": "TD3-2x256完成6000 episode",
+      "pass": true,
+      "detail": {
+        "rows": 6000,
+        "unique": 6000,
+        "DONE_episode": 6000,
+        "contiguous": true
+      }
+    },
+    {
+      "id": 4,
+      "category": "counts",
+      "name": "共新增18000条完整episode记录",
+      "pass": true,
+      "detail": {
+        "total_new_rows": 18000,
+        "per_algorithm": {
+          "ppo": 6000,
+          "ddpg": 6000,
+          "td3": 6000
+        }
+      }
+    },
+    {
+      "id": 5,
+      "category": "fresh_origin",
+      "name": "三算法均从0初始化（fresh Ep0 seed42，无历史权重/优化器/replay）",
+      "pass": true,
+      "detail": {
+        "ppo": true,
+        "ddpg": true,
+        "td3": true
+      }
+    },
+    {
+      "id": 6,
+      "category": "hidden_config",
+      "name": "原始隐藏层和新增隐藏层配置核验正确",
+      "pass": true,
+      "detail": {
+        "historical": {
+          "ppo": [
+            256,
+            256
+          ],
+          "ddpg": [
+            256,
+            256,
+            256
+          ],
+          "td3": [
+            256,
+            256,
+            256
+          ]
+        },
+        "new_config": {
+          "ppo": [
+            256,
+            256,
+            256
+          ],
+          "ddpg": [
+            256,
+            256
+          ],
+          "td3": [
+            256,
+            256
+          ]
+        },
+        "effective_config_hidden": {
+          "ppo": [
+            256,
+            256,
+            256
+          ],
+          "ddpg": [
+            256,
+            256
+          ],
+          "td3": [
+            256,
+            256
+          ]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "category": "depth_actual",
+      "name": "Actor/Critic/Target实际网络深度正确（最终checkpoint逐层权重形状 + 验证T02–T05）",
+      "pass": true,
+      "detail": {
+        "checkpoint_depth": {
+          "ppo": {
+            "hidden_dims": [
+              256,
+              256,
+              256
+            ],
+            "expected": [
+              256,
+              256,
+              256
+            ],
+            "policy": {
+              "ac": {
+                "hidden_from_weights": [
+                  256,
+                  256,
+                  256
+                ],
+                "match": true
+              }
+            }
+          },
+          "ddpg": {
+            "hidden_dims": [
+              256,
+              256
+            ],
+            "expected": [
+              256,
+              256
+            ],
+            "policy": {
+              "pi": {
+                "hidden_from_weights": [
+                  256,
+                  256
+                ],
+                "match": true
+              },
+              "pit": {
+                "hidden_from_weights": [
+                  256,
+                  256
+                ],
+                "match": true
+              },
+              "q": {
+                "hidden_from_weights": [
+                  256,
+                  256
+                ],
+                "match": true
+              },
+              "qt": {
+                "hidden_from_weights": [
+                  256,
+                  256
+                ],
+                "match": true
+              }
+            }
+          },
+          "td3": {
+            "hidden_dims": [
+              256,
+              256
+            ],
+            "expected": [
+              256,
+              256
+            ],
+            "policy": {
+              "pi": {
+                "hidden_from_weights": [
+                  256,
+                  256
+                ],
+                "match": true
+              },
+              "pit": {
+                "hidden_from_weights": [
+                  256,
+                  256
+                ],
+                "match": true
+              },
+              "q1": {
+                "hidden_from_weights": [
+                  256,
+                  256
+                ],
+                "match": true
+              },
+              "q2": {
+                "hidden_from_weights": [
+                  256,
+                  256
+                ],
+                "match": true
+              },
+              "q1t": {
+                "hidden_from_weights": [
+                  256,
+                  256
+                ],
+                "match": true
+              },
+              "q2t": {
+                "hidden_from_weights": [
+                  256,
+                  256
+                ],
+                "match": true
+              }
+            }
+          }
+        },
+        "pretrain_T02_T05": {
+          "T02_PPO_Actor_and_shared_Value_trunk_hidden_256_256_256_and_outputs_unchanged": true,
+          "T03_DDPG_Actor_Critic_Target_Actor_Target_Critic_hidden_256_256": true,
+          "T04_TD3_Actor_TwinCritics_TargetActor_TargetCritics_hidden_256_256": true,
+          "T05_parameter_counts_online_total_training_total_target_deployment_and_MACs_FLOPs_match": true
+        }
+      }
+    },
+    {
+      "id": 8,
+      "category": "hyperparams_unchanged",
+      "name": "除隐藏层深度外其他超参数保持不变（配置一致性T11 + LR/epsilon逐条T10/审计）",
+      "pass": true,
+      "detail": {
+        "config_consistency_T11": true,
+        "lr_curve_T10": true,
+        "lr_epsilon_audit": {
+          "ppo": {
+            "max_abs_error": 0.0,
+            "bad_rows": 0,
+            "epsilon_bad_rows": 0,
+            "last_lr_actor": 9.999999999999999e-05,
+            "last_epsilon": null
+          },
+          "ddpg": {
+            "max_abs_error": 0.0,
+            "bad_rows": 0,
+            "epsilon_bad_rows": 0,
+            "last_lr_actor": 5e-05,
+            "last_epsilon": 0.05
+          },
+          "td3": {
+            "max_abs_error": 0.0,
+            "bad_rows": 0,
+            "epsilon_bad_rows": 0,
+            "last_lr_actor": 0.0001,
+            "last_epsilon": 0.05
+          }
+        }
+      }
+    },
+    {
+      "id": 9,
+      "category": "task_mapping",
+      "name": "1000×6任务映射一致（SHA与逐episode task_id校验）",
+      "pass": true,
+      "detail": {
+        "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+        "mapping_sha256": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642",
+        "task_mismatch": {
+          "ppo": 0,
+          "ddpg": 0,
+          "td3": 0
+        },
+        "n_tasks": 1000,
+        "task_rounds": 6
+      }
+    },
+    {
+      "id": 10,
+      "category": "state_unchanged",
+      "name": "原始159维状态空间保持不变（T12 + effective_config）",
+      "pass": true,
+      "detail": {
+        "state_dim": {
+          "ppo": 159,
+          "ddpg": 159,
+          "td3": 159
+        },
+        "T12": true
+      }
+    },
+    {
+      "id": 11,
+      "category": "joint_action_unchanged",
+      "name": "三变量联合动作空间(m,P,B)及P/B范围保持不变，无离散化",
+      "pass": true,
+      "detail": {
+        "ppo": {
+          "action_space": "joint_3var",
+          "action_dim": "hybrid_10x2cont",
+          "P_MIN_W": 0.05,
+          "P_MAX_W": 0.2,
+          "B_MIN_HZ": 2000000.0,
+          "B_MAX_HZ": 10000000.0
+        },
+        "ddpg": {
+          "action_space": "joint_3var",
+          "action_dim": "hybrid_10x2cont",
+          "P_MIN_W": 0.05,
+          "P_MAX_W": 0.2,
+          "B_MIN_HZ": 2000000.0,
+          "B_MAX_HZ": 10000000.0
+        },
+        "td3": {
+          "action_space": "joint_3var",
+          "action_dim": "hybrid_10x2cont",
+          "P_MIN_W": 0.05,
+          "P_MAX_W": 0.2,
+          "B_MIN_HZ": 2000000.0,
+          "B_MAX_HZ": 10000000.0
+        }
+      }
+    },
+    {
+      "id": 12,
+      "category": "reward_unchanged",
+      "name": "K10-A奖励公式G=0.1*S+0.9*(1-L/400), gamma=1保持不变（T12/T14 + 全记录恒等式审计）",
+      "pass": true,
+      "detail": {
+        "T12": true,
+        "T14": true,
+        "reward_identity_pass": {
+          "ppo": true,
+          "ddpg": true,
+          "td3": true
+        },
+        "max_abs_error": 6.661338147750939e-16
+      }
+    },
+    {
+      "id": 13,
+      "category": "no_missing_no_dup",
+      "name": "训练数据无缺失、无重复（1..6000连续，唯一6000条/组，共18000）",
+      "pass": true,
+      "detail": {
+        "PPO-3x256": {
+          "rows": 6000,
+          "unique": 6000,
+          "contiguous_1_6000": true
+        },
+        "DDPG-2x256": {
+          "rows": 6000,
+          "unique": 6000,
+          "contiguous_1_6000": true
+        },
+        "TD3-2x256": {
+          "rows": 6000,
+          "unique": 6000,
+          "contiguous_1_6000": true
+        }
+      }
+    },
+    {
+      "id": 14,
+      "category": "historical_traceable",
+      "name": "所有历史对照数据来源可追溯且未被改写（B最终审计SHA一致、Ep1–4000前缀字节一致）",
+      "pass": true,
+      "detail": {
+        "PPO-2x256": {
+          "rows": 6000,
+          "unchanged_vs_B_audit": true,
+          "history_sha256": "ca5592416ee7acf37cdc76f55e6542917535e6a6962c13dfd6acf9252275f63b",
+          "prefix_byte_identical": true
+        },
+        "DDPG-3x256": {
+          "rows": 6000,
+          "unchanged_vs_B_audit": true,
+          "history_sha256": "ace34b955d87ff2d4c7b72cafe2806fdf166a743ed47f60b244552fdbf522ae5",
+          "prefix_byte_identical": true
+        },
+        "TD3-3x256": {
+          "rows": 6000,
+          "unchanged_vs_B_audit": true,
+          "history_sha256": "3da0abd48f3d70a077fca739f1cfb7b5d9b71ae312f340687254edc39ee5630f",
+          "prefix_byte_identical": true
+        }
+      }
+    },
+    {
+      "id": 15,
+      "category": "resource_stats_complete",
+      "name": "通信资源统计完整（mean_power_w/mean_bandwidth_hz/PowerSat95/BandwidthSat95/JointSat95/max_node_share/action_entropy；所需字段齐全）",
+      "pass": true,
+      "detail": {
+        "PPO-3x256": {
+          "resource_missing_rows": {
+            "mean_power_w": 0,
+            "mean_bandwidth_hz": 0,
+            "power_sat95": 0,
+            "bandwidth_sat95": 0,
+            "joint_sat95": 0,
+            "max_node_share": 0,
+            "action_entropy": 0
+          },
+          "missing_key_counts": {}
+        },
+        "DDPG-2x256": {
+          "resource_missing_rows": {
+            "mean_power_w": 0,
+            "mean_bandwidth_hz": 0,
+            "power_sat95": 0,
+            "bandwidth_sat95": 0,
+            "joint_sat95": 0,
+            "max_node_share": 0,
+            "action_entropy": 0
+          },
+          "missing_key_counts": {}
+        },
+        "TD3-2x256": {
+          "resource_missing_rows": {
+            "mean_power_w": 0,
+            "mean_bandwidth_hz": 0,
+            "power_sat95": 0,
+            "bandwidth_sat95": 0,
+            "joint_sat95": 0,
+            "max_node_share": 0,
+            "action_entropy": 0
+          },
+          "missing_key_counts": {}
+        }
+      }
+    },
+    {
+      "id": 16,
+      "category": "figures",
+      "name": "八组图片全部完成（Fig1–8 PNG300dpi+PDF+manifest）",
+      "pass": true,
+      "detail": {
+        "1": {
+          "stem": "fig1_depth_reward_m100_m200",
+          "png_exists": true,
+          "pdf_exists": true,
+          "source_csv_exists": true,
+          "source_script_exists": true,
+          "manifest": true
+        },
+        "2": {
+          "stem": "fig2_depth_m200_reward_sr_latency",
+          "png_exists": true,
+          "pdf_exists": true,
+          "source_csv_exists": true,
+          "source_script_exists": true,
+          "manifest": true
+        },
+        "3": {
+          "stem": "fig3_unified_depth_m200_reward_sr_latency",
+          "png_exists": true,
+          "pdf_exists": true,
+          "source_csv_exists": true,
+          "source_script_exists": true,
+          "manifest": true
+        },
+        "4": {
+          "stem": "fig4_six_groups_reward_m100_m150_m200",
+          "png_exists": true,
+          "pdf_exists": true,
+          "source_csv_exists": true,
+          "source_script_exists": true,
+          "manifest": true
+        },
+        "5": {
+          "stem": "fig5_depth_m200_resource_curves",
+          "png_exists": true,
+          "pdf_exists": true,
+          "source_csv_exists": true,
+          "source_script_exists": true,
+          "manifest": true
+        },
+        "6": {
+          "stem": "fig6_depth_last500_bars",
+          "png_exists": true,
+          "pdf_exists": true,
+          "source_csv_exists": true,
+          "source_script_exists": true,
+          "manifest": true
+        },
+        "7": {
+          "stem": "fig7_depth_last500_resource_bars",
+          "png_exists": true,
+          "pdf_exists": true,
+          "source_csv_exists": true,
+          "source_script_exists": true,
+          "manifest": true
+        },
+        "8": {
+          "stem": "fig8_node_selection_heatmaps",
+          "png_exists": true,
+          "pdf_exists": true,
+          "source_csv_exists": true,
+          "source_script_exists": true,
+          "manifest": true
+        }
+      }
+    },
+    {
+      "id": 17,
+      "category": "csv_and_plot_code",
+      "name": "CSV及绘图代码完整（分析数据表+每图源CSV/源码+绘图/分析脚本）",
+      "pass": true,
+      "detail": {
+        "data_files_present": {
+          "all_six_windows_500.csv": true,
+          "all_six_last500_ep5501_6000.csv": true,
+          "all_six_last1000_ep5001_6000.csv": true,
+          "depth_pair_last500_comparison.csv": true,
+          "resource_saturation_last500.csv": true,
+          "stability_degradation_diagnostics.csv": true,
+          "stability_degradation_diagnostics.json": true,
+          "unified_2x256_last500.csv": true,
+          "unified_3x256_last500.csv": true
+        },
+        "source_csv_and_scripts_all_figures": true,
+        "plot_script_exists": true
+      }
+    },
+    {
+      "id": 18,
+      "category": "final_report",
+      "name": "最终报告完成（K12_JOINT_C_FINAL_REPORT.md，19问逐项回答，逐算法分析，保留六组）",
+      "pass": true,
+      "detail": {
+        "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_c/K12_JOINT_C_FINAL_REPORT.md",
+        "bytes": 40050,
+        "questions_found": [
+          "Q1.",
+          "Q2.",
+          "Q3.",
+          "Q4.",
+          "Q5.",
+          "Q6.",
+          "Q7.",
+          "Q8.",
+          "Q9.",
+          "Q10.",
+          "Q11.",
+          "Q12.",
+          "Q13.",
+          "Q14.",
+          "Q15.",
+          "Q16.",
+          "Q17.",
+          "Q18.",
+          "Q19."
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "category": "scope_no_extra_eval",
+      "name": "未执行额外闭环测试/Dev-300/C1/Val-Seen/Val-Unseen/固定资源/新奖励/额外种子/反事实诊断",
+      "pass": true,
+      "detail": {
+        "closed_loop_eval": false,
+        "dev300": false,
+        "c1": false,
+        "val_seen": false,
+        "val_unseen": false,
+        "test": false,
+        "fixed_max_resource_training": false,
+        "average_resource_constraints": false,
+        "resource_penalties": false,
+        "new_reward_terms": false,
+        "extra_ppo_improvement": false,
+        "hyperparameter_search": false,
+        "new_attention_residual_layernorm": false,
+        "full_counterfactual_diagnostic": false,
+        "deterministic_offline_policy_diagnostic": false,
+        "retrain_experts": false,
+        "retrain_predictors": false,
+        "no_new_sac_dqn_ddqn_training": true,
+        "no_extra_seeds": true
+      }
+    },
+    {
+      "id": 20,
+      "category": "other_experiments_unaffected",
+      "name": "其他实验未受影响（仅修改k12_joint_c；K12-B历史记录SHA未变；B-Diagnostic提交仍为祖先；未触碰其他用户/实验）",
+      "pass": true,
+      "detail": {
+        "K12B_histories_unchanged": true,
+        "K12B_Diagnostic_ancestor": true,
+        "all_K12C_stage_commits_only_k12_joint_c": true,
+        "own_services_only_k12_joint_c": true
+      }
+    },
+    {
+      "id": 21,
+      "category": "github",
+      "name": "GitHub远端验证通过（Stage0–Stage5分阶段选择推送仅k12_joint_c，每阶段remote_verified=true，无force push，无覆盖其他实验）",
+      "pass": false,
+      "detail": {
+        "remote_verified": false,
+        "final_stage": "Stage4_full6000_training_records_and_analysis",
+        "commit": "9ea03af962522aa7b4b9b6245c45ef5ed360d1f9",
+        "branch": "exp/citynav-mec-fixed50m-topdown",
+        "stages": {
+          "Stage0_network_depth_design_and_historical_audit": {
+            "commit": "0a34916522a501e73a651492e7ae196cc16fa1de",
+            "remote_verified": true
+          },
+          "Stage1_code_validation_and_smoke": {
+            "commit": "ed6f8bbb9c888dceec28cd27c0dce99e339f2af3",
+            "remote_verified": true
+          },
+          "Stage2_formal_training_launch_and_configs": {
+            "commit": "8944b325f37af47d6754448f88b6160471d26d48",
+            "remote_verified": true
+          },
+          "Stage3_ep1500_3000_4500_stage_exports": {
+            "commit": "0b0500fcf7caa46025078d17cf6e67e2a9aabd52",
+            "remote_verified": true
+          },
+          "Stage4_full6000_training_records_and_analysis": {
+            "commit": "9ea03af962522aa7b4b9b6245c45ef5ed360d1f9",
+            "remote_verified": true
+          }
+        }
+      }
+    }
+  ]
+}
