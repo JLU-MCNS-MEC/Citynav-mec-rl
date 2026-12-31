@@ -391,7 +391,7 @@
   "scheduler": {
     "max_own_e_workers": 4,
     "max_per_gpu": 2,
-    "min_free_mib_after_launch": 3000,
+    "min_free_mib_after_launch": 5000,
     "worker_memory_estimate_mib": 8400,
     "k12_joint_d_priority": true,
     "priority_order": [
@@ -401,9 +401,11 @@
       "ddpg_b"
     ],
     "max_workers": 4,
-    "min_free_after_launch_mib": 3000,
+    "min_free_after_launch_mib": 5000,
     "startup_reserve_seconds": 90,
-    "memory_note": "measured E worker peak ~8.1 GiB; require free>=estimate(8400MiB)+safety(3000MiB)=11400MiB before each launch; loading reservation 8400MiB for 90s; max2/GPU but dynamic memory headroom applies"
+    "memory_note": "measured E worker peak ~8.1 GiB; require free>=estimate(8400MiB)+safety(5000MiB)=13400MiB before each launch (post-launch headroom >=~5.3GiB); loading reservation 8400MiB for 90s; emergency per-worker yield flag if GPU free <1800MiB to protect other users/D and avoid OOM; max2/GPU but dynamic memory headroom applies",
+    "emergency_free_mib": 1800,
+    "emergency_recover_free_mib": 3500
   },
   "reporting": {
     "progress_interval_minutes": 30,

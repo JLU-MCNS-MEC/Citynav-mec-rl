@@ -1,8 +1,8 @@
 {
   "experiment": "K12-Joint-E",
-  "time": "2026-12-31 11:25:07",
+  "time": "2026-12-31 11:32:13",
   "config_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e/configs/config.json",
-  "config_sha256": "68469cda0a23111630566917f86e7286d04fb48b6884de02738241e8ba88344e",
+  "config_sha256": "39c4327fd96c6c8c59ecbc7143ef34ba8f5197fcba8add94df2b231e6f8da929",
   "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
   "branch": "exp/citynav-mec-fixed50m-topdown",
   "scope": {
@@ -253,7 +253,7 @@
   "scheduler": {
     "max_own_e_workers": 4,
     "max_per_gpu": 2,
-    "min_free_mib_after_launch": 3000,
+    "min_free_mib_after_launch": 5000,
     "worker_memory_estimate_mib": 8400,
     "k12_joint_d_priority": true,
     "priority_order": [
@@ -263,9 +263,11 @@
       "ddpg_b"
     ],
     "max_workers": 4,
-    "min_free_after_launch_mib": 3000,
+    "min_free_after_launch_mib": 5000,
     "startup_reserve_seconds": 90,
-    "memory_note": "measured E worker peak ~8.1 GiB; require free>=estimate(8400MiB)+safety(3000MiB)=11400MiB before each launch; loading reservation 8400MiB for 90s; max2/GPU but dynamic memory headroom applies"
+    "memory_note": "measured E worker peak ~8.1 GiB; require free>=estimate(8400MiB)+safety(5000MiB)=13400MiB before each launch (post-launch headroom >=~5.3GiB); loading reservation 8400MiB for 90s; emergency per-worker yield flag if GPU free <1800MiB to protect other users/D and avoid OOM; max2/GPU but dynamic memory headroom applies",
+    "emergency_free_mib": 1800,
+    "emergency_recover_free_mib": 3500
   },
   "reporting": {
     "progress_interval_minutes": 30,

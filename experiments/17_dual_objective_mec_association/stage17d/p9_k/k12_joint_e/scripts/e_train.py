@@ -1845,20 +1845,24 @@ def main():
         if args.smoke and ep % 10 == 0:
             save_checkpoint(out / f"smoke_ep{ep}.pt", algo, ag, task_cfg, ep, global_step, updates,
                             reward, replay, ppo_buf, mapr, rng_state, last_metrics, hist_count, smoke=True, nstep=(nstep if algo in ("dqn", "ddqn", "ddqn_branch") else None))
-        if (not args.smoke) and int(ep) < int(args.episodes) and (jc.OPS / "E_YIELD_FOR_D").exists():
-            # Cooperative D-priority yield: only between complete episodes, after history durability;
-            # save full recovery state and exit cleanly so GPU memory is released for K12-Joint-D.
+        _yf_d = (jc.OPS / "E_YIELD_FOR_D").exists()
+        _yf_a = (jc.OPS / f"E_YIELD_{algo}").exists()
+        if (not args.smoke) and int(ep) < int(args.episodes) and (_yf_d or _yf_a):
+            # Cooperative yield: only between complete episodes, after history durability;
+            # save full recovery state and exit cleanly so GPU memory is released for D priority / GPU safety.
+            _reason = "D_PRIORITY_YIELD" if _yf_d else "GPU_MEMORY_EMERGENCY_YIELD"
+            _flag = str(jc.OPS / ("E_YIELD_FOR_D" if _yf_d else f"E_YIELD_{algo}"))
             save_checkpoint(out / "last.pt", algo, ag, task_cfg, ep, global_step, updates,
                             reward, replay, ppo_buf, mapr, rng_state, last_metrics, hist_count, smoke=False,
                             nstep=(nstep if algo in ("dqn", "ddqn", "ddqn_branch") else None))
             jc.write_json_atomic(out / "yield_state.json", {
                 "time": jc.now_bjt(), "algorithm": algo, "episode": int(ep), "global_step": int(global_step),
                 "updates": int(updates), "hist_rows": int(hist_count),
-                "reason": "D_PRIORITY_YIELD", "flag": str(jc.OPS / "E_YIELD_FOR_D"),
+                "reason": _reason, "flag": _flag,
                 "note": "yielded at episode boundary after last.pt durability; no in-episode interruption"})
             hist_f.flush(); upd_f.flush(); steps_f.flush(); offline_f.flush()
             hist_f.close(); upd_f.close(); steps_f.close(); offline_f.close()
-            print(f"[{algo}] YIELD_FOR_D at episode {ep}/{args.episodes} checkpoint=last.pt", flush=True)
+            print(f"[{algo}] YIELD ({_reason}) at episode {ep}/{args.episodes} checkpoint=last.pt", flush=True)
             return 77
         if ep % 100 == 0 or ep == int(args.episodes) or args.smoke:
             print(f"[{algo}] episode {ep}/{args.episodes} step={global_step} updates={updates} "

@@ -103,3 +103,37 @@ task sequence and objective are never auto-modified. K12-Joint-D was not touched
 - Log: `/data/citynav_mec/logs/p9_k/k12_joint_e/train_ddpg_a.log`
 - Error tail: `exit_code=-9; tail=in use. Process 1272801 has 7.99 GiB memory in use. Process 1278351 has 5.46 GiB memory in use. Process 1281572 has 7.67 GiB memory in use. Including non-PyTorch memory, this process has 7.68 GiB memory in use. Of the allocated memory 7.19 GiB is allocated by PyTorch, and 5.25 MiB is reserved by PyTorch but unallocated. If reserv`
 - Action: scheduler will resume from `last.pt` if present after D-priority clear; no hyperparameter/reward/network changes.
+
+## 2026-12-31 11:29–11:33 CST — Emergency cooperative yield due GPU2 external memory pressure; scheduler safety margin increased
+
+- **Symptom**: After DDQN-Branch resumed from Ep1 on GPU2 (launched when a transient external-memory dip briefly appeared to satisfy the then threshold 11400 MiB), other users' processes reallocated memory and GPU2 free dropped to ~1.0 GiB while DDQN-Branch was training (Ep2–18) and D TD3 Val-Seen was running. No OOM occurred; D and other users remained alive.
+- **Action**:
+  1. Stopped only E scheduler; wrote `E_YIELD_FOR_D`; running E workers yielded cooperatively at complete episode boundaries: SAC-Hybrid yielded at Ep109 (saved full `last.pt`, history 109 rows), DDQN-Branch yielded at Ep18 (saved full `last.pt`, history 18 rows). GPU2 free recovered to ~9.6 GiB.
+  2. Raised scheduler safety: `worker_memory_estimate_mib=8400`, `min_free_mib_after_launch=5000` (require free >= 13400 MiB before launch; >=~5.3 GiB post-launch headroom), `startup_reserve_seconds=90`, plus per-worker emergency yield (`emergency_free_mib=1800`, recover `3500`) implemented in `e_ops.py`/`e_train.py`: if external/D memory leaves <1800 MiB free on a running E worker's GPU, that worker yields at the next episode boundary and saves `last.pt`; flags clear when pressure recovers or before relaunch.
+  3. Updated `audit/CONFIG_AUDIT.json/.md` SHA256 (`39c4327f...`); no hyperparameter/reward/network/task-sequence changes; formal fresh runs resume strictly from their own `last.pt` (SAC Ep109, DDQN Ep18).
+- **Impact**: K12-Joint-D unaffected; E workers SAC-Hybrid/DDQN-Branch paused only at episode boundaries (109 and 18 episodes completed, no lost episodes); DDPG-A/B not started yet due insufficient safe memory headroom.
+
+## 2026-12-31 11:32:54 — Auto recovery: K12E_sac_hybrid exited abnormally (attempt 3)
+
+- Exit code: -9
+- Run dir: `/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-SAC-Hybrid`
+- Log: `/data/citynav_mec/logs/p9_k/k12_joint_e/train_sac_hybrid.log`
+- Error tail: `exit_code=-9; tail=iation/stage17d/p9_k/k12_joint_e/scripts/e_train.py:193: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  if float(p.sum()) < 1e-12: return `
+- Action: scheduler will resume from `last.pt` if present after D-priority clear; no hyperparameter/reward/network changes.
+
+## 2026-12-31 11:32:54 — Auto recovery: K12E_ddqn_branch exited abnormally (attempt 2)
+
+- Exit code: -9
+- Run dir: `/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch`
+- Log: `/data/citynav_mec/logs/p9_k/k12_joint_e/train_ddqn_branch.log`
+- Error tail: `exit_code=-9; tail=retraining/models.py:153: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.fusion_encoder = nn.TransformerEncoder(layer, num_layers=layers)
+/home/zhangty/workspaces/Citynav-mec-rl/experiments/11_teacher_geometry_ablation/11B_transformer_m_v4/scripts/mo`
+- Action: scheduler will resume from `last.pt` if present after D-priority clear; no hyperparameter/reward/network changes.
+
+### 2026-12-31 11:32–11:33 CST — E scheduler emergency-yield variable fix
+
+- After adding per-worker emergency yield handling to `e_ops.py`, the first restarted scheduler loop raised `NameError: name 'sch' is not defined` (local variable named `sched`), so it did not reconcile/relaunch for ~30s. No training process was running during this window; D unaffected.
+- Fixed to `sch = sched`, recompiled, restarted E ops/reporter/watchdog. Scheduler reconciled old pids, resumed SAC-Hybrid from Ep109 `last.pt` (`resume_count=1`) on GPU0 under the new 13400 MiB pre-launch threshold; DDQN-Branch remains pending at Ep18 until GPU headroom is safe; DDPG-A/B pending.

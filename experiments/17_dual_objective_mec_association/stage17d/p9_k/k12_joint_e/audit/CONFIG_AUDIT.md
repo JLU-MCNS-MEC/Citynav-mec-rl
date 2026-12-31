@@ -2,7 +2,7 @@
 
 - 生成时间: 2026-12-31 11:06:23 (BJT)
 - 配置文件: `/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e/configs/config.json`
-- SHA256: `68469cda0a23111630566917f86e7286d04fb48b6884de02738241e8ba88344e`
+- SHA256: `39c4327fd96c6c8c59ecbc7143ef34ba8f5197fcba8add94df2b231e6f8da929`
 - 分支: `exp/citynav-mec-fixed50m-topdown`
 - 范围: 仅 4 组新训练 (E1 SAC-Hybrid 4000, E2 DDQN-Branch 4000, E3 DDPG-A 6000, E4 DDPG-B 6000)，共 20000 真实 episodes；不新增 DQN；不做 Dev-300/C1/Val-Seen 闭环测试；全部 fresh Ep0 seed42 随机初始化。
 
@@ -37,7 +37,7 @@
 
 ## 调度/汇报配置
 
-- E scheduler: `{"max_own_e_workers": 4, "max_per_gpu": 2, "min_free_mib_after_launch": 3000, "worker_memory_estimate_mib": 8400, "k12_joint_d_priority": true, "priority_order": ["sac_hybrid", "ddqn_branch", "ddpg_a", "ddpg_b"], "max_workers": 4, "min_free_after_launch_mib": 3000, "startup_reserve_seconds": 90, "memory_note": "measured E worker peak ~8.1 GiB; require free>=estimate(8400MiB)+safety(3000MiB)=11400MiB before each launch; loading reservation 8400MiB for 90s; max2/GPU but dynamic memory headroom applies"}`
+- E scheduler: `{"max_own_e_workers": 4, "max_per_gpu": 2, "min_free_mib_after_launch": 5000, "worker_memory_estimate_mib": 8400, "k12_joint_d_priority": true, "priority_order": ["sac_hybrid", "ddqn_branch", "ddpg_a", "ddpg_b"], "max_workers": 4, "min_free_after_launch_mib": 5000, "startup_reserve_seconds": 90, "memory_note": "measured E worker peak ~8.1 GiB; require free>=estimate(8400MiB)+safety(5000MiB)=13400MiB before each launch (post-launch headroom >=~5.3GiB); loading reservation 8400MiB for 90s; emergency per-worker yield flag if GPU free <1800MiB to protect other users/D and avoid OOM; max2/GPU but dynamic memory headroom applies", "emergency_free_mib": 1800, "emergency_recover_free_mib": 3500}`
 - E reporting: `{"progress_interval_minutes": 30, "watchdog_interval_seconds": 300, "stuck_minutes": 45}`
 - D 优先权：调度器在 D 尚有待启动/重试任务、18 个 Dev-300 未全部完成或 3 个 Val-Seen 未全部启动时不会启动 E，并写入 `E_YIELD_FOR_D` 让 E 仅在完整 episode 边界保存 `last.pt` 后让出显存；D 进入最终 Val-Seen 阶段且无待启动任务后，E 仅在显存安全余量充足时启动。
 

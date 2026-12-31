@@ -271,6 +271,10 @@ def launch_job(st, job, device, dstat, gpus, sched):
                 try: os.replace(src, rd / (fn + tag))
                 except Exception: pass
         log(f"ARCHIVED_PARTIAL {job['job_id']} tag={tag}")
+    try:
+        yf = jc.OPS / f"E_YIELD_{aid}"
+        if yf.exists(): yf.unlink()
+    except Exception: pass
     cmd = [jc.PY, "-I", str(HERE / "e_train.py"), "--algorithm", aid, "--episodes", str(int(job["episodes"])),
            "--seed", "42", "--device", f"cuda:{device}", "--out", str(rd), "--save-every", "100"]
     if resumed: cmd += ["--resume", resume_from]
@@ -296,7 +300,11 @@ def resume_retried_pid(st, job, code, logp):
     if code == 77:
         job["status"] = "yielded"; job["yield_count"] = int(job.get("yield_count", 0)) + 1
         job["yielded_at"] = now(); job["last_error"] = None
-        add_event(st, f"YIELDED {job['job_id']} code=77 at episode boundary (D priority); last.pt saved")
+        try:
+            yf = jc.OPS / f"E_YIELD_{job['algorithm']}"
+            if yf.exists(): yf.unlink()
+        except Exception: pass
+        add_event(st, f"YIELDED {job['job_id']} code=77 at episode boundary; last.pt saved")
         return
     DONE = Path(job["run_dir"]) / "DONE"
     if DONE.exists():
@@ -341,6 +349,22 @@ def main():
             dstat = d_priority_status(st)
             st["d_priority"] = dstat
             st["gpus"] = gpus
+            # Emergency per-worker GPU memory protection: if external/D memory leaves too little headroom
+            # on a running E worker's GPU, signal that worker to yield at its next episode boundary.
+            sch = sched
+            em_free = float(sch.get("emergency_free_mib", 1800)); em_rec = float(sch.get("emergency_recover_free_mib", 3500))
+            gfree = {int(g["index"]): float(g.get("memory_free_mib", 0)) for g in gpus}
+            for aid in PRIORITY:
+                j = st["jobs"][aid]
+                if j.get("status") == "running" and j.get("gpu") is not None and pid_alive(j.get("pid")):
+                    fr = gfree.get(int(j["gpu"]), 0.0); yf = jc.OPS / f"E_YIELD_{aid}"
+                    if fr < em_free and not yf.exists():
+                        jc.write_text_atomic(yf, json.dumps({"time": now(), "reason": f"GPU{j['gpu']} free {fr:.0f}MiB < {em_free:.0f}MiB"}, ensure_ascii=False) + "\n")
+                        add_event(st, f"EMERGENCY_YIELD_SIGNAL {aid} gpu={j['gpu']} free={fr:.0f}MiB pid={j.get('pid')}")
+                    elif yf.exists() and fr >= em_rec and j.get("status") == "running":
+                        # pressure recovered before episode boundary; clear transient flag
+                        try: yf.unlink(); add_event(st, f"EMERGENCY_YIELD_CLEAR {aid} gpu={j['gpu']} free={fr:.0f}MiB")
+                        except Exception: pass
             # D priority flag
             if dstat.get("needs_gpu"):
                 jc.write_text_atomic(YIELD_FLAG, json.dumps({"time": now(), "reason": dstat.get("reason")}, ensure_ascii=False) + "\n")
