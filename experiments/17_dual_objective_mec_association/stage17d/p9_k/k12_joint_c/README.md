@@ -3,8 +3,8 @@
 - **Running status**: all three fresh training jobs finished 6000/6000 each (18000/18000, 100%); no active training process; own ops scheduler still running pending final cleanup after verification. No next-stage experiment started.
 - **Progress**: 18000/18000 new episodes (100%); six depth groups analyzed (complete Ep1–6000); Figures 1–8 complete (PNG300dpi + PDF + source CSV + script); final report and 21-item acceptance complete.
 - **ETA**: 已全部交付，无后续自动任务。
-- **Final acceptance**: pending_github_verification (20/21)
-- **GitHub**: repo `JLU-MCNS-MEC/Citynav-mec-rl`, branch `exp/citynav-mec-fixed50m-topdown`, final verified stage commit `9ea03af962522aa7b4b9b6245c45ef5ed360d1f9`
+- **Final acceptance**: final_passed_remote_verified (21/21)
+- **GitHub**: repo `JLU-MCNS-MEC/Citynav-mec-rl`, branch `exp/citynav-mec-fixed50m-topdown`, final verified stage commit `3b3e4e0d7629c0db53cb2f19f39cae73e8ecf1c6`
 - **Final report**: [K12_JOINT_C_FINAL_REPORT.md](K12_JOINT_C_FINAL_REPORT.md)
 - **Plots**: [plots/](plots/) (+ `plots/plots_manifest.json`, source CSV/scripts under `plots/source/`)
 - **Data**: [data/](data/); **audit**: [audit/](audit/); **scripts**: [scripts/](scripts/); **final status**: [final_status/](final_status/)
