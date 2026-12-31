@@ -1,12 +1,12 @@
 {
-  "time": "2026-12-31 14:17:45",
+  "time": "2026-12-31 14:21:58",
   "experiment": "K12-Joint-D",
   "n_checks": 21,
-  "n_pass": 20,
-  "n_failed": 1,
-  "n_pending": 1,
-  "all_mandatory_checks_pass_final": false,
-  "status": "pending_github_verification",
+  "n_pass": 21,
+  "n_failed": 0,
+  "n_pending": 0,
+  "all_mandatory_checks_pass_final": true,
+  "status": "final_passed_remote_verified",
   "checks": [
     {
       "id": 1,
@@ -769,14 +769,47 @@
       "id": 21,
       "category": "github",
       "name": "全部结果已推送且远端验证通过（选择性仅推送k12_joint_d；Stage1–Stage5及最终记录remote_verified=true；无force push；未覆盖其他实验）",
-      "pass": false,
+      "pass": true,
       "detail": {
-        "remote_verified": false,
-        "all_content_stages_remote_verified": null,
-        "final_stage": null,
-        "commit": null,
-        "branch": null,
-        "stages": {}
+        "remote_verified": true,
+        "all_content_stages_remote_verified": true,
+        "final_stage": "Stage5_all_results_energy_figures_final_report",
+        "commit": "36ee9917ab0f8fc4e3e3705fdd43ed461baaec60",
+        "branch": "exp/citynav-mec-fixed50m-topdown",
+        "stages": {
+          "Stage1_eval_code_config_model_audit_C1_rule_task_manifest_instructions": {
+            "commit": "354e5f8e79d1db1fe784c863fa9d5f1adacb1df4",
+            "remote_verified": true
+          },
+          "Stage2_dev300_all_candidates_results": {
+            "commit": "89cae9abb8d1029d4719c572911edcb69e2ecb15",
+            "remote_verified": true
+          },
+          "Stage3_c1_selection_results": {
+            "commit": "90f8ea68dac0fc0b7a28c8fec153535abdf95e3f",
+            "remote_verified": true
+          },
+          "Stage4_val_seen_td3": {
+            "commit": "f0a737a1c5562d25c54d0042fc67c9d6cdb07d38",
+            "remote_verified": true
+          },
+          "Stage4_val_seen_ppo": {
+            "commit": "0d0a7fac044fd81685d6aacbcbeb340865fceb39",
+            "remote_verified": true
+          },
+          "Stage4_val_seen_ddpg": {
+            "commit": "0b9e6903dd182b7ed3f58c4f97e8123fd4d44d58",
+            "remote_verified": true
+          },
+          "Stage4b_val_seen_metrics_table": {
+            "commit": "ecb890a72f958f4d2dcdbc2c9841e039de1440fb",
+            "remote_verified": true
+          },
+          "Stage5_all_results_energy_figures_final_report": {
+            "commit": "36ee9917ab0f8fc4e3e3705fdd43ed461baaec60",
+            "remote_verified": true
+          }
+        }
       }
     }
   ]

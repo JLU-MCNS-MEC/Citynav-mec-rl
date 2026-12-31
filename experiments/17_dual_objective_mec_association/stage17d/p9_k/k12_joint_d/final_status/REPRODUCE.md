@@ -9,4 +9,4 @@
 - Export/analysis/reports/plots: `python -I scripts/d_export.py --all-completed`; `python -I scripts/d_analysis.py`; `python -I scripts/d_plots.py`; per-val report `python -I scripts/d_val_report.py --algorithm <a>`; final `python -I scripts/d_final_report.py` / `--post-push`.
 - Results: `dev300/` (18 candidate journals ×300 tasks + C1 selection), `val_seen/` (3 selected journals ×2498 tasks + task_results.csv + reports), `data/`, `plots/`, `K12_JOINT_D_FINAL_REPORT.md`, `final_status/`.
 - Raw checkpoints/step logs remain server-side under `/data/citynav_mec/runs/p9_k/k12_joint_d/` and logs `/data/citynav_mec/logs/p9_k/k12_joint_d/`; SHA256 manifests in `final_status/checkpoint_manifest.*`.
-- Final recorded stage commit: `None` (None, remote_verified=False).
+- Final recorded stage commit: `36ee9917ab0f8fc4e3e3705fdd43ed461baaec60` (Stage5_all_results_energy_figures_final_report, remote_verified=True).
