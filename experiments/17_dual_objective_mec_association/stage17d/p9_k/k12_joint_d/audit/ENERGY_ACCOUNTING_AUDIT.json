@@ -1,0 +1,111 @@
+{
+  "time": "2026-12-31 10:22:00",
+  "formulas": {
+    "E_tx": "P_tx * D_uplink_ms / 1000",
+    "E_hover": "(P0+Pi) * D_service_ms / 1000 = 168.49 * D_coll_ms/1000",
+    "E_enc": "P_enc * D_uav_total_ms / 1000 = 15.0 * D_uav_total_ms/1000",
+    "E_motion": "e_forward_j(nav_action==1) or e_turn_j(nav_action in {2,3}) from energy17.py",
+    "E_extra": "K2Env extra_energy_j = 15.0 * 0.00365/1000 = 5.475e-5 J, included in JointEnv.total_service_energy_j",
+    "E_service": "E_hover + E_enc + E_tx + E_extra",
+    "E_total_task": "sum(E_service + E_motion) = cumulative_energy_j",
+    "identity": "E_initial(task budget) = E_consumed + E_remaining"
+  },
+  "code_citations": {
+    "energy17": "src/energy17.py e_coll_j/e_motion_j/step_energy_j",
+    "env17": "src/env17.py EpisodeEnv17.start/step (budget, cumulative, remaining, step_records)",
+    "k2env": "p9_k/scripts/k_common.py K2Env.step adds extra_energy_j to cumulative and remaining",
+    "joint_env": "K12-C scripts/j_env.py JointEnv.step_joint records hovering/transmission/total_service energy and remaining before/after",
+    "joint_action": "K12-C scripts/j_action.py JointPhysics.metrics_from_gain"
+  },
+  "important_accounting_note": "EpisodeEnv17 step_records['e_total_step_j'] = e_coll_j + e_motion_j (does NOT include K2Env.extra_energy_j); K2Env.step adds extra_energy_j afterwards to env.cumulative_energy_j and env.remaining_energy_j. K12-D step log reconciles actual decrement = total_service_energy_j (e_coll+extra) + e_motion_j, and task E_consumed = cumulative_energy_j includes extra. Smoke identity errors verify this.",
+  "smoke_checks": {
+    "time": "2026-12-31 10:22:00",
+    "algos": {
+      "ppo": {
+        "n_tasks_smoke": 2,
+        "n_service_steps": 315,
+        "step_kinds": {
+          "service": 315
+        },
+        "power_min_w": 0.10673253545297914,
+        "power_max_w": 0.1764100075939794,
+        "bandwidth_min_mhz": 8.587329626083374,
+        "bandwidth_max_mhz": 9.538491010665894,
+        "not_fixed_at_reference": "confirmed (actual policy P/B, not fixed evaluator 0.1W/5MHz; DDPG deterministic max is policy choice)",
+        "no_exploration_flag": true,
+        "oob_steps": 0,
+        "nonfinite_values": 0,
+        "ppo_mean_tanh_ok": true,
+        "ddpg_td3_no_second_tanh_raw_u_equals_used_u": null,
+        "max_mapping_error_P": 4.6326451008660285e-10,
+        "max_mapping_error_B": 0.021189797669649124,
+        "max_rate_recompute_err_bps": 0.0,
+        "max_uplink_latency_recompute_err_ms": 0.0,
+        "max_tx_energy_error_j": 3.469446951953614e-18,
+        "max_hover_energy_error_j": 3.552713678800501e-15,
+        "max_encoding_energy_error_j": 1.3877787807814457e-17,
+        "max_step_energy_balance_error_j": 3.83124643121846e-11,
+        "max_task_energy_identity_error_j": 1.57160684466362e-09,
+        "max_reward_identity_error": 1.1102230246251565e-16,
+        "smoke_pass": true
+      },
+      "ddpg": {
+        "n_tasks_smoke": 2,
+        "n_service_steps": 123,
+        "step_kinds": {
+          "service": 123
+        },
+        "power_min_w": 0.2,
+        "power_max_w": 0.2,
+        "bandwidth_min_mhz": 10.0,
+        "bandwidth_max_mhz": 10.0,
+        "not_fixed_at_reference": "confirmed (actual policy P/B, not fixed evaluator 0.1W/5MHz; DDPG deterministic max is policy choice)",
+        "no_exploration_flag": true,
+        "oob_steps": 0,
+        "nonfinite_values": 0,
+        "ppo_mean_tanh_ok": null,
+        "ddpg_td3_no_second_tanh_raw_u_equals_used_u": true,
+        "max_mapping_error_P": 0.0,
+        "max_mapping_error_B": 0.0,
+        "max_rate_recompute_err_bps": 0.0,
+        "max_uplink_latency_recompute_err_ms": 0.0,
+        "max_tx_energy_error_j": 3.469446951953614e-18,
+        "max_hover_energy_error_j": 1.7763568394002505e-15,
+        "max_encoding_energy_error_j": 1.3877787807814457e-17,
+        "max_step_energy_balance_error_j": 3.802824721788056e-11,
+        "max_task_energy_identity_error_j": 8.149072527885437e-10,
+        "max_reward_identity_error": 1.1102230246251565e-16,
+        "smoke_pass": true
+      },
+      "td3": {
+        "n_tasks_smoke": 2,
+        "n_service_steps": 165,
+        "step_kinds": {
+          "service": 165
+        },
+        "power_min_w": 0.05039131268664543,
+        "power_max_w": 0.2,
+        "bandwidth_min_mhz": 2.553328275680542,
+        "bandwidth_max_mhz": 10.0,
+        "not_fixed_at_reference": "confirmed (actual policy P/B, not fixed evaluator 0.1W/5MHz; DDPG deterministic max is policy choice)",
+        "no_exploration_flag": true,
+        "oob_steps": 0,
+        "nonfinite_values": 0,
+        "ppo_mean_tanh_ok": null,
+        "ddpg_td3_no_second_tanh_raw_u_equals_used_u": true,
+        "max_mapping_error_P": 7.43114389467614e-10,
+        "max_mapping_error_B": 0.0003459714353084564,
+        "max_rate_recompute_err_bps": 0.0,
+        "max_uplink_latency_recompute_err_ms": 0.0,
+        "max_tx_energy_error_j": 3.469446951953614e-18,
+        "max_hover_energy_error_j": 3.552713678800501e-15,
+        "max_encoding_energy_error_j": 1.3877787807814457e-17,
+        "max_step_energy_balance_error_j": 3.802824721788056e-11,
+        "max_task_energy_identity_error_j": 1.0477378964424133e-09,
+        "max_reward_identity_error": 1.1102230246251565e-16,
+        "smoke_pass": true
+      }
+    }
+  },
+  "smoke_pass_all": true
+}

@@ -1,0 +1,38 @@
+{
+  "job_id": "K12D_dev300_ppo_ep3500",
+  "split": "dev300",
+  "algorithm": "ppo",
+  "checkpoint_episode": 3500,
+  "checkpoint_path": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-PPO-LR5-Decay/stage_3500.pt",
+  "checkpoint_sha256": "46f0f34445fb087ec94041eee5344216c26e574533be92a241602ad6ccc6cebc",
+  "checkpoint_meta": {
+    "schema": "k12_joint_a_checkpoint_v1",
+    "experiment": "K12-Joint-A",
+    "task_name": "K12-Joint-A-PPO-LR5-Decay",
+    "task_id": "ppo_joint_a",
+    "episode": 3500,
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "state_dim": 159,
+    "seed": 42
+  },
+  "device": "cuda:0",
+  "seed": 42,
+  "threads": 4,
+  "manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+  "task_ids_sha256": "177618dc50923d2fce93b6e693d8fdc6eb2addff706d22c040194d6f82b9983a",
+  "n_tasks_expected": 300,
+  "max_tasks_smoke": 2,
+  "reward": {
+    "config_name": "K10-A",
+    "alpha": 0.1,
+    "beta": 0.9,
+    "lambda_hist": 0.0,
+    "d_ref_ms": 400.0,
+    "gamma": 1.0
+  },
+  "evaluation_protocol": "K12 joint-action deterministic closed-loop; explore=False; no grad; no replay; per-job history SR empty start Beta(0.5,20) window100",
+  "started_or_resumed_at": "2026-12-31 10:16:44"
+}

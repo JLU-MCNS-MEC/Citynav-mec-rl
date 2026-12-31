@@ -1,0 +1,128 @@
+{
+  "time": "2026-12-31 10:22:00",
+  "environment_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+  "state_dim": 159,
+  "n_mec": 10,
+  "joint_action": {
+    "space": "joint_3var",
+    "params": "(m,P,B)",
+    "mec_values": "1..10 (0-indexed 0..9)",
+    "P_bounds_w": [
+      0.05,
+      0.2
+    ],
+    "B_bounds_hz": [
+      2000000.0,
+      10000000.0
+    ],
+    "continuous_mapping": "P = P_lo + 0.5*(u_P+1)*(P_MAX-P_lo), B = B_lo + 0.5*(u_B+1)*(B_MAX-B_lo), u∈[-1,1]^2 from tanh; feasible rectangle from JointPhysics.node_bounds"
+  },
+  "mec_selection": {
+    "PPO": "masked_softmax(logits, feasible_node_mask).argmax; deterministic explore=False uses masked probability argmax",
+    "DDPG": "deterministic actor logits; masked_softmax logits among feasible node mask; argmax; explore=False -> no epsilon random action",
+    "TD3": "same as DDPG; explore=False -> no epsilon, no target noise (target networks unused in inference)"
+  },
+  "resource_mapping": {
+    "PPO": "stochastic=True network: deterministic eval uses z_p=mu_p, z_b=mu_b (no sampling), u_p=tanh(z_p), u_b=tanh(z_b); single tanh; then conditional feasible rectangle linear mapping",
+    "DDPG": "stochastic=False network: res_head outputs raw_u_p=tanh(res[:,0]), raw_u_b=tanh(res[:,1]); deterministic eval uses u_p=raw_u_p,u_b=raw_u_b directly; NO second tanh; conditional feasible rectangle linear mapping",
+    "TD3": "same as DDPG; deterministic actor; no second tanh"
+  },
+  "code_citations": {
+    "action_exec": "K12-C scripts/j_train.py execute_action_continuous lines approx 190-300; deterministic branch explore=False",
+    "network": "K12-C scripts/j_nets.py JointActorCritic/JointCritic",
+    "conditional_bounds": "K12-C scripts/j_action.py JointPhysics.node_bounds/continuous_to_physical",
+    "execution": "K12-C scripts/j_env.py JointEnv.step_joint",
+    "state": "K12-C scripts/j_env.py build_state_joint -> k11_common.build_state_k11 K11-A 159-d"
+  },
+  "training_vs_eval_semantics": "K12-D uses exact same execute_action_continuous(explore=False) from training code; no sampling/no noise; deterministic PPO mean; DDPG/TD3 raw tanh actor output; all selected actions feasible; mapping checked every step in worker",
+  "smoke_checks": {
+    "time": "2026-12-31 10:22:00",
+    "algos": {
+      "ppo": {
+        "n_tasks_smoke": 2,
+        "n_service_steps": 315,
+        "step_kinds": {
+          "service": 315
+        },
+        "power_min_w": 0.10673253545297914,
+        "power_max_w": 0.1764100075939794,
+        "bandwidth_min_mhz": 8.587329626083374,
+        "bandwidth_max_mhz": 9.538491010665894,
+        "not_fixed_at_reference": "confirmed (actual policy P/B, not fixed evaluator 0.1W/5MHz; DDPG deterministic max is policy choice)",
+        "no_exploration_flag": true,
+        "oob_steps": 0,
+        "nonfinite_values": 0,
+        "ppo_mean_tanh_ok": true,
+        "ddpg_td3_no_second_tanh_raw_u_equals_used_u": null,
+        "max_mapping_error_P": 4.6326451008660285e-10,
+        "max_mapping_error_B": 0.021189797669649124,
+        "max_rate_recompute_err_bps": 0.0,
+        "max_uplink_latency_recompute_err_ms": 0.0,
+        "max_tx_energy_error_j": 3.469446951953614e-18,
+        "max_hover_energy_error_j": 3.552713678800501e-15,
+        "max_encoding_energy_error_j": 1.3877787807814457e-17,
+        "max_step_energy_balance_error_j": 3.83124643121846e-11,
+        "max_task_energy_identity_error_j": 1.57160684466362e-09,
+        "max_reward_identity_error": 1.1102230246251565e-16,
+        "smoke_pass": true
+      },
+      "ddpg": {
+        "n_tasks_smoke": 2,
+        "n_service_steps": 123,
+        "step_kinds": {
+          "service": 123
+        },
+        "power_min_w": 0.2,
+        "power_max_w": 0.2,
+        "bandwidth_min_mhz": 10.0,
+        "bandwidth_max_mhz": 10.0,
+        "not_fixed_at_reference": "confirmed (actual policy P/B, not fixed evaluator 0.1W/5MHz; DDPG deterministic max is policy choice)",
+        "no_exploration_flag": true,
+        "oob_steps": 0,
+        "nonfinite_values": 0,
+        "ppo_mean_tanh_ok": null,
+        "ddpg_td3_no_second_tanh_raw_u_equals_used_u": true,
+        "max_mapping_error_P": 0.0,
+        "max_mapping_error_B": 0.0,
+        "max_rate_recompute_err_bps": 0.0,
+        "max_uplink_latency_recompute_err_ms": 0.0,
+        "max_tx_energy_error_j": 3.469446951953614e-18,
+        "max_hover_energy_error_j": 1.7763568394002505e-15,
+        "max_encoding_energy_error_j": 1.3877787807814457e-17,
+        "max_step_energy_balance_error_j": 3.802824721788056e-11,
+        "max_task_energy_identity_error_j": 8.149072527885437e-10,
+        "max_reward_identity_error": 1.1102230246251565e-16,
+        "smoke_pass": true
+      },
+      "td3": {
+        "n_tasks_smoke": 2,
+        "n_service_steps": 165,
+        "step_kinds": {
+          "service": 165
+        },
+        "power_min_w": 0.05039131268664543,
+        "power_max_w": 0.2,
+        "bandwidth_min_mhz": 2.553328275680542,
+        "bandwidth_max_mhz": 10.0,
+        "not_fixed_at_reference": "confirmed (actual policy P/B, not fixed evaluator 0.1W/5MHz; DDPG deterministic max is policy choice)",
+        "no_exploration_flag": true,
+        "oob_steps": 0,
+        "nonfinite_values": 0,
+        "ppo_mean_tanh_ok": null,
+        "ddpg_td3_no_second_tanh_raw_u_equals_used_u": true,
+        "max_mapping_error_P": 7.43114389467614e-10,
+        "max_mapping_error_B": 0.0003459714353084564,
+        "max_rate_recompute_err_bps": 0.0,
+        "max_uplink_latency_recompute_err_ms": 0.0,
+        "max_tx_energy_error_j": 3.469446951953614e-18,
+        "max_hover_energy_error_j": 3.552713678800501e-15,
+        "max_encoding_energy_error_j": 1.3877787807814457e-17,
+        "max_step_energy_balance_error_j": 3.802824721788056e-11,
+        "max_task_energy_identity_error_j": 1.0477378964424133e-09,
+        "max_reward_identity_error": 1.1102230246251565e-16,
+        "smoke_pass": true
+      }
+    }
+  },
+  "smoke_pass_all": true
+}

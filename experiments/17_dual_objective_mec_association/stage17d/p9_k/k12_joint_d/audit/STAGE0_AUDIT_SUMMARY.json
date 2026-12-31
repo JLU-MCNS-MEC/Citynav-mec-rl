@@ -1,0 +1,26 @@
+{
+  "time": "2026-12-31 10:22:00",
+  "checkpoint_inventory_rows": 18,
+  "checkpoint_strict_load_pass": 18,
+  "all_manifest_match": true,
+  "ppo_prefix_byte_identical": true,
+  "c1_rule": {
+    "criterion": "C1 max full-precision Dev-300 mean K10-A actual_episode_reward",
+    "tie_rule": [
+      "higher SR",
+      "lower success avg single-step latency ms",
+      "lower episode"
+    ],
+    "source_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k11_expert_quality_prior/scripts/k11ab_select.py",
+    "line_criterion": 80,
+    "line_sort": 69,
+    "line_metric_sort": 69,
+    "line_tie": 81,
+    "no_sle_no_sr_threshold": true,
+    "val_seen_not_used": true
+  },
+  "env_config_ok": true,
+  "smoke_pass_all": true,
+  "task_overlap_no_mixing": true,
+  "errors": []
+}
