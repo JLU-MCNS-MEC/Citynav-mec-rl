@@ -1,0 +1,413 @@
+{
+  "experiment_name": "K12-Joint-E",
+  "title": "K12-Joint-E: SAC-Hybrid, DDQN-Branch, DDPG-A, DDPG-B independent training",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k12_joint_e",
+  "server_log_root": "/data/citynav_mec/logs/p9_k/k12_joint_e",
+  "stage_dirs": [
+    "scripts",
+    "configs",
+    "audit",
+    "data",
+    "reports",
+    "plots",
+    "training",
+    "final_status"
+  ],
+  "common": {
+    "state_dim": 159,
+    "n_mec": 10,
+    "p_min_w": 0.05,
+    "p_max_w": 0.2,
+    "b_min_hz": 2000000.0,
+    "b_max_hz": 10000000.0,
+    "p_set_w": [
+      0.05,
+      0.1,
+      0.15,
+      0.2
+    ],
+    "b_set_mhz": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      10
+    ],
+    "seed": 42,
+    "gamma": 1.0,
+    "reward": "K10-A"
+  },
+  "joint_action": {
+    "n_mec": 10,
+    "n_power": 4,
+    "n_bw": 6,
+    "n_joint_actions": 240,
+    "encoding": "id=24*m+6*p+b",
+    "p_min_w": 0.05,
+    "p_max_w": 0.2,
+    "b_min_hz": 2000000.0,
+    "b_max_hz": 10000000.0
+  },
+  "training_data": {
+    "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e/configs/train1000_tasks.json",
+    "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+    "mapping_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e/configs/episode_task_mapping_6000.csv",
+    "mapping_sha256": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642",
+    "env_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+    "pool_version": "stage14r",
+    "deployment_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json",
+    "predictor_sha": {
+      "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+      "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+    },
+    "target_prefix_episodes": 4000,
+    "mapping_note": "Exact copy of K12-A/B/C 1000-task x6-round mapping; 4000-episode runs use first 4000 rows, 6000-episode runs rows1..6000, identical order",
+    "task_rounds": 6,
+    "n_tasks": 1000,
+    "episodes": 6000
+  },
+  "algorithms": {
+    "sac_hybrid": {
+      "id": "sac_hybrid",
+      "algorithm": "sac_hybrid",
+      "variant": "sac_hybrid",
+      "base_algorithm": "sac",
+      "route": "E",
+      "mode": "fresh_ep0",
+      "label": "SAC-Hybrid",
+      "task_name": "K12-Joint-E-SAC-Hybrid",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-SAC-Hybrid",
+      "episodes": 4000,
+      "start_episode": 0,
+      "end_episode": 4000,
+      "new_episodes_target": 4000,
+      "seed": 42,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "lr_start": 0.0003,
+      "lr_end": 0.0001,
+      "lr_actor_start": 0.0003,
+      "lr_actor_end": 0.0001,
+      "lr_critic_start": 0.0003,
+      "lr_critic_end": 0.0001,
+      "lr_schedule_episodes": 4000,
+      "alpha_lr": 0.0003,
+      "sac_alpha_init": 0.0003,
+      "sac_alpha_min": 1e-05,
+      "sac_alpha_max": 0.001,
+      "sac_eta": 0.5,
+      "sac_auto_alpha": true,
+      "sac_critic_clip": 1.0,
+      "fixed_lr": null,
+      "batch_size": 128,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "grad_clip_norm": 1.0,
+      "optimizer": "Adam",
+      "activation": "ReLU",
+      "save_every": 100,
+      "checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000
+      ],
+      "modification": "Hybrid SAC unified normalized [-1,1] resource probability density: log_pi=log_pi_MEC+log_pi_P+log_pi_B with log_pi_P=logNormal(z_p)-log(1-tanh(z_p)^2) using stable 2*(log2-z-softplus(-2z)); no physical affine scale term in entropy/logp; Actor/Critic/Temperature all use same normalized joint logp and same reparameterized sample; H_mec=-sum p log p, H_p= -log_pi_P, H_b=-log_pi_B at actual sample (no tanh(mu) proxy); target H=eta*(log(K_feasible)+2*log2); alpha loss uses same pre-update sample detached; actual physical mapping/bounds/Critic normalized physical inputs unchanged",
+      "baseline_comparison": "K12-Joint-B-SAC-Original",
+      "actor": "shared JointActorCritic(hidden=[256,256], stochastic=True, with_value=False): 10 MEC logits + 4 resource Gaussian params (mu_p,logstd_p,mu_b,logstd_b)",
+      "origin": "fresh Episode 0 seed42 independent random init; no historical weights/optimizer/replay loaded"
+    },
+    "ddqn_branch": {
+      "id": "ddqn_branch",
+      "algorithm": "ddqn_branch",
+      "variant": "ddqn_branch",
+      "base_algorithm": "ddqn",
+      "route": "E",
+      "mode": "fresh_ep0",
+      "label": "DDQN-Branch",
+      "task_name": "K12-Joint-E-DDQN-Branch",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch",
+      "episodes": 4000,
+      "start_episode": 0,
+      "end_episode": 4000,
+      "new_episodes_target": 4000,
+      "seed": 42,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "lr_start": 0.0001,
+      "lr_end": 3e-05,
+      "lr_schedule_episodes": 4000,
+      "fixed_lr": null,
+      "batch_size": 128,
+      "replay_cap": 50000,
+      "warmup": 2000,
+      "update_every": 4,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "grad_clip_norm": 1.0,
+      "target_sync_steps": 200,
+      "n_step": 5,
+      "double_dqn": true,
+      "standard_dqn": false,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "optimizer": "Adam",
+      "activation": "ReLU",
+      "save_every": 100,
+      "checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000
+      ],
+      "modification": "Action-branching structured joint Q network: shared 159->256->256 ReLU, Value head 1 + MEC advantage head 10 + Power advantage head 4 + Bandwidth advantage head 6 = 21 outputs; per-branch mean-centered advantages; Q(s,m,p,b)=V+Am_c+Ap_c+Ab_c broadcast [B,10,4,6] flattened in original action_id=24*m+6*p+b order to 240; final feasible 240 mask; uniform legal random exploration; greedy argmax over feasible 240; true Double DQN online-selected next action and target evaluation; no standard DQN fallback/PER/new reward",
+      "baseline_comparison": "K12-Joint-B-DDQN-Original",
+      "origin": "fresh Episode 0 seed42 independent random init; no historical weights/optimizer/replay loaded"
+    },
+    "ddpg_a": {
+      "id": "ddpg_a",
+      "algorithm": "ddpg_a",
+      "variant": "ddpg_a",
+      "base_algorithm": "ddpg",
+      "route": "E",
+      "mode": "fresh_ep0",
+      "label": "DDPG-A",
+      "task_name": "K12-Joint-E-DDPG-A",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-A",
+      "episodes": 6000,
+      "start_episode": 0,
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "seed": 42,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "fixed_lr": 5e-05,
+      "actor_lr": 5e-05,
+      "critic_lr": 5e-05,
+      "batch_size": 64,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "grad_clip_norm": 1.0,
+      "optimizer": "Adam",
+      "activation": "ReLU",
+      "save_every": 100,
+      "checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "modification": "MEC-conditioned joint resource Actor: shared trunk 159->256->256, MEC head 10 + Power head 10 + Bandwidth head 10 = 30 outputs; per-node u_P,m=tanh(z_P,m), u_B,m=tanh(z_B,m); P_m=P_lo,m+0.5*(u_P,m+1)*(Pmax-P_lo,m), B_m=B_lo,m+0.5*(u_B,m+1)*(Bmax-B_lo,m) using each node own feasible bounds; selected m=argmax masked logits, execute only selected m and its P/B; single original DDPG Critic; critic evaluates Q(s,m,P_m,B_m) each node using only its own resource action; actor loss=-mean(sum_m pi_m Q_m) with masked softmax pi; target actor same 30-dim structure and target extract selected node resource; no second critic/dual value/reward change",
+      "baseline_comparison": "K12-Joint-C-DDPG-2x256",
+      "origin": "fresh Episode 0 seed42 independent random init; no historical weights/optimizer/replay loaded"
+    },
+    "ddpg_b": {
+      "id": "ddpg_b",
+      "algorithm": "ddpg_b",
+      "variant": "ddpg_b",
+      "base_algorithm": "ddpg",
+      "route": "E",
+      "mode": "fresh_ep0",
+      "label": "DDPG-B",
+      "task_name": "K12-Joint-E-DDPG-B",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-B",
+      "episodes": 6000,
+      "start_episode": 0,
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "seed": 42,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "fixed_lr": 5e-05,
+      "actor_lr": 5e-05,
+      "critic_lr": 5e-05,
+      "batch_size": 64,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "grad_clip_norm": 1.0,
+      "optimizer": "Adam",
+      "activation": "ReLU",
+      "save_every": 100,
+      "checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "modification": "Dual-objective critic value decomposition: original Actor 159->256->256 MEC head10 + Resource head2 (12 outputs); DualCritic shared trunk 256->256, two scalar heads Q_nav, Q_lat on original input state159+MEC onehot10+normalized resource2; K10-A per-step unweighted decomposition r_original=0.1*r_nav+0.9*r_lat with r_nav=success terminal indicator, r_lat=-(c_t-c_prev)+1[done&T>0]; y_nav=r_nav+gamma(1-done)Q_nav_target, y_lat=r_lat+gamma(1-done)Q_lat_target; L_critic=0.5*(SmoothL1(Q_nav,y_nav)+SmoothL1(Q_lat,y_lat)); Q_joint=0.1Q_nav+0.9Q_lat in actor loss; target critic dual heads soft update; replay stores original reward,r_nav,r_lat; no extra reward/history SR denominator/dynamic weight/PCGrad/gradient projection; only diagnostic gradient sampling",
+      "baseline_comparison": "K12-Joint-C-DDPG-2x256",
+      "origin": "fresh Episode 0 seed42 independent random init; no historical weights/optimizer/replay loaded"
+    }
+  },
+  "training_tasks": [
+    {
+      "id": "sac_hybrid",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-SAC-Hybrid",
+      "task_name": "K12-Joint-E-SAC-Hybrid",
+      "start_episode": 0,
+      "end_episode": 4000,
+      "episodes": 4000
+    },
+    {
+      "id": "ddqn_branch",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch",
+      "task_name": "K12-Joint-E-DDQN-Branch",
+      "start_episode": 0,
+      "end_episode": 4000,
+      "episodes": 4000
+    },
+    {
+      "id": "ddpg_a",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-A",
+      "task_name": "K12-Joint-E-DDPG-A",
+      "start_episode": 0,
+      "end_episode": 6000,
+      "episodes": 6000
+    },
+    {
+      "id": "ddpg_b",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-B",
+      "task_name": "K12-Joint-E-DDPG-B",
+      "start_episode": 0,
+      "end_episode": 6000,
+      "episodes": 6000
+    }
+  ],
+  "baselines": {
+    "SAC-Original": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-SAC-Original/history.jsonl",
+      "episodes": 4000,
+      "source": "K12-Joint-B RouteA fresh"
+    },
+    "DDQN-Original": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DDQN-Original/history.jsonl",
+      "episodes": 4000,
+      "source": "K12-Joint-B RouteA fresh"
+    },
+    "DQN-Original": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DQN-Original/history.jsonl",
+      "episodes": 4000,
+      "source": "K12-Joint-B RouteA fresh"
+    },
+    "PPO-2x256": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-PPO-Continue6000/history.jsonl",
+      "episodes": 6000,
+      "source": "K12-Joint-B RouteB full-state continuation (A prefix+2000)"
+    },
+    "DDPG-2x256": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256/history.jsonl",
+      "episodes": 6000,
+      "source": "K12-Joint-C fresh"
+    },
+    "TD3-2x256": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-TD3-2x256/history.jsonl",
+      "episodes": 6000,
+      "source": "K12-Joint-C fresh"
+    }
+  },
+  "diagnostic_reference": {
+    "k12_joint_b_diagnostic_root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_b_diagnostic",
+    "offline_states": "reuse K12-Joint-B-Diagnostic public offline states and analysis methods where applicable (read-only)",
+    "docs": [
+      "K12_JOINT_B_DIAGNOSTIC_FINAL_REPORT.md",
+      "DIAGNOSTIC1_EXPLORATION.md",
+      "DIAGNOSTIC2_QVALUES.md",
+      "DIAGNOSTIC2B_CREDIT.md",
+      "DIAGNOSTIC3_SAC.md",
+      "DIAGNOSTIC4_COUNTERFACTUAL.md"
+    ]
+  },
+  "validation": {
+    "smoke_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke",
+    "smoke_episodes": 10,
+    "smoke_dirs_note": "independent short smoke runs under server smoke/<algo>_full (10 episodes), never loaded by formal training"
+  },
+  "scope": {
+    "only_four_new_training_runs": true,
+    "episodes_total": 20000,
+    "no_dqn_new_training": true,
+    "no_closed_loop_dev300_c1_val_seen": true,
+    "no_historical_weights_init": true,
+    "no_continuation": true,
+    "no_network_change_beyond_specified": true,
+    "no_reward_change": true,
+    "no_resource_constraint_change": true,
+    "no_heuristic_prior": true,
+    "no_fixed_resource_control": true,
+    "k12_joint_d_continues_untouched": true
+  },
+  "scheduler": {
+    "max_own_e_workers": 4,
+    "max_per_gpu": 2,
+    "min_free_mib_after_launch": 3000,
+    "worker_memory_estimate_mib": 8400,
+    "k12_joint_d_priority": true,
+    "priority_order": [
+      "sac_hybrid",
+      "ddqn_branch",
+      "ddpg_a",
+      "ddpg_b"
+    ],
+    "max_workers": 4,
+    "min_free_after_launch_mib": 3000,
+    "startup_reserve_seconds": 90,
+    "memory_note": "measured E worker peak ~8.1 GiB; require free>=estimate(8400MiB)+safety(3000MiB)=11400MiB before each launch; loading reservation 8400MiB for 90s; max2/GPU but dynamic memory headroom applies"
+  },
+  "reporting": {
+    "progress_interval_minutes": 30,
+    "watchdog_interval_seconds": 300,
+    "stuck_minutes": 45
+  }
+}

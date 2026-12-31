@@ -1,0 +1,317 @@
+{
+  "experiment": "K12-Joint-E",
+  "time": "2026-12-31 11:25:07",
+  "config_path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e/configs/config.json",
+  "config_sha256": "68469cda0a23111630566917f86e7286d04fb48b6884de02738241e8ba88344e",
+  "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "scope": {
+    "only_four_new_training_runs": true,
+    "episodes_total": 20000,
+    "no_dqn_new_training": true,
+    "no_closed_loop_dev300_c1_val_seen": true,
+    "no_historical_weights_init": true,
+    "no_continuation": true,
+    "no_network_change_beyond_specified": true,
+    "no_reward_change": true,
+    "no_resource_constraint_change": true,
+    "no_heuristic_prior": true,
+    "no_fixed_resource_control": true,
+    "k12_joint_d_continues_untouched": true
+  },
+  "algorithms": {
+    "sac_hybrid": {
+      "id": "sac_hybrid",
+      "label": "SAC-Hybrid",
+      "task_name": "K12-Joint-E-SAC-Hybrid",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-SAC-Hybrid",
+      "episodes": 4000,
+      "start_episode": 0,
+      "end_episode": 4000,
+      "new_episodes_target": 4000,
+      "seed": 42,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "lr_start": 0.0003,
+      "lr_end": 0.0001,
+      "fixed_lr": null,
+      "lr_schedule_episodes": 4000,
+      "batch_size": 128,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "grad_clip_norm": 1.0,
+      "optimizer": "Adam",
+      "activation": "ReLU",
+      "target_sync_steps": null,
+      "n_step": null,
+      "epsilon_start": null,
+      "epsilon_end": null,
+      "epsilon_schedule_episodes": null,
+      "sac_alpha_init": 0.0003,
+      "alpha_lr": 0.0003,
+      "sac_alpha_min": 1e-05,
+      "sac_alpha_max": 0.001,
+      "sac_eta": 0.5,
+      "sac_auto_alpha": true,
+      "variant": "sac_hybrid",
+      "base_algorithm": "sac",
+      "route": "E",
+      "mode": "fresh_ep0",
+      "baseline_comparison": "K12-Joint-B-SAC-Original"
+    },
+    "ddqn_branch": {
+      "id": "ddqn_branch",
+      "label": "DDQN-Branch",
+      "task_name": "K12-Joint-E-DDQN-Branch",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch",
+      "episodes": 4000,
+      "start_episode": 0,
+      "end_episode": 4000,
+      "new_episodes_target": 4000,
+      "seed": 42,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "lr_start": 0.0001,
+      "lr_end": 3e-05,
+      "fixed_lr": null,
+      "lr_schedule_episodes": 4000,
+      "batch_size": 128,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "grad_clip_norm": 1.0,
+      "optimizer": "Adam",
+      "activation": "ReLU",
+      "target_sync_steps": 200,
+      "n_step": 5,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "sac_alpha_init": null,
+      "alpha_lr": null,
+      "sac_alpha_min": null,
+      "sac_alpha_max": null,
+      "sac_eta": null,
+      "sac_auto_alpha": null,
+      "variant": "ddqn_branch",
+      "base_algorithm": "ddqn",
+      "route": "E",
+      "mode": "fresh_ep0",
+      "baseline_comparison": "K12-Joint-B-DDQN-Original"
+    },
+    "ddpg_a": {
+      "id": "ddpg_a",
+      "label": "DDPG-A",
+      "task_name": "K12-Joint-E-DDPG-A",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-A",
+      "episodes": 6000,
+      "start_episode": 0,
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "seed": 42,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "lr_start": null,
+      "lr_end": null,
+      "fixed_lr": 5e-05,
+      "lr_schedule_episodes": null,
+      "batch_size": 64,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "grad_clip_norm": 1.0,
+      "optimizer": "Adam",
+      "activation": "ReLU",
+      "target_sync_steps": null,
+      "n_step": null,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "sac_alpha_init": null,
+      "alpha_lr": null,
+      "sac_alpha_min": null,
+      "sac_alpha_max": null,
+      "sac_eta": null,
+      "sac_auto_alpha": null,
+      "variant": "ddpg_a",
+      "base_algorithm": "ddpg",
+      "route": "E",
+      "mode": "fresh_ep0",
+      "baseline_comparison": "K12-Joint-C-DDPG-2x256"
+    },
+    "ddpg_b": {
+      "id": "ddpg_b",
+      "label": "DDPG-B",
+      "task_name": "K12-Joint-E-DDPG-B",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-B",
+      "episodes": 6000,
+      "start_episode": 0,
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "seed": 42,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "lr_start": null,
+      "lr_end": null,
+      "fixed_lr": 5e-05,
+      "lr_schedule_episodes": null,
+      "batch_size": 64,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "grad_clip_norm": 1.0,
+      "optimizer": "Adam",
+      "activation": "ReLU",
+      "target_sync_steps": null,
+      "n_step": null,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "sac_alpha_init": null,
+      "alpha_lr": null,
+      "sac_alpha_min": null,
+      "sac_alpha_max": null,
+      "sac_eta": null,
+      "sac_auto_alpha": null,
+      "variant": "ddpg_b",
+      "base_algorithm": "ddpg",
+      "route": "E",
+      "mode": "fresh_ep0",
+      "baseline_comparison": "K12-Joint-C-DDPG-2x256"
+    }
+  },
+  "training_data": {
+    "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e/configs/train1000_tasks.json",
+    "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+    "mapping_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e/configs/episode_task_mapping_6000.csv",
+    "mapping_sha256": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642",
+    "env_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+    "pool_version": "stage14r",
+    "deployment_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json",
+    "predictor_sha": {
+      "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+      "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+    },
+    "target_prefix_episodes": 4000
+  },
+  "historical_assets": {
+    "SAC-Original": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-SAC-Original/history.jsonl",
+      "exists": true,
+      "sha256": "094f267eaa0fd99512d7c2f4a59e25e013aa55d4d1d19ac12a4c89d31882cefd",
+      "episodes": 4000
+    },
+    "DDQN-Original": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DDQN-Original/history.jsonl",
+      "exists": true,
+      "sha256": "07c47b3c01c759afe72cc4ff58202e1bf6677f103abfa709f061f14281ece11a",
+      "episodes": 4000
+    },
+    "DQN-Original": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DQN-Original/history.jsonl",
+      "exists": true,
+      "sha256": "d5fea2fcbc12b0f29fae31c193bd65fdaed96d5288c6eb6df2916411ddcc7834",
+      "episodes": 4000
+    },
+    "PPO-2x256": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-PPO-Continue6000/history.jsonl",
+      "exists": true,
+      "sha256": "ca5592416ee7acf37cdc76f55e6542917535e6a6962c13dfd6acf9252275f63b",
+      "episodes": 6000
+    },
+    "DDPG-2x256": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256/history.jsonl",
+      "exists": true,
+      "sha256": "c9885addaef2a9d07dccf669e1db8c5c3bb5c060d0cbd9813e8b5582d2cb0712",
+      "episodes": 6000
+    },
+    "TD3-2x256": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-TD3-2x256/history.jsonl",
+      "exists": true,
+      "sha256": "2e01f445a8e928ea17a5af6371974c2bdd33fb3062a424e19f56ce99a0e7dc1d",
+      "episodes": 6000
+    }
+  },
+  "scheduler": {
+    "max_own_e_workers": 4,
+    "max_per_gpu": 2,
+    "min_free_mib_after_launch": 3000,
+    "worker_memory_estimate_mib": 8400,
+    "k12_joint_d_priority": true,
+    "priority_order": [
+      "sac_hybrid",
+      "ddqn_branch",
+      "ddpg_a",
+      "ddpg_b"
+    ],
+    "max_workers": 4,
+    "min_free_after_launch_mib": 3000,
+    "startup_reserve_seconds": 90,
+    "memory_note": "measured E worker peak ~8.1 GiB; require free>=estimate(8400MiB)+safety(3000MiB)=11400MiB before each launch; loading reservation 8400MiB for 90s; max2/GPU but dynamic memory headroom applies"
+  },
+  "reporting": {
+    "progress_interval_minutes": 30,
+    "watchdog_interval_seconds": 300,
+    "stuck_minutes": 45
+  },
+  "environment_config": {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "sha256": "251e71b36eb063e5aecfb82addfffd106c81f569afd89f1c214dbef9616c2ac5",
+    "exists": true
+  },
+  "historical_reference": {
+    "K12-B-SAC-Original": {
+      "mapping_sha256": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642",
+      "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "seed": 42,
+      "reward_family": "K10-A",
+      "state_dim": 159,
+      "hidden_dims": [
+        256,
+        256
+      ]
+    },
+    "K12-B-DDQN-Original": {
+      "mapping_sha256": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642",
+      "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "seed": 42,
+      "reward_family": "K10-A",
+      "state_dim": 159,
+      "hidden_dims": [
+        256,
+        256
+      ]
+    },
+    "K12-C-DDPG-2x256": {
+      "mapping_sha256": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642",
+      "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "seed": 42,
+      "reward_family": "K10-A",
+      "state_dim": 159,
+      "hidden_dims": [
+        256,
+        256
+      ]
+    }
+  },
+  "task_mapping_sha_matches_historical": true,
+  "tasks_sha_matches_historical": true
+}

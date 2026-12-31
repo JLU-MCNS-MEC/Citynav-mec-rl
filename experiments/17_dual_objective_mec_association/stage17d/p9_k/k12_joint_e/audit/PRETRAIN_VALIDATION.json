@@ -1,0 +1,1566 @@
+{
+  "experiment": "K12-Joint-E",
+  "time": "2026-12-31 11:22:38",
+  "elapsed_sec": 34.46612882614136,
+  "device": "cuda:0",
+  "n_checks": 17,
+  "n_passed": 17,
+  "n_failed": 0,
+  "all_passed": true,
+  "checks": [
+    {
+      "item": 1,
+      "key": "config_audit",
+      "name": "配置审计",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "baselines": {
+          "SAC-Original": {
+            "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-SAC-Original/history.jsonl",
+            "exists": true,
+            "episodes": 4000
+          },
+          "DDQN-Original": {
+            "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DDQN-Original/history.jsonl",
+            "exists": true,
+            "episodes": 4000
+          },
+          "DQN-Original": {
+            "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DQN-Original/history.jsonl",
+            "exists": true,
+            "episodes": 4000
+          },
+          "PPO-2x256": {
+            "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-PPO-Continue6000/history.jsonl",
+            "exists": true,
+            "episodes": 6000
+          },
+          "DDPG-2x256": {
+            "path": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256/history.jsonl",
+            "exists": true,
+            "episodes": 6000
+          },
+          "TD3-2x256": {
+            "path": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-TD3-2x256/history.jsonl",
+            "exists": true,
+            "episodes": 6000
+          }
+        },
+        "scope": {
+          "only_four_new_training_runs": true,
+          "episodes_total": 20000,
+          "no_dqn_new_training": true,
+          "no_closed_loop_dev300_c1_val_seen": true,
+          "no_historical_weights_init": true,
+          "no_continuation": true,
+          "no_network_change_beyond_specified": true,
+          "no_reward_change": true,
+          "no_resource_constraint_change": true,
+          "no_heuristic_prior": true,
+          "no_fixed_resource_control": true,
+          "k12_joint_d_continues_untouched": true
+        },
+        "algorithms_config": {
+          "sac_hybrid": {
+            "task_name": "K12-Joint-E-SAC-Hybrid",
+            "episodes": 4000,
+            "hidden_dims": [
+              256,
+              256
+            ],
+            "lr": [
+              0.0003,
+              0.0001,
+              null
+            ]
+          },
+          "ddqn_branch": {
+            "task_name": "K12-Joint-E-DDQN-Branch",
+            "episodes": 4000,
+            "hidden_dims": [
+              256,
+              256
+            ],
+            "lr": [
+              0.0001,
+              3e-05,
+              null
+            ]
+          },
+          "ddpg_a": {
+            "task_name": "K12-Joint-E-DDPG-A",
+            "episodes": 6000,
+            "hidden_dims": [
+              256,
+              256
+            ],
+            "lr": [
+              null,
+              null,
+              5e-05
+            ]
+          },
+          "ddpg_b": {
+            "task_name": "K12-Joint-E-DDPG-B",
+            "episodes": 6000,
+            "hidden_dims": [
+              256,
+              256
+            ],
+            "lr": [
+              null,
+              null,
+              5e-05
+            ]
+          }
+        }
+      }
+    },
+    {
+      "item": 2,
+      "key": "seed_task_sequence",
+      "name": "随机种子/任务序列审计",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+        "mapping_sha256": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642",
+        "n_tasks": 1000,
+        "n_mapping": 6000,
+        "first_episode": {
+          "episode": "1",
+          "task_order": "259",
+          "task_id": "cambridge_block_12:11971",
+          "task_index": "11971",
+          "round": "1",
+          "round_pos": "0",
+          "map": "cambridge_block_12"
+        },
+        "ep4000": {
+          "episode": "4000",
+          "task_order": "769",
+          "task_id": "cambridge_block_20:16751",
+          "task_index": "16751",
+          "round": "4",
+          "round_pos": "999",
+          "map": "cambridge_block_20"
+        },
+        "ep4001": {
+          "episode": "4001",
+          "task_order": "259",
+          "task_id": "cambridge_block_12:11971",
+          "task_index": "11971",
+          "round": "5",
+          "round_pos": "0",
+          "map": "cambridge_block_12"
+        },
+        "ep6000": {
+          "episode": "6000",
+          "task_order": "810",
+          "task_id": "birmingham_block_12:6958",
+          "task_index": "6958",
+          "round": "6",
+          "round_pos": "999",
+          "map": "birmingham_block_12"
+        },
+        "seed42_all": true,
+        "first4000_shared_by_all_four": true,
+        "smoke_fresh": {
+          "sac_hybrid": {
+            "dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/sac_hybrid_full",
+            "fresh_origin": true,
+            "mode": "independent random initialization from Episode 0 seed=42; no historical DRL weights/optimizer/replay loaded"
+          },
+          "ddqn_branch": {
+            "dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddqn_branch_full",
+            "fresh_origin": true,
+            "mode": "independent random initialization from Episode 0 seed=42; no historical DRL weights/optimizer/replay loaded"
+          },
+          "ddpg_a": {
+            "dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddpg_a_full",
+            "fresh_origin": true,
+            "mode": "independent random initialization from Episode 0 seed=42; no historical DRL weights/optimizer/replay loaded"
+          },
+          "ddpg_b": {
+            "dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddpg_b_full",
+            "fresh_origin": true,
+            "mode": "independent random initialization from Episode 0 seed=42; no historical DRL weights/optimizer/replay loaded"
+          }
+        }
+      }
+    },
+    {
+      "item": 3,
+      "key": "state_159",
+      "name": "状态159维审计",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "real_state_shape": [
+          159
+        ],
+        "real_state_finite": true,
+        "smoke_offline_state_lens": {
+          "sac_hybrid": [],
+          "ddqn_branch": [],
+          "ddpg_a": [],
+          "ddpg_b": []
+        }
+      }
+    },
+    {
+      "item": 4,
+      "key": "ddpg_a_30_outputs",
+      "name": "DDPG-A 30维输出与MEC条件资源映射",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "model_outputs": {
+          "logits": [
+            5,
+            10
+          ],
+          "raw_u_p_nodes": [
+            5,
+            10
+          ],
+          "raw_u_b_nodes": [
+            5,
+            10
+          ],
+          "total": 30
+        },
+        "real_state_execution": {
+          "selected_mec": 0,
+          "argmax_mec": 0,
+          "selected_P": 0.12642363015786495,
+          "expected_P": 0.12642362713813782,
+          "selected_B": 6246959.7387730405,
+          "expected_B": 6246960.0,
+          "node_power_minmax": [
+            0.1238197386264801,
+            0.12832777202129364
+          ],
+          "node_bw_minmax": [
+            5867763.0,
+            7649386.5
+          ],
+          "all10_output_but_single_execution": true
+        },
+        "per_node_critic_isolation": {
+          "other_nodes_max_change": 0.0,
+          "node3_change": 5.383789539337158e-05
+        }
+      }
+    },
+    {
+      "item": 5,
+      "key": "ddpg_b_actor12",
+      "name": "DDPG-B Actor 12维输出",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "actor_outputs": {
+          "logits": [
+            6,
+            10
+          ],
+          "raw_u_p": [
+            6
+          ],
+          "raw_u_b": [
+            6
+          ],
+          "total": 12
+        }
+      }
+    },
+    {
+      "item": 6,
+      "key": "ddpg_b_dual_critic",
+      "name": "DDPG-B 双Critic双价值头",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "grad_norms": {
+          "q_nav_head": 2.204646619908439,
+          "q_lat_head": 4.409293239816878,
+          "shared_trunk": 4.52250435696498
+        }
+      }
+    },
+    {
+      "item": 7,
+      "key": "ddqn_branch_21_240",
+      "name": "DDQN-Branch 21头输出与240联合Q展开",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "head_dims": {
+          "value": [
+            3
+          ],
+          "mec_adv": [
+            3,
+            10
+          ],
+          "power_adv": [
+            3,
+            4
+          ],
+          "bandwidth_adv": [
+            3,
+            6
+          ],
+          "total_heads": 21
+        },
+        "q240_shape": [
+          3,
+          240
+        ],
+        "max_center_error": 2.9802322387695312e-08,
+        "broadcast_reconstruction_max_error": 0.0,
+        "action_order_formula": "action_id = 24*m + 6*p + b checked 50 random triplets"
+      }
+    },
+    {
+      "item": 8,
+      "key": "original_240_mask",
+      "name": "原始240动作与mask一致性",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "mask240_sum": 229,
+        "action_count": 240,
+        "P_SET_W": [
+          0.05,
+          0.1,
+          0.15,
+          0.2
+        ],
+        "B_SET_MHZ": [
+          2,
+          4,
+          5,
+          6,
+          8,
+          10
+        ],
+        "latency_metrics_max_diff": 0.0,
+        "brute_force_consistent": true,
+        "original_240_preserved": true,
+        "greedy_action": 88,
+        "masked_argmax": 88,
+        "greedy_legality": true
+      }
+    },
+    {
+      "item": 9,
+      "key": "sac_normalized_entropy",
+      "name": "SAC归一化熵数值/梯度/坐标一致性",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "hand_logprob_max_diff": 6.29425048828125e-05,
+        "stable_jac_max_diff_at_moderate_z": 6.29425048828125e-05,
+        "normalized_vs_physical_plus_logscale_diff": 6.29425048828125e-05,
+        "fd_grad_dz": {
+          "autograd": 0.24130689570048686,
+          "fd": 0.24130689566526084
+        },
+        "large_z_logprob": [
+          -1.0180554389953613,
+          -2.0645222663879395,
+          5.195437908172607,
+          34.21624755859375,
+          89.8631362915039
+        ],
+        "large_z_grad_finite": true,
+        "normalized_logprob_calls_during_update": 6,
+        "physical_bounded_called": 0,
+        "target_entropy": 1.6991921663284302,
+        "target_entropy_formula": 1.6991921663284302,
+        "entropy_decomposition_error": 1.4901161193847656e-07,
+        "alpha_pre": 0.00030000011063087005,
+        "alpha_post": 0.0002999099961016327,
+        "entropy_gap": 1.3468762636184692,
+        "temp_loss_grad": -1.5,
+        "coordinate": "normalized_u_pm1_no_affine_scale",
+        "entropy_metrics": {
+          "mec_entropy": 2.00424861907959,
+          "power_entropy": 0.7055791020393372,
+          "bandwidth_entropy": 0.33624085783958435,
+          "entropy": 3.0460684299468994,
+          "entropy_after_update": 3.086482286453247
+        }
+      }
+    },
+    {
+      "item": 10,
+      "key": "physical_bounds_mapping",
+      "name": "物理资源边界与条件映射",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "state_node_mask_sum": 10,
+        "checks": 200,
+        "max_power_mapping_error_w": 1.3160508099963053e-08,
+        "max_bandwidth_mapping_error_hz": 0.6831657327711582,
+        "out_of_bounds": 0,
+        "sample_p_lo_range_w": [
+          0.05000000074505806,
+          0.05000000074505806
+        ],
+        "sample_b_lo_range_hz": [
+          2000000.0,
+          5022189.0
+        ]
+      }
+    },
+    {
+      "item": 11,
+      "key": "mec_resource_pairing",
+      "name": "MEC与资源动作配对/只执行选中节点资源",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "ddpg_a_real_pair_ok": 15,
+        "ddpg_a_real_pair_bad": 0,
+        "sac_selected_mec": 9,
+        "ddpg_b_selected_mec": 5,
+        "smoke_step_pairing": {
+          "sac_hybrid": {
+            "checked": 200,
+            "bad": 0
+          },
+          "ddqn_branch": {
+            "checked": 200,
+            "bad": 0
+          },
+          "ddpg_a": {
+            "checked": 200,
+            "bad": 0
+          },
+          "ddpg_b": {
+            "checked": 200,
+            "bad": 0
+          }
+        },
+        "note": "DDPG-A executes only selected node's own P_m/B_m; critic evaluates each candidate with its own resource; target extracts selected node resource; DDQN decodes action_id=(m,p,b)"
+      }
+    },
+    {
+      "item": 12,
+      "key": "ddpg_b_reward_decomposition",
+      "name": "DDPG-B逐步奖励分解与边界情况",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "cases": [
+          {
+            "name": "first_service_then_success",
+            "Ds": [
+              100.0,
+              300.0
+            ],
+            "Ts": [
+              1,
+              2
+            ],
+            "dones": [
+              false,
+              true
+            ],
+            "succs": [
+              false,
+              true
+            ],
+            "step_r": [
+              -0.225,
+              0.8875
+            ],
+            "step_r_lat_orig": [
+              -0.225,
+              -0.1125
+            ],
+            "step_r_nav": [
+              0.0,
+              1.0
+            ],
+            "step_r_lat_unweighted": [
+              -0.25,
+              0.875
+            ],
+            "sum_r_nav": 1.0,
+            "sum_r_lat": 0.625,
+            "sum_r_original": 0.6625,
+            "expected_sum_r_nav": 1.0,
+            "expected_sum_r_lat": 0.625,
+            "expected_episode_reward": 0.6625,
+            "max_sum_identity_error": 0.0,
+            "max_step_identity_error": 0.0,
+            "passed": true
+          },
+          {
+            "name": "terminal_failure",
+            "Ds": [
+              150.0,
+              280.0
+            ],
+            "Ts": [
+              1,
+              2
+            ],
+            "dones": [
+              false,
+              true
+            ],
+            "succs": [
+              false,
+              false
+            ],
+            "step_r": [
+              -0.3375,
+              0.9225000000000001
+            ],
+            "step_r_lat_orig": [
+              -0.3375,
+              0.02250000000000002
+            ],
+            "step_r_nav": [
+              0.0,
+              0.0
+            ],
+            "step_r_lat_unweighted": [
+              -0.375,
+              1.025
+            ],
+            "sum_r_nav": 0.0,
+            "sum_r_lat": 0.6499999999999999,
+            "sum_r_original": 0.5850000000000001,
+            "expected_sum_r_nav": 0.0,
+            "expected_sum_r_lat": 0.65,
+            "expected_episode_reward": 0.5850000000000001,
+            "max_sum_identity_error": 1.1102230246251565e-16,
+            "max_step_identity_error": 1.1102230246251565e-16,
+            "passed": true
+          },
+          {
+            "name": "multistep_maxstep_success",
+            "Ds": [
+              50.0,
+              120.0,
+              200.0,
+              350.0
+            ],
+            "Ts": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "dones": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "succs": [
+              false,
+              false,
+              false,
+              true
+            ],
+            "step_r": [
+              -0.1125,
+              -0.022499999999999996,
+              -0.014999999999999998,
+              0.953125
+            ],
+            "step_r_lat_orig": [
+              -0.1125,
+              -0.022499999999999996,
+              -0.014999999999999998,
+              -0.04687500000000001
+            ],
+            "step_r_nav": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "step_r_lat_unweighted": [
+              -0.125,
+              -0.024999999999999994,
+              -0.016666666666666663,
+              0.9479166666666666
+            ],
+            "sum_r_nav": 1.0,
+            "sum_r_lat": 0.78125,
+            "sum_r_original": 0.803125,
+            "expected_sum_r_nav": 1.0,
+            "expected_sum_r_lat": 0.78125,
+            "expected_episode_reward": 0.803125,
+            "max_sum_identity_error": 0.0,
+            "max_step_identity_error": 0.0,
+            "passed": true
+          },
+          {
+            "name": "zero_service_failure",
+            "Ds": [
+              0.0
+            ],
+            "Ts": [
+              0
+            ],
+            "dones": [
+              true
+            ],
+            "succs": [
+              false
+            ],
+            "step_r": [
+              0.0
+            ],
+            "step_r_lat_orig": [
+              0.0
+            ],
+            "step_r_nav": [
+              0.0
+            ],
+            "step_r_lat_unweighted": [
+              0.0
+            ],
+            "sum_r_nav": 0.0,
+            "sum_r_lat": 0.0,
+            "sum_r_original": 0.0,
+            "expected_sum_r_nav": 0.0,
+            "expected_sum_r_lat": 0.0,
+            "expected_episode_reward": 0.0,
+            "max_sum_identity_error": 0.0,
+            "max_step_identity_error": 0.0,
+            "passed": true
+          },
+          {
+            "name": "after_action_none_combined_failure",
+            "Ds": [
+              80.0,
+              80.0
+            ],
+            "Ts": [
+              1,
+              1
+            ],
+            "dones": [
+              false,
+              true
+            ],
+            "succs": [
+              false,
+              false
+            ],
+            "step_r": [
+              -0.18000000000000002,
+              0.9
+            ],
+            "step_r_lat_orig": [
+              -0.18000000000000002,
+              -0.0
+            ],
+            "step_r_nav": [
+              0.0,
+              0.0
+            ],
+            "step_r_lat_unweighted": [
+              -0.2,
+              1.0
+            ],
+            "sum_r_nav": 0.0,
+            "sum_r_lat": 0.8,
+            "sum_r_original": 0.72,
+            "expected_sum_r_nav": 0.0,
+            "expected_sum_r_lat": 0.8,
+            "expected_episode_reward": 0.7200000000000001,
+            "max_sum_identity_error": 1.1102230246251565e-16,
+            "max_step_identity_error": 0.0,
+            "passed": true
+          },
+          {
+            "name": "single_step_terminal_success",
+            "Ds": [
+              60.0
+            ],
+            "Ts": [
+              1
+            ],
+            "dones": [
+              true
+            ],
+            "succs": [
+              true
+            ],
+            "step_r": [
+              0.865
+            ],
+            "step_r_lat_orig": [
+              -0.135
+            ],
+            "step_r_nav": [
+              1.0
+            ],
+            "step_r_lat_unweighted": [
+              0.85
+            ],
+            "sum_r_nav": 1.0,
+            "sum_r_lat": 0.85,
+            "sum_r_original": 0.865,
+            "expected_sum_r_nav": 1.0,
+            "expected_sum_r_lat": 0.85,
+            "expected_episode_reward": 0.865,
+            "max_sum_identity_error": 0.0,
+            "max_step_identity_error": 0.0,
+            "passed": true
+          },
+          {
+            "name": "after_action_none_combined_success",
+            "Ds": [
+              80.0,
+              110.0
+            ],
+            "Ts": [
+              1,
+              2
+            ],
+            "dones": [
+              false,
+              true
+            ],
+            "succs": [
+              false,
+              true
+            ],
+            "step_r": [
+              -0.18000000000000002,
+              1.05625
+            ],
+            "step_r_lat_orig": [
+              -0.18000000000000002,
+              0.05625
+            ],
+            "step_r_nav": [
+              0.0,
+              1.0
+            ],
+            "step_r_lat_unweighted": [
+              -0.2,
+              1.0625
+            ],
+            "sum_r_nav": 1.0,
+            "sum_r_lat": 0.8625,
+            "sum_r_original": 0.8762499999999999,
+            "expected_sum_r_nav": 1.0,
+            "expected_sum_r_lat": 0.8625,
+            "expected_episode_reward": 0.8762500000000001,
+            "max_sum_identity_error": 2.220446049250313e-16,
+            "max_step_identity_error": 2.220446049250313e-16,
+            "passed": true
+          }
+        ],
+        "combined_after_action_none": {
+          "r_combined": 0.72,
+          "rl_combined": -0.18000000000000002,
+          "term_combined": 0.9,
+          "r_nav": 0.0,
+          "r_lat": 0.8,
+          "expected_r_lat": 0.8,
+          "max_error": 1.1102230246251565e-16
+        }
+      }
+    },
+    {
+      "item": 13,
+      "key": "reward_task_total_consistency",
+      "name": "原奖励与任务总量/逐步能耗一致性(实际随机策略回合)",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "episode": {
+          "steps": 200,
+          "success": false,
+          "T": 200,
+          "D": 36821.99853792634,
+          "L": 184.1099926896317,
+          "episode_reward": 0.48575251644832895,
+          "rl_sum": -0.41424748355167107,
+          "term_sum": 0.9,
+          "r_nav_sum": 0.0,
+          "r_lat_sum": 0.5397250182759208,
+          "no_feasible_events": 0,
+          "reward_consistency_errors": {
+            "episode_reward_vs_formula": 2.220446049250313e-16,
+            "episode_reward_vs_components": 2.220446049250313e-16,
+            "sum_r_nav_vs_S": 0.0,
+            "sum_r_lat_vs_1_minus_L_over_400": 0.0,
+            "original_vs_decomposition": 2.220446049250313e-16
+          },
+          "max_step_decomposition_error": 0.0,
+          "max_tx_energy_error_j": 1.3877787807814457e-17,
+          "max_hover_energy_error_j": 7.105427357601002e-15,
+          "max_total_service_energy_error_j": 7.105427357601002e-15,
+          "max_energy_consumed_identity_error_j": 0.0,
+          "max_service_latency_formula_error_ms": 0.0,
+          "initial_remaining_energy_j": 360000.0,
+          "final_remaining_energy_j": 302567.6688694907,
+          "total_service_energy_j": 6231.256160549241,
+          "total_motion_energy_j": 51201.07496996008,
+          "energy_remaining_identity_error": 0.0,
+          "min_remaining_energy_j": 302567.6688694907,
+          "energy_checks": 200,
+          "feasible_problems": 0
+        }
+      }
+    },
+    {
+      "item": 14,
+      "key": "all_forward_backward_update",
+      "name": "四算法前向/反向/更新(合成batch)",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "sac_hybrid": {
+          "params_changed": true,
+          "metrics_finite": true,
+          "loss_q": 0.7198963165283203,
+          "loss_pi": -0.008624030277132988,
+          "alpha_post": 0.0002999099961016327
+        },
+        "ddpg_a": {
+          "actor_changed": true,
+          "critic_changed": true,
+          "metrics_finite": true,
+          "loss_q": 0.39860135316848755,
+          "loss_pi": -0.11796346306800842,
+          "node_range_p": 0.036410436034202576
+        },
+        "ddpg_b": {
+          "actor_changed": true,
+          "critic_changed": true,
+          "metrics_finite": true,
+          "loss_nav": 0.005680286791175604,
+          "loss_lat": 0.5423328876495361,
+          "loss_critic_combo_error": 1.1874362826347351e-08,
+          "q_joint_combo_error": 2.980232241545089e-09,
+          "td_error_nav": 0.08961666375398636,
+          "td_error_lat": 0.9098884463310242,
+          "target_vs_online_max_diff_after_tau": 4.9754977226257324e-05
+        },
+        "ddqn_branch": {
+          "params_changed": true,
+          "metrics_finite": true,
+          "loss_q": 0.09066516160964966,
+          "td_error": 0.39083510637283325,
+          "q_action_range": 0.771722674369812,
+          "branch_grads": {
+            "grad_body": 0.9622809869690276,
+            "grad_value_head": 0.8468901516730812,
+            "grad_mec_adv_head": 0.8034304828255755,
+            "grad_power_adv_head": 0.34082093553021603,
+            "grad_bw_adv_head": 0.25134495590173944
+          },
+          "target_sync_test_at_sync2": true
+        }
+      }
+    },
+    {
+      "item": 15,
+      "key": "checkpoint_save_full_resume",
+      "name": "Checkpoint保存/严格加载/完整恢复(独立smoke)",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "per_algorithm": {
+          "sac_hybrid": {
+            "smoke_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/sac_hybrid_full",
+            "checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/sac_hybrid_full/smoke_ep10.pt",
+            "exists": true,
+            "strict_load": true,
+            "load_max_diff": 0.0,
+            "policy_keys": [
+              "ac",
+              "log_alpha",
+              "q1",
+              "q1t",
+              "q2",
+              "q2t"
+            ],
+            "optimizer_keys": [
+              "opt_alpha",
+              "opt_pi",
+              "opt_q"
+            ],
+            "checkpoint_keys": [
+              "action_dim",
+              "action_space",
+              "algorithm",
+              "alpha",
+              "base_algorithm",
+              "beta",
+              "config",
+              "counters",
+              "d_ref_ms",
+              "env_resume_note",
+              "episode",
+              "episode_end",
+              "episode_start",
+              "epsilon_at_episode",
+              "experiment",
+              "fresh_episode0_seed42",
+              "gamma",
+              "global_step",
+              "hidden_dims",
+              "hist_rows",
+              "hist_sr",
+              "joint_constants",
+              "lambda_hist",
+              "lr_at_episode",
+              "metrics_last",
+              "nstep",
+              "optimizers",
+              "policy",
+              "policy_io",
+              "ppo_buf",
+              "replay",
+              "resumed_from_k12a_ep4000",
+              "reward_config_name",
+              "reward_family",
+              "rng_state",
+              "route",
+              "schema",
+              "smoke",
+              "state_dim",
+              "task_id",
+              "task_name",
+              "task_position",
+              "updates",
+              "variant"
+            ],
+            "episode": 10,
+            "global_step": 873,
+            "updates": 218,
+            "counters": {
+              "critic_updates": 218,
+              "actor_updates": 0,
+              "target_updates": 0
+            },
+            "replay_size": 873,
+            "nstep_ok": null,
+            "hist_sr_ok": true,
+            "rng_ok": true,
+            "fresh_flag": true,
+            "history_rows": 12,
+            "update_rows": 252,
+            "finite": true,
+            "resume_evidence": {
+              "smoke_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/sac_hybrid_full",
+              "checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/sac_hybrid_full/smoke_ep10.pt",
+              "time": "2026-12-31 11:14:50",
+              "passed": true,
+              "elapsed_sec": 37.721806049346924,
+              "returncode": 0,
+              "log": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/sac_hybrid_resume.log",
+              "history_rows_after": 12,
+              "episodes_after": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "prefix_1_10_byte_identical": true,
+              "episodes_1_10_preserved": true,
+              "new_episodes_11_12": true,
+              "checkpoint_episode": 10,
+              "checkpoint_updates": 218,
+              "checkpoint_global_step": 873,
+              "final_updates": 252,
+              "final_global_step": 1010,
+              "updates_increased": true,
+              "global_step_increased": true,
+              "task_ids_match_mapping_ep11_12": true,
+              "log_no_traceback": true
+            },
+            "policy_io": {
+              "actor": "10 MEC logits + 4 Gaussian resource params (normalized [-1,1] u)",
+              "critic": "JointCritic input 159+12 global normalized physical action; twin Q",
+              "outputs": 14,
+              "actor_output_dim": 14
+            },
+            "epsilon_at_episode": null,
+            "lr_at_episode": {
+              "lr_actor": 0.00029954988747186794,
+              "lr_critic": 0.00029954988747186794,
+              "lr_alpha": 0.0003,
+              "learning_rate": 0.00029954988747186794
+            },
+            "task_position": {
+              "last_episode": 10,
+              "next_episode": 11,
+              "last_task_meta": {
+                "episode": "10",
+                "task_order": "920",
+                "task_id": "birmingham_block_4:4909",
+                "task_index": "4909",
+                "round": "1",
+                "round_pos": "9",
+                "map": "birmingham_block_4"
+              }
+            }
+          },
+          "ddqn_branch": {
+            "smoke_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddqn_branch_full",
+            "checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddqn_branch_full/smoke_ep10.pt",
+            "exists": true,
+            "strict_load": true,
+            "load_max_diff": 0.0,
+            "policy_keys": [
+              "q",
+              "qt"
+            ],
+            "optimizer_keys": [
+              "opt"
+            ],
+            "checkpoint_keys": [
+              "action_dim",
+              "action_space",
+              "algorithm",
+              "alpha",
+              "base_algorithm",
+              "beta",
+              "config",
+              "counters",
+              "d_ref_ms",
+              "env_resume_note",
+              "episode",
+              "episode_end",
+              "episode_start",
+              "epsilon_at_episode",
+              "experiment",
+              "fresh_episode0_seed42",
+              "gamma",
+              "global_step",
+              "hidden_dims",
+              "hist_rows",
+              "hist_sr",
+              "joint_constants",
+              "lambda_hist",
+              "lr_at_episode",
+              "metrics_last",
+              "nstep",
+              "optimizers",
+              "policy",
+              "policy_io",
+              "ppo_buf",
+              "replay",
+              "resumed_from_k12a_ep4000",
+              "reward_config_name",
+              "reward_family",
+              "rng_state",
+              "route",
+              "schema",
+              "smoke",
+              "state_dim",
+              "task_id",
+              "task_name",
+              "task_position",
+              "updates",
+              "variant"
+            ],
+            "episode": 10,
+            "global_step": 749,
+            "updates": 186,
+            "counters": {
+              "critic_updates": 186,
+              "actor_updates": 0,
+              "target_updates": 0
+            },
+            "replay_size": 749,
+            "nstep_ok": true,
+            "hist_sr_ok": true,
+            "rng_ok": true,
+            "fresh_flag": true,
+            "history_rows": 12,
+            "update_rows": 220,
+            "finite": true,
+            "resume_evidence": {
+              "smoke_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddqn_branch_full",
+              "checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddqn_branch_full/smoke_ep10.pt",
+              "time": "2026-12-31 11:15:29",
+              "passed": true,
+              "elapsed_sec": 36.0639967918396,
+              "returncode": 0,
+              "log": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddqn_branch_resume.log",
+              "history_rows_after": 12,
+              "episodes_after": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "prefix_1_10_byte_identical": true,
+              "episodes_1_10_preserved": true,
+              "new_episodes_11_12": true,
+              "checkpoint_episode": 10,
+              "checkpoint_updates": 186,
+              "checkpoint_global_step": 749,
+              "final_updates": 220,
+              "final_global_step": 884,
+              "updates_increased": true,
+              "global_step_increased": true,
+              "task_ids_match_mapping_ep11_12": true,
+              "log_no_traceback": true
+            },
+            "policy_io": {
+              "actor": "BranchQNet shared 159-256-256 -> 21 heads (1 value + 10 MEC adv + 4 power adv + 6 bw adv) expanded 240",
+              "outputs": 21,
+              "expanded_q": 240
+            },
+            "epsilon_at_episode": 0.9978619654913728,
+            "lr_at_episode": {
+              "lr_actor": 9.984246061515379e-05,
+              "lr_critic": 9.984246061515379e-05,
+              "lr_alpha": null,
+              "learning_rate": 9.984246061515379e-05
+            },
+            "task_position": {
+              "last_episode": 10,
+              "next_episode": 11,
+              "last_task_meta": {
+                "episode": "10",
+                "task_order": "920",
+                "task_id": "birmingham_block_4:4909",
+                "task_index": "4909",
+                "round": "1",
+                "round_pos": "9",
+                "map": "birmingham_block_4"
+              }
+            }
+          },
+          "ddpg_a": {
+            "smoke_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddpg_a_full",
+            "checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddpg_a_full/smoke_ep10.pt",
+            "exists": true,
+            "strict_load": true,
+            "load_max_diff": 0.0,
+            "policy_keys": [
+              "pi",
+              "pit",
+              "q",
+              "qt"
+            ],
+            "optimizer_keys": [
+              "opt_pi",
+              "opt_q"
+            ],
+            "checkpoint_keys": [
+              "action_dim",
+              "action_space",
+              "algorithm",
+              "alpha",
+              "base_algorithm",
+              "beta",
+              "config",
+              "counters",
+              "d_ref_ms",
+              "env_resume_note",
+              "episode",
+              "episode_end",
+              "episode_start",
+              "epsilon_at_episode",
+              "experiment",
+              "fresh_episode0_seed42",
+              "gamma",
+              "global_step",
+              "hidden_dims",
+              "hist_rows",
+              "hist_sr",
+              "joint_constants",
+              "lambda_hist",
+              "lr_at_episode",
+              "metrics_last",
+              "nstep",
+              "optimizers",
+              "policy",
+              "policy_io",
+              "ppo_buf",
+              "replay",
+              "resumed_from_k12a_ep4000",
+              "reward_config_name",
+              "reward_family",
+              "rng_state",
+              "route",
+              "schema",
+              "smoke",
+              "state_dim",
+              "task_id",
+              "task_name",
+              "task_position",
+              "updates",
+              "variant"
+            ],
+            "episode": 10,
+            "global_step": 546,
+            "updates": 136,
+            "counters": {
+              "critic_updates": 136,
+              "actor_updates": 136,
+              "target_updates": 0
+            },
+            "replay_size": 546,
+            "nstep_ok": null,
+            "hist_sr_ok": true,
+            "rng_ok": true,
+            "fresh_flag": true,
+            "history_rows": 12,
+            "update_rows": 189,
+            "finite": true,
+            "resume_evidence": {
+              "smoke_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddpg_a_full",
+              "checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddpg_a_full/smoke_ep10.pt",
+              "time": "2026-12-31 11:16:06",
+              "passed": true,
+              "elapsed_sec": 45.58378744125366,
+              "returncode": 0,
+              "log": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddpg_a_resume.log",
+              "history_rows_after": 12,
+              "episodes_after": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "prefix_1_10_byte_identical": true,
+              "episodes_1_10_preserved": true,
+              "new_episodes_11_12": true,
+              "checkpoint_episode": 10,
+              "checkpoint_updates": 136,
+              "checkpoint_global_step": 546,
+              "final_updates": 189,
+              "final_global_step": 759,
+              "updates_increased": true,
+              "global_step_increased": true,
+              "task_ids_match_mapping_ep11_12": true,
+              "log_no_traceback": true
+            },
+            "policy_io": {
+              "actor": "JointActorConditional 30 outputs (10 MEC logits + 10 per-node power raw_u + 10 per-node bandwidth raw_u)",
+              "critic": "original single JointCritic",
+              "outputs": 30,
+              "actor_output_dim": 30
+            },
+            "epsilon_at_episode": 0.9978619654913728,
+            "lr_at_episode": {
+              "lr_actor": 5e-05,
+              "lr_critic": 5e-05,
+              "lr_alpha": null,
+              "learning_rate": 5e-05
+            },
+            "task_position": {
+              "last_episode": 10,
+              "next_episode": 11,
+              "last_task_meta": {
+                "episode": "10",
+                "task_order": "920",
+                "task_id": "birmingham_block_4:4909",
+                "task_index": "4909",
+                "round": "1",
+                "round_pos": "9",
+                "map": "birmingham_block_4"
+              }
+            }
+          },
+          "ddpg_b": {
+            "smoke_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddpg_b_full",
+            "checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddpg_b_full/smoke_ep10.pt",
+            "exists": true,
+            "strict_load": true,
+            "load_max_diff": 0.0,
+            "policy_keys": [
+              "pi",
+              "pit",
+              "q",
+              "qt"
+            ],
+            "optimizer_keys": [
+              "opt_pi",
+              "opt_q"
+            ],
+            "checkpoint_keys": [
+              "action_dim",
+              "action_space",
+              "algorithm",
+              "alpha",
+              "base_algorithm",
+              "beta",
+              "config",
+              "counters",
+              "d_ref_ms",
+              "env_resume_note",
+              "episode",
+              "episode_end",
+              "episode_start",
+              "epsilon_at_episode",
+              "experiment",
+              "fresh_episode0_seed42",
+              "gamma",
+              "global_step",
+              "hidden_dims",
+              "hist_rows",
+              "hist_sr",
+              "joint_constants",
+              "lambda_hist",
+              "lr_at_episode",
+              "metrics_last",
+              "nstep",
+              "optimizers",
+              "policy",
+              "policy_io",
+              "ppo_buf",
+              "replay",
+              "resumed_from_k12a_ep4000",
+              "reward_config_name",
+              "reward_family",
+              "rng_state",
+              "route",
+              "schema",
+              "smoke",
+              "state_dim",
+              "task_id",
+              "task_name",
+              "task_position",
+              "updates",
+              "variant"
+            ],
+            "episode": 10,
+            "global_step": 546,
+            "updates": 136,
+            "counters": {
+              "critic_updates": 136,
+              "actor_updates": 136,
+              "target_updates": 0
+            },
+            "replay_size": 546,
+            "nstep_ok": null,
+            "hist_sr_ok": true,
+            "rng_ok": true,
+            "fresh_flag": true,
+            "history_rows": 12,
+            "update_rows": 189,
+            "finite": true,
+            "resume_evidence": {
+              "smoke_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddpg_b_full",
+              "checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddpg_b_full/smoke_ep10.pt",
+              "time": "2026-12-31 11:16:51",
+              "passed": true,
+              "note_pre_history_rows": 12,
+              "elapsed_sec": 41.469956398010254,
+              "returncode": 0,
+              "log": "/data/citynav_mec/runs/p9_k/k12_joint_e/smoke/ddpg_b_resume.log",
+              "history_rows_after": 12,
+              "episodes_after": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "prefix_1_10_byte_identical": true,
+              "episodes_1_10_preserved": true,
+              "new_episodes_11_12": true,
+              "checkpoint_episode": 10,
+              "checkpoint_updates": 136,
+              "checkpoint_global_step": 546,
+              "final_updates": 189,
+              "final_global_step": 759,
+              "updates_increased": true,
+              "global_step_increased": true,
+              "task_ids_match_mapping_ep11_12": true,
+              "log_no_traceback": true
+            },
+            "policy_io": {
+              "actor": "JointActorCritic deterministic 12 outputs (10 MEC logits + 2 resource)",
+              "critic": "DualCritic shared 256-256 two scalar heads Q_nav/Q_lat",
+              "outputs": 12,
+              "actor_output_dim": 12
+            },
+            "epsilon_at_episode": 0.9978619654913728,
+            "lr_at_episode": {
+              "lr_actor": 5e-05,
+              "lr_critic": 5e-05,
+              "lr_alpha": null,
+              "learning_rate": 5e-05
+            },
+            "task_position": {
+              "last_episode": 10,
+              "next_episode": 11,
+              "last_task_meta": {
+                "episode": "10",
+                "task_order": "920",
+                "task_id": "birmingham_block_4:4909",
+                "task_index": "4909",
+                "round": "1",
+                "round_pos": "9",
+                "map": "birmingham_block_4"
+              }
+            }
+          }
+        },
+        "formal_dirs_exist_before_launch": {
+          "sac_hybrid": false,
+          "ddqn_branch": false,
+          "ddpg_a": false,
+          "ddpg_b": false
+        },
+        "smoke_separate_from_formal": true
+      }
+    },
+    {
+      "item": 16,
+      "key": "energy_physical_constraints",
+      "name": "能量模型与物理约束",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "enforce": {
+          "coverage": true,
+          "deadline": true,
+          "energy": true
+        },
+        "physical_constants": {
+          "P_MIN_W": 0.05,
+          "P_MAX_W": 0.2,
+          "B_MIN_HZ": 2000000.0,
+          "B_MAX_HZ": 10000000.0,
+          "d_max_ms": 400.0,
+          "hover_power_w": 168.49,
+          "p_enc_w": 15.0,
+          "extra_uav_ms": 0.00365,
+          "extra_energy_j": 5.475e-05
+        },
+        "env_config_values": {
+          "battery_capacity_wh": 100.0,
+          "initial_energy_j": 360000.0,
+          "d_max_ms": 400.0,
+          "max_steps": 200.0,
+          "enforce_energy": 1.0,
+          "enforce_deadline": 1.0,
+          "enforce_coverage": 1.0
+        },
+        "infeasible_action_test": {
+          "raised": "RuntimeError:infeasible joint action executed: node=0 P=0.05 B=2000000.0 cov=True deadline_ok=False energy_ok=True d_coll=474.9188328408465 E=80.15746253356103",
+          "bad_nodes": 0
+        },
+        "actual_random_episode_checks": {
+          "steps": 200,
+          "max_tx_energy_error_j": 1.3877787807814457e-17,
+          "max_hover_energy_error_j": 7.105427357601002e-15,
+          "max_total_service_energy_error_j": 7.105427357601002e-15,
+          "max_energy_consumed_identity_error_j": 0.0,
+          "max_service_latency_formula_error_ms": 0.0,
+          "energy_remaining_identity_error": 0.0,
+          "feasible_problems": 0
+        }
+      }
+    },
+    {
+      "item": 17,
+      "key": "no_illegal_no_nan",
+      "name": "无非法动作/无NaN/Inf",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "smoke_scan": {
+          "sac_hybrid": {
+            "history_rows": 12,
+            "history_nonfinite": 0,
+            "update_rows": 252,
+            "update_nonfinite": 0,
+            "step_rows": 1010,
+            "step_nonfinite": 0,
+            "illegal_actions": 0,
+            "checkpoint_tensors_checked": 33,
+            "checkpoint_finite": true
+          },
+          "ddqn_branch": {
+            "history_rows": 12,
+            "history_nonfinite": 0,
+            "update_rows": 220,
+            "update_nonfinite": 0,
+            "step_rows": 884,
+            "step_nonfinite": 0,
+            "illegal_actions": 0,
+            "checkpoint_tensors_checked": 24,
+            "checkpoint_finite": true
+          },
+          "ddpg_a": {
+            "history_rows": 12,
+            "history_nonfinite": 0,
+            "update_rows": 189,
+            "update_nonfinite": 0,
+            "step_rows": 759,
+            "step_nonfinite": 0,
+            "illegal_actions": 0,
+            "checkpoint_tensors_checked": 32,
+            "checkpoint_finite": true
+          },
+          "ddpg_b": {
+            "history_rows": 12,
+            "history_nonfinite": 0,
+            "update_rows": 189,
+            "update_nonfinite": 0,
+            "step_rows": 759,
+            "step_nonfinite": 0,
+            "illegal_actions": 0,
+            "checkpoint_tensors_checked": 32,
+            "checkpoint_finite": true
+          }
+        },
+        "continuous_action_legality": {
+          "illegal": 0,
+          "finite": true,
+          "passes": 45
+        }
+      }
+    }
+  ]
+}
