@@ -386,7 +386,7 @@ def build_report(ghv,acceptance,audits,ck_rows,ck_detail):
     for label,key,rev,d in [("Reward","reward_mean",True,4),("SR%","sr_pct",True,2),("成功任务单步时延 L(ms)","L_success_ms",False,2),("训练 SLE","SLE_train",True,4)]:
         arr=sorted([(g,M[g][key]) for g in gs if M[g].get(key) is not None],key=lambda x:x[1],reverse=rev)
         fmt=lambda v: f"{v:.{d}f}"
-        A(f"- {label}: "+" > ".join(f"{g} {fmt(v)}" for g,v in arr))
+        A(f"- {label}: "+(" > " if rev else " < ").join(f"{g} {fmt(v)}" for g,v in arr)+("（越小越优）" if not rev else ""))
     A("")
     A("### 2.2 Ep5001–6000 完整 1000 任务统计（额外统计）"); A("")
     A("| 组别 | Reward mean | Reward std | SR% | L_success(ms) | SLE_train | Mean P(W) | Mean B(MHz) | JointSat95 |")

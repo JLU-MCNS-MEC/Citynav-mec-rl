@@ -1,6 +1,7 @@
 # K12-Joint-C Stage Report — Episode 1500
 
 - Time: 2026-12-31 09:07:44 (Beijing)
+- Running status: completed; progress: PPO-3x256 6000/6000, DDPG-2x256 6000/6000, TD3-2x256 6000/6000 (18000/18000, 100%); ETA: no further training (stage export reconstructed from immutable history rows).
 - Network-depth ablation: PPO-3x256, DDPG-2x256, TD3-2x256 (fresh Ep0->6000; all comparisons include historical 2x/3x groups at full 6000 in final analysis).
 - Stage export reconstructed from immutable per-episode history rows with episode <= 1500 (training completed; exact historical records; window 1001–1500).
 

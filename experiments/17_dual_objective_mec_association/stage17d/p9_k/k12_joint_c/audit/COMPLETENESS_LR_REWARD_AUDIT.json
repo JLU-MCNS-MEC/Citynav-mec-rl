@@ -1,0 +1,164 @@
+{
+  "time": "2026-12-31 09:10:33",
+  "completeness_K12C": {
+    "ppo": {
+      "rows": 6000,
+      "unique": 6000,
+      "contiguous_1_6000": true,
+      "task_mismatch": 0,
+      "done_episode": 6000,
+      "fresh_origin": true,
+      "effective_route": "C",
+      "effective_start": 0,
+      "effective_end": 6000,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "expected_hidden": [
+        256,
+        256,
+        256
+      ],
+      "history_sha256": "6ab1ce12b80d9d28148760a349db54515324e491078ef769edc58bfb8ab5f11f"
+    },
+    "ddpg": {
+      "rows": 6000,
+      "unique": 6000,
+      "contiguous_1_6000": true,
+      "task_mismatch": 0,
+      "done_episode": 6000,
+      "fresh_origin": true,
+      "effective_route": "C",
+      "effective_start": 0,
+      "effective_end": 6000,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "expected_hidden": [
+        256,
+        256
+      ],
+      "history_sha256": "c9885addaef2a9d07dccf669e1db8c5c3bb5c060d0cbd9813e8b5582d2cb0712"
+    },
+    "td3": {
+      "rows": 6000,
+      "unique": 6000,
+      "contiguous_1_6000": true,
+      "task_mismatch": 0,
+      "done_episode": 6000,
+      "fresh_origin": true,
+      "effective_route": "C",
+      "effective_start": 0,
+      "effective_end": 6000,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "expected_hidden": [
+        256,
+        256
+      ],
+      "history_sha256": "2e01f445a8e928ea17a5af6371974c2bdd33fb3062a424e19f56ce99a0e7dc1d"
+    }
+  },
+  "lr_epsilon_K12C": {
+    "ppo": {
+      "rows_checked": 6000,
+      "max_abs_error": 0.0,
+      "bad_rows": 0,
+      "epsilon_bad_rows": 0,
+      "all_exact": true,
+      "last_lr_actor": 9.999999999999999e-05,
+      "last_lr_critic": 9.999999999999999e-05,
+      "last_epsilon": null
+    },
+    "ddpg": {
+      "rows_checked": 6000,
+      "max_abs_error": 0.0,
+      "bad_rows": 0,
+      "epsilon_bad_rows": 0,
+      "all_exact": true,
+      "last_lr_actor": 5e-05,
+      "last_lr_critic": 5e-05,
+      "last_epsilon": 0.05
+    },
+    "td3": {
+      "rows_checked": 6000,
+      "max_abs_error": 0.0,
+      "bad_rows": 0,
+      "epsilon_bad_rows": 0,
+      "all_exact": true,
+      "last_lr_actor": 0.0001,
+      "last_lr_critic": 0.0001,
+      "last_epsilon": 0.05
+    }
+  },
+  "reward_identity_K12C": {
+    "ppo": {
+      "rows": 6000,
+      "max_abs_error": 6.661338147750939e-16,
+      "abnormal": 0,
+      "missing": 0,
+      "pass": true
+    },
+    "ddpg": {
+      "rows": 6000,
+      "max_abs_error": 6.661338147750939e-16,
+      "abnormal": 0,
+      "missing": 0,
+      "pass": true
+    },
+    "td3": {
+      "rows": 6000,
+      "max_abs_error": 4.440892098500626e-16,
+      "abnormal": 0,
+      "missing": 0,
+      "pass": true
+    }
+  },
+  "historical_groups_traceability": {
+    "PPO-2x256": {
+      "rows": 6000,
+      "unique": 6000,
+      "first_ep": 1,
+      "last_ep": 6000,
+      "source_note": "K12-A Ep1-4000 + K12-B full-state continuation Ep4001-6000 (merged6000)",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-PPO-Continue6000",
+      "history_sha256_now": "ca5592416ee7acf37cdc76f55e6542917535e6a6962c13dfd6acf9252275f63b",
+      "history_sha256_B_final_audit": "ca5592416ee7acf37cdc76f55e6542917535e6a6962c13dfd6acf9252275f63b",
+      "unchanged_vs_B_audit": true,
+      "B_route_b_all_checks_pass": true,
+      "B_route_b_prefix_bytes": true
+    },
+    "DDPG-3x256": {
+      "rows": 6000,
+      "unique": 6000,
+      "first_ep": 1,
+      "last_ep": 6000,
+      "source_note": "K12-A Ep1-4000 + K12-B full-state continuation Ep4001-6000 (merged6000)",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DDPG-Continue6000",
+      "history_sha256_now": "ace34b955d87ff2d4c7b72cafe2806fdf166a743ed47f60b244552fdbf522ae5",
+      "history_sha256_B_final_audit": "ace34b955d87ff2d4c7b72cafe2806fdf166a743ed47f60b244552fdbf522ae5",
+      "unchanged_vs_B_audit": true,
+      "B_route_b_all_checks_pass": true,
+      "B_route_b_prefix_bytes": true
+    },
+    "TD3-3x256": {
+      "rows": 6000,
+      "unique": 6000,
+      "first_ep": 1,
+      "last_ep": 6000,
+      "source_note": "K12-A Ep1-4000 + K12-B full-state continuation Ep4001-6000 (merged6000)",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-TD3-Continue6000",
+      "history_sha256_now": "3da0abd48f3d70a077fca739f1cfb7b5d9b71ae312f340687254edc39ee5630f",
+      "history_sha256_B_final_audit": "3da0abd48f3d70a077fca739f1cfb7b5d9b71ae312f340687254edc39ee5630f",
+      "unchanged_vs_B_audit": true,
+      "B_route_b_all_checks_pass": true,
+      "B_route_b_prefix_bytes": true
+    }
+  },
+  "all_pass": true
+}

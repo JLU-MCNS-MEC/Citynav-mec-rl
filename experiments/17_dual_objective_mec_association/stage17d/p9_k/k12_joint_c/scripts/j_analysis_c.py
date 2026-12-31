@@ -151,7 +151,7 @@ def main():
         if rev: lst.sort(key=lambda x:x[1] if x[1] is not None else -1e9,reverse=True)
         else: lst.sort(key=lambda x:x[1] if x[1] is not None else 1e9)
         return " > ".join(f"{g} {fmt(v,d)}" for g,v in lst)
-    L=["# K12-Joint-C Analysis Summary (Six Depth Groups, Full 6000 Episodes)", "",f"- Time: {jc.now_bjt()} (Beijing)","- Six groups: PPO/DDPG/TD3 × two network depths. Historical groups = K12-Joint-A Ep1–4000 + K12-Joint-B full-state continuation Ep4001–6000 (merged6000); new K12-C groups = continuous fresh Ep0→6000. Training-only basic statistics; no closed-loop.", "",
+    L=["# K12-Joint-C Analysis Summary (Six Depth Groups, Full 6000 Episodes)", "",f"- Time: {jc.now_bjt()} (Beijing)","- Running status: completed; progress: all three new algorithms 6000/6000 each and 18000/18000 total (100%); six depth groups full Ep1–6000 analyzed; ETA: deliverable complete (no further training).","- Six groups: PPO/DDPG/TD3 × two network depths. Historical groups = K12-Joint-A Ep1–4000 + K12-Joint-B full-state continuation Ep4001–6000 (merged6000); new K12-C groups = continuous fresh Ep0→6000. Training-only basic statistics; no closed-loop.", "",
        "## Final last-500 (Ep5501–6000) ranking", "", f"- Reward: {rank_line('','reward_mean')}", f"- SR%: {rank_line('','sr_pct')}", f"- L_success(ms): {rank_line('','L_success_ms',rev=False, d=2)}", f"- SLE_train: {rank_line('','SLE_train')}", f"- JointSat95: {rank_line('','joint_sat95',d=4)}", "",
        "| Group | Depth | Source | Last500 Reward | Reward std | SR% | L(ms) | SLE | MeanP(W) | MeanB(MHz) | PowerSat95 | BwSat95 | JointSat95 | MaxNodeShare | Entropy |","|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for g in GROUPS:
