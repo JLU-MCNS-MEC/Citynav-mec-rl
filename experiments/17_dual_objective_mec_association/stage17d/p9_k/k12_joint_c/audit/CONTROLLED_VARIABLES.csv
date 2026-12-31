@@ -1,0 +1,74 @@
+algorithm,variable,historical_value,new_K12C_value,unchanged,evidence
+ppo,hidden_dims,"[256, 256]","[256, 256, 256]",False,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,start_episode,0,0,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,episodes,6000,6000,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,seed,42,42,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,gamma,1.0,1.0,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,state_dim,159,159,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,action_space,"joint_3var (m,P,B; P[0.05,0.2]W; B[2,10]MHz)",same,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,reward,K10-A G=0.1*S+0.9*(1-L/400); alpha0.1 beta0.9 denom400 gamma1,same,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,tasks_mapping,1000 tasks × 6 rounds; SHA b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642,same; SHA b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,lr_start,0.0005,0.0005,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,lr_end,0.0001,0.0001,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,lr_schedule_episodes,4000,4000,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,ppo_rollout,2048,2048,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,ppo_minibatch,128,128,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,ppo_epochs,4,4,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,ppo_clip,0.2,0.2,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,ppo_entropy,0.001,0.001,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,ppo_gae_lambda,0.99,0.99,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,ppo_target_kl,0.02,0.02,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,value_loss_coef,0.5,0.5,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,grad_clip_norm,1.0,1.0,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,save_every,100,100,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,optimizer,Adam,Adam,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,activation,ReLU,ReLU,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,lr_policy,5e-4->1e-4 linear over4000 episodes; Ep4001-6000 floor1e-4,same,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ppo,backbone_sharing,single shared ActorCritic trunk (159->hidden->heads),"same shared trunk, extended depth 159->256->256->256",True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,hidden_dims,"[256, 256, 256]","[256, 256]",False,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,start_episode,0,0,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,episodes,6000,6000,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,seed,42,42,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,gamma,1.0,1.0,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,state_dim,159,159,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,action_space,"joint_3var (m,P,B; P[0.05,0.2]W; B[2,10]MHz)",same,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,reward,K10-A G=0.1*S+0.9*(1-L/400); alpha0.1 beta0.9 denom400 gamma1,same,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,tasks_mapping,1000 tasks × 6 rounds; SHA b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642,same; SHA b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,fixed_lr,5e-05,5e-05,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,batch_size,64,64,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,warmup,2000,2000,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,update_every,4,4,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,replay_cap,50000,50000,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,tau,0.005,0.005,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,epsilon_start,1.0,1.0,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,epsilon_end,0.05,0.05,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,epsilon_schedule_episodes,4000,4000,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,grad_clip_norm,1.0,1.0,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,save_every,100,100,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,optimizer,Adam,Adam,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+ddpg,activation,ReLU,ReLU,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,hidden_dims,"[256, 256, 256]","[256, 256]",False,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,start_episode,0,0,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,episodes,6000,6000,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,seed,42,42,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,gamma,1.0,1.0,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,state_dim,159,159,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,action_space,"joint_3var (m,P,B; P[0.05,0.2]W; B[2,10]MHz)",same,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,reward,K10-A G=0.1*S+0.9*(1-L/400); alpha0.1 beta0.9 denom400 gamma1,same,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,tasks_mapping,1000 tasks × 6 rounds; SHA b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642,same; SHA b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,fixed_lr,0.0001,0.0001,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,batch_size,128,128,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,warmup,2000,2000,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,update_every,4,4,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,replay_cap,50000,50000,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,tau,0.005,0.005,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,policy_delay,2,2,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,epsilon_start,1.0,1.0,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,epsilon_end,0.05,0.05,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,epsilon_schedule_episodes,4000,4000,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,target_noise_std,0.2,0.2,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,target_noise_clip,0.5,0.5,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,grad_clip_norm,1.0,1.0,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,save_every,100,100,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,optimizer,Adam,Adam,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows
+td3,activation,ReLU,ReLU,True,K12-Joint-A config + K12-Joint-B effective_config + actual history rows

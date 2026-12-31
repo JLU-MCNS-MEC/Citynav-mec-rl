@@ -1,0 +1,780 @@
+{
+  "experiment_name": "K12-Joint-C",
+  "title": "K12-Joint-C — Network Depth Ablation for Joint MEC Association, Transmit Power and Bandwidth Optimization",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k12_joint_c",
+  "server_log_root": "/data/citynav_mec/logs/p9_k/k12_joint_c",
+  "source_k12a_root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_a",
+  "source_k12b_root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_b",
+  "source_k12a_reference_commit": "bef20c2e999ced9dfa53328c4b68988af76a4bfa",
+  "source_k12b_reference_commit": "284045efe77054276b8e43187541495db6ce716c",
+  "stage_dirs": {
+    "smoke": "/data/citynav_mec/runs/p9_k/k12_joint_c/smoke",
+    "ops": "/data/citynav_mec/runs/p9_k/k12_joint_c/ops",
+    "runs": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs"
+  },
+  "common": {
+    "state_dim": 159,
+    "n_mec": 10,
+    "n_joint_actions": 240,
+    "mec_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "reward": {
+      "config_name": "K10-A",
+      "alpha": 0.1,
+      "beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "formula": "R_i=0.1*S_i+0.9*(1-L_i/400); L_i=D_i/T_i; zero-service failure G_i=0",
+      "implementation": "k11_common.make_k11_reward / k10_common.K10Reward unchanged"
+    },
+    "expert_order": [
+      "small",
+      "medium",
+      "ts",
+      "tm",
+      "large"
+    ],
+    "action_space": "joint (m_t, P_t, B_t): m in 10 MEC nodes; P in [0.05,0.20] W; B in [2,10] MHz"
+  },
+  "joint_action": {
+    "n_mec": 10,
+    "P_MIN_W": 0.05,
+    "P_MAX_W": 0.2,
+    "P_REF_W": 0.1,
+    "B_MIN_HZ": 2000000.0,
+    "B_MAX_HZ": 10000000.0,
+    "B_REF_HZ": 5000000.0,
+    "P_SET_W": [
+      0.05,
+      0.1,
+      0.15,
+      0.2
+    ],
+    "B_SET_MHZ": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      10
+    ],
+    "B_SET_HZ": [
+      2000000.0,
+      4000000.0,
+      5000000.0,
+      6000000.0,
+      8000000.0,
+      10000000.0
+    ],
+    "n_power": 4,
+    "n_bandwidth": 6,
+    "n_joint_actions": 240,
+    "encoding": "action_id = mec_index*24 + power_index*6 + bandwidth_index",
+    "continuous_mapping": "u_P,u_B in [-1,1] from tanh; conditional feasible interval [P_lo(node),P_MAX], [B_lo(node),B_MAX] per selected MEC; intended global P=0.125+0.075*u_P, B=6e6+4e6*u_B recorded separately",
+    "sat95_thresholds": {
+      "power_w": 0.19,
+      "bandwidth_hz": 9500000.0
+    },
+    "sat90_thresholds": {
+      "power_w": 0.18,
+      "bandwidth_hz": 9000000.0
+    },
+    "sat99_thresholds": {
+      "power_w": 0.198,
+      "bandwidth_hz": 9900000.0
+    }
+  },
+  "training_data": {
+    "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_c/configs/train1000_tasks.json",
+    "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+    "mapping_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_c/configs/episode_task_mapping_6000.csv",
+    "mapping_sha256": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642",
+    "env_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+    "pool_version": "stage14r",
+    "deployment_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json",
+    "predictor_sha": {
+      "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+      "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+    },
+    "target_prefix_episodes": 4000,
+    "mapping_note": "Exact copy of K12-Joint-A/B official 1000-task × 6-round mapping; all C algorithms fresh Ep0->6000 use rows 1..6000 in identical order.",
+    "task_rounds": 6,
+    "n_tasks": 1000,
+    "episodes": 6000
+  },
+  "algorithms": {
+    "ppo": {
+      "id": "ppo_c_3x256",
+      "algorithm": "ppo",
+      "task_name": "K12-Joint-C-PPO-3x256",
+      "label": "PPO-3x256",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-PPO-3x256",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "learning_rate": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+      "lr_start": 0.0005,
+      "lr_end": 0.0001,
+      "lr_schedule_episodes": 4000,
+      "ppo_rollout": 2048,
+      "ppo_minibatch": 128,
+      "ppo_epochs": 4,
+      "ppo_clip": 0.2,
+      "ppo_entropy": 0.001,
+      "ppo_gae_lambda": 0.99,
+      "ppo_target_kl": 0.02,
+      "value_loss_coef": 0.5,
+      "gamma": 1.0,
+      "grad_clip_norm": 1.0,
+      "seed": 42,
+      "save_every": 100,
+      "checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "route": "C",
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "origin": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+      "historical_comparison": {
+        "k12a_task_name": "K12-Joint-A-PPO-LR5-Decay",
+        "k12b_task_name": "K12-Joint-B-PPO-Continue6000",
+        "historical_hidden_dims": [
+          256,
+          256
+        ],
+        "new_hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "only_active_change": "hidden_dims"
+      }
+    },
+    "ddpg": {
+      "id": "ddpg_c_2x256",
+      "algorithm": "ddpg",
+      "task_name": "K12-Joint-C-DDPG-2x256",
+      "label": "DDPG-2x256",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "fixed_lr": 5e-05,
+      "batch_size": 64,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "grad_clip_norm": 1.0,
+      "seed": 42,
+      "save_every": 100,
+      "checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "route": "C",
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "origin": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+      "historical_comparison": {
+        "k12a_task_name": "K12-Joint-A-DDPG-D2-B64",
+        "k12b_task_name": "K12-Joint-B-DDPG-Continue6000",
+        "historical_hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "new_hidden_dims": [
+          256,
+          256
+        ],
+        "only_active_change": "hidden_dims"
+      }
+    },
+    "td3": {
+      "id": "td3_c_2x256",
+      "algorithm": "td3",
+      "task_name": "K12-Joint-C-TD3-2x256",
+      "label": "TD3-2x256",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-TD3-2x256",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "fixed_lr": 0.0001,
+      "batch_size": 128,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "policy_delay": 2,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "target_noise_std": 0.2,
+      "target_noise_clip": 0.5,
+      "grad_clip_norm": 1.0,
+      "seed": 42,
+      "save_every": 100,
+      "checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "route": "C",
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "origin": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+      "historical_comparison": {
+        "k12a_task_name": "K12-Joint-A-TD3-T0",
+        "k12b_task_name": "K12-Joint-B-TD3-Continue6000",
+        "historical_hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "new_hidden_dims": [
+          256,
+          256
+        ],
+        "only_active_change": "hidden_dims"
+      }
+    }
+  },
+  "training_tasks": [
+    {
+      "id": "ppo_c_3x256",
+      "algorithm": "ppo",
+      "task_name": "K12-Joint-C-PPO-3x256",
+      "label": "PPO-3x256",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-PPO-3x256",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "learning_rate": "linear_decay_5e-4_to_1e-4_over_4000_then_1e-4",
+      "lr_start": 0.0005,
+      "lr_end": 0.0001,
+      "lr_schedule_episodes": 4000,
+      "ppo_rollout": 2048,
+      "ppo_minibatch": 128,
+      "ppo_epochs": 4,
+      "ppo_clip": 0.2,
+      "ppo_entropy": 0.001,
+      "ppo_gae_lambda": 0.99,
+      "ppo_target_kl": 0.02,
+      "value_loss_coef": 0.5,
+      "gamma": 1.0,
+      "grad_clip_norm": 1.0,
+      "seed": 42,
+      "save_every": 100,
+      "checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "route": "C",
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "origin": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+      "historical_comparison": {
+        "k12a_task_name": "K12-Joint-A-PPO-LR5-Decay",
+        "k12b_task_name": "K12-Joint-B-PPO-Continue6000",
+        "historical_hidden_dims": [
+          256,
+          256
+        ],
+        "new_hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "only_active_change": "hidden_dims"
+      }
+    },
+    {
+      "id": "ddpg_c_2x256",
+      "algorithm": "ddpg",
+      "task_name": "K12-Joint-C-DDPG-2x256",
+      "label": "DDPG-2x256",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "fixed_lr": 5e-05,
+      "batch_size": 64,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "grad_clip_norm": 1.0,
+      "seed": 42,
+      "save_every": 100,
+      "checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "route": "C",
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "origin": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+      "historical_comparison": {
+        "k12a_task_name": "K12-Joint-A-DDPG-D2-B64",
+        "k12b_task_name": "K12-Joint-B-DDPG-Continue6000",
+        "historical_hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "new_hidden_dims": [
+          256,
+          256
+        ],
+        "only_active_change": "hidden_dims"
+      }
+    },
+    {
+      "id": "td3_c_2x256",
+      "algorithm": "td3",
+      "task_name": "K12-Joint-C-TD3-2x256",
+      "label": "TD3-2x256",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-TD3-2x256",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "fixed_lr": 0.0001,
+      "batch_size": 128,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "policy_delay": 2,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "target_noise_std": 0.2,
+      "target_noise_clip": 0.5,
+      "grad_clip_norm": 1.0,
+      "seed": 42,
+      "save_every": 100,
+      "checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "route": "C",
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "origin": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+      "historical_comparison": {
+        "k12a_task_name": "K12-Joint-A-TD3-T0",
+        "k12b_task_name": "K12-Joint-B-TD3-Continue6000",
+        "historical_hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "new_hidden_dims": [
+          256,
+          256
+        ],
+        "only_active_change": "hidden_dims"
+      }
+    }
+  ],
+  "historical_baseline_groups": {
+    "PPO-2x256": {
+      "algorithm": "ppo",
+      "depth": 2,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "source": "K12-Joint-A PPO-LR5-Decay Ep1-4000 + K12-Joint-B PPO-Continue6000 Ep4001-6000 (full-state continuation; merged 6000)",
+      "history_path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-PPO-Continue6000/history.jsonl"
+    },
+    "DDPG-3x256": {
+      "algorithm": "ddpg",
+      "depth": 3,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "source": "K12-Joint-A DDPG-D2-B64 Ep1-4000 + K12-Joint-B DDPG-Continue6000 Ep4001-6000 (full-state continuation; merged 6000)",
+      "history_path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DDPG-Continue6000/history.jsonl"
+    },
+    "TD3-3x256": {
+      "algorithm": "td3",
+      "depth": 3,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "source": "K12-Joint-A TD3-T0 Ep1-4000 + K12-Joint-B TD3-Continue6000 Ep4001-6000 (full-state continuation; merged 6000)",
+      "history_path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-TD3-Continue6000/history.jsonl"
+    },
+    "PPO-3x256": {
+      "algorithm": "ppo",
+      "depth": 3,
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "source": "K12-Joint-C new fresh Ep0->6000",
+      "history_path": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-PPO-3x256/history.jsonl"
+    },
+    "DDPG-2x256": {
+      "algorithm": "ddpg",
+      "depth": 2,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "source": "K12-Joint-C new fresh Ep0->6000",
+      "history_path": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256/history.jsonl"
+    },
+    "TD3-2x256": {
+      "algorithm": "td3",
+      "depth": 2,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "source": "K12-Joint-C new fresh Ep0->6000",
+      "history_path": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-TD3-2x256/history.jsonl"
+    }
+  },
+  "comparison_definitions": {
+    "depth_pairs": {
+      "PPO": [
+        "PPO-2x256",
+        "PPO-3x256"
+      ],
+      "DDPG": [
+        "DDPG-3x256",
+        "DDPG-2x256"
+      ],
+      "TD3": [
+        "TD3-3x256",
+        "TD3-2x256"
+      ]
+    },
+    "unified_2x256": [
+      "PPO-2x256",
+      "DDPG-2x256",
+      "TD3-2x256"
+    ],
+    "unified_3x256": [
+      "PPO-3x256",
+      "DDPG-3x256",
+      "TD3-3x256"
+    ],
+    "final_ranking_metric": "mean episode_reward over Ep5501-6000",
+    "extra_full_last1000": "Ep5001-6000",
+    "windows_500": [
+      [
+        1,
+        500
+      ],
+      [
+        501,
+        1000
+      ],
+      [
+        1001,
+        1500
+      ],
+      [
+        1501,
+        2000
+      ],
+      [
+        2001,
+        2500
+      ],
+      [
+        2501,
+        3000
+      ],
+      [
+        3001,
+        3500
+      ],
+      [
+        3501,
+        4000
+      ],
+      [
+        4001,
+        4500
+      ],
+      [
+        4501,
+        5000
+      ],
+      [
+        5001,
+        5500
+      ],
+      [
+        5501,
+        6000
+      ]
+    ],
+    "historical_vs_new_note": "Historical groups use K12-Joint-A Ep1-4000 + K12-Joint-B full-state continuation Ep4001-6000 (merged6000); new K12-C groups are continuous fresh Ep0->6000. Continuation config audit included."
+  },
+  "scope": {
+    "type": "network depth ablation; only PPO/DDPG/TD3; fresh Ep0->6000 each",
+    "new_algorithms": [
+      "ppo",
+      "ddpg",
+      "td3"
+    ],
+    "new_hidden_dims": {
+      "ppo": [
+        256,
+        256,
+        256
+      ],
+      "ddpg": [
+        256,
+        256
+      ],
+      "td3": [
+        256,
+        256
+      ]
+    },
+    "episodes_per_algorithm": {
+      "ppo": 6000,
+      "ddpg": 6000,
+      "td3": 6000
+    },
+    "total_new_episodes": 18000,
+    "fresh_from_episode0": true,
+    "seed": 42,
+    "closed_loop_eval": false,
+    "dev300": false,
+    "c1": false,
+    "val_seen": false,
+    "val_unseen": false,
+    "test": false,
+    "fixed_max_resource_training": false,
+    "average_resource_constraints": false,
+    "resource_penalties": false,
+    "new_reward_terms": false,
+    "extra_ppo_improvement": false,
+    "hyperparameter_search": false,
+    "new_attention_residual_layernorm": false,
+    "full_counterfactual_diagnostic": false,
+    "deterministic_offline_policy_diagnostic": false,
+    "basic_training_statistics_and_plots_only": true,
+    "retrain_experts": false,
+    "retrain_predictors": false,
+    "other_experiments_untouched": true,
+    "no_new_sac_dqn_ddqn_training": true,
+    "no_extra_seeds": true
+  },
+  "startup_policy": {
+    "max_total_own_processes_this_experiment": 3,
+    "max_own_processes_per_gpu": null,
+    "per_gpu_policy": "memory-aware: multiple own C processes per GPU allowed when free memory headroom permits; never touch other experiments/users",
+    "free_memory_threshold_mib_first_own_on_gpu": 13000,
+    "free_memory_threshold_mib_additional": 12000,
+    "stagger_seconds_same_gpu": 30,
+    "one_launch_per_loop": true,
+    "retries_max": 8,
+    "retry_after_seconds": 45,
+    "recommended_initial_mapping": {
+      "gpu0": [
+        "ppo"
+      ],
+      "gpu1": [
+        "ddpg"
+      ],
+      "gpu2": [
+        "td3"
+      ]
+    },
+    "actual_dynamic": "choose GPU by current nvidia-smi free memory and existing processes; GPU0/1/2 may run multiple own C tasks if headroom allows; no waiting for other experiments to finish",
+    "do_not_kill_other_users_or_experiments": true,
+    "no_batch_network_reduction": true,
+    "map_location_cpu": true
+  },
+  "reporting": {
+    "interval_minutes": 30,
+    "watchdog_interval_seconds": 300,
+    "stuck_minutes": 45
+  },
+  "expected_new_config": {
+    "ppo": {
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "lr_start": 0.0005,
+      "lr_end": 0.0001,
+      "lr_schedule_episodes": 4000,
+      "post4000_lr_floor": 0.0001,
+      "batch_minibatch": 128,
+      "rollout": 2048,
+      "epochs": 4,
+      "clip": 0.2,
+      "entropy": 0.001,
+      "gae_lambda": 0.99,
+      "target_kl": 0.02,
+      "value_loss_coef": 0.5,
+      "gamma": 1.0,
+      "grad_clip_norm": 1.0,
+      "seed": 42
+    },
+    "ddpg": {
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "fixed_lr": 5e-05,
+      "batch_size": 64,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "eps_start": 1.0,
+      "eps_end": 0.05,
+      "eps_schedule_episodes": 4000,
+      "grad_clip_norm": 1.0,
+      "seed": 42
+    },
+    "td3": {
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "fixed_lr": 0.0001,
+      "batch_size": 128,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "policy_delay": 2,
+      "target_noise_std": 0.2,
+      "target_noise_clip": 0.5,
+      "eps_start": 1.0,
+      "eps_end": 0.05,
+      "eps_schedule_episodes": 4000,
+      "grad_clip_norm": 1.0,
+      "seed": 42
+    }
+  }
+}
