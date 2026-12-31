@@ -1,0 +1,124 @@
+{
+  "source_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e/configs/config.json",
+  "new_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e_branch6000/configs/config.json",
+  "algorithm": "ddqn_branch",
+  "termination_and_identity_changes": {
+    "route": {
+      "original_E": "E",
+      "new": "E6000"
+    },
+    "mode": {
+      "original_E": "fresh_ep0",
+      "new": "continuation_ep4000_to_6000"
+    },
+    "episodes": {
+      "original_E": 4000,
+      "new": 6000
+    },
+    "start_episode": {
+      "original_E": 0,
+      "new": 4000
+    },
+    "end_episode": {
+      "original_E": 4000,
+      "new": 6000
+    },
+    "new_episodes_target": {
+      "original_E": 4000,
+      "new": 2000
+    },
+    "checkpoints": {
+      "original_E": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000
+      ],
+      "new": [
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ]
+    },
+    "task_name": {
+      "original_E": "K12-Joint-E-DDQN-Branch",
+      "new": "K12-Joint-E-DDQN-Branch-6000"
+    },
+    "modification": {
+      "original_E": "Action-branching structured joint Q network: shared 159->256->256 ReLU, Value head 1 + MEC advantage head 10 + Power advantage head 4 + Bandwidth advantage head 6 = 21 outputs; per-branch mean-centered advantages; Q(s,m,p,b)=V+Am_c+Ap_c+Ab_c broadcast [B,10,4,6] flattened in original action_id=24*m+6*p+b order to 240; final feasible 240 mask; uniform legal random exploration; greedy argmax over feasible 240; true Double DQN online-selected next action and target evaluation; no standard DQN fallback/PER/new reward",
+      "new": "Action-branching structured joint Q network: shared 159->256->256 ReLU, Value head 1 + MEC advantage head 10 + Power advantage head 4 + Bandwidth advantage head 6 = 21 outputs; per-branch mean-centered advantages; Q(s,m,p,b)=V+Am_c+Ap_c+Ab_c broadcast [B,10,4,6] flattened in original action_id=24*m+6*p+b order to 240; final feasible 240 mask; uniform legal random exploration; greedy argmax over feasible 240; true Double DQN online-selected next action and target evaluation; no standard DQN fallback/PER/new reward; continuation from original K12-Joint-E DDQN-Branch Ep4000 full state with unchanged algorithm/hyperparameters; only training termination extended to Ep6000"
+    }
+  },
+  "algorithm_hyperparameter_diffs": {},
+  "restricted_params_audited": [
+    "activation",
+    "algorithm",
+    "base_algorithm",
+    "batch_size",
+    "double_dqn",
+    "epsilon_end",
+    "epsilon_schedule_episodes",
+    "epsilon_start",
+    "fixed_lr",
+    "gamma",
+    "grad_clip_norm",
+    "hidden_dims",
+    "id",
+    "label",
+    "lr_end",
+    "lr_schedule_episodes",
+    "lr_start",
+    "n_step",
+    "optimizer",
+    "replay_cap",
+    "save_every",
+    "seed",
+    "standard_dqn",
+    "target_sync_steps",
+    "tau",
+    "update_every",
+    "variant",
+    "warmup"
+  ],
+  "unchanged_hyperparameters": {
+    "activation": "ReLU",
+    "algorithm": "ddqn_branch",
+    "base_algorithm": "ddqn",
+    "batch_size": 128,
+    "double_dqn": true,
+    "epsilon_end": 0.05,
+    "epsilon_schedule_episodes": 4000,
+    "epsilon_start": 1.0,
+    "fixed_lr": null,
+    "gamma": 1.0,
+    "grad_clip_norm": 1.0,
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "id": "ddqn_branch",
+    "label": "DDQN-Branch",
+    "lr_end": 3e-05,
+    "lr_schedule_episodes": 4000,
+    "lr_start": 0.0001,
+    "n_step": 5,
+    "optimizer": "Adam",
+    "replay_cap": 50000,
+    "save_every": 100,
+    "seed": 42,
+    "standard_dqn": false,
+    "target_sync_steps": 200,
+    "tau": 0.005,
+    "update_every": 4,
+    "variant": "ddqn_branch",
+    "warmup": 2000
+  },
+  "verdict": "only termination/start/checkpoint-list/identity metadata changed; all algorithm hyperparameters identical"
+}

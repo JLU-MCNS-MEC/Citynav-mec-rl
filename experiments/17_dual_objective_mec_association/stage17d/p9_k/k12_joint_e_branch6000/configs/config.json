@@ -1,0 +1,398 @@
+{
+  "experiment_name": "K12-Joint-E-Branch-6000",
+  "title": "K12-Joint-E-Branch-6000: DDQN-Branch continuation (4001-6000) and DQN-Branch fresh (1-6000) Action Branching training, Dev-300 C1 and Val-Seen closed-loop evaluation",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000",
+  "server_log_root": "/data/citynav_mec/logs/p9_k/k12_joint_e_branch6000",
+  "common": {
+    "state_dim": 159,
+    "n_mec": 10,
+    "p_min_w": 0.05,
+    "p_max_w": 0.2,
+    "b_min_hz": 2000000.0,
+    "b_max_hz": 10000000.0,
+    "p_set_w": [
+      0.05,
+      0.1,
+      0.15,
+      0.2
+    ],
+    "b_set_mhz": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      10
+    ],
+    "seed": 42,
+    "gamma": 1.0,
+    "reward": "K10-A"
+  },
+  "joint_action": {
+    "n_mec": 10,
+    "n_power": 4,
+    "n_bw": 6,
+    "n_joint_actions": 240,
+    "encoding": "id=24*m+6*p+b",
+    "p_min_w": 0.05,
+    "p_max_w": 0.2,
+    "b_min_hz": 2000000.0,
+    "b_max_hz": 10000000.0
+  },
+  "training_data": {
+    "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e_sac6000/configs/train1000_tasks.json",
+    "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+    "mapping_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e_sac6000/configs/episode_task_mapping_6000.csv",
+    "mapping_sha256": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642",
+    "env_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+    "pool_version": "stage14r",
+    "deployment_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json",
+    "predictor_sha": {
+      "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+      "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+    },
+    "target_prefix_episodes": 4000,
+    "mapping_note": "Exact copy of K12-A/B/C 1000-task x6-round mapping; 4000-episode runs use first 4000 rows, 6000-episode runs rows1..6000, identical order",
+    "task_rounds": 6,
+    "n_tasks": 1000,
+    "episodes": 6000
+  },
+  "training_tasks": [
+    {
+      "id": "ddqn_branch",
+      "task_name": "K12-Joint-E-DDQN-Branch-6000",
+      "algorithm": "ddqn_branch",
+      "label": "DDQN-Branch",
+      "route": "E6000",
+      "mode": "continuation_ep4000_to_6000",
+      "episodes": 6000,
+      "start_episode": 4000,
+      "end_episode": 6000,
+      "new_episodes_target": 2000,
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000"
+    },
+    {
+      "id": "dqn_branch",
+      "task_name": "K12-Joint-E-DQN-Branch-6000",
+      "algorithm": "dqn_branch",
+      "label": "DQN-Branch",
+      "route": "F6000",
+      "mode": "fresh_ep0_to_6000",
+      "episodes": 6000,
+      "start_episode": 0,
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000"
+    }
+  ],
+  "algorithms": {
+    "ddqn_branch": {
+      "id": "ddqn_branch",
+      "algorithm": "ddqn_branch",
+      "variant": "ddqn_branch",
+      "base_algorithm": "ddqn",
+      "route": "E6000",
+      "mode": "continuation_ep4000_to_6000",
+      "label": "DDQN-Branch",
+      "task_name": "K12-Joint-E-DDQN-Branch-6000",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000",
+      "episodes": 6000,
+      "start_episode": 4000,
+      "end_episode": 6000,
+      "new_episodes_target": 2000,
+      "seed": 42,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "lr_start": 0.0001,
+      "lr_end": 3e-05,
+      "lr_schedule_episodes": 4000,
+      "fixed_lr": null,
+      "batch_size": 128,
+      "replay_cap": 50000,
+      "warmup": 2000,
+      "update_every": 4,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "grad_clip_norm": 1.0,
+      "target_sync_steps": 200,
+      "n_step": 5,
+      "double_dqn": true,
+      "standard_dqn": false,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "optimizer": "Adam",
+      "activation": "ReLU",
+      "save_every": 100,
+      "checkpoints": [
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "modification": "Action-branching structured joint Q network: shared 159->256->256 ReLU, Value head 1 + MEC advantage head 10 + Power advantage head 4 + Bandwidth advantage head 6 = 21 outputs; per-branch mean-centered advantages; Q(s,m,p,b)=V+Am_c+Ap_c+Ab_c broadcast [B,10,4,6] flattened in original action_id=24*m+6*p+b order to 240; final feasible 240 mask; uniform legal random exploration; greedy argmax over feasible 240; true Double DQN online-selected next action and target evaluation; no standard DQN fallback/PER/new reward; continuation from original K12-Joint-E DDQN-Branch Ep4000 full state with unchanged algorithm/hyperparameters; only training termination extended to Ep6000",
+      "baseline_comparison": "K12-Joint-B-DDQN-Original",
+      "origin": "continuation from K12-Joint-E DDQN-Branch Ep4000 complete checkpoint (fresh origin Ep0 seed42 preserved); new Episodes 4001-6000; no reset of Q/target/optimizer/replay/nstep/epsilon/LR/RNG/history SR",
+      "source_checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/stage_4000.pt",
+      "source_checkpoint_sha256": "31d63460d862aa13aba32d6c7939206e460fd933cd9f34dca4ce5a1a8b935060",
+      "source_history": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/history.jsonl",
+      "source_history_sha256": "978090de09173f2b766ceac96bb12abd1c7324aa19753d913b35ee65dd17ff1a",
+      "source_effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/effective_config.json",
+      "source_experiment": "K12-Joint-E",
+      "source_task_id": "ddqn_branch",
+      "source_episode": 4000,
+      "source_global_step": 276806,
+      "source_updates": 68701,
+      "checkpoint_sources": {
+        "3500": {
+          "experiment": "K12-Joint-E",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/stage_3500.pt",
+          "history": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/history.jsonl",
+          "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/effective_config.json",
+          "chain_note": "original K12-Joint-E DDQN-Branch Ep3500 (completed 4000 episodes)"
+        },
+        "4000": {
+          "experiment": "K12-Joint-E",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/stage_4000.pt",
+          "history": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/history.jsonl",
+          "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/effective_config.json",
+          "chain_note": "original K12-Joint-E DDQN-Branch Ep4000 (completed 4000 episodes)"
+        },
+        "4500": {
+          "experiment": "K12-Joint-E-Branch-6000",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/stage_4500.pt",
+          "history": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/history.jsonl",
+          "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/effective_config.json",
+          "chain_note": "K12-Joint-E-Branch-6000 DDQN-Branch continuation Ep4500 from Ep4000"
+        },
+        "5000": {
+          "experiment": "K12-Joint-E-Branch-6000",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/stage_5000.pt",
+          "history": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/history.jsonl",
+          "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/effective_config.json",
+          "chain_note": "K12-Joint-E-Branch-6000 DDQN-Branch continuation Ep5000 from Ep4000"
+        },
+        "5500": {
+          "experiment": "K12-Joint-E-Branch-6000",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/stage_5500.pt",
+          "history": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/history.jsonl",
+          "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/effective_config.json",
+          "chain_note": "K12-Joint-E-Branch-6000 DDQN-Branch continuation Ep5500 from Ep4000"
+        },
+        "6000": {
+          "experiment": "K12-Joint-E-Branch-6000",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/stage_6000.pt",
+          "history": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/history.jsonl",
+          "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/effective_config.json",
+          "chain_note": "K12-Joint-E-Branch-6000 DDQN-Branch continuation Ep6000 from Ep4000"
+        }
+      }
+    },
+    "dqn_branch": {
+      "id": "dqn_branch",
+      "algorithm": "dqn_branch",
+      "variant": "dqn_branch",
+      "base_algorithm": "dqn",
+      "route": "F6000",
+      "mode": "fresh_ep0_to_6000",
+      "label": "DQN-Branch",
+      "task_name": "K12-Joint-E-DQN-Branch-6000",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000",
+      "episodes": 6000,
+      "start_episode": 0,
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "seed": 42,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "lr_start": 0.0001,
+      "lr_end": 3e-05,
+      "lr_schedule_episodes": 4000,
+      "fixed_lr": null,
+      "batch_size": 128,
+      "replay_cap": 50000,
+      "warmup": 2000,
+      "update_every": 4,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "grad_clip_norm": 1.0,
+      "target_sync_steps": 200,
+      "n_step": 5,
+      "double_dqn": false,
+      "standard_dqn": true,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "optimizer": "Adam",
+      "activation": "ReLU",
+      "save_every": 100,
+      "checkpoints": [
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "modification": "Action-branching structured joint Q network: shared 159->256->256 ReLU, Value head 1 + MEC advantage head 10 + Power advantage head 4 + Bandwidth advantage head 6 = 21 outputs; per-branch mean-centered advantages; Q(s,m,p,b)=V+Am_c+Ap_c+Ab_c broadcast [B,10,4,6] flattened in original action_id=24*m+6*p+b order to 240; final feasible 240 mask; uniform legal random exploration; greedy argmax over feasible 240; standard DQN target-network max over feasible next actions (Target select + Target evaluate); all other Action Branching structure/masking/loss/optimizer/replay/epsilon/LR identical to DDQN-Branch; no standard DQN fallback/PER/new reward",
+      "baseline_comparison": "K12-Joint-B-DQN-Original and K12-Joint-E-DDQN-Branch-6000",
+      "origin": "fresh Episode 0 seed42 independent random init; same Action Branching network/hyperparameters as DDQN-Branch, standard DQN target max over feasible target Q; no historical weights/optimizer/replay loaded",
+      "checkpoint_sources": {
+        "3500": {
+          "experiment": "K12-Joint-E-Branch-6000",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/stage_3500.pt",
+          "history": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/history.jsonl",
+          "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/effective_config.json",
+          "chain_note": "K12-Joint-E-Branch-6000 DQN-Branch fresh Ep3500"
+        },
+        "4000": {
+          "experiment": "K12-Joint-E-Branch-6000",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/stage_4000.pt",
+          "history": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/history.jsonl",
+          "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/effective_config.json",
+          "chain_note": "K12-Joint-E-Branch-6000 DQN-Branch fresh Ep4000"
+        },
+        "4500": {
+          "experiment": "K12-Joint-E-Branch-6000",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/stage_4500.pt",
+          "history": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/history.jsonl",
+          "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/effective_config.json",
+          "chain_note": "K12-Joint-E-Branch-6000 DQN-Branch fresh Ep4500"
+        },
+        "5000": {
+          "experiment": "K12-Joint-E-Branch-6000",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/stage_5000.pt",
+          "history": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/history.jsonl",
+          "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/effective_config.json",
+          "chain_note": "K12-Joint-E-Branch-6000 DQN-Branch fresh Ep5000"
+        },
+        "5500": {
+          "experiment": "K12-Joint-E-Branch-6000",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/stage_5500.pt",
+          "history": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/history.jsonl",
+          "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/effective_config.json",
+          "chain_note": "K12-Joint-E-Branch-6000 DQN-Branch fresh Ep5500"
+        },
+        "6000": {
+          "experiment": "K12-Joint-E-Branch-6000",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/stage_6000.pt",
+          "history": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/history.jsonl",
+          "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/effective_config.json",
+          "chain_note": "K12-Joint-E-Branch-6000 DQN-Branch fresh Ep6000"
+        }
+      }
+    }
+  },
+  "candidate_episodes": [
+    3500,
+    4000,
+    4500,
+    5000,
+    5500,
+    6000
+  ],
+  "task_manifests": {
+    "dev300": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e_branch6000/configs/dev300_manifest.json",
+      "source_original": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k6_reward_weight_ablation/diagnostics/configs/dev300_manifest.json",
+      "sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+      "n": 300,
+      "task_ids_sha256": "177618dc50923d2fce93b6e693d8fdc6eb2addff706d22c040194d6f82b9983a"
+    },
+    "val_seen": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e_branch6000/configs/val_seen_manifest.json",
+      "source_original": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/06_closed_loop_success_rate/results/seed42/manifest.json",
+      "sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+      "n": 2498,
+      "task_ids_sha256": "6dad0740bad5f6b796d91d894bd6e7cc70e468b5f7d389df323389410967acfa"
+    },
+    "training_tasks": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e_branch6000/configs/train1000_tasks.json",
+      "sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+      "n": 1000
+    },
+    "training_mapping": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e_branch6000/configs/episode_task_mapping_6000.csv",
+      "sha256": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642",
+      "n": 6000
+    }
+  },
+  "reference_results": {
+    "K12-Joint-D": {
+      "root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d",
+      "val_metrics": [
+        "ppo",
+        "ddpg",
+        "td3"
+      ],
+      "report": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/K12_JOINT_D_FINAL_REPORT.md"
+    },
+    "K12-Joint-E-SAC6000": {
+      "root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e_sac6000",
+      "report": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e_sac6000/K12_JOINT_E_SAC6000_FINAL_REPORT.md",
+      "val_metrics": [
+        "sac_hybrid"
+      ]
+    },
+    "K12-Joint-E-DDQN-Branch-4000": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch",
+      "history": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/history.jsonl",
+      "report": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e/reports/Stage3_ddqn_branch_REPORT.md",
+      "commit": "009a04e1923c0675881946ca29eaa9f763ad7e9a"
+    },
+    "K12-Joint-B-DDQN-Original": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DDQN-Original/history.jsonl",
+      "source": "K12-Joint-B RouteA fresh"
+    },
+    "K12-Joint-B-DQN-Original": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DQN-Original/history.jsonl",
+      "source": "K12-Joint-B RouteA fresh"
+    }
+  },
+  "GPU_priority_and_safety": {
+    "server_has_other_running_experiments": true,
+    "must_not_touch_other_processes": true,
+    "worker_memory_estimate_mib": 8400,
+    "prelaunch_free_mib_required": 13400,
+    "concurrent_launch_guard_free_mib_when_sac6000_pending": 22000,
+    "sustained_checks": 3,
+    "startup_reserve_seconds": 90,
+    "yield_cooldown_sec": 600,
+    "emergency_free_mib": 1800,
+    "emergency_recover_free_mib": 3500,
+    "max_workers": 2,
+    "max_per_gpu": 1,
+    "own_scheduler_interval_sec": 10,
+    "defer_to_existing_sac6000_when_pending": true
+  },
+  "reporting": {
+    "interval_sec": 1800,
+    "watchdog_interval_sec": 300,
+    "stuck_minutes": 45
+  },
+  "scope": {
+    "algorithms": [
+      "ddqn_branch",
+      "dqn_branch"
+    ],
+    "ddqn_route": "continuation_ep4000_to_6000",
+    "dqn_route": "fresh_ep0_to_6000",
+    "only_branch_action_space": true,
+    "no_new_other_algorithms": true,
+    "no_retraining_existing_sac_ppo_ddpg_td3": true,
+    "no_reward_env_change": true,
+    "no_fixed_resource_ablation": true,
+    "no_val_unseen_or_test": true,
+    "no_sharding": true,
+    "val_seen_uses_c1_only": true
+  }
+}

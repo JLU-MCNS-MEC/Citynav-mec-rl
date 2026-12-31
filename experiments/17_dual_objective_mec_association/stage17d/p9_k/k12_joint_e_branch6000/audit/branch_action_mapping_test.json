@@ -1,0 +1,70 @@
+{
+  "time": "2026-12-31 19:08:57",
+  "checks": [
+    {
+      "name": "2_joint_action_encode_decode_bijection",
+      "pass": true,
+      "detail": {
+        "n": 240,
+        "bijection": true
+      }
+    },
+    {
+      "name": "3_240_actions_resource_slots_and_mec_mapping",
+      "pass": true,
+      "detail": {
+        "slots_ok": true,
+        "counts": {
+          "mec_each_24": true,
+          "power_each_60": true,
+          "bandwidth_each_40": true
+        },
+        "P_SET_W": [
+          0.05,
+          0.1,
+          0.15,
+          0.2
+        ],
+        "B_SET_MHZ": [
+          2,
+          4,
+          5,
+          6,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "name": "4_invalid_mec_actions_masked",
+      "pass": true,
+      "detail": {
+        "masked_target": 3.0,
+        "expected_masked_target": 3.0,
+        "greedy_aid": 198,
+        "expected_aid": 198,
+        "chosen_mec": 8,
+        "all_invalid_returns_none": true
+      }
+    },
+    {
+      "name": "10_training_and_deterministic_eval_action_mapping_consistent",
+      "pass": true,
+      "detail": {
+        "greedy_aid": 154,
+        "manual_argmax_aid": 154,
+        "decode": {
+          "mec": 6,
+          "power_index": 1,
+          "bandwidth_index": 4
+        },
+        "P": 0.1,
+        "B": 8000000.0,
+        "exploration_flag": false,
+        "raw_exploration": false,
+        "epsilon_zero_eval": true
+      }
+    }
+  ],
+  "all_passed": true
+}

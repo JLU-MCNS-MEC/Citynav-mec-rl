@@ -1,0 +1,350 @@
+{
+  "time": "2026-12-31 19:08:23",
+  "experiment": "K12-Joint-E-Branch-6000",
+  "source_experiment": "K12-Joint-E",
+  "source_task": "K12-Joint-E-DDQN-Branch",
+  "checks": {
+    "action_mapping_240_bijection_and_slots": true,
+    "source_files_and_shas": true,
+    "source_checkpoint_complete_full_state": true,
+    "stage4000_equals_last_pt_state": true,
+    "strict_load_cpu_policy_opt_replay_nstep": true,
+    "source_history_4000_unique_mapping_match": true,
+    "source_last500_matches_reference": true,
+    "ddqn_config_diff_only_termination_identity": true,
+    "dqn_ddqn_hyperparameters_identical_except_target_mode": true
+  },
+  "all_checks_passed": true,
+  "source_checkpoint_manifest": {
+    "source_checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/stage_4000.pt",
+    "exists": true,
+    "stage_4000.pt": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/stage_4000.pt",
+      "exists": true,
+      "size": 208828291,
+      "sha256": "31d63460d862aa13aba32d6c7939206e460fd933cd9f34dca4ce5a1a8b935060"
+    },
+    "last.pt": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/last.pt",
+      "exists": true,
+      "size": 208827895,
+      "sha256": "96e2a0081bd6769e706d9be3590e7bf705ade12695553a197c3e8cfb8d2f5045"
+    },
+    "history.jsonl": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/history.jsonl",
+      "exists": true,
+      "size": 36969959,
+      "sha256": "978090de09173f2b766ceac96bb12abd1c7324aa19753d913b35ee65dd17ff1a"
+    },
+    "effective_config.json": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/effective_config.json",
+      "exists": true,
+      "size": 3863,
+      "sha256": "5399987a491438a832ce1495adcdcd788d7dcc9a2e7273ae3ca6f435d948ecfa"
+    },
+    "DONE": {
+      "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/DONE",
+      "exists": true,
+      "size": 192,
+      "sha256": "5ab98dc28cd8eb47d1ff68e23f07c921423efd3be8fc5f4a79f5e7127dfcd854"
+    }
+  },
+  "source_checkpoint_state": {
+    "schema": "k12_joint_e_checkpoint_v1",
+    "experiment": "K12-Joint-E",
+    "algorithm": "ddqn_branch",
+    "variant": "ddqn_branch",
+    "task_id": "ddqn_branch",
+    "episode": 4000,
+    "global_step": 276806,
+    "updates": 68701,
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "state_dim": 159,
+    "action_space": "joint_3var",
+    "action_dim": 240,
+    "policy_keys": [
+      "q",
+      "qt"
+    ],
+    "optimizer_keys": [
+      "opt"
+    ],
+    "counters": {
+      "critic_updates": 68701,
+      "actor_updates": 0,
+      "target_updates": 343
+    },
+    "replay_size": 50000,
+    "replay_ptr": 26806,
+    "replay_keys": [
+      "a",
+      "alpha",
+      "beta",
+      "d",
+      "d_cum_ms",
+      "d_ref",
+      "delay_ms",
+      "denominator",
+      "lambda_hist",
+      "m",
+      "m2",
+      "n_service",
+      "ptr",
+      "r_latency",
+      "reward",
+      "rng",
+      "s",
+      "s2",
+      "size",
+      "success_term",
+      "terminal_comp"
+    ],
+    "replay_rng_present": true,
+    "nstep_n": 5,
+    "nstep_buf_len": 0,
+    "hist_sr_len": 100,
+    "rng_state_keys": [
+      "cuda",
+      "numpy",
+      "python",
+      "rng",
+      "torch"
+    ],
+    "epsilon_at_episode": 0.050000000000000044,
+    "lr_at_episode": {
+      "lr_actor": 2.9999999999999997e-05,
+      "lr_critic": 2.9999999999999997e-05,
+      "lr_alpha": null,
+      "learning_rate": 2.9999999999999997e-05
+    },
+    "task_position": {
+      "last_episode": 4000,
+      "next_episode": 4001,
+      "last_task_meta": {}
+    },
+    "all_finite": true,
+    "config_target_flags": {
+      "double_dqn": true,
+      "standard_dqn": false
+    }
+  },
+  "stage4000_lastpt_diffs": [],
+  "strict_load_cpu_report": {
+    "policy_keys": [
+      "q",
+      "qt"
+    ],
+    "optimizer_state_len": 12,
+    "replay_size": 50000,
+    "replay_ptr": 26806,
+    "replay_rng_present": true,
+    "nstep_buf_len": 0,
+    "q_vs_target_max_abs_diff": 0.0016490072011947632,
+    "critic_updates_loaded": 68701,
+    "target_updates_loaded": 343,
+    "lr_after_load": {
+      "lr_actor": 2.9999999999999997e-05,
+      "lr_critic": 2.9999999999999997e-05,
+      "lr_alpha": null,
+      "learning_rate": 2.9999999999999997e-05
+    },
+    "epsilon_loaded": 0.050000000000000044,
+    "epsilon_scheduled_ep4001": 0.05,
+    "lr_scheduled_ep4001": 2.9999999999999997e-05,
+    "hist_sr_loaded_len": 100,
+    "continuity_ok": true
+  },
+  "source_history": {
+    "rows": 4000,
+    "sha256": "978090de09173f2b766ceac96bb12abd1c7324aa19753d913b35ee65dd17ff1a",
+    "last1000": {
+      "n": 1000,
+      "reward_mean": 0.6728249621573975,
+      "sr": 0.514,
+      "success_single_step_latency_ms": 119.23807835328388,
+      "success_cumulative_latency_ms": 5441.705934527544,
+      "sle_train": 0.3761011623844272,
+      "mean_power_w": 0.13426651654826044,
+      "mean_bandwidth_mhz": 7.2191542251209375
+    },
+    "last500": {
+      "n": 500,
+      "reward_mean": 0.6882533926439623,
+      "sr": 0.534,
+      "success_single_step_latency_ms": 112.63543187531434,
+      "success_cumulative_latency_ms": 5290.84381990251,
+      "sle_train": 0.39866852860180985,
+      "mean_power_w": 0.1356147895133252,
+      "mean_bandwidth_mhz": 7.425294589807874
+    },
+    "sequence_matches_mapping": true
+  },
+  "config_diff": {
+    "source_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e/configs/config.json",
+    "new_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e_branch6000/configs/config.json",
+    "algorithm": "ddqn_branch",
+    "termination_and_identity_changes": {
+      "route": {
+        "original_E": "E",
+        "new": "E6000"
+      },
+      "mode": {
+        "original_E": "fresh_ep0",
+        "new": "continuation_ep4000_to_6000"
+      },
+      "episodes": {
+        "original_E": 4000,
+        "new": 6000
+      },
+      "start_episode": {
+        "original_E": 0,
+        "new": 4000
+      },
+      "end_episode": {
+        "original_E": 4000,
+        "new": 6000
+      },
+      "new_episodes_target": {
+        "original_E": 4000,
+        "new": 2000
+      },
+      "checkpoints": {
+        "original_E": [
+          500,
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000
+        ],
+        "new": [
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000
+        ]
+      },
+      "task_name": {
+        "original_E": "K12-Joint-E-DDQN-Branch",
+        "new": "K12-Joint-E-DDQN-Branch-6000"
+      },
+      "modification": {
+        "original_E": "Action-branching structured joint Q network: shared 159->256->256 ReLU, Value head 1 + MEC advantage head 10 + Power advantage head 4 + Bandwidth advantage head 6 = 21 outputs; per-branch mean-centered advantages; Q(s,m,p,b)=V+Am_c+Ap_c+Ab_c broadcast [B,10,4,6] flattened in original action_id=24*m+6*p+b order to 240; final feasible 240 mask; uniform legal random exploration; greedy argmax over feasible 240; true Double DQN online-selected next action and target evaluation; no standard DQN fallback/PER/new reward",
+        "new": "Action-branching structured joint Q network: shared 159->256->256 ReLU, Value head 1 + MEC advantage head 10 + Power advantage head 4 + Bandwidth advantage head 6 = 21 outputs; per-branch mean-centered advantages; Q(s,m,p,b)=V+Am_c+Ap_c+Ab_c broadcast [B,10,4,6] flattened in original action_id=24*m+6*p+b order to 240; final feasible 240 mask; uniform legal random exploration; greedy argmax over feasible 240; true Double DQN online-selected next action and target evaluation; no standard DQN fallback/PER/new reward; continuation from original K12-Joint-E DDQN-Branch Ep4000 full state with unchanged algorithm/hyperparameters; only training termination extended to Ep6000"
+      }
+    },
+    "algorithm_hyperparameter_diffs": {},
+    "restricted_params_audited": [
+      "activation",
+      "algorithm",
+      "base_algorithm",
+      "batch_size",
+      "double_dqn",
+      "epsilon_end",
+      "epsilon_schedule_episodes",
+      "epsilon_start",
+      "fixed_lr",
+      "gamma",
+      "grad_clip_norm",
+      "hidden_dims",
+      "id",
+      "label",
+      "lr_end",
+      "lr_schedule_episodes",
+      "lr_start",
+      "n_step",
+      "optimizer",
+      "replay_cap",
+      "save_every",
+      "seed",
+      "standard_dqn",
+      "target_sync_steps",
+      "tau",
+      "update_every",
+      "variant",
+      "warmup"
+    ],
+    "unchanged_hyperparameters": {
+      "activation": "ReLU",
+      "algorithm": "ddqn_branch",
+      "base_algorithm": "ddqn",
+      "batch_size": 128,
+      "double_dqn": true,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "epsilon_start": 1.0,
+      "fixed_lr": null,
+      "gamma": 1.0,
+      "grad_clip_norm": 1.0,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "id": "ddqn_branch",
+      "label": "DDQN-Branch",
+      "lr_end": 3e-05,
+      "lr_schedule_episodes": 4000,
+      "lr_start": 0.0001,
+      "n_step": 5,
+      "optimizer": "Adam",
+      "replay_cap": 50000,
+      "save_every": 100,
+      "seed": 42,
+      "standard_dqn": false,
+      "target_sync_steps": 200,
+      "tau": 0.005,
+      "update_every": 4,
+      "variant": "ddqn_branch",
+      "warmup": 2000
+    },
+    "verdict": "only termination/start/checkpoint-list/identity metadata changed; all algorithm hyperparameters identical"
+  },
+  "dqn_vs_ddqn_hyperparam_diffs": {},
+  "continuation_plan": {
+    "algorithm": "ddqn_branch",
+    "start_episode": 4001,
+    "end_episode": 6000,
+    "new_episodes": 2000,
+    "prefix": "Ep1-4000 byte-identical read-only copy",
+    "checkpoints_preserved": [
+      "stage_3500.pt",
+      "stage_4000.pt from original K12-Joint-E"
+    ],
+    "checkpoints_new": [
+      "stage_4500.pt",
+      "stage_5000.pt",
+      "stage_5500.pt",
+      "stage_6000.pt",
+      "last.pt"
+    ]
+  },
+  "fresh_plan": {
+    "algorithm": "dqn_branch",
+    "start_episode": 1,
+    "end_episode": 6000,
+    "seed": 42,
+    "init": "fresh random init; no DDQN weights loaded",
+    "checkpoints": [
+      "stage_500.pt",
+      "stage_1000.pt",
+      "stage_1500.pt",
+      "stage_2000.pt",
+      "stage_2500.pt",
+      "stage_3000.pt",
+      "stage_3500.pt",
+      "stage_4000.pt",
+      "stage_4500.pt",
+      "stage_5000.pt",
+      "stage_5500.pt",
+      "stage_6000.pt",
+      "last.pt"
+    ]
+  }
+}

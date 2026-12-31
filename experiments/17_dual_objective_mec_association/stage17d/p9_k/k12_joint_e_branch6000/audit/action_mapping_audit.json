@@ -1,0 +1,2223 @@
+{
+  "time": "2026-12-31 19:08:18",
+  "n_actions": 240,
+  "encoding": "id=24*m+6*p+b",
+  "decoding": "m=id//24; p=(id%24)//6; b=id%6",
+  "power_slots_w": [
+    0.05,
+    0.1,
+    0.15,
+    0.2
+  ],
+  "bandwidth_slots_mhz": [
+    2,
+    4,
+    5,
+    6,
+    8,
+    10
+  ],
+  "p_min_w": 0.05,
+  "p_max_w": 0.2,
+  "b_min_hz": 2000000.0,
+  "b_max_hz": 10000000.0,
+  "bijection_all_240": true,
+  "unique_action_ids": 240,
+  "unique_triples": 240,
+  "mec_action_count": {
+    "0": 24,
+    "1": 24,
+    "2": 24,
+    "3": 24,
+    "4": 24,
+    "5": 24,
+    "6": 24,
+    "7": 24,
+    "8": 24,
+    "9": 24
+  },
+  "power_action_count": {
+    "0": 60,
+    "1": 60,
+    "2": 60,
+    "3": 60
+  },
+  "bandwidth_action_count": {
+    "0": 40,
+    "1": 40,
+    "2": 40,
+    "3": 40,
+    "4": 40,
+    "5": 40
+  },
+  "encoding_then_decoding_identity": true,
+  "source": "scripts/j_action.py",
+  "mask_audit": {
+    "source": "j_env.discrete_joint_mask -> discrete_mask_and_metrics",
+    "masked_q_fill": -1e+18,
+    "no_feasible_target_no_bootstrap": true,
+    "deployment_policy": "online Q greedy argmax over feasible 240 actions only; target network never used for deployment"
+  },
+  "all_240_mappings": [
+    {
+      "action_id": 0,
+      "mec": 0,
+      "power_index": 0,
+      "bandwidth_index": 0,
+      "power_w": 0.05,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 1,
+      "mec": 0,
+      "power_index": 0,
+      "bandwidth_index": 1,
+      "power_w": 0.05,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 2,
+      "mec": 0,
+      "power_index": 0,
+      "bandwidth_index": 2,
+      "power_w": 0.05,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 3,
+      "mec": 0,
+      "power_index": 0,
+      "bandwidth_index": 3,
+      "power_w": 0.05,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 4,
+      "mec": 0,
+      "power_index": 0,
+      "bandwidth_index": 4,
+      "power_w": 0.05,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 5,
+      "mec": 0,
+      "power_index": 0,
+      "bandwidth_index": 5,
+      "power_w": 0.05,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 6,
+      "mec": 0,
+      "power_index": 1,
+      "bandwidth_index": 0,
+      "power_w": 0.1,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 7,
+      "mec": 0,
+      "power_index": 1,
+      "bandwidth_index": 1,
+      "power_w": 0.1,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 8,
+      "mec": 0,
+      "power_index": 1,
+      "bandwidth_index": 2,
+      "power_w": 0.1,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 9,
+      "mec": 0,
+      "power_index": 1,
+      "bandwidth_index": 3,
+      "power_w": 0.1,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 10,
+      "mec": 0,
+      "power_index": 1,
+      "bandwidth_index": 4,
+      "power_w": 0.1,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 11,
+      "mec": 0,
+      "power_index": 1,
+      "bandwidth_index": 5,
+      "power_w": 0.1,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 12,
+      "mec": 0,
+      "power_index": 2,
+      "bandwidth_index": 0,
+      "power_w": 0.15,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 13,
+      "mec": 0,
+      "power_index": 2,
+      "bandwidth_index": 1,
+      "power_w": 0.15,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 14,
+      "mec": 0,
+      "power_index": 2,
+      "bandwidth_index": 2,
+      "power_w": 0.15,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 15,
+      "mec": 0,
+      "power_index": 2,
+      "bandwidth_index": 3,
+      "power_w": 0.15,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 16,
+      "mec": 0,
+      "power_index": 2,
+      "bandwidth_index": 4,
+      "power_w": 0.15,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 17,
+      "mec": 0,
+      "power_index": 2,
+      "bandwidth_index": 5,
+      "power_w": 0.15,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 18,
+      "mec": 0,
+      "power_index": 3,
+      "bandwidth_index": 0,
+      "power_w": 0.2,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 19,
+      "mec": 0,
+      "power_index": 3,
+      "bandwidth_index": 1,
+      "power_w": 0.2,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 20,
+      "mec": 0,
+      "power_index": 3,
+      "bandwidth_index": 2,
+      "power_w": 0.2,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 21,
+      "mec": 0,
+      "power_index": 3,
+      "bandwidth_index": 3,
+      "power_w": 0.2,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 22,
+      "mec": 0,
+      "power_index": 3,
+      "bandwidth_index": 4,
+      "power_w": 0.2,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 23,
+      "mec": 0,
+      "power_index": 3,
+      "bandwidth_index": 5,
+      "power_w": 0.2,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 24,
+      "mec": 1,
+      "power_index": 0,
+      "bandwidth_index": 0,
+      "power_w": 0.05,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 25,
+      "mec": 1,
+      "power_index": 0,
+      "bandwidth_index": 1,
+      "power_w": 0.05,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 26,
+      "mec": 1,
+      "power_index": 0,
+      "bandwidth_index": 2,
+      "power_w": 0.05,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 27,
+      "mec": 1,
+      "power_index": 0,
+      "bandwidth_index": 3,
+      "power_w": 0.05,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 28,
+      "mec": 1,
+      "power_index": 0,
+      "bandwidth_index": 4,
+      "power_w": 0.05,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 29,
+      "mec": 1,
+      "power_index": 0,
+      "bandwidth_index": 5,
+      "power_w": 0.05,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 30,
+      "mec": 1,
+      "power_index": 1,
+      "bandwidth_index": 0,
+      "power_w": 0.1,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 31,
+      "mec": 1,
+      "power_index": 1,
+      "bandwidth_index": 1,
+      "power_w": 0.1,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 32,
+      "mec": 1,
+      "power_index": 1,
+      "bandwidth_index": 2,
+      "power_w": 0.1,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 33,
+      "mec": 1,
+      "power_index": 1,
+      "bandwidth_index": 3,
+      "power_w": 0.1,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 34,
+      "mec": 1,
+      "power_index": 1,
+      "bandwidth_index": 4,
+      "power_w": 0.1,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 35,
+      "mec": 1,
+      "power_index": 1,
+      "bandwidth_index": 5,
+      "power_w": 0.1,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 36,
+      "mec": 1,
+      "power_index": 2,
+      "bandwidth_index": 0,
+      "power_w": 0.15,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 37,
+      "mec": 1,
+      "power_index": 2,
+      "bandwidth_index": 1,
+      "power_w": 0.15,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 38,
+      "mec": 1,
+      "power_index": 2,
+      "bandwidth_index": 2,
+      "power_w": 0.15,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 39,
+      "mec": 1,
+      "power_index": 2,
+      "bandwidth_index": 3,
+      "power_w": 0.15,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 40,
+      "mec": 1,
+      "power_index": 2,
+      "bandwidth_index": 4,
+      "power_w": 0.15,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 41,
+      "mec": 1,
+      "power_index": 2,
+      "bandwidth_index": 5,
+      "power_w": 0.15,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 42,
+      "mec": 1,
+      "power_index": 3,
+      "bandwidth_index": 0,
+      "power_w": 0.2,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 43,
+      "mec": 1,
+      "power_index": 3,
+      "bandwidth_index": 1,
+      "power_w": 0.2,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 44,
+      "mec": 1,
+      "power_index": 3,
+      "bandwidth_index": 2,
+      "power_w": 0.2,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 45,
+      "mec": 1,
+      "power_index": 3,
+      "bandwidth_index": 3,
+      "power_w": 0.2,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 46,
+      "mec": 1,
+      "power_index": 3,
+      "bandwidth_index": 4,
+      "power_w": 0.2,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 47,
+      "mec": 1,
+      "power_index": 3,
+      "bandwidth_index": 5,
+      "power_w": 0.2,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 48,
+      "mec": 2,
+      "power_index": 0,
+      "bandwidth_index": 0,
+      "power_w": 0.05,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 49,
+      "mec": 2,
+      "power_index": 0,
+      "bandwidth_index": 1,
+      "power_w": 0.05,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 50,
+      "mec": 2,
+      "power_index": 0,
+      "bandwidth_index": 2,
+      "power_w": 0.05,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 51,
+      "mec": 2,
+      "power_index": 0,
+      "bandwidth_index": 3,
+      "power_w": 0.05,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 52,
+      "mec": 2,
+      "power_index": 0,
+      "bandwidth_index": 4,
+      "power_w": 0.05,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 53,
+      "mec": 2,
+      "power_index": 0,
+      "bandwidth_index": 5,
+      "power_w": 0.05,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 54,
+      "mec": 2,
+      "power_index": 1,
+      "bandwidth_index": 0,
+      "power_w": 0.1,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 55,
+      "mec": 2,
+      "power_index": 1,
+      "bandwidth_index": 1,
+      "power_w": 0.1,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 56,
+      "mec": 2,
+      "power_index": 1,
+      "bandwidth_index": 2,
+      "power_w": 0.1,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 57,
+      "mec": 2,
+      "power_index": 1,
+      "bandwidth_index": 3,
+      "power_w": 0.1,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 58,
+      "mec": 2,
+      "power_index": 1,
+      "bandwidth_index": 4,
+      "power_w": 0.1,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 59,
+      "mec": 2,
+      "power_index": 1,
+      "bandwidth_index": 5,
+      "power_w": 0.1,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 60,
+      "mec": 2,
+      "power_index": 2,
+      "bandwidth_index": 0,
+      "power_w": 0.15,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 61,
+      "mec": 2,
+      "power_index": 2,
+      "bandwidth_index": 1,
+      "power_w": 0.15,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 62,
+      "mec": 2,
+      "power_index": 2,
+      "bandwidth_index": 2,
+      "power_w": 0.15,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 63,
+      "mec": 2,
+      "power_index": 2,
+      "bandwidth_index": 3,
+      "power_w": 0.15,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 64,
+      "mec": 2,
+      "power_index": 2,
+      "bandwidth_index": 4,
+      "power_w": 0.15,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 65,
+      "mec": 2,
+      "power_index": 2,
+      "bandwidth_index": 5,
+      "power_w": 0.15,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 66,
+      "mec": 2,
+      "power_index": 3,
+      "bandwidth_index": 0,
+      "power_w": 0.2,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 67,
+      "mec": 2,
+      "power_index": 3,
+      "bandwidth_index": 1,
+      "power_w": 0.2,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 68,
+      "mec": 2,
+      "power_index": 3,
+      "bandwidth_index": 2,
+      "power_w": 0.2,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 69,
+      "mec": 2,
+      "power_index": 3,
+      "bandwidth_index": 3,
+      "power_w": 0.2,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 70,
+      "mec": 2,
+      "power_index": 3,
+      "bandwidth_index": 4,
+      "power_w": 0.2,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 71,
+      "mec": 2,
+      "power_index": 3,
+      "bandwidth_index": 5,
+      "power_w": 0.2,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 72,
+      "mec": 3,
+      "power_index": 0,
+      "bandwidth_index": 0,
+      "power_w": 0.05,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 73,
+      "mec": 3,
+      "power_index": 0,
+      "bandwidth_index": 1,
+      "power_w": 0.05,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 74,
+      "mec": 3,
+      "power_index": 0,
+      "bandwidth_index": 2,
+      "power_w": 0.05,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 75,
+      "mec": 3,
+      "power_index": 0,
+      "bandwidth_index": 3,
+      "power_w": 0.05,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 76,
+      "mec": 3,
+      "power_index": 0,
+      "bandwidth_index": 4,
+      "power_w": 0.05,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 77,
+      "mec": 3,
+      "power_index": 0,
+      "bandwidth_index": 5,
+      "power_w": 0.05,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 78,
+      "mec": 3,
+      "power_index": 1,
+      "bandwidth_index": 0,
+      "power_w": 0.1,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 79,
+      "mec": 3,
+      "power_index": 1,
+      "bandwidth_index": 1,
+      "power_w": 0.1,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 80,
+      "mec": 3,
+      "power_index": 1,
+      "bandwidth_index": 2,
+      "power_w": 0.1,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 81,
+      "mec": 3,
+      "power_index": 1,
+      "bandwidth_index": 3,
+      "power_w": 0.1,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 82,
+      "mec": 3,
+      "power_index": 1,
+      "bandwidth_index": 4,
+      "power_w": 0.1,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 83,
+      "mec": 3,
+      "power_index": 1,
+      "bandwidth_index": 5,
+      "power_w": 0.1,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 84,
+      "mec": 3,
+      "power_index": 2,
+      "bandwidth_index": 0,
+      "power_w": 0.15,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 85,
+      "mec": 3,
+      "power_index": 2,
+      "bandwidth_index": 1,
+      "power_w": 0.15,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 86,
+      "mec": 3,
+      "power_index": 2,
+      "bandwidth_index": 2,
+      "power_w": 0.15,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 87,
+      "mec": 3,
+      "power_index": 2,
+      "bandwidth_index": 3,
+      "power_w": 0.15,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 88,
+      "mec": 3,
+      "power_index": 2,
+      "bandwidth_index": 4,
+      "power_w": 0.15,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 89,
+      "mec": 3,
+      "power_index": 2,
+      "bandwidth_index": 5,
+      "power_w": 0.15,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 90,
+      "mec": 3,
+      "power_index": 3,
+      "bandwidth_index": 0,
+      "power_w": 0.2,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 91,
+      "mec": 3,
+      "power_index": 3,
+      "bandwidth_index": 1,
+      "power_w": 0.2,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 92,
+      "mec": 3,
+      "power_index": 3,
+      "bandwidth_index": 2,
+      "power_w": 0.2,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 93,
+      "mec": 3,
+      "power_index": 3,
+      "bandwidth_index": 3,
+      "power_w": 0.2,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 94,
+      "mec": 3,
+      "power_index": 3,
+      "bandwidth_index": 4,
+      "power_w": 0.2,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 95,
+      "mec": 3,
+      "power_index": 3,
+      "bandwidth_index": 5,
+      "power_w": 0.2,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 96,
+      "mec": 4,
+      "power_index": 0,
+      "bandwidth_index": 0,
+      "power_w": 0.05,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 97,
+      "mec": 4,
+      "power_index": 0,
+      "bandwidth_index": 1,
+      "power_w": 0.05,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 98,
+      "mec": 4,
+      "power_index": 0,
+      "bandwidth_index": 2,
+      "power_w": 0.05,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 99,
+      "mec": 4,
+      "power_index": 0,
+      "bandwidth_index": 3,
+      "power_w": 0.05,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 100,
+      "mec": 4,
+      "power_index": 0,
+      "bandwidth_index": 4,
+      "power_w": 0.05,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 101,
+      "mec": 4,
+      "power_index": 0,
+      "bandwidth_index": 5,
+      "power_w": 0.05,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 102,
+      "mec": 4,
+      "power_index": 1,
+      "bandwidth_index": 0,
+      "power_w": 0.1,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 103,
+      "mec": 4,
+      "power_index": 1,
+      "bandwidth_index": 1,
+      "power_w": 0.1,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 104,
+      "mec": 4,
+      "power_index": 1,
+      "bandwidth_index": 2,
+      "power_w": 0.1,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 105,
+      "mec": 4,
+      "power_index": 1,
+      "bandwidth_index": 3,
+      "power_w": 0.1,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 106,
+      "mec": 4,
+      "power_index": 1,
+      "bandwidth_index": 4,
+      "power_w": 0.1,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 107,
+      "mec": 4,
+      "power_index": 1,
+      "bandwidth_index": 5,
+      "power_w": 0.1,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 108,
+      "mec": 4,
+      "power_index": 2,
+      "bandwidth_index": 0,
+      "power_w": 0.15,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 109,
+      "mec": 4,
+      "power_index": 2,
+      "bandwidth_index": 1,
+      "power_w": 0.15,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 110,
+      "mec": 4,
+      "power_index": 2,
+      "bandwidth_index": 2,
+      "power_w": 0.15,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 111,
+      "mec": 4,
+      "power_index": 2,
+      "bandwidth_index": 3,
+      "power_w": 0.15,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 112,
+      "mec": 4,
+      "power_index": 2,
+      "bandwidth_index": 4,
+      "power_w": 0.15,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 113,
+      "mec": 4,
+      "power_index": 2,
+      "bandwidth_index": 5,
+      "power_w": 0.15,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 114,
+      "mec": 4,
+      "power_index": 3,
+      "bandwidth_index": 0,
+      "power_w": 0.2,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 115,
+      "mec": 4,
+      "power_index": 3,
+      "bandwidth_index": 1,
+      "power_w": 0.2,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 116,
+      "mec": 4,
+      "power_index": 3,
+      "bandwidth_index": 2,
+      "power_w": 0.2,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 117,
+      "mec": 4,
+      "power_index": 3,
+      "bandwidth_index": 3,
+      "power_w": 0.2,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 118,
+      "mec": 4,
+      "power_index": 3,
+      "bandwidth_index": 4,
+      "power_w": 0.2,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 119,
+      "mec": 4,
+      "power_index": 3,
+      "bandwidth_index": 5,
+      "power_w": 0.2,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 120,
+      "mec": 5,
+      "power_index": 0,
+      "bandwidth_index": 0,
+      "power_w": 0.05,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 121,
+      "mec": 5,
+      "power_index": 0,
+      "bandwidth_index": 1,
+      "power_w": 0.05,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 122,
+      "mec": 5,
+      "power_index": 0,
+      "bandwidth_index": 2,
+      "power_w": 0.05,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 123,
+      "mec": 5,
+      "power_index": 0,
+      "bandwidth_index": 3,
+      "power_w": 0.05,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 124,
+      "mec": 5,
+      "power_index": 0,
+      "bandwidth_index": 4,
+      "power_w": 0.05,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 125,
+      "mec": 5,
+      "power_index": 0,
+      "bandwidth_index": 5,
+      "power_w": 0.05,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 126,
+      "mec": 5,
+      "power_index": 1,
+      "bandwidth_index": 0,
+      "power_w": 0.1,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 127,
+      "mec": 5,
+      "power_index": 1,
+      "bandwidth_index": 1,
+      "power_w": 0.1,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 128,
+      "mec": 5,
+      "power_index": 1,
+      "bandwidth_index": 2,
+      "power_w": 0.1,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 129,
+      "mec": 5,
+      "power_index": 1,
+      "bandwidth_index": 3,
+      "power_w": 0.1,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 130,
+      "mec": 5,
+      "power_index": 1,
+      "bandwidth_index": 4,
+      "power_w": 0.1,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 131,
+      "mec": 5,
+      "power_index": 1,
+      "bandwidth_index": 5,
+      "power_w": 0.1,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 132,
+      "mec": 5,
+      "power_index": 2,
+      "bandwidth_index": 0,
+      "power_w": 0.15,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 133,
+      "mec": 5,
+      "power_index": 2,
+      "bandwidth_index": 1,
+      "power_w": 0.15,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 134,
+      "mec": 5,
+      "power_index": 2,
+      "bandwidth_index": 2,
+      "power_w": 0.15,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 135,
+      "mec": 5,
+      "power_index": 2,
+      "bandwidth_index": 3,
+      "power_w": 0.15,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 136,
+      "mec": 5,
+      "power_index": 2,
+      "bandwidth_index": 4,
+      "power_w": 0.15,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 137,
+      "mec": 5,
+      "power_index": 2,
+      "bandwidth_index": 5,
+      "power_w": 0.15,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 138,
+      "mec": 5,
+      "power_index": 3,
+      "bandwidth_index": 0,
+      "power_w": 0.2,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 139,
+      "mec": 5,
+      "power_index": 3,
+      "bandwidth_index": 1,
+      "power_w": 0.2,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 140,
+      "mec": 5,
+      "power_index": 3,
+      "bandwidth_index": 2,
+      "power_w": 0.2,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 141,
+      "mec": 5,
+      "power_index": 3,
+      "bandwidth_index": 3,
+      "power_w": 0.2,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 142,
+      "mec": 5,
+      "power_index": 3,
+      "bandwidth_index": 4,
+      "power_w": 0.2,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 143,
+      "mec": 5,
+      "power_index": 3,
+      "bandwidth_index": 5,
+      "power_w": 0.2,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 144,
+      "mec": 6,
+      "power_index": 0,
+      "bandwidth_index": 0,
+      "power_w": 0.05,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 145,
+      "mec": 6,
+      "power_index": 0,
+      "bandwidth_index": 1,
+      "power_w": 0.05,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 146,
+      "mec": 6,
+      "power_index": 0,
+      "bandwidth_index": 2,
+      "power_w": 0.05,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 147,
+      "mec": 6,
+      "power_index": 0,
+      "bandwidth_index": 3,
+      "power_w": 0.05,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 148,
+      "mec": 6,
+      "power_index": 0,
+      "bandwidth_index": 4,
+      "power_w": 0.05,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 149,
+      "mec": 6,
+      "power_index": 0,
+      "bandwidth_index": 5,
+      "power_w": 0.05,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 150,
+      "mec": 6,
+      "power_index": 1,
+      "bandwidth_index": 0,
+      "power_w": 0.1,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 151,
+      "mec": 6,
+      "power_index": 1,
+      "bandwidth_index": 1,
+      "power_w": 0.1,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 152,
+      "mec": 6,
+      "power_index": 1,
+      "bandwidth_index": 2,
+      "power_w": 0.1,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 153,
+      "mec": 6,
+      "power_index": 1,
+      "bandwidth_index": 3,
+      "power_w": 0.1,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 154,
+      "mec": 6,
+      "power_index": 1,
+      "bandwidth_index": 4,
+      "power_w": 0.1,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 155,
+      "mec": 6,
+      "power_index": 1,
+      "bandwidth_index": 5,
+      "power_w": 0.1,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 156,
+      "mec": 6,
+      "power_index": 2,
+      "bandwidth_index": 0,
+      "power_w": 0.15,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 157,
+      "mec": 6,
+      "power_index": 2,
+      "bandwidth_index": 1,
+      "power_w": 0.15,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 158,
+      "mec": 6,
+      "power_index": 2,
+      "bandwidth_index": 2,
+      "power_w": 0.15,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 159,
+      "mec": 6,
+      "power_index": 2,
+      "bandwidth_index": 3,
+      "power_w": 0.15,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 160,
+      "mec": 6,
+      "power_index": 2,
+      "bandwidth_index": 4,
+      "power_w": 0.15,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 161,
+      "mec": 6,
+      "power_index": 2,
+      "bandwidth_index": 5,
+      "power_w": 0.15,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 162,
+      "mec": 6,
+      "power_index": 3,
+      "bandwidth_index": 0,
+      "power_w": 0.2,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 163,
+      "mec": 6,
+      "power_index": 3,
+      "bandwidth_index": 1,
+      "power_w": 0.2,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 164,
+      "mec": 6,
+      "power_index": 3,
+      "bandwidth_index": 2,
+      "power_w": 0.2,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 165,
+      "mec": 6,
+      "power_index": 3,
+      "bandwidth_index": 3,
+      "power_w": 0.2,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 166,
+      "mec": 6,
+      "power_index": 3,
+      "bandwidth_index": 4,
+      "power_w": 0.2,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 167,
+      "mec": 6,
+      "power_index": 3,
+      "bandwidth_index": 5,
+      "power_w": 0.2,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 168,
+      "mec": 7,
+      "power_index": 0,
+      "bandwidth_index": 0,
+      "power_w": 0.05,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 169,
+      "mec": 7,
+      "power_index": 0,
+      "bandwidth_index": 1,
+      "power_w": 0.05,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 170,
+      "mec": 7,
+      "power_index": 0,
+      "bandwidth_index": 2,
+      "power_w": 0.05,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 171,
+      "mec": 7,
+      "power_index": 0,
+      "bandwidth_index": 3,
+      "power_w": 0.05,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 172,
+      "mec": 7,
+      "power_index": 0,
+      "bandwidth_index": 4,
+      "power_w": 0.05,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 173,
+      "mec": 7,
+      "power_index": 0,
+      "bandwidth_index": 5,
+      "power_w": 0.05,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 174,
+      "mec": 7,
+      "power_index": 1,
+      "bandwidth_index": 0,
+      "power_w": 0.1,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 175,
+      "mec": 7,
+      "power_index": 1,
+      "bandwidth_index": 1,
+      "power_w": 0.1,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 176,
+      "mec": 7,
+      "power_index": 1,
+      "bandwidth_index": 2,
+      "power_w": 0.1,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 177,
+      "mec": 7,
+      "power_index": 1,
+      "bandwidth_index": 3,
+      "power_w": 0.1,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 178,
+      "mec": 7,
+      "power_index": 1,
+      "bandwidth_index": 4,
+      "power_w": 0.1,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 179,
+      "mec": 7,
+      "power_index": 1,
+      "bandwidth_index": 5,
+      "power_w": 0.1,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 180,
+      "mec": 7,
+      "power_index": 2,
+      "bandwidth_index": 0,
+      "power_w": 0.15,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 181,
+      "mec": 7,
+      "power_index": 2,
+      "bandwidth_index": 1,
+      "power_w": 0.15,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 182,
+      "mec": 7,
+      "power_index": 2,
+      "bandwidth_index": 2,
+      "power_w": 0.15,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 183,
+      "mec": 7,
+      "power_index": 2,
+      "bandwidth_index": 3,
+      "power_w": 0.15,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 184,
+      "mec": 7,
+      "power_index": 2,
+      "bandwidth_index": 4,
+      "power_w": 0.15,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 185,
+      "mec": 7,
+      "power_index": 2,
+      "bandwidth_index": 5,
+      "power_w": 0.15,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 186,
+      "mec": 7,
+      "power_index": 3,
+      "bandwidth_index": 0,
+      "power_w": 0.2,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 187,
+      "mec": 7,
+      "power_index": 3,
+      "bandwidth_index": 1,
+      "power_w": 0.2,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 188,
+      "mec": 7,
+      "power_index": 3,
+      "bandwidth_index": 2,
+      "power_w": 0.2,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 189,
+      "mec": 7,
+      "power_index": 3,
+      "bandwidth_index": 3,
+      "power_w": 0.2,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 190,
+      "mec": 7,
+      "power_index": 3,
+      "bandwidth_index": 4,
+      "power_w": 0.2,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 191,
+      "mec": 7,
+      "power_index": 3,
+      "bandwidth_index": 5,
+      "power_w": 0.2,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 192,
+      "mec": 8,
+      "power_index": 0,
+      "bandwidth_index": 0,
+      "power_w": 0.05,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 193,
+      "mec": 8,
+      "power_index": 0,
+      "bandwidth_index": 1,
+      "power_w": 0.05,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 194,
+      "mec": 8,
+      "power_index": 0,
+      "bandwidth_index": 2,
+      "power_w": 0.05,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 195,
+      "mec": 8,
+      "power_index": 0,
+      "bandwidth_index": 3,
+      "power_w": 0.05,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 196,
+      "mec": 8,
+      "power_index": 0,
+      "bandwidth_index": 4,
+      "power_w": 0.05,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 197,
+      "mec": 8,
+      "power_index": 0,
+      "bandwidth_index": 5,
+      "power_w": 0.05,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 198,
+      "mec": 8,
+      "power_index": 1,
+      "bandwidth_index": 0,
+      "power_w": 0.1,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 199,
+      "mec": 8,
+      "power_index": 1,
+      "bandwidth_index": 1,
+      "power_w": 0.1,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 200,
+      "mec": 8,
+      "power_index": 1,
+      "bandwidth_index": 2,
+      "power_w": 0.1,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 201,
+      "mec": 8,
+      "power_index": 1,
+      "bandwidth_index": 3,
+      "power_w": 0.1,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 202,
+      "mec": 8,
+      "power_index": 1,
+      "bandwidth_index": 4,
+      "power_w": 0.1,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 203,
+      "mec": 8,
+      "power_index": 1,
+      "bandwidth_index": 5,
+      "power_w": 0.1,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 204,
+      "mec": 8,
+      "power_index": 2,
+      "bandwidth_index": 0,
+      "power_w": 0.15,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 205,
+      "mec": 8,
+      "power_index": 2,
+      "bandwidth_index": 1,
+      "power_w": 0.15,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 206,
+      "mec": 8,
+      "power_index": 2,
+      "bandwidth_index": 2,
+      "power_w": 0.15,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 207,
+      "mec": 8,
+      "power_index": 2,
+      "bandwidth_index": 3,
+      "power_w": 0.15,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 208,
+      "mec": 8,
+      "power_index": 2,
+      "bandwidth_index": 4,
+      "power_w": 0.15,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 209,
+      "mec": 8,
+      "power_index": 2,
+      "bandwidth_index": 5,
+      "power_w": 0.15,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 210,
+      "mec": 8,
+      "power_index": 3,
+      "bandwidth_index": 0,
+      "power_w": 0.2,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 211,
+      "mec": 8,
+      "power_index": 3,
+      "bandwidth_index": 1,
+      "power_w": 0.2,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 212,
+      "mec": 8,
+      "power_index": 3,
+      "bandwidth_index": 2,
+      "power_w": 0.2,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 213,
+      "mec": 8,
+      "power_index": 3,
+      "bandwidth_index": 3,
+      "power_w": 0.2,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 214,
+      "mec": 8,
+      "power_index": 3,
+      "bandwidth_index": 4,
+      "power_w": 0.2,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 215,
+      "mec": 8,
+      "power_index": 3,
+      "bandwidth_index": 5,
+      "power_w": 0.2,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 216,
+      "mec": 9,
+      "power_index": 0,
+      "bandwidth_index": 0,
+      "power_w": 0.05,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 217,
+      "mec": 9,
+      "power_index": 0,
+      "bandwidth_index": 1,
+      "power_w": 0.05,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 218,
+      "mec": 9,
+      "power_index": 0,
+      "bandwidth_index": 2,
+      "power_w": 0.05,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 219,
+      "mec": 9,
+      "power_index": 0,
+      "bandwidth_index": 3,
+      "power_w": 0.05,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 220,
+      "mec": 9,
+      "power_index": 0,
+      "bandwidth_index": 4,
+      "power_w": 0.05,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 221,
+      "mec": 9,
+      "power_index": 0,
+      "bandwidth_index": 5,
+      "power_w": 0.05,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 222,
+      "mec": 9,
+      "power_index": 1,
+      "bandwidth_index": 0,
+      "power_w": 0.1,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 223,
+      "mec": 9,
+      "power_index": 1,
+      "bandwidth_index": 1,
+      "power_w": 0.1,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 224,
+      "mec": 9,
+      "power_index": 1,
+      "bandwidth_index": 2,
+      "power_w": 0.1,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 225,
+      "mec": 9,
+      "power_index": 1,
+      "bandwidth_index": 3,
+      "power_w": 0.1,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 226,
+      "mec": 9,
+      "power_index": 1,
+      "bandwidth_index": 4,
+      "power_w": 0.1,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 227,
+      "mec": 9,
+      "power_index": 1,
+      "bandwidth_index": 5,
+      "power_w": 0.1,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 228,
+      "mec": 9,
+      "power_index": 2,
+      "bandwidth_index": 0,
+      "power_w": 0.15,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 229,
+      "mec": 9,
+      "power_index": 2,
+      "bandwidth_index": 1,
+      "power_w": 0.15,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 230,
+      "mec": 9,
+      "power_index": 2,
+      "bandwidth_index": 2,
+      "power_w": 0.15,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 231,
+      "mec": 9,
+      "power_index": 2,
+      "bandwidth_index": 3,
+      "power_w": 0.15,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 232,
+      "mec": 9,
+      "power_index": 2,
+      "bandwidth_index": 4,
+      "power_w": 0.15,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 233,
+      "mec": 9,
+      "power_index": 2,
+      "bandwidth_index": 5,
+      "power_w": 0.15,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    },
+    {
+      "action_id": 234,
+      "mec": 9,
+      "power_index": 3,
+      "bandwidth_index": 0,
+      "power_w": 0.2,
+      "bandwidth_hz": 2000000.0,
+      "bandwidth_mhz": 2.0
+    },
+    {
+      "action_id": 235,
+      "mec": 9,
+      "power_index": 3,
+      "bandwidth_index": 1,
+      "power_w": 0.2,
+      "bandwidth_hz": 4000000.0,
+      "bandwidth_mhz": 4.0
+    },
+    {
+      "action_id": 236,
+      "mec": 9,
+      "power_index": 3,
+      "bandwidth_index": 2,
+      "power_w": 0.2,
+      "bandwidth_hz": 5000000.0,
+      "bandwidth_mhz": 5.0
+    },
+    {
+      "action_id": 237,
+      "mec": 9,
+      "power_index": 3,
+      "bandwidth_index": 3,
+      "power_w": 0.2,
+      "bandwidth_hz": 6000000.0,
+      "bandwidth_mhz": 6.0
+    },
+    {
+      "action_id": 238,
+      "mec": 9,
+      "power_index": 3,
+      "bandwidth_index": 4,
+      "power_w": 0.2,
+      "bandwidth_hz": 8000000.0,
+      "bandwidth_mhz": 8.0
+    },
+    {
+      "action_id": 239,
+      "mec": 9,
+      "power_index": 3,
+      "bandwidth_index": 5,
+      "power_w": 0.2,
+      "bandwidth_hz": 10000000.0,
+      "bandwidth_mhz": 10.0
+    }
+  ]
+}
