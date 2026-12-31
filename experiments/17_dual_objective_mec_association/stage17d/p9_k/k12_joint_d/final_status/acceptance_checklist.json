@@ -1,0 +1,783 @@
+{
+  "time": "2026-12-31 14:17:45",
+  "experiment": "K12-Joint-D",
+  "n_checks": 21,
+  "n_pass": 20,
+  "n_failed": 1,
+  "n_pending": 1,
+  "all_mandatory_checks_pass_final": false,
+  "status": "pending_github_verification",
+  "checks": [
+    {
+      "id": 1,
+      "category": "models",
+      "name": "三个模型均为两层256 [256,256]",
+      "pass": true,
+      "detail": {
+        "ppo": {
+          "episode": 6000,
+          "hidden_dims": "[256, 256]",
+          "net_hidden": {
+            "ac": [
+              256,
+              256
+            ]
+          },
+          "ok": true
+        },
+        "ddpg": {
+          "episode": 5000,
+          "hidden_dims": "[256, 256]",
+          "net_hidden": {
+            "pi": [
+              256,
+              256
+            ],
+            "pit": [
+              256,
+              256
+            ],
+            "q": [
+              256,
+              256
+            ],
+            "qt": [
+              256,
+              256
+            ]
+          },
+          "ok": true
+        },
+        "td3": {
+          "episode": 5500,
+          "hidden_dims": "[256, 256]",
+          "net_hidden": {
+            "pi": [
+              256,
+              256
+            ],
+            "pit": [
+              256,
+              256
+            ],
+            "q1": [
+              256,
+              256
+            ],
+            "q2": [
+              256,
+              256
+            ],
+            "q1t": [
+              256,
+              256
+            ],
+            "q2t": [
+              256,
+              256
+            ]
+          },
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": 2,
+      "category": "models",
+      "name": "模型来源正确（PPO 2×256=A+B链；DDPG/TD3 2×256=K12-C；未使用PPO-3x/C三层）",
+      "pass": true,
+      "detail": {
+        "ppo": {
+          "selected_episode": 6000,
+          "expected_source": "K12-Joint-B PPO-Continue6000 (K12-A Ep1-4000 + K12-B continuation Ep4001-6000; Ep3500/4000 are K12-Joint-A same chain)",
+          "checkpoint_source_experiment": "K12-Joint-B",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-PPO-Continue6000/stage_6000.pt",
+          "chain_note": "K12-Joint-B full-state continuation from K12-A Ep4000",
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "ddpg": {
+          "selected_episode": 5000,
+          "expected_source": "K12-Joint-C DDPG-2x256",
+          "checkpoint_source_experiment": "K12-Joint-C",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256/stage_5000.pt",
+          "chain_note": "K12-Joint-C fresh Ep0->6000",
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "td3": {
+          "selected_episode": 5500,
+          "expected_source": "K12-Joint-C TD3-2x256",
+          "checkpoint_source_experiment": "K12-Joint-C",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-TD3-2x256/stage_5500.pt",
+          "chain_note": "K12-Joint-C fresh Ep0->6000",
+          "recorded_manifest_match": true,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": 3,
+      "category": "checkpoints",
+      "name": "checkpoint为真实已有产物（18个文件存在、SHA256与历史manifest一致、mtime早于本次评估启动、未重训）",
+      "pass": true,
+      "detail": {
+        "ppo_ep3500": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "ppo_ep4000": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "ppo_ep4500": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "ppo_ep5000": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "ppo_ep5500": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "ppo_ep6000": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "ddpg_ep3500": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "ddpg_ep4000": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "ddpg_ep4500": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "ddpg_ep5000": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "ddpg_ep5500": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "ddpg_ep6000": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "td3_ep3500": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "td3_ep4000": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "td3_ep4500": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "td3_ep5000": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "td3_ep5500": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        },
+        "td3_ep6000": {
+          "exists": true,
+          "sha_match": true,
+          "mtime_before_eval_start": true,
+          "recorded_manifest_match": true,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": 4,
+      "category": "candidates",
+      "name": "全部18个候选点严格在指定范围内（3算法×6 episode）",
+      "pass": true,
+      "detail": {
+        "inventory_count": 18,
+        "expected_count": 18,
+        "episodes": [
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000
+        ],
+        "pairs_match": true
+      }
+    },
+    {
+      "id": 5,
+      "category": "candidates",
+      "name": "无Ep3000及之前候选点（全部Ep≥3500）",
+      "pass": true,
+      "detail": {
+        "min_episode": 3500,
+        "max_episode": 6000,
+        "eps_le_3000": 0
+      }
+    },
+    {
+      "id": 6,
+      "category": "dev300",
+      "name": "Dev-300每次完整300个任务（18/18：300唯一任务、manifest顺序、checkpoint SHA、最终审计通过）",
+      "pass": true,
+      "detail": {
+        "ppo_ep3500": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "ppo_ep4000": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "ppo_ep4500": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "ppo_ep5000": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "ppo_ep5500": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "ppo_ep6000": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "ddpg_ep3500": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "ddpg_ep4000": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "ddpg_ep4500": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "ddpg_ep5000": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "ddpg_ep5500": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "ddpg_ep6000": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "td3_ep3500": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "td3_ep4000": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "td3_ep4500": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "td3_ep5000": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "td3_ep5500": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "td3_ep6000": {
+          "n": 300,
+          "unique": 300,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": 7,
+      "category": "c1",
+      "name": "C1筛选可独立复算（由18个Dev-300 journal按官方C1规则重算，选中episode/SHA与记录一致）",
+      "pass": true,
+      "detail": {
+        "ppo": {
+          "recomputed_selected_episode": 6000,
+          "recorded_selected_episode": 6000,
+          "recomputed_c1_score": 0.7693475123509232,
+          "recorded_c1_score": 0.7693475123509232,
+          "tie_rule_applied": true,
+          "ok": true
+        },
+        "ddpg": {
+          "recomputed_selected_episode": 5000,
+          "recorded_selected_episode": 5000,
+          "recomputed_c1_score": 0.8135910323931148,
+          "recorded_c1_score": 0.8135910323931148,
+          "tie_rule_applied": true,
+          "ok": true
+        },
+        "td3": {
+          "recomputed_selected_episode": 5500,
+          "recorded_selected_episode": 5500,
+          "recomputed_c1_score": 0.7997464361176456,
+          "recorded_c1_score": 0.7997464361176456,
+          "tie_rule_applied": true,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": 8,
+      "category": "val_seen",
+      "name": "Val-Seen每个算法完整2498个唯一任务（顺序/manifest/SHA/审计一致）",
+      "pass": true,
+      "detail": {
+        "ppo": {
+          "episode": 6000,
+          "n": 2498,
+          "unique": 2498,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "ddpg": {
+          "episode": 5000,
+          "n": 2498,
+          "unique": 2498,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        },
+        "td3": {
+          "episode": 5500,
+          "n": 2498,
+          "unique": 2498,
+          "order_ok": true,
+          "complete_audit_pass": true,
+          "manifest_match": true,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": 9,
+      "category": "val_seen",
+      "name": "三个算法合计7494条完整任务结果",
+      "pass": true,
+      "detail": {
+        "total_val_rows": 7494,
+        "per_algo": {
+          "ppo": 2498,
+          "ddpg": 2498,
+          "td3": 2498
+        }
+      }
+    },
+    {
+      "id": 10,
+      "category": "no_sharding",
+      "name": "无分片（每个checkpoint/Val-Seen均为单一任务序列连续评估；Val-Seen 0..2497连续单进程协议）",
+      "pass": true,
+      "detail": {
+        "val_seen_continuous_1_to_2498": true,
+        "dev300_continuous_1_to_300": true,
+        "no_partial_shard_dirs": true,
+        "worker_contract": "one process per job dir, worker.lock, full ordered task list; resume only validates contiguous prefix; no cross-process sharding"
+      }
+    },
+    {
+      "id": 11,
+      "category": "no_retraining",
+      "name": "未重新训练/未续训（仅评估脚本；checkpoint SHA与历史manifest一致；无新训练输出）",
+      "pass": true,
+      "detail": {
+        "scope_flags": {
+          "no_retraining": true,
+          "no_continued_training": true,
+          "no_network_change": true,
+          "no_reward_change": true,
+          "no_resource_constraint_change": true,
+          "no_extra_training": true
+        },
+        "training_dir_exists": false
+      }
+    },
+    {
+      "id": 12,
+      "category": "reward",
+      "name": "未改变奖励函数（K10-A: 0.1*S+0.9*(1-L/400), gamma=1；全部12894条奖励可由ref_k10a独立复算）",
+      "pass": true,
+      "detail": {
+        "rows_checked": 12894,
+        "max_ref_k10a_abs_error": 4.440892098500626e-16,
+        "max_formula_field_error": 4.440892098500626e-16,
+        "bad_rows": 0,
+        "K10A_config": {
+          "config_name": "K10-A",
+          "alpha": 0.1,
+          "beta": 0.9,
+          "lambda_hist": 0.0,
+          "d_ref_ms": 400.0,
+          "gamma": 1.0
+        }
+      }
+    },
+    {
+      "id": 13,
+      "category": "resource_constraints",
+      "name": "未改变功率带宽约束（P∈[0.05,0.20]W, B∈[2,10]MHz；任务均值范围合法；越界0）",
+      "pass": true,
+      "detail": {
+        "P_task_mean_min": 0.050000345281190524,
+        "P_task_mean_max": 0.20000000000000007,
+        "B_task_mean_min_hz": 4022033.1547673224,
+        "B_task_mean_max_hz": 10000000.0,
+        "power_bandwidth_oob_steps_total": 0,
+        "expected": {
+          "battery_capacity_wh": 100.0,
+          "initial_energy_j": 360000.0,
+          "task_energy_budget_j": 360000.0,
+          "max_steps": 200,
+          "d_max_ms": 400.0,
+          "enforce_energy": true,
+          "enforce_deadline": true,
+          "enforce_coverage": true
+        }
+      }
+    },
+    {
+      "id": 14,
+      "category": "energy",
+      "name": "未改变能耗模型（原始energy17/EpisodeEnv17/K2Env；E_initial=E_consumed+E_remaining且service+motion=total全量核验）",
+      "pass": true,
+      "detail": {
+        "rows_checked": 12894,
+        "max_identity_error_j": 2.561137080192566e-09,
+        "max_component_sum_error_j": 1.673470251262188e-10,
+        "bad_rows": 0,
+        "energy_config": {
+          "battery_capacity_wh": 100.0,
+          "initial_energy_j": 360000.0,
+          "task_energy_budget_j": 360000.0,
+          "enforce_energy": true
+        }
+      }
+    },
+    {
+      "id": 15,
+      "category": "joint_action",
+      "name": "实际联合资源输出生效（worker使用JointEnv.step_joint传递策略P/B；smoke P/B非固定参考值且逐step映射/物理复核；Val各算法任务级P/B分布及均值非固定0.1W/5MHz）",
+      "pass": true,
+      "detail": {
+        "smoke_pass_all": true,
+        "smoke_checks": {
+          "ppo": {
+            "power_min_w": 0.10673253545297914,
+            "power_max_w": 0.1764100075939794,
+            "bandwidth_min_mhz": 8.587329626083374,
+            "bandwidth_max_mhz": 9.538491010665894,
+            "not_fixed_at_reference": "confirmed (actual policy P/B, not fixed evaluator 0.1W/5MHz; DDPG deterministic max is policy choice)",
+            "smoke_pass": true
+          },
+          "ddpg": {
+            "power_min_w": 0.2,
+            "power_max_w": 0.2,
+            "bandwidth_min_mhz": 10.0,
+            "bandwidth_max_mhz": 10.0,
+            "not_fixed_at_reference": "confirmed (actual policy P/B, not fixed evaluator 0.1W/5MHz; DDPG deterministic max is policy choice)",
+            "smoke_pass": true
+          },
+          "td3": {
+            "power_min_w": 0.05039131268664543,
+            "power_max_w": 0.2,
+            "bandwidth_min_mhz": 2.553328275680542,
+            "bandwidth_max_mhz": 10.0,
+            "not_fixed_at_reference": "confirmed (actual policy P/B, not fixed evaluator 0.1W/5MHz; DDPG deterministic max is policy choice)",
+            "smoke_pass": true
+          }
+        },
+        "val_task_level_pb": {
+          "ppo": {
+            "mean_power_w": 0.1829262030558082,
+            "min_task_mean_power": 0.16880179301499432,
+            "max_task_mean_power": 0.1969230289058592,
+            "std_task_mean_power": 0.006383963672584627,
+            "mean_bandwidth_mhz": 9.112498810735506,
+            "min_task_mean_bw_mhz": 8.479298683055742,
+            "max_task_mean_bw_mhz": 9.650666795464476,
+            "std_task_mean_bw_mhz": 0.24485292059854816
+          },
+          "ddpg": {
+            "mean_power_w": 0.19951247594748772,
+            "min_task_mean_power": 0.06944181387900406,
+            "max_task_mean_power": 0.20000000000000007,
+            "std_task_mean_power": 0.004631205765407542,
+            "mean_bandwidth_mhz": 9.999999996718026,
+            "min_task_mean_bw_mhz": 9.99999980131785,
+            "max_task_mean_bw_mhz": 10.0,
+            "std_task_mean_bw_mhz": 1.683727134922129e-08
+          },
+          "td3": {
+            "mean_power_w": 0.18006124226686776,
+            "min_task_mean_power": 0.05069258209459821,
+            "max_task_mean_power": 0.20000000000000007,
+            "std_task_mean_power": 0.02956956937295295,
+            "mean_bandwidth_mhz": 9.999852943311824,
+            "min_task_mean_bw_mhz": 9.97804567488757,
+            "max_task_mean_bw_mhz": 10.0,
+            "std_task_mean_bw_mhz": 0.0009672679076981298
+          }
+        },
+        "not_fixed_reference_all": true
+      }
+    },
+    {
+      "id": 16,
+      "category": "illegal_action",
+      "name": "无非法动作（全部12894任务所有选择MEC/P/B可行；invalid_mec_action=0, OOB=0, selected deadline violation=0）",
+      "pass": true,
+      "detail": {
+        "tasks_flagged_infeasible": 0,
+        "invalid_mec_action_total": 0,
+        "power_bandwidth_oob_total": 0,
+        "deadline_violation_total": 0
+      }
+    },
+    {
+      "id": 17,
+      "category": "energy_accounting",
+      "name": "无未解释的能耗核算问题（原始组件+extra_energy_j 5.475e-5J已解释；逐step剩余能量递减与service+motion一致；任务总能耗=累计能耗=E_initial−E_remaining）",
+      "pass": true,
+      "detail": {
+        "energy_audit_smoke_pass": true,
+        "max_identity_error_j": 2.561137080192566e-09,
+        "max_component_sum_error_j": 1.673470251262188e-10,
+        "accounting_note": "EpisodeEnv17 step_records['e_total_step_j'] = e_coll_j + e_motion_j (does NOT include K2Env.extra_energy_j); K2Env.step adds extra_energy_j afterwards to env.cumulative_energy_j and env.remaining_energy_j. K12-D step log reconciles actual decrement = total_service_energy_j (e_coll+extra) + e_motion_j, and task E_consumed = cumulative_energy_j includes extra. Smoke identity errors verify this."
+      }
+    },
+    {
+      "id": 18,
+      "category": "recompute",
+      "name": "所有奖励和SLE均可独立复算（ref_k10a逐任务重算误差<1e-7；SLE=SR*(1-0.9L/400)与逐任务公式一致）",
+      "pass": true,
+      "detail": {
+        "reward_bad_rows": 0,
+        "max_reward_abs_error": 4.440892098500626e-16,
+        "max_sle_formula_error": 1.6653345369377348e-16,
+        "sle_bad_groups": 0
+      }
+    },
+    {
+      "id": 19,
+      "category": "integrity",
+      "name": "无数据重复、遗漏或跨模型污染（18×300+3×2498=12894条；逐job task_id唯一、顺序与manifest一致、algorithm/checkpoint metadata一致；合并CSV行数一致）",
+      "pass": true,
+      "detail": {
+        "dev_rows": 5400,
+        "val_rows": 7494,
+        "total_rows": 12894,
+        "duplicate_jobs": 0,
+        "cross_model_metadata_bad_jobs": 0,
+        "combined_csv_ok": true
+      }
+    },
+    {
+      "id": 20,
+      "category": "figures",
+      "name": "图表和源CSV一致（Fig1–7 PNG300dpi+PDF+sourceCSV+script+manifest；关键图源CSV与分析结果逐值核对一致）",
+      "pass": true,
+      "detail": {
+        "figures": {
+          "1": {
+            "stem": "fig1_training_curves_m200",
+            "png_pdf_source_script_manifest": true
+          },
+          "2": {
+            "stem": "fig2_dev300_candidate_comparison",
+            "png_pdf_source_script_manifest": true
+          },
+          "3": {
+            "stem": "fig3_val_seen_closed_loop",
+            "png_pdf_source_script_manifest": true
+          },
+          "4": {
+            "stem": "fig4_val_seen_comprehensive",
+            "png_pdf_source_script_manifest": true
+          },
+          "5": {
+            "stem": "fig5_val_seen_resource_usage",
+            "png_pdf_source_script_manifest": true
+          },
+          "6": {
+            "stem": "fig6_val_seen_energy",
+            "png_pdf_source_script_manifest": true
+          },
+          "7": {
+            "stem": "fig7_training_dev_val_comparison",
+            "png_pdf_source_script_manifest": true
+          }
+        },
+        "consistency": {
+          "fig3_max_abs_diff": 0.0,
+          "fig2_max_abs_diff": 0.0,
+          "fig5_max_abs_diff": 0.0,
+          "fig6_max_abs_diff": 0.0
+        }
+      }
+    },
+    {
+      "id": 21,
+      "category": "github",
+      "name": "全部结果已推送且远端验证通过（选择性仅推送k12_joint_d；Stage1–Stage5及最终记录remote_verified=true；无force push；未覆盖其他实验）",
+      "pass": false,
+      "detail": {
+        "remote_verified": false,
+        "all_content_stages_remote_verified": null,
+        "final_stage": null,
+        "commit": null,
+        "branch": null,
+        "stages": {}
+      }
+    }
+  ]
+}

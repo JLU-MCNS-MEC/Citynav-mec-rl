@@ -1,0 +1,158 @@
+{
+  "time": "2026-12-31 14:17:45",
+  "experiment": "K12-Joint-D",
+  "all_checks_summary": {
+    "checkpoint_strict_load_18_pass": true,
+    "stage0_smoke_pass_all": true,
+    "dev300_18x300_complete": true,
+    "c1_reproducible": true,
+    "val_seen_3x2498_complete": true,
+    "no_retraining": true,
+    "reward_unchanged": true,
+    "resource_constraints_unchanged": true,
+    "energy_model_unchanged": true,
+    "joint_resource_effective": true,
+    "no_illegal_actions": true,
+    "energy_accounting_ok": true,
+    "reward_sle_recomputable": true,
+    "no_dup_missing_cross": true,
+    "figures_consistent": true,
+    "github_remote_verified": false,
+    "final_acceptance_status": "pending_github_verification",
+    "final_acceptance_pass": false
+  },
+  "counts": {
+    "dev300_candidate_checkpoints": 18,
+    "dev300_tasks_per_checkpoint": 300,
+    "dev300_tasks_total": 5400,
+    "val_seen_algorithms": 3,
+    "val_seen_tasks_each": 2498,
+    "val_seen_tasks_total": 7494,
+    "total_tasks": 12894
+  },
+  "selected_checkpoints": {
+    "ppo": {
+      "episode": 6000,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-PPO-Continue6000/stage_6000.pt",
+      "sha256": "843b2eb5398a9c44587e54cbf210bcdd16657c84505c4260cc77bcf0a8a9af2b",
+      "dev300_c1_score": 0.7693475123509232
+    },
+    "ddpg": {
+      "episode": 5000,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256/stage_5000.pt",
+      "sha256": "776ada3518e9daad414ff3faca5485c9c0b61aea67180782d294e1b3e7345e2b",
+      "dev300_c1_score": 0.8135910323931148
+    },
+    "td3": {
+      "episode": 5500,
+      "checkpoint_path": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-TD3-2x256/stage_5500.pt",
+      "sha256": "c3a62843b7ff715d6c82d44c40415b5881a0417450f749654d96ecc73e675df0",
+      "dev300_c1_score": 0.7997464361176456
+    }
+  },
+  "val_seen_metrics": {
+    "ppo": {
+      "avg_reward": "0.7683827998208843",
+      "sr": "0.5352281825460369",
+      "sr_pct": "53.522818254603685",
+      "n_success": "1337",
+      "n_failure": "1161",
+      "success_avg_single_step_latency_ms": "81.71050738217538",
+      "success_avg_cumulative_latency_ms": "3988.4026744560606",
+      "sle": "0.4368272082336153",
+      "sle_independent_formula": "0.43682720823361526",
+      "sle_formula_error": "5.551115123125783e-17",
+      "max_reward_identity_error": "4.440892098500626e-16",
+      "max_sle_formula_error": "5.551115123125783e-17"
+    },
+    "ddpg": {
+      "avg_reward": "0.8105321430586522",
+      "sr": "0.5364291433146517",
+      "sr_pct": "53.64291433146518",
+      "n_success": "1340",
+      "n_failure": "1158",
+      "success_avg_single_step_latency_ms": "63.6489181212627",
+      "success_avg_cumulative_latency_ms": "3233.138918472885",
+      "sle": "0.45960709041809167",
+      "sle_independent_formula": "0.45960709041809167",
+      "sle_formula_error": "0.0",
+      "max_reward_identity_error": "3.3306690738754696e-16",
+      "max_sle_formula_error": "0.0"
+    },
+    "td3": {
+      "avg_reward": "0.79866534609437",
+      "sr": "0.42033626901521215",
+      "sr_pct": "42.03362690152122",
+      "n_success": "1050",
+      "n_failure": "1448",
+      "success_avg_single_step_latency_ms": "62.69757115963916",
+      "success_avg_cumulative_latency_ms": "2400.9767117955057",
+      "sle": "0.3610396269557055",
+      "sle_independent_formula": "0.3610396269557056",
+      "sle_formula_error": "5.551115123125783e-17",
+      "max_reward_identity_error": "3.3306690738754696e-16",
+      "max_sle_formula_error": "5.551115123125783e-17"
+    }
+  },
+  "energy_identity_max_error": 2.561137080192566e-09,
+  "scope_exclusions": {
+    "only_dev300_c1_and_val_seen": true,
+    "no_retraining": true,
+    "no_continued_training": true,
+    "no_network_change": true,
+    "no_reward_change": true,
+    "no_resource_constraint_change": true,
+    "no_extra_training": true,
+    "no_other_checkpoints_val_seen": true,
+    "no_sharding": true,
+    "no_fixed_resource_closed_loop": true,
+    "no_artificial_resource_cap": true
+  },
+  "audits": {
+    "stage0_summary": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/audit/STAGE0_AUDIT_SUMMARY.json",
+    "c1_definition": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/audit/C1_DEFINITION_AUDIT.md",
+    "source_model": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/audit/SOURCE_MODEL_AUDIT.md",
+    "environment": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/audit/ENVIRONMENT_CONSISTENCY_AUDIT.md",
+    "action_mapping": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/audit/ACTION_MAPPING_AUDIT.json",
+    "energy_accounting": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/audit/ENERGY_ACCOUNTING_AUDIT.json",
+    "task_manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/audit/task_manifest.json",
+    "analysis": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/data/analysis_answers.json"
+  },
+  "checkpoint_manifest": {
+    "csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/final_status/checkpoint_manifest.csv",
+    "json": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/final_status/checkpoint_manifest.json",
+    "n_checkpoints": 18,
+    "n_server_logs": 63
+  },
+  "figures": {
+    "manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/plots/plots_manifest.json",
+    "n_base_figures": 7,
+    "figures": {
+      "1": "fig1_training_curves_m200",
+      "2": "fig2_dev300_candidate_comparison",
+      "3": "fig3_val_seen_closed_loop",
+      "4": "fig4_val_seen_comprehensive",
+      "5": "fig5_val_seen_resource_usage",
+      "6": "fig6_val_seen_energy",
+      "7": "fig7_training_dev_val_comparison"
+    }
+  },
+  "recovery_log": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/RECOVERY_LOG.md",
+  "recovery_events_recorded": true,
+  "final_report": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/K12_JOINT_D_FINAL_REPORT.md",
+  "acceptance_status": "pending_github_verification",
+  "acceptance_n_pass": 20,
+  "acceptance_n_checks": 21,
+  "github": {
+    "remote_verified": false,
+    "status": "pending_final_verification",
+    "final_stage": null,
+    "commit": null,
+    "branch": null,
+    "selective_only_k12_joint_d": null,
+    "force_push_used": null,
+    "other_experiments_overwritten": null
+  },
+  "no_next_stage_started": true,
+  "closed_loop_only_dev300_c1_and_val_seen": true
+}
