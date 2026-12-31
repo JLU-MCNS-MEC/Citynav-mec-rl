@@ -145,11 +145,12 @@ def eval_one_task(env,env_cfg0,reward,ctx,ag,algo,ck_cfg,device,task,rng,q_sr,q_
             steps.append(step); none_steps+=1; break
         if bool(act.get("exploration_flag",False)):
             raise RuntimeError("deterministic evaluation returned exploration_flag=True")
-        aid=int(act["action_id"]); mec=int(act["mec"]); pi=int(act["power_index"]); bi=int(act["bandwidth_index"])
+        aid=int(act["action_id"]); raw0=act.get("raw_policy_output") or {}
+        m_dec,pi_dec,bi_dec=ja.decode_joint_action(aid)
+        mec=int(act["mec"]); pi=int(raw0.get("power_index",pi_dec)); bi=int(raw0.get("bandwidth_index",bi_dec))
         P=float(act["P"]); B=float(act["B"]); u_p=float(act["u_P"]); u_b=float(act["u_B"])
         if mask240 is None or aid<0 or aid>=240: raise RuntimeError(f"invalid action id {aid}")
         if float(mask240[aid])<0.5: raise RuntimeError(f"selected infeasible joint action {aid}")
-        m_dec,pi_dec,bi_dec=ja.decode_joint_action(aid)
         if (m_dec,pi_dec,bi_dec)!=(mec,pi,bi): raise RuntimeError(f"action decode mismatch aid={aid} decoded={(m_dec,pi_dec,bi_dec)} act={(mec,pi,bi)}")
         if abs(P-float(ja.P_SET_W[pi]))>1e-12 or abs(B-float(ja.B_SET_HZ[bi]))>1e-3: raise RuntimeError(f"slot mapping mismatch P={P} B={B} pi={pi} bi={bi}")
         for nm,v in [("u_p",u_p),("u_b",u_b),("P",P),("B",B)]:

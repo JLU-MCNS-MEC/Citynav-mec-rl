@@ -49,7 +49,10 @@ def meta_for(a):
         if not sel.get("ready") and not sel.get("selected_episode"): return None
         ep=int(sel["selected_episode"])
         vp=SAC_ROOT/"val_seen"/"journal.jsonl"
-        if not vp.exists(): return None
+        if not vp.exists():
+            srv=Path("/data/citynav_mec/runs/p9_k/k12_joint_e_sac6000/val_seen/sac_hybrid")/f"ep{ep}"/"journal.jsonl"
+            if srv.exists(): vp=srv
+            else: return None
         return {"label":LABELS[a],"selected_episode":ep,"selected_checkpoint":sel.get("selected_checkpoint"),
                 "selected_checkpoint_sha256":sel.get("selected_checkpoint_sha256"),"dev_journal":str(SAC_ROOT/"dev300"/f"ep{ep}"/"journal.jsonl"),
                 "val_journal":str(vp),"history":str(Path(SAC_CFG["algorithms"]["sac_hybrid"]["run_dir"])/"history.jsonl"),

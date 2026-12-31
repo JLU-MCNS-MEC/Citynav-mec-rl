@@ -370,10 +370,11 @@
     "emergency_free_mib": 1800,
     "emergency_recover_free_mib": 3500,
     "max_workers": 3,
-    "max_per_gpu": 1,
+    "max_per_gpu": 2,
     "own_scheduler_interval_sec": 10,
     "defer_to_existing_sac6000_when_pending": true,
-    "max_workers_note": "up to 3 independent heavy workers on 3 GPUs (max 1 per GPU); allows DQN train + up to 2 Dev-300 eval jobs when each GPU has safe free memory"
+    "max_workers_note": "up to 3 independent heavy workers on 3 GPUs (max 1 per GPU); allows DQN train + up to 2 Dev-300 eval jobs when each GPU has safe free memory",
+    "max_per_gpu_note": "allow up to 2 own heavy workers on one GPU only when prelaunch sustained free >=13400MiB (8400 estimate + 5000 safety), per user rule"
   },
   "reporting": {
     "interval_sec": 1800,
