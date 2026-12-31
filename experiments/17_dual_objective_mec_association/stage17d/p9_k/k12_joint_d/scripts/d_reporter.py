@@ -30,14 +30,25 @@ def job_rows(job):
     if not jp.exists(): return []
     try: return dc.read_journal(jp)
     except Exception: return []
-def recent_rate(jobs,window_s=900):
-    now=time.time(); n=0
+def recent_rate(jobs,window_s=900,start_epoch=None):
+    now=time.time(); n=0; tsmin=None
     for j in jobs:
         rows=job_rows(j)
-        n+=sum(1 for r in rows if isinstance(r.get("timestamp"),(int,float)) and now-float(r["timestamp"])<=window_s)
-    return n/max(window_s/60.0,1e-9)
+        for r in rows:
+            t=r.get("timestamp")
+            if isinstance(t,(int,float)) and now-float(t)<=window_s:
+                n+=1; tsmin=t if tsmin is None else min(tsmin,t)
+    if n==0: return 0.0
+    base=start_epoch if start_epoch is not None else tsmin
+    eff=min(window_s,max(now-float(base),60.0))
+    return n/max(eff/60.0,1e-9)
 def make_report():
     st=dc.read_json(STATE_PATH,{}) or {}
+    ops_start_epoch=None
+    try:
+        from datetime import datetime
+        if st.get("started"): ops_start_epoch=datetime.strptime(st["started"],"%Y-%m-%d %H:%M:%S").replace(tzinfo=dc.BJ).timestamp()
+    except Exception: ops_start_epoch=None
     jobs=st.get("jobs",{}) or {}; now=dc.now_bjt(); sel=st.get("selected",{}) or {}
     prog=st.get("progress",{}) or {}
     dev_done=[j for j in jobs.values() if j["kind"]=="dev300" and j.get("status")=="completed"]
@@ -83,7 +94,7 @@ def make_report():
             ds.sort(reverse=True)
             if ds:
                 m=ds[0][1]; avail.append(f"当前最佳 Dev ep{ds[0][2]}: Reward={f4(m.get('avg_reward'))}, SR={f4(m.get('sr'))}, L={f2(m.get('success_avg_single_step_latency_ms'))}ms, SLE={f4(m.get('sle'))}")
-        rate=recent_rate(run+vj)
+        rate=recent_rate(run+vj,start_epoch=ops_start_epoch)
         per_algo[a]={"dev_completed":len(done),"running":cur,"pending":len(pend),"val_jobs":vj,"available":avail,"recent_rate_tasks_min":rate}
         lines.append(f"\n## {dc.LABELS[a]}")
         lines.append(f"- Dev-300 已完成checkpoint: {len(done)}/6；当前任务: {', '.join(cur) if cur else '无运行中任务'}；待运行Dev-300: {len(pend)}")
@@ -107,7 +118,7 @@ def make_report():
     except Exception as e: lines.append(f"- 系统状态读取异常: {e}")
     # overall throughput & ETA
     all_running=running
-    rate_all=recent_rate(all_running)
+    rate_all=recent_rate(all_running,start_epoch=ops_start_epoch)
     rem_total=max(0,total_all-total_tasks)
     eta_total=(rem_total/rate_all) if rate_all>0 else None
     eta_str=(datetime.now(dc.BJ)+timedelta(minutes=eta_total)).strftime("%Y-%m-%d %H:%M:%S") if eta_total is not None else "待有吞吐后动态估计"
@@ -121,7 +132,7 @@ def make_report():
         remaining_val=sum((2498-jdone_tasks(j)) for j in vjs if j["status"]!="completed")
         if not vjs and len([j for j in aj if j["status"]=="completed"])<6:
             remaining_val=2498  # not started; lower bound after selection
-        rate_a=recent_rate([j for j in running if j["algorithm"]==a])
+        rate_a=recent_rate([j for j in running if j["algorithm"]==a],start_epoch=ops_start_epoch)
         rem_a=remaining_dev+remaining_val
         eta_a=(datetime.now(dc.BJ)+timedelta(minutes=rem_a/rate_a)).strftime("%Y-%m-%d %H:%M:%S") if rate_a>0 and rem_a>0 else ("已完成" if rem_a==0 else "待有吞吐后动态估计")
         lines.append(f"- {dc.LABELS[a]} 预计剩余任务 {rem_a}（Dev {remaining_dev} + Val {remaining_val if vjs else '待选checkpoint后2498'}），近15min吞吐 {rate_a:.2f}/min，预计完成时间(动态): {eta_a}")

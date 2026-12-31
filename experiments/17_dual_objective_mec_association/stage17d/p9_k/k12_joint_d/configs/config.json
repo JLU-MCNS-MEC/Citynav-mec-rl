@@ -332,10 +332,13 @@
     ],
     "scheduler": {
       "max_workers": 6,
-      "min_free_mib": 3500,
+      "min_free_mib": 13000,
       "util_safe_pct": 95,
       "memory_aware": true,
-      "allow_multi_per_gpu": true
+      "allow_multi_per_gpu": true,
+      "worker_memory_estimate_mib": 8500,
+      "startup_reserve_seconds": 75,
+      "max_per_gpu": 2
     }
   },
   "reporting": {

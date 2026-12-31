@@ -78,28 +78,34 @@ def launch_worker(st,job,gpu,attempts):
     lf.write(f"\n=== LAUNCH {dc.now_bjt()} attempt={attempts} gpu={gpu} cmd={' '.join(cmd)} ===\n"); lf.flush()
     proc=subprocess.Popen(cmd,cwd=str(dc.ROOT),stdout=lf,stderr=subprocess.STDOUT,start_new_session=True,stdin=subprocess.DEVNULL)
     lf.close()
-    job["pid"]=proc.pid; job["gpu"]=int(gpu); job["attempts"]=int(attempts); job["started"]=dc.now_bjt(); job["status"]="running"; job["last_update"]=dc.now_bjt(); job["last_error"]=None
+    job["pid"]=proc.pid; job["gpu"]=int(gpu); job["attempts"]=int(attempts); job["started"]=dc.now_bjt(); job["started_epoch"]=time.time(); job["status"]="running"; job["last_update"]=dc.now_bjt(); job["last_error"]=None
     cmdline=proc_cmdline(proc.pid); log(f"LAUNCH {job['job_id']} pid={proc.pid} gpu={gpu} attempt={attempts} out={out}")
     return proc
 def choose_gpu(st,job):
     gpus=gpu_snapshot()
     if not gpus: return None
     sched=dc.CONFIG["evaluation"]["scheduler"]
-    max_per_gpu=int(sched.get("max_per_gpu",2)); max_total=int(sched.get("max_workers",6)); min_free=float(sched.get("min_free_mib",3500))
+    max_per_gpu=int(sched.get("max_per_gpu",2)); max_total=int(sched.get("max_workers",6)); min_free=float(sched.get("min_free_mib",13000)); est_mib=float(sched.get("worker_memory_estimate_mib",8500)); startup_s=float(sched.get("startup_reserve_seconds",75))
     # count own running jobs on each gpu and check total
     running=[j for j in st["jobs"].values() if j.get("status")=="running" and worker_alive(j)]
     if len(running)>=max_total: return None
-    own={i:0 for i in range(8)}
+    own={i:0 for i in range(8)}; loading={i:0.0 for i in range(8)}; now=time.time()
     for j in running:
         g=j.get("gpu")
-        if g is not None: own[int(g)]=own.get(int(g),0)+1
+        if g is not None:
+            gi=int(g); own[gi]=own.get(gi,0)+1
+            # reserve memory for workers launched within startup window (memory may not yet appear in nvidia-smi snapshot)
+            try:
+                stt=j.get("started_epoch") or 0.0
+            except Exception: stt=0.0
+            if stt and now-float(stt)<startup_s: loading[gi]=loading.get(gi,0.0)+est_mib
     allowed=set(int(x) for x in dc.CONFIG["evaluation"]["gpu_planned"])
     cands=[]
     for g in gpus:
         gi=int(g["index"])
         if gi not in allowed: continue
         if own.get(gi,0)>=max_per_gpu: continue
-        free=float(g.get("memory_free_mib",0))
+        free=float(g.get("memory_free_mib",0))-loading.get(gi,0.0)
         if free<min_free: continue
         # prefer preferred GPU for Val if it is not more loaded; otherwise least own then most free then lowest util
         pref=(job["kind"]=="val_seen" and gi==ALGO_GPU.get(job["algorithm"]))
