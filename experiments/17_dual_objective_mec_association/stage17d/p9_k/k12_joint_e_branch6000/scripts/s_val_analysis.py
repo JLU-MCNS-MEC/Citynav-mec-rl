@@ -341,8 +341,11 @@ def process_algo(algo):
     return {"ok":True,"algorithm":algo,"episode":ep,"n":len(rows),"metrics":{k:official[k] for k in ["avg_reward","sr","success_avg_single_step_latency_ms","success_avg_cumulative_latency_ms","sle","sle_independent_formula"]},"service_steps":ss["n_service_steps"]}
 
 def main():
+    import argparse
+    ap=argparse.ArgumentParser(); ap.add_argument("--algorithm",choices=dc.ALGOS+["all"],default="all"); args=ap.parse_args()
     dc.ensure_dirs(); t0=time.time(); outs={}
-    for algo in dc.ALGOS:
+    algos=dc.ALGOS if args.algorithm=="all" else [args.algorithm]
+    for algo in algos:
         try: outs[algo]=process_algo(algo)
         except Exception as e: outs[algo]={"ok":False,"algorithm":algo,"error":str(e)}
     # combined summary CSV if any ready

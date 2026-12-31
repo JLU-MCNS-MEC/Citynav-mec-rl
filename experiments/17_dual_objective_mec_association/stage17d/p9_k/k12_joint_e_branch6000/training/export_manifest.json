@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-31 21:43:19",
+  "time": "2027-01-01 02:14:58",
   "experiment": "K12-Joint-E-Branch-6000",
   "algorithms": {
     "ddqn_branch": {
@@ -46,10 +46,52 @@
         "update_sample_csv_gz": "training/update_sample_ddqn_branch.csv.gz",
         "resource_energy_stats_csv": "training/resource_energy_stats_ddqn_branch.csv"
       }
+    },
+    "dqn_branch": {
+      "algorithm": "dqn_branch",
+      "rows": 6000,
+      "prefix": {
+        "fresh_from_ep0": true,
+        "history_episodes_1_to_6000_unique": true,
+        "seq_map_ok": true
+      },
+      "seq_map_ok": true,
+      "updates": 106874,
+      "target_sync_new": 534,
+      "files": {
+        "per_episode_csv_gz": {
+          "path": "training/per_episode_dqn_branch.csv.gz",
+          "sha256": "90243e859874132ab7bd91ecdd526e27263ea37d8b4fc0767e52b27544a2a36d",
+          "bytes": 4951882
+        },
+        "rolling_csv_gz": {
+          "100": {
+            "path": "training/rolling_m100_dqn_branch.csv.gz",
+            "sha256": "2fc0d678a7585392020e99ceda321643e05a389641343f6d65049e1b0662d479",
+            "rows": 6000,
+            "first_valid_episode": 100
+          },
+          "150": {
+            "path": "training/rolling_m150_dqn_branch.csv.gz",
+            "sha256": "c1a80794e057a9eefff621606a3d8da86667c23682b3cb6b908c9c28d4331fd1",
+            "rows": 6000,
+            "first_valid_episode": 150
+          },
+          "200": {
+            "path": "training/rolling_m200_dqn_branch.csv.gz",
+            "sha256": "ad76a26298165a1b908ee61c173fb7b07dfaa85fe684e1326b3f3b51ac4a24e9",
+            "rows": 6000,
+            "first_valid_episode": 200
+          }
+        },
+        "update_stats_json": "training/update_stats_dqn_branch.json",
+        "update_sample_csv_gz": "training/update_sample_dqn_branch.csv.gz",
+        "resource_energy_stats_csv": "training/resource_energy_stats_dqn_branch.csv"
+      }
     }
   },
   "last_exported_algorithms": [
-    "ddqn_branch"
+    "dqn_branch"
   ],
   "checkpoint_manifest": "training/checkpoint_manifest.json",
   "missing_training_fields_note": "Training history does not contain per-episode mean MEC inference latency or UAV encoding latency fields (not saved historically); not fabricated/interpolated. Val-Seen step logs contain exact latency components."

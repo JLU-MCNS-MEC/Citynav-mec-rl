@@ -1,0 +1,588 @@
+{
+  "time": "2027-01-01 02:15:04",
+  "answers": {
+    "ddqn_branch": {
+      "q1_improve_after_4000": {
+        "answer": "仍有提升",
+        "evidence": "5501-6000 reward=0.718274 vs 3501-4000=0.688253 delta=+0.030021; SR 53.4000->50.6000% (-2.8000pp); latency 112.6354->101.4296 ms (-11.2058ms); SLE_train 0.398669->0.390522"
+      },
+      "q2_stable_no_degradation": {
+        "answer": "存在后期退化/回撤",
+        "evidence": "last500-prev500=-0.012308; M200 slope last1000=-1.745e-05/ep; M200 max drawdown=0.045524; best500-last500=0.017557; hard_collapse=False"
+      },
+      "q5_reasonable_resource_allocation": {
+        "answer": "观察到一定分布/未完全坍塌",
+        "evidence": "last500 power_slot_share=[0.14563345633456334, 0.1929752630859642, 0.32723793904605714, 0.33415334153341536], bandwidth_slot_share=[0.027169605029383627, 0.07503075030750307, 0.0920049200492005, 0.15932759327593277, 0.26010660106601063, 0.38636053027196937], mec_selection_share=[0.0983189831898319, 0.05166051660516605, 0.06551865518655187, 0.10512505125051251, 0.06068060680606806, 0.15172885062183955, 0.1067650676506765, 0.1069017356840235, 0.14462211288779556, 0.10867842011753451], max_node_share=0.5207, node_entropy_norm=0.5301, joint_action_coverage=0.07328333333333333"
+      },
+      "q6_branch_collapse": {
+        "answer": "未出现单档位>95%的分支坍塌",
+        "evidence": "max power share=0.33415334153341536, max bandwidth share=0.38636053027196937, joint_action_count_mean=17.588, action_coverages feasible=0.07429957755108367"
+      },
+      "q7_mec_ignored_nodes": {
+        "answer": "所有MEC节点均有访问",
+        "evidence": "ignored_nodes_last500=[], shares=[0.0983189831898319, 0.05166051660516605, 0.06551865518655187, 0.10512505125051251, 0.06068060680606806, 0.15172885062183955, 0.1067650676506765, 0.1069017356840235, 0.14462211288779556, 0.10867842011753451]"
+      },
+      "q8_reward_with_sr_latency": {
+        "answer": "奖励与SR/时延关系见相关系数（正SR相关、负时延相关支持协同改善）",
+        "evidence": "last1000 corr: {'corr_reward_sr': 0.719803246452957, 'corr_reward_latency': -1.0, 'corr_sr_latency': None}"
+      }
+    },
+    "dqn_branch": {
+      "q3_improve_vs_original_dqn": {
+        "answer": "较DQN-Original改善",
+        "evidence": "DQN-Branch 5501-6000 reward=0.705082, SR=53.8000%, latency=107.0109 ms, SLE_train=0.408463; DQN-Original last500 reward=0.45896611862742254, SR=45.6, latency=213.83965937814668, delta reward=0.2461161895673596"
+      },
+      "q4_double_dqn_q_stability": {
+        "answer": "见DDQN vs DQN Q/TD稳定性对比（diagnostics comparison）",
+        "evidence": "DQN last500: q_std=0.066986, q_abs_max=1.261957, td_abs=0.011756, td_p95=0.033151, loss_q=0.00014892, online_target_agreement=0.3838"
+      },
+      "q5_reasonable_resource_allocation": {
+        "answer": "观察到一定分布/未完全坍塌",
+        "evidence": "last500 power_slot_share=[0.18649255827014882, 0.22510530749789384, 0.27208649255827017, 0.31631564167368714], bandwidth_slot_share=[0.037545633249087336, 0.093681550126369, 0.15669755686604886, 0.11822521763549565, 0.22839090143218196, 0.3654591406908172], mec_selection_share=[0.059870822802583545, 0.0610221847795563, 0.07716933445661331, 0.06773378264532434, 0.08421791631564167, 0.12889637742207244, 0.10657118786857624, 0.16593653468126932, 0.14434147711317047, 0.10424038191519236], max_node_share=0.5115, node_entropy_norm=0.5435, joint_action_coverage=0.074925"
+      },
+      "q6_branch_collapse": {
+        "answer": "未出现单档位>95%的分支坍塌",
+        "evidence": "max power share=0.31631564167368714, max bandwidth share=0.3654591406908172, joint_action_count_mean=17.982, action_coverages feasible=0.07593539377629269"
+      },
+      "q7_mec_ignored_nodes": {
+        "answer": "所有MEC节点均有访问",
+        "evidence": "ignored_nodes_last500=[], shares=[0.059870822802583545, 0.0610221847795563, 0.07716933445661331, 0.06773378264532434, 0.08421791631564167, 0.12889637742207244, 0.10657118786857624, 0.16593653468126932, 0.14434147711317047, 0.10424038191519236]"
+      },
+      "q8_reward_with_sr_latency": {
+        "answer": "奖励与SR/时延关系见相关系数（正SR相关、负时延相关支持协同改善）",
+        "evidence": "last1000 corr: {'corr_reward_sr': 0.7010938774511457, 'corr_reward_latency': -0.9999999999999992, 'corr_sr_latency': None}"
+      }
+    }
+  },
+  "diagnostics": {
+    "ddqn_branch": {
+      "late": {
+        "m200_reward_slope_last1000_per_ep": -1.744572760752699e-05,
+        "m100_reward_slope_last1000_per_ep": -1.988214991877677e-05,
+        "m200_sr_slope_last1000_per_ep": -5.155667155667161e-05,
+        "m200_latency_slope_last1000_per_ep": 0.005480444954345738,
+        "m200_max_drawdown_ep200_6000": 0.04552370875472156,
+        "m200_max_drawdown_at_episode": 5890,
+        "m100_max_drawdown_ep100_6000": 0.06479788656978924,
+        "m100_max_drawdown_at_episode": 5854,
+        "best500_reward": 0.7358316267288972,
+        "best500_start_episode": 4501,
+        "last500_reward": 0.7182741809725812,
+        "best500_minus_last500": 0.017557445756316015,
+        "last500_minus_prev500_reward": -0.0123083146102555,
+        "last100_reward": 0.7229761734354001,
+        "last100_sr": 0.57,
+        "last100_latency": 104.69662372813431,
+        "hard_collapse_detected": false
+      },
+      "branch": {
+        "power_slot_share_last500": [
+          0.14563345633456334,
+          0.1929752630859642,
+          0.32723793904605714,
+          0.33415334153341536
+        ],
+        "bandwidth_slot_share_last500": [
+          0.027169605029383627,
+          0.07503075030750307,
+          0.0920049200492005,
+          0.15932759327593277,
+          0.26010660106601063,
+          0.38636053027196937
+        ],
+        "mec_selection_share_last500": [
+          0.0983189831898319,
+          0.05166051660516605,
+          0.06551865518655187,
+          0.10512505125051251,
+          0.06068060680606806,
+          0.15172885062183955,
+          0.1067650676506765,
+          0.1069017356840235,
+          0.14462211288779556,
+          0.10867842011753451
+        ],
+        "power_any_slot_gt_0.95": false,
+        "bandwidth_any_slot_gt_0.95": false,
+        "mec_ever_ignored_nodes": [],
+        "max_node_share_last500": 0.520716204647533,
+        "node_entropy_norm_last500": 0.5300553249746793,
+        "power_selection_entropy_last500": 0.8494107232764102,
+        "bandwidth_selection_entropy_last500": 0.9868848298204388,
+        "joint_action_coverage_last500": 0.07328333333333333,
+        "feasible_action_coverage_last500": 0.07429957755108367
+      },
+      "corr_last1000": {
+        "corr_reward_sr": 0.719803246452957,
+        "corr_reward_latency": -1.0,
+        "corr_sr_latency": null
+      },
+      "baseline": {
+        "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DDQN-Original/history.jsonl",
+        "rows": 4000,
+        "last500": {
+          "n": 500,
+          "avg_reward": 0.5514404100776893,
+          "reward_std": 0.11844947014871259,
+          "sr": 0.524,
+          "sr_pct": 52.400000000000006,
+          "n_success": 262,
+          "n_failure": 238,
+          "success_single_step_latency_ms": 174.45760570770432,
+          "success_cumulative_latency_ms": 7921.682380607037,
+          "sle_train": 0.3183144828706166
+        },
+        "delta_last500_reward": 0.16683377089489193,
+        "delta_last500_sr_pct": -1.8000000000000043,
+        "delta_last500_latency": -73.02798118661036,
+        "delta_last500_sle_train": 0.07220788961211794
+      }
+    },
+    "dqn_branch": {
+      "late": {
+        "m200_reward_slope_last1000_per_ep": 1.774094285245537e-06,
+        "m100_reward_slope_last1000_per_ep": -1.3321416612048786e-06,
+        "m200_sr_slope_last1000_per_ep": 6.632616632616605e-06,
+        "m200_latency_slope_last1000_per_ep": 0.0024686282380452585,
+        "m200_max_drawdown_ep200_6000": 0.03394668785559207,
+        "m200_max_drawdown_at_episode": 1095,
+        "m100_max_drawdown_ep100_6000": 0.04982241262184339,
+        "m100_max_drawdown_at_episode": 1001,
+        "best500_reward": 0.7088473182523383,
+        "best500_start_episode": 5001,
+        "last500_reward": 0.7050823081947821,
+        "best500_minus_last500": 0.0037650100575561396,
+        "last500_minus_prev500_reward": -0.0037650100575561396,
+        "last100_reward": 0.7092231344513794,
+        "last100_sr": 0.54,
+        "last100_latency": 104.29804519173092,
+        "hard_collapse_detected": false
+      },
+      "branch": {
+        "power_slot_share_last500": [
+          0.18649255827014882,
+          0.22510530749789384,
+          0.27208649255827017,
+          0.31631564167368714
+        ],
+        "bandwidth_slot_share_last500": [
+          0.037545633249087336,
+          0.093681550126369,
+          0.15669755686604886,
+          0.11822521763549565,
+          0.22839090143218196,
+          0.3654591406908172
+        ],
+        "mec_selection_share_last500": [
+          0.059870822802583545,
+          0.0610221847795563,
+          0.07716933445661331,
+          0.06773378264532434,
+          0.08421791631564167,
+          0.12889637742207244,
+          0.10657118786857624,
+          0.16593653468126932,
+          0.14434147711317047,
+          0.10424038191519236
+        ],
+        "power_any_slot_gt_0.95": false,
+        "bandwidth_any_slot_gt_0.95": false,
+        "mec_ever_ignored_nodes": [],
+        "max_node_share_last500": 0.5115345919630745,
+        "node_entropy_norm_last500": 0.5434886713014102,
+        "power_selection_entropy_last500": 0.8934976817699292,
+        "bandwidth_selection_entropy_last500": 0.9925569301695123,
+        "joint_action_coverage_last500": 0.074925,
+        "feasible_action_coverage_last500": 0.07593539377629269
+      },
+      "corr_last1000": {
+        "corr_reward_sr": 0.7010938774511457,
+        "corr_reward_latency": -0.9999999999999992,
+        "corr_sr_latency": null
+      },
+      "baseline": {
+        "path": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-DQN-Original/history.jsonl",
+        "rows": 4000,
+        "last500": {
+          "n": 500,
+          "avg_reward": 0.45896611862742254,
+          "reward_std": 0.14487094396950378,
+          "sr": 0.456,
+          "sr_pct": 45.6,
+          "n_success": 228,
+          "n_failure": 272,
+          "success_single_step_latency_ms": 213.83965937814668,
+          "success_cumulative_latency_ms": 9445.342580078746,
+          "sle_train": 0.23660050947802153
+        },
+        "delta_last500_reward": 0.2461161895673596,
+        "delta_last500_sr_pct": 8.200000000000003,
+        "delta_last500_latency": -106.82876816303383,
+        "delta_last500_sle_train": 0.1718628067060844
+      }
+    }
+  },
+  "cross_algo": {
+    "last500_ddqn": {
+      "n": 500,
+      "avg_reward": 0.7182741809725812,
+      "reward_std": 0.07851176724496751,
+      "sr": 0.506,
+      "sr_pct": 50.6,
+      "n_success": 253,
+      "n_failure": 247,
+      "success_single_step_latency_ms": 101.42962452109396,
+      "success_cumulative_latency_ms": 4889.792602433963,
+      "sle_train": 0.3905223724827345,
+      "window": "5501-6000",
+      "episode_start": 5501,
+      "episode_end": 6000,
+      "algorithm": "ddqn_branch",
+      "reward_min": 0.4743697838406766,
+      "reward_max": 0.9006817129539738,
+      "reward_median": 0.7184362300051671,
+      "mean_comm_uplink_latency_ms": 89.01272168841243,
+      "mean_service_latency_ms": null,
+      "mean_mec_inference_latency_ms": null,
+      "mean_uav_encoding_latency_ms": null,
+      "mean_power_w": 0.14349222436601128,
+      "mean_bandwidth_hz": 7870763.040673136,
+      "mean_bandwidth_mhz": 7.870763040673136,
+      "mean_uplink_rate_bps": 65419496.72284192,
+      "power_sat90": 0.356213488293875,
+      "power_sat95": 0.356213488293875,
+      "power_sat99": 0.356213488293875,
+      "bandwidth_sat90": 0.42837936893374295,
+      "bandwidth_sat95": 0.42837936893374295,
+      "bandwidth_sat99": 0.42837936893374295,
+      "joint_sat90": 0.16724254822366721,
+      "joint_sat95": 0.16724254822366721,
+      "joint_sat99": 0.16724254822366721,
+      "power_exact_max": 0.356213488293875,
+      "bandwidth_exact_max": 0.42837936893374295,
+      "joint_exact_max": 0.16724254822366721,
+      "max_node_share": 0.520716204647533,
+      "max_expert_share": 0.5751388447538337,
+      "node_entropy_norm": 0.5300553249746793,
+      "expert_entropy_norm": 0.6178213894861346,
+      "mec_selection_counts": [
+        3597,
+        1890,
+        2397,
+        3846,
+        2220,
+        5551,
+        3906,
+        3911,
+        5291,
+        3976
+      ],
+      "mec_selection_share": [
+        0.0983189831898319,
+        0.05166051660516605,
+        0.06551865518655187,
+        0.10512505125051251,
+        0.06068060680606806,
+        0.15172885062183955,
+        0.1067650676506765,
+        0.1069017356840235,
+        0.14462211288779556,
+        0.10867842011753451
+      ],
+      "expert_selection_counts": {
+        "small": 9148,
+        "medium": 5796,
+        "ts": 6308,
+        "tm": 9137,
+        "large": 6196
+      },
+      "power_slot_counts": [
+        5328,
+        7060,
+        11972,
+        12225
+      ],
+      "power_slot_share": [
+        0.14563345633456334,
+        0.1929752630859642,
+        0.32723793904605714,
+        0.33415334153341536
+      ],
+      "bandwidth_slot_counts": [
+        994,
+        2745,
+        3366,
+        5829,
+        9516,
+        14135
+      ],
+      "bandwidth_slot_share": [
+        0.027169605029383627,
+        0.07503075030750307,
+        0.0920049200492005,
+        0.15932759327593277,
+        0.26010660106601063,
+        0.38636053027196937
+      ],
+      "power_selection_entropy": 0.8494107232764102,
+      "bandwidth_selection_entropy": 0.9868848298204388,
+      "joint_action_count_episode_mean": 17.588,
+      "joint_action_coverage_episode_mean": 0.07328333333333333,
+      "feasible_action_coverage_episode_mean": 0.07429957755108367,
+      "epsilon_mean": 0.05,
+      "epsilon_min": 0.05,
+      "exploration_flag_rate": 0.05150220249970796,
+      "q_mean": 0.9490393421649933,
+      "q_std": 0.05747487360984087,
+      "q_abs_max": 1.246010698080063,
+      "q_min": 0.73911811709404,
+      "q_max": 1.246010698080063,
+      "q_action_range": 0.028434292893856763,
+      "mean_target_q": 0.9577783460617065,
+      "q_target_mean_feasible": 0.9477326089143753,
+      "q_target_min_feasible": 0.8405805648565292,
+      "q_target_max_feasible": 1.1794646925926209,
+      "q_online_mean_feasible_next": 0.947840943813324,
+      "td_error_mean_abs": 0.008906353810802101,
+      "td_error_signed_mean": -7.207299582660199e-06,
+      "td_error_abs_mean": 0.008906353810802101,
+      "td_error_p95_mean": 0.02656116269528866,
+      "online_target_action_agreement_rate": 0.3435662136673927,
+      "online_target_mae_feasible": 0.003537748969043605,
+      "online_target_selected_mae": 0.003319250703090802,
+      "online_target_max_action_gap_mean": 0.00324142062489409,
+      "loss_q": 9.02397480313084e-05,
+      "grad_q": 0.012828659966103086,
+      "grad_body": 0.01051857465952515,
+      "grad_mec_adv_head": 0.0028523571533875113,
+      "grad_power_adv_head": 0.002648378103748576,
+      "grad_bw_adv_head": 0.003031063428713341,
+      "value_head_mean": 0.9484792968034744,
+      "mec_adv_std": 0.009026641198433936,
+      "power_adv_std": 0.01553734440729022,
+      "bandwidth_adv_std": 0.009465790645219385,
+      "mean_total_service_energy_j": 17.524865323030674,
+      "mean_transmission_energy_j": 0.012249546501875859,
+      "mean_hovering_energy_j": 17.397589887968795,
+      "mean_remaining_energy_j": 340102.62010750675,
+      "mean_task_total_energy_j": 19897.37989249254,
+      "zero_service_tasks": 0,
+      "no_feasible_mec_events": 0,
+      "energy_budget_violation_count": 0,
+      "deadline_violation_count": 0,
+      "invalid_mec_action_count": 0,
+      "missing_historically_unsaved_fields": {
+        "mean_mec_inference_latency_ms": "not saved in training history; not fabricated",
+        "mean_uav_encoding_latency_ms": "not saved in training history; not fabricated"
+      },
+      "Algorithm": "DDQN-Branch"
+    },
+    "last500_dqn": {
+      "n": 500,
+      "avg_reward": 0.7050823081947821,
+      "reward_std": 0.0846976725296343,
+      "sr": 0.538,
+      "sr_pct": 53.800000000000004,
+      "n_success": 269,
+      "n_failure": 231,
+      "success_single_step_latency_ms": 107.01089121511285,
+      "success_cumulative_latency_ms": 5292.8521028471805,
+      "sle_train": 0.4084633161841059,
+      "window": "5501-6000",
+      "episode_start": 5501,
+      "episode_end": 6000,
+      "algorithm": "dqn_branch",
+      "reward_min": 0.3673011663927094,
+      "reward_max": 0.9116560775914809,
+      "reward_median": 0.7066894707198432,
+      "mean_comm_uplink_latency_ms": 96.01314177383155,
+      "mean_service_latency_ms": null,
+      "mean_mec_inference_latency_ms": null,
+      "mean_uav_encoding_latency_ms": null,
+      "mean_power_w": 0.13748559036799476,
+      "mean_bandwidth_hz": 7690372.880975937,
+      "mean_bandwidth_mhz": 7.690372880975937,
+      "mean_uplink_rate_bps": 61573151.72675545,
+      "power_sat90": 0.32682583073404686,
+      "power_sat95": 0.32682583073404686,
+      "power_sat99": 0.32682583073404686,
+      "bandwidth_sat90": 0.41454664934612034,
+      "bandwidth_sat95": 0.41454664934612034,
+      "bandwidth_sat99": 0.41454664934612034,
+      "joint_sat90": 0.12827832700427427,
+      "joint_sat95": 0.12827832700427427,
+      "joint_sat99": 0.12827832700427427,
+      "power_exact_max": 0.32682583073404686,
+      "bandwidth_exact_max": 0.41454664934612034,
+      "joint_exact_max": 0.12827832700427427,
+      "max_node_share": 0.5115345919630745,
+      "max_expert_share": 0.5600681805071536,
+      "node_entropy_norm": 0.5434886713014102,
+      "expert_entropy_norm": 0.6359612045832079,
+      "mec_selection_counts": [
+        2132,
+        2173,
+        2748,
+        2412,
+        2999,
+        4590,
+        3795,
+        5909,
+        5140,
+        3712
+      ],
+      "mec_selection_share": [
+        0.059870822802583545,
+        0.0610221847795563,
+        0.07716933445661331,
+        0.06773378264532434,
+        0.08421791631564167,
+        0.12889637742207244,
+        0.10657118786857624,
+        0.16593653468126932,
+        0.14434147711317047,
+        0.10424038191519236
+      ],
+      "expert_selection_counts": {
+        "small": 6722,
+        "medium": 5968,
+        "ts": 8657,
+        "tm": 7552,
+        "large": 6711
+      },
+      "power_slot_counts": [
+        6641,
+        8016,
+        9689,
+        11264
+      ],
+      "power_slot_share": [
+        0.18649255827014882,
+        0.22510530749789384,
+        0.27208649255827017,
+        0.31631564167368714
+      ],
+      "bandwidth_slot_counts": [
+        1337,
+        3336,
+        5580,
+        4210,
+        8133,
+        13014
+      ],
+      "bandwidth_slot_share": [
+        0.037545633249087336,
+        0.093681550126369,
+        0.15669755686604886,
+        0.11822521763549565,
+        0.22839090143218196,
+        0.3654591406908172
+      ],
+      "power_selection_entropy": 0.8934976817699292,
+      "bandwidth_selection_entropy": 0.9925569301695123,
+      "joint_action_count_episode_mean": 17.982,
+      "joint_action_coverage_episode_mean": 0.074925,
+      "feasible_action_coverage_episode_mean": 0.07593539377629269,
+      "epsilon_mean": 0.05,
+      "epsilon_min": 0.05,
+      "exploration_flag_rate": 0.04987133396757542,
+      "q_mean": 0.9866848652362823,
+      "q_std": 0.06698576259613037,
+      "q_abs_max": 1.2619572784900666,
+      "q_min": 0.7457983654737472,
+      "q_max": 1.2619572784900666,
+      "q_action_range": 0.040328129030764104,
+      "mean_target_q": 0.9994848431348801,
+      "q_target_mean_feasible": 0.9876704760789872,
+      "q_target_min_feasible": 0.8315284485816956,
+      "q_target_max_feasible": 1.2043920962810517,
+      "q_online_mean_feasible_next": 0.986815332531929,
+      "td_error_mean_abs": 0.011756173845380545,
+      "td_error_signed_mean": -7.867133244872094e-06,
+      "td_error_abs_mean": 0.011756173845380545,
+      "td_error_p95_mean": 0.033150741003453735,
+      "online_target_action_agreement_rate": 0.38382607242465017,
+      "online_target_mae_feasible": 0.004633478306117467,
+      "online_target_selected_mae": 0.004184762329328805,
+      "online_target_max_action_gap_mean": 0.004288180513540283,
+      "loss_q": 0.00014892015694931615,
+      "grad_q": 0.02371024658536104,
+      "grad_body": 0.0214531610440569,
+      "grad_mec_adv_head": 0.0038973259037181403,
+      "grad_power_adv_head": 0.0034586663098494777,
+      "grad_bw_adv_head": 0.003939505370229458,
+      "value_head_mean": 0.985779449224472,
+      "mec_adv_std": 0.013191047290340065,
+      "power_adv_std": 0.026111550949513913,
+      "bandwidth_adv_std": 0.01207940511405468,
+      "mean_total_service_energy_j": 18.752935414666723,
+      "mean_transmission_energy_j": 0.012823351768435982,
+      "mean_hovering_energy_j": 18.62508617433829,
+      "mean_remaining_energy_j": 340536.1698143121,
+      "mean_task_total_energy_j": 19463.830185687235,
+      "zero_service_tasks": 0,
+      "no_feasible_mec_events": 0,
+      "energy_budget_violation_count": 0,
+      "deadline_violation_count": 0,
+      "invalid_mec_action_count": 0,
+      "missing_historically_unsaved_fields": {
+        "mean_mec_inference_latency_ms": "not saved in training history; not fabricated",
+        "mean_uav_encoding_latency_ms": "not saved in training history; not fabricated"
+      },
+      "Algorithm": "DQN-Branch"
+    },
+    "delta_ddqn_minus_dqn": {
+      "avg_reward": 0.013191872777799096,
+      "sr": -0.03200000000000003,
+      "sr_pct": -3.200000000000003,
+      "success_single_step_latency_ms": -5.581266694018893,
+      "success_cumulative_latency_ms": -403.0595004132174,
+      "sle_train": -0.017940943701371392,
+      "mean_power_w": 0.006006633998016514,
+      "mean_bandwidth_mhz": 0.18039015969719951,
+      "joint_sat95": 0.03896422121939294,
+      "joint_exact_max": 0.03896422121939294,
+      "max_node_share": 0.009181612684458496,
+      "node_entropy_norm": -0.013433346326730877,
+      "epsilon_mean": 0.0,
+      "td_error_abs_mean": -0.0028498200345784437,
+      "td_error_p95": null,
+      "loss_q": -5.8680408918007745e-05,
+      "q_mean": -0.03764552307128899,
+      "q_std": -0.009510888986289504,
+      "online_target_action_agreement_rate": -0.04025985875725746,
+      "online_target_mae_feasible": -0.001095729337073862,
+      "mean_total_service_energy_j": -1.2280700916360487
+    },
+    "q_stability_ddqn_last500": {
+      "q_mean": 0.9490393421649933,
+      "q_std": 0.05747487360984087,
+      "q_abs_max": 1.246010698080063,
+      "q_action_range": 0.028434292893856763,
+      "td_error_abs_mean": 0.008906353810802101,
+      "td_error_p95_mean": 0.02656116269528866,
+      "loss_q": 9.02397480313084e-05,
+      "online_target_action_agreement_rate": 0.3435662136673927,
+      "online_target_mae_feasible": 0.003537748969043605,
+      "grad_q": 0.012828659966103086
+    },
+    "q_stability_dqn_last500": {
+      "q_mean": 0.9866848652362823,
+      "q_std": 0.06698576259613037,
+      "q_abs_max": 1.2619572784900666,
+      "q_action_range": 0.040328129030764104,
+      "td_error_abs_mean": 0.011756173845380545,
+      "td_error_p95_mean": 0.033150741003453735,
+      "loss_q": 0.00014892015694931615,
+      "online_target_action_agreement_rate": 0.38382607242465017,
+      "online_target_mae_feasible": 0.004633478306117467,
+      "grad_q": 0.02371024658536104
+    }
+  },
+  "validation": {
+    "ddqn_rows": 6000,
+    "dqn_rows": 6000,
+    "ddqn_prefix_identical": true,
+    "all_finite": true
+  }
+}
