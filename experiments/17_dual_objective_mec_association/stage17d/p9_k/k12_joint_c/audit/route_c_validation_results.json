@@ -1,0 +1,1876 @@
+{
+  "time": "2026-12-30 21:02:35",
+  "all_pass": true,
+  "n_tests": 16,
+  "n_pass": 16,
+  "tests": [
+    {
+      "test": "T01_joint_physics_action_env_network_buffer_modules_identical_to_K12A",
+      "pass": true,
+      "detail": {
+        "j_action.py": true,
+        "j_env.py": true,
+        "j_nets.py": true,
+        "j_buffers.py": true
+      }
+    },
+    {
+      "test": "T02_PPO_Actor_and_shared_Value_trunk_hidden_256_256_256_and_outputs_unchanged",
+      "pass": true,
+      "detail": {
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "body_linear_weight_shapes": [
+          [
+            256,
+            159
+          ],
+          [
+            256,
+            256
+          ],
+          [
+            256,
+            256
+          ]
+        ],
+        "all_linear_shapes": [
+          {
+            "name": "body.0",
+            "shape": [
+              256,
+              159
+            ]
+          },
+          {
+            "name": "body.2",
+            "shape": [
+              256,
+              256
+            ]
+          },
+          {
+            "name": "body.4",
+            "shape": [
+              256,
+              256
+            ]
+          },
+          {
+            "name": "mec_head",
+            "shape": [
+              10,
+              256
+            ]
+          },
+          {
+            "name": "res_head",
+            "shape": [
+              4,
+              256
+            ]
+          },
+          {
+            "name": "v_head",
+            "shape": [
+              1,
+              256
+            ]
+          }
+        ],
+        "shared_trunk": true,
+        "output_shapes": {
+          "logits": [
+            2,
+            10
+          ],
+          "mu_p": [
+            2
+          ],
+          "logstd_p": [
+            2
+          ],
+          "mu_b": [
+            2
+          ],
+          "logstd_b": [
+            2
+          ],
+          "value": [
+            2
+          ]
+        },
+        "params": 176399,
+        "ok": true
+      }
+    },
+    {
+      "test": "T03_DDPG_Actor_Critic_Target_Actor_Target_Critic_hidden_256_256",
+      "pass": true,
+      "detail": {
+        "hidden_dims": [
+          256,
+          256
+        ],
+        "networks": {
+          "pi": {
+            "body_shapes": [
+              [
+                256,
+                159
+              ],
+              [
+                256,
+                256
+              ]
+            ],
+            "head_mec": [
+              10,
+              256
+            ],
+            "head_res": [
+              2,
+              256
+            ],
+            "ok": true,
+            "params": 109836
+          },
+          "pit": {
+            "body_shapes": [
+              [
+                256,
+                159
+              ],
+              [
+                256,
+                256
+              ]
+            ],
+            "head_mec": [
+              10,
+              256
+            ],
+            "head_res": [
+              2,
+              256
+            ],
+            "ok": true,
+            "params": 109836
+          },
+          "q": {
+            "linear_shapes": [
+              [
+                256,
+                171
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                1,
+                256
+              ]
+            ],
+            "input_shape": [
+              159,
+              12
+            ],
+            "output_shape": [
+              1
+            ],
+            "ok": true,
+            "params": 110081
+          },
+          "qt": {
+            "linear_shapes": [
+              [
+                256,
+                171
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                1,
+                256
+              ]
+            ],
+            "input_shape": [
+              159,
+              12
+            ],
+            "output_shape": [
+              1
+            ],
+            "ok": true,
+            "params": 110081
+          }
+        },
+        "targets_present": true,
+        "ok": true
+      }
+    },
+    {
+      "test": "T04_TD3_Actor_TwinCritics_TargetActor_TargetCritics_hidden_256_256",
+      "pass": true,
+      "detail": {
+        "hidden_dims": [
+          256,
+          256
+        ],
+        "networks": {
+          "pi": {
+            "body_shapes": [
+              [
+                256,
+                159
+              ],
+              [
+                256,
+                256
+              ]
+            ],
+            "head_mec": [
+              10,
+              256
+            ],
+            "head_res": [
+              2,
+              256
+            ],
+            "ok": true,
+            "params": 109836
+          },
+          "pit": {
+            "body_shapes": [
+              [
+                256,
+                159
+              ],
+              [
+                256,
+                256
+              ]
+            ],
+            "head_mec": [
+              10,
+              256
+            ],
+            "head_res": [
+              2,
+              256
+            ],
+            "ok": true,
+            "params": 109836
+          },
+          "q1": {
+            "linear_shapes": [
+              [
+                256,
+                171
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                1,
+                256
+              ]
+            ],
+            "input_shape": [
+              159,
+              12
+            ],
+            "output_shape": [
+              1
+            ],
+            "ok": true,
+            "params": 110081
+          },
+          "q2": {
+            "linear_shapes": [
+              [
+                256,
+                171
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                1,
+                256
+              ]
+            ],
+            "input_shape": [
+              159,
+              12
+            ],
+            "output_shape": [
+              1
+            ],
+            "ok": true,
+            "params": 110081
+          },
+          "q1t": {
+            "linear_shapes": [
+              [
+                256,
+                171
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                1,
+                256
+              ]
+            ],
+            "input_shape": [
+              159,
+              12
+            ],
+            "output_shape": [
+              1
+            ],
+            "ok": true,
+            "params": 110081
+          },
+          "q2t": {
+            "linear_shapes": [
+              [
+                256,
+                171
+              ],
+              [
+                256,
+                256
+              ],
+              [
+                1,
+                256
+              ]
+            ],
+            "input_shape": [
+              159,
+              12
+            ],
+            "output_shape": [
+              1
+            ],
+            "ok": true,
+            "params": 110081
+          }
+        },
+        "twin_critics_present": true,
+        "targets_present": true,
+        "ok": true
+      }
+    },
+    {
+      "test": "T05_parameter_counts_online_total_training_total_target_deployment_and_MACs_FLOPs_match",
+      "pass": true,
+      "detail": {
+        "per_algo": {
+          "ppo": true,
+          "ddpg": true,
+          "td3": true
+        },
+        "csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_c/NETWORK_PARAMETER_COMPARISON.csv"
+      }
+    },
+    {
+      "test": "T06_PPO_gradient_flow_all_hidden_linear_layers_and_MEC_P_B_branches_independent_valid",
+      "pass": true,
+      "detail": {
+        "layer_weight_grad_norms": {
+          "body.0": 2.620373010635376,
+          "body.2": 3.6935625076293945,
+          "body.4": 4.732059955596924,
+          "mec_head": 4.0023369789123535,
+          "res_head": 8.481176376342773,
+          "v_head": 4.240588188171387
+        },
+        "mec_head_grad_from_logits": 13.409916877746582,
+        "res_head_grad_from_mec_loss": 0.0,
+        "res_head_grad_from_mu_p": 4.240588188171387,
+        "mec_head_grad_from_mu_p_loss": 0.0,
+        "res_head_grad_from_mu_b": 4.240588188171387
+      }
+    },
+    {
+      "test": "T07_DDPG_gradient_flow_all_hidden_layers_MEC_P_B_branches_and_actor_critic_target_updates",
+      "pass": true,
+      "detail": {
+        "pi_grads": {
+          "body.0": 0.0021509970538318157,
+          "body.2": 0.0033842239063233137,
+          "mec_head": 0.003979610279202461,
+          "res_head": 0.006619173567742109
+        },
+        "q_grads": {
+          "net.0": 0.7823005318641663,
+          "net.2": 1.508830189704895,
+          "net.4": 2.063617706298828
+        },
+        "branch_mec_only": 49.00033187866211,
+        "branch_res_cross": 0.0,
+        "branch_res_only": 15.488682746887207,
+        "branch_mec_cross": 0.0,
+        "update_loss": {
+          "loss_q": 0.7283366322517395,
+          "loss_pi": -0.04902394115924835,
+          "grad_q": 1.453945412843722,
+          "grad_pi": 0.008485587796079502
+        },
+        "params_changed": {
+          "pi": true,
+          "pit": true,
+          "q": true,
+          "qt": true
+        }
+      }
+    },
+    {
+      "test": "T08_TD3_gradient_flow_all_hidden_layers_actor_twin_critics_target_updates_policy_delay2",
+      "pass": true,
+      "detail": {
+        "pi_grads": {
+          "body.0": 0.0016546377446502447,
+          "body.2": 0.0025468850508332253,
+          "mec_head": 0.0016724304296076298,
+          "res_head": 0.007454411126673222
+        },
+        "q1_grads": {
+          "net.0": 0.6148273348808289,
+          "net.2": 1.1837602853775024,
+          "net.4": 1.7973649501800537
+        },
+        "q2_grads": {
+          "net.0": 0.06206740066409111,
+          "net.2": 0.07942355424165726,
+          "net.4": 0.07910164445638657
+        },
+        "update1_actor_updated": false,
+        "update2_actor_updated": true,
+        "params_changed": {
+          "pi": true,
+          "pit": true,
+          "q1": true,
+          "q2": true,
+          "q1t": true,
+          "q2t": true
+        }
+      }
+    },
+    {
+      "test": "T09_PPO_joint_log_prob_ratio_identity_and_real_update_ppo_run",
+      "pass": true,
+      "detail": {
+        "ratio_identity_max_err": 0.0,
+        "ratio_mean_after_update": 1.0045907497406006,
+        "approx_kl": 0.0007023331710271918,
+        "loss_pi": -0.02813650481402874,
+        "loss_v": 16.948774337768555,
+        "grad_pi": 6.1253818387163825,
+        "did_update": true,
+        "buffer_cleared": true
+      }
+    },
+    {
+      "test": "T10_actual_optimizer_param_group_LR_curves_and_post4000_floor_fixed_DDPG_TD3_epsilon",
+      "pass": true,
+      "detail": {
+        "n_rows": 42,
+        "ppo_ep1": {
+          "algorithm": "ppo",
+          "episode": 1,
+          "expected_actor_lr": 0.0005,
+          "expected_critic_lr": 0.0005,
+          "actual_lr_actor": 0.0005,
+          "actual_lr_critic": 0.0005,
+          "actual_learning_rate": 0.0005,
+          "actual_opt_param_group_actor": 0.0005,
+          "actual_opt_param_group_critic": 0.0005,
+          "epsilon": null,
+          "ok": true
+        },
+        "ppo_ep4001": {
+          "algorithm": "ppo",
+          "episode": 4001,
+          "expected_actor_lr": 9.999999999999999e-05,
+          "expected_critic_lr": 9.999999999999999e-05,
+          "actual_lr_actor": 9.999999999999999e-05,
+          "actual_lr_critic": 9.999999999999999e-05,
+          "actual_learning_rate": 9.999999999999999e-05,
+          "actual_opt_param_group_actor": 9.999999999999999e-05,
+          "actual_opt_param_group_critic": 9.999999999999999e-05,
+          "epsilon": null,
+          "ok": true
+        },
+        "ddpg_ep6000": {
+          "algorithm": "ddpg",
+          "episode": 6000,
+          "expected_actor_lr": 5e-05,
+          "expected_critic_lr": 5e-05,
+          "actual_lr_actor": 5e-05,
+          "actual_lr_critic": 5e-05,
+          "actual_learning_rate": 5e-05,
+          "actual_opt_param_group_actor": 5e-05,
+          "actual_opt_param_group_critic": 5e-05,
+          "epsilon": 0.05,
+          "ok": true
+        },
+        "td3_ep6000": {
+          "algorithm": "td3",
+          "episode": 6000,
+          "expected_actor_lr": 0.0001,
+          "expected_critic_lr": 0.0001,
+          "actual_lr_actor": 0.0001,
+          "actual_lr_critic": 0.0001,
+          "actual_learning_rate": 0.0001,
+          "actual_opt_param_group_actor": 0.0001,
+          "actual_opt_param_group_critic": 0.0001,
+          "epsilon": 0.05,
+          "ok": true
+        }
+      }
+    },
+    {
+      "test": "T11_config_consistency_only_hidden_dims_and_bookkeeping_changed_vs_K12A_B",
+      "pass": true,
+      "detail": {
+        "ppo": {
+          "diffs_from_A_config": [
+            {
+              "field": "checkpoints",
+              "old": [
+                500,
+                1000,
+                1500,
+                2000,
+                2500,
+                3000,
+                3500,
+                4000
+              ],
+              "new": [
+                500,
+                1000,
+                1500,
+                2000,
+                2500,
+                3000,
+                3500,
+                4000,
+                4500,
+                5000,
+                5500,
+                6000
+              ],
+              "allowed_active_change": true
+            },
+            {
+              "field": "end_episode",
+              "old": null,
+              "new": 6000,
+              "allowed_active_change": true
+            },
+            {
+              "field": "episodes",
+              "old": 4000,
+              "new": 6000,
+              "allowed_active_change": true
+            },
+            {
+              "field": "hidden_dims",
+              "old": [
+                256,
+                256
+              ],
+              "new": [
+                256,
+                256,
+                256
+              ],
+              "allowed_active_change": true
+            },
+            {
+              "field": "historical_comparison",
+              "old": null,
+              "new": {
+                "k12a_task_name": "K12-Joint-A-PPO-LR5-Decay",
+                "k12b_task_name": "K12-Joint-B-PPO-Continue6000",
+                "historical_hidden_dims": [
+                  256,
+                  256
+                ],
+                "new_hidden_dims": [
+                  256,
+                  256,
+                  256
+                ],
+                "only_active_change": "hidden_dims"
+              },
+              "allowed_active_change": true
+            },
+            {
+              "field": "id",
+              "old": "ppo_joint_a",
+              "new": "ppo_c_3x256",
+              "allowed_active_change": true
+            },
+            {
+              "field": "label",
+              "old": "PPO-Joint-A",
+              "new": "PPO-3x256",
+              "allowed_active_change": true
+            },
+            {
+              "field": "new_episodes_target",
+              "old": null,
+              "new": 6000,
+              "allowed_active_change": true
+            },
+            {
+              "field": "origin",
+              "old": null,
+              "new": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+              "allowed_active_change": true
+            },
+            {
+              "field": "route",
+              "old": null,
+              "new": "C",
+              "allowed_active_change": true
+            },
+            {
+              "field": "run_dir",
+              "old": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-PPO-LR5-Decay",
+              "new": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-PPO-3x256",
+              "allowed_active_change": true
+            },
+            {
+              "field": "task_name",
+              "old": "K12-Joint-A-PPO-LR5-Decay",
+              "new": "K12-Joint-C-PPO-3x256",
+              "allowed_active_change": true
+            }
+          ],
+          "hidden_dims_expected_match": true,
+          "historical_B_effective_core": {
+            "hidden_dims": [
+              256,
+              256
+            ],
+            "state_dim": 159,
+            "P_MIN_W": 0.05,
+            "P_MAX_W": 0.2,
+            "B_MIN_HZ": 2000000.0,
+            "B_MAX_HZ": 10000000.0,
+            "gamma": 1.0,
+            "reward_family": "K10-A",
+            "alpha": 0.1,
+            "beta": 0.9,
+            "d_ref_ms": 400.0
+          }
+        },
+        "ddpg": {
+          "diffs_from_A_config": [
+            {
+              "field": "checkpoints",
+              "old": [
+                500,
+                1000,
+                1500,
+                2000,
+                2500,
+                3000,
+                3500,
+                4000
+              ],
+              "new": [
+                500,
+                1000,
+                1500,
+                2000,
+                2500,
+                3000,
+                3500,
+                4000,
+                4500,
+                5000,
+                5500,
+                6000
+              ],
+              "allowed_active_change": true
+            },
+            {
+              "field": "end_episode",
+              "old": null,
+              "new": 6000,
+              "allowed_active_change": true
+            },
+            {
+              "field": "episodes",
+              "old": 4000,
+              "new": 6000,
+              "allowed_active_change": true
+            },
+            {
+              "field": "hidden_dims",
+              "old": [
+                256,
+                256,
+                256
+              ],
+              "new": [
+                256,
+                256
+              ],
+              "allowed_active_change": true
+            },
+            {
+              "field": "historical_comparison",
+              "old": null,
+              "new": {
+                "k12a_task_name": "K12-Joint-A-DDPG-D2-B64",
+                "k12b_task_name": "K12-Joint-B-DDPG-Continue6000",
+                "historical_hidden_dims": [
+                  256,
+                  256,
+                  256
+                ],
+                "new_hidden_dims": [
+                  256,
+                  256
+                ],
+                "only_active_change": "hidden_dims"
+              },
+              "allowed_active_change": true
+            },
+            {
+              "field": "id",
+              "old": "ddpg_joint_a",
+              "new": "ddpg_c_2x256",
+              "allowed_active_change": true
+            },
+            {
+              "field": "label",
+              "old": "DDPG-Joint-A",
+              "new": "DDPG-2x256",
+              "allowed_active_change": true
+            },
+            {
+              "field": "new_episodes_target",
+              "old": null,
+              "new": 6000,
+              "allowed_active_change": true
+            },
+            {
+              "field": "origin",
+              "old": null,
+              "new": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+              "allowed_active_change": true
+            },
+            {
+              "field": "route",
+              "old": null,
+              "new": "C",
+              "allowed_active_change": true
+            },
+            {
+              "field": "run_dir",
+              "old": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-DDPG-D2-B64",
+              "new": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256",
+              "allowed_active_change": true
+            },
+            {
+              "field": "task_name",
+              "old": "K12-Joint-A-DDPG-D2-B64",
+              "new": "K12-Joint-C-DDPG-2x256",
+              "allowed_active_change": true
+            }
+          ],
+          "hidden_dims_expected_match": true,
+          "historical_B_effective_core": {
+            "hidden_dims": [
+              256,
+              256,
+              256
+            ],
+            "state_dim": 159,
+            "P_MIN_W": 0.05,
+            "P_MAX_W": 0.2,
+            "B_MIN_HZ": 2000000.0,
+            "B_MAX_HZ": 10000000.0,
+            "gamma": 1.0,
+            "reward_family": "K10-A",
+            "alpha": 0.1,
+            "beta": 0.9,
+            "d_ref_ms": 400.0
+          }
+        },
+        "td3": {
+          "diffs_from_A_config": [
+            {
+              "field": "checkpoints",
+              "old": [
+                500,
+                1000,
+                1500,
+                2000,
+                2500,
+                3000,
+                3500,
+                4000
+              ],
+              "new": [
+                500,
+                1000,
+                1500,
+                2000,
+                2500,
+                3000,
+                3500,
+                4000,
+                4500,
+                5000,
+                5500,
+                6000
+              ],
+              "allowed_active_change": true
+            },
+            {
+              "field": "end_episode",
+              "old": null,
+              "new": 6000,
+              "allowed_active_change": true
+            },
+            {
+              "field": "episodes",
+              "old": 4000,
+              "new": 6000,
+              "allowed_active_change": true
+            },
+            {
+              "field": "hidden_dims",
+              "old": [
+                256,
+                256,
+                256
+              ],
+              "new": [
+                256,
+                256
+              ],
+              "allowed_active_change": true
+            },
+            {
+              "field": "historical_comparison",
+              "old": null,
+              "new": {
+                "k12a_task_name": "K12-Joint-A-TD3-T0",
+                "k12b_task_name": "K12-Joint-B-TD3-Continue6000",
+                "historical_hidden_dims": [
+                  256,
+                  256,
+                  256
+                ],
+                "new_hidden_dims": [
+                  256,
+                  256
+                ],
+                "only_active_change": "hidden_dims"
+              },
+              "allowed_active_change": true
+            },
+            {
+              "field": "id",
+              "old": "td3_joint_a",
+              "new": "td3_c_2x256",
+              "allowed_active_change": true
+            },
+            {
+              "field": "label",
+              "old": "TD3-Joint-A",
+              "new": "TD3-2x256",
+              "allowed_active_change": true
+            },
+            {
+              "field": "new_episodes_target",
+              "old": null,
+              "new": 6000,
+              "allowed_active_change": true
+            },
+            {
+              "field": "origin",
+              "old": null,
+              "new": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+              "allowed_active_change": true
+            },
+            {
+              "field": "route",
+              "old": null,
+              "new": "C",
+              "allowed_active_change": true
+            },
+            {
+              "field": "run_dir",
+              "old": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-TD3-T0",
+              "new": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-TD3-2x256",
+              "allowed_active_change": true
+            },
+            {
+              "field": "task_name",
+              "old": "K12-Joint-A-TD3-T0",
+              "new": "K12-Joint-C-TD3-2x256",
+              "allowed_active_change": true
+            }
+          ],
+          "hidden_dims_expected_match": true,
+          "historical_B_effective_core": {
+            "hidden_dims": [
+              256,
+              256,
+              256
+            ],
+            "state_dim": 159,
+            "P_MIN_W": 0.05,
+            "P_MAX_W": 0.2,
+            "B_MIN_HZ": 2000000.0,
+            "B_MAX_HZ": 10000000.0,
+            "gamma": 1.0,
+            "reward_family": "K10-A",
+            "alpha": 0.1,
+            "beta": 0.9,
+            "d_ref_ms": 400.0
+          }
+        }
+      }
+    },
+    {
+      "test": "T12_state_159_10MEC_joint_three_variable_bounds_and_K10A_reward_unchanged",
+      "pass": true,
+      "detail": {
+        "state_dim": 159,
+        "n_mec": 10,
+        "P": [
+          0.05,
+          0.2
+        ],
+        "B": [
+          2000000.0,
+          10000000.0
+        ],
+        "K10_ref_example": [
+          0.775,
+          0.0
+        ]
+      }
+    },
+    {
+      "test": "T13_independent_smoke_tests_PPO_DDPG_TD3_real_updates_fresh_origin_and_formal_dir_untouched",
+      "pass": true,
+      "detail": {
+        "ppo": {
+          "rc": 0,
+          "rows": 30,
+          "updates": 14,
+          "finite": true,
+          "lr_records": true,
+          "epsilon_records": true,
+          "fresh_origin": true,
+          "checkpoint_hidden_dims": [
+            256,
+            256,
+            256
+          ],
+          "checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_c/smoke/val_c_ppo/smoke_ep30.pt",
+          "dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/smoke/val_c_ppo",
+          "stderr_tail": "_joint_c/scripts/j_train.py:205: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n  if float(p.sum()) < 1e-12:\n"
+        },
+        "ddpg": {
+          "rc": 0,
+          "rows": 30,
+          "updates": 470,
+          "finite": true,
+          "lr_records": true,
+          "epsilon_records": true,
+          "fresh_origin": true,
+          "checkpoint_hidden_dims": [
+            256,
+            256
+          ],
+          "checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_c/smoke/val_c_ddpg/smoke_ep30.pt",
+          "dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/smoke/val_c_ddpg",
+          "stderr_tail": "in.py:675: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n  \"actor_max_prob\": float(p.max(1).values.mean()),\n"
+        },
+        "td3": {
+          "rc": 0,
+          "rows": 30,
+          "updates": 470,
+          "finite": true,
+          "lr_records": true,
+          "epsilon_records": true,
+          "fresh_origin": true,
+          "checkpoint_hidden_dims": [
+            256,
+            256
+          ],
+          "checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_c/smoke/val_c_td3/smoke_ep30.pt",
+          "dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/smoke/val_c_td3",
+          "stderr_tail": "g a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n  \"actor_updated_this_step\": True, \"actor_max_prob\": float(p.max(1).values.mean()),\n"
+        }
+      }
+    },
+    {
+      "test": "T14_K10A_reward_identity_on_all_smoke_histories",
+      "pass": true,
+      "detail": {
+        "n": 90,
+        "max_abs_error": 4.440892098500626e-16,
+        "abnormal": 0
+      }
+    },
+    {
+      "test": "T15_no_NaN_Inf_in_smoke_histories_and_updates",
+      "pass": true,
+      "detail": {
+        "bad": []
+      }
+    },
+    {
+      "test": "T16_all_three_fresh_episode0_seed42_random_init_no_historical_weights_optimizer_replay_and_clean_formal_dirs",
+      "pass": true,
+      "detail": {
+        "random_init_differs": true,
+        "formal_dirs_clean_before_launch": true,
+        "no_source_checkpoint_fields": true
+      }
+    }
+  ],
+  "architecture": {
+    "ppo": {
+      "hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "body_linear_weight_shapes": [
+        [
+          256,
+          159
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "all_linear_shapes": [
+        {
+          "name": "body.0",
+          "shape": [
+            256,
+            159
+          ]
+        },
+        {
+          "name": "body.2",
+          "shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "body.4",
+          "shape": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "mec_head",
+          "shape": [
+            10,
+            256
+          ]
+        },
+        {
+          "name": "res_head",
+          "shape": [
+            4,
+            256
+          ]
+        },
+        {
+          "name": "v_head",
+          "shape": [
+            1,
+            256
+          ]
+        }
+      ],
+      "shared_trunk": true,
+      "output_shapes": {
+        "logits": [
+          2,
+          10
+        ],
+        "mu_p": [
+          2
+        ],
+        "logstd_p": [
+          2
+        ],
+        "mu_b": [
+          2
+        ],
+        "logstd_b": [
+          2
+        ],
+        "value": [
+          2
+        ]
+      },
+      "params": 176399,
+      "ok": true
+    },
+    "ddpg": {
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "networks": {
+        "pi": {
+          "body_shapes": [
+            [
+              256,
+              159
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "head_mec": [
+            10,
+            256
+          ],
+          "head_res": [
+            2,
+            256
+          ],
+          "ok": true,
+          "params": 109836
+        },
+        "pit": {
+          "body_shapes": [
+            [
+              256,
+              159
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "head_mec": [
+            10,
+            256
+          ],
+          "head_res": [
+            2,
+            256
+          ],
+          "ok": true,
+          "params": 109836
+        },
+        "q": {
+          "linear_shapes": [
+            [
+              256,
+              171
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          "input_shape": [
+            159,
+            12
+          ],
+          "output_shape": [
+            1
+          ],
+          "ok": true,
+          "params": 110081
+        },
+        "qt": {
+          "linear_shapes": [
+            [
+              256,
+              171
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          "input_shape": [
+            159,
+            12
+          ],
+          "output_shape": [
+            1
+          ],
+          "ok": true,
+          "params": 110081
+        }
+      },
+      "targets_present": true,
+      "ok": true
+    },
+    "td3": {
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "networks": {
+        "pi": {
+          "body_shapes": [
+            [
+              256,
+              159
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "head_mec": [
+            10,
+            256
+          ],
+          "head_res": [
+            2,
+            256
+          ],
+          "ok": true,
+          "params": 109836
+        },
+        "pit": {
+          "body_shapes": [
+            [
+              256,
+              159
+            ],
+            [
+              256,
+              256
+            ]
+          ],
+          "head_mec": [
+            10,
+            256
+          ],
+          "head_res": [
+            2,
+            256
+          ],
+          "ok": true,
+          "params": 109836
+        },
+        "q1": {
+          "linear_shapes": [
+            [
+              256,
+              171
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          "input_shape": [
+            159,
+            12
+          ],
+          "output_shape": [
+            1
+          ],
+          "ok": true,
+          "params": 110081
+        },
+        "q2": {
+          "linear_shapes": [
+            [
+              256,
+              171
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          "input_shape": [
+            159,
+            12
+          ],
+          "output_shape": [
+            1
+          ],
+          "ok": true,
+          "params": 110081
+        },
+        "q1t": {
+          "linear_shapes": [
+            [
+              256,
+              171
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          "input_shape": [
+            159,
+            12
+          ],
+          "output_shape": [
+            1
+          ],
+          "ok": true,
+          "params": 110081
+        },
+        "q2t": {
+          "linear_shapes": [
+            [
+              256,
+              171
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          "input_shape": [
+            159,
+            12
+          ],
+          "output_shape": [
+            1
+          ],
+          "ok": true,
+          "params": 110081
+        }
+      },
+      "twin_critics_present": true,
+      "targets_present": true,
+      "ok": true
+    }
+  },
+  "lr_ok": true,
+  "config_consistency": {
+    "ppo": {
+      "diffs_from_A_config": [
+        {
+          "field": "checkpoints",
+          "old": [
+            500,
+            1000,
+            1500,
+            2000,
+            2500,
+            3000,
+            3500,
+            4000
+          ],
+          "new": [
+            500,
+            1000,
+            1500,
+            2000,
+            2500,
+            3000,
+            3500,
+            4000,
+            4500,
+            5000,
+            5500,
+            6000
+          ],
+          "allowed_active_change": true
+        },
+        {
+          "field": "end_episode",
+          "old": null,
+          "new": 6000,
+          "allowed_active_change": true
+        },
+        {
+          "field": "episodes",
+          "old": 4000,
+          "new": 6000,
+          "allowed_active_change": true
+        },
+        {
+          "field": "hidden_dims",
+          "old": [
+            256,
+            256
+          ],
+          "new": [
+            256,
+            256,
+            256
+          ],
+          "allowed_active_change": true
+        },
+        {
+          "field": "historical_comparison",
+          "old": null,
+          "new": {
+            "k12a_task_name": "K12-Joint-A-PPO-LR5-Decay",
+            "k12b_task_name": "K12-Joint-B-PPO-Continue6000",
+            "historical_hidden_dims": [
+              256,
+              256
+            ],
+            "new_hidden_dims": [
+              256,
+              256,
+              256
+            ],
+            "only_active_change": "hidden_dims"
+          },
+          "allowed_active_change": true
+        },
+        {
+          "field": "id",
+          "old": "ppo_joint_a",
+          "new": "ppo_c_3x256",
+          "allowed_active_change": true
+        },
+        {
+          "field": "label",
+          "old": "PPO-Joint-A",
+          "new": "PPO-3x256",
+          "allowed_active_change": true
+        },
+        {
+          "field": "new_episodes_target",
+          "old": null,
+          "new": 6000,
+          "allowed_active_change": true
+        },
+        {
+          "field": "origin",
+          "old": null,
+          "new": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+          "allowed_active_change": true
+        },
+        {
+          "field": "route",
+          "old": null,
+          "new": "C",
+          "allowed_active_change": true
+        },
+        {
+          "field": "run_dir",
+          "old": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-PPO-LR5-Decay",
+          "new": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-PPO-3x256",
+          "allowed_active_change": true
+        },
+        {
+          "field": "task_name",
+          "old": "K12-Joint-A-PPO-LR5-Decay",
+          "new": "K12-Joint-C-PPO-3x256",
+          "allowed_active_change": true
+        }
+      ],
+      "hidden_dims_expected_match": true,
+      "historical_B_effective_core": {
+        "hidden_dims": [
+          256,
+          256
+        ],
+        "state_dim": 159,
+        "P_MIN_W": 0.05,
+        "P_MAX_W": 0.2,
+        "B_MIN_HZ": 2000000.0,
+        "B_MAX_HZ": 10000000.0,
+        "gamma": 1.0,
+        "reward_family": "K10-A",
+        "alpha": 0.1,
+        "beta": 0.9,
+        "d_ref_ms": 400.0
+      }
+    },
+    "ddpg": {
+      "diffs_from_A_config": [
+        {
+          "field": "checkpoints",
+          "old": [
+            500,
+            1000,
+            1500,
+            2000,
+            2500,
+            3000,
+            3500,
+            4000
+          ],
+          "new": [
+            500,
+            1000,
+            1500,
+            2000,
+            2500,
+            3000,
+            3500,
+            4000,
+            4500,
+            5000,
+            5500,
+            6000
+          ],
+          "allowed_active_change": true
+        },
+        {
+          "field": "end_episode",
+          "old": null,
+          "new": 6000,
+          "allowed_active_change": true
+        },
+        {
+          "field": "episodes",
+          "old": 4000,
+          "new": 6000,
+          "allowed_active_change": true
+        },
+        {
+          "field": "hidden_dims",
+          "old": [
+            256,
+            256,
+            256
+          ],
+          "new": [
+            256,
+            256
+          ],
+          "allowed_active_change": true
+        },
+        {
+          "field": "historical_comparison",
+          "old": null,
+          "new": {
+            "k12a_task_name": "K12-Joint-A-DDPG-D2-B64",
+            "k12b_task_name": "K12-Joint-B-DDPG-Continue6000",
+            "historical_hidden_dims": [
+              256,
+              256,
+              256
+            ],
+            "new_hidden_dims": [
+              256,
+              256
+            ],
+            "only_active_change": "hidden_dims"
+          },
+          "allowed_active_change": true
+        },
+        {
+          "field": "id",
+          "old": "ddpg_joint_a",
+          "new": "ddpg_c_2x256",
+          "allowed_active_change": true
+        },
+        {
+          "field": "label",
+          "old": "DDPG-Joint-A",
+          "new": "DDPG-2x256",
+          "allowed_active_change": true
+        },
+        {
+          "field": "new_episodes_target",
+          "old": null,
+          "new": 6000,
+          "allowed_active_change": true
+        },
+        {
+          "field": "origin",
+          "old": null,
+          "new": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+          "allowed_active_change": true
+        },
+        {
+          "field": "route",
+          "old": null,
+          "new": "C",
+          "allowed_active_change": true
+        },
+        {
+          "field": "run_dir",
+          "old": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-DDPG-D2-B64",
+          "new": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256",
+          "allowed_active_change": true
+        },
+        {
+          "field": "task_name",
+          "old": "K12-Joint-A-DDPG-D2-B64",
+          "new": "K12-Joint-C-DDPG-2x256",
+          "allowed_active_change": true
+        }
+      ],
+      "hidden_dims_expected_match": true,
+      "historical_B_effective_core": {
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "state_dim": 159,
+        "P_MIN_W": 0.05,
+        "P_MAX_W": 0.2,
+        "B_MIN_HZ": 2000000.0,
+        "B_MAX_HZ": 10000000.0,
+        "gamma": 1.0,
+        "reward_family": "K10-A",
+        "alpha": 0.1,
+        "beta": 0.9,
+        "d_ref_ms": 400.0
+      }
+    },
+    "td3": {
+      "diffs_from_A_config": [
+        {
+          "field": "checkpoints",
+          "old": [
+            500,
+            1000,
+            1500,
+            2000,
+            2500,
+            3000,
+            3500,
+            4000
+          ],
+          "new": [
+            500,
+            1000,
+            1500,
+            2000,
+            2500,
+            3000,
+            3500,
+            4000,
+            4500,
+            5000,
+            5500,
+            6000
+          ],
+          "allowed_active_change": true
+        },
+        {
+          "field": "end_episode",
+          "old": null,
+          "new": 6000,
+          "allowed_active_change": true
+        },
+        {
+          "field": "episodes",
+          "old": 4000,
+          "new": 6000,
+          "allowed_active_change": true
+        },
+        {
+          "field": "hidden_dims",
+          "old": [
+            256,
+            256,
+            256
+          ],
+          "new": [
+            256,
+            256
+          ],
+          "allowed_active_change": true
+        },
+        {
+          "field": "historical_comparison",
+          "old": null,
+          "new": {
+            "k12a_task_name": "K12-Joint-A-TD3-T0",
+            "k12b_task_name": "K12-Joint-B-TD3-Continue6000",
+            "historical_hidden_dims": [
+              256,
+              256,
+              256
+            ],
+            "new_hidden_dims": [
+              256,
+              256
+            ],
+            "only_active_change": "hidden_dims"
+          },
+          "allowed_active_change": true
+        },
+        {
+          "field": "id",
+          "old": "td3_joint_a",
+          "new": "td3_c_2x256",
+          "allowed_active_change": true
+        },
+        {
+          "field": "label",
+          "old": "TD3-Joint-A",
+          "new": "TD3-2x256",
+          "allowed_active_change": true
+        },
+        {
+          "field": "new_episodes_target",
+          "old": null,
+          "new": 6000,
+          "allowed_active_change": true
+        },
+        {
+          "field": "origin",
+          "old": null,
+          "new": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+          "allowed_active_change": true
+        },
+        {
+          "field": "route",
+          "old": null,
+          "new": "C",
+          "allowed_active_change": true
+        },
+        {
+          "field": "run_dir",
+          "old": "/data/citynav_mec/runs/p9_k/k12_joint_a/runs/K12-Joint-A-TD3-T0",
+          "new": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-TD3-2x256",
+          "allowed_active_change": true
+        },
+        {
+          "field": "task_name",
+          "old": "K12-Joint-A-TD3-T0",
+          "new": "K12-Joint-C-TD3-2x256",
+          "allowed_active_change": true
+        }
+      ],
+      "hidden_dims_expected_match": true,
+      "historical_B_effective_core": {
+        "hidden_dims": [
+          256,
+          256,
+          256
+        ],
+        "state_dim": 159,
+        "P_MIN_W": 0.05,
+        "P_MAX_W": 0.2,
+        "B_MIN_HZ": 2000000.0,
+        "B_MAX_HZ": 10000000.0,
+        "gamma": 1.0,
+        "reward_family": "K10-A",
+        "alpha": 0.1,
+        "beta": 0.9,
+        "d_ref_ms": 400.0
+      }
+    }
+  },
+  "smoke_runs": {
+    "ppo": {
+      "rc": 0,
+      "rows": 30,
+      "updates": 14,
+      "finite": true,
+      "lr_records": true,
+      "epsilon_records": true,
+      "fresh_origin": true,
+      "checkpoint_hidden_dims": [
+        256,
+        256,
+        256
+      ],
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_c/smoke/val_c_ppo/smoke_ep30.pt",
+      "dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/smoke/val_c_ppo",
+      "stderr_tail": "_joint_c/scripts/j_train.py:205: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n  if float(p.sum()) < 1e-12:\n"
+    },
+    "ddpg": {
+      "rc": 0,
+      "rows": 30,
+      "updates": 470,
+      "finite": true,
+      "lr_records": true,
+      "epsilon_records": true,
+      "fresh_origin": true,
+      "checkpoint_hidden_dims": [
+        256,
+        256
+      ],
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_c/smoke/val_c_ddpg/smoke_ep30.pt",
+      "dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/smoke/val_c_ddpg",
+      "stderr_tail": "in.py:675: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n  \"actor_max_prob\": float(p.max(1).values.mean()),\n"
+    },
+    "td3": {
+      "rc": 0,
+      "rows": 30,
+      "updates": 470,
+      "finite": true,
+      "lr_records": true,
+      "epsilon_records": true,
+      "fresh_origin": true,
+      "checkpoint_hidden_dims": [
+        256,
+        256
+      ],
+      "checkpoint": "/data/citynav_mec/runs/p9_k/k12_joint_c/smoke/val_c_td3/smoke_ep30.pt",
+      "dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/smoke/val_c_td3",
+      "stderr_tail": "g a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n  \"actor_updated_this_step\": True, \"actor_max_prob\": float(p.max(1).values.mean()),\n"
+    }
+  },
+  "gradient_flow_summary": {
+    "ppo": true,
+    "ddpg": true,
+    "td3": true
+  }
+}

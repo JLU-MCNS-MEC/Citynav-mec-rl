@@ -1,0 +1,132 @@
+{
+  "time": "2026-12-30 21:02:35",
+  "PPO": {
+    "layer_weight_grad_norms": {
+      "body.0": 2.620373010635376,
+      "body.2": 3.6935625076293945,
+      "body.4": 4.732059955596924,
+      "mec_head": 4.0023369789123535,
+      "res_head": 8.481176376342773,
+      "v_head": 4.240588188171387
+    },
+    "branch_independence": {
+      "mec_head_grad": 13.409916877746582,
+      "res_head_grad_from_mec": 0.0,
+      "res_head_grad_mu_p": 4.240588188171387,
+      "mec_head_grad_from_mu_p": 0.0,
+      "res_head_grad_mu_b": 4.240588188171387
+    },
+    "ok": true,
+    "ppo_update": {
+      "loss_pi": -0.02813650481402874,
+      "loss_v": 16.948774337768555,
+      "loss": 8.446250915527344,
+      "grad_pi": 6.1253818387163825,
+      "approx_kl": 0.0007023331710271918,
+      "clip_frac": 0.015625,
+      "policy_entropy": 3.4997105598449707,
+      "mec_entropy": 2.301795244216919,
+      "power_entropy": 0.690208375453949,
+      "bandwidth_entropy": 0.5077069997787476,
+      "ratio_mean": 1.0045907497406006,
+      "ratio_std": 0.05562455207109451,
+      "learning_rate": 0.0005,
+      "ppo_epochs_done": 4,
+      "target_kl_early_stop": false,
+      "explained_variance": 0.011712491512298584
+    }
+  },
+  "DDPG": {
+    "pi_grads": {
+      "body.0": 0.0021509970538318157,
+      "body.2": 0.0033842239063233137,
+      "mec_head": 0.003979610279202461,
+      "res_head": 0.006619173567742109
+    },
+    "q_grads": {
+      "net.0": 0.7823005318641663,
+      "net.2": 1.508830189704895,
+      "net.4": 2.063617706298828
+    },
+    "branch_independence": {
+      "mec_head_grad": 49.00033187866211,
+      "res_head_grad_from_mec": 0.0,
+      "res_head_grad_mu_p": 15.488682746887207,
+      "mec_head_grad_from_mu_p": 0.0
+    },
+    "update": {
+      "loss_q": 0.7283366322517395,
+      "loss_pi": -0.04902394115924835,
+      "grad_q": 1.453945412843722,
+      "grad_pi": 0.008485587796079502,
+      "mean_q": 0.061895065009593964,
+      "mean_target_q": -0.6159754395484924,
+      "actor_max_prob": 0.1127844899892807,
+      "actor_entropy": 2.2989723682403564,
+      "critic_updates": 1,
+      "actor_updates": 1,
+      "target_updates": 0
+    },
+    "params_changed": {
+      "pi": true,
+      "pit": true,
+      "q": true,
+      "qt": true
+    },
+    "ok": true
+  },
+  "TD3": {
+    "pi_grads": {
+      "body.0": 0.0016546377446502447,
+      "body.2": 0.0025468850508332253,
+      "mec_head": 0.0016724304296076298,
+      "res_head": 0.007454411126673222
+    },
+    "q1_grads": {
+      "net.0": 0.6148273348808289,
+      "net.2": 1.1837602853775024,
+      "net.4": 1.7973649501800537
+    },
+    "q2_grads": {
+      "net.0": 0.06206740066409111,
+      "net.2": 0.07942355424165726,
+      "net.4": 0.07910164445638657
+    },
+    "update1": {
+      "loss_q": 1.3654433488845825,
+      "loss_q1": 0.6691172122955322,
+      "loss_q2": 0.6963261365890503,
+      "grad_q": 1.9218430446181725,
+      "critic_updates": 1,
+      "actor_updated_this_step": false,
+      "actor_updates": 0,
+      "target_updates": 0
+    },
+    "update2": {
+      "loss_q": 1.3334693908691406,
+      "loss_q1": 0.6536820530891418,
+      "loss_q2": 0.6797873973846436,
+      "grad_q": 1.8865906700179251,
+      "critic_updates": 2,
+      "actor_updated_this_step": true,
+      "loss_pi": 0.19711099565029144,
+      "grad_pi": 0.006364474347510513,
+      "actor_max_prob": 0.11532135307788849,
+      "actor_entropy": 2.2982594966888428,
+      "mean_target_q": -0.8171958923339844,
+      "actor_updates": 1,
+      "target_updates": 1
+    },
+    "params_changed": {
+      "pi": true,
+      "pit": true,
+      "q1": true,
+      "q2": true,
+      "q1t": true,
+      "q2t": true
+    },
+    "policy_delay_actor_delayed": true,
+    "ok": true
+  },
+  "all_pass": true
+}
