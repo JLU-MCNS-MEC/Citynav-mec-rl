@@ -1,0 +1,98 @@
+{
+  "time": "2026-12-31 09:07:44",
+  "stage_episode": 1500,
+  "metrics": [
+    {
+      "route": "C",
+      "algorithm": "ppo",
+      "Algorithm": "PPO-3x256",
+      "stage_episode": 1500,
+      "window": "1001-1500",
+      "n": 500,
+      "Reward_mean": 0.677809725577629,
+      "Reward_std": 0.07209232314908055,
+      "SR_pct": 51.2,
+      "L_success_ms": 119.30967481955244,
+      "SLE_train": 0.3745552546078756,
+      "MeanPower_W": 0.12741770354637283,
+      "MeanBandwidth_MHz": 8.010757218061805,
+      "PowerSat95": 0.11987432723143109,
+      "BandwidthSat95": 0.2170601089265243,
+      "JointSat95": 0.02900898361364194,
+      "MaxNodeShare": 0.28342378345096486,
+      "ActionEntropy": 0.8309942471850338,
+      "last_learning_rate": 0.00035006251562890724,
+      "last_lr_actor": 0.00035006251562890724,
+      "last_lr_critic": 0.00035006251562890724,
+      "last_epsilon": null
+    },
+    {
+      "route": "C",
+      "algorithm": "ddpg",
+      "Algorithm": "DDPG-2x256",
+      "stage_episode": 1500,
+      "window": "1001-1500",
+      "n": 500,
+      "Reward_mean": 0.6483949868857722,
+      "Reward_std": 0.07307208435229111,
+      "SR_pct": 52.6,
+      "L_success_ms": 133.7182744571383,
+      "SLE_train": 0.3677444221799768,
+      "MeanPower_W": 0.13712437270214284,
+      "MeanBandwidth_MHz": 7.408331763097365,
+      "PowerSat95": 0.2621200542022807,
+      "BandwidthSat95": 0.3455891875848549,
+      "JointSat95": 0.21622172217839386,
+      "MaxNodeShare": 0.29593120099465675,
+      "ActionEntropy": 0.8590474405343723,
+      "last_learning_rate": 5e-05,
+      "last_lr_actor": 5e-05,
+      "last_lr_critic": 5e-05,
+      "last_epsilon": 0.6438984746186547
+    },
+    {
+      "route": "C",
+      "algorithm": "td3",
+      "Algorithm": "TD3-2x256",
+      "stage_episode": 1500,
+      "window": "1001-1500",
+      "n": 500,
+      "Reward_mean": 0.6273406836677267,
+      "Reward_std": 0.06769161300441166,
+      "SR_pct": 47.4,
+      "L_success_ms": 142.81346937171296,
+      "SLE_train": 0.32168943491506813,
+      "MeanPower_W": 0.127913419514041,
+      "MeanBandwidth_MHz": 6.963220369515446,
+      "PowerSat95": 0.12275725701383487,
+      "BandwidthSat95": 0.22983393060493162,
+      "JointSat95": 0.061389575819812865,
+      "MaxNodeShare": 0.31907278005947565,
+      "ActionEntropy": 0.850189993977764,
+      "last_learning_rate": 0.0001,
+      "last_lr_actor": 0.0001,
+      "last_lr_critic": 0.0001,
+      "last_epsilon": 0.6438984746186547
+    }
+  ],
+  "exports": {
+    "ppo": {
+      "algorithm": "ppo",
+      "rows": 1500,
+      "history_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_c/training/ppo/history_ep1500.csv.gz",
+      "effective_config": true
+    },
+    "ddpg": {
+      "algorithm": "ddpg",
+      "rows": 1500,
+      "history_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_c/training/ddpg/history_ep1500.csv.gz",
+      "effective_config": true
+    },
+    "td3": {
+      "algorithm": "td3",
+      "rows": 1500,
+      "history_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_c/training/td3/history_ep1500.csv.gz",
+      "effective_config": true
+    }
+  }
+}
