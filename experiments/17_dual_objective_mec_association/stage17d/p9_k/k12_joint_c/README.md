@@ -1,10 +1,10 @@
 # K12-Joint-C — Network Depth Ablation for Joint MEC Association, Transmit Power and Bandwidth Optimization
 
-- **Running status**: all three fresh training jobs finished 6000/6000 each (18000/18000, 100%); no active training process; own ops scheduler still running pending final cleanup after verification. No next-stage experiment started.
+- **Running status**: all three fresh training jobs finished 6000/6000 each (18000/18000, 100%); no active training process; own ops scheduler stopped; no active K12-C service. No next-stage experiment started.
 - **Progress**: 18000/18000 new episodes (100%); six depth groups analyzed (complete Ep1–6000); Figures 1–8 complete (PNG300dpi + PDF + source CSV + script); final report and 21-item acceptance complete.
 - **ETA**: 已全部交付，无后续自动任务。
 - **Final acceptance**: final_passed_remote_verified (21/21)
-- **GitHub**: repo `JLU-MCNS-MEC/Citynav-mec-rl`, branch `exp/citynav-mec-fixed50m-topdown`, final verified stage commit `1616c25514952c8a4a9ea1c25d7b29e12c701f92`
+- **GitHub**: repo `JLU-MCNS-MEC/Citynav-mec-rl`, branch `exp/citynav-mec-fixed50m-topdown`, final verified stage commit `311606d6ac772bca76ad33941460b3851e05edb7`
 - **Final report**: [K12_JOINT_C_FINAL_REPORT.md](K12_JOINT_C_FINAL_REPORT.md)
 - **Plots**: [plots/](plots/) (+ `plots/plots_manifest.json`, source CSV/scripts under `plots/source/`)
 - **Data**: [data/](data/); **audit**: [audit/](audit/); **scripts**: [scripts/](scripts/); **final status**: [final_status/](final_status/)

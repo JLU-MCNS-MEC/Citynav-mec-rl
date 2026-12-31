@@ -1,0 +1,80 @@
+{
+  "time": "2026-12-31 09:33:41",
+  "completed_time": "2026-12-31 09:33:42",
+  "experiment": "K12-Joint-C",
+  "checks": {
+    "acceptance_final_passed_remote_verified": true,
+    "github_verify_remote_verified": true,
+    "no_active_own_trainers": true
+  },
+  "terminated_service_processes": [
+    {
+      "pid": 625083,
+      "ppid": 7035,
+      "uid": 1003,
+      "args": "sh -c bash -lc 'cd /home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_c && exec /home/zhangty/envs/citynav-mec/bin/python -I scripts/j_ops_c.py --interval 10'",
+      "marker": "scripts/j_ops_c.py",
+      "cwd": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_c",
+      "signal": "SIGTERM",
+      "time": "2026-12-31 09:33:41"
+    },
+    {
+      "pid": 625085,
+      "ppid": 625083,
+      "uid": 1003,
+      "args": "/home/zhangty/envs/citynav-mec/bin/python -I scripts/j_ops_c.py --interval 10",
+      "marker": "scripts/j_ops_c.py",
+      "cwd": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_c",
+      "signal": "SIGTERM",
+      "time": "2026-12-31 09:33:41"
+    }
+  ],
+  "tmux_session": "citynav_k12_joint_c",
+  "tmux_killed": false,
+  "tmux_before": "citynav_k11a_baseline_final: 3 windows (created Sun Dec 27 19:23:28 2026)\ncitynav_k11a_ddqn_ddpg_b64_lr5e5: 3 windows (created Sun Dec 27 20:06:40 2026)\ncitynav_mec_hetero_rl: 3 windows (created Sun Dec 27 13:53:02 2026) (attached)\n",
+  "cron_cleanup": {
+    "before_lines": 15,
+    "after_lines": 15,
+    "removed_lines": [],
+    "changed": false,
+    "only_own_markers": true,
+    "other_cron_intact": true,
+    "note": "K12-C created no cron report job; no own cron expected."
+  },
+  "remaining_own_processes": [],
+  "remaining_own_gpu_processes": [],
+  "retained_server_files": {
+    "ppo": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-PPO-3x256",
+      "history_exists": true,
+      "history_bytes": 33281198,
+      "last_pt_exists": true,
+      "stage_6000_exists": true,
+      "checkpoint_files": 13,
+      "DONE_exists": true
+    },
+    "ddpg": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256",
+      "history_exists": true,
+      "history_bytes": 32518562,
+      "last_pt_exists": true,
+      "stage_6000_exists": true,
+      "checkpoint_files": 13,
+      "DONE_exists": true
+    },
+    "td3": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-TD3-2x256",
+      "history_exists": true,
+      "history_bytes": 32598553,
+      "last_pt_exists": true,
+      "stage_6000_exists": true,
+      "checkpoint_files": 13,
+      "DONE_exists": true
+    }
+  },
+  "other_users_or_experiments_touched": false,
+  "logs_and_checkpoints_retained": true,
+  "next_stage_started": false,
+  "closed_loop_tests_run": false,
+  "gpu_release_note": "All K12-C training processes ended by 2026-12-31 02:42:17 BJT; no own GPU compute process remains. GPU memory/utilization from other users untouched."
+}

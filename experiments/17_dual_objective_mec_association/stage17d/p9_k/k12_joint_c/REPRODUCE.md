@@ -13,4 +13,4 @@
 - Final report/acceptance/manifests: `python -I scripts/j_final_report_c.py`; after staged pushes refresh with `python -I scripts/j_final_report_c.py --post-push`.
 - Expected: three new C histories 6000 unique contiguous rows each (18000 new), fresh_origin=true, hidden dims PPO[256,256,256]/DDPG[256,256]/TD3[256,256]; historical B histories unchanged (merged Ep1–6000, Ep1–4000 prefix byte-identical to K12-A); six-group analysis, Figures1–8, 19-question report, 21/21 final acceptance; remote verified stage commits recorded in `final_status/GITHUB_VERIFY.json`.
 - Checkpoints/logs remain server-side under `/data/citynav_mec/runs/p9_k/k12_joint_c/` and `/data/citynav_mec/logs/p9_k/k12_joint_c/`; large `.pt` files are not in Git; paths/sizes/SHA256 in `final_status/checkpoint_manifest.csv/json`.
-- Final verified stage commit: `1616c25514952c8a4a9ea1c25d7b29e12c701f92` (stage `Stage5b_remote_verification_refresh`, remote_verified=True).
+- Final verified stage commit: `311606d6ac772bca76ad33941460b3851e05edb7` (stage `Stage5c_final_verification_refresh`, remote_verified=True).
