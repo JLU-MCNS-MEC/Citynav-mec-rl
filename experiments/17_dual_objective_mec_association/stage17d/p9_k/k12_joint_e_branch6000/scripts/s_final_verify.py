@@ -7,6 +7,9 @@ import numpy as np
 HERE=Path(__file__).resolve().parent; ROOT=HERE.parent; sys.path.insert(0,str(HERE))
 import s_common as dc
 def R(p,d=None): return dc.read_json(p,d)
+def f(v,n=6,dash="—"):
+    try: return dash if v is None else f"{float(v):.{n}f}"
+    except Exception: return dash
 def main():
     dc.ensure_dirs(); checks=[]
     def add(name,ok,detail): checks.append({"item":name,"pass":bool(ok),"detail":detail})
@@ -37,7 +40,7 @@ def main():
     # 5 network/hyperparam consistency
     hyp=R(ROOT/"audit/hyperparameter_comparison.csv",None); hok=False; hdet={}
     try:
-        with open(ROOT/"audit/hyperparameter_comparison.csv",newline="",encoding="utf-8") as f: hrows=list(csv.DictReader(f))
+        with open(ROOT/"audit/hyperparameter_comparison.csv",newline="",encoding="utf-8") as fh: hrows=list(csv.DictReader(fh))
         bad=[r["hyperparameter"] for r in hrows if str(r.get("difference")).lower()=="true" and str(r.get("difference_allowed")).lower()!="true"]
         hok=len(bad)==0 and len(hrows)>0; hdet={"n_rows":len(hrows),"unexpected_diff":bad}
     except Exception as e: hdet={"error":str(e)}

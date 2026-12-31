@@ -1,0 +1,447 @@
+{
+  "time": "2027-01-01 04:34:42",
+  "experiment": "K12-Joint-E-Branch-6000",
+  "status": "final_passed_remote_verified",
+  "n_pass": 19,
+  "n_failed": 0,
+  "n_total": 19,
+  "checks": [
+    {
+      "item": "DDQN-Branch完整断点恢复成功",
+      "pass": true,
+      "detail": {
+        "audit_checks": {
+          "action_mapping_240_bijection_and_slots": true,
+          "source_files_and_shas": true,
+          "source_checkpoint_complete_full_state": true,
+          "stage4000_equals_last_pt_state": true,
+          "strict_load_cpu_policy_opt_replay_nstep": true,
+          "source_history_4000_unique_mapping_match": true,
+          "source_last500_matches_reference": true,
+          "ddqn_config_diff_only_termination_identity": true,
+          "dqn_ddqn_hyperparameters_identical_except_target_mode": true
+        },
+        "resume_load_report": {
+          "time": "2026-12-31 19:31:07",
+          "resume_path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDQN-Branch/stage_4000.pt",
+          "resume_sha256": "31d63460d862aa13aba32d6c7939206e460fd933cd9f34dca4ce5a1a8b935060",
+          "loaded_experiment": "K12-Joint-E",
+          "loaded_algorithm": "ddqn_branch",
+          "loaded_task_id": "ddqn_branch",
+          "loaded_episode": 4000,
+          "loaded_global_step": 276806,
+          "loaded_updates": 68701,
+          "policy_keys": [
+            "q",
+            "qt"
+          ],
+          "optimizer_keys": [
+            "opt"
+          ],
+          "counters_loaded": {
+            "critic_updates": 68701,
+            "actor_updates": 0,
+            "target_updates": 343
+          },
+          "replay_size_loaded": 50000,
+          "replay_ptr_loaded": 26806,
+          "nstep_n": 5,
+          "nstep_buf_len_loaded": 0,
+          "hist_sr_len_loaded": 100,
+          "rng_state_keys": [
+            "cuda",
+            "numpy",
+            "python",
+            "rng",
+            "torch"
+          ],
+          "q_online_vs_target_max_abs_diff": 0.0016490072011947632,
+          "epsilon_loaded_at_episode": 0.050000000000000044,
+          "epsilon_schedule_expected_next": 0.05,
+          "epsilon_continuity_ok": true,
+          "lr_loaded_at_episode": 2.9999999999999997e-05,
+          "lr_schedule_expected_next": 2.9999999999999997e-05,
+          "lr_continuity_ok": true,
+          "target_sync_steps": 200,
+          "start_episode_after_load": 4000,
+          "next_episode_to_train": 4001,
+          "double_dqn": true,
+          "standard_dqn": false,
+          "lr_after_load": {
+            "lr_actor": 2.9999999999999997e-05,
+            "lr_critic": 2.9999999999999997e-05,
+            "lr_alpha": null,
+            "learning_rate": 2.9999999999999997e-05
+          }
+        }
+      }
+    },
+    {
+      "item": "DDQN原4000 Episode数据保持不变",
+      "pass": true,
+      "detail": {
+        "source_sha_matches_config": true,
+        "prefix_4000_line_identical": true
+      }
+    },
+    {
+      "item": "DDQN新增2000 Episode训练完成",
+      "pass": true,
+      "detail": {
+        "rows": 6000,
+        "new_rows": 2000,
+        "DONE": true,
+        "last_ep": 6000
+      }
+    },
+    {
+      "item": "DQN-Branch从0训练6000 Episode完成",
+      "pass": true,
+      "detail": {
+        "rows": 6000,
+        "DONE": true,
+        "last_ep": 6000,
+        "fresh_origin": true
+      }
+    },
+    {
+      "item": "两种算法网络结构及超参数一致性检查通过",
+      "pass": true,
+      "detail": {
+        "n_rows": 51,
+        "unexpected_diff": []
+      }
+    },
+    {
+      "item": "DQN和DDQN目标值更新单元测试通过",
+      "pass": true,
+      "detail": {
+        "pretrain": "12/12",
+        "target_unit_all_passed": true,
+        "action_mapping_all_passed": true
+      }
+    },
+    {
+      "item": "两种算法均具备完整6000轮训练数据",
+      "pass": true,
+      "detail": {
+        "ddqn_rows": 6000,
+        "dqn_rows": 6000,
+        "per_episode_files": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "item": "两种算法共12个候选checkpoint核验完成",
+      "pass": true,
+      "detail": {
+        "checkpoints": {
+          "ddqn_branch": {
+            "ep3500": {
+              "exists": true,
+              "sha_match": true,
+              "recoverable": true
+            },
+            "ep4000": {
+              "exists": true,
+              "sha_match": true,
+              "recoverable": true
+            },
+            "ep4500": {
+              "exists": true,
+              "sha_match": true,
+              "recoverable": true
+            },
+            "ep5000": {
+              "exists": true,
+              "sha_match": true,
+              "recoverable": true
+            },
+            "ep5500": {
+              "exists": true,
+              "sha_match": true,
+              "recoverable": true
+            },
+            "ep6000": {
+              "exists": true,
+              "sha_match": true,
+              "recoverable": true
+            }
+          },
+          "dqn_branch": {
+            "ep3500": {
+              "exists": true,
+              "sha_match": true,
+              "recoverable": true
+            },
+            "ep4000": {
+              "exists": true,
+              "sha_match": true,
+              "recoverable": true
+            },
+            "ep4500": {
+              "exists": true,
+              "sha_match": true,
+              "recoverable": true
+            },
+            "ep5000": {
+              "exists": true,
+              "sha_match": true,
+              "recoverable": true
+            },
+            "ep5500": {
+              "exists": true,
+              "sha_match": true,
+              "recoverable": true
+            },
+            "ep6000": {
+              "exists": true,
+              "sha_match": true,
+              "recoverable": true
+            }
+          }
+        },
+        "dev300_audit_all_12_ok": true
+      }
+    },
+    {
+      "item": "Dev-300 C1全部评测完成",
+      "pass": true,
+      "detail": {
+        "detail": {
+          "ddqn_branch": {
+            "ep3500": {
+              "rows": 300,
+              "DONE": true
+            },
+            "ep4000": {
+              "rows": 300,
+              "DONE": true
+            },
+            "ep4500": {
+              "rows": 300,
+              "DONE": true
+            },
+            "ep5000": {
+              "rows": 300,
+              "DONE": true
+            },
+            "ep5500": {
+              "rows": 300,
+              "DONE": true
+            },
+            "ep6000": {
+              "rows": 300,
+              "DONE": true
+            }
+          },
+          "dqn_branch": {
+            "ep3500": {
+              "rows": 300,
+              "DONE": true
+            },
+            "ep4000": {
+              "rows": 300,
+              "DONE": true
+            },
+            "ep4500": {
+              "rows": 300,
+              "DONE": true
+            },
+            "ep5000": {
+              "rows": 300,
+              "DONE": true
+            },
+            "ep5500": {
+              "rows": 300,
+              "DONE": true
+            },
+            "ep6000": {
+              "rows": 300,
+              "DONE": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "item": "DDQN Val-Seen完整2498任务完成",
+      "pass": true,
+      "detail": {
+        "rows": 2498,
+        "unique": 2498,
+        "selected_episode": 4000,
+        "DONE": false
+      }
+    },
+    {
+      "item": "DQN Val-Seen完整2498任务完成",
+      "pass": true,
+      "detail": {
+        "rows": 2498,
+        "unique": 2498,
+        "selected_episode": 5500,
+        "DONE": false
+      }
+    },
+    {
+      "item": "奖励、SR、时延、SLE独立复核完成",
+      "pass": true,
+      "detail": {
+        "ddqn_branch": {
+          "max_diff": 0.0,
+          "sle_formula_error": 5.551115123125783e-17
+        },
+        "dqn_branch": {
+          "max_diff": 0.0,
+          "sle_formula_error": 5.551115123125783e-17
+        }
+      }
+    },
+    {
+      "item": "联合动作及Q值诊断完成",
+      "pass": true,
+      "detail": {
+        "cross_algo_keys": [
+          "last500_ddqn",
+          "last500_dqn",
+          "delta_ddqn_minus_dqn",
+          "q_stability_ddqn_last500",
+          "q_stability_dqn_last500"
+        ],
+        "ddqn_branch_diag_keys": [
+          "late",
+          "branch",
+          "corr_last1000",
+          "baseline"
+        ],
+        "dqn_branch_diag_keys": [
+          "late",
+          "branch",
+          "corr_last1000",
+          "baseline"
+        ]
+      }
+    },
+    {
+      "item": "UAV能耗及资源约束检查完成",
+      "pass": true,
+      "detail": {
+        "ddqn_branch": {
+          "energy_subsets": 3,
+          "has_step_level": true
+        },
+        "dqn_branch": {
+          "energy_subsets": 3,
+          "has_step_level": true
+        }
+      }
+    },
+    {
+      "item": "全部要求的图片、源CSV和绘图代码生成",
+      "pass": true,
+      "detail": {
+        "figures": [
+          "Figure 1",
+          "Figure 10",
+          "Figure 11",
+          "Figure 2",
+          "Figure 3",
+          "Figure 4",
+          "Figure 4 zoom",
+          "Figure 5",
+          "Figure 6",
+          "Figure 7",
+          "Figure 8",
+          "Figure 9"
+        ],
+        "has_core_1_to_11": true
+      }
+    },
+    {
+      "item": "已有其他算法结果完成统一对比",
+      "pass": true,
+      "detail": {
+        "available": [
+          "ppo",
+          "ddpg",
+          "td3",
+          "sac_hybrid",
+          "ddqn_branch",
+          "dqn_branch"
+        ],
+        "missing": [],
+        "n_val_rows": 6
+      }
+    },
+    {
+      "item": "最终报告生成",
+      "pass": true,
+      "detail": {
+        "exists": true,
+        "bytes": 44614
+      }
+    },
+    {
+      "item": "GitHub全部推送成功",
+      "pass": true,
+      "detail": {
+        "stages": {
+          "Stage0_config_audit_tests_scheduler": [
+            "689a6379432e84117ac89143241d713bca6c90df",
+            true
+          ],
+          "Stage1A_ddqn_branch_6000": [
+            "d8aa21b45fcb27ab1aa08d459987cad080ae97aa",
+            true
+          ],
+          "Stage2_ddqn_branch_c1": [
+            "b9f79c8689d5d83b5cf65589bf79f3caef91dd58",
+            true
+          ],
+          "Stage3_ddqn_branch_val_seen": [
+            "1974d8869f2038c85dca1d6e750bcb0918e8b586",
+            true
+          ],
+          "Stage1B_dqn_branch_6000": [
+            "61e1bf1cfd556d86e11dc3cf4006f817959d4976",
+            true
+          ],
+          "Stage2_dqn_branch_c1": [
+            "640ccbe3d6d4907888a8155bfcf4159155431009",
+            true
+          ],
+          "Stage3_dqn_branch_val_seen": [
+            "11ca36e9bc484774279e0e4d48947de83120f745",
+            true
+          ],
+          "Stage4_final_all_results_figures_report": [
+            "2371cce929b8fdf113e2e8ed2fe348ed7c5a86e0",
+            true
+          ]
+        },
+        "last_stage": "Stage4_final_all_results_figures_report",
+        "last_commit": "2371cce929b8fdf113e2e8ed2fe348ed7c5a86e0"
+      }
+    },
+    {
+      "item": "远端文件及commit验证成功",
+      "pass": true,
+      "detail": {
+        "remote_commit": "2371cce929b8fdf113e2e8ed2fe348ed7c5a86e0",
+        "local_commit": "2371cce929b8fdf113e2e8ed2fe348ed7c5a86e0",
+        "tree_match": true,
+        "n_checked": 49,
+        "missing": []
+      }
+    }
+  ],
+  "github_verify": {
+    "remote_verified": true,
+    "remote_commit": "2371cce929b8fdf113e2e8ed2fe348ed7c5a86e0",
+    "local_commit": "2371cce929b8fdf113e2e8ed2fe348ed7c5a86e0",
+    "tree_match": true
+  }
+}
