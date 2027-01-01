@@ -1,0 +1,493 @@
+{
+  "time": "2027-01-02 03:13:24",
+  "experiment": "K12-Joint-DDPG-Improve",
+  "status": "final_passed_remote_verified",
+  "n_pass": 22,
+  "n_failed": 0,
+  "n_total": 22,
+  "checks": [
+    {
+      "item": "Stage0配置审计、源码等价性与18项冒烟全部通过",
+      "pass": true,
+      "detail": {
+        "audit_ok": true,
+        "config_equal": true,
+        "source": {
+          "decompose_k10a_step_ast_identical_to_K12E_DDPG_B": true,
+          "dual_critic_ast_identical_to_K12E_DDPG_B": true,
+          "joint_actor_critic_ast_identical_to_H2": true,
+          "expert_shared_critic_defined": true
+        },
+        "smoke": "18/18"
+      }
+    },
+    {
+      "item": "训练任务/episode映射与H2一致（1000任务×6，SHA校验）",
+      "pass": true,
+      "detail": {
+        "node_expert_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n_maps": 24,
+        "tasks_sha": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+        "mapping_sha": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642"
+      }
+    },
+    {
+      "item": "H2只读复用且未被重训/修改（SHA与Stage0审计一致，6000行）",
+      "pass": true,
+      "detail": {
+        "history": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H2-LR1e4/history.jsonl",
+        "sha256_now": "1391fe294786e70ae86b635ea151be58d38a092be55706f26e25d3475a8282a2",
+        "matches_audit": true,
+        "rows": 6000,
+        "ops_jobs": [
+          "ddpg_c",
+          "ddpg_d"
+        ]
+      }
+    },
+    {
+      "item": "DDPG-C与DDPG-D各完成6000轮独立fresh训练（共12000轮，无重复episode）",
+      "pass": true,
+      "detail": {
+        "total_rows": 12000,
+        "groups": {
+          "ddpg_c": {
+            "rows": 6000,
+            "contiguous_1_6000": true,
+            "unique": true,
+            "DONE": true,
+            "fresh_origin_algorithm": "ddpg_c",
+            "task_name": "K12-Joint-DDPG-C-ExpertSharedCritic"
+          },
+          "ddpg_d": {
+            "rows": 6000,
+            "contiguous_1_6000": true,
+            "unique": true,
+            "DONE": true,
+            "fresh_origin_algorithm": "ddpg_d",
+            "task_name": "K12-Joint-DDPG-D-GradientCoordination"
+          }
+        }
+      }
+    },
+    {
+      "item": "正式历史文件SHA记录完整",
+      "pass": true,
+      "detail": {
+        "history_sha256": {
+          "ddpg_c": "cddb55d8b18623c2b717624529da058d49f5a849b3d0ed8c6b5a055fed6089fc",
+          "ddpg_d": "974465d6cb67dd9cb67c632ead26ec686f94110268ef7b4caa5a7807755be249"
+        }
+      }
+    },
+    {
+      "item": "全部checkpoint（500..6000+last）齐全、路径/大小/SHA匹配且恢复状态完整",
+      "pass": true,
+      "detail": {
+        "h2": {
+          "n_items": 13,
+          "has_500_to_6000": true,
+          "has_last": true,
+          "files_exist": true,
+          "size_sha_match": true,
+          "state_complete": true,
+          "missing": []
+        },
+        "ddpg_c": {
+          "n_items": 13,
+          "has_500_to_6000": true,
+          "has_last": true,
+          "files_exist": true,
+          "size_sha_match": true,
+          "state_complete": true,
+          "missing": []
+        },
+        "ddpg_d": {
+          "n_items": 13,
+          "has_500_to_6000": true,
+          "has_last": true,
+          "files_exist": true,
+          "size_sha_match": true,
+          "state_complete": true,
+          "missing": []
+        }
+      }
+    },
+    {
+      "item": "逐Episode完整导出（含reward_nav/reward_lat/latency/energy等，6000行连续）",
+      "pass": true,
+      "detail": {
+        "h2": {
+          "rows": 6000,
+          "n_cols": 169,
+          "ok": true
+        },
+        "ddpg_c": {
+          "rows": 6000,
+          "n_cols": 169,
+          "ok": true
+        },
+        "ddpg_d": {
+          "rows": 6000,
+          "n_cols": 169,
+          "ok": true
+        }
+      }
+    },
+    {
+      "item": "奖励逐步分解恒等式与最后500轮核心指标重算一致（无失败零填/无累积替代）",
+      "pass": true,
+      "detail": {
+        "ddpg_c": {
+          "max_expected_identity_error": 6.661338147750939e-16,
+          "max_decomposition_error": 1.1920928955078125e-07,
+          "last500_recompute_match": true,
+          "recomputed_reward": 0.7803009842842971,
+          "unified_reward": 0.7803009842842971
+        },
+        "ddpg_d": {
+          "max_expected_identity_error": 1.9984014443252818e-15,
+          "max_decomposition_error": 1.1920928955078125e-07,
+          "last500_recompute_match": true,
+          "recomputed_reward": 0.18504578736654975,
+          "unified_reward": 0.18504578736654975
+        }
+      }
+    },
+    {
+      "item": "原始逐Episode必需日志字段完整（含reward分解/SLE/资源/约束/C或D专项诊断）",
+      "pass": true,
+      "detail": {
+        "ddpg_c": {
+          "missing_raw_fields": [],
+          "n_present": 38,
+          "missing_c_fields": [],
+          "ok": true
+        },
+        "ddpg_d": {
+          "missing_raw_fields": [],
+          "n_present": 38,
+          "missing_d_fields": [],
+          "ok": true
+        }
+      }
+    },
+    {
+      "item": "DDPG-C专项诊断完整（同专家最低时延选择率/遗憾/Q差异/专家分布/节点集中度）",
+      "pass": true,
+      "detail": {
+        "last500": {
+          "c_same_expert_selected_is_min_latency_rate_all": 0.8401278871048228,
+          "c_same_expert_selected_is_min_latency_rate_ge2": 0.8393835581736577,
+          "c_same_expert_latency_regret_ms_mean_all": 4.819896739403253,
+          "c_same_expert_latency_regret_ms_mean_ge2": 4.8442773924008815,
+          "c_same_expert_qnav_absdiff_mean_update": 0.0,
+          "c_same_expert_qlat_absdiff_mean_update": 0.0030188668425819463,
+          "c_joint_q_latency_spearman_sampled": -0.42928030303030307
+        },
+        "windows": 9,
+        "mechanism_log_lines": 480
+      }
+    },
+    {
+      "item": "DDPG-D真实双目标梯度冲突/投影/修正/Adam方向诊断完整（逐update日志+分窗口）",
+      "pass": true,
+      "detail": {
+        "update_log_lines": 113199,
+        "windows": 9,
+        "full_actor_conflict": 0.3375118154754017,
+        "full_actor_projection_any": 0.33995883355860035,
+        "full_adam_cos_nav_whole": -0.0030685721238216876,
+        "last500_projection_any": 0.18542914171656685
+      }
+    },
+    {
+      "item": "统一对比/稳定性/收敛/资源能耗/推理成本/机制分析表格完整",
+      "pass": true,
+      "detail": {
+        "tables_present": {
+          "comparison_last500_all_groups.csv": true,
+          "comparison_last500_deltas.csv": true,
+          "comparison_last1000_all_groups.csv": true,
+          "per1000_metrics_all_groups.csv": true,
+          "convergence_all_groups.csv": true,
+          "stability_all_groups.csv": true,
+          "resource_energy_all_groups.csv": true,
+          "efficiency_cost_all_groups.csv": true,
+          "inference_timing.json": true,
+          "ablation_analysis.json": true,
+          "c_diagnostics_windows.csv": true,
+          "d_gradient_diagnostics_windows.csv": true,
+          "behavior_concentration_comparison.json": true,
+          "unified_summary.json": true
+        },
+        "last500_groups": [
+          "ddpg_c",
+          "ddpg_d",
+          "h2"
+        ],
+        "conv_rows": 15,
+        "eff_groups": [
+          "ddpg_c",
+          "ddpg_d",
+          "h2"
+        ],
+        "re_rows": 45
+      }
+    },
+    {
+      "item": "稳定性与收敛效率指标完整（3组×5阈值，M200 std/slope/maxDD/best500/AUC）",
+      "pass": true,
+      "detail": {
+        "h2": {
+          "M200_std_last1000": "0.003592231839838059",
+          "M200_slope_last1000_per_ep": "9.461137495042542e-06",
+          "M200_max_drawdown_full": "0.02444256196509076",
+          "best500_minus_last500": "0.005251076861450765",
+          "persistent_late_degradation_flag": "False",
+          "hard_collapse_flag": "False",
+          "numeric_divergence_flag": "False",
+          "auc_reward_raw": "4312.737743623909",
+          "auc_reward_normalized": "0.7187896239373183"
+        },
+        "ddpg_c": {
+          "M200_std_last1000": "0.004543969210108149",
+          "M200_slope_last1000_per_ep": "-2.2698481126918293e-06",
+          "M200_max_drawdown_full": "0.022800795256911366",
+          "best500_minus_last500": "0.011163474695319198",
+          "persistent_late_degradation_flag": "True",
+          "hard_collapse_flag": "False",
+          "numeric_divergence_flag": "False",
+          "auc_reward_raw": "4290.715960548794",
+          "auc_reward_normalized": "0.7151193267581324"
+        },
+        "ddpg_d": {
+          "M200_std_last1000": "0.00844172877680289",
+          "M200_slope_last1000_per_ep": "-1.981117207860182e-05",
+          "M200_max_drawdown_full": "0.409816297640436",
+          "best500_minus_last500": "0.37598720744575653",
+          "persistent_late_degradation_flag": "True",
+          "hard_collapse_flag": "True",
+          "numeric_divergence_flag": "False",
+          "auc_reward_raw": "1924.9932629644566",
+          "auc_reward_normalized": "0.3208322104940761"
+        }
+      }
+    },
+    {
+      "item": "计算复杂度指标正确（Actor 109,836；Critic H2 110,081 / C 177,410 / D 110,338；推理计时齐全）",
+      "pass": true,
+      "detail": {
+        "params": {
+          "h2": {
+            "actor": 109836,
+            "critic": 110081
+          },
+          "ddpg_c": {
+            "actor": 109836,
+            "critic": 177410
+          },
+          "ddpg_d": {
+            "actor": 109836,
+            "critic": 110338
+          }
+        },
+        "inference": {
+          "h2": {
+            "pure_ms": 0.071833517,
+            "full_ms": 0.251900694
+          },
+          "ddpg_c": {
+            "pure_ms": 0.07962654400000001,
+            "full_ms": 0.22305449
+          },
+          "ddpg_d": {
+            "pure_ms": 0.076509956,
+            "full_ms": 0.21293978800000002
+          }
+        }
+      }
+    },
+    {
+      "item": "Figure 1–8全部生成（PNG≥300dpi+PDF+源CSV+绘图代码+manifest）",
+      "pass": true,
+      "detail": {
+        "figures": [
+          "Figure 1",
+          "Figure 2",
+          "Figure 3",
+          "Figure 4",
+          "Figure 5",
+          "Figure 6",
+          "Figure 7",
+          "Figure 8"
+        ],
+        "has_1_to_8": true,
+        "problems": {},
+        "manifest": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_improve/plots/figures_manifest.json"
+      }
+    },
+    {
+      "item": "Stage1/2/3每组分阶段快照（数据/图/诊断/报告/完成标记）齐全",
+      "pass": true,
+      "detail": {
+        "stage1_ddpg_c": true,
+        "stage1_ddpg_d": true,
+        "stage2_ddpg_c": true,
+        "stage2_ddpg_d": true,
+        "stage3_ddpg_c": true,
+        "stage3_ddpg_d": true
+      }
+    },
+    {
+      "item": "最终报告完整（结论先行+17章/17项内容+归因限制+DDPG-B LR差异+单seed+数值一致）",
+      "pass": true,
+      "detail": {
+        "exists": true,
+        "bytes": 31959,
+        "has_ch1_17": true,
+        "missing_terms": [],
+        "reported_last500_numbers_match": true,
+        "summary_17_exists": true
+      }
+    },
+    {
+      "item": "恢复与数值边界修复已记录（RECOVERY_LOG + j_train float64 guard + D历史无重复）",
+      "pass": true,
+      "detail": {
+        "recovery_entries": 5,
+        "guard_in_train": true,
+        "d_history_rows": 6000,
+        "d_contiguous": true
+      }
+    },
+    {
+      "item": "GitHub分阶段推送成功（Stage0/1/2/3各组/Stage4均远端验证）",
+      "pass": true,
+      "detail": {
+        "stages": {
+          "Stage0_improve_config_math_smoke": {
+            "commit": "d0689a69a7b466ed388cea9b42bd04037cfdceac",
+            "remote_verified": true,
+            "files_count": 31
+          },
+          "Stage1_ddpg_c_ep2000": {
+            "commit": "2a59c7f5b4e6245352957b066563c8140456c2ba",
+            "remote_verified": true,
+            "files_count": 28
+          },
+          "Stage1_ddpg_d_ep2000": {
+            "commit": "ec6716f7ef11a9687c97223bf0b60805170db982",
+            "remote_verified": true,
+            "files_count": 28
+          },
+          "Stage2_ddpg_c_ep4000": {
+            "commit": "cb35688a67d5b6de16ec787ffc6e8e3b33a179ce",
+            "remote_verified": true,
+            "files_count": 28
+          },
+          "Stage2_ddpg_d_ep4000": {
+            "commit": "eba827f7f2490db6b765d9096b156dc1df0daf2d",
+            "remote_verified": true,
+            "files_count": 28
+          },
+          "Stage3_ddpg_c_ep6000": {
+            "commit": "49eb6a894a904016e094977540305b226208ee6d",
+            "remote_verified": true,
+            "files_count": 28
+          },
+          "Stage3_ddpg_d_ep6000": {
+            "commit": "518b443409b03a30d1e49d608fecd16d61f1f8e2",
+            "remote_verified": true,
+            "files_count": 28
+          },
+          "Stage4_improve_final_all_groups": {
+            "commit": "ec31483eb68bf6155dcfdfe49ee8fd69d6af16c3",
+            "remote_verified": true,
+            "files_count": 113
+          },
+          "Stage4b_improve_report_verify_fixes": {
+            "commit": "18cf224dbc67f15c5fdbf80970fa7de1f325d3da",
+            "remote_verified": true,
+            "files_count": 4
+          }
+        },
+        "required_prefixes": {
+          "Stage0": true,
+          "Stage1_ddpg_c": true,
+          "Stage1_ddpg_d": true,
+          "Stage2_ddpg_c": true,
+          "Stage2_ddpg_d": true,
+          "Stage3_ddpg_c": true,
+          "Stage3_ddpg_d": true,
+          "Stage4": true
+        }
+      }
+    },
+    {
+      "item": "GitHub远端commit/tree/全部关键文件SHA验证通过",
+      "pass": true,
+      "detail": {
+        "remote_commit": "18cf224dbc67f15c5fdbf80970fa7de1f325d3da",
+        "local_commit": "18cf224dbc67f15c5fdbf80970fa7de1f325d3da",
+        "tree_match": true,
+        "n_checked": 297,
+        "missing": [],
+        "all_stages_remote_verified": true
+      }
+    },
+    {
+      "item": "范围遵守：未做Dev-300 C1/Val-Seen、未启动第三组、未重训H2、未触碰其他实验",
+      "pass": true,
+      "detail": {
+        "forbidden_outputs_absent_in_repo": [],
+        "forbidden_outputs_absent_on_server": [],
+        "jobs": [
+          "ddpg_c",
+          "ddpg_d"
+        ],
+        "other_experiment_roots_exist": {
+          "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam": true,
+          "/data/citynav_mec/runs/p9_k/k12_joint_e_ddpg_a_eval": true,
+          "/data/citynav_mec/runs/p9_k/k12_joint_c": true
+        }
+      }
+    },
+    {
+      "item": "服务器结果/日志/checkpoint保留且自有服务已清理（验收+远端验证后）",
+      "pass": true,
+      "detail": {
+        "cleanup_done": true,
+        "pending_cleanup_before_cleanup_script": false,
+        "retained_ok": true,
+        "cleanup": {
+          "time": "2027-01-02 03:12:59",
+          "tmux_killed": false,
+          "remaining_own_processes": [],
+          "remaining_own_gpu_processes": [],
+          "other_users_or_experiments_touched": false,
+          "logs_and_checkpoints_retained": true
+        },
+        "note": "cleanup execution occurs only after acceptance + GitHub remote verification"
+      }
+    }
+  ],
+  "github_verify": {
+    "remote_verified": true,
+    "remote_commit": "18cf224dbc67f15c5fdbf80970fa7de1f325d3da",
+    "local_commit": "18cf224dbc67f15c5fdbf80970fa7de1f325d3da",
+    "tree_match": true,
+    "all_stages_remote_verified": true
+  }
+}

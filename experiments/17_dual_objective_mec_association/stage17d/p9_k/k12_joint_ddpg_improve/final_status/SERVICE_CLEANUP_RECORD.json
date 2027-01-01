@@ -1,0 +1,76 @@
+{
+  "time": "2027-01-02 03:12:59",
+  "completed_time": "2027-01-02 03:13:02",
+  "experiment": "K12-Joint-DDPG-Improve",
+  "checks": {
+    "acceptance_final_passed_remote_verified": true,
+    "github_verify_remote_verified": true,
+    "all_groups_DONE": true,
+    "no_active_own_trainers": true
+  },
+  "terminated_service_processes": [
+    {
+      "pid": 3869697,
+      "ppid": 7035,
+      "uid": 1003,
+      "args": "/home/zhangty/envs/citynav-mec/bin/python -I -u scripts/i_ops.py --interval 10",
+      "marker": "scripts/i_ops.py",
+      "cwd": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_improve",
+      "signal": "SIGTERM",
+      "time": "2027-01-02 03:13:00"
+    },
+    {
+      "pid": 3869703,
+      "ppid": 7035,
+      "uid": 1003,
+      "args": "/home/zhangty/envs/citynav-mec/bin/python -I -u scripts/i_watchdog.py --interval 300",
+      "marker": "scripts/i_watchdog.py",
+      "cwd": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_improve",
+      "signal": "SIGTERM",
+      "time": "2027-01-02 03:13:00"
+    },
+    {
+      "pid": 3956295,
+      "ppid": 1,
+      "uid": 1003,
+      "args": "/home/zhangty/envs/citynav-mec/bin/python -I -u scripts/i_reporter.py --interval 1800",
+      "marker": "scripts/i_reporter.py",
+      "cwd": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_improve",
+      "signal": "SIGTERM",
+      "time": "2027-01-02 03:13:00"
+    }
+  ],
+  "tmux_session": "citynav_k12_joint_ddpg_improve",
+  "tmux_killed": false,
+  "remaining_own_processes": [],
+  "remaining_own_gpu_processes": [],
+  "retained_server_files": {
+    "runs": {
+      "ddpg_c": {
+        "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_improve/runs/K12-Joint-DDPG-C-ExpertSharedCritic",
+        "exists": true,
+        "DONE": true,
+        "history_rows": 6000,
+        "n_checkpoints": 13
+      },
+      "ddpg_d": {
+        "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_improve/runs/K12-Joint-DDPG-D-GradientCoordination",
+        "exists": true,
+        "DONE": true,
+        "history_rows": 6000,
+        "n_checkpoints": 13
+      }
+    },
+    "server_run_root": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_improve",
+    "server_log_root": "/data/citynav_mec/logs/p9_k/k12_joint_ddpg_improve",
+    "logs_exist": true,
+    "other_experiment_roots_exist": {
+      "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam": true,
+      "/data/citynav_mec/runs/p9_k/k12_joint_e_ddpg_a_eval": true
+    },
+    "h2_reference_untouched": true
+  },
+  "other_users_or_experiments_touched": false,
+  "logs_and_checkpoints_retained": true,
+  "h2_reference_untouched": true
+}
