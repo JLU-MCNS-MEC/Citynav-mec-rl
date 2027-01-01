@@ -1,0 +1,562 @@
+{
+  "time": "2027-01-01 18:47:00",
+  "experiment": "K12-Joint-DDPG-Hyperparam",
+  "status": "final_passed_remote_verified",
+  "n_pass": 21,
+  "n_failed": 0,
+  "n_total": 21,
+  "checks": [
+    {
+      "item": "Stage0配置矩阵与单变量控制审计完成",
+      "pass": true,
+      "detail": {
+        "n_fields": 50,
+        "all_consistent_with_design": true,
+        "files": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "item": "网络结构、参数量与实现来源审计完成",
+      "pass": true,
+      "detail": {
+        "param_counts": {
+          "actor_pi": 109836,
+          "target_actor_pit": 109836,
+          "critic_q": 110081,
+          "target_critic_qt": 110081
+        },
+        "actor_output_dim": 12,
+        "key_functions_ok": true,
+        "key_functions": {
+          "make_agents": true,
+          "set_lr_by_role": true,
+          "read_opt_lrs": true,
+          "q_all_mec": true,
+          "execute_action_continuous": true,
+          "update_ddpg": true,
+          "resource_episode_stats": true
+        }
+      }
+    },
+    {
+      "item": "初始化、种子与目标网络审计完成",
+      "pass": true,
+      "detail": {
+        "all_three_cpu_init_identical": true,
+        "actual_initial_state_available": true,
+        "actual_hashes_equal_across_available_groups": true,
+        "actual_sha_matches_cpu_reference": {
+          "h1": false,
+          "h2": false,
+          "h3": false
+        },
+        "note": "Standalone CPU make_agents reference consumes a fresh RNG stream without constructing the env; the formal run constructs env/task RNG before make_agents, so actual initial_state.json hashes differ from the standalone CPU reference by construction. Actual formal-run hashes are compared directly across H1/H2/H3 and must be identical given identical config/seed/order."
+      }
+    },
+    {
+      "item": "训练任务、Episode映射与数据SHA审计完成",
+      "pass": true,
+      "detail": {
+        "tasks_sha": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+        "mapping_sha": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642",
+        "n_tasks": 1000,
+        "n_mapping_rows": 6000,
+        "h0_sequence_match": true
+      }
+    },
+    {
+      "item": "优化器固定学习率与冒烟测试审计完成",
+      "pass": true,
+      "detail": {
+        "optimizer_all_passed": true,
+        "runtime_pending": [],
+        "runtime_checks": {
+          "h1": {
+            "rows_checked": 5,
+            "lr_matches_expected": true,
+            "batch_matches_expected": true
+          },
+          "h2": {
+            "rows_checked": 5,
+            "lr_matches_expected": true,
+            "batch_matches_expected": true
+          },
+          "h3": {
+            "rows_checked": 5,
+            "lr_matches_expected": true,
+            "batch_matches_expected": true
+          }
+        },
+        "smoke_all_passed": true
+      }
+    },
+    {
+      "item": "H0原始K12-Joint-C DDPG-2x256只读复用未重训",
+      "pass": true,
+      "detail": {
+        "history": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256/history.jsonl",
+        "sha256": "c9885addaef2a9d07dccf669e1db8c5c3bb5c060d0cbd9813e8b5582d2cb0712",
+        "matches_stage0_audit": true,
+        "h0_reference_checks": true,
+        "n_history_rows": 6000,
+        "h0_in_train_configs": false,
+        "h0_job_present": false
+      }
+    },
+    {
+      "item": "H1/H2/H3全部完成6000轮全新训练（共18000轮）",
+      "pass": true,
+      "detail": {
+        "total_rows": 18000,
+        "groups": {
+          "h1": {
+            "rows": 6000,
+            "contiguous_1_6000": true,
+            "DONE": true,
+            "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H1-B128"
+          },
+          "h2": {
+            "rows": 6000,
+            "contiguous_1_6000": true,
+            "DONE": true,
+            "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H2-LR1e4"
+          },
+          "h3": {
+            "rows": 6000,
+            "contiguous_1_6000": true,
+            "DONE": true,
+            "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H3-B128-LR1e4"
+          }
+        },
+        "fresh_launch": "initial_state.json 存在且由fresh路径创建；无resume预训练权重加载"
+      }
+    },
+    {
+      "item": "全部checkpoint（500..6000共12个+last）齐全且完整恢复状态",
+      "pass": true,
+      "detail": {
+        "h0": {
+          "n_items": 13,
+          "has_500_to_6000": true,
+          "has_last": true,
+          "all_state_complete": true,
+          "files_exist": true,
+          "missing": []
+        },
+        "h1": {
+          "n_items": 13,
+          "has_500_to_6000": true,
+          "has_last": true,
+          "all_state_complete": true,
+          "files_exist": true,
+          "missing": []
+        },
+        "h2": {
+          "n_items": 13,
+          "has_500_to_6000": true,
+          "has_last": true,
+          "all_state_complete": true,
+          "files_exist": true,
+          "missing": []
+        },
+        "h3": {
+          "n_items": 13,
+          "has_500_to_6000": true,
+          "has_last": true,
+          "all_state_complete": true,
+          "files_exist": true,
+          "missing": []
+        }
+      }
+    },
+    {
+      "item": "必要逐Episode训练字段完整导出（历史缺失字段如实标注）",
+      "pass": true,
+      "detail": {
+        "h0": {
+          "history_present_fields": 7,
+          "export_cols": 102,
+          "ok": true
+        },
+        "h1": {
+          "history_present_fields": 7,
+          "export_cols": 102,
+          "ok": true
+        },
+        "h2": {
+          "history_present_fields": 7,
+          "export_cols": 102,
+          "ok": true
+        },
+        "h3": {
+          "history_present_fields": 7,
+          "export_cols": 102,
+          "ok": true
+        },
+        "note": "H0 history未记录actual_batch_size/td_error/GPU memory，已如实标注不可用；H1/H2/H3记录只读诊断字段。"
+      }
+    },
+    {
+      "item": "稳定性指标与退化/坍塌检测完整",
+      "pass": true,
+      "detail": {
+        "h0": {
+          "M200_std_last1000": "0.005558577298755546",
+          "M200_slope_last1000_per_ep": "-1.8906591666983232e-06",
+          "M200_max_drawdown_full": "0.023760491166410436",
+          "best500_minus_last500": "0.01032472133818596",
+          "persistent_late_degradation_flag": "True",
+          "hard_collapse_flag": "False",
+          "numeric_divergence_flag": "False",
+          "auc_reward_raw": "4309.362286144592",
+          "auc_reward_normalized": "0.7182270476907653"
+        },
+        "h1": {
+          "M200_std_last1000": "0.005873607624142169",
+          "M200_slope_last1000_per_ep": "1.78500150453941e-06",
+          "M200_max_drawdown_full": "0.024558776566500407",
+          "best500_minus_last500": "0.0057440087901938774",
+          "persistent_late_degradation_flag": "False",
+          "hard_collapse_flag": "False",
+          "numeric_divergence_flag": "False",
+          "auc_reward_raw": "4284.630456765461",
+          "auc_reward_normalized": "0.7141050761275768"
+        },
+        "h2": {
+          "M200_std_last1000": "0.0035940293039684735",
+          "M200_slope_last1000_per_ep": "9.461137495042634e-06",
+          "M200_max_drawdown_full": "0.02444256196509076",
+          "best500_minus_last500": "0.005251076861450765",
+          "persistent_late_degradation_flag": "False",
+          "hard_collapse_flag": "False",
+          "numeric_divergence_flag": "False",
+          "auc_reward_raw": "4312.737743623909",
+          "auc_reward_normalized": "0.7187896239373183"
+        },
+        "h3": {
+          "M200_std_last1000": "0.006197458719482009",
+          "M200_slope_last1000_per_ep": "1.2349762917170102e-05",
+          "M200_max_drawdown_full": "0.02486330338174958",
+          "best500_minus_last500": "0.003695838041952171",
+          "persistent_late_degradation_flag": "False",
+          "hard_collapse_flag": "False",
+          "numeric_divergence_flag": "False",
+          "auc_reward_raw": "4248.524117856565",
+          "auc_reward_normalized": "0.7080873529760942"
+        }
+      }
+    },
+    {
+      "item": "收敛效率指标完整（首次/连续200窗口稳定阈值×5阈值×4组）",
+      "pass": true,
+      "detail": {
+        "n_rows": 20,
+        "groups": [
+          "h0",
+          "h1",
+          "h2",
+          "h3"
+        ],
+        "thresholds": [
+          "0.7",
+          "0.75",
+          "0.78",
+          "0.79",
+          "0.8"
+        ]
+      }
+    },
+    {
+      "item": "样本效率与计算成本统计完成",
+      "pass": true,
+      "detail": {
+        "h0": {
+          "total_elapsed_sec": "18972.692580461502",
+          "gpu_sampler_mean_mb": "",
+          "gpu_sampler_max_mb": ""
+        },
+        "h1": {
+          "total_elapsed_sec": "22234.728657245636",
+          "gpu_sampler_mean_mb": "8150.0",
+          "gpu_sampler_max_mb": "8150.0"
+        },
+        "h2": {
+          "total_elapsed_sec": "21473.877873659134",
+          "gpu_sampler_mean_mb": "8150.0",
+          "gpu_sampler_max_mb": "8150.0"
+        },
+        "h3": {
+          "total_elapsed_sec": "21166.234002828598",
+          "gpu_sampler_mean_mb": "8132.933333333333",
+          "gpu_sampler_max_mb": "8150.0"
+        }
+      }
+    },
+    {
+      "item": "通信资源、联合饱和度与UAV能耗分析完成",
+      "pass": true,
+      "detail": {
+        "h0": {
+          "mean_power_w": 0.18221553216535938,
+          "mean_bandwidth_mhz": 9.812431595850914,
+          "joint_sat95": 0.8347984047799923,
+          "mean_energy_j": 19542.839379130386,
+          "mean_tx_energy_j": 0.7711998661715513,
+          "derived_resource_constraint_steps": 4786
+        },
+        "h1": {
+          "mean_power_w": 0.18016079931291618,
+          "mean_bandwidth_mhz": 9.812919289873838,
+          "joint_sat95": 0.8163410267672861,
+          "mean_energy_j": 19963.55498142398,
+          "mean_tx_energy_j": 0.7732565520330517,
+          "derived_resource_constraint_steps": 4867
+        },
+        "h2": {
+          "mean_power_w": 0.1961167489982572,
+          "mean_bandwidth_mhz": 9.689593199200106,
+          "joint_sat95": 0.9060319296716931,
+          "mean_energy_j": 17937.98205684131,
+          "mean_tx_energy_j": 0.7776500038729689,
+          "derived_resource_constraint_steps": 4414
+        },
+        "h3": {
+          "mean_power_w": 0.18118480945058454,
+          "mean_bandwidth_mhz": 9.711877824860402,
+          "joint_sat95": 0.8060840632703619,
+          "mean_energy_j": 18202.54247541166,
+          "mean_tx_energy_j": 0.7952586135370487,
+          "derived_resource_constraint_steps": 6558
+        }
+      }
+    },
+    {
+      "item": "Q值估计与梯度稳定性诊断完成",
+      "pass": true,
+      "detail": {
+        "h0": {
+          "mean_actor_loss": -0.9431383495330811,
+          "mean_critic_loss": 1.7317398548584608e-05,
+          "mean_mean_q": 0.9427812433242798,
+          "mean_mean_target_q": 0.942806983590126,
+          "mean_actor_grad_norm": 0.00308923378580815,
+          "mean_critic_grad_norm": 0.007550967896589292,
+          "mean_lr_actor": 5.0000000000000016e-05,
+          "mean_lr_critic": 5.0000000000000016e-05,
+          "mean_td_error": null,
+          "nan_inf_numeric_count": 0
+        },
+        "h1": {
+          "mean_actor_loss": -0.9534389306306839,
+          "mean_critic_loss": 1.8586991378469976e-05,
+          "mean_mean_q": 0.9528884848356247,
+          "mean_mean_target_q": 0.9528840095996857,
+          "mean_actor_grad_norm": 0.0036789408886854042,
+          "mean_critic_grad_norm": 0.006824089958683564,
+          "mean_lr_actor": 5.0000000000000016e-05,
+          "mean_lr_critic": 5.0000000000000016e-05,
+          "mean_td_error": 0.0031297711934894323,
+          "nan_inf_numeric_count": 0
+        },
+        "h2": {
+          "mean_actor_loss": -0.943927402973175,
+          "mean_critic_loss": 1.899893298104871e-05,
+          "mean_mean_q": 0.9436794846057892,
+          "mean_mean_target_q": 0.9436947392225266,
+          "mean_actor_grad_norm": 0.002433723946639998,
+          "mean_critic_grad_norm": 0.007977364809419496,
+          "mean_lr_actor": 0.00010000000000000003,
+          "mean_lr_critic": 0.00010000000000000003,
+          "mean_td_error": 0.0034058616906404494,
+          "nan_inf_numeric_count": 0
+        },
+        "h3": {
+          "mean_actor_loss": -0.955063962340355,
+          "mean_critic_loss": 1.6886113255168313e-05,
+          "mean_mean_q": 0.9546331199407577,
+          "mean_mean_target_q": 0.9545126739740372,
+          "mean_actor_grad_norm": 0.0043701108207328315,
+          "mean_critic_grad_norm": 0.006834217833990586,
+          "mean_lr_actor": 0.00010000000000000003,
+          "mean_lr_critic": 0.00010000000000000003,
+          "mean_td_error": 0.0033757770219817757,
+          "nan_inf_numeric_count": 0
+        }
+      }
+    },
+    {
+      "item": "Batch Size与学习率2×2交互作用分析完成（10指标）",
+      "pass": true,
+      "detail": {
+        "metrics": 10,
+        "formulas": {
+          "Delta_B_low": "H1-H0",
+          "Delta_B_high": "H3-H2",
+          "Delta_LR_64": "H2-H0",
+          "Delta_LR_128": "H3-H1",
+          "Effect_B": "[(H1-H0)+(H3-H2)]/2",
+          "Effect_LR": "[(H2-H0)+(H3-H1)]/2",
+          "Interaction": "H3-H2-H1+H0"
+        },
+        "rows": 10
+      }
+    },
+    {
+      "item": "Figure 1–9及源CSV、绘图代码、Stage1图生成",
+      "pass": true,
+      "detail": {
+        "figures": [
+          "Figure 1",
+          "Figure 1 (zoom)",
+          "Figure 2",
+          "Figure 3",
+          "Figure 4",
+          "Figure 5",
+          "Figure 6",
+          "Figure 7",
+          "Figure 8",
+          "Figure 9"
+        ],
+        "has_core_1_to_9": true,
+        "stage1_plot_files": true,
+        "problems": {}
+      }
+    },
+    {
+      "item": "最终报告生成（16章+15问）",
+      "pass": true,
+      "detail": {
+        "exists": true,
+        "bytes": 38093,
+        "has_ch1_16": true,
+        "has_q1_q15": true
+      }
+    },
+    {
+      "item": "GitHub全部推送成功（Stage0/各组Stage1/Stage2）",
+      "pass": true,
+      "detail": {
+        "stages": {
+          "Stage0_hyperparam_config_audit_scheduler": {
+            "commit": "dd184e6ab4c2f99978203807e290400a258b4456",
+            "remote_verified": true,
+            "files_count": 28
+          },
+          "Stage1_h2_b64_lr1e4": {
+            "commit": "1829ce5131b531b91cb4b50ec3fe647a33fb600f",
+            "remote_verified": true,
+            "files_count": 21
+          },
+          "Stage1_h1_b128": {
+            "commit": "2ed149a46aaed6f3206630aba210b50fe26686aa",
+            "remote_verified": true,
+            "files_count": 19
+          },
+          "Stage1_h3_b128_lr1e4": {
+            "commit": "637c5e853796ccad0c48a76966de6500b73c4867",
+            "remote_verified": true,
+            "files_count": 19
+          },
+          "Stage2_hyperparam_final_all_groups": {
+            "commit": "3be8403ab2f33ef49a64200bbd016d557e3b2352",
+            "remote_verified": true,
+            "files_count": 89
+          }
+        },
+        "last_stage": "Stage2_hyperparam_final_all_groups",
+        "last_commit": "3be8403ab2f33ef49a64200bbd016d557e3b2352"
+      }
+    },
+    {
+      "item": "GitHub远端commit/tree/文件验证通过",
+      "pass": true,
+      "detail": {
+        "remote_commit": "3be8403ab2f33ef49a64200bbd016d557e3b2352",
+        "local_commit": "3be8403ab2f33ef49a64200bbd016d557e3b2352",
+        "tree_match": true,
+        "n_checked": 139,
+        "missing": []
+      }
+    },
+    {
+      "item": "未执行Dev-300 C1与Val-Seen且未触碰其他实验/配置限制遵守",
+      "pass": true,
+      "detail": {
+        "forbidden_outputs_absent_in_repo": [],
+        "forbidden_outputs_absent_on_server": [],
+        "config_scope": {
+          "new_training_episodes": 18000,
+          "groups_new": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "groups_all": [
+            "h0",
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "no_dev300": true,
+          "no_val_seen": true,
+          "no_dev_unseen_test": true,
+          "no_reward_env_change": true,
+          "no_other_hyperparam_change": true,
+          "checkpoints_every": 500,
+          "checkpoints": [
+            500,
+            1000,
+            1500,
+            2000,
+            2500,
+            3000,
+            3500,
+            4000,
+            4500,
+            5000,
+            5500,
+            6000
+          ]
+        },
+        "jobs_in_ops": [
+          "train_h1",
+          "train_h2",
+          "train_h3"
+        ],
+        "other_experiment_roots_exist": {
+          "/data/citynav_mec/runs/p9_k/k12_joint_c": true,
+          "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000": true,
+          "/data/citynav_mec/runs/p9_k/k12_joint_e_ddpg_a_eval": true
+        }
+      }
+    },
+    {
+      "item": "服务器结果保留与自有服务清理（验收+远端验证后执行）",
+      "pass": true,
+      "detail": {
+        "cleanup_state": "pending_after_acceptance_and_remote_verification",
+        "cleanup": {},
+        "retained": {
+          "server_run_root": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam",
+          "exists": true,
+          "h1_run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H1-B128",
+          "h2_run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H2-LR1e4",
+          "h3_run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H3-B128-LR1e4",
+          "logs_root": "/data/citynav_mec/logs/p9_k/k12_joint_ddpg_hyperparam",
+          "logs_exist": true,
+          "h0_untouched": true,
+          "not_deleted": true
+        }
+      }
+    }
+  ],
+  "github_verify": {
+    "remote_verified": true,
+    "remote_commit": "3be8403ab2f33ef49a64200bbd016d557e3b2352",
+    "local_commit": "3be8403ab2f33ef49a64200bbd016d557e3b2352",
+    "tree_match": true
+  }
+}

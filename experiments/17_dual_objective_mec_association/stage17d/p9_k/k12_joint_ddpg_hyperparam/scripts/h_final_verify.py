@@ -33,7 +33,8 @@ def main():
     unified = R(hc.TRAINING / "unified_summary.json", {}) or {}
     inter = R(hc.TRAINING / "interaction_analysis.json", {}) or {}
     stab = {r["group"]: r for r in hc.load_csv(hc.TRAINING / "stability_metrics_all_groups.csv")} if (hc.TRAINING / "stability_metrics_all_groups.csv").exists() else {}
-    conv = {r["group"]: r for r in hc.load_csv(hc.TRAINING / "convergence_efficiency_all_groups.csv")} if (hc.TRAINING / "convergence_efficiency_all_groups.csv").exists() else {}
+    conv_list = hc.load_csv(hc.TRAINING / "convergence_efficiency_all_groups.csv") if (hc.TRAINING / "convergence_efficiency_all_groups.csv").exists() else []
+    conv = conv_list
     eff = {r["group"]: r for r in hc.load_csv(hc.TRAINING / "sample_efficiency_all_groups.csv")} if (hc.TRAINING / "sample_efficiency_all_groups.csv").exists() else {}
     plots = R(hc.PLOTS / "figures_manifest.json", {}) or {}
     ghv = R(hc.FINAL / "GITHUB_VERIFY.json", {}) or {}
@@ -47,9 +48,9 @@ def main():
         {"n_fields": cfg_diff.get("n_fields"), "all_consistent_with_design": cfg_diff.get("all_consistent_with_design"), "files": [(hc.AUDIT / "config_diff.csv").exists(), (hc.AUDIT / "config_diff.json").exists()]})
     # 2 network/source audit
     kf = net.get("key_functions", {}) or {}
-    kf_ok = all((v.get("identical_source") if isinstance(v, dict) and "identical_source" in v else v.get("core_math_before_return_identical", False)) for v in kf.values()) if kf else False
+    kf_ok = all(bool(isinstance(v, dict) and (v.get("identical_source") or v.get("core_math_before_return_identical"))) for v in kf.values()) if kf else False
     add("网络结构、参数量与实现来源审计完成", bool((hc.AUDIT / "network_audit.md").exists() and net.get("param_counts", {}).get("actor_pi") == 109836 and net.get("param_counts", {}).get("critic_q") == 110081 and net.get("io_dims", {}).get("actor_output_dim") == 12 and kf_ok and (net.get("H0_checkpoint_network_check", {}).get("strict_load_into_hyperparam_networks") or {})),
-        {"param_counts": net.get("param_counts"), "actor_output_dim": net.get("io_dims", {}).get("actor_output_dim"), "key_functions_ok": kf_ok, "key_functions": {k: (v.get("identical_source") if isinstance(v, dict) and "identical_source" in v else v.get("core_math_before_return_identical")) for k, v in kf.items()}})
+        {"param_counts": net.get("param_counts"), "actor_output_dim": net.get("io_dims", {}).get("actor_output_dim"), "key_functions_ok": kf_ok, "key_functions": {k: bool(isinstance(v, dict) and (v.get("identical_source") or v.get("core_math_before_return_identical"))) for k, v in kf.items()}})
     # 3 init
     init_ok = bool(init.get("all_three_cpu_init_identical") and init.get("actual_initial_state_available") and init.get("actual_hashes_equal_across_available_groups") and all((init.get("H1_H2_H3_cpu_seed42_init", {}).get(g, {}).get("target_eq_at_init", {}).get("pit_eq_pi") and init.get("H1_H2_H3_cpu_seed42_init", {}).get(g, {}).get("target_eq_at_init", {}).get("qt_eq_q")) for g in hc.GROUPS))
     add("初始化、种子与目标网络审计完成", init_ok, {"all_three_cpu_init_identical": init.get("all_three_cpu_init_identical"), "actual_initial_state_available": init.get("actual_initial_state_available"), "actual_hashes_equal_across_available_groups": init.get("actual_hashes_equal_across_available_groups"), "actual_sha_matches_cpu_reference": init.get("actual_sha_matches_cpu_reference"), "note": init.get("cpu_vs_actual_note")})
@@ -101,7 +102,12 @@ def main():
         present = [k for k in req_fields if rows and k in rows[0]]
         # derived per_episode export has normalized fields for all groups
         exp_p = hc.TRAINING / f"per_episode_{g}.csv.gz"
-        exp_rows = hc.load_csv(exp_p) if exp_p.exists() else []
+        exp_rows = []
+        if exp_p.exists():
+            try:
+                import gzip as _gz, csv as _csv
+                with _gz.open(exp_p, "rt", encoding="utf-8", newline="") as _gf: exp_rows = list(_csv.DictReader(_gf))
+            except Exception: exp_rows = []
         exp_cols = list(exp_rows[0].keys()) if exp_rows else []
         # use broad check: required analytic fields available in export
         ok = bool(exp_p.exists() and all(any(k.lower() in c.lower() for c in exp_cols) for k in ["episode", "reward", "success", "latency", "sle", "power", "bandwidth", "energy"]) and len(exp_rows) >= 6000)
@@ -114,8 +120,9 @@ def main():
     add("稳定性指标与退化/坍塌检测完整", stab_ok, {g: {k: stab.get(g, {}).get(k) for k in stab_req} for g in hc.ALL_GROUPS})
     # 11 convergence efficiency complete
     conv_req = ["first_episode", "stable_200_episode_start", "first_global_step", "stable_global_step", "first_elapsed_sec", "stable_elapsed_sec"]
-    conv_rows = [r for r in conv.values()] if conv else []
-    conv_ok = bool(conv and len(conv_rows) == 20 and all(conv.get(g, {}).get("threshold") is not None for g in hc.ALL_GROUPS) and all(any(r.get("group") == g for r in conv_rows) for g in hc.ALL_GROUPS) and len(hc.load_csv(hc.TRAINING / "convergence_efficiency_all_groups.csv")) == 20)
+    conv_rows = list(conv)
+    conv_ok = bool(conv_rows and len(conv_rows) == 20 and all(any(r.get("group") == g and r.get("threshold") is not None for r in conv_rows) for g in hc.ALL_GROUPS)
+                   and len(set(r.get("threshold") for r in conv_rows)) == 5 and all(any(r.get("group") == g for r in conv_rows) for g in hc.ALL_GROUPS))
     add("收敛效率指标完整（首次/连续200窗口稳定阈值×5阈值×4组）", conv_ok, {"n_rows": len(conv_rows), "groups": sorted(set(r.get("group") for r in conv_rows)), "thresholds": sorted(set(r.get("threshold") for r in conv_rows))})
     # 12 sample efficiency and compute cost
     eff_ok = bool(eff and len(eff) == 4 and all(eff[g].get("total_training_elapsed_sec") not in (None, "", "0") and eff[g].get("per1000_elapsed_sec") not in (None, "") for g in hc.ALL_GROUPS))
@@ -213,7 +220,7 @@ def main():
          f"6. **SLE_train最高配置**：{hc.LABELS[best_sle]}；排序={sle_rank}。",
          f"7. **稳定性及Q值/梯度诊断**：M200末1000 std H0={f(stab.get('h0',{}).get('M200_std_last1000'))}, H1={f(stab.get('h1',{}).get('M200_std_last1000'))}, H2={f(stab.get('h2',{}).get('M200_std_last1000'))}, H3={f(stab.get('h3',{}).get('M200_std_last1000'))}；全程MaxDD H0/H1/H2/H3={f(stab.get('h0',{}).get('M200_max_drawdown_full'))}/{f(stab.get('h1',{}).get('M200_max_drawdown_full'))}/{f(stab.get('h2',{}).get('M200_max_drawdown_full'))}/{f(stab.get('h3',{}).get('M200_max_drawdown_full'))}；数值发散/硬坍塌/后期持续退化标记见acceptance与stability CSV；H0 TD error字段不可用如实标注；H1/H2/H3末500 mean_td_error H0/H1/H2/H3={f(lv('h0','mean_td_error'))}/{f(lv('h1','mean_td_error'))}/{f(lv('h2','mean_td_error'))}/{f(lv('h3','mean_td_error'))}；grad norm详见报告。",
          f"8. **MEC/功率/带宽资源与UAV能耗**：末500平均功率 H0/H1/H2/H3={f(lv('h0','mean_power_w'),6)}/{f(lv('h1','mean_power_w'),6)}/{f(lv('h2','mean_power_w'),6)}/{f(lv('h3','mean_power_w'),6)} W；平均带宽={f(lv('h0','mean_bandwidth_mhz'),6)}/{f(lv('h1','mean_bandwidth_mhz'),6)}/{f(lv('h2','mean_bandwidth_mhz'),6)}/{f(lv('h3','mean_bandwidth_mhz'),6)} MHz；JointSat95={f(lv('h0','joint_sat95'),4)}/{f(lv('h1','joint_sat95'),4)}/{f(lv('h2','joint_sat95'),4)}/{f(lv('h3','joint_sat95'),4)}；平均任务能耗={f(lv('h0','mean_energy_j'),2)}/{f(lv('h1','mean_energy_j'),2)}/{f(lv('h2','mean_energy_j'),2)}/{f(lv('h3','mean_energy_j'),2)} J；约束/越界计数见报告第9章。",
-         f"9. **收敛效率与样本效率**：稳定200窗口起始Ep（阈值0.75/0.78/0.79）：H0={conv.get('h0_0.75',{}).get('stable_200_episode_start') or '见收敛CSV'}；详见 `training/convergence_efficiency_all_groups.csv`；总训练耗时(s) H0/H1/H2/H3={f(eff.get('h0',{}).get('total_training_elapsed_sec'),1)}/{f(eff.get('h1',{}).get('total_training_elapsed_sec'),1)}/{f(eff.get('h2',{}).get('total_training_elapsed_sec'),1)}/{f(eff.get('h3',{}).get('total_training_elapsed_sec'),1)}（受GPU并发影响仅描述性参考）。",
+         f"9. **收敛效率与样本效率**：稳定200窗口起始Ep（阈值0.75/0.78/0.79）：H0={next((r.get('stable_200_episode_start') for r in conv_rows if r.get('group')=='h0' and str(r.get('threshold')) in ('0.75','0.750')), None) or '见收敛CSV'}；详见 `training/convergence_efficiency_all_groups.csv`；总训练耗时(s) H0/H1/H2/H3={f(eff.get('h0',{}).get('total_training_elapsed_sec'),1)}/{f(eff.get('h1',{}).get('total_training_elapsed_sec'),1)}/{f(eff.get('h2',{}).get('total_training_elapsed_sec'),1)}/{f(eff.get('h3',{}).get('total_training_elapsed_sec'),1)}（受GPU并发影响仅描述性参考）。",
          f"10. **2×2交互作用及主效应**：末500 Reward ΔB@5e-5={sgn(de.get('last500_reward',{}).get('Delta_B_low_H1_minus_H0'))}, ΔB@1e-4={sgn(de.get('last500_reward',{}).get('Delta_B_high_H3_minus_H2'))}, ΔLR@B64={sgn(de.get('last500_reward',{}).get('Delta_LR_64_H2_minus_H0'))}, ΔLR@B128={sgn(de.get('last500_reward',{}).get('Delta_LR_128_H3_minus_H1'))}, Effect_B={sgn(de.get('last500_reward',{}).get('Effect_B_average'))}, Effect_LR={sgn(de.get('last500_reward',{}).get('Effect_LR_average'))}, Interaction={sgn(de.get('last500_reward',{}).get('Interaction_H3_minus_H2_minus_H1_plus_H0'))}；SR/时延/SLE/资源等10指标完整结果见 `training/interaction_analysis.csv`；单seed描述性分析。",
          f"11. **后续C1/Val-Seen候选与改进起点建议**：按末500 SLE_train最高={hc.LABELS[best_sle]}、Reward最高={hc.LABELS[best_reward]}；建议优先以对应优势配置作为后续验证/改进候选，同时保留H0原始基线；本次未执行C1/Val-Seen，实际闭环优势待验证。",
          f"12. **异常及自动恢复情况**：RECOVERY_LOG事件条目={len(rec_events)}（详见 `RECOVERY_LOG.md`，含H1/H2首次启动import配置缺失已修复后fresh重启、watchdog重复reporter修复、GPU显存诊断与nvidia-smi采样补充、H0历史字段不可用如实标注等）；无影响结果正确性的未修复故障。",

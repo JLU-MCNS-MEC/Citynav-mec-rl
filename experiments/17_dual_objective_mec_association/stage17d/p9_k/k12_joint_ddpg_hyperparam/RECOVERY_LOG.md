@@ -57,3 +57,6 @@ KeyError: 'source_k12a_root'
 ## 2027-01-01 16:34 K12-Joint-DDPG-Hyperparam H2 Stage1 export: gzip reader / Stage1 report diagnostics fixes
 - H2 completed 6000/6000 episodes normally (DONE, history 6000 rows, 12 stage checkpoints + last.pt all present with complete state).
 - First Stage1 export produced an empty H2-vs-H0 plot source because `load_csv` (plain text) was used on `.csv.gz` rolling files; fixed h_export to read `.csv.gz` with gzip for Stage1 plot and step-stats reuse. Also fixed Stage1 report to pull last500 diagnostics (actor/critic loss, TD error, Q, grad norms, lr, batch, M200 stats) from diagnostics JSON and flatten convergence global_step/updates dict columns. Regenerated H2 export/report/figure from the same completed training history; raw training/checkpoints untouched.
+
+## 2027-01-01 18:44 K12-Joint-DDPG-Hyperparam verification script fixes (no data changes)
+- Fixed h_final_verify.py checks: accept update_ddpg audit `core_math_before_return_identical=true` OR `identical_source=true`; read `.csv.gz` per_episode exports with gzip; treat convergence_efficiency_all_groups.csv as list of 20 rows (4 groups × 5 thresholds)/fix report lookup. Acceptance now 21/21 PASS. No training data/reports changed.
