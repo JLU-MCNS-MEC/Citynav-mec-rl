@@ -1,0 +1,131 @@
+{
+  "time": "2027-01-01 10:36:14",
+  "experiment": "K12-Joint-DDPG-Hyperparam",
+  "unit_group_update_smoke": {
+    "h1": {
+      "batch_size_requested": 128,
+      "sample_batch_shape": [
+        128,
+        159
+      ],
+      "actual_batch_size_returned": 128,
+      "batch_size_correct": true,
+      "loss_q_finite": true,
+      "loss_pi_finite": true,
+      "grad_q_finite": true,
+      "grad_pi_finite": true,
+      "td_error_finite": true,
+      "lr_actor_after_step": 5e-05,
+      "lr_critic_after_step": 5e-05,
+      "lr_expected": 5e-05,
+      "lr_matches_expected": true,
+      "optimizer_steps": {
+        "critic": 1,
+        "actor": 1
+      },
+      "all_passed": true
+    },
+    "h2": {
+      "batch_size_requested": 64,
+      "sample_batch_shape": [
+        64,
+        159
+      ],
+      "actual_batch_size_returned": 64,
+      "batch_size_correct": true,
+      "loss_q_finite": true,
+      "loss_pi_finite": true,
+      "grad_q_finite": true,
+      "grad_pi_finite": true,
+      "td_error_finite": true,
+      "lr_actor_after_step": 0.0001,
+      "lr_critic_after_step": 0.0001,
+      "lr_expected": 0.0001,
+      "lr_matches_expected": true,
+      "optimizer_steps": {
+        "critic": 1,
+        "actor": 1
+      },
+      "all_passed": true
+    },
+    "h3": {
+      "batch_size_requested": 128,
+      "sample_batch_shape": [
+        128,
+        159
+      ],
+      "actual_batch_size_returned": 128,
+      "batch_size_correct": true,
+      "loss_q_finite": true,
+      "loss_pi_finite": true,
+      "grad_q_finite": true,
+      "grad_pi_finite": true,
+      "td_error_finite": true,
+      "lr_actor_after_step": 0.0001,
+      "lr_critic_after_step": 0.0001,
+      "lr_expected": 0.0001,
+      "lr_matches_expected": true,
+      "optimizer_steps": {
+        "critic": 1,
+        "actor": 1
+      },
+      "all_passed": true
+    }
+  },
+  "checkpoint_save_load_smoke": {
+    "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_hyperparam/smoke/unit_ckpt_test/unit_last.pt",
+    "missing_keys": [],
+    "reload_ok": true,
+    "experiment": "K12-Joint-DDPG-Hyperparam",
+    "variant": "H1",
+    "batch_size": 128,
+    "fixed_lr": 5e-05,
+    "policy_keys": [
+      "pi",
+      "pit",
+      "q",
+      "qt"
+    ],
+    "optimizer_keys": [
+      "opt_pi",
+      "opt_q"
+    ],
+    "replay_size": 0,
+    "has_rng_state": true,
+    "all_passed": true
+  },
+  "cli_variant_support": {
+    "returncode": 0,
+    "has_variant_choices": true,
+    "stdout_head": "usage: j_train.py [-h] --algorithm {ppo,ddpg,td3} --variant {h1,h2,h3}\n                  [--episodes EPISODES] [--seed SEED] [--device DEVICE]\n                  [--out OUT] [--smoke] [--smoke-warmup SMOKE_WARMUP]\n                  [--smoke-rollout SMOKE_ROLLOUT] [--resume RESUME]\n                  [--save-every SAVE_EVERY]\n\noptions:\n  -h, --help            show this help message and exit\n  --algorithm {ppo,ddpg,td3}\n  --variant {h1,h2,h3}\n  --episodes EPISODES\n  --seed SEED\n  --device DEVICE\n  -"
+  },
+  "initial_cpu_hash_equal": true,
+  "runtime_startup_evidence": {
+    "h1": {
+      "ops_status": "running",
+      "pid": 3131019,
+      "gpu": 1,
+      "history_rows_so_far": 5,
+      "log_head_ok": false,
+      "initial_state_exists": true
+    },
+    "h2": {
+      "ops_status": "running",
+      "pid": 3131020,
+      "gpu": 2,
+      "history_rows_so_far": 5,
+      "log_head_ok": false,
+      "initial_state_exists": true
+    },
+    "h3": {
+      "ops_status": "retry",
+      "pid": null,
+      "gpu": null,
+      "history_rows_so_far": 0,
+      "log_head_ok": false,
+      "initial_state_exists": false
+    }
+  },
+  "note": "CPU synthetic unit smoke does not alter formal training or RNG; formal H1/H2/H3 train on separate processes.",
+  "all_passed": true
+}

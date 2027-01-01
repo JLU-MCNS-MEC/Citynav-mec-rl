@@ -1,0 +1,155 @@
+{
+  "time": "2027-01-01 10:36:11",
+  "files": {
+    "j_action.py": {
+      "k12c_sha256": "3c3ee18abfd0f5b1416528c104bf070d778b3a4e32092831e8728169251000c9",
+      "hyper_sha256": "3c3ee18abfd0f5b1416528c104bf070d778b3a4e32092831e8728169251000c9",
+      "byte_identical": true
+    },
+    "j_env.py": {
+      "k12c_sha256": "8fc980e0597a3104e2d640e257ae7ae6422c95dbc9d98628d6e205b55da336ea",
+      "hyper_sha256": "8fc980e0597a3104e2d640e257ae7ae6422c95dbc9d98628d6e205b55da336ea",
+      "byte_identical": true
+    },
+    "j_nets.py": {
+      "k12c_sha256": "4108a84f22abeb906afa632605937c915bc615d1fe93be7d14c43a24bc0fbd0e",
+      "hyper_sha256": "4108a84f22abeb906afa632605937c915bc615d1fe93be7d14c43a24bc0fbd0e",
+      "byte_identical": true
+    },
+    "j_buffers.py": {
+      "k12c_sha256": "2825db9251a2cc0f278c5be7a834c618e8720df2ad0945c7184f421b0eabe2d0",
+      "hyper_sha256": "2825db9251a2cc0f278c5be7a834c618e8720df2ad0945c7184f421b0eabe2d0",
+      "byte_identical": true
+    },
+    "j_common.py": {
+      "k12c_sha256": "d53d039438757a27954bb0a5e6d86dabe313ee1fa0fc42402b8dde73bd1761c2",
+      "hyper_sha256": "d15669e781ccfaed621ec207c6f9e5376b709ab819b2a061d92f2390d7ad3100",
+      "byte_identical": false
+    },
+    "j_train.py": {
+      "k12c_sha256": "6d5f2bd17321cde4b47f8782aa73f88055aeb16de0d1562f339546fac56dfff8",
+      "hyper_sha256": "4d6cd5d4fd17a93251bcd01d07fd87d6ae29b6dee03a8c4beb44ccdcc7c73dd1",
+      "byte_identical": false
+    }
+  },
+  "key_functions": {
+    "make_agents": {
+      "identical_source": true,
+      "k12c_sha": "8edd11692919cc2a519b1bd659b9520d2ab7ff25fd045969067fa8614c3348e9",
+      "hyper_sha": "8edd11692919cc2a519b1bd659b9520d2ab7ff25fd045969067fa8614c3348e9"
+    },
+    "set_lr_by_role": {
+      "identical_source": true,
+      "k12c_sha": "1f07727673d03c0198336413fc571cf64e3207b7e4584a9996e46b3bba4928ff",
+      "hyper_sha": "1f07727673d03c0198336413fc571cf64e3207b7e4584a9996e46b3bba4928ff"
+    },
+    "read_opt_lrs": {
+      "identical_source": true,
+      "k12c_sha": "a4a5dbfe86ba41c93aee9001a3c05452fb44a8493c3b8a28015af9931200b232",
+      "hyper_sha": "a4a5dbfe86ba41c93aee9001a3c05452fb44a8493c3b8a28015af9931200b232"
+    },
+    "q_all_mec": {
+      "identical_source": true,
+      "k12c_sha": "cd7c7bb7240eba8aefd405851dc88afdd2f09e76d67cd126c4c0ae885e80b524",
+      "hyper_sha": "cd7c7bb7240eba8aefd405851dc88afdd2f09e76d67cd126c4c0ae885e80b524"
+    },
+    "execute_action_continuous": {
+      "identical_source": true,
+      "k12c_sha": "2f70b1776a1c9fa0ab3103afe2c1ee2ae7fd159f7415d831bc963b8300f5a4b9",
+      "hyper_sha": "2f70b1776a1c9fa0ab3103afe2c1ee2ae7fd159f7415d831bc963b8300f5a4b9"
+    },
+    "update_ddpg": {
+      "identical_source": false,
+      "k12c_sha": "d1cb76fe26c8549846b13a75bdf8bd2c60d7a3e9d01645d04552e88ee3ffeb68",
+      "hyper_sha": "ba9d92930fd4625e563ad4c9390eb44f233663dca399f9e7c83a575ed3801d36",
+      "core_math_before_return_identical": true,
+      "change_note": "only read-only diagnostics appended to returned dict (td_error/td_error_abs_mean/td_error_signed_mean/batch_size_actual); optimizer/loss/update math unchanged"
+    },
+    "resource_episode_stats": {
+      "identical_source": true,
+      "k12c_sha": "05cb6045f0063aa0346337904033615bacaa38d470114b8ce40c6cb19ce8da87",
+      "hyper_sha": "05cb6045f0063aa0346337904033615bacaa38d470114b8ce40c6cb19ce8da87"
+    }
+  },
+  "param_counts": {
+    "actor_pi": 109836,
+    "target_actor_pit": 109836,
+    "critic_q": 110081,
+    "target_critic_qt": 110081
+  },
+  "io_dims": {
+    "actor_input": [
+      4,
+      159
+    ],
+    "actor_logits_shape": [
+      4,
+      10
+    ],
+    "actor_raw_u_p_shape": [
+      4
+    ],
+    "actor_raw_u_b_shape": [
+      4
+    ],
+    "critic_output_shape": [
+      4
+    ],
+    "actor_output_dim": 12,
+    "actor_layers": 2,
+    "actor_linears": [
+      "159->256",
+      "256->256",
+      "256->10",
+      "256->2"
+    ],
+    "critic_linears": [
+      "171->256",
+      "256->256",
+      "256->1"
+    ]
+  },
+  "H0_checkpoint_network_check": {
+    "path": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256/stage_5000.pt",
+    "sha256": "776ada3518e9daad414ff3faca5485c9c0b61aea67180782d294e1b3e7345e2b",
+    "episode": 5000,
+    "task_name": "K12-Joint-C-DDPG-2x256",
+    "task_id": "ddpg_c_2x256",
+    "algorithm": "ddpg",
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "state_dim": 159,
+    "policy_keys": [
+      "pi",
+      "pit",
+      "q",
+      "qt"
+    ],
+    "strict_load_into_hyperparam_networks": {
+      "pi": {
+        "strict": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "pit": {
+        "strict": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "q": {
+        "strict": true,
+        "missing": [],
+        "unexpected": []
+      },
+      "qt": {
+        "strict": true,
+        "missing": [],
+        "unexpected": []
+      }
+    }
+  },
+  "initial_weights_H0_available": false,
+  "initial_weights_H0_note": "H0 final checkpoints do not expose initial random weights; K12-Joint-C did not record initial-state SHA256. H0 is reused read-only and not retrained; this item is explicitly marked unverifiable, not re-trained."
+}

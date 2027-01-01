@@ -1,0 +1,564 @@
+{
+  "experiment_name": "K12-Joint-DDPG-Hyperparam",
+  "title": "K12-Joint-DDPG-Hyperparam: 2x2 Batch Size x Fixed Learning Rate Controlled Hyperparameter Comparison on Original DDPG-2x256 (H0 reusable, H1/H2/H3 fresh 6000 episodes)",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
+  "repo_root": "/home/zhangty/workspaces/Citynav-mec-rl",
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam",
+  "server_log_root": "/data/citynav_mec/logs/p9_k/k12_joint_ddpg_hyperparam",
+  "training_data": {
+    "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_hyperparam/configs/train1000_tasks.json",
+    "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+    "mapping_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_hyperparam/configs/episode_task_mapping_6000.csv",
+    "mapping_sha256": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642",
+    "env_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+    "pool_version": "stage14r",
+    "deployment_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json",
+    "predictor_sha": {
+      "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+      "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+    },
+    "target_prefix_episodes": 4000,
+    "mapping_note": "Exact copy of K12-Joint-A/B official 1000-task × 6-round mapping; all C algorithms fresh Ep0->6000 use rows 1..6000 in identical order.",
+    "task_rounds": 6,
+    "n_tasks": 1000,
+    "episodes": 6000
+  },
+  "algorithms": {
+    "h1": {
+      "id": "h1",
+      "algorithm": "ddpg",
+      "variant": "H1",
+      "task_name": "K12-Joint-DDPG-H1-B128",
+      "label": "H1 B128-LR5e-5",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H1-B128",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "fixed_lr": 5e-05,
+      "actor_lr": 5e-05,
+      "critic_lr": 5e-05,
+      "batch_size": 128,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "grad_clip_norm": 1.0,
+      "seed": 42,
+      "save_every": 100,
+      "checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "route": "H",
+      "origin": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+      "baseline_h0": "K12-Joint-C-DDPG-2x256",
+      "description": "H0 + batch_size 128 only"
+    },
+    "h2": {
+      "id": "h2",
+      "algorithm": "ddpg",
+      "variant": "H2",
+      "task_name": "K12-Joint-DDPG-H2-LR1e4",
+      "label": "H2 B64-LR1e-4",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H2-LR1e4",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "fixed_lr": 0.0001,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "batch_size": 64,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "grad_clip_norm": 1.0,
+      "seed": 42,
+      "save_every": 100,
+      "checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "route": "H",
+      "origin": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+      "baseline_h0": "K12-Joint-C-DDPG-2x256",
+      "description": "H0 + actor/critic fixed lr 1e-4 only"
+    },
+    "h3": {
+      "id": "h3",
+      "algorithm": "ddpg",
+      "variant": "H3",
+      "task_name": "K12-Joint-DDPG-H3-B128-LR1e4",
+      "label": "H3 B128-LR1e-4",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H3-B128-LR1e4",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "fixed_lr": 0.0001,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "batch_size": 128,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "grad_clip_norm": 1.0,
+      "seed": 42,
+      "save_every": 100,
+      "checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "route": "H",
+      "origin": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+      "baseline_h0": "K12-Joint-C-DDPG-2x256",
+      "description": "H0 + batch_size 128 and actor/critic fixed lr 1e-4"
+    }
+  },
+  "training_tasks": [
+    {
+      "id": "h1",
+      "algorithm": "ddpg",
+      "variant": "H1",
+      "task_name": "K12-Joint-DDPG-H1-B128",
+      "label": "H1 B128-LR5e-5",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H1-B128",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "fixed_lr": 5e-05,
+      "actor_lr": 5e-05,
+      "critic_lr": 5e-05,
+      "batch_size": 128,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "grad_clip_norm": 1.0,
+      "seed": 42,
+      "save_every": 100,
+      "checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "route": "H",
+      "origin": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+      "baseline_h0": "K12-Joint-C-DDPG-2x256",
+      "description": "H0 + batch_size 128 only"
+    },
+    {
+      "id": "h2",
+      "algorithm": "ddpg",
+      "variant": "H2",
+      "task_name": "K12-Joint-DDPG-H2-LR1e4",
+      "label": "H2 B64-LR1e-4",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H2-LR1e4",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "fixed_lr": 0.0001,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "batch_size": 64,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "grad_clip_norm": 1.0,
+      "seed": 42,
+      "save_every": 100,
+      "checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "route": "H",
+      "origin": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+      "baseline_h0": "K12-Joint-C-DDPG-2x256",
+      "description": "H0 + actor/critic fixed lr 1e-4 only"
+    },
+    {
+      "id": "h3",
+      "algorithm": "ddpg",
+      "variant": "H3",
+      "task_name": "K12-Joint-DDPG-H3-B128-LR1e4",
+      "label": "H3 B128-LR1e-4",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H3-B128-LR1e4",
+      "mode": "fresh_ep0",
+      "episodes": 6000,
+      "start_episode": 0,
+      "end_episode": 6000,
+      "new_episodes_target": 6000,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "fixed_lr": 0.0001,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "batch_size": 128,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "grad_clip_norm": 1.0,
+      "seed": 42,
+      "save_every": 100,
+      "checkpoints": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "route": "H",
+      "origin": "fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded",
+      "baseline_h0": "K12-Joint-C-DDPG-2x256",
+      "description": "H0 + batch_size 128 and actor/critic fixed lr 1e-4"
+    }
+  ],
+  "h0_reference": {
+    "id": "h0_ddpg_c_2x256",
+    "algorithm": "ddpg",
+    "variant": "H0",
+    "task_name": "K12-Joint-C-DDPG-2x256",
+    "label": "H0 B64-LR5e-5",
+    "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256",
+    "history": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256/history.jsonl",
+    "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256/effective_config.json",
+    "done": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256/DONE",
+    "checkpoint_manifest_repo": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_c/training/checkpoint_manifest_ddpg.json",
+    "hidden_dims": [
+      256,
+      256
+    ],
+    "fixed_lr": 5e-05,
+    "actor_lr": 5e-05,
+    "critic_lr": 5e-05,
+    "batch_size": 64,
+    "warmup": 2000,
+    "update_every": 4,
+    "replay_cap": 50000,
+    "gamma": 1.0,
+    "tau": 0.005,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_schedule_episodes": 4000,
+    "grad_clip_norm": 1.0,
+    "seed": 42,
+    "reference_last500": {
+      "avg_reward": 0.7905,
+      "sr_pct": 51.8,
+      "success_single_step_latency_ms": 70.79,
+      "sle_train": 0.4355
+    }
+  },
+  "common": {
+    "state_dim": 159,
+    "n_mec": 10,
+    "n_joint_actions": 240,
+    "mec_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "reward": {
+      "config_name": "K10-A",
+      "alpha": 0.1,
+      "beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "formula": "R_i=0.1*S_i+0.9*(1-L_i/400); L_i=D_i/T_i; zero-service failure G_i=0",
+      "implementation": "k11_common.make_k11_reward / k10_common.K10Reward unchanged"
+    },
+    "expert_order": [
+      "small",
+      "medium",
+      "ts",
+      "tm",
+      "large"
+    ],
+    "action_space": "joint (m_t, P_t, B_t): m in 10 MEC nodes; P in [0.05,0.20] W; B in [2,10] MHz"
+  },
+  "joint_action": {
+    "n_mec": 10,
+    "P_MIN_W": 0.05,
+    "P_MAX_W": 0.2,
+    "P_REF_W": 0.1,
+    "B_MIN_HZ": 2000000.0,
+    "B_MAX_HZ": 10000000.0,
+    "B_REF_HZ": 5000000.0,
+    "P_SET_W": [
+      0.05,
+      0.1,
+      0.15,
+      0.2
+    ],
+    "B_SET_MHZ": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      10
+    ],
+    "B_SET_HZ": [
+      2000000.0,
+      4000000.0,
+      5000000.0,
+      6000000.0,
+      8000000.0,
+      10000000.0
+    ],
+    "n_power": 4,
+    "n_bandwidth": 6,
+    "n_joint_actions": 240,
+    "encoding": "action_id = mec_index*24 + power_index*6 + bandwidth_index",
+    "continuous_mapping": "u_P,u_B in [-1,1] from tanh; conditional feasible interval [P_lo(node),P_MAX], [B_lo(node),B_MAX] per selected MEC; intended global P=0.125+0.075*u_P, B=6e6+4e6*u_B recorded separately",
+    "sat95_thresholds": {
+      "power_w": 0.19,
+      "bandwidth_hz": 9500000.0
+    },
+    "sat90_thresholds": {
+      "power_w": 0.18,
+      "bandwidth_hz": 9000000.0
+    },
+    "sat99_thresholds": {
+      "power_w": 0.198,
+      "bandwidth_hz": 9900000.0
+    }
+  },
+  "experiment_matrix": {
+    "H0": {
+      "batch_size": 64,
+      "fixed_lr": 5e-05,
+      "status": "reuse K12-Joint-C-DDPG-2x256"
+    },
+    "H1": {
+      "batch_size": 128,
+      "fixed_lr": 5e-05,
+      "status": "fresh train 6000"
+    },
+    "H2": {
+      "batch_size": 64,
+      "fixed_lr": 0.0001,
+      "status": "fresh train 6000"
+    },
+    "H3": {
+      "batch_size": 128,
+      "fixed_lr": 0.0001,
+      "status": "fresh train 6000"
+    }
+  },
+  "controllability": {
+    "allowed_diff_from_H0": {
+      "H1": [
+        "batch_size",
+        "identity/path/metadata"
+      ],
+      "H2": [
+        "fixed_lr",
+        "actor_lr",
+        "critic_lr",
+        "identity/path/metadata"
+      ],
+      "H3": [
+        "batch_size",
+        "fixed_lr",
+        "actor_lr",
+        "critic_lr",
+        "identity/path/metadata"
+      ]
+    },
+    "all_other_hyperparams_identical": true,
+    "no_retraining_H0": true,
+    "no_dev300_c1": true,
+    "no_val_seen": true
+  },
+  "scheduler": {
+    "worker_memory_estimate_mib": 10000,
+    "prelaunch_free_mib_required": 15000,
+    "sustained_checks": 3,
+    "sustained_check_interval_sec": 10,
+    "resource_check_interval_sec": 10,
+    "waiting_report_interval_sec": 300,
+    "max_workers": 3,
+    "max_per_gpu": 1,
+    "preferred_gpu": {
+      "h1": 0,
+      "h2": 1,
+      "h3": 2
+    },
+    "priority": [
+      "h1",
+      "h2",
+      "h3"
+    ],
+    "reserve_note": "10GB worker estimate + >=5GB headroom per GPU; never touch/terminate other processes; preserve DDPG-A Val-Seen resources",
+    "protect_other_experiments": true,
+    "other_experiment_server_roots": [
+      "/data/citynav_mec/runs/p9_k/k12_joint_e_ddpg_a_eval"
+    ]
+  },
+  "reporting": {
+    "interval_sec": 1800,
+    "watchdog_interval_sec": 300,
+    "stuck_minutes": 45
+  },
+  "scope": {
+    "new_training_episodes": 18000,
+    "groups_new": [
+      "h1",
+      "h2",
+      "h3"
+    ],
+    "groups_all": [
+      "h0",
+      "h1",
+      "h2",
+      "h3"
+    ],
+    "no_dev300": true,
+    "no_val_seen": true,
+    "no_dev_unseen_test": true,
+    "no_reward_env_change": true,
+    "no_other_hyperparam_change": true,
+    "checkpoints_every": 500,
+    "checkpoints": [
+      500,
+      1000,
+      1500,
+      2000,
+      2500,
+      3000,
+      3500,
+      4000,
+      4500,
+      5000,
+      5500,
+      6000
+    ]
+  },
+  "source_k12a_root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_a",
+  "source_k12b_root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_b"
+}

@@ -1,0 +1,90 @@
+{
+  "time": "2027-01-01 10:36:11",
+  "optimizer": "Adam",
+  "learning_rate_policy": "fixed per episode from task_cfg.fixed_lr; set_lr_by_role('ddpg') sets both opt_pi and opt_q; no lr scheduler",
+  "configs": {
+    "h1": {
+      "fixed_lr": 5e-05,
+      "actor_lr_config": 5e-05,
+      "critic_lr_config": 5e-05,
+      "batch_size": 128
+    },
+    "h2": {
+      "fixed_lr": 0.0001,
+      "actor_lr_config": 0.0001,
+      "critic_lr_config": 0.0001,
+      "batch_size": 64
+    },
+    "h3": {
+      "fixed_lr": 0.0001,
+      "actor_lr_config": 0.0001,
+      "critic_lr_config": 0.0001,
+      "batch_size": 128
+    }
+  },
+  "source_checks": {
+    "set_lr_by_role_uses_cfg_fixed_lr": true,
+    "replay_sample_uses_task_cfg_batch_size": true,
+    "no_lr_scheduler_used": true,
+    "optimizer_lr_reset_each_episode": true,
+    "update_ddpg_returns_actual_batch_size": true
+  },
+  "cpu_initial_optimizer": {
+    "h1": {
+      "lr_actor": 5e-05,
+      "lr_critic": 5e-05,
+      "type": "Adam"
+    },
+    "h2": {
+      "lr_actor": 0.0001,
+      "lr_critic": 0.0001,
+      "type": "Adam"
+    },
+    "h3": {
+      "lr_actor": 0.0001,
+      "lr_critic": 0.0001,
+      "type": "Adam"
+    }
+  },
+  "runtime_checks": {
+    "h1": {
+      "rows_checked": 5,
+      "history_lr_actor_values": [
+        5e-05
+      ],
+      "history_lr_critic_values": [
+        5e-05
+      ],
+      "history_actual_batch_size_values": [
+        128
+      ],
+      "lr_matches_expected": true,
+      "batch_matches_expected": true,
+      "initial_state_optimizer_lr_actor": 5e-05,
+      "initial_state_optimizer_lr_critic": 5e-05,
+      "initial_state_batch_config": 128
+    },
+    "h2": {
+      "rows_checked": 5,
+      "history_lr_actor_values": [
+        0.0001
+      ],
+      "history_lr_critic_values": [
+        0.0001
+      ],
+      "history_actual_batch_size_values": [
+        64
+      ],
+      "lr_matches_expected": true,
+      "batch_matches_expected": true,
+      "initial_state_optimizer_lr_actor": 0.0001,
+      "initial_state_optimizer_lr_critic": 0.0001,
+      "initial_state_batch_config": 64
+    },
+    "h3": {}
+  },
+  "all_passed": true,
+  "runtime_pending_groups": [
+    "h3"
+  ]
+}
