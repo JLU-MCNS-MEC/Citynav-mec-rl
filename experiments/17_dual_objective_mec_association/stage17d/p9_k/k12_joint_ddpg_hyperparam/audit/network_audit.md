@@ -1,6 +1,6 @@
 # K12-Joint-DDPG-Hyperparam 网络与实现一致性审计
 
-- 生成时间：2027-01-01 10:36:11（北京时间）
+- 生成时间：2027-01-01 13:07:28（北京时间）
 - 结论：H0/H1/H2/H3 均为 K12-Joint-C 原始 DDPG-2x256 实现（`JointActorCritic` deterministic 12维输出 + `JointCritic`，hidden_dims `[256,256]` ReLU），不是 DDPG-A(30输出)/DDPG-B(DualCritic)/三层256旧DDPG。
 
 ## 参数与结构
@@ -19,7 +19,7 @@
 | j_nets.py | `4108a84f22abeb906afa632605937c915bc615d1fe93be7d14c43a24bc0fbd0e` | `4108a84f22abeb906afa632605937c915bc615d1fe93be7d14c43a24bc0fbd0e` | True |
 | j_buffers.py | `2825db9251a2cc0f278c5be7a834c618e8720df2ad0945c7184f421b0eabe2d0` | `2825db9251a2cc0f278c5be7a834c618e8720df2ad0945c7184f421b0eabe2d0` | True |
 | j_common.py | `d53d039438757a27954bb0a5e6d86dabe313ee1fa0fc42402b8dde73bd1761c2` | `d15669e781ccfaed621ec207c6f9e5376b709ab819b2a061d92f2390d7ad3100` | False |
-| j_train.py | `6d5f2bd17321cde4b47f8782aa73f88055aeb16de0d1562f339546fac56dfff8` | `4d6cd5d4fd17a93251bcd01d07fd87d6ae29b6dee03a8c4beb44ccdcc7c73dd1` | False |
+| j_train.py | `6d5f2bd17321cde4b47f8782aa73f88055aeb16de0d1562f339546fac56dfff8` | `8fbdea3ac78c8efb47c8cf01b5f7ea3c257db3c7f43ca70df879c8a04e3b8b7f` | False |
 
 | 关键函数 | 源码完全一致 | 说明 |
 |---|---|---|

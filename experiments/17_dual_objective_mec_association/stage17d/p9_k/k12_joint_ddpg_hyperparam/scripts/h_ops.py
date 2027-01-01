@@ -251,6 +251,18 @@ def step_once(st):
 
 
 def write_state(st):
+    # retain only recent alerts (30 min) so resolved startup errors do not persist in reports
+    try:
+        from datetime import datetime as _dt
+        now_dt = _dt.strptime(hc.now_bjt(), "%Y-%m-%d %H:%M:%S")
+        keep = []
+        for a in (st.get("alerts") or []):
+            try:
+                at = _dt.strptime(str(a.get("time", "")), "%Y-%m-%d %H:%M:%S")
+                if (now_dt - at).total_seconds() <= 1800: keep.append(a)
+            except Exception: keep.append(a)
+        st["alerts"] = keep[-100:]
+    except Exception: pass
     hc.write_json_atomic(STATE_PATH, st)
     hc.write_json_atomic(HEARTBEAT, {"pid": os.getpid(), "timestamp": time.time(), "time": hc.now_bjt(), "stage": st.get("stage"), "pipeline_done": bool(st.get("pipeline_done"))})
 

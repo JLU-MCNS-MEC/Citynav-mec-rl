@@ -4,10 +4,10 @@ hidden_dims,"[256, 256]","[256, 256]","[256, 256]","[256, 256]",False,False,Fals
 state_dim,null,null,null,null,False,False,False,,True,
 action_space,null,null,null,null,False,False,False,,True,
 action_dim,null,null,null,null,False,False,False,,True,
-fixed_lr,5e-05,5e-05,0.0001,0.0001,False,True,True,"h2,h3",True,
-actor_lr,5e-05,5e-05,0.0001,0.0001,False,True,True,"h2,h3",True,
-critic_lr,5e-05,5e-05,0.0001,0.0001,False,True,True,"h2,h3",True,
-batch_size,64,128,64,128,True,False,True,"h3,h1",True,
+fixed_lr,5e-05,5e-05,0.0001,0.0001,False,True,True,"h3,h2",True,
+actor_lr,5e-05,5e-05,0.0001,0.0001,False,True,True,"h3,h2",True,
+critic_lr,5e-05,5e-05,0.0001,0.0001,False,True,True,"h3,h2",True,
+batch_size,64,128,64,128,True,False,True,"h1,h3",True,
 warmup,2000,2000,2000,2000,False,False,False,,True,
 update_every,4,4,4,4,False,False,False,,True,
 replay_cap,50000,50000,50000,50000,False,False,False,,True,
@@ -42,10 +42,10 @@ norm_file,"""/data/citynav_mec/features/normalization_statistics_stage14_retrain
 pool_version,"""stage14r""","""stage14r""","""stage14r""","""stage14r""",False,False,False,,True,
 predictor_sha,"{""J1A_M"": ""a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe"", ""J1BC_M"": ""2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6""}","{""J1A_M"": ""a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe"", ""J1BC_M"": ""2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6""}","{""J1A_M"": ""a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe"", ""J1BC_M"": ""2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6""}","{""J1A_M"": ""a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe"", ""J1BC_M"": ""2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6""}",False,False,False,,True,
 reward_constants_K10-A,"{""alpha"": 0.1, ""beta"": 0.9, ""d_ref_ms"": 400.0, ""lambda_hist"": 0.0, ""gamma"": 1.0}","{""alpha"": 0.1, ""beta"": 0.9, ""d_ref_ms"": 400.0, ""lambda_hist"": 0.0, ""gamma"": 1.0}","{""alpha"": 0.1, ""beta"": 0.9, ""d_ref_ms"": 400.0, ""lambda_hist"": 0.0, ""gamma"": 1.0}","{""alpha"": 0.1, ""beta"": 0.9, ""d_ref_ms"": 400.0, ""lambda_hist"": 0.0, ""gamma"": 1.0}",False,False,False,,True,
-task_name,"""K12-Joint-C-DDPG-2x256""","""K12-Joint-DDPG-H1-B128""","""K12-Joint-DDPG-H2-LR1e4""","""K12-Joint-DDPG-H3-B128-LR1e4""",True,True,True,"h2,h1,h3",True,management/identity metadata allowed to differ
-run_dir,"""/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256""","""/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H1-B128""","""/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H2-LR1e4""","""/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H3-B128-LR1e4""",True,True,True,"h2,h1,h3",True,management/identity metadata allowed to differ
-id,"""ddpg_c_2x256""","""h1""","""h2""","""h3""",True,True,True,"h2,h1,h3",True,management/identity metadata allowed to differ
-label,"""DDPG-2x256""","""H1 B128-LR5e-5""","""H2 B64-LR1e-4""","""H3 B128-LR1e-4""",True,True,True,"h2,h1,h3",True,management/identity metadata allowed to differ
-variant,null,"""H1""","""H2""","""H3""",True,True,True,"h2,h1,h3",True,management/identity metadata allowed to differ
-route,"""C""","""H""","""H""","""H""",True,True,True,"h2,h1,h3",True,management/identity metadata allowed to differ
-origin,"""fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded""","""fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded""","""fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded""","""fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded""",False,False,False,"h2,h1,h3",True,management/identity metadata allowed to differ
+task_name,"""K12-Joint-C-DDPG-2x256""","""K12-Joint-DDPG-H1-B128""","""K12-Joint-DDPG-H2-LR1e4""","""K12-Joint-DDPG-H3-B128-LR1e4""",True,True,True,"h1,h3,h2",True,management/identity metadata allowed to differ
+run_dir,"""/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256""","""/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H1-B128""","""/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H2-LR1e4""","""/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H3-B128-LR1e4""",True,True,True,"h1,h3,h2",True,management/identity metadata allowed to differ
+id,"""ddpg_c_2x256""","""h1""","""h2""","""h3""",True,True,True,"h1,h3,h2",True,management/identity metadata allowed to differ
+label,"""DDPG-2x256""","""H1 B128-LR5e-5""","""H2 B64-LR1e-4""","""H3 B128-LR1e-4""",True,True,True,"h1,h3,h2",True,management/identity metadata allowed to differ
+variant,null,"""H1""","""H2""","""H3""",True,True,True,"h1,h3,h2",True,management/identity metadata allowed to differ
+route,"""C""","""H""","""H""","""H""",True,True,True,"h1,h3,h2",True,management/identity metadata allowed to differ
+origin,"""fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded""","""fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded""","""fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded""","""fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded""",False,False,False,"h1,h3,h2",True,management/identity metadata allowed to differ

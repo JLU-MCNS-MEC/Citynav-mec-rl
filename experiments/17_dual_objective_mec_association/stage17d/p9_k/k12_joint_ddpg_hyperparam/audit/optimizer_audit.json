@@ -1,5 +1,5 @@
 {
-  "time": "2027-01-01 10:36:11",
+  "time": "2027-01-01 13:07:29",
   "optimizer": "Adam",
   "learning_rate_policy": "fixed per episode from task_cfg.fixed_lr; set_lr_by_role('ddpg') sets both opt_pi and opt_q; no lr scheduler",
   "configs": {
@@ -81,10 +81,24 @@
       "initial_state_optimizer_lr_critic": 0.0001,
       "initial_state_batch_config": 64
     },
-    "h3": {}
+    "h3": {
+      "rows_checked": 5,
+      "history_lr_actor_values": [
+        0.0001
+      ],
+      "history_lr_critic_values": [
+        0.0001
+      ],
+      "history_actual_batch_size_values": [
+        128
+      ],
+      "lr_matches_expected": true,
+      "batch_matches_expected": true,
+      "initial_state_optimizer_lr_actor": 0.0001,
+      "initial_state_optimizer_lr_critic": 0.0001,
+      "initial_state_batch_config": 128
+    }
   },
   "all_passed": true,
-  "runtime_pending_groups": [
-    "h3"
-  ]
+  "runtime_pending_groups": []
 }

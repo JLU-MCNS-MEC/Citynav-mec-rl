@@ -1,5 +1,5 @@
 {
-  "time": "2027-01-01 10:36:11",
+  "time": "2027-01-01 13:07:28",
   "H0_initial_weights_available": false,
   "H0_note": "K12-Joint-C did not record initial random-weight SHA256; H0 final checkpoints cannot reconstruct initial weights. Not re-trained by rule; marked unavailable.",
   "H1_H2_H3_cpu_seed42_init": {
@@ -117,12 +117,42 @@
       "optimizer_lr_initial_critic": 0.0001,
       "replay_batch_size_config": 64
     },
-    "h3": null
+    "h3": {
+      "time": "2027-01-01 12:44:24",
+      "experiment": "K12-Joint-DDPG-Hyperparam",
+      "variant": "H3",
+      "task_name": "K12-Joint-DDPG-H3-B128-LR1e4",
+      "algorithm": "ddpg",
+      "seed": 42,
+      "device": "cuda:0",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "batch_size_config": 128,
+      "fixed_lr_config": 0.0001,
+      "actor_params": 109836,
+      "critic_params": 110081,
+      "target_actor_params": 109836,
+      "target_critic_params": 110081,
+      "sha256": {
+        "pi": "091a6551542c44e3fc306b188602d33c66ecb2e6d5ae066bec71102b5f7e1d2d",
+        "pit": "091a6551542c44e3fc306b188602d33c66ecb2e6d5ae066bec71102b5f7e1d2d",
+        "q": "cdde03a07286ef5402e056aba58824d1e2c706a5ef4514a687fc817aad26b184",
+        "qt": "cdde03a07286ef5402e056aba58824d1e2c706a5ef4514a687fc817aad26b184"
+      },
+      "target_actor_equals_actor_init": true,
+      "target_critic_equals_critic_init": true,
+      "optimizer_lr_initial_actor": 0.0001,
+      "optimizer_lr_initial_critic": 0.0001,
+      "replay_batch_size_config": 128
+    }
   },
   "actual_initial_state_available": true,
   "actual_sha_matches_cpu_reference": {
     "h1": false,
-    "h2": false
+    "h2": false,
+    "h3": false
   },
   "actual_hashes_equal_across_available_groups": true,
   "fresh_start_no_pretrained_loading": {
@@ -131,5 +161,6 @@
     "fresh_origin_file_created_each_run": true,
     "H0_weights_not_loaded": true
   },
+  "cpu_vs_actual_note": "Standalone CPU make_agents reference consumes a fresh RNG stream without constructing the env; the formal run constructs env/task RNG before make_agents, so actual initial_state.json hashes differ from the standalone CPU reference by construction. Actual formal-run hashes are compared directly across H1/H2/H3 and must be identical given identical config/seed/order.",
   "all_checks_passed_cpu": true
 }

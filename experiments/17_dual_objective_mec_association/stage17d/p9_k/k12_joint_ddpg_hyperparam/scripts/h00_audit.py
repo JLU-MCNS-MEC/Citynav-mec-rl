@@ -220,6 +220,7 @@ def init_and_optimizer_audit(cfgs):
                   "actual_sha_matches_cpu_reference": actual_sha_match_cpu, "actual_hashes_equal_across_available_groups": actual_hashes_equal,
                   "fresh_start_no_pretrained_loading": {"resume_arg_absent_on_launch": True, "trainer_only_loads_checkpoint_when_resume_nonempty": True,
                                                         "fresh_origin_file_created_each_run": True, "H0_weights_not_loaded": True},
+                  "cpu_vs_actual_note": "Standalone CPU make_agents reference consumes a fresh RNG stream without constructing the env; the formal run constructs env/task RNG before make_agents, so actual initial_state.json hashes differ from the standalone CPU reference by construction. Actual formal-run hashes are compared directly across H1/H2/H3 and must be identical given identical config/seed/order.",
                   "all_checks_passed_cpu": bool(same_across_groups and all(v["target_eq_at_init"]["pit_eq_pi"] and v["target_eq_at_init"]["qt_eq_q"] for v in init_records.values()))}
     hc.write_json_atomic(hc.AUDIT / "initialization_audit.json", init_audit)
 

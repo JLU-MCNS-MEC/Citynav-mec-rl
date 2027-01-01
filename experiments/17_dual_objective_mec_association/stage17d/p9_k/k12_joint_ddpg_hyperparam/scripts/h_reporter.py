@@ -45,6 +45,7 @@ def group_block(g, st, gpus):
     j = (st.get("jobs") or {}).get(f"train_{g}", {}) or {}
     hp = hc.history_path(g)
     rows = hc.tail_jsonl(hp, n=520, max_bytes=12_000_000) if hp.exists() else []
+    n_hist = hc.count_lines(hp) if hp.exists() else 0
     ep = int(rows[-1].get("episode", 0)) if rows else 0
     last = rows[-1] if rows else {}
     r100 = metrics_window(rows[-100:]); r500 = metrics_window(rows[-500:])
@@ -58,7 +59,7 @@ def group_block(g, st, gpus):
     elif status in ("pending", "retry"): eta = "等待GPU资源（每约5分钟检查空闲显存；满足安全阈值自动启动/恢复）"
     else: eta = "暂无足够数据准确估计（训练启动/加载中）"
     gpu = j.get("gpu") if status == "running" else None
-    return j, ep, rows, r100, r500, rate, eta, gpu
+    return j, ep, rows, r100, r500, rate, eta, gpu, n_hist
 
 
 def build_report():
@@ -88,19 +89,19 @@ def build_report():
     total_ep = 0; rates = []
     blocks = {}
     for g in hc.GROUPS:
-        j, ep, rows, r100, r500, rate, eta, gpu = group_block(g, st, gpus)
-        blocks[g] = (j, ep, rows, r100, r500, rate, eta, gpu)
+        j, ep, rows, r100, r500, rate, eta, gpu, n_hist = group_block(g, st, gpus)
+        blocks[g] = (j, ep, rows, r100, r500, rate, eta, gpu, n_hist)
         total_ep += min(ep, 6000)
         if j.get("status") == "running" and rate: rates.append(float(rate))
     roman = {"h1": ("三、H1 Batch128 LR5e-5：", "H1 Batch128 LR5e-5"), "h2": ("四、H2 Batch64 LR1e-4：", "H2 Batch64 LR1e-4"), "h3": ("五、H3 Batch128 LR1e-4：", "H3 Batch128 LR1e-4")}
     for g in hc.GROUPS:
-        title, name = roman[g]; j, ep, rows, r100, r500, rate, eta, gpu = blocks[g]
+        title, name = roman[g]; j, ep, rows, r100, r500, rate, eta, gpu, n_hist = blocks[g]
         status = j.get("status", "pending")
         def val(d, k, n=4, suffix=""):
             v = d.get(k) if d else None
             return (fmt(v, n) + suffix) if v is not None else "暂无足够数据"
         L += [title, ""]
-        L.append(f"- 当前Episode/6000：{ep}/6000（状态：{status}{'，GPU'+str(gpu) if gpu is not None else ''}；历史记录 {len(rows)} 条）")
+        L.append(f"- 当前Episode/6000：{ep}/6000（状态：{status}{'，GPU'+str(gpu) if gpu is not None else ''}；历史记录 {n_hist} 条）")
         L.append(f"- 训练速度：{fmt(rate, 2) + ' ep/min' if rate else '暂无（未运行/加载中/等待GPU）'}")
         L.append(f"- 最近100轮奖励：{val(r100, 'reward', 4)}" + (f"（n={r100.get('n')}）" if r100 else ""))
         L.append(f"- 最近500轮奖励：{val(r500, 'reward', 4)}" + (f"（n={r500.get('n')}）" if r500 else ""))
@@ -114,10 +115,26 @@ def build_report():
         remaining = 18000 - total_ep
         overall_eta = f"{remaining / sum(rates):.1f} 分钟（约 {remaining / sum(rates) / 60.0:.2f} 小时，按当前运行组总吞吐 {sum(rates):.2f} ep/min 动态估计；等待GPU的组启动后会更新）"
     else: overall_eta = "等待GPU资源启动/暂无足够速度数据，无法准确估计"
-    alerts = [str(a.get("msg", a)) for a in (st.get("alerts") or [])[-3:]]
+    alerts = []
+    try:
+        from datetime import datetime as _dt
+        now_dt = _dt.strptime(hc.now_bjt(), "%Y-%m-%d %H:%M:%S")
+        for a in (st.get("alerts") or [])[-10:]:
+            try:
+                at = _dt.strptime(str(a.get("time", "")), "%Y-%m-%d %H:%M:%S")
+                if (now_dt - at).total_seconds() <= 900: alerts.append(str(a.get("msg", a)))
+            except Exception: alerts.append(str(a.get("msg", a)))
+    except Exception:
+        alerts = [str(a.get("msg", a)) for a in (st.get("alerts") or [])[-3:]]
+    alerts = alerts[-3:]
     wda = wd.get("alerts") if isinstance(wd, dict) else None
-    if isinstance(wda, list) and wda: alerts.extend([str(x) for x in wda[-3:]])
-    elif wda: alerts.append(str(wda))
+    _wd_recent = False
+    try:
+        from datetime import datetime as _dt
+        _wd_recent = (_dt.strptime(hc.now_bjt(), "%Y-%m-%d %H:%M:%S") - _dt.strptime(str(wd.get("time", "")), "%Y-%m-%d %H:%M:%S")).total_seconds() <= 600
+    except Exception: _wd_recent = False
+    if _wd_recent and isinstance(wda, list) and wda: alerts.extend([str(x) for x in wda[-3:]])
+    elif _wd_recent and wda: alerts.append(str(wda))
     alert_txt = "无" if not alerts else "；".join(alerts)[-900:]
     try:
         nrec = len([l for l in (ROOT / "RECOVERY_LOG.md").read_text(encoding="utf-8").splitlines() if l.startswith("## ")])
