@@ -1,0 +1,47 @@
+{
+  "time": "2027-01-01 18:05:40",
+  "ok": true,
+  "config_equal_except_intended": true,
+  "source_equivalence": {
+    "j_action_j_env_byte_identical_to_H2": {
+      "j_action.py": {
+        "ours_sha256": "3c3ee18abfd0f5b1416528c104bf070d778b3a4e32092831e8728169251000c9",
+        "h2_copy_sha256": "3c3ee18abfd0f5b1416528c104bf070d778b3a4e32092831e8728169251000c9",
+        "byte_identical": true
+      },
+      "j_env.py": {
+        "ours_sha256": "8fc980e0597a3104e2d640e257ae7ae6422c95dbc9d98628d6e205b55da336ea",
+        "h2_copy_sha256": "8fc980e0597a3104e2d640e257ae7ae6422c95dbc9d98628d6e205b55da336ea",
+        "byte_identical": true
+      },
+      "j_nets_original_prefix_identical": true,
+      "j_buffers_original_prefix_identical": null
+    },
+    "decompose_k10a_step_ast_identical_to_K12E_DDPG_B": true,
+    "dual_critic_ast_identical_to_K12E_DDPG_B": true,
+    "joint_actor_critic_ast_identical_to_H2": true,
+    "expert_shared_critic_defined": true,
+    "expert_shared_critic_code_sha256": "83ff346448ca3b752898d106fe8d62d5caeae07d21fd3c5f267c925013bdff26",
+    "files": {
+      "j_improve.py_sha256": "6a6edd0c5db06aee1aef36d06a8d3a41c17d22b66601f41dd5790bd18d467d28",
+      "j_train.py_sha256": "b614e859fbcd306cd5da7a29e42fc181afc69ff9cc44ae6c104d5100667423f2",
+      "j_nets.py_sha256": "14a1987d47bfe8185ab5e76fdb251679c03f7b11a3e6f708916de629d95ec0ad",
+      "j_buffers.py_sha256": "6b0b75cc97d6f17035630948a796fef85400b5a3453506296910969e227e6b68"
+    }
+  },
+  "expert_mapping_ok": true,
+  "h2_reference_all_passed": true,
+  "smoke_18_of_18": true,
+  "critic_types": {
+    "ddpg_c": "ExpertSharedCritic",
+    "ddpg_d": "DualCritic"
+  },
+  "ddpg_b_reference": {
+    "experiment": "K12-Joint-E",
+    "task_name": "K12-Joint-E-DDPG-B",
+    "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-B",
+    "fixed_lr": 5e-05,
+    "batch_size": 64,
+    "note": "Historical DDPG-B used LR5e-5 (not H2 LR1e-4); D vs H2 cannot isolate gradient projection from dual critic without same-hyperparam control; reported explicitly."
+  }
+}

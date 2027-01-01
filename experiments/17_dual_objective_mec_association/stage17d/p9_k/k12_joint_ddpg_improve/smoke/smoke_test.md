@@ -1,0 +1,27 @@
+# K12-Joint-DDPG-Improve Smoke Test Report
+
+- Time: 2027-01-01 18:04:47
+- Result: 18/18 PASS (all_passed=True)
+
+| # | Check | Pass | Detail |
+|---:|---|---|---|
+| 1 | 训练任务与H2完全一致 | True | `{"tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af", "mapping_sha256": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642", "n_tasks": 1000, "n_mapping": 6000, "mapping_seq_matches_H2_history_6000": true, "h2_history_rows": 6000}` |
+| 2 | 实际状态维度与H2一致（159维及公共常量） | True | `{"state_dim": 159, "h2_state_dim": 159, "hidden_dims": [256, 256], "alpha_beta_dref_gamma": [0.1, 0.9, 400.0, 1.0]}` |
+| 3 | Actor输出严格为12维（10 logits + raw_u_p + raw_u_b） | True | `{"ddpg_c": {"output_dims": {"logits": [4, 10], "raw_u_p": [4], "raw_u_b": [4]}, "actor_params": 109836, "expected_actor_params": 109836, "critic_params": 177410, "critic_type": "ExpertSharedCritic"}, "ddpg_d": {"output_dims": {"logits": [4, 10], "raw_u_p": [4], "raw_u_b": [4]}, "actor_params": 109836, "expected_actor_params": 109836, "critic_params": 110338, "critic_type": "DualCritic"}}` |
+| 4 | MEC编号与专家类别真实对应关系正确 | True | `{"n_maps": 24, "node_expert_names": ["small", "medium", "ts", "tm", "large", "small", "medium", "ts", "tm", "large"], "expert_order": ["small", "medium", "ts", "tm", "large"], "all_map_nodes_match": true, "source": "env16.build_deployment_by_map(): DEPLOY = MODEL_ORDER * 2"}` |
+| 5 | 功率与带宽映射不越界；可行性掩码与无可行动作终止正确 | True | `{"n_random_maps": 2000, "max_bounds_violation": 0.0, "infeasible_prob_max": 0.0, "all_infeasible_softmax_zero": true, "execute_action_no_feasible_returns_None": true}` |
+| 6 | 原始奖励与新分解奖励逐步数值一致 | True | `{"n_steps": 10, "max_abs_error": 0.0, "tolerance": 1e-12}` |
+| 7 | Episode累计奖励完全一致 | True | `{"max_abs_error": 2.7755575615628914e-17, "cases": [{"case": "success", "episode_reward": 0.06251671574434525, "reward_nav": 1.0, "reward_lat": -0.04164809361739419, "identity_error": 2.7755575615628914e-17}, {"case": "fail_with_service", "episode_reward": -0.004687898147477942, "reward_nav": 0.0, "reward_lat": -0.005208775719419911, "identity_error": 2.168404344971009e-17}, {"case": "zero_service_failure", "episode_reward": 0.0, "reward_nav": 0.0, "reward_lat": 0.0, "identity_error": 0.0}]}` |
+| 8 | DDPG-C相同专家具有相同导航Q输出（结构共享，无动作泄漏） | True | `{"same_state_same_expert_diff_action_max_abs": 0.0, "q_nav_api_consistency_max_abs": 0.0, "same_expert_pair_max_abs": 0.0}` |
+| 9 | DDPG-C不同时延动作具有独立价值表达能力 | True | `{"q_lat_diff_different_action_mean_abs": 0.014416182413697243, "q_lat_diff_same_mec_diff_resource_mean_abs": 0.012162379920482635, "q_lat_action_input_grad_sums": {"mec": 0.8639972805976868, "power": 0.06258358806371689, "bandwidth": 0.05969148129224777}}` |
+| 10 | DDPG-D关闭投影时手工合成Actor梯度与原始加权目标autograd梯度一致 | True | `{"max_abs_error": 6.020854925736785e-10, "max_rel_error": 1.2086153446944081e-06, "tolerance_abs": 1e-06, "tolerance_rel": 1e-05, "dtype": "float32"}` |
+| 11 | DDPG-D无冲突时不改变原始联合梯度 | True | `{"dot_base_nav": 4.575, "projection_applied": false, "identical_to_g_base": true}` |
+| 12 | DDPG-D发生冲突时投影后参数组满足预期内积条件 | True | `{"dot_base_nav": -2.2239999999999998, "dot_after_nav": -1.6604842500989037e-12, "projection_applied": true, "formula_exact": true, "unprotected_power_bandwidth_unchanged": true, "eps_proj": 1e-12, "eps_norm": 1e-12}` |
+| 13 | Actor反向传播不错误更新Critic参数（含critic梯度不变） | True | `{"critic_params_unchanged": true, "critic_grads_unchanged": true, "actor_params_changed": true, "actor_grad_norm_before_clip": 0.010039197281002998}` |
+| 14 | Target网络不接收错误梯度（仅soft_update更新） | True | `{"target_grads_all_None": true, "targets_soft_updated": true}` |
+| 15 | Replay Buffer、断点恢复状态与checkpoint保存加载正常 | True | `{"replay_roundtrip": true, "checkpoint_roundtrip": {"ddpg_c": {"ok": true, "policy_identical": true, "required_keys_present": true, "critic_type": "ExpertSharedCritic", "replay_r_nav_r_lat": [1.0, 0.3499999940395355], "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_improve/smoke/roundtrip_ddpg_c.pt", "bytes": 2336983, "sha256": "4d37ba3fffaaeeb4486c82e38c85b06054801c83c7291b923e96616fcc1efcc5"}, "ddpg_d": {"ok": true, "p` |
+| 16 | 无NaN、Inf、非法动作与梯度异常（单元+隔离trainer smoke） | True | `{"unit_finite": true, "trainer_smoke": {"ddpg_c": {"returncode": 0, "episodes": 1, "updates": 18, "checkpoint": true, "checkpoint_bytes": 4800629, "history_row_keys": ["D_i_ms", "L_i_ms", "SLE_train", "T_i", "action_dim", "action_entropy", "action_space", "actor_entropy", "actor_grad_norm", "actor_loss", "actor_max_prob", "actor_policy_entropy", "actor_updates", "actual_batch_size", "actual_episode_reward", "algorithm", "alpha", "alpha_bound_hit", "alpha_clamp_high", "alpha_clamp_low", "alpha_pr` |
+| 17 | 两组正式训练均未加载历史权重（fresh seed42 独立初始化路径） | True | `{"origin_ok": true, "resume_only_when_args_resume": true, "fresh_origin_smoke": true, "historical_run_paths_in_trainer": [], "note": "formal initial_state.json will be audited after launch; smoke run writes fresh_origin.json only"}` |
+| 18 | DDPG-C与DDPG-D隔离trainer smoke均完成1 episode且无异常 | True | `{"ddpg_c": {"returncode": 0, "episodes": 1, "updates": 18, "checkpoint": true, "ok": true, "elapsed_sec": null}, "ddpg_d": {"returncode": 0, "episodes": 1, "updates": 18, "checkpoint": true, "ok": true, "elapsed_sec": null}}` |
+
+Isolated trainer smoke uses server smoke root only; its weights/replay/progress never enter formal training.

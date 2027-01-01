@@ -1,0 +1,704 @@
+{
+  "time": "2027-01-01 18:05:40",
+  "experiment": "K12-Joint-DDPG-Improve",
+  "all_shared_parameters_equal_H2": true,
+  "fields": [
+    {
+      "group": "ddpg_c",
+      "field": "hidden_dims",
+      "value": "[256, 256]",
+      "h2_value": "[256, 256]",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "state_dim",
+      "value": "159",
+      "h2_value": "159",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "P_MIN_W",
+      "value": "0.05",
+      "h2_value": "0.05",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "P_MAX_W",
+      "value": "0.2",
+      "h2_value": "0.2",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "B_MIN_HZ",
+      "value": "2000000.0",
+      "h2_value": "2000000.0",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "B_MAX_HZ",
+      "value": "10000000.0",
+      "h2_value": "10000000.0",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "P_SET_W",
+      "value": "[0.05, 0.1, 0.15, 0.2]",
+      "h2_value": "[0.05, 0.1, 0.15, 0.2]",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "B_SET_MHZ",
+      "value": "[2, 4, 5, 6, 8, 10]",
+      "h2_value": "[2, 4, 5, 6, 8, 10]",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "reward_family",
+      "value": "\"K10-A\"",
+      "h2_value": "\"K10-A\"",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "alpha",
+      "value": "0.1",
+      "h2_value": "0.1",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "beta",
+      "value": "0.9",
+      "h2_value": "0.9",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "d_ref_ms",
+      "value": "400.0",
+      "h2_value": "400.0",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "gamma",
+      "value": "1.0",
+      "h2_value": "1.0",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "task_config.batch_size",
+      "value": "64",
+      "h2_value": "64",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "task_config.fixed_lr",
+      "value": "0.0001",
+      "h2_value": "0.0001",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "task_config.actor_lr",
+      "value": "0.0001",
+      "h2_value": "0.0001",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "task_config.critic_lr",
+      "value": "0.0001",
+      "h2_value": "0.0001",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "task_config.warmup",
+      "value": "2000",
+      "h2_value": "2000",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "task_config.update_every",
+      "value": "4",
+      "h2_value": "4",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "task_config.replay_cap",
+      "value": "50000",
+      "h2_value": "50000",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "task_config.gamma",
+      "value": "1.0",
+      "h2_value": "1.0",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "task_config.tau",
+      "value": "0.005",
+      "h2_value": "0.005",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "task_config.epsilon_start",
+      "value": "1.0",
+      "h2_value": "1.0",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "task_config.epsilon_end",
+      "value": "0.05",
+      "h2_value": "0.05",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "task_config.epsilon_schedule_episodes",
+      "value": "4000",
+      "h2_value": "4000",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "task_config.grad_clip_norm",
+      "value": "1.0",
+      "h2_value": "1.0",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "task_config.seed",
+      "value": "42",
+      "h2_value": "42",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "task_config.episodes",
+      "value": "6000",
+      "h2_value": "6000",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "task_config.hidden_dims",
+      "value": "[256, 256]",
+      "h2_value": "[256, 256]",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_c",
+      "field": "design.algorithm",
+      "value": "\"ddpg_c\"",
+      "h2_value": "\"ddpg\"",
+      "equal": false,
+      "allowed_difference": true
+    },
+    {
+      "group": "ddpg_c",
+      "field": "design.variant",
+      "value": "\"C\"",
+      "h2_value": "\"H2\"",
+      "equal": false,
+      "allowed_difference": true
+    },
+    {
+      "group": "ddpg_c",
+      "field": "design.critic_type",
+      "value": "\"ExpertSharedCritic: shared state encoder (159->256 ReLU), Q_nav(s,e_m) branch (256+5->256 ReLU->1), Q_lat(s,m,p,b) branch (256+12->256 ReLU->1); Q_joint=0.1*Q_nav+0.9*Q_lat; loss_nav/loss_lat smooth_l1 + mean branch loss (DDPG-B style); actor H2 12-dim unchanged\"",
+      "h2_value": "null",
+      "equal": false,
+      "allowed_difference": true
+    },
+    {
+      "group": "ddpg_c",
+      "field": "design.task_name",
+      "value": "\"K12-Joint-DDPG-C-ExpertSharedCritic\"",
+      "h2_value": "\"K12-Joint-DDPG-H2-LR1e4\"",
+      "equal": false,
+      "allowed_difference": true
+    },
+    {
+      "group": "ddpg_c",
+      "field": "design.id",
+      "value": "\"ddpg_c\"",
+      "h2_value": "\"h2\"",
+      "equal": false,
+      "allowed_difference": true
+    },
+    {
+      "group": "ddpg_c",
+      "field": "design.run_dir",
+      "value": "\"/data/citynav_mec/runs/p9_k/k12_joint_ddpg_improve/runs/K12-Joint-DDPG-C-ExpertSharedCritic\"",
+      "h2_value": "\"/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H2-LR1e4\"",
+      "equal": false,
+      "allowed_difference": true
+    },
+    {
+      "group": "ddpg_c",
+      "field": "design.origin",
+      "value": "\"fresh Episode0 seed42 independent random init; no H2/DDPG-A/DDPG-B/historical weights/optimizer/replay loaded\"",
+      "h2_value": "\"fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded\"",
+      "equal": false,
+      "allowed_difference": true
+    },
+    {
+      "group": "ddpg_d",
+      "field": "hidden_dims",
+      "value": "[256, 256]",
+      "h2_value": "[256, 256]",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "state_dim",
+      "value": "159",
+      "h2_value": "159",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "P_MIN_W",
+      "value": "0.05",
+      "h2_value": "0.05",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "P_MAX_W",
+      "value": "0.2",
+      "h2_value": "0.2",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "B_MIN_HZ",
+      "value": "2000000.0",
+      "h2_value": "2000000.0",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "B_MAX_HZ",
+      "value": "10000000.0",
+      "h2_value": "10000000.0",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "P_SET_W",
+      "value": "[0.05, 0.1, 0.15, 0.2]",
+      "h2_value": "[0.05, 0.1, 0.15, 0.2]",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "B_SET_MHZ",
+      "value": "[2, 4, 5, 6, 8, 10]",
+      "h2_value": "[2, 4, 5, 6, 8, 10]",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "reward_family",
+      "value": "\"K10-A\"",
+      "h2_value": "\"K10-A\"",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "alpha",
+      "value": "0.1",
+      "h2_value": "0.1",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "beta",
+      "value": "0.9",
+      "h2_value": "0.9",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "d_ref_ms",
+      "value": "400.0",
+      "h2_value": "400.0",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "gamma",
+      "value": "1.0",
+      "h2_value": "1.0",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "task_config.batch_size",
+      "value": "64",
+      "h2_value": "64",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "task_config.fixed_lr",
+      "value": "0.0001",
+      "h2_value": "0.0001",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "task_config.actor_lr",
+      "value": "0.0001",
+      "h2_value": "0.0001",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "task_config.critic_lr",
+      "value": "0.0001",
+      "h2_value": "0.0001",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "task_config.warmup",
+      "value": "2000",
+      "h2_value": "2000",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "task_config.update_every",
+      "value": "4",
+      "h2_value": "4",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "task_config.replay_cap",
+      "value": "50000",
+      "h2_value": "50000",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "task_config.gamma",
+      "value": "1.0",
+      "h2_value": "1.0",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "task_config.tau",
+      "value": "0.005",
+      "h2_value": "0.005",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "task_config.epsilon_start",
+      "value": "1.0",
+      "h2_value": "1.0",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "task_config.epsilon_end",
+      "value": "0.05",
+      "h2_value": "0.05",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "task_config.epsilon_schedule_episodes",
+      "value": "4000",
+      "h2_value": "4000",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "task_config.grad_clip_norm",
+      "value": "1.0",
+      "h2_value": "1.0",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "task_config.seed",
+      "value": "42",
+      "h2_value": "42",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "task_config.episodes",
+      "value": "6000",
+      "h2_value": "6000",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "task_config.hidden_dims",
+      "value": "[256, 256]",
+      "h2_value": "[256, 256]",
+      "equal": true,
+      "allowed_difference": false
+    },
+    {
+      "group": "ddpg_d",
+      "field": "design.algorithm",
+      "value": "\"ddpg_d\"",
+      "h2_value": "\"ddpg\"",
+      "equal": false,
+      "allowed_difference": true
+    },
+    {
+      "group": "ddpg_d",
+      "field": "design.variant",
+      "value": "\"D\"",
+      "h2_value": "\"H2\"",
+      "equal": false,
+      "allowed_difference": true
+    },
+    {
+      "group": "ddpg_d",
+      "field": "design.critic_type",
+      "value": "\"DualCritic (verbatim validated K12-E DDPG-B): shared trunk 171->256->256 ReLU on state+12d action, two scalar heads Q_nav(s,m,p,b), Q_lat(s,m,p,b); Q_joint=0.1*Q_nav+0.9*Q_lat; loss_nav/loss_lat smooth_l1 + mean branch loss; actor H2 12-dim unchanged\"",
+      "h2_value": "null",
+      "equal": false,
+      "allowed_difference": true
+    },
+    {
+      "group": "ddpg_d",
+      "field": "design.task_name",
+      "value": "\"K12-Joint-DDPG-D-GradientCoordination\"",
+      "h2_value": "\"K12-Joint-DDPG-H2-LR1e4\"",
+      "equal": false,
+      "allowed_difference": true
+    },
+    {
+      "group": "ddpg_d",
+      "field": "design.id",
+      "value": "\"ddpg_d\"",
+      "h2_value": "\"h2\"",
+      "equal": false,
+      "allowed_difference": true
+    },
+    {
+      "group": "ddpg_d",
+      "field": "design.run_dir",
+      "value": "\"/data/citynav_mec/runs/p9_k/k12_joint_ddpg_improve/runs/K12-Joint-DDPG-D-GradientCoordination\"",
+      "h2_value": "\"/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H2-LR1e4\"",
+      "equal": false,
+      "allowed_difference": true
+    },
+    {
+      "group": "ddpg_d",
+      "field": "design.origin",
+      "value": "\"fresh Episode0 seed42 independent random init; no H2/DDPG-A/DDPG-B/historical weights/optimizer/replay loaded\"",
+      "h2_value": "\"fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded\"",
+      "equal": false,
+      "allowed_difference": true
+    }
+  ],
+  "extra": [
+    {
+      "field": "training_data.tasks_sha256",
+      "value": "\"651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af\"",
+      "equal": true,
+      "note": "copied/identical to H2 config"
+    },
+    {
+      "field": "training_data.mapping_sha256",
+      "value": "\"b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642\"",
+      "equal": true,
+      "note": "copied/identical to H2 config"
+    },
+    {
+      "field": "training_data.env_config",
+      "value": "\"/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json\"",
+      "equal": true,
+      "note": "copied/identical to H2 config"
+    },
+    {
+      "field": "training_data.norm_file",
+      "value": "\"/data/citynav_mec/features/normalization_statistics_stage14_retrain.json\"",
+      "equal": true,
+      "note": "copied/identical to H2 config"
+    },
+    {
+      "field": "training_data.pool_version",
+      "value": "\"stage14r\"",
+      "equal": true,
+      "note": "copied/identical to H2 config"
+    },
+    {
+      "field": "training_data.deployment_file",
+      "value": "\"/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json\"",
+      "equal": true,
+      "note": "copied/identical to H2 config"
+    },
+    {
+      "field": "training_data.predictor_sha",
+      "value": "{\"J1A_M\": \"a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe\", \"J1BC_M\": \"2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6\"}",
+      "equal": true,
+      "note": "copied/identical to H2 config"
+    },
+    {
+      "field": "training_data.n_tasks",
+      "value": "1000",
+      "equal": true,
+      "note": "copied/identical to H2 config"
+    },
+    {
+      "field": "training_data.task_rounds",
+      "value": "6",
+      "equal": true,
+      "note": "copied/identical to H2 config"
+    },
+    {
+      "field": "training_data.episodes",
+      "value": "6000",
+      "equal": true,
+      "note": "copied/identical to H2 config"
+    },
+    {
+      "field": "training_data.source_h2_tasks_file",
+      "value": "\"/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_hyperparam/configs/train1000_tasks.json\"",
+      "equal": true,
+      "note": "copied/identical to H2 config"
+    },
+    {
+      "field": "training_data.source_h2_mapping_file",
+      "value": "\"/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_hyperparam/configs/episode_task_mapping_6000.csv\"",
+      "equal": true,
+      "note": "copied/identical to H2 config"
+    },
+    {
+      "field": "training_data.source_h2_tasks_sha256",
+      "value": "\"651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af\"",
+      "equal": true,
+      "note": "copied/identical to H2 config"
+    },
+    {
+      "field": "training_data.source_h2_mapping_sha256",
+      "value": "\"b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642\"",
+      "equal": true,
+      "note": "copied/identical to H2 config"
+    },
+    {
+      "field": "training_data.env_config",
+      "value": "\"/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json\"",
+      "equal": true,
+      "note": "vs H2 config"
+    },
+    {
+      "field": "training_data.norm_file",
+      "value": "\"/data/citynav_mec/features/normalization_statistics_stage14_retrain.json\"",
+      "equal": true,
+      "note": "vs H2 config"
+    },
+    {
+      "field": "training_data.pool_version",
+      "value": "\"stage14r\"",
+      "equal": true,
+      "note": "vs H2 config"
+    },
+    {
+      "field": "training_data.deployment_file",
+      "value": "\"/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json\"",
+      "equal": true,
+      "note": "vs H2 config"
+    },
+    {
+      "field": "training_data.predictor_sha",
+      "value": "{\"J1A_M\": \"a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe\", \"J1BC_M\": \"2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6\"}",
+      "equal": true,
+      "note": "vs H2 config"
+    }
+  ],
+  "intended_differences": [
+    "actor/critic mechanism (DDPG-C ExpertSharedCritic; DDPG-D DualCritic+gradient coordination)",
+    "critic parameter count",
+    "task/run names, route, origin metadata"
+  ]
+}

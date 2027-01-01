@@ -1,0 +1,73 @@
+group,field,value,h2_value,equal,allowed_difference
+ddpg_c,hidden_dims,"[256, 256]","[256, 256]",True,False
+ddpg_c,state_dim,159,159,True,False
+ddpg_c,P_MIN_W,0.05,0.05,True,False
+ddpg_c,P_MAX_W,0.2,0.2,True,False
+ddpg_c,B_MIN_HZ,2000000.0,2000000.0,True,False
+ddpg_c,B_MAX_HZ,10000000.0,10000000.0,True,False
+ddpg_c,P_SET_W,"[0.05, 0.1, 0.15, 0.2]","[0.05, 0.1, 0.15, 0.2]",True,False
+ddpg_c,B_SET_MHZ,"[2, 4, 5, 6, 8, 10]","[2, 4, 5, 6, 8, 10]",True,False
+ddpg_c,reward_family,"""K10-A""","""K10-A""",True,False
+ddpg_c,alpha,0.1,0.1,True,False
+ddpg_c,beta,0.9,0.9,True,False
+ddpg_c,d_ref_ms,400.0,400.0,True,False
+ddpg_c,gamma,1.0,1.0,True,False
+ddpg_c,task_config.batch_size,64,64,True,False
+ddpg_c,task_config.fixed_lr,0.0001,0.0001,True,False
+ddpg_c,task_config.actor_lr,0.0001,0.0001,True,False
+ddpg_c,task_config.critic_lr,0.0001,0.0001,True,False
+ddpg_c,task_config.warmup,2000,2000,True,False
+ddpg_c,task_config.update_every,4,4,True,False
+ddpg_c,task_config.replay_cap,50000,50000,True,False
+ddpg_c,task_config.gamma,1.0,1.0,True,False
+ddpg_c,task_config.tau,0.005,0.005,True,False
+ddpg_c,task_config.epsilon_start,1.0,1.0,True,False
+ddpg_c,task_config.epsilon_end,0.05,0.05,True,False
+ddpg_c,task_config.epsilon_schedule_episodes,4000,4000,True,False
+ddpg_c,task_config.grad_clip_norm,1.0,1.0,True,False
+ddpg_c,task_config.seed,42,42,True,False
+ddpg_c,task_config.episodes,6000,6000,True,False
+ddpg_c,task_config.hidden_dims,"[256, 256]","[256, 256]",True,False
+ddpg_c,design.algorithm,"""ddpg_c""","""ddpg""",False,True
+ddpg_c,design.variant,"""C""","""H2""",False,True
+ddpg_c,design.critic_type,"""ExpertSharedCritic: shared state encoder (159->256 ReLU), Q_nav(s,e_m) branch (256+5->256 ReLU->1), Q_lat(s,m,p,b) branch (256+12->256 ReLU->1); Q_joint=0.1*Q_nav+0.9*Q_lat; loss_nav/loss_lat smooth_l1 + mean branch loss (DDPG-B style); actor H2 12-dim unchanged""",null,False,True
+ddpg_c,design.task_name,"""K12-Joint-DDPG-C-ExpertSharedCritic""","""K12-Joint-DDPG-H2-LR1e4""",False,True
+ddpg_c,design.id,"""ddpg_c""","""h2""",False,True
+ddpg_c,design.run_dir,"""/data/citynav_mec/runs/p9_k/k12_joint_ddpg_improve/runs/K12-Joint-DDPG-C-ExpertSharedCritic""","""/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H2-LR1e4""",False,True
+ddpg_c,design.origin,"""fresh Episode0 seed42 independent random init; no H2/DDPG-A/DDPG-B/historical weights/optimizer/replay loaded""","""fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded""",False,True
+ddpg_d,hidden_dims,"[256, 256]","[256, 256]",True,False
+ddpg_d,state_dim,159,159,True,False
+ddpg_d,P_MIN_W,0.05,0.05,True,False
+ddpg_d,P_MAX_W,0.2,0.2,True,False
+ddpg_d,B_MIN_HZ,2000000.0,2000000.0,True,False
+ddpg_d,B_MAX_HZ,10000000.0,10000000.0,True,False
+ddpg_d,P_SET_W,"[0.05, 0.1, 0.15, 0.2]","[0.05, 0.1, 0.15, 0.2]",True,False
+ddpg_d,B_SET_MHZ,"[2, 4, 5, 6, 8, 10]","[2, 4, 5, 6, 8, 10]",True,False
+ddpg_d,reward_family,"""K10-A""","""K10-A""",True,False
+ddpg_d,alpha,0.1,0.1,True,False
+ddpg_d,beta,0.9,0.9,True,False
+ddpg_d,d_ref_ms,400.0,400.0,True,False
+ddpg_d,gamma,1.0,1.0,True,False
+ddpg_d,task_config.batch_size,64,64,True,False
+ddpg_d,task_config.fixed_lr,0.0001,0.0001,True,False
+ddpg_d,task_config.actor_lr,0.0001,0.0001,True,False
+ddpg_d,task_config.critic_lr,0.0001,0.0001,True,False
+ddpg_d,task_config.warmup,2000,2000,True,False
+ddpg_d,task_config.update_every,4,4,True,False
+ddpg_d,task_config.replay_cap,50000,50000,True,False
+ddpg_d,task_config.gamma,1.0,1.0,True,False
+ddpg_d,task_config.tau,0.005,0.005,True,False
+ddpg_d,task_config.epsilon_start,1.0,1.0,True,False
+ddpg_d,task_config.epsilon_end,0.05,0.05,True,False
+ddpg_d,task_config.epsilon_schedule_episodes,4000,4000,True,False
+ddpg_d,task_config.grad_clip_norm,1.0,1.0,True,False
+ddpg_d,task_config.seed,42,42,True,False
+ddpg_d,task_config.episodes,6000,6000,True,False
+ddpg_d,task_config.hidden_dims,"[256, 256]","[256, 256]",True,False
+ddpg_d,design.algorithm,"""ddpg_d""","""ddpg""",False,True
+ddpg_d,design.variant,"""D""","""H2""",False,True
+ddpg_d,design.critic_type,"""DualCritic (verbatim validated K12-E DDPG-B): shared trunk 171->256->256 ReLU on state+12d action, two scalar heads Q_nav(s,m,p,b), Q_lat(s,m,p,b); Q_joint=0.1*Q_nav+0.9*Q_lat; loss_nav/loss_lat smooth_l1 + mean branch loss; actor H2 12-dim unchanged""",null,False,True
+ddpg_d,design.task_name,"""K12-Joint-DDPG-D-GradientCoordination""","""K12-Joint-DDPG-H2-LR1e4""",False,True
+ddpg_d,design.id,"""ddpg_d""","""h2""",False,True
+ddpg_d,design.run_dir,"""/data/citynav_mec/runs/p9_k/k12_joint_ddpg_improve/runs/K12-Joint-DDPG-D-GradientCoordination""","""/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H2-LR1e4""",False,True
+ddpg_d,design.origin,"""fresh Episode0 seed42 independent random init; no H2/DDPG-A/DDPG-B/historical weights/optimizer/replay loaded""","""fresh Episode 0 seed42 independent random initialization; no historical DRL weights/optimizer/replay loaded""",False,True

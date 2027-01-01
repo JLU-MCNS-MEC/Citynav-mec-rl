@@ -1,0 +1,109 @@
+{
+  "time": "2027-01-01 18:05:40",
+  "experiment": "K12-Joint-DDPG-Improve",
+  "task_names": {
+    "ddpg_c": "K12-Joint-DDPG-C-ExpertSharedCritic",
+    "ddpg_d": "K12-Joint-DDPG-D-GradientCoordination"
+  },
+  "hyperparameters": {
+    "ddpg_c": {
+      "batch_size": 64,
+      "fixed_lr": 0.0001,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "grad_clip_norm": 1.0,
+      "seed": 42,
+      "episodes": 6000
+    },
+    "ddpg_d": {
+      "batch_size": 64,
+      "fixed_lr": 0.0001,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0001,
+      "warmup": 2000,
+      "update_every": 4,
+      "replay_cap": 50000,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_schedule_episodes": 4000,
+      "grad_clip_norm": 1.0,
+      "seed": 42,
+      "episodes": 6000
+    }
+  },
+  "actor": "identical H2 JointActorCritic deterministic 12-d output (10 MEC logits + 2 global raw_u tanh); conditional candidate mapping same as H2",
+  "critic_design": {
+    "ddpg_c": {
+      "state_enc": "159->256 ReLU (shared, state only)",
+      "nav_head": "256+5(expert onehot)->256 ReLU->1; no MEC id/p/b input",
+      "lat_head": "256+12(10 MEC onehot + 2 global resource norm)->256 ReLU->1",
+      "hidden_widths": [
+        256,
+        256
+      ],
+      "joint": "Q_joint=0.1*Q_nav+0.9*Q_lat",
+      "outputs": 12,
+      "actor_params": 109836,
+      "critic_params": 177410,
+      "target_critic_params": 177410
+    },
+    "ddpg_d": {
+      "trunk": "171->256->256 ReLU",
+      "heads": [
+        "q_nav",
+        "q_lat"
+      ],
+      "joint": "Q_joint=0.1*Q_nav+0.9*Q_lat",
+      "outputs": 12,
+      "actor_params": 109836,
+      "critic_params": 110338
+    }
+  },
+  "reward_decomposition": "r_t = r_lat + term; r_nav = 1[done & success & T>0]; r_lat_decomp = r_lat_raw/0.9 + 1[done & T>0]; r_original = 0.1*r_nav + 0.9*r_lat_decomp; zero-service terminal both 0 (verbatim K12-E DDPG-B decompose_k10a_step)",
+  "gradient_coordination": {
+    "definition": "J_nav=E[sum_m pi_m Q_nav(s,m,p_m,b_m)], J_lat=E[sum_m pi_m Q_lat(s,m,p_m,b_m)]; g_nav=grad_theta J_nav, g_lat=grad_theta J_lat via torch.autograd.grad; g_base=0.1*g_nav+0.9*g_lat (maximization direction; optimizer receives -grad)",
+    "protected_groups": [
+      "shared_hidden_body",
+      "mec_logits_output"
+    ],
+    "unprotected_groups": [
+      "power_output_row0",
+      "bandwidth_output_row1"
+    ],
+    "rule": "For each protected group (shared hidden body parameters; MEC logits output parameters) independently: if dot(g_base,g_nav)>=0 keep g_final=g_base; elif dot<0 and ||g_nav||>eps: g_final=g_base - (dot(g_base,g_nav)/(||g_nav||^2+eps))*g_nav; else keep g_base. Power and bandwidth output rows always g_final=0.1*g_nav+0.9*g_lat (never projected). eps_proj=1e-12; norm validity threshold eps_norm=1e-12; cosine eps=1e-12.",
+    "after_coordination": "write g_final to actor .grad; torch.nn.utils.clip_grad_norm_(actor params,1.0); Adam fixed lr=1e-4 step; soft_update targets tau=0.005; critic untouched",
+    "limitation": "Projection gives first-order local protection on raw gradient space only; Adam preconditioning/shared parameters/finite lr may change actual update direction; no strict SR guarantee."
+  },
+  "h2_reference": {
+    "experiment": "K12-Joint-DDPG-Hyperparam",
+    "task_name": "K12-Joint-DDPG-H2-LR1e4",
+    "variant": "H2",
+    "batch_size": 64,
+    "fixed_lr": 0.0001,
+    "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H2-LR1e4",
+    "history": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H2-LR1e4/history.jsonl",
+    "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H2-LR1e4/effective_config.json",
+    "done": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H2-LR1e4/DONE",
+    "expected_last500": {
+      "avg_reward": 0.7920117870061043,
+      "sr_pct": 54.800000000000004,
+      "success_avg_single_step_latency_ms": 71.73102261307639,
+      "sle_train": 0.45955564911807684,
+      "mean_power_w": 0.1961167489982572,
+      "mean_bandwidth_mhz": 9.689593199200106,
+      "joint_sat95": 0.9060319296716931
+    },
+    "reuse_policy": "H2 results/history read-only reuse; H2 never retrained/overwritten"
+  },
+  "smoke": 18
+}
