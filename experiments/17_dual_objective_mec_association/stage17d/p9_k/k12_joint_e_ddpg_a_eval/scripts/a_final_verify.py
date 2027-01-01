@@ -132,14 +132,14 @@ def main():
     fids = sorted(set(str(x.get("figure")) for x in figs))
     core = [f"Figure {i}" for i in range(1, 12)]
     fig_detail = {}; fig_ok = True
-    for f in figs:
+    for fig in figs:
         for k in ("png", "pdf"):
-            p = Path(f.get(k, ""))
+            p = Path(fig.get(k, ""))
             if not p.exists() or p.stat().st_size == 0: fig_ok = False; fig_detail[p.name] = "missing"
-        for sc in f.get("source_csv", []) or []:
+        for sc in fig.get("source_csv", []) or []:
             p = Path(sc)
             if not p.exists() or p.stat().st_size == 0: fig_ok = False; fig_detail[p.name] = "missing_csv"
-        ss = f.get("source_script")
+        ss = fig.get("source_script")
         if ss and not Path(ss).exists(): fig_ok = False; fig_detail[str(ss)] = "missing_script"
     ok18 = bool(figs and fig_ok and all(c in fids for c in core) and (dc.SRC / "a_plots.py").exists())
     add("全部图片、源CSV和绘图代码生成", ok18, {"figures": fids, "has_core_1_to_11": all(c in fids for c in core), "problems": fig_detail})

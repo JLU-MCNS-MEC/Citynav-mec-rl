@@ -1,0 +1,321 @@
+{
+  "time": "2027-01-01 13:07:56",
+  "experiment": "K12-Joint-E-DDPG-A-Eval",
+  "status": "final_passed_remote_verified",
+  "n_pass": 21,
+  "n_failed": 0,
+  "n_total": 21,
+  "checks": [
+    {
+      "item": "DDPG-A模型加载审计完成",
+      "pass": true,
+      "detail": {
+        "audit_md": true,
+        "strict_load": true,
+        "source_equivalence": true,
+        "config_equal": true
+      }
+    },
+    {
+      "item": "候选MEC与资源输出对应关系验证通过",
+      "pass": true,
+      "detail": {
+        "resource_index": "18/18",
+        "deterministic_action": "31/31",
+        "real_env_smoke": true
+      }
+    },
+    {
+      "item": "全部6个checkpoint加载完成",
+      "pass": true,
+      "detail": {
+        "inventory": {
+          "3500": true,
+          "4000": true,
+          "4500": true,
+          "5000": true,
+          "5500": true,
+          "6000": true
+        },
+        "strict_all_six": true
+      }
+    },
+    {
+      "item": "Dev-300共1800任务完成或合规复用",
+      "pass": true,
+      "detail": {
+        "total": 1800,
+        "per_ep": {
+          "3500": 300,
+          "4000": 300,
+          "4500": 300,
+          "5000": 300,
+          "5500": 300,
+          "6000": 300
+        },
+        "manifest_sha": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239"
+      }
+    },
+    {
+      "item": "C1筛选结果独立复核通过",
+      "pass": true,
+      "detail": {
+        "recomputed_best": 5000,
+        "selected": 5000,
+        "selected_reward": 0.8067027664444734,
+        "audit_all6": true
+      }
+    },
+    {
+      "item": "Val-Seen完整2498任务完成",
+      "pass": true,
+      "detail": {
+        "rows": 2498,
+        "DONE": true,
+        "checkpoint_episode": 5000,
+        "manifest_sha": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446"
+      }
+    },
+    {
+      "item": "任务ID唯一、无缺失、无重复",
+      "pass": true,
+      "detail": {
+        "val_unique": 2498,
+        "val_order_match": true,
+        "dev_unique": {
+          "3500": 300,
+          "4000": 300,
+          "4500": 300,
+          "5000": 300,
+          "5500": 300,
+          "6000": 300
+        }
+      }
+    },
+    {
+      "item": "Average Reward计算检查通过",
+      "pass": true,
+      "detail": {
+        "recomputed": 0.798542335328945,
+        "stored": 0.798542335328945,
+        "n": 2498
+      }
+    },
+    {
+      "item": "SR计算检查通过",
+      "pass": true,
+      "detail": {
+        "recomputed": 0.5156124899919936,
+        "stored": 0.5156124899919936,
+        "n_success": 1288
+      }
+    },
+    {
+      "item": "成功任务单步时延统计检查通过",
+      "pass": true,
+      "detail": {
+        "recomputed": 67.85612681069448,
+        "independent": 67.85612681069448,
+        "stored": 67.85612681069448
+      }
+    },
+    {
+      "item": "成功任务累积时延统计检查通过",
+      "pass": true,
+      "detail": {
+        "recomputed": 3260.7562432674713,
+        "independent": 3260.7562432674713,
+        "stored": 3260.7562432674713
+      }
+    },
+    {
+      "item": "SLE两种计算方式独立核验通过",
+      "pass": true,
+      "detail": {
+        "sle": 0.4368906903533256,
+        "sle_independent": 0.4368906903533256,
+        "formula_error": 0.0
+      }
+    },
+    {
+      "item": "通信资源及UAV能耗统计完成",
+      "pass": true,
+      "detail": {
+        "files": {
+          "val_seen_ddpg_a_resource_stats.csv": true,
+          "val_seen_ddpg_a_energy_stats.csv": true,
+          "val_seen_ddpg_a_candidate_diagnostics.json": true
+        },
+        "energy_keys_present": 16,
+        "n_energy_keys": 16
+      }
+    },
+    {
+      "item": "所有约束违反情况如实记录",
+      "pass": true,
+      "detail": {
+        "constraint_totals": {
+          "power_oob_steps_step_level": 0,
+          "bandwidth_oob_steps_step_level": 0,
+          "power_bandwidth_oob_steps_task_sum": 0,
+          "invalid_mec_action_count": 0,
+          "projection_flag_steps": 11654,
+          "resource_constraint_active_steps": 18867,
+          "candidate_energy_infeasible_events": 0,
+          "candidate_deadline_infeasible_events": 0,
+          "energy_budget_violation_count": 0,
+          "energy_budget_violation_tasks": 0,
+          "energy_related_failure_tasks": 0,
+          "deadline_violation_count": 0,
+          "no_feasible_mec_count_task_sum": 0,
+          "step_deadline_invalid": 0,
+          "step_energy_invalid": 0,
+          "step_coverage_invalid": 0,
+          "step_level_projection": 11654,
+          "step_level_resource_constraint_active": 18867,
+          "candidate_resource_illegal_steps": 0,
+          "resource_index_mismatch_steps": 0
+        },
+        "recomputed": {
+          "energy_budget_violation_count": 0,
+          "deadline_violation_count": 0,
+          "invalid_mec_action_count": 0,
+          "power_bandwidth_oob_steps_task_sum": 0,
+          "no_feasible_mec_count_task_sum": 0
+        },
+        "energy_identity_max_error": 2.5029294192790985e-09
+      }
+    },
+    {
+      "item": "原始DDPG与DDPG-A对比完成",
+      "pass": true,
+      "detail": {
+        "dual_objective_deltas": {
+          "reward_abs": -0.011989807729707147,
+          "reward_relative_pct": -1.4792513575664,
+          "sr_pp": -2.081665332265814,
+          "sr_relative_pct": -3.880597014925375,
+          "single_step_latency_abs_ms": 4.2072086894317735,
+          "single_step_latency_relative_pct": 6.610023883542341,
+          "cumulative_latency_abs_ms": 27.61732479458624,
+          "cumulative_latency_relative_pct": 0.8541954271371298,
+          "sle_abs": -0.02271640006476605,
+          "sle_relative_pct": -4.9425695421934375
+        },
+        "paired_rows": 11,
+        "common_success": 1116
+      }
+    },
+    {
+      "item": "七算法统一对比完成",
+      "pass": true,
+      "detail": {
+        "available": [
+          "ppo",
+          "ddpg",
+          "td3",
+          "sac_hybrid",
+          "ddqn_branch",
+          "dqn_branch",
+          "ddpg_a"
+        ],
+        "n_metrics_rows": 7,
+        "n_rankings": 14,
+        "task_ids_identical": true
+      }
+    },
+    {
+      "item": "配对统计及Pareto分析完成",
+      "pass": true,
+      "detail": {
+        "paired_rows": 11,
+        "non_dominated": [
+          "ddpg",
+          "td3"
+        ],
+        "ddpg_a_dominated_by": [
+          "ddpg"
+        ]
+      }
+    },
+    {
+      "item": "全部图片、源CSV和绘图代码生成",
+      "pass": true,
+      "detail": {
+        "figures": [
+          "Figure 1",
+          "Figure 10",
+          "Figure 11",
+          "Figure 2",
+          "Figure 2 (zoom)",
+          "Figure 3",
+          "Figure 4",
+          "Figure 5",
+          "Figure 6",
+          "Figure 7",
+          "Figure 8",
+          "Figure 9"
+        ],
+        "has_core_1_to_11": true,
+        "problems": {}
+      }
+    },
+    {
+      "item": "最终报告生成",
+      "pass": true,
+      "detail": {
+        "exists": true,
+        "bytes": 41412,
+        "has_ch16": true,
+        "has_q1_q11": true
+      }
+    },
+    {
+      "item": "GitHub全部推送成功",
+      "pass": true,
+      "detail": {
+        "stages": {
+          "Stage0_ddpg_a_eval_audit_smoke_scheduler": {
+            "commit": "9d8045c7cee966d6275e63cb127d2db9eaba77ff",
+            "remote_verified": true,
+            "files_count": 30
+          },
+          "Stage1_ddpg_a_dev300_c1": {
+            "commit": "236a1f43ec1cd0131d718572b9c077b52c12db53",
+            "remote_verified": true,
+            "files_count": 3
+          },
+          "Stage2_ddpg_a_val_seen": {
+            "commit": "426f28432d9bd0d19c06907aad2bbb8f4c21ff25",
+            "remote_verified": true,
+            "files_count": 23
+          },
+          "Stage3_ddpg_a_eval_final": {
+            "commit": "232fd2bc92262fe9a03cd72fd9bb8538fade4a5a",
+            "remote_verified": true,
+            "files_count": 75
+          }
+        },
+        "last_stage": "Stage3_ddpg_a_eval_final",
+        "last_commit": "232fd2bc92262fe9a03cd72fd9bb8538fade4a5a"
+      }
+    },
+    {
+      "item": "GitHub远端检查通过",
+      "pass": true,
+      "detail": {
+        "remote_commit": "232fd2bc92262fe9a03cd72fd9bb8538fade4a5a",
+        "local_commit": "232fd2bc92262fe9a03cd72fd9bb8538fade4a5a",
+        "tree_match": true,
+        "n_checked": 85,
+        "missing": []
+      }
+    }
+  ],
+  "github_verify": {
+    "remote_verified": true,
+    "remote_commit": "232fd2bc92262fe9a03cd72fd9bb8538fade4a5a",
+    "local_commit": "232fd2bc92262fe9a03cd72fd9bb8538fade4a5a",
+    "tree_match": true
+  }
+}

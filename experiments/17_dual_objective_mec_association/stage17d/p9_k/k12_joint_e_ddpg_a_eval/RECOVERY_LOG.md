@@ -20,3 +20,6 @@
 
 ## 2027-01-01 13:00 K12-Joint-E-DDPG-A-Eval a_compare7.py boolean subtraction fix
 - First run failed at paired task-level CSV write with `numpy boolean subtract not supported` on success indicator diff. Fixed to integer indicator difference; rerun reads same raw records; no data or metric changes.
+
+## 2027-01-01 13:09 K12-Joint-E-DDPG-A-Eval a_final_verify.py loop variable shadowing fix
+- First final acceptance run failed after GitHub remote verification passed (85 files checked, tree match) because loop variable `f` shadowed formatting helper `f()` when building dev summary. Renamed loop variable; no data/metrics affected; rerunning acceptance.
