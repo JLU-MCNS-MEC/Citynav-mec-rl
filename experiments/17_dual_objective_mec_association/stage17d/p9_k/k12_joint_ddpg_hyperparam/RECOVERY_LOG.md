@@ -53,3 +53,7 @@ KeyError: 'source_k12a_root'
 ## 2027-01-01 10:36 (Beijing) initial startup corrections (before any training episode)
 - Added missing `source_k12a_root`/`source_k12b_root` keys to configs/config.json (K12-Joint-C j_common import expected them); core hyperparameters unchanged. H1/H2 attempt1 failed immediately at import, restarted fresh attempt2 at 10:34:21; no episodes were completed before restart. H3 was queued/retrying and will start with fixed config once GPU resources are safe.
 - Fixed h_watchdog reporter PID detection to use process cwd; removed duplicate own reporter spawned by startup race; single h_ops/h_reporter/h_watchdog now running in own tmux session.
+
+## 2027-01-01 16:34 K12-Joint-DDPG-Hyperparam H2 Stage1 export: gzip reader / Stage1 report diagnostics fixes
+- H2 completed 6000/6000 episodes normally (DONE, history 6000 rows, 12 stage checkpoints + last.pt all present with complete state).
+- First Stage1 export produced an empty H2-vs-H0 plot source because `load_csv` (plain text) was used on `.csv.gz` rolling files; fixed h_export to read `.csv.gz` with gzip for Stage1 plot and step-stats reuse. Also fixed Stage1 report to pull last500 diagnostics (actor/critic loss, TD error, Q, grad norms, lr, batch, M200 stats) from diagnostics JSON and flatten convergence global_step/updates dict columns. Regenerated H2 export/report/figure from the same completed training history; raw training/checkpoints untouched.
