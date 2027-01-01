@@ -1,0 +1,81 @@
+{
+  "job_id": "K12E_DDPGA_dev300_ep6000",
+  "split": "dev300",
+  "algorithm": "ddpg_a",
+  "checkpoint_episode": 6000,
+  "checkpoint_path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-A/stage_6000.pt",
+  "checkpoint_sha256": "1a41f3aae34fce6a1b9f26bc93da1893a1383146ce7035c22fd7a40b3cebf352",
+  "agent_load_report": {
+    "pi": {
+      "strict": true,
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "params": 114462
+    },
+    "pit": {
+      "strict": true,
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "params": 114462
+    },
+    "q": {
+      "strict": true,
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "params": 110081
+    },
+    "qt": {
+      "strict": true,
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "params": 110081
+    }
+  },
+  "predictor_sha_actual": {
+    "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+    "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+  },
+  "n_rows": 300,
+  "n_expected": 300,
+  "smoke_max_tasks": null,
+  "audit_pass": true,
+  "metrics": {
+    "n": 300,
+    "n_success": 152,
+    "n_failure": 148,
+    "n_zero_service": 0,
+    "sr": 0.5066666666666667,
+    "sr_pct": 50.66666666666667,
+    "avg_reward": 0.8056442293002192,
+    "success_avg_single_step_latency_ms": 63.25621604219709,
+    "success_avg_cumulative_latency_ms": 2739.07207293317,
+    "success_avg_cumulative_latency_s": 2.7390720729331703,
+    "sle": 0.43455458037856204,
+    "sle_independent_formula": 0.4345545803785619,
+    "sle_formula_error": 1.1102230246251565e-16,
+    "step_weighted_success_latency_ms_supplementary": 66.51155643629126,
+    "sum_D_success_ms": 416338.9550858419,
+    "sum_T_success": 6511.0,
+    "all_task_mean_single_step_latency_ms_supplementary": 64.45441660731001
+  },
+  "metrics_official": {
+    "avg_reward": 0.8056442293002192,
+    "sr": 0.5066666666666667,
+    "sr_pct": 50.66666666666667,
+    "success_avg_single_step_latency_ms": 63.25621604219709,
+    "success_avg_cumulative_latency_ms": 2739.07207293317,
+    "success_avg_cumulative_latency_s": 2.7390720729331703,
+    "sle": 0.43455458037856204,
+    "sle_independent_formula": 0.4345545803785619,
+    "sle_formula_error": 1.1102230246251565e-16,
+    "step_weighted_success_latency_ms_supplementary": 66.51155643629126
+  },
+  "manifest_sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+  "task_ids_sha256": "177618dc50923d2fce93b6e693d8fdc6eb2addff706d22c040194d6f82b9983a",
+  "elapsed_sec": 905.8513054847717,
+  "load_sec": 21.331059455871582,
+  "finished_at": "2027-01-01 10:05:50",
+  "steps_log_path": "/data/citynav_mec/runs/p9_k/k12_joint_e_ddpg_a_eval/dev300/ddpg_a/ep6000/steps.jsonl.gz",
+  "steps_log_bytes": 18361029,
+  "steps_log_sha256": "cfac4b8d0b3c18a68cf2102aac9d9e0100e388e3accd5f9d62d54d2c8cf0cbf0"
+}

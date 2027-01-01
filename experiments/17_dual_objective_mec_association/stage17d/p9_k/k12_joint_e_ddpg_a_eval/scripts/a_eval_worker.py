@@ -216,7 +216,9 @@ def eval_one_task(env,env_cfg0,reward,ctx,ag,algo,ck_cfg,device,task,rng,q_sr,q_
         for j in feas_idx:
             pj=float(node_P_raw[j]); bj=float(node_B_raw[j]); plo_j=float(np.float32(info["p_lo"][j])); blo_j=float(np.float32(info["b_lo"][j]))
             if not (math.isfinite(pj) and math.isfinite(bj)): raise RuntimeError(f"non-finite candidate resource node {j}: P={pj} B={bj}")
-            if pj < ja.P_MIN_W-1e-9 or pj > ja.P_MAX_W+1e-8: illegal_this=True
+            # Candidate per-node P/B are formed from float32 raw_u/p_lo/state casts; at u=+1 float32 rounding can give 0.2+1.8e-8.
+            # Use physical tolerance 1e-6 W / 1 Hz for candidate legality; executed action still uses exact float64 continuous_to_physical bounds check above.
+            if pj < ja.P_MIN_W-1e-6 or pj > ja.P_MAX_W+1e-6: illegal_this=True
             if bj < ja.B_MIN_HZ-1.0 or bj > ja.B_MAX_HZ+1.0: illegal_this=True
             # candidate formula must match this node's own conditional bounds (within float32 storage tolerance)
             epj=plo_j+0.5*(float(node_up[j])+1.0)*(ja.P_MAX_W-plo_j)
@@ -532,6 +534,9 @@ def main():
         if got is None: raise RuntimeError(f"predictor sha missing {k}")
         if k in exp_pred and str(exp_pred[k])!=str(got): raise RuntimeError(f"predictor sha mismatch {k}: {got} vs {exp_pred[k]}")
     meta["agent_load_report"]=load_report
+    meta["local_deterministic_policy"]="DDPG-A masked_softmax argmax over feasible MEC + selected node own raw_u_p/raw_u_b with own conditional bounds; explore=False; no grad/replay/target actor"
+    meta["predictor_sha_actual"]=dict(ctx.sha)
+    dc.write_json_atomic(rmp,meta)
     reward=kc.make_k11_reward(); reward.hist.clear(); reward.hist.extend(list(hist))
     load_sec=time.time()-t0
     print(f"WORKER_START job={job_id} start={start}/{len(tasks)} device={args.device} load_sec={load_sec:.1f} ck_sha={ck_sha[:16]}",flush=True)
@@ -571,7 +576,7 @@ def main():
         seen.add(tid)
         validate_prior_row(r,i,tasks,split,algo,ep,ck_sha)
     metrics=dc.compute_metrics(rows)
-    comp={"job_id":job_id,"split":split,"algorithm":algo,"checkpoint_episode":ep,"checkpoint_path":str(ck_path),"checkpoint_sha256":ck_sha,
+    comp={"job_id":job_id,"split":split,"algorithm":algo,"checkpoint_episode":ep,"checkpoint_path":str(ck_path),"checkpoint_sha256":ck_sha,"agent_load_report":load_report,"predictor_sha_actual":dict(ctx.sha),
           "n_rows":len(rows),"n_expected":int(dc.CONFIG["task_manifests"][split]["n"]),"smoke_max_tasks":args.max_tasks or None,
           "audit_pass":True,"metrics":metrics,"metrics_official":{"avg_reward":metrics["avg_reward"],"sr":metrics["sr"],"sr_pct":metrics["sr_pct"],
           "success_avg_single_step_latency_ms":metrics["success_avg_single_step_latency_ms"],"success_avg_cumulative_latency_ms":metrics["success_avg_cumulative_latency_ms"],

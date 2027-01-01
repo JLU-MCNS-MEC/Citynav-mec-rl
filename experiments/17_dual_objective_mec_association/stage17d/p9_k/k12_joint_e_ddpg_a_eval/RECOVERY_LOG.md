@@ -1,3 +1,10 @@
 # K12-Joint-E-DDPG-A-Eval Recovery Log
 
 - 2027-01-01 09:25 (Beijing): experiment created; initial audit passed (strict load 6/6, training reference check, 30/30 deterministic action checks, 18/18 resource-index checks, source-equivalence 64/64, real-env 2-task smoke isolated).
+
+## 2027-01-01 10:21 (Beijing) K12-Joint-E-DDPG-A-Eval correction: candidate-resource diagnostic boundary tolerance (non-result-affecting)
+
+- **Symptom**: after all 6 Dev-300 jobs completed, `a_select.py` rejected 5 checkpoints via in-row diagnostic counter `candidate_resource_illegal_steps` (per-task row counter 1; 17 step flags / 23 candidate-node occurrences across Ep3500/4000/4500/5000/5500).
+- **Root cause**: Actor per-node candidate power is computed in the training/eval code from float32 `raw_u`/`p_lo` numpy arrays; at `u=+1` float32 rounding produces candidate `P=0.2000000179 W` (excess 1.79e-8 W), which exceeded the diagnostic check tolerance `P_MAX+1e-8`. This is numeric boundary representation only; the **executed** action is mapped by `env.phys.continuous_to_physical` in float64 and bounded, and every selected step passed the actual env feasibility/deadline/energy checks and exact resource-index check.
+- **Independent audit**: scanned all six Dev-300 step logs (117,451 service steps): old tight tolerance counts 23 boundary-epsilon events (max excess 1.788e-8 W, 0 Hz); with physical tolerance 1e-6 W/1 Hz violations = 0; resource-index mismatch (executed P/B vs selected node raw output) = 0; selected action P/B out-of-bounds = 0; all reward/latency/energy identities pass.
+- **Fix**: candidate legality tolerance updated to 1e-6 W / 1 Hz in `a_eval_worker.py` and `a_val_analysis.py`; `a_select.py` now performs an independent step-level candidate legality + resource-index audit (`candidate_step_audit.json`) instead of rejecting raw float32 boundary epsilon. Executed action mapping, environment, reward, checkpoint weights, task results and metrics were NOT changed; no completed task needed re-execution. Val-Seen uses the updated worker tolerance.
