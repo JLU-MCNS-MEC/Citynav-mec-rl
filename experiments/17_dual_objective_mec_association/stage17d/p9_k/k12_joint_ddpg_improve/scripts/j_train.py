@@ -311,6 +311,39 @@ def execute_action_continuous(env, algo, ag, s, meta, device, rng, ep, cfg, expl
                    "mec": mec, "u_p": u_p, "u_b": u_b, "epsilon": eps}
     p_lo = p_lo_np[mec]; b_lo = b_lo_np[mec]
     P, B = env.phys.continuous_to_physical(u_p, u_b, {"feasible": True, "P_lo": p_lo, "B_lo": b_lo})
+    # Numeric boundary guard (DDPG-C/D only): env.joint_node_info stores conditional bounds as float32;
+    # at an exact corner (u_p,u_b -> -1) float32 rounding can put the mapped action a few 1e-6 ms past
+    # the hard deadline computed in float64. Re-map with exact float64 bounds from env.phys.node_bounds
+    # (identical formula/contract; only avoids float rounding infeasibility). No reward/mask/semantics change.
+    if algo in ("ddpg_c", "ddpg_d") and env is not None:
+        try:
+            info_diag = meta["joint_info"]
+            dist_m = float(np.asarray(info_diag["distances_m"])[mec])
+            mt_m = list(info_diag["model_types"])[mec]
+            rem_m = float(info_diag["remaining_energy_j"])
+            eb = env.phys.node_bounds(dist_m, mt_m, rem_m)
+            if eb.get("feasible"):
+                g_lin = float(eb["channel_gain_linear"])
+                ok_exact = bool(env.phys.feasible_pred(g_lin, mt_m, P, B, rem_m)) and P >= float(eb["P_lo"]) - 1e-12 and B >= float(eb["B_lo"]) - 1e-6
+                if not ok_exact:
+                    P0, B0 = P, B
+                    P2, B2 = env.phys.continuous_to_physical(float(u_p), float(u_b), eb)
+                    P3, B3 = P2, B2
+                    if not env.phys.feasible_pred(g_lin, mt_m, P3, B3, rem_m):
+                        for kexp in range(1, 10):
+                            epsm = 10.0 ** (-kexp)
+                            P4 = min(ja.P_MAX_W, max(float(eb["P_lo"]), P2) * (1.0 + epsm) + 1e-12)
+                            B4 = min(ja.B_MAX_HZ, max(float(eb["B_lo"]), B2) * (1.0 + epsm) + 1e-3)
+                            if env.phys.feasible_pred(g_lin, mt_m, P4, B4, rem_m):
+                                P3, B3 = P4, B4; break
+                    if not env.phys.feasible_pred(g_lin, mt_m, P3, B3, rem_m):
+                        P3, B3 = ja.P_MAX_W, ja.B_MAX_HZ
+                    P, B = P3, B3
+                    raw_out["numeric_bound_fallback"] = True
+                    raw_out["numeric_bound_detail"] = {"P_float32_mapped": float(P0), "B_float32_mapped": float(B0), "P_final": float(P), "B_final": float(B),
+                                                       "exact_p_lo": float(eb["P_lo"]), "exact_b_lo": float(eb["B_lo"])}
+        except Exception as e:
+            raw_out["numeric_bound_guard_error"] = f"{type(e).__name__}: {e}"
     return {"mec": mec, "P": P, "B": B, "u_P": u_p, "u_B": u_b,
             "z_p": u_p, "z_b": u_b, "logp": None, "val": None,
             "exploration_flag": is_explore, "policy_entropy": None,
@@ -356,7 +389,7 @@ def resource_episode_stats(joint_steps, env, algo):
                   "joint_sat90", "power_sat99", "bandwidth_sat99", "joint_sat99",
                   "power_exact_max", "bandwidth_exact_max", "joint_exact_max",
                   "norm_power_ge95", "norm_bandwidth_ge95", "norm_joint_ge95",
-                  "mean_uplink_rate_bps", "mean_uplink_latency_ms", "mean_transmission_energy_j",
+                  "mean_uplink_rate_bps", "mean_uplink_latency_ms", "mean_mec_inference_latency_ms", "mean_uav_encoding_latency_ms", "mean_service_latency_ms", "mean_transmission_energy_j",
                   "mean_hovering_energy_j", "mean_total_service_energy_j", "resource_constraint_active_ratio",
                   "projection_flag_ratio", "mean_p_lo_w", "mean_b_lo_hz"]:
             out[k] = None
@@ -393,6 +426,9 @@ def resource_episode_stats(joint_steps, env, algo):
         "norm_joint_ge95": float(np.mean(((UP + 1.0) / 2.0 >= 0.95) & ((UB + 1.0) / 2.0 >= 0.95))),
         "mean_uplink_rate_bps": float(np.mean([r["uplink_rate_bps"] for r in joint_steps])),
         "mean_uplink_latency_ms": float(np.mean([r["uplink_latency_ms"] for r in joint_steps])),
+        "mean_mec_inference_latency_ms": float(np.mean([r["MEC_inference_latency_ms"] for r in joint_steps])),
+        "mean_uav_encoding_latency_ms": float(np.mean([r["UAV_compute_latency_ms"] for r in joint_steps])),
+        "mean_service_latency_ms": float(np.mean([r["service_latency_ms"] for r in joint_steps])),
         "mean_transmission_energy_j": float(np.mean([r["transmission_energy_j"] for r in joint_steps])),
         "mean_hovering_energy_j": float(np.mean([r["hovering_energy_j"] for r in joint_steps])),
         "mean_total_service_energy_j": float(np.mean([r["total_service_energy_j"] for r in joint_steps])),

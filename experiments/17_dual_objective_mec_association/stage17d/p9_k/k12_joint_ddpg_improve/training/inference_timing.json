@@ -1,0 +1,60 @@
+{
+  "time": "2027-01-02 02:33:37",
+  "h2": {
+    "pure_actor_forward": {
+      "mean_ms": 0.071833517,
+      "median_ms": 0.0643825,
+      "p95_ms": 0.11221004999999999,
+      "repeats": 1000
+    },
+    "full_decision_including_mapping": {
+      "mean_ms": 0.251900694,
+      "median_ms": 0.256603,
+      "p95_ms": 0.320723,
+      "repeats": 1000
+    },
+    "device": "cpu",
+    "batch": 1,
+    "warmup": 200,
+    "repeats": 1000,
+    "note": "H2/C/D share identical 12-d JointActorCritic; pure forward timings are measured independently on same device/input/warmup"
+  },
+  "ddpg_c": {
+    "pure_actor_forward": {
+      "mean_ms": 0.07962654400000001,
+      "median_ms": 0.0687325,
+      "p95_ms": 0.11666099999999999,
+      "repeats": 1000
+    },
+    "full_decision_including_mapping": {
+      "mean_ms": 0.22305449,
+      "median_ms": 0.2084165,
+      "p95_ms": 0.303409,
+      "repeats": 1000
+    },
+    "device": "cpu",
+    "batch": 1,
+    "warmup": 200,
+    "repeats": 1000,
+    "note": "H2/C/D share identical 12-d JointActorCritic; pure forward timings are measured independently on same device/input/warmup"
+  },
+  "ddpg_d": {
+    "pure_actor_forward": {
+      "mean_ms": 0.076509956,
+      "median_ms": 0.070102,
+      "p95_ms": 0.11231904999999996,
+      "repeats": 1000
+    },
+    "full_decision_including_mapping": {
+      "mean_ms": 0.21293978800000002,
+      "median_ms": 0.2022815,
+      "p95_ms": 0.283529,
+      "repeats": 1000
+    },
+    "device": "cpu",
+    "batch": 1,
+    "warmup": 200,
+    "repeats": 1000,
+    "note": "H2/C/D share identical 12-d JointActorCritic; pure forward timings are measured independently on same device/input/warmup"
+  }
+}

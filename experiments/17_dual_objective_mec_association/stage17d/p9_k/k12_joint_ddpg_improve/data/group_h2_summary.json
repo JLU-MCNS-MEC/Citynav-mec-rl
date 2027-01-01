@@ -1,0 +1,132 @@
+{
+  "time": "2027-01-02 02:32:14",
+  "group": "h2",
+  "n_rows": 6000,
+  "complete_6000": true,
+  "last500": {
+    "avg_reward": 0.7920117870061043,
+    "sr_pct": 54.800000000000004,
+    "success_avg_single_step_latency_ms": 71.73102261307639,
+    "sle_train": 0.45955564911807684,
+    "mean_power_w": 0.1961167489982572,
+    "mean_bandwidth_mhz": 9.689593199200106,
+    "joint_sat95": 0.9060319296716931,
+    "mean_energy_j": 17937.98205684131
+  },
+  "last1000": {
+    "avg_reward": 0.7898879938677904,
+    "sr_pct": 54.0,
+    "success_avg_single_step_latency_ms": 72.92396651921024,
+    "sle_train": 0.4513973806791596
+  },
+  "stability": {
+    "M200_std_last1000": 0.003592231839838059,
+    "M200_slope_last1000_per_ep": 9.461137495042542e-06,
+    "M200_max_drawdown_full": 0.02444256196509076,
+    "best500_reward": 0.7972628638675551,
+    "best500_start_episode": 4485,
+    "best500_minus_last500": 0.005251076861450765,
+    "last500_minus_prev500_reward": 0.004247586276627913,
+    "auc_reward_raw": 4312.737743623909,
+    "auc_reward_normalized": 0.7187896239373183,
+    "persistent_late_degradation_flag": false,
+    "hard_collapse_flag": false,
+    "numeric_divergence_flag": false
+  },
+  "convergence": [
+    {
+      "threshold": 0.7,
+      "first_episode": 2297,
+      "global_step": 155840,
+      "updates": 38461,
+      "cumulative_elapsed_sec": 7987.377882003784,
+      "stable_200_episode_start": 2297,
+      "stable_200_confirm_episode": 2496,
+      "reached": true,
+      "stable_200_reached": true
+    },
+    {
+      "threshold": 0.75,
+      "first_episode": 3219,
+      "global_step": 227910,
+      "updates": 56478,
+      "cumulative_elapsed_sec": 11835.521676063538,
+      "stable_200_episode_start": 3322,
+      "stable_200_confirm_episode": 3521,
+      "reached": true,
+      "stable_200_reached": true
+    },
+    {
+      "threshold": 0.78,
+      "first_episode": 4080,
+      "global_step": 279220,
+      "updates": 69306,
+      "cumulative_elapsed_sec": 14534.208567380905,
+      "stable_200_episode_start": 4082,
+      "stable_200_confirm_episode": 4281,
+      "reached": true,
+      "stable_200_reached": true
+    },
+    {
+      "threshold": 0.79,
+      "first_episode": 4137,
+      "global_step": 315014,
+      "updates": 78254,
+      "cumulative_elapsed_sec": 16406.335028886795,
+      "stable_200_episode_start": 4579,
+      "stable_200_confirm_episode": 4778,
+      "reached": true,
+      "stable_200_reached": true
+    },
+    {
+      "threshold": 0.8,
+      "first_episode": 4680,
+      "global_step": 322055,
+      "updates": 80014,
+      "cumulative_elapsed_sec": 16775.05315375328,
+      "stable_200_episode_start": null,
+      "stable_200_confirm_episode": null,
+      "reached": true,
+      "stable_200_reached": false
+    }
+  ],
+  "checkpoints": {
+    "all_12_exist": true,
+    "last_exists": true,
+    "all_state_complete": null,
+    "n_present": 13
+  },
+  "train_total_elapsed_sec": 21473.877873659134,
+  "c_diag_summary": {
+    "c_num_episodes_with_diag": 0,
+    "c_same_expert_selected_is_min_rate_all": null,
+    "c_same_expert_selected_is_min_rate_ge2": null,
+    "c_same_expert_latency_regret_ms_mean_all": null,
+    "c_same_expert_latency_regret_ms_mean_ge2": null,
+    "c_same_expert_qnav_absdiff_mean_update": null,
+    "c_same_expert_qlat_absdiff_mean_update": null,
+    "c_joint_q_latency_pearson_sampled": null,
+    "c_joint_q_latency_spearman_sampled": null
+  },
+  "d_grad_summary": {
+    "d_actor_cos_nav_lat": null,
+    "d_adam_cos_nav_whole": null,
+    "d_base_harm_rate_mec": null,
+    "d_base_harm_rate_shared": null,
+    "d_clip_fraction": null,
+    "d_conflict_rate_mec": null,
+    "d_conflict_rate_shared": null,
+    "d_conflict_rate_whole": null,
+    "d_correction_rel_mec": null,
+    "d_correction_rel_shared": null,
+    "d_correction_rel_whole": null,
+    "d_grad_norm_lat_mec": null,
+    "d_grad_norm_lat_shared": null,
+    "d_grad_norm_nav_mec": null,
+    "d_grad_norm_nav_shared": null,
+    "d_projection_rate_any": null,
+    "d_projection_rate_mec": null,
+    "d_projection_rate_shared": null,
+    "d_updates_ep_sum": 0
+  }
+}

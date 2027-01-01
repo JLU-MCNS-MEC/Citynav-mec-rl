@@ -38,7 +38,9 @@ def metrics_window(rows):
             "d_conf_shared": mv("d_roll_conflict_rate_shared"), "d_conf_mec": mv("d_roll_conflict_rate_mec"), "d_conf_whole": mv("d_roll_conflict_rate_whole"),
             "d_harm_shared": mv("d_roll_base_harm_rate_shared"), "d_harm_mec": mv("d_roll_base_harm_rate_mec"),
             "d_proj_shared": mv("d_roll_projection_rate_shared"), "d_proj_mec": mv("d_roll_projection_rate_mec"), "d_proj_any": mv("d_roll_projection_rate_any"),
-            "d_corr_shared": mv("d_roll_correction_rel_shared"), "d_cos_nav_lat": mv("d_roll_actor_cos_nav_lat"),
+            "d_corr_shared": mv("d_roll_correction_rel_shared"), "d_corr_mec": mv("d_roll_correction_rel_mec"), "d_corr_whole": mv("d_roll_correction_rel_whole"),
+            "c_sampled_spearman": mv("c_joint_q_latency_spearman_sampled"), "c_sampled_pearson": mv("c_joint_q_latency_pearson_sampled"),
+            "d_cos_nav_lat": mv("d_roll_actor_cos_nav_lat"),
             "d_adam_cos": mv("d_roll_adam_cos_nav_whole"), "d_clip_frac": mv("d_roll_clip_fraction")}
 
 
@@ -134,7 +136,12 @@ def build_report():
     else:
         overall = "等待各组实际吞吐数据后动态更新"
     alerts = []
-    for a in (st.get("alerts") or [])[-3:]: alerts.append(str(a.get("msg", a))[:300])
+    for a in (st.get("alerts") or [])[-3:]:
+        msg_a = str(a.get("msg", a))
+        if "process not alive without DONE" in msg_a:
+            recovered = all(j.get("status") in ("running", "completed") for j in jobs.values())
+            if recovered: continue
+        alerts.append(msg_a[:300])
     wda = wd.get("alerts") if isinstance(wd, dict) else None
     if isinstance(wda, list): alerts.extend([str(x)[:300] for x in wda[-3:]])
     elif wda: alerts.append(str(wda)[:300])

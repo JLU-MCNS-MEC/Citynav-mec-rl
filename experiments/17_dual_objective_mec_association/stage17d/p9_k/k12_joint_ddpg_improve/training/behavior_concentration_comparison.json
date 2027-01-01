@@ -1,0 +1,35 @@
+{
+  "last500": {
+    "mean_action_entropy": {
+      "h2": 0.3460217805154663,
+      "ddpg_c": 0.36333277282517645,
+      "ddpg_d": 0.0915065717842486
+    },
+    "mean_node_entropy_norm": {
+      "h2": 0.3460217805154663,
+      "ddpg_c": 0.36333277282517645,
+      "ddpg_d": 0.0915065717842486
+    },
+    "mean_expert_entropy_norm": {
+      "h2": 0.40987422591009215,
+      "ddpg_c": 0.46198478840734913,
+      "ddpg_d": 0.11143573841790953
+    },
+    "mean_max_node_share": {
+      "h2": 0.6697711538986212,
+      "ddpg_c": 0.6593953555729941,
+      "ddpg_d": 0.9554195284755482
+    },
+    "mean_max_expert_share": {
+      "h2": 0.7120775412827465,
+      "ddpg_c": 0.6791198588398688,
+      "ddpg_d": 0.9603378801066271
+    },
+    "mean_actor_policy_entropy": {
+      "h2": null,
+      "ddpg_c": 0.17027715411782265,
+      "ddpg_d": 2.2262837706329974e-10
+    }
+  },
+  "note": "H2 steps log lacks all-node conditional bounds/distances per step, so exact H2 same-expert min-latency selection/regret cannot be recomputed; C same-expert diagnostics are reported with random-choice reference 0.5 and H2 expert/node concentration/entropy comparison."
+}

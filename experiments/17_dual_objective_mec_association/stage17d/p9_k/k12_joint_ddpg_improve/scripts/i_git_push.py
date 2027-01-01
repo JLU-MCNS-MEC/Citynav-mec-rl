@@ -476,7 +476,7 @@ def _commit_and_push_impl(message, key_files, max_attempts=5, verify_files=None)
                     "api_error": api_err if api_err else None,
                     "time": jc.now_bjt(), "attempt": attempt + 1}
         time.sleep(5 + attempt * 5)
-    raise RuntimeError(f"K12-Joint-DDPG-Hyperparam git push failed after {max_attempts} attempts")
+    raise RuntimeError(f"K12-Joint-DDPG-Improve git push failed after {max_attempts} attempts")
 
 
 def commit_and_push(message, key_files, max_attempts=5, verify_files=None):
