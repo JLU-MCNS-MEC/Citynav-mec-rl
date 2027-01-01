@@ -1,0 +1,318 @@
+{
+  "experiment_name": "K12-Joint-E-DDPG-A-Eval",
+  "title": "K12-Joint-E-DDPG-A Dev-300 C1 Checkpoint Screening, Val-Seen Full Closed-loop Evaluation, DDPG Special Comparison and Seven-Algorithm Unified Comparison",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
+  "repo_root": "/home/zhangty/workspaces/Citynav-mec-rl",
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k12_joint_e_ddpg_a_eval",
+  "server_log_root": "/data/citynav_mec/logs/p9_k/k12_joint_e_ddpg_a_eval",
+  "candidate_episodes": [
+    3500,
+    4000,
+    4500,
+    5000,
+    5500,
+    6000
+  ],
+  "algorithms": {
+    "ddpg_a": {
+      "label": "DDPG-A",
+      "algorithm": "ddpg_a",
+      "variant": "ddpg_a",
+      "base_algorithm": "ddpg",
+      "experiment": "K12-Joint-E",
+      "task_name": "K12-Joint-E-DDPG-A",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-A",
+      "history": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-A/history.jsonl",
+      "effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-A/effective_config.json",
+      "fresh_origin": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-A/fresh_origin.json",
+      "done_marker": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-A/DONE",
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "state_dim": 159,
+      "seed": 42,
+      "actor_class": "JointActorConditional",
+      "actor_outputs": 30,
+      "critic_class": "JointCritic",
+      "policy_keys": [
+        "pi",
+        "pit",
+        "q",
+        "qt"
+      ],
+      "deterministic_action": "masked softmax over feasible MEC nodes -> m_star=argmax; select raw_u_p_nodes[m_star], raw_u_b_nodes[m_star]; map using conditional feasible bounds [P_lo(m_star),P_MAX_W] and [B_lo(m_star),B_MAX_HZ] via continuous_to_physical; no exploration noise, no grad/replay, no target actor, no averaging and no independent max-power/max-bandwidth node selection",
+      "checkpoints": {
+        "3500": {
+          "experiment": "K12-Joint-E",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-A/stage_3500.pt",
+          "size_bytes": 107763983,
+          "sha256": "8c8d2ea4a6b0af3e1e0ffb7e0eb425461542b6d23655bef6ba079ebe237c30f2",
+          "chain_note": "K12-Joint-E DDPG-A fresh Ep0-6000 (MEC-conditioned 30-output actor)"
+        },
+        "4000": {
+          "experiment": "K12-Joint-E",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-A/stage_4000.pt",
+          "size_bytes": 107771343,
+          "sha256": "d225d402326df230c55f24f5486da44323d2d26ef4c8c4e22a57238d60acff96",
+          "chain_note": "K12-Joint-E DDPG-A fresh Ep0-6000 (MEC-conditioned 30-output actor)"
+        },
+        "4500": {
+          "experiment": "K12-Joint-E",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-A/stage_4500.pt",
+          "size_bytes": 107695695,
+          "sha256": "686fa8a56907dc9aaf583c490dd10e939fc9bf21f489d7fc0f9d03bf9be0df64",
+          "chain_note": "K12-Joint-E DDPG-A fresh Ep0-6000 (MEC-conditioned 30-output actor)"
+        },
+        "5000": {
+          "experiment": "K12-Joint-E",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-A/stage_5000.pt",
+          "size_bytes": 107712719,
+          "sha256": "61e27ea9c817713fff0f8289113f9b71aa1239ddf910e78d0d52c41bb0126535",
+          "chain_note": "K12-Joint-E DDPG-A fresh Ep0-6000 (MEC-conditioned 30-output actor)"
+        },
+        "5500": {
+          "experiment": "K12-Joint-E",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-A/stage_5500.pt",
+          "size_bytes": 107779279,
+          "sha256": "7a1342ffc8ad85e706152a61fb641dd550c79649409fb022209280edce4a8a00",
+          "chain_note": "K12-Joint-E DDPG-A fresh Ep0-6000 (MEC-conditioned 30-output actor)"
+        },
+        "6000": {
+          "experiment": "K12-Joint-E",
+          "path": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-A/stage_6000.pt",
+          "size_bytes": 107708111,
+          "sha256": "1a41f3aae34fce6a1b9f26bc93da1893a1383146ce7035c22fd7a40b3cebf352",
+          "chain_note": "K12-Joint-E DDPG-A fresh Ep0-6000 (MEC-conditioned 30-output actor)"
+        }
+      }
+    }
+  },
+  "task_manifests": {
+    "dev300": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e_ddpg_a_eval/configs/dev300_manifest.json",
+      "sha256": "a1477d253c240bdcc283331ba735cc93f4b701e5c07f38afb23c71d428c1e239",
+      "n": 300,
+      "task_ids_sha256": "177618dc50923d2fce93b6e693d8fdc6eb2addff706d22c040194d6f82b9983a"
+    },
+    "val_seen": {
+      "path": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e_ddpg_a_eval/configs/val_seen_manifest.json",
+      "sha256": "2da3781677e1376c7ff37ee029956c3a8d54aa0a85f81feca5858fe611123446",
+      "n": 2498,
+      "task_ids_sha256": "6dad0740bad5f6b796d91d894bd6e7cc70e468b5f7d389df323389410967acfa"
+    }
+  },
+  "environment": {
+    "env_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "env_config_sha256": "251e71b36eb063e5aecfb82addfffd106c81f569afd89f1c214dbef9616c2ac5",
+    "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+    "pool_version": "stage14r",
+    "expected": {
+      "battery_capacity_wh": 100.0,
+      "initial_energy_j": 360000.0,
+      "task_energy_budget_j": 360000.0,
+      "max_steps": 200,
+      "d_max_ms": 400.0,
+      "enforce_energy": true,
+      "enforce_deadline": true,
+      "enforce_coverage": true
+    },
+    "state_dim": 159,
+    "n_mec": 10,
+    "p_min_w": 0.05,
+    "p_max_w": 0.2,
+    "b_min_hz": 2000000.0,
+    "b_max_hz": 10000000.0,
+    "reward": {
+      "config_name": "K10-A",
+      "alpha": 0.1,
+      "beta": 0.9,
+      "lambda_hist": 0.0,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0
+    },
+    "fixed_resource_override_allowed": false
+  },
+  "training_data": {
+    "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e/configs/train1000_tasks.json",
+    "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+    "mapping_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e/configs/episode_task_mapping_6000.csv",
+    "mapping_sha256": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642",
+    "env_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+    "pool_version": "stage14r",
+    "deployment_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json",
+    "predictor_sha": {
+      "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+      "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+    },
+    "target_prefix_episodes": 4000,
+    "mapping_note": "Exact copy of K12-A/B/C 1000-task x6-round mapping; 4000-episode runs use first 4000 rows, 6000-episode runs rows1..6000, identical order",
+    "task_rounds": 6,
+    "n_tasks": 1000,
+    "episodes": 6000
+  },
+  "joint_action": {
+    "n_mec": 10,
+    "n_power": 4,
+    "n_bw": 6,
+    "n_joint_actions": 240,
+    "encoding": "id=24*m+6*p+b",
+    "p_min_w": 0.05,
+    "p_max_w": 0.2,
+    "b_min_hz": 2000000.0,
+    "b_max_hz": 10000000.0
+  },
+  "common": {
+    "state_dim": 159,
+    "n_mec": 10,
+    "reward_family": "K10-A",
+    "alpha": 0.1,
+    "beta": 0.9,
+    "d_ref_ms": 400.0,
+    "gamma": 1.0,
+    "initial_energy_j": 360000.0,
+    "max_steps": 200,
+    "expected_predictor_sha": {
+      "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+      "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+    }
+  },
+  "c1_definition": {
+    "name": "C1",
+    "score": "full-precision mean of actual_episode_reward (K10-A) over all 300 Dev-300 tasks",
+    "priority": [
+      "max Dev-300 mean reward",
+      "higher SR",
+      "lower successful-task avg single-step latency ms",
+      "lower episode"
+    ],
+    "no_sr_gate": true,
+    "no_sle_for_selection": true,
+    "no_val_seen_for_selection": true
+  },
+  "reference_results": {
+    "original_ddpg": {
+      "label": "DDPG-2x256",
+      "algorithm": "ddpg",
+      "experiment": "K12-Joint-C",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256",
+      "history": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256/history.jsonl",
+      "dev300_metrics_csv": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/dev300/all_18_checkpoint_metrics.csv",
+      "dev300_summary_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/dev300/ddpg",
+      "dev300_journal_template": "/data/citynav_mec/runs/p9_k/k12_joint_d/dev300/ddpg/ep{ep}/journal.jsonl",
+      "c1_selected_episode": 5000,
+      "val_journal": "/data/citynav_mec/runs/p9_k/k12_joint_d/val_seen/ddpg/ep5000/journal.jsonl",
+      "val_steps": "/data/citynav_mec/runs/p9_k/k12_joint_d/val_seen/ddpg/ep5000/steps.jsonl.gz",
+      "val_complete": "/data/citynav_mec/runs/p9_k/k12_joint_d/val_seen/ddpg/ep5000/complete.json",
+      "val_task_results": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/val_seen/ddpg/task_results.csv",
+      "val_metrics_json": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/val_seen/ddpg/metrics.json",
+      "repo_val_seen_dir": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/val_seen/ddpg"
+    },
+    "six_algo_sources": {
+      "ppo": {
+        "root": "k12_joint_d",
+        "config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/configs/config.json",
+        "selected": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/dev300/selected_checkpoints.json",
+        "dev_journal_template": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/dev300/ppo/ep{ep}/journal.jsonl",
+        "val_journal_raw": "/data/citynav_mec/runs/p9_k/k12_joint_d/val_seen/ppo/ep6000/journal.jsonl",
+        "history": "/data/citynav_mec/runs/p9_k/k12_joint_b/runs/K12-Joint-B-PPO-Continue6000/history.jsonl"
+      },
+      "ddpg": {
+        "root": "k12_joint_d",
+        "config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/configs/config.json",
+        "selected": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/dev300/selected_checkpoints.json",
+        "dev_journal_template": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/dev300/ddpg/ep{ep}/journal.jsonl",
+        "val_journal_raw": "/data/citynav_mec/runs/p9_k/k12_joint_d/val_seen/ddpg/ep5000/journal.jsonl",
+        "history": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256/history.jsonl"
+      },
+      "td3": {
+        "root": "k12_joint_d",
+        "config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/configs/config.json",
+        "selected": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/dev300/selected_checkpoints.json",
+        "dev_journal_template": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_d/dev300/td3/ep{ep}/journal.jsonl",
+        "val_journal_raw": "/data/citynav_mec/runs/p9_k/k12_joint_d/val_seen/td3/ep5500/journal.jsonl",
+        "history": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-TD3-2x256/history.jsonl"
+      },
+      "sac_hybrid": {
+        "root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e_sac6000",
+        "selected": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e_sac6000/dev300/c1_selected_checkpoint.json",
+        "dev_journal": "k12_joint_e_sac6000/dev300/ep3500/journal.jsonl",
+        "val_journal_raw": "/data/citynav_mec/runs/p9_k/k12_joint_e_sac6000/val_seen/sac_hybrid/ep3500/journal.jsonl",
+        "history": "/data/citynav_mec/runs/p9_k/k12_joint_e_sac6000/runs/K12-Joint-E-SAC-Hybrid-6000/history.jsonl"
+      },
+      "ddqn_branch": {
+        "root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e_branch6000",
+        "selected": "k12_joint_e_branch6000/dev300/c1_selected_ddqn_branch.json",
+        "dev_journal": "k12_joint_e_branch6000/dev300/ddqn_branch/ep4000/journal.jsonl",
+        "val_journal": "k12_joint_e_branch6000/val_seen/ddqn_branch/journal.jsonl",
+        "history": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DDQN-Branch-6000/history.jsonl"
+      },
+      "dqn_branch": {
+        "root": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e_branch6000",
+        "selected": "k12_joint_e_branch6000/dev300/c1_selected_dqn_branch.json",
+        "dev_journal": "k12_joint_e_branch6000/dev300/dqn_branch/ep5500/journal.jsonl",
+        "val_journal": "k12_joint_e_branch6000/val_seen/dqn_branch/journal.jsonl",
+        "history": "/data/citynav_mec/runs/p9_k/k12_joint_e_branch6000/runs/K12-Joint-E-DQN-Branch-6000/history.jsonl"
+      }
+    }
+  },
+  "evaluation": {
+    "dev_tasks": 300,
+    "val_tasks": 2498,
+    "val_single_process_unsharded": true,
+    "deterministic": true,
+    "no_grad": true,
+    "no_replay": true,
+    "no_exploration_noise": true,
+    "history_sr": "per-job empty start Beta prior mean0.5 weight20 window100; identical to training/evaluation protocol",
+    "journal_fsync_per_task": true,
+    "resume": true
+  },
+  "GPU_priority_and_safety": {
+    "server_has_other_running_experiments": true,
+    "must_not_touch_other_processes": true,
+    "worker_memory_estimate_mib": 8400,
+    "prelaunch_free_mib_required": 14000,
+    "sustained_checks": 3,
+    "sustained_check_interval_sec": 10,
+    "resource_check_interval_sec": 10,
+    "waiting_report_interval_sec": 300,
+    "reserve_note": "8400 estimate + >=5600 headroom on each GPU to avoid affecting other users/experiments",
+    "max_workers": 6,
+    "max_per_gpu": 1,
+    "emergency_free_mib": 1200,
+    "emergency_recover_free_mib": 3000,
+    "yield_cooldown_sec": 600,
+    "kill_other_processes": false,
+    "own_scheduler_interval_sec": 10
+  },
+  "reporting": {
+    "interval_sec": 1800,
+    "watchdog_interval_sec": 300,
+    "stuck_minutes": 45
+  },
+  "scope": {
+    "algorithms_new": [
+      "ddpg_a"
+    ],
+    "algorithms_compare": [
+      "ppo",
+      "ddpg",
+      "td3",
+      "sac_hybrid",
+      "ddqn_branch",
+      "dqn_branch",
+      "ddpg_a"
+    ],
+    "no_retraining": true,
+    "no_ddpg_b_test": true,
+    "no_reward_env_change": true,
+    "no_fixed_resource_ablation": true,
+    "no_val_unseen_or_test": true,
+    "no_sharding": true,
+    "val_seen_uses_c1_only": true,
+    "new_closed_loop_tasks_expected": 4298
+  }
+}

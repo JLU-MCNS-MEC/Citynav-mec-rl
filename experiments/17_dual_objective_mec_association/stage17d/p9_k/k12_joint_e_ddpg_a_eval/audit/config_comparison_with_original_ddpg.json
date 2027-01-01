@@ -1,0 +1,211 @@
+{
+  "time": "2027-01-01 09:30:39",
+  "optimizer_activation_note": "Neither the original DDPG nor DDPG-A effective_config/task_config explicitly stores optimizer/activation fields; both are instantiated by the same K12-Joint trainer/network code family (Adam optimizer, ReLU hidden activations in j_nets). Original DDPG task_config=[ddpg_c_2x256]; DDPG-A task_config=[ddpg_a]. These two non-stored defaults are therefore not treated as numeric hyperparameter mismatches; the stored hyperparameters listed below are identical.",
+  "ddpg_a_effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-A/effective_config.json",
+  "ddpg_a_effective_config_sha256": "c1b5ee70a48f3f30606a85a196f82b6030aa7fae598233920792ea5f638a1850",
+  "original_ddpg_effective_config": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256/effective_config.json",
+  "original_ddpg_effective_config_sha256": "1b85e1242723abb3187397a814bd1d5bd64ad78fd921e1908145013151f169fd",
+  "hyperparameter_comparison": {
+    "hidden_dims": {
+      "ddpg_a": [
+        256,
+        256
+      ],
+      "original_ddpg": [
+        256,
+        256
+      ],
+      "equal": true
+    },
+    "state_dim": {
+      "ddpg_a": 159,
+      "original_ddpg": 159,
+      "equal": true
+    },
+    "seed": {
+      "ddpg_a": 42,
+      "original_ddpg": 42,
+      "equal": true
+    },
+    "fixed_lr": {
+      "ddpg_a": 5e-05,
+      "original_ddpg": 5e-05,
+      "equal": true
+    },
+    "batch_size": {
+      "ddpg_a": 64,
+      "original_ddpg": 64,
+      "equal": true
+    },
+    "warmup": {
+      "ddpg_a": 2000,
+      "original_ddpg": 2000,
+      "equal": true
+    },
+    "update_every": {
+      "ddpg_a": 4,
+      "original_ddpg": 4,
+      "equal": true
+    },
+    "replay_cap": {
+      "ddpg_a": 50000,
+      "original_ddpg": 50000,
+      "equal": true
+    },
+    "gamma": {
+      "ddpg_a": 1.0,
+      "original_ddpg": 1.0,
+      "equal": true
+    },
+    "tau": {
+      "ddpg_a": 0.005,
+      "original_ddpg": 0.005,
+      "equal": true
+    },
+    "epsilon_start": {
+      "ddpg_a": 1.0,
+      "original_ddpg": 1.0,
+      "equal": true
+    },
+    "epsilon_end": {
+      "ddpg_a": 0.05,
+      "original_ddpg": 0.05,
+      "equal": true
+    },
+    "epsilon_schedule_episodes": {
+      "ddpg_a": 4000,
+      "original_ddpg": 4000,
+      "equal": true
+    },
+    "grad_clip_norm": {
+      "ddpg_a": 1.0,
+      "original_ddpg": 1.0,
+      "equal": true
+    }
+  },
+  "all_hyperparameters_equal": true,
+  "environment_comparison": {
+    "P_MIN_W": {
+      "ddpg_a": 0.05,
+      "original_ddpg": 0.05,
+      "equal": true
+    },
+    "P_MAX_W": {
+      "ddpg_a": 0.2,
+      "original_ddpg": 0.2,
+      "equal": true
+    },
+    "B_MIN_HZ": {
+      "ddpg_a": 2000000.0,
+      "original_ddpg": 2000000.0,
+      "equal": true
+    },
+    "B_MAX_HZ": {
+      "ddpg_a": 10000000.0,
+      "original_ddpg": 10000000.0,
+      "equal": true
+    },
+    "P_SET_W": {
+      "ddpg_a": [
+        0.05,
+        0.1,
+        0.15,
+        0.2
+      ],
+      "original_ddpg": [
+        0.05,
+        0.1,
+        0.15,
+        0.2
+      ],
+      "equal": true
+    },
+    "B_SET_MHZ": {
+      "ddpg_a": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        10
+      ],
+      "original_ddpg": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        10
+      ],
+      "equal": true
+    },
+    "reward_family": {
+      "ddpg_a": "K10-A",
+      "original_ddpg": "K10-A",
+      "equal": true
+    },
+    "alpha": {
+      "ddpg_a": 0.1,
+      "original_ddpg": 0.1,
+      "equal": true
+    },
+    "beta": {
+      "ddpg_a": 0.9,
+      "original_ddpg": 0.9,
+      "equal": true
+    },
+    "d_ref_ms": {
+      "ddpg_a": 400.0,
+      "original_ddpg": 400.0,
+      "equal": true
+    },
+    "gamma": {
+      "ddpg_a": 1.0,
+      "original_ddpg": 1.0,
+      "equal": true
+    },
+    "action_space": {
+      "ddpg_a": "joint_3var",
+      "original_ddpg": "joint_3var",
+      "equal": true
+    },
+    "action_dim": {
+      "ddpg_a": "hybrid_10x2cont",
+      "original_ddpg": "hybrid_10x2cont",
+      "equal": true
+    },
+    "state_dim": {
+      "ddpg_a": 159,
+      "original_ddpg": 159,
+      "equal": true
+    }
+  },
+  "all_environment_equal": true,
+  "structural_differences": {
+    "original_ddpg_actor": "JointActorCritic deterministic 12 outputs: 10 MEC logits + 2 global resource raw_u_p, raw_u_b; same P/B for every candidate MEC; selected MEC uses global resource action",
+    "ddpg_a_actor": "JointActorConditional 30 outputs: 10 MEC logits + 10 per-node power raw_u (tanh) + 10 per-node bandwidth raw_u (tanh); each candidate MEC has own power/bandwidth output and own feasible lower bounds; selected MEC executes its own P_m,B_m",
+    "critic": "both use original single JointCritic(state+12d action), Q(s,m,P_m,B_m) evaluated per candidate node",
+    "ddpg_a_modification": "MEC-conditioned joint resource Actor: shared trunk 159->256->256, MEC head 10 + Power head 10 + Bandwidth head 10 = 30 outputs; per-node u_P,m=tanh(z_P,m), u_B,m=tanh(z_B,m); P_m=P_lo,m+0.5*(u_P,m+1)*(Pmax-P_lo,m), B_m=B_lo,m+0.5*(u_B,m+1)*(Bmax-B_lo,m) using each node own feasible bounds; selected m=argmax masked logits, execute only selected m and its P/B; single original DDPG Critic; critic evaluates Q(s,m,P_m,B_m) each node using only its own resource action; actor loss=-mean(sum_m pi_m Q_m) with masked softmax pi; target actor same 30-dim structure and target extract selected node resource; no second critic/dual value/reward change",
+    "original_task_name": "K12-Joint-C-DDPG-2x256",
+    "ddpg_a_task_name": "K12-Joint-E-DDPG-A",
+    "original_run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_c/runs/K12-Joint-C-DDPG-2x256",
+    "ddpg_a_run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_e/runs/K12-Joint-E-DDPG-A",
+    "not_original_ddpg_proof": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "not_ddpg_b_proof": [
+      true,
+      true,
+      true
+    ],
+    "not_three_layer_256_proof": [
+      true,
+      true
+    ]
+  },
+  "verdict": "DDPG-A and original DDPG share network depth/state/action-space/bounds/reward/training hyperparameters; the only intended architectural difference is DDPG-A's MEC-conditioned 30-output actor producing per-candidate-node power and bandwidth with node-specific feasible bounds (single critic unchanged)."
+}

@@ -1,0 +1,52 @@
+{
+  "time": "2027-01-01 09:30:42",
+  "experiment": "K12-Joint-E-DDPG-A-Eval",
+  "training_source": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e/scripts/e_train.py",
+  "network_source": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e/scripts/j_nets.py",
+  "env_action_source": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e/scripts/j_action.py",
+  "state_dim": 159,
+  "n_mec": 10,
+  "n_service_steps_decision": "one joint (MEC, P, B) per navigation decision",
+  "actor": {
+    "class": "JointActorConditional",
+    "trunk": "159->256->256 ReLU",
+    "outputs": 30,
+    "heads": {
+      "mec_logits": 10,
+      "power_raw_u_per_node": 10,
+      "bandwidth_raw_u_per_node": 10
+    },
+    "power_mapping": "P_m = P_lo,m + 0.5*(u_P,m+1)*(P_MAX_W - P_lo,m), u_P,m=tanh(z_P,m), P_MAX_W=0.2",
+    "bandwidth_mapping": "B_m = B_lo,m + 0.5*(u_B,m+1)*(B_MAX_HZ - B_lo,m), u_B,m=tanh(z_B,m), B_MAX_HZ=1e7"
+  },
+  "mask": {
+    "source": "env.joint_node_info()['node_mask']",
+    "meaning": "node feasible under joint deadline/coverage/energy bounds; feasible P/B rectangle per node from node_bounds"
+  },
+  "selection_rule_deterministic": [
+    "compute masked_softmax(logits, node_mask) with infeasible logits set to -1e18 and zeroed probabilities",
+    "m_star = argmax(probability) over feasible nodes (ties: lowest index via torch.argmax; infeasible nodes can never win)",
+    "u_P = raw_u_p_nodes[m_star] (already tanh in [-1,1]); u_B = raw_u_b_nodes[m_star]",
+    "P,B = env.phys.continuous_to_physical(u_P,u_B,{feasible:True,P_lo:p_lo[m_star],B_lo:b_lo[m_star]})",
+    "execute only selected m_star and its P,B; other candidates' P/B values only used for read-only diagnostics"
+  ],
+  "forbidden_patterns": {
+    "averaging_candidates": false,
+    "independent_max_power_node_and_max_bw_node": false,
+    "using_other_node_resource": false,
+    "adding_heuristic_rules": false,
+    "exploration_noise": false,
+    "target_actor_selection": false,
+    "gradient_or_replay_update": false
+  },
+  "unit_test_refs": [
+    "audit/ddpg_a_deterministic_action_test.json",
+    "audit/ddpg_a_resource_index_test.json",
+    "audit/ddpg_a_smoke_test.md"
+  ],
+  "consumers": [
+    "scripts/j_train.py:eval-only frozen mapping",
+    "scripts/a_eval_worker.py",
+    "scripts/a_val_analysis.py"
+  ]
+}

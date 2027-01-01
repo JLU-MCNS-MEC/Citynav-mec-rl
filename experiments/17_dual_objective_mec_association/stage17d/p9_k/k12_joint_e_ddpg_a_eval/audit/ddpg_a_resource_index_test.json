@@ -1,0 +1,92 @@
+{
+  "time": "2027-01-01 09:30:39",
+  "checks": {
+    "selected_is_feasible": true,
+    "selected_mec_is_masked_argmax": true,
+    "infeasible_highest_logit_ignored": true,
+    "selected_raw_u_from_exact_node": true,
+    "selected_PB_equal_selected_node_formula": true,
+    "selected_PB_equal_raw_node_array_entry": true,
+    "selected_PB_not_equal_other_node_0_vs_3": true,
+    "no_averaging_all_node_outputs": true,
+    "exploration_disabled": true,
+    "P_within_bounds": true,
+    "B_within_bounds": true,
+    "P_respects_selected_node_lower_bound": true,
+    "B_respects_selected_node_lower_bound": true,
+    "repeat_deterministic_bitwise": true,
+    "no_feasible_returns_none": true,
+    "masked_infeasible_prob_zero": true,
+    "same_u_but_different_bounds_gives_different_PB_by_node": true,
+    "same_u_different_node_bounds_produces_different_P": true
+  },
+  "all_passed": true,
+  "caseA": {
+    "selected_mec": 0,
+    "P": 0.06499999977648259,
+    "B": 9200000.047683716,
+    "u_p": -0.800000011920929,
+    "u_b": 0.800000011920929,
+    "raw_node_power_w": [
+      0.06499999761581421,
+      0.1850000023841858,
+      0.1992499977350235,
+      0.14800000190734863,
+      0.14000000059604645,
+      0.19625000655651093,
+      0.17000000178813934,
+      0.12000000476837158,
+      0.19249999523162842,
+      0.13250000774860382
+    ],
+    "raw_node_bandwidth_hz": [
+      9200000.0,
+      6850000.0,
+      3200000.0,
+      9000000.0,
+      7900000.0,
+      9800000.0,
+      5200000.0,
+      9675000.0,
+      6400000.0,
+      6800000.0
+    ],
+    "masked_probabilities": [
+      0.9999545812606812,
+      4.539786823443137e-05,
+      0.0,
+      1.299522419429621e-24,
+      1.4250994143612999e-21,
+      0.0,
+      1.053013925256432e-20,
+      8.756113380780238e-27,
+      5.242647397321844e-22,
+      0.0
+    ],
+    "feasible_mask": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  "case_same_u_node0_PB": {
+    "P": 0.14000000052154066,
+    "B": 7600000.023841858,
+    "mec": 0
+  },
+  "case_same_u_node3_PB": {
+    "P": 0.1679999990463257,
+    "B": 8500000.014901161,
+    "mec": 3
+  },
+  "n_checks": 18,
+  "n_passed": 18,
+  "resource_index_rule": "executed P/B must equal selected node m* raw output mapped with m*'s own P_lo/B_lo; never other node, never average, never independent max-power/max-bandwidth combination"
+}
