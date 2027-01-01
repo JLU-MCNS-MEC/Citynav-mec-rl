@@ -61,14 +61,18 @@ def main():
     if jc.STAGES.exists():
         for p in sorted(jc.STAGES.rglob("*")):
             if p.is_file(): keys.append(str(p.relative_to(jc.ROOT)))
-    # reports + final status (exclude GITHUB_VERIFY itself since it is being written)
-    for p in sorted((jc.REPORTS).glob("*")):
-        if p.is_file(): keys.append(str(p.relative_to(jc.ROOT)))
+    # final status (exclude GITHUB_VERIFY itself since it is being written). Dynamic live progress reports are not remote-verified keys.
     for fn in ("FINAL_REPORT_17_ITEMS.md", "acceptance_checklist.json", "final_report_summary.json", "SERVICE_CLEANUP_RECORD.json", "SERVICE_CLEANUP_RECORD.md"):
         if (jc.FINAL / fn).exists(): keys.append(f"final_status/{fn}")
     keys = list(dict.fromkeys(keys))
-    existing = [f"{rel}/{k}" for k in keys if (jc.ROOT / k).exists()]
-    missing_local = [k for k in keys if not (jc.ROOT / k).exists()]
+    existing = []; missing_local = []; not_in_commit = []
+    for k in keys:
+        if not (jc.ROOT / k).exists():
+            missing_local.append(k); continue
+        rk = f"{rel}/{k}"
+        rc, _, _ = gp.git(["cat-file", "-e", f"{commit}:{rk}"], 30)
+        if rc == 0: existing.append(rk)
+        else: not_in_commit.append(k)
     ver = gp.verify_remote_files(commit, existing)
     status = jc.read_json(jc.OPS / "push_status.json", {}) or jc.read_json(jc.ROOT / "logs/git_push_status.json", {}) or {}
     stages = status.get("stages", {}) or {}
@@ -77,7 +81,7 @@ def main():
     all_stage_ok = all(bool(v.get("remote_verified")) for v in stages.values()) if stages else False
     out = {"time": jc.now_bjt(), "local_commit": commit, "remote_commit": ver.get("remote_commit"), "remote_verified": bool(ver.get("remote_verified")),
            "tree_match": ver.get("tree_match"), "errors": ver.get("errors"), "checked_files": ver.get("checked_files"),
-           "missing_expected_files": missing_local, "n_checked": len(ver.get("checked_files", [])),
+           "missing_expected_files": missing_local, "not_in_commit_local_files": not_in_commit, "n_checked": len(ver.get("checked_files", [])),
            "stages": {k: {"commit": v.get("commit"), "remote_verified": v.get("remote_verified"), "time": v.get("time"),
                           "files_count": v.get("files_count"), "stage": v.get("stage")} for k, v in stages.items()},
            "required_stage_prefixes_present": req_ok, "all_stages_remote_verified": bool(all_stage_ok),

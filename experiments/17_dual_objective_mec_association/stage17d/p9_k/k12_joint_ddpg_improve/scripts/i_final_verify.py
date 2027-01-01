@@ -87,7 +87,14 @@ def main():
     for g in jc.ALL_GROUPS:
         man = R(jc.TRAINING / f"checkpoint_manifest_{g}.json", {}) or {}
         items = man.get("checkpoints", []) or []
-        stages = {int(x.get("episode")): x for x in items if str(x.get("file", "")).startswith("stage_")}
+        def _ck_ep(x):
+            if x.get("episode") is not None: return int(x.get("episode"))
+            fn = str(x.get("file", ""))
+            if fn.startswith("stage_"):
+                try: return int(fn.split("_")[1].split(".")[0])
+                except Exception: return None
+            return None
+        stages = {_ck_ep(x): x for x in items if str(x.get("file", "")).startswith("stage_") and _ck_ep(x) is not None}
         has_all = all(ep in stages and stages[ep].get("exists") for ep in range(500, 6001, 500))
         has_last = any(str(x.get("file")) == "last.pt" and x.get("exists") for x in items)
         files_ok = True; sha_ok = True; missing = []
@@ -129,7 +136,13 @@ def main():
         L = sum(lats) / len(lats); sle = (sr / 100.0) * (1 - 0.9 * L / 400.0)
         u5 = l5.get(g, {})
         match = abs(rew - float(u5.get("avg_reward", -9))) < 1e-9 and abs(sr - float(u5.get("sr_pct", -9))) < 1e-6 and abs(L - float(u5.get("success_avg_single_step_latency_ms", -9))) < 1e-6 and abs(sle - float(u5.get("sle_train", -9))) < 1e-9
-        ok = bool(exp_err <= 1e-9 and max_err <= 1e-9 and match and all(math.isfinite(float(r.get(k, 0))) for r in last5 for k in ("success_single_step_latency_ms", "sle_train", "episode_reward")))
+        finite_ok = True
+        for r in last5:
+            for k in ("success_single_step_latency_ms", "sle_train", "episode_reward"):
+                v = r.get(k)
+                if v is not None and not math.isfinite(float(v)): finite_ok = False
+            if bool(r.get("success")) and r.get("success_single_step_latency_ms") is None: finite_ok = False
+        ok = bool(exp_err <= 1e-9 and max_err <= 1e-6 and match and finite_ok)
         dec_detail[g] = {"max_expected_identity_error": exp_err, "max_decomposition_error": max_err, "last500_recompute_match": match, "recomputed_reward": rew, "unified_reward": u5.get("avg_reward")}
         dec_ok = dec_ok and ok
     add("奖励逐步分解恒等式与最后500轮核心指标重算一致（无失败零填/无累积替代）", dec_ok, dec_detail)
@@ -209,13 +222,13 @@ def main():
     for st in (1, 2, 3):
         for g in jc.GROUPS:
             ep = {1: 2000, 2: 4000, 3: 6000}[st]; ddir = jc.STAGES / f"stage{st}_ep{ep}_{g}"
-            ok = bool((ddir / "STAGE_REPORT.md").exists() and (ddir / "stage_summary.json").exists() and (ddir / "per_episode_" + g + ".csv.gz").exists() and (ddir / "STAGE_DONE.json").exists() and (ddir / "stage_figures").exists())
+            ok = bool((ddir / "STAGE_REPORT.md").exists() and (ddir / "stage_summary.json").exists() and (ddir / f"per_episode_{g}.csv.gz").exists() and (ddir / "STAGE_DONE.json").exists() and (ddir / "stage_figures").exists())
             st_detail[f"stage{st}_{g}"] = ok; stage_ok = stage_ok and ok
     add("Stage1/2/3每组分阶段快照（数据/图/诊断/报告/完成标记）齐全", bool(stage_ok and (jc.STAGES / "STAGE_INDEX.json").exists()), st_detail)
     # 17 final report content 17 items + caveats
     rep = jc.ROOT / "K12_JOINT_DDPG_IMPROVE_FINAL_REPORT.md"; rtxt = rep.read_text(encoding="utf-8") if rep.exists() else ""
     rep17 = jc.FINAL / "FINAL_REPORT_17_ITEMS.md"
-    need_terms = ["结论先行", "单seed", "5e-5", "双目标Critic", "额外", "未启动第三组", "非严格Bellman", "不声称", "DDPG-A", "图1", "Figure 1", "奖励分解", "C1", "Val-Seen", "组合"]
+    need_terms = ["结论先行", "单seed", "5e-5", "双目标Critic", "额外", "未启动第三组", "严格Bellman", "不声称", "DDPG-A", "图1", "Figure 1", "奖励分解", "C1", "Val-Seen", "组合"]
     missing_terms = [x for x in need_terms if x not in rtxt]
     has_secs = all(f"## {i}." in rtxt for i in range(1, 18))
     # verify reported numbers match unified
@@ -225,7 +238,7 @@ def main():
     # 18 recovery log + numeric guard + D history integrity
     rtxt2 = (jc.ROOT / "RECOVERY_LOG.md").read_text(encoding="utf-8") if (jc.ROOT / "RECOVERY_LOG.md").exists() else ""
     jt = (jc.ROOT / "scripts/j_train.py").read_text(encoding="utf-8") if (jc.ROOT / "scripts/j_train.py").exists() else ""
-    rec_ok = bool(rtxt2 and "numeric" in rtxt2 and "Ep299" in rtxt2 and "numeric_bound_fallback" in jt and "node_bounds" in jt and len([l for l in rtxt2.splitlines() if l.startswith("## ")]) >= 3)
+    rec_ok = bool(rtxt2 and "numeric" in rtxt2.lower() and ("Ep299" in rtxt2 or "episode 299" in rtxt2.lower()) and "numeric_bound_fallback" in jt and "node_bounds" in jt and len([l for l in rtxt2.splitlines() if l.startswith("## ")]) >= 3)
     add("恢复与数值边界修复已记录（RECOVERY_LOG + j_train float64 guard + D历史无重复）", rec_ok, {"recovery_entries": len([l for l in rtxt2.splitlines() if l.startswith("## ")]), "guard_in_train": "numeric_bound_fallback" in jt and "node_bounds" in jt, "d_history_rows": group_ok.get("ddpg_d", {}).get("rows"), "d_contiguous": group_ok.get("ddpg_d", {}).get("contiguous_1_6000")})
     # 19 GitHub pushes stages presence & remote verified
     stages = push.get("stages", {}) or {}

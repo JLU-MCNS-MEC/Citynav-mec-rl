@@ -1,10 +1,10 @@
 # K12-Joint-DDPG-Improve 最终实验报告
 
-- 生成时间（北京时间）：2027-01-02 02:34:00
+- 生成时间（北京时间）：2027-01-02 03:03:58
 - 实验目录：`/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_improve`
 - 分支：`exp/citynav-mec-fixed50m-topdown`；仓库：`JLU-MCNS-MEC/Citynav-mec-rl`；服务器运行根目录：`/data/citynav_mec/runs/p9_k/k12_joint_ddpg_improve`
 - 范围：仅正式训练与训练诊断（DDPG-C、DDPG-D 各 fresh Ep0→6000，共12000训练episodes；H2只读复用、从未重训；不进行 Dev-300 C1 / Val-Seen；未启动第三组训练）。
-- 审计/冒烟：预训练实现审计见 `audit/AUDIT_AND_DESIGN.md`；18项冒烟测试通过=None/18，全部通过=True；Stage0提交=`d0689a69a7b466ed388cea9b42bd04037cfdceac`（由本轮执行记录确认）。
+- 审计/冒烟：预训练实现审计见 `audit/AUDIT_AND_DESIGN.md`；18项冒烟测试通过=18/18，全部通过=True；Stage0提交=`d0689a69a7b466ed388cea9b42bd04037cfdceac`（由本轮执行记录确认）。
 
 ## 结论先行（核心结论与直接回答）
 
@@ -108,7 +108,7 @@
 
 - DDPG-C：相对H2 Reward 未提升，SR 未提升，单步时延未下降，SLE_train 未提升。C−H2在相同超参/环境/seed下主要对应Critic分解结构（含参数量177,410 vs 110,081）；若C未提升Reward/SR/SLE，说明该结构近似/共享状态编码在本训练预算下未转化为更优策略（需结合同专家诊断Q差异/相关性判断Q_nav共享是否过度约束）。
 - DDPG-D：相对H2 Reward 未提升，SR 未提升，单步时延未下降，SLE_train 未提升。D−H2为“DualCritic+梯度协调”组合效应，不能全部归因于投影；梯度诊断证实投影规则实际触发情况（见第10节）。
-- 奖励分解验证：所有C/D训练step/ episode记录 `reward_decomposition_expected_identity_error` 与 `reward_decomposition_error_max`；导出窗口最大误差见各阶段 `h2_vs_{group}_per500_windows.csv` 与 `resource_energy`；监控显示恒等式误差在数值精度范围（≤约1e-15），无系统性偏置。
+- 奖励分解验证：所有C/D训练step/episode记录 `reward_decomposition_expected_identity_error` 与 `reward_decomposition_error_max`；C/D全6000轮 expected identity 最大误差=1.998e-15（≤1e-9），步骤 decomposition_error_max 最大值=1.192e-07（float32数值精度内，≤1e-6，无系统性偏置）；最后500轮Reward/SR/时延/SLE由原始history与分解字段重算与导出一致；明细见 `training/per_episode_ddpg_c.csv.gz`、`training/per_episode_ddpg_d.csv.gz` 与各阶段 `h2_vs_<group>_per500_windows.csv`。
 
 ## 9. 同专家低时延选择分析（DDPG-C专项）
 

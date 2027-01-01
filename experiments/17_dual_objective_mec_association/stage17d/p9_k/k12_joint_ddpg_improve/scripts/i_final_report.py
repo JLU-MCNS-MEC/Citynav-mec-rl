@@ -94,6 +94,15 @@ def main():
         rec_lines = [ln for ln in (jc.ROOT / "RECOVERY_LOG.md").read_text(encoding="utf-8").splitlines() if ln.startswith("## ")]
     except Exception: rec_lines = []
     smoke = jc.read_json(jc.AUDIT / "smoke_test.json", jc.read_json(jc.SMOKE / "smoke_test.json", {})) or {}
+    smoke_npass = smoke.get("n_pass", smoke.get("passed")); smoke_ntotal = smoke.get("n_total", 18)
+    dec_stats = {}
+    for _g in jc.GROUPS:
+        _rows = jc.load_history(jc.history_path(_g))
+        dec_stats[_g] = {"expected_identity_max": max(abs(float(r.get("reward_decomposition_expected_identity_error", 0.0) or 0.0)) for r in _rows),
+                         "decomposition_error_max": max(abs(float(r.get("reward_decomposition_error_max", 0.0) or 0.0)) for r in _rows),
+                         "rows": len(_rows)}
+    exp_max_all = max(v["expected_identity_max"] for v in dec_stats.values())
+    dec_max_all = max(v["decomposition_error_max"] for v in dec_stats.values())
     # H2/C/D rankings & verdict helpers
     def judge(name, br, bsr, blat, bsle):
         parts = []
@@ -119,7 +128,7 @@ def main():
           "- 实验目录：`/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_improve`",
           f"- 分支：`{jc.CONFIG.get('branch')}`；仓库：`{jc.CONFIG.get('repo')}`；服务器运行根目录：`{jc.CONFIG.get('server_run_root')}`",
           "- 范围：仅正式训练与训练诊断（DDPG-C、DDPG-D 各 fresh Ep0→6000，共12000训练episodes；H2只读复用、从未重训；不进行 Dev-300 C1 / Val-Seen；未启动第三组训练）。",
-          f"- 审计/冒烟：预训练实现审计见 `audit/AUDIT_AND_DESIGN.md`；18项冒烟测试通过={smoke.get('passed')}/{smoke.get('total', 18)}，全部通过={smoke.get('all_passed')}；Stage0提交=`d0689a69a7b466ed388cea9b42bd04037cfdceac`（由本轮执行记录确认）。", "",
+          f"- 审计/冒烟：预训练实现审计见 `audit/AUDIT_AND_DESIGN.md`；18项冒烟测试通过={smoke_npass}/{smoke_ntotal}，全部通过={smoke.get('all_passed')}；Stage0提交=`d0689a69a7b466ed388cea9b42bd04037cfdceac`（由本轮执行记录确认）。", "",
           "## 结论先行（核心结论与直接回答）", ""]
     # conclusions paragraphs
     L += [f"1. **最终训练结果（最后500轮 Ep5501–6000，原始episode_reward简单均值，不平均M100/150/200）**：H2 Reward={fmt(h2.get('avg_reward'),6)}、SR={fmt(h2.get('sr_pct'),2)}%、成功单步时延={fmt(h2.get('success_avg_single_step_latency_ms'),2)} ms、SLE_train={fmt(h2.get('sle_train'),4)}；DDPG-C Reward={fmt(c.get('avg_reward'),6)}（vs H2 {d(c.get('avg_reward'),h2.get('avg_reward'),6)}）、SR={fmt(c.get('sr_pct'),2)}%（{pp(c.get('sr_pct'),h2.get('sr_pct'))}）、时延={fmt(c.get('success_avg_single_step_latency_ms'),2)} ms（{d(c.get('success_avg_single_step_latency_ms'),h2.get('success_avg_single_step_latency_ms'),2)} ms）、SLE={fmt(c.get('sle_train'),4)}（{d(c.get('sle_train'),h2.get('sle_train'),4)}）；DDPG-D Reward={fmt(dd.get('avg_reward'),6)}（{d(dd.get('avg_reward'),h2.get('avg_reward'),6)}）、SR={fmt(dd.get('sr_pct'),2)}%（{pp(dd.get('sr_pct'),h2.get('sr_pct'))}）、时延={fmt(dd.get('success_avg_single_step_latency_ms'),2)} ms（{d(dd.get('success_avg_single_step_latency_ms'),h2.get('success_avg_single_step_latency_ms'),2)} ms）、SLE={fmt(dd.get('sle_train'),4)}（{d(dd.get('sle_train'),h2.get('sle_train'),4)}）。",
@@ -193,7 +202,7 @@ def main():
     L += ["", "## 8. 机制有效性分析（C：结构化Critic；D：双目标梯度协调）", "",
           f"- DDPG-C：相对H2 {c_judge}。C−H2在相同超参/环境/seed下主要对应Critic分解结构（含参数量177,410 vs 110,081）；若C未提升Reward/SR/SLE，说明该结构近似/共享状态编码在本训练预算下未转化为更优策略（需结合同专家诊断Q差异/相关性判断Q_nav共享是否过度约束）。",
           f"- DDPG-D：相对H2 {d_judge}。D−H2为“DualCritic+梯度协调”组合效应，不能全部归因于投影；梯度诊断证实投影规则实际触发情况（见第10节）。",
-          "- 奖励分解验证：所有C/D训练step/ episode记录 `reward_decomposition_expected_identity_error` 与 `reward_decomposition_error_max`；导出窗口最大误差见各阶段 `h2_vs_{group}_per500_windows.csv` 与 `resource_energy`；监控显示恒等式误差在数值精度范围（≤约1e-15），无系统性偏置。", "",
+          f"- 奖励分解验证：所有C/D训练step/episode记录 `reward_decomposition_expected_identity_error` 与 `reward_decomposition_error_max`；C/D全6000轮 expected identity 最大误差={exp_max_all:.3e}（≤1e-9），步骤 decomposition_error_max 最大值={dec_max_all:.3e}（float32数值精度内，≤1e-6，无系统性偏置）；最后500轮Reward/SR/时延/SLE由原始history与分解字段重算与导出一致；明细见 `training/per_episode_ddpg_c.csv.gz`、`training/per_episode_ddpg_d.csv.gz` 与各阶段 `h2_vs_<group>_per500_windows.csv`。", "",
           "## 9. 同专家低时延选择分析（DDPG-C专项）", "",
           "| 窗口 | 最低时延选择率 all | n_eff>=2 | 时延遗憾 all(ms) | n_eff>=2(ms) | 有效范围均值(ms) | Q_nav同专家差 | Q_lat同专家差 | JointQ-时延Pearson | Spearman |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for w in sorted([x for x in cw if str(x.get("window", "")).startswith("Ep")], key=lambda x: int(str(x["window"]).split("-")[0].replace("Ep", ""))) + [x for x in cw if x.get("window") in ("last500", "last1000", "full_6000")]:
