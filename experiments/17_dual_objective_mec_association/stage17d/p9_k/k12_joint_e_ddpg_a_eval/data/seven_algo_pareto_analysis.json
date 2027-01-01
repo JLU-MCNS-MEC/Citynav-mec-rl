@@ -1,0 +1,106 @@
+{
+  "time": "2027-01-01 13:00:37",
+  "objectives": {
+    "maximize": "Val-Seen SR (%)",
+    "minimize": "successful-task avg single-step latency (ms)"
+  },
+  "definition": "A dominates B iff SR_A >= SR_B and latency_A <= latency_B with at least one strict inequality (full-precision values)",
+  "non_dominated": [
+    "ddpg",
+    "td3"
+  ],
+  "non_dominated_labels": [
+    "DDPG-2×256",
+    "TD3-2×256"
+  ],
+  "rows": [
+    {
+      "algorithm": "ppo",
+      "Algorithm": "PPO-2×256",
+      "sr_pct": 53.522818254603685,
+      "success_avg_single_step_latency_ms": 81.71050738217538,
+      "sle": 0.4368272082336153,
+      "avg_reward": 0.7683827998208843,
+      "pareto_non_dominated": false,
+      "dominated_by": "ddpg",
+      "dominates": "ddqn_branch,dqn_branch",
+      "n_dominated_by": 1
+    },
+    {
+      "algorithm": "ddpg",
+      "Algorithm": "DDPG-2×256",
+      "sr_pct": 53.64291433146518,
+      "success_avg_single_step_latency_ms": 63.6489181212627,
+      "sle": 0.45960709041809167,
+      "avg_reward": 0.8105321430586522,
+      "pareto_non_dominated": true,
+      "dominated_by": "",
+      "dominates": "ppo,sac_hybrid,ddqn_branch,dqn_branch,ddpg_a",
+      "n_dominated_by": 0
+    },
+    {
+      "algorithm": "td3",
+      "Algorithm": "TD3-2×256",
+      "sr_pct": 42.03362690152122,
+      "success_avg_single_step_latency_ms": 62.69757115963916,
+      "sle": 0.3610396269557055,
+      "avg_reward": 0.79866534609437,
+      "pareto_non_dominated": true,
+      "dominated_by": "",
+      "dominates": "",
+      "n_dominated_by": 0
+    },
+    {
+      "algorithm": "sac_hybrid",
+      "Algorithm": "SAC-Hybrid",
+      "sr_pct": 45.5964771817454,
+      "success_avg_single_step_latency_ms": 69.06007287299575,
+      "sle": 0.3851146109866814,
+      "avg_reward": 0.7852050146372032,
+      "pareto_non_dominated": false,
+      "dominated_by": "ddpg,ddpg_a",
+      "dominates": "",
+      "n_dominated_by": 2
+    },
+    {
+      "algorithm": "ddqn_branch",
+      "Algorithm": "DDQN-Branch",
+      "sr_pct": 51.44115292233787,
+      "success_avg_single_step_latency_ms": 93.44539452122667,
+      "sle": 0.4062554055606499,
+      "avg_reward": 0.7325142558920991,
+      "pareto_non_dominated": false,
+      "dominated_by": "ppo,ddpg,ddpg_a",
+      "dominates": "",
+      "n_dominated_by": 3
+    },
+    {
+      "algorithm": "dqn_branch",
+      "Algorithm": "DQN-Branch",
+      "sr_pct": 53.12249799839872,
+      "success_avg_single_step_latency_ms": 99.35179880920515,
+      "sle": 0.41247412598295263,
+      "avg_reward": 0.7144708979982244,
+      "pareto_non_dominated": false,
+      "dominated_by": "ppo,ddpg",
+      "dominates": "",
+      "n_dominated_by": 2
+    },
+    {
+      "algorithm": "ddpg_a",
+      "Algorithm": "DDPG-A",
+      "sr_pct": 51.561248999199364,
+      "success_avg_single_step_latency_ms": 67.85612681069448,
+      "sle": 0.4368906903533256,
+      "avg_reward": 0.798542335328945,
+      "pareto_non_dominated": false,
+      "dominated_by": "ddpg",
+      "dominates": "sac_hybrid,ddqn_branch",
+      "n_dominated_by": 1
+    }
+  ],
+  "ddpg_a_dominated_by_original_ddpg": true,
+  "ddpg_a_dominated_by": [
+    "ddpg"
+  ]
+}

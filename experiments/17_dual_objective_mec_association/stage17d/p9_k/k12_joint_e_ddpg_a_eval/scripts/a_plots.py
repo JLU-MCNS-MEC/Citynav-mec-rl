@@ -354,7 +354,7 @@ def fig11(vm, par):
     rows = [{"algorithm": a, "Algorithm": LAB[a], "success_avg_single_step_latency_ms": float(vm[a]["success_avg_single_step_latency_ms"]),
              "sr_pct": float(vm[a]["sr_pct"]), "sle": float(vm[a]["sle"]), "avg_reward": float(vm[a]["avg_reward"]),
              "checkpoint_episode": int(float(vm[a]["checkpoint_episode"])),
-             "pareto_non_dominated": bool(str(next((x for x in (par.get("rows") or []) if x["algorithm"] == a), {}).get("pareto_non_dominated", False)))} for a in keys]
+             "pareto_non_dominated": bool(next((x for x in (par.get("rows") or []) if x["algorithm"] == a), {}).get("pareto_non_dominated", False))} for a in keys]
     csv11 = wcsv("fig11_seven_algo_double_objective_scatter_source.csv", rows)
     fig, ax = plt.subplots(figsize=(13.2, 9.2))
     xs = [r["success_avg_single_step_latency_ms"] for r in rows]; ys = [r["sr_pct"] for r in rows]
@@ -388,8 +388,8 @@ def fig11(vm, par):
         is_nd = r["pareto_non_dominated"]
         marker = "*" if a == "ddpg_a" else ("D" if a == "ddpg" else "o")
         size = 300 if a == "ddpg_a" else (200 if a == "ddpg" else 160)
-        edge = "black" if (a in ("ddpg_a", "ddpg") or is_nd) else "white"
-        lw = 2.0 if a in ("ddpg_a", "ddpg") else (1.6 if is_nd else 1.0)
+        edge = "black" if is_nd else "white"
+        lw = 2.0 if is_nd else 1.0
         ax.scatter([x], [y], s=size, marker=marker, color=COL[a], zorder=6, edgecolor=edge, linewidth=lw, label=(f"{LAB[a]}（Pareto非支配）" if is_nd else LAB[a]))
         best = None
         for off, ha, va in candidates:
@@ -404,7 +404,7 @@ def fig11(vm, par):
                     (x, y), textcoords="offset points", xytext=off, ha=ha, va=va, fontsize=8.3, color="#222222",
                     bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=COL[a], alpha=0.9, lw=1.1))
     # mark pareto frontier visually? non-dominated labels included; legend
-    style(ax, "Figure 11. 七算法 SR–成功单步时延双目标权衡散点图（标注SLE；★/黑色边框为Pareto非支配点）", "成功任务平均单步时延 (ms)", "SR (%)")
+    style(ax, "Figure 11. 七算法 SR–成功单步时延双目标权衡散点图（标注SLE；黑色边框=Pareto非支配点；DDPG-A以星形标记）", "成功任务平均单步时延 (ms)", "SR (%)")
     ax.set_xlim(xl, xr); ax.set_ylim(yl, yr); ax.legend(frameon=False, fontsize=8, loc="lower right", ncol=1)
     fig.tight_layout(); save_fig(fig, "Figure 11", "fig11_seven_algo_double_objective_scatter", [csv11])
 

@@ -1,29 +1,29 @@
 【K12-Joint-E-DDPG-A-Eval进度汇报】
 
-时间：2027-01-01 10:25:07（北京时间）
+时间：2027-01-01 12:56:05（北京时间）
 
 一、当前阶段
 
-- 当前北京时间：2027-01-01 10:25:07
-- 当前执行阶段：Val-Seen 完整闭环测试（单进程 2498 任务）
-- 总体完成进度：1863/4298（43.35%；Dev-300 1800/1800 + Val-Seen 63/2498）
+- 当前北京时间：2027-01-01 12:56:05
+- 当前执行阶段：Val-Seen 完成，正在分析聚合
+- 总体完成进度：4298/4298（100.00%；Dev-300 1800/1800 + Val-Seen 2498/2498）
 
 二、GPU资源
 
 GPU0：
-当前任务：K12E_DDPGA_val_seen_ep5000 [本实验]
-- 利用率：88%
-- 显存使用/总显存：22229/32607 MiB（剩余 10378 MiB）
+当前任务：其他任务（非本实验）
+- 利用率：89%
+- 显存使用/总显存：22275/32607 MiB（剩余 10332 MiB）
 
 GPU1：
 当前任务：其他任务（非本实验）
-- 利用率：86%
-- 显存使用/总显存：13569/32607 MiB（剩余 19038 MiB）
+- 利用率：91%
+- 显存使用/总显存：21895/32607 MiB（剩余 10712 MiB）
 
 GPU2：
 当前任务：其他任务（非本实验）
-- 利用率：89%
-- 显存使用/总显存：14586/32607 MiB（剩余 18021 MiB）
+- 利用率：86%
+- 显存使用/总显存：22721/32607 MiB（剩余 9886 MiB）
 
 三、Dev-300进度
 
@@ -49,17 +49,33 @@ GPU2：
 
 五、Val-Seen进度
 
-- 选中checkpoint：Ep5000；任务进度：63/2498（running）
-- 当前速度：18.44 tasks/min
-- 当前统计结果：暂定（63/2498）：Reward 0.7842，SR 50.79%，单步时延 75.78 ms，SLE 0.4213（未完成前不是正式结果）
-- 预计 Val-Seen 完成时间：132.1 分钟（速率 18.44 tasks/min）
+- 选中checkpoint：Ep5000；任务进度：2498/2498（completed）
+- 当前速度：暂无（未运行/启动中）
+- 当前统计结果：Reward 0.798542，SR 51.5612%，单步时延 67.8561 ms，累积时延 3260.7562 ms，SLE 0.436891
+- 预计 Val-Seen 完成时间：已完成
 
 六、整体状态
 
-- 当前异常情况：{"episode": 3500, "errors": ["candidate resource check 16"]}, {"episode": 4000, "errors": ["candidate resource check 30"]}, {"episode": 4500, "errors": ["candidate resource check 30"]}, {"episode": 5000, "errors": ["candidate resource check 30"]}, {"episode": 5500, "errors": ["candidate resource check 30"]}]}
-；ALERT C1 selection failed rc=2: {"ready": false, "completed": 1, "missing": [{"episode": 3500, "errors": ["candidate resource check 16"]}, {"episode": 4000, "errors": ["candidate resource check 30"]}, {"episode": 4500, "errors": ["candidate resource check 30"]}, {"episode": 5000, "errors": ["candidate resource check 30"]}, {"episode": 5500, "errors": ["candidate resource check 30"]}]}
+- 当前异常情况：ALERT Val-Seen analysis failed rc=2: {
+ "ok": false,
+ "algorithm": "ddpg_a",
+ "error": "KeyError: 'steps_resource_outputs_vary'",
+ "elapsed": 34.59259653091431
+}
+；ALERT Val-Seen analysis failed rc=2: {
+ "ok": false,
+ "algorithm": "ddpg_a",
+ "error": "KeyError: 'steps_resource_outputs_vary'",
+ "elapsed": 38.020559787750244
+}
+；ALERT Val-Seen analysis failed rc=2: {
+ "ok": false,
+ "algorithm": "ddpg_a",
+ "error": "KeyError: 'steps_resource_outputs_vary'",
+ "elapsed": 36.76739978790283
+}
 
-- 自动检查及修正情况：RECOVERY_LOG事件条目=1；watchdog最近心跳=2027-01-01 10:23:14；ops心跳stage=val_seen
-- GitHub阶段性推送状态：{"last_stage": "Stage0_ddpg_a_eval_audit_smoke_scheduler", "last_commit": "9d8045c7cee966d6275e63cb127d2db9eaba77ff", "remote_verified": true, "time": "2027-01-01 09:34:50"}
+- 自动检查及修正情况：RECOVERY_LOG事件条目=2；watchdog最近心跳=2027-01-01 12:53:19；ops心跳stage=val_analysis
+- GitHub阶段性推送状态：{"last_stage": "Stage1_ddpg_a_dev300_c1", "last_commit": "236a1f43ec1cd0131d718572b9c077b52c12db53", "remote_verified": true, "time": "2027-01-01 10:29:21"}
 - 下一阶段计划：Val-Seen完成后自动聚合、七算法对比、图表、报告与分阶段GitHub推送
-- 预计全部完成时间：Val-Seen ETA：132.1 分钟（速率 18.44 tasks/min）；之后分析与推送约数十分钟
+- 预计全部完成时间：Val-Seen ETA：已完成；之后分析与推送约数十分钟

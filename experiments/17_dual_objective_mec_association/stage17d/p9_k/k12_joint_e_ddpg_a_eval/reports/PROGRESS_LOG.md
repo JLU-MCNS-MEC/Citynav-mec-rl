@@ -319,3 +319,839 @@ GPU2：
 - 预计全部完成时间：Val-Seen ETA：132.1 分钟（速率 18.44 tasks/min）；之后分析与推送约数十分钟
 
 ================================================================================
+【K12-Joint-E-DDPG-A-Eval进度汇报】
+
+时间：2027-01-01 10:33:13（北京时间）
+
+一、当前阶段
+
+- 当前北京时间：2027-01-01 10:33:13
+- 当前执行阶段：Val-Seen 完整闭环测试（单进程 2498 任务）
+- 总体完成进度：2099/4298（48.84%；Dev-300 1800/1800 + Val-Seen 299/2498）
+
+二、GPU资源
+
+GPU0：
+当前任务：K12E_DDPGA_val_seen_ep5000 [本实验]
+- 利用率：89%
+- 显存使用/总显存：22239/32607 MiB（剩余 10368 MiB）
+
+GPU1：
+当前任务：其他任务（非本实验）
+- 利用率：81%
+- 显存使用/总显存：13871/32607 MiB（剩余 18736 MiB）
+
+GPU2：
+当前任务：其他任务（非本实验）
+- 利用率：90%
+- 显存使用/总显存：14592/32607 MiB（剩余 18015 MiB）
+
+三、Dev-300进度
+
+- Ep3500：300/300（completed；已完成）
+- Ep4000：300/300（completed；已完成）
+- Ep4500：300/300（completed；已完成）
+- Ep5000：300/300（completed；已完成）
+- Ep5500：300/300（completed；已完成）
+- Ep6000：300/300（completed；已完成）
+- 合计完成数量/1800：1800/1800（100.00%）
+- 当前测试速度：暂无（等待GPU/未运行）
+- 预计Dev-300完成时间：已完成
+
+四、C1筛选结果
+
+- Ep3500：Reward 0.799499，SR 54.67%，Latency 66.37 ms，SLE 0.4650
+- Ep4000：Reward 0.804037，SR 50.00%，Latency 63.84 ms，SLE 0.4282
+- Ep4500：Reward 0.793728，SR 54.00%，Latency 71.14 ms，SLE 0.4536
+- Ep5000：Reward 0.806703，SR 52.33%，Latency 64.91 ms，SLE 0.4469 ★C1入选
+- Ep5500：Reward 0.800549，SR 52.00%，Latency 66.88 ms，SLE 0.4417
+- Ep6000：Reward 0.805644，SR 50.67%，Latency 63.26 ms，SLE 0.4346
+- C1 最终选中：Ep5000（Reward 0.80670277，SR 52.33%，Latency 64.91 ms，SLE 0.446901；规则=最大Dev-300平均奖励，平局SR高→时延低→Ep小；未使用Val-Seen/SLE）
+
+五、Val-Seen进度
+
+- 选中checkpoint：Ep5000；任务进度：299/2498（running）
+- 当前速度：26.00 tasks/min
+- 当前统计结果：暂定（299/2498）：Reward 0.8061，SR 60.87%，单步时延 68.95 ms，SLE 0.5143（未完成前不是正式结果）
+- 预计 Val-Seen 完成时间：84.6 分钟（速率 26.00 tasks/min）
+
+六、整体状态
+
+- 当前异常情况：{"episode": 3500, "errors": ["candidate resource check 16"]}, {"episode": 4000, "errors": ["candidate resource check 30"]}, {"episode": 4500, "errors": ["candidate resource check 30"]}, {"episode": 5000, "errors": ["candidate resource check 30"]}, {"episode": 5500, "errors": ["candidate resource check 30"]}]}
+；ALERT C1 selection failed rc=2: {"ready": false, "completed": 1, "missing": [{"episode": 3500, "errors": ["candidate resource check 16"]}, {"episode": 4000, "errors": ["candidate resource check 30"]}, {"episode": 4500, "errors": ["candidate resource check 30"]}, {"episode": 5000, "errors": ["candidate resource check 30"]}, {"episode": 5500, "errors": ["candidate resource check 30"]}]}
+
+- 自动检查及修正情况：RECOVERY_LOG事件条目=1；watchdog最近心跳=2027-01-01 10:28:14；ops心跳stage=val_seen
+- GitHub阶段性推送状态：{"last_stage": "Stage1_ddpg_a_dev300_c1", "last_commit": "236a1f43ec1cd0131d718572b9c077b52c12db53", "remote_verified": true, "time": "2027-01-01 10:29:21"}
+- 下一阶段计划：Val-Seen完成后自动聚合、七算法对比、图表、报告与分阶段GitHub推送
+- 预计全部完成时间：Val-Seen ETA：84.6 分钟（速率 26.00 tasks/min）；之后分析与推送约数十分钟
+
+================================================================================
+【K12-Joint-E-DDPG-A-Eval进度汇报】
+
+时间：2027-01-01 10:51:48（北京时间）
+
+一、当前阶段
+
+- 当前北京时间：2027-01-01 10:51:48
+- 当前执行阶段：Val-Seen 完整闭环测试（单进程 2498 任务）
+- 总体完成进度：2635/4298（61.31%；Dev-300 1800/1800 + Val-Seen 835/2498）
+
+二、GPU资源
+
+GPU0：
+当前任务：K12E_DDPGA_val_seen_ep5000 [本实验]
+- 利用率：89%
+- 显存使用/总显存：22359/32607 MiB（剩余 10248 MiB）
+
+GPU1：
+当前任务：其他任务（非本实验）
+- 利用率：88%
+- 显存使用/总显存：21819/32607 MiB（剩余 10788 MiB）
+
+GPU2：
+当前任务：其他任务（非本实验）
+- 利用率：91%
+- 显存使用/总显存：22596/32607 MiB（剩余 10011 MiB）
+
+三、Dev-300进度
+
+- Ep3500：300/300（completed；已完成）
+- Ep4000：300/300（completed；已完成）
+- Ep4500：300/300（completed；已完成）
+- Ep5000：300/300（completed；已完成）
+- Ep5500：300/300（completed；已完成）
+- Ep6000：300/300（completed；已完成）
+- 合计完成数量/1800：1800/1800（100.00%）
+- 当前测试速度：暂无（等待GPU/未运行）
+- 预计Dev-300完成时间：已完成
+
+四、C1筛选结果
+
+- Ep3500：Reward 0.799499，SR 54.67%，Latency 66.37 ms，SLE 0.4650
+- Ep4000：Reward 0.804037，SR 50.00%，Latency 63.84 ms，SLE 0.4282
+- Ep4500：Reward 0.793728，SR 54.00%，Latency 71.14 ms，SLE 0.4536
+- Ep5000：Reward 0.806703，SR 52.33%，Latency 64.91 ms，SLE 0.4469 ★C1入选
+- Ep5500：Reward 0.800549，SR 52.00%，Latency 66.88 ms，SLE 0.4417
+- Ep6000：Reward 0.805644，SR 50.67%，Latency 63.26 ms，SLE 0.4346
+- C1 最终选中：Ep5000（Reward 0.80670277，SR 52.33%，Latency 64.91 ms，SLE 0.446901；规则=最大Dev-300平均奖励，平局SR高→时延低→Ep小；未使用Val-Seen/SLE）
+
+五、Val-Seen进度
+
+- 选中checkpoint：Ep5000；任务进度：835/2498（running）
+- 当前速度：27.80 tasks/min
+- 当前统计结果：暂定（835/2498）：Reward 0.8111，SR 63.23%，单步时延 68.07 ms，SLE 0.5355（未完成前不是正式结果）
+- 预计 Val-Seen 完成时间：59.8 分钟（速率 27.80 tasks/min）
+
+六、整体状态
+
+- 当前异常情况：无
+- 自动检查及修正情况：RECOVERY_LOG事件条目=1；watchdog最近心跳=2027-01-01 10:48:15；ops心跳stage=val_seen
+- GitHub阶段性推送状态：{"last_stage": "Stage1_ddpg_a_dev300_c1", "last_commit": "236a1f43ec1cd0131d718572b9c077b52c12db53", "remote_verified": true, "time": "2027-01-01 10:29:21"}
+- 下一阶段计划：Val-Seen完成后自动聚合、七算法对比、图表、报告与分阶段GitHub推送
+- 预计全部完成时间：Val-Seen ETA：59.8 分钟（速率 27.80 tasks/min）；之后分析与推送约数十分钟
+
+================================================================================
+【K12-Joint-E-DDPG-A-Eval进度汇报】
+
+时间：2027-01-01 10:55:26（北京时间）
+
+一、当前阶段
+
+- 当前北京时间：2027-01-01 10:55:26
+- 当前执行阶段：Val-Seen 完整闭环测试（单进程 2498 任务）
+- 总体完成进度：2720/4298（63.29%；Dev-300 1800/1800 + Val-Seen 920/2498）
+
+二、GPU资源
+
+GPU0：
+当前任务：K12E_DDPGA_val_seen_ep5000 [本实验]
+- 利用率：88%
+- 显存使用/总显存：22316/32607 MiB（剩余 10291 MiB）
+
+GPU1：
+当前任务：其他任务（非本实验）
+- 利用率：89%
+- 显存使用/总显存：21833/32607 MiB（剩余 10774 MiB）
+
+GPU2：
+当前任务：其他任务（非本实验）
+- 利用率：89%
+- 显存使用/总显存：22447/32607 MiB（剩余 10160 MiB）
+
+三、Dev-300进度
+
+- Ep3500：300/300（completed；已完成）
+- Ep4000：300/300（completed；已完成）
+- Ep4500：300/300（completed；已完成）
+- Ep5000：300/300（completed；已完成）
+- Ep5500：300/300（completed；已完成）
+- Ep6000：300/300（completed；已完成）
+- 合计完成数量/1800：1800/1800（100.00%）
+- 当前测试速度：暂无（等待GPU/未运行）
+- 预计Dev-300完成时间：已完成
+
+四、C1筛选结果
+
+- Ep3500：Reward 0.799499，SR 54.67%，Latency 66.37 ms，SLE 0.4650
+- Ep4000：Reward 0.804037，SR 50.00%，Latency 63.84 ms，SLE 0.4282
+- Ep4500：Reward 0.793728，SR 54.00%，Latency 71.14 ms，SLE 0.4536
+- Ep5000：Reward 0.806703，SR 52.33%，Latency 64.91 ms，SLE 0.4469 ★C1入选
+- Ep5500：Reward 0.800549，SR 52.00%，Latency 66.88 ms，SLE 0.4417
+- Ep6000：Reward 0.805644，SR 50.67%，Latency 63.26 ms，SLE 0.4346
+- C1 最终选中：Ep5000（Reward 0.80670277，SR 52.33%，Latency 64.91 ms，SLE 0.446901；规则=最大Dev-300平均奖励，平局SR高→时延低→Ep小；未使用Val-Seen/SLE）
+
+五、Val-Seen进度
+
+- 选中checkpoint：Ep5000；任务进度：920/2498（running）
+- 当前速度：27.36 tasks/min
+- 当前统计结果：暂定（920/2498）：Reward 0.8109，SR 62.39%，单步时延 67.75 ms，SLE 0.5288（未完成前不是正式结果）
+- 预计 Val-Seen 完成时间：57.7 分钟（速率 27.36 tasks/min）
+
+六、整体状态
+
+- 当前异常情况：无
+- 自动检查及修正情况：RECOVERY_LOG事件条目=1；watchdog最近心跳=2027-01-01 10:53:15；ops心跳stage=val_seen
+- GitHub阶段性推送状态：{"last_stage": "Stage1_ddpg_a_dev300_c1", "last_commit": "236a1f43ec1cd0131d718572b9c077b52c12db53", "remote_verified": true, "time": "2027-01-01 10:29:21"}
+- 下一阶段计划：Val-Seen完成后自动聚合、七算法对比、图表、报告与分阶段GitHub推送
+- 预计全部完成时间：Val-Seen ETA：57.7 分钟（速率 27.36 tasks/min）；之后分析与推送约数十分钟
+
+================================================================================
+【K12-Joint-E-DDPG-A-Eval进度汇报】
+
+时间：2027-01-01 11:21:48（北京时间）
+
+一、当前阶段
+
+- 当前北京时间：2027-01-01 11:21:48
+- 当前执行阶段：Val-Seen 完整闭环测试（单进程 2498 任务）
+- 总体完成进度：3152/4298（73.34%；Dev-300 1800/1800 + Val-Seen 1352/2498）
+
+二、GPU资源
+
+GPU0：
+当前任务：K12E_DDPGA_val_seen_ep5000 [本实验]
+- 利用率：88%
+- 显存使用/总显存：22344/32607 MiB（剩余 10263 MiB）
+
+GPU1：
+当前任务：其他任务（非本实验）
+- 利用率：90%
+- 显存使用/总显存：22038/32607 MiB（剩余 10569 MiB）
+
+GPU2：
+当前任务：其他任务（非本实验）
+- 利用率：89%
+- 显存使用/总显存：22395/32607 MiB（剩余 10212 MiB）
+
+三、Dev-300进度
+
+- Ep3500：300/300（completed；已完成）
+- Ep4000：300/300（completed；已完成）
+- Ep4500：300/300（completed；已完成）
+- Ep5000：300/300（completed；已完成）
+- Ep5500：300/300（completed；已完成）
+- Ep6000：300/300（completed；已完成）
+- 合计完成数量/1800：1800/1800（100.00%）
+- 当前测试速度：暂无（等待GPU/未运行）
+- 预计Dev-300完成时间：已完成
+
+四、C1筛选结果
+
+- Ep3500：Reward 0.799499，SR 54.67%，Latency 66.37 ms，SLE 0.4650
+- Ep4000：Reward 0.804037，SR 50.00%，Latency 63.84 ms，SLE 0.4282
+- Ep4500：Reward 0.793728，SR 54.00%，Latency 71.14 ms，SLE 0.4536
+- Ep5000：Reward 0.806703，SR 52.33%，Latency 64.91 ms，SLE 0.4469 ★C1入选
+- Ep5500：Reward 0.800549，SR 52.00%，Latency 66.88 ms，SLE 0.4417
+- Ep6000：Reward 0.805644，SR 50.67%，Latency 63.26 ms，SLE 0.4346
+- C1 最终选中：Ep5000（Reward 0.80670277，SR 52.33%，Latency 64.91 ms，SLE 0.446901；规则=最大Dev-300平均奖励，平局SR高→时延低→Ep小；未使用Val-Seen/SLE）
+
+五、Val-Seen进度
+
+- 选中checkpoint：Ep5000；任务进度：1352/2498（running）
+- 当前速度：22.49 tasks/min
+- 当前统计结果：暂定（1352/2498）：Reward 0.8040，SR 56.43%，单步时延 68.10 ms，SLE 0.4779（未完成前不是正式结果）
+- 预计 Val-Seen 完成时间：50.9 分钟（速率 22.49 tasks/min）
+
+六、整体状态
+
+- 当前异常情况：无
+- 自动检查及修正情况：RECOVERY_LOG事件条目=1；watchdog最近心跳=2027-01-01 11:18:16；ops心跳stage=val_seen
+- GitHub阶段性推送状态：{"last_stage": "Stage1_ddpg_a_dev300_c1", "last_commit": "236a1f43ec1cd0131d718572b9c077b52c12db53", "remote_verified": true, "time": "2027-01-01 10:29:21"}
+- 下一阶段计划：Val-Seen完成后自动聚合、七算法对比、图表、报告与分阶段GitHub推送
+- 预计全部完成时间：Val-Seen ETA：50.9 分钟（速率 22.49 tasks/min）；之后分析与推送约数十分钟
+
+================================================================================
+【K12-Joint-E-DDPG-A-Eval进度汇报】
+
+时间：2027-01-01 11:25:31（北京时间）
+
+一、当前阶段
+
+- 当前北京时间：2027-01-01 11:25:31
+- 当前执行阶段：Val-Seen 完整闭环测试（单进程 2498 任务）
+- 总体完成进度：3209/4298（74.66%；Dev-300 1800/1800 + Val-Seen 1409/2498）
+
+二、GPU资源
+
+GPU0：
+当前任务：K12E_DDPGA_val_seen_ep5000 [本实验]
+- 利用率：88%
+- 显存使用/总显存：22349/32607 MiB（剩余 10258 MiB）
+
+GPU1：
+当前任务：其他任务（非本实验）
+- 利用率：90%
+- 显存使用/总显存：22029/32607 MiB（剩余 10578 MiB）
+
+GPU2：
+当前任务：其他任务（非本实验）
+- 利用率：90%
+- 显存使用/总显存：22393/32607 MiB（剩余 10214 MiB）
+
+三、Dev-300进度
+
+- Ep3500：300/300（completed；已完成）
+- Ep4000：300/300（completed；已完成）
+- Ep4500：300/300（completed；已完成）
+- Ep5000：300/300（completed；已完成）
+- Ep5500：300/300（completed；已完成）
+- Ep6000：300/300（completed；已完成）
+- 合计完成数量/1800：1800/1800（100.00%）
+- 当前测试速度：暂无（等待GPU/未运行）
+- 预计Dev-300完成时间：已完成
+
+四、C1筛选结果
+
+- Ep3500：Reward 0.799499，SR 54.67%，Latency 66.37 ms，SLE 0.4650
+- Ep4000：Reward 0.804037，SR 50.00%，Latency 63.84 ms，SLE 0.4282
+- Ep4500：Reward 0.793728，SR 54.00%，Latency 71.14 ms，SLE 0.4536
+- Ep5000：Reward 0.806703，SR 52.33%，Latency 64.91 ms，SLE 0.4469 ★C1入选
+- Ep5500：Reward 0.800549，SR 52.00%，Latency 66.88 ms，SLE 0.4417
+- Ep6000：Reward 0.805644，SR 50.67%，Latency 63.26 ms，SLE 0.4346
+- C1 最终选中：Ep5000（Reward 0.80670277，SR 52.33%，Latency 64.91 ms，SLE 0.446901；规则=最大Dev-300平均奖励，平局SR高→时延低→Ep小；未使用Val-Seen/SLE）
+
+五、Val-Seen进度
+
+- 选中checkpoint：Ep5000；任务进度：1409/2498（running）
+- 当前速度：22.11 tasks/min
+- 当前统计结果：暂定（1409/2498）：Reward 0.8036，SR 55.86%，单步时延 68.04 ms，SLE 0.4730（未完成前不是正式结果）
+- 预计 Val-Seen 完成时间：49.2 分钟（速率 22.11 tasks/min）
+
+六、整体状态
+
+- 当前异常情况：无
+- 自动检查及修正情况：RECOVERY_LOG事件条目=1；watchdog最近心跳=2027-01-01 11:23:16；ops心跳stage=val_seen
+- GitHub阶段性推送状态：{"last_stage": "Stage1_ddpg_a_dev300_c1", "last_commit": "236a1f43ec1cd0131d718572b9c077b52c12db53", "remote_verified": true, "time": "2027-01-01 10:29:21"}
+- 下一阶段计划：Val-Seen完成后自动聚合、七算法对比、图表、报告与分阶段GitHub推送
+- 预计全部完成时间：Val-Seen ETA：49.2 分钟（速率 22.11 tasks/min）；之后分析与推送约数十分钟
+
+================================================================================
+【K12-Joint-E-DDPG-A-Eval进度汇报】
+
+时间：2027-01-01 11:51:48（北京时间）
+
+一、当前阶段
+
+- 当前北京时间：2027-01-01 11:51:48
+- 当前执行阶段：Val-Seen 完整闭环测试（单进程 2498 任务）
+- 总体完成进度：3617/4298（84.16%；Dev-300 1800/1800 + Val-Seen 1817/2498）
+
+二、GPU资源
+
+GPU0：
+当前任务：K12E_DDPGA_val_seen_ep5000 [本实验]
+- 利用率：88%
+- 显存使用/总显存：22308/32607 MiB（剩余 10299 MiB）
+
+GPU1：
+当前任务：其他任务（非本实验）
+- 利用率：91%
+- 显存使用/总显存：22192/32607 MiB（剩余 10415 MiB）
+
+GPU2：
+当前任务：其他任务（非本实验）
+- 利用率：88%
+- 显存使用/总显存：22429/32607 MiB（剩余 10178 MiB）
+
+三、Dev-300进度
+
+- Ep3500：300/300（completed；已完成）
+- Ep4000：300/300（completed；已完成）
+- Ep4500：300/300（completed；已完成）
+- Ep5000：300/300（completed；已完成）
+- Ep5500：300/300（completed；已完成）
+- Ep6000：300/300（completed；已完成）
+- 合计完成数量/1800：1800/1800（100.00%）
+- 当前测试速度：暂无（等待GPU/未运行）
+- 预计Dev-300完成时间：已完成
+
+四、C1筛选结果
+
+- Ep3500：Reward 0.799499，SR 54.67%，Latency 66.37 ms，SLE 0.4650
+- Ep4000：Reward 0.804037，SR 50.00%，Latency 63.84 ms，SLE 0.4282
+- Ep4500：Reward 0.793728，SR 54.00%，Latency 71.14 ms，SLE 0.4536
+- Ep5000：Reward 0.806703，SR 52.33%，Latency 64.91 ms，SLE 0.4469 ★C1入选
+- Ep5500：Reward 0.800549，SR 52.00%，Latency 66.88 ms，SLE 0.4417
+- Ep6000：Reward 0.805644，SR 50.67%，Latency 63.26 ms，SLE 0.4346
+- C1 最终选中：Ep5000（Reward 0.80670277，SR 52.33%，Latency 64.91 ms，SLE 0.446901；规则=最大Dev-300平均奖励，平局SR高→时延低→Ep小；未使用Val-Seen/SLE）
+
+五、Val-Seen进度
+
+- 选中checkpoint：Ep5000；任务进度：1817/2498（running）
+- 当前速度：20.17 tasks/min
+- 当前统计结果：暂定（1817/2498）：Reward 0.8011，SR 53.88%，单步时延 67.98 ms，SLE 0.4564（未完成前不是正式结果）
+- 预计 Val-Seen 完成时间：33.8 分钟（速率 20.17 tasks/min）
+
+六、整体状态
+
+- 当前异常情况：无
+- 自动检查及修正情况：RECOVERY_LOG事件条目=1；watchdog最近心跳=2027-01-01 11:48:17；ops心跳stage=val_seen
+- GitHub阶段性推送状态：{"last_stage": "Stage1_ddpg_a_dev300_c1", "last_commit": "236a1f43ec1cd0131d718572b9c077b52c12db53", "remote_verified": true, "time": "2027-01-01 10:29:21"}
+- 下一阶段计划：Val-Seen完成后自动聚合、七算法对比、图表、报告与分阶段GitHub推送
+- 预计全部完成时间：Val-Seen ETA：33.8 分钟（速率 20.17 tasks/min）；之后分析与推送约数十分钟
+
+================================================================================
+【K12-Joint-E-DDPG-A-Eval进度汇报】
+
+时间：2027-01-01 11:55:34（北京时间）
+
+一、当前阶段
+
+- 当前北京时间：2027-01-01 11:55:34
+- 当前执行阶段：Val-Seen 完整闭环测试（单进程 2498 任务）
+- 总体完成进度：3664/4298（85.25%；Dev-300 1800/1800 + Val-Seen 1864/2498）
+
+二、GPU资源
+
+GPU0：
+当前任务：K12E_DDPGA_val_seen_ep5000 [本实验]
+- 利用率：86%
+- 显存使用/总显存：22415/32607 MiB（剩余 10192 MiB）
+
+GPU1：
+当前任务：其他任务（非本实验）
+- 利用率：74%
+- 显存使用/总显存：22156/32607 MiB（剩余 10451 MiB）
+
+GPU2：
+当前任务：其他任务（非本实验）
+- 利用率：88%
+- 显存使用/总显存：22424/32607 MiB（剩余 10183 MiB）
+
+三、Dev-300进度
+
+- Ep3500：300/300（completed；已完成）
+- Ep4000：300/300（completed；已完成）
+- Ep4500：300/300（completed；已完成）
+- Ep5000：300/300（completed；已完成）
+- Ep5500：300/300（completed；已完成）
+- Ep6000：300/300（completed；已完成）
+- 合计完成数量/1800：1800/1800（100.00%）
+- 当前测试速度：暂无（等待GPU/未运行）
+- 预计Dev-300完成时间：已完成
+
+四、C1筛选结果
+
+- Ep3500：Reward 0.799499，SR 54.67%，Latency 66.37 ms，SLE 0.4650
+- Ep4000：Reward 0.804037，SR 50.00%，Latency 63.84 ms，SLE 0.4282
+- Ep4500：Reward 0.793728，SR 54.00%，Latency 71.14 ms，SLE 0.4536
+- Ep5000：Reward 0.806703，SR 52.33%，Latency 64.91 ms，SLE 0.4469 ★C1入选
+- Ep5500：Reward 0.800549，SR 52.00%，Latency 66.88 ms，SLE 0.4417
+- Ep6000：Reward 0.805644，SR 50.67%，Latency 63.26 ms，SLE 0.4346
+- C1 最终选中：Ep5000（Reward 0.80670277，SR 52.33%，Latency 64.91 ms，SLE 0.446901；规则=最大Dev-300平均奖励，平局SR高→时延低→Ep小；未使用Val-Seen/SLE）
+
+五、Val-Seen进度
+
+- 选中checkpoint：Ep5000；任务进度：1864/2498（running）
+- 当前速度：19.86 tasks/min
+- 当前统计结果：暂定（1864/2498）：Reward 0.8007，SR 53.54%，单步时延 68.01 ms，SLE 0.4535（未完成前不是正式结果）
+- 预计 Val-Seen 完成时间：31.9 分钟（速率 19.86 tasks/min）
+
+六、整体状态
+
+- 当前异常情况：无
+- 自动检查及修正情况：RECOVERY_LOG事件条目=1；watchdog最近心跳=2027-01-01 11:53:17；ops心跳stage=val_seen
+- GitHub阶段性推送状态：{"last_stage": "Stage1_ddpg_a_dev300_c1", "last_commit": "236a1f43ec1cd0131d718572b9c077b52c12db53", "remote_verified": true, "time": "2027-01-01 10:29:21"}
+- 下一阶段计划：Val-Seen完成后自动聚合、七算法对比、图表、报告与分阶段GitHub推送
+- 预计全部完成时间：Val-Seen ETA：31.9 分钟（速率 19.86 tasks/min）；之后分析与推送约数十分钟
+
+================================================================================
+【K12-Joint-E-DDPG-A-Eval进度汇报】
+
+时间：2027-01-01 12:21:49（北京时间）
+
+一、当前阶段
+
+- 当前北京时间：2027-01-01 12:21:49
+- 当前执行阶段：Val-Seen 完整闭环测试（单进程 2498 任务）
+- 总体完成进度：4021/4298（93.56%；Dev-300 1800/1800 + Val-Seen 2221/2498）
+
+二、GPU资源
+
+GPU0：
+当前任务：K12E_DDPGA_val_seen_ep5000 [本实验]
+- 利用率：90%
+- 显存使用/总显存：22482/32607 MiB（剩余 10125 MiB）
+
+GPU1：
+当前任务：其他任务（非本实验）
+- 利用率：91%
+- 显存使用/总显存：22073/32607 MiB（剩余 10534 MiB）
+
+GPU2：
+当前任务：其他任务（非本实验）
+- 利用率：90%
+- 显存使用/总显存：22554/32607 MiB（剩余 10053 MiB）
+
+三、Dev-300进度
+
+- Ep3500：300/300（completed；已完成）
+- Ep4000：300/300（completed；已完成）
+- Ep4500：300/300（completed；已完成）
+- Ep5000：300/300（completed；已完成）
+- Ep5500：300/300（completed；已完成）
+- Ep6000：300/300（completed；已完成）
+- 合计完成数量/1800：1800/1800（100.00%）
+- 当前测试速度：暂无（等待GPU/未运行）
+- 预计Dev-300完成时间：已完成
+
+四、C1筛选结果
+
+- Ep3500：Reward 0.799499，SR 54.67%，Latency 66.37 ms，SLE 0.4650
+- Ep4000：Reward 0.804037，SR 50.00%，Latency 63.84 ms，SLE 0.4282
+- Ep4500：Reward 0.793728，SR 54.00%，Latency 71.14 ms，SLE 0.4536
+- Ep5000：Reward 0.806703，SR 52.33%，Latency 64.91 ms，SLE 0.4469 ★C1入选
+- Ep5500：Reward 0.800549，SR 52.00%，Latency 66.88 ms，SLE 0.4417
+- Ep6000：Reward 0.805644，SR 50.67%，Latency 63.26 ms，SLE 0.4346
+- C1 最终选中：Ep5000（Reward 0.80670277，SR 52.33%，Latency 64.91 ms，SLE 0.446901；规则=最大Dev-300平均奖励，平局SR高→时延低→Ep小；未使用Val-Seen/SLE）
+
+五、Val-Seen进度
+
+- 选中checkpoint：Ep5000；任务进度：2221/2498（running）
+- 当前速度：18.49 tasks/min
+- 当前统计结果：暂定（2221/2498）：Reward 0.8000，SR 52.90%，单步时延 67.90 ms，SLE 0.4482（未完成前不是正式结果）
+- 预计 Val-Seen 完成时间：15.0 分钟（速率 18.49 tasks/min）
+
+六、整体状态
+
+- 当前异常情况：无
+- 自动检查及修正情况：RECOVERY_LOG事件条目=1；watchdog最近心跳=2027-01-01 12:18:18；ops心跳stage=val_seen
+- GitHub阶段性推送状态：{"last_stage": "Stage1_ddpg_a_dev300_c1", "last_commit": "236a1f43ec1cd0131d718572b9c077b52c12db53", "remote_verified": true, "time": "2027-01-01 10:29:21"}
+- 下一阶段计划：Val-Seen完成后自动聚合、七算法对比、图表、报告与分阶段GitHub推送
+- 预计全部完成时间：Val-Seen ETA：15.0 分钟（速率 18.49 tasks/min）；之后分析与推送约数十分钟
+
+================================================================================
+【K12-Joint-E-DDPG-A-Eval进度汇报】
+
+时间：2027-01-01 12:25:39（北京时间）
+
+一、当前阶段
+
+- 当前北京时间：2027-01-01 12:25:39
+- 当前执行阶段：Val-Seen 完整闭环测试（单进程 2498 任务）
+- 总体完成进度：4072/4298（94.74%；Dev-300 1800/1800 + Val-Seen 2272/2498）
+
+二、GPU资源
+
+GPU0：
+当前任务：K12E_DDPGA_val_seen_ep5000 [本实验]
+- 利用率：90%
+- 显存使用/总显存：22490/32607 MiB（剩余 10117 MiB）
+
+GPU1：
+当前任务：其他任务（非本实验）
+- 利用率：90%
+- 显存使用/总显存：22077/32607 MiB（剩余 10530 MiB）
+
+GPU2：
+当前任务：其他任务（非本实验）
+- 利用率：90%
+- 显存使用/总显存：22551/32607 MiB（剩余 10056 MiB）
+
+三、Dev-300进度
+
+- Ep3500：300/300（completed；已完成）
+- Ep4000：300/300（completed；已完成）
+- Ep4500：300/300（completed；已完成）
+- Ep5000：300/300（completed；已完成）
+- Ep5500：300/300（completed；已完成）
+- Ep6000：300/300（completed；已完成）
+- 合计完成数量/1800：1800/1800（100.00%）
+- 当前测试速度：暂无（等待GPU/未运行）
+- 预计Dev-300完成时间：已完成
+
+四、C1筛选结果
+
+- Ep3500：Reward 0.799499，SR 54.67%，Latency 66.37 ms，SLE 0.4650
+- Ep4000：Reward 0.804037，SR 50.00%，Latency 63.84 ms，SLE 0.4282
+- Ep4500：Reward 0.793728，SR 54.00%，Latency 71.14 ms，SLE 0.4536
+- Ep5000：Reward 0.806703，SR 52.33%，Latency 64.91 ms，SLE 0.4469 ★C1入选
+- Ep5500：Reward 0.800549，SR 52.00%，Latency 66.88 ms，SLE 0.4417
+- Ep6000：Reward 0.805644，SR 50.67%，Latency 63.26 ms，SLE 0.4346
+- C1 最终选中：Ep5000（Reward 0.80670277，SR 52.33%，Latency 64.91 ms，SLE 0.446901；规则=最大Dev-300平均奖励，平局SR高→时延低→Ep小；未使用Val-Seen/SLE）
+
+五、Val-Seen进度
+
+- 选中checkpoint：Ep5000；任务进度：2272/2498（running）
+- 当前速度：18.33 tasks/min
+- 当前统计结果：暂定（2272/2498）：Reward 0.7999，SR 52.73%，单步时延 67.85 ms，SLE 0.4468（未完成前不是正式结果）
+- 预计 Val-Seen 完成时间：12.3 分钟（速率 18.33 tasks/min）
+
+六、整体状态
+
+- 当前异常情况：无
+- 自动检查及修正情况：RECOVERY_LOG事件条目=1；watchdog最近心跳=2027-01-01 12:23:18；ops心跳stage=val_seen
+- GitHub阶段性推送状态：{"last_stage": "Stage1_ddpg_a_dev300_c1", "last_commit": "236a1f43ec1cd0131d718572b9c077b52c12db53", "remote_verified": true, "time": "2027-01-01 10:29:21"}
+- 下一阶段计划：Val-Seen完成后自动聚合、七算法对比、图表、报告与分阶段GitHub推送
+- 预计全部完成时间：Val-Seen ETA：12.3 分钟（速率 18.33 tasks/min）；之后分析与推送约数十分钟
+
+================================================================================
+【K12-Joint-E-DDPG-A-Eval进度汇报】
+
+时间：2027-01-01 12:51:49（北京时间）
+
+一、当前阶段
+
+- 当前北京时间：2027-01-01 12:51:49
+- 当前执行阶段：Val-Seen 完成，正在分析聚合
+- 总体完成进度：4298/4298（100.00%；Dev-300 1800/1800 + Val-Seen 2498/2498）
+
+二、GPU资源
+
+GPU0：
+当前任务：其他任务（非本实验）
+- 利用率：88%
+- 显存使用/总显存：22272/32607 MiB（剩余 10335 MiB）
+
+GPU1：
+当前任务：其他任务（非本实验）
+- 利用率：89%
+- 显存使用/总显存：21974/32607 MiB（剩余 10633 MiB）
+
+GPU2：
+当前任务：其他任务（非本实验）
+- 利用率：91%
+- 显存使用/总显存：22712/32607 MiB（剩余 9895 MiB）
+
+三、Dev-300进度
+
+- Ep3500：300/300（completed；已完成）
+- Ep4000：300/300（completed；已完成）
+- Ep4500：300/300（completed；已完成）
+- Ep5000：300/300（completed；已完成）
+- Ep5500：300/300（completed；已完成）
+- Ep6000：300/300（completed；已完成）
+- 合计完成数量/1800：1800/1800（100.00%）
+- 当前测试速度：暂无（等待GPU/未运行）
+- 预计Dev-300完成时间：已完成
+
+四、C1筛选结果
+
+- Ep3500：Reward 0.799499，SR 54.67%，Latency 66.37 ms，SLE 0.4650
+- Ep4000：Reward 0.804037，SR 50.00%，Latency 63.84 ms，SLE 0.4282
+- Ep4500：Reward 0.793728，SR 54.00%，Latency 71.14 ms，SLE 0.4536
+- Ep5000：Reward 0.806703，SR 52.33%，Latency 64.91 ms，SLE 0.4469 ★C1入选
+- Ep5500：Reward 0.800549，SR 52.00%，Latency 66.88 ms，SLE 0.4417
+- Ep6000：Reward 0.805644，SR 50.67%，Latency 63.26 ms，SLE 0.4346
+- C1 最终选中：Ep5000（Reward 0.80670277，SR 52.33%，Latency 64.91 ms，SLE 0.446901；规则=最大Dev-300平均奖励，平局SR高→时延低→Ep小；未使用Val-Seen/SLE）
+
+五、Val-Seen进度
+
+- 选中checkpoint：Ep5000；任务进度：2498/2498（completed）
+- 当前速度：暂无（未运行/启动中）
+- 当前统计结果：Reward 0.798542，SR 51.5612%，单步时延 67.8561 ms，累积时延 3260.7562 ms，SLE 0.436891
+- 预计 Val-Seen 完成时间：已完成
+
+六、整体状态
+
+- 当前异常情况：ALERT Val-Seen analysis failed rc=2: {
+ "ok": false,
+ "algorithm": "ddpg_a",
+ "error": "KeyError: 'steps_resource_outputs_vary'",
+ "elapsed": 36.494136095047
+}
+；ALERT Val-Seen analysis failed rc=2: {
+ "ok": false,
+ "algorithm": "ddpg_a",
+ "error": "KeyError: 'steps_resource_outputs_vary'",
+ "elapsed": 36.1866569519043
+}
+；ALERT Val-Seen analysis failed rc=2: {
+ "ok": false,
+ "algorithm": "ddpg_a",
+ "error": "KeyError: 'steps_resource_outputs_vary'",
+ "elapsed": 34.373801469802856
+}
+
+- 自动检查及修正情况：RECOVERY_LOG事件条目=1；watchdog最近心跳=2027-01-01 12:48:19；ops心跳stage=val_analysis
+- GitHub阶段性推送状态：{"last_stage": "Stage1_ddpg_a_dev300_c1", "last_commit": "236a1f43ec1cd0131d718572b9c077b52c12db53", "remote_verified": true, "time": "2027-01-01 10:29:21"}
+- 下一阶段计划：Val-Seen完成后自动聚合、七算法对比、图表、报告与分阶段GitHub推送
+- 预计全部完成时间：Val-Seen ETA：已完成；之后分析与推送约数十分钟
+
+================================================================================
+【K12-Joint-E-DDPG-A-Eval进度汇报】
+
+时间：2027-01-01 12:55:44（北京时间）
+
+一、当前阶段
+
+- 当前北京时间：2027-01-01 12:55:44
+- 当前执行阶段：Val-Seen 完成，正在分析聚合
+- 总体完成进度：4298/4298（100.00%；Dev-300 1800/1800 + Val-Seen 2498/2498）
+
+二、GPU资源
+
+GPU0：
+当前任务：其他任务（非本实验）
+- 利用率：87%
+- 显存使用/总显存：22272/32607 MiB（剩余 10335 MiB）
+
+GPU1：
+当前任务：其他任务（非本实验）
+- 利用率：86%
+- 显存使用/总显存：21963/32607 MiB（剩余 10644 MiB）
+
+GPU2：
+当前任务：其他任务（非本实验）
+- 利用率：89%
+- 显存使用/总显存：22651/32607 MiB（剩余 9956 MiB）
+
+三、Dev-300进度
+
+- Ep3500：300/300（completed；已完成）
+- Ep4000：300/300（completed；已完成）
+- Ep4500：300/300（completed；已完成）
+- Ep5000：300/300（completed；已完成）
+- Ep5500：300/300（completed；已完成）
+- Ep6000：300/300（completed；已完成）
+- 合计完成数量/1800：1800/1800（100.00%）
+- 当前测试速度：暂无（等待GPU/未运行）
+- 预计Dev-300完成时间：已完成
+
+四、C1筛选结果
+
+- Ep3500：Reward 0.799499，SR 54.67%，Latency 66.37 ms，SLE 0.4650
+- Ep4000：Reward 0.804037，SR 50.00%，Latency 63.84 ms，SLE 0.4282
+- Ep4500：Reward 0.793728，SR 54.00%，Latency 71.14 ms，SLE 0.4536
+- Ep5000：Reward 0.806703，SR 52.33%，Latency 64.91 ms，SLE 0.4469 ★C1入选
+- Ep5500：Reward 0.800549，SR 52.00%，Latency 66.88 ms，SLE 0.4417
+- Ep6000：Reward 0.805644，SR 50.67%，Latency 63.26 ms，SLE 0.4346
+- C1 最终选中：Ep5000（Reward 0.80670277，SR 52.33%，Latency 64.91 ms，SLE 0.446901；规则=最大Dev-300平均奖励，平局SR高→时延低→Ep小；未使用Val-Seen/SLE）
+
+五、Val-Seen进度
+
+- 选中checkpoint：Ep5000；任务进度：2498/2498（completed）
+- 当前速度：暂无（未运行/启动中）
+- 当前统计结果：Reward 0.798542，SR 51.5612%，单步时延 67.8561 ms，累积时延 3260.7562 ms，SLE 0.436891
+- 预计 Val-Seen 完成时间：已完成
+
+六、整体状态
+
+- 当前异常情况：ALERT Val-Seen analysis failed rc=2: {
+ "ok": false,
+ "algorithm": "ddpg_a",
+ "error": "KeyError: 'steps_resource_outputs_vary'",
+ "elapsed": 34.59259653091431
+}
+；ALERT Val-Seen analysis failed rc=2: {
+ "ok": false,
+ "algorithm": "ddpg_a",
+ "error": "KeyError: 'steps_resource_outputs_vary'",
+ "elapsed": 38.020559787750244
+}
+；ALERT Val-Seen analysis failed rc=2: {
+ "ok": false,
+ "algorithm": "ddpg_a",
+ "error": "KeyError: 'steps_resource_outputs_vary'",
+ "elapsed": 36.76739978790283
+}
+
+- 自动检查及修正情况：RECOVERY_LOG事件条目=1；watchdog最近心跳=2027-01-01 12:53:19；ops心跳stage=val_analysis
+- GitHub阶段性推送状态：{"last_stage": "Stage1_ddpg_a_dev300_c1", "last_commit": "236a1f43ec1cd0131d718572b9c077b52c12db53", "remote_verified": true, "time": "2027-01-01 10:29:21"}
+- 下一阶段计划：Val-Seen完成后自动聚合、七算法对比、图表、报告与分阶段GitHub推送
+- 预计全部完成时间：Val-Seen ETA：已完成；之后分析与推送约数十分钟
+
+================================================================================
+【K12-Joint-E-DDPG-A-Eval进度汇报】
+
+时间：2027-01-01 12:56:05（北京时间）
+
+一、当前阶段
+
+- 当前北京时间：2027-01-01 12:56:05
+- 当前执行阶段：Val-Seen 完成，正在分析聚合
+- 总体完成进度：4298/4298（100.00%；Dev-300 1800/1800 + Val-Seen 2498/2498）
+
+二、GPU资源
+
+GPU0：
+当前任务：其他任务（非本实验）
+- 利用率：89%
+- 显存使用/总显存：22275/32607 MiB（剩余 10332 MiB）
+
+GPU1：
+当前任务：其他任务（非本实验）
+- 利用率：91%
+- 显存使用/总显存：21895/32607 MiB（剩余 10712 MiB）
+
+GPU2：
+当前任务：其他任务（非本实验）
+- 利用率：86%
+- 显存使用/总显存：22721/32607 MiB（剩余 9886 MiB）
+
+三、Dev-300进度
+
+- Ep3500：300/300（completed；已完成）
+- Ep4000：300/300（completed；已完成）
+- Ep4500：300/300（completed；已完成）
+- Ep5000：300/300（completed；已完成）
+- Ep5500：300/300（completed；已完成）
+- Ep6000：300/300（completed；已完成）
+- 合计完成数量/1800：1800/1800（100.00%）
+- 当前测试速度：暂无（等待GPU/未运行）
+- 预计Dev-300完成时间：已完成
+
+四、C1筛选结果
+
+- Ep3500：Reward 0.799499，SR 54.67%，Latency 66.37 ms，SLE 0.4650
+- Ep4000：Reward 0.804037，SR 50.00%，Latency 63.84 ms，SLE 0.4282
+- Ep4500：Reward 0.793728，SR 54.00%，Latency 71.14 ms，SLE 0.4536
+- Ep5000：Reward 0.806703，SR 52.33%，Latency 64.91 ms，SLE 0.4469 ★C1入选
+- Ep5500：Reward 0.800549，SR 52.00%，Latency 66.88 ms，SLE 0.4417
+- Ep6000：Reward 0.805644，SR 50.67%，Latency 63.26 ms，SLE 0.4346
+- C1 最终选中：Ep5000（Reward 0.80670277，SR 52.33%，Latency 64.91 ms，SLE 0.446901；规则=最大Dev-300平均奖励，平局SR高→时延低→Ep小；未使用Val-Seen/SLE）
+
+五、Val-Seen进度
+
+- 选中checkpoint：Ep5000；任务进度：2498/2498（completed）
+- 当前速度：暂无（未运行/启动中）
+- 当前统计结果：Reward 0.798542，SR 51.5612%，单步时延 67.8561 ms，累积时延 3260.7562 ms，SLE 0.436891
+- 预计 Val-Seen 完成时间：已完成
+
+六、整体状态
+
+- 当前异常情况：ALERT Val-Seen analysis failed rc=2: {
+ "ok": false,
+ "algorithm": "ddpg_a",
+ "error": "KeyError: 'steps_resource_outputs_vary'",
+ "elapsed": 34.59259653091431
+}
+；ALERT Val-Seen analysis failed rc=2: {
+ "ok": false,
+ "algorithm": "ddpg_a",
+ "error": "KeyError: 'steps_resource_outputs_vary'",
+ "elapsed": 38.020559787750244
+}
+；ALERT Val-Seen analysis failed rc=2: {
+ "ok": false,
+ "algorithm": "ddpg_a",
+ "error": "KeyError: 'steps_resource_outputs_vary'",
+ "elapsed": 36.76739978790283
+}
+
+- 自动检查及修正情况：RECOVERY_LOG事件条目=2；watchdog最近心跳=2027-01-01 12:53:19；ops心跳stage=val_analysis
+- GitHub阶段性推送状态：{"last_stage": "Stage1_ddpg_a_dev300_c1", "last_commit": "236a1f43ec1cd0131d718572b9c077b52c12db53", "remote_verified": true, "time": "2027-01-01 10:29:21"}
+- 下一阶段计划：Val-Seen完成后自动聚合、七算法对比、图表、报告与分阶段GitHub推送
+- 预计全部完成时间：Val-Seen ETA：已完成；之后分析与推送约数十分钟
+
+================================================================================

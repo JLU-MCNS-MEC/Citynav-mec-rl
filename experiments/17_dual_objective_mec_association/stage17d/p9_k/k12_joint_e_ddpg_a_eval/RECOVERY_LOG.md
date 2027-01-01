@@ -17,3 +17,6 @@
 ## 2027-01-01 12:58 K12-Joint-E-DDPG-A-Eval report/audit field fixes after Val-Seen analysis
 - Found in generated Val-Seen summary: `checkpoint_sha256` was null because c1_selected_checkpoint.json uses key `selected_checkpoint_sha256`; worker row validation had used the correct SHA (all 2498 rows verified), only summary/out metadata field lookup was wrong. Fixed to read `selected_checkpoint_sha256` with fallback and regenerated analysis outputs.
 - `evaluation_audit.json` check `zero_constraint_violations` incorrectly included `step_level_projection` (11654 active projection steps) and would fail despite zero actual violations (deadline/energy/invalid/oob/candidate-illegal/index-mismatch all 0). Corrected the check to actual violation counters and made `all_passed` derived from checks; projection/active constraint counts remain truthfully recorded. Raw Val-Seen journal/step log untouched; analysis-only rerun.
+
+## 2027-01-01 13:00 K12-Joint-E-DDPG-A-Eval a_compare7.py boolean subtraction fix
+- First run failed at paired task-level CSV write with `numpy boolean subtract not supported` on success indicator diff. Fixed to integer indicator difference; rerun reads same raw records; no data or metric changes.

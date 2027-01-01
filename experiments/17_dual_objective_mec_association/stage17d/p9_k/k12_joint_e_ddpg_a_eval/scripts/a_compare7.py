@@ -456,7 +456,7 @@ def main():
                    "ddpg_a_success": bool(SA[i]), "ddpg_success": bool(SD[i]), "both_success": bool(cs[i]),
                    "only_ddpg_a_success": bool(SA[i] and not SD[i]), "only_ddpg_success": bool(SD[i] and not SA[i]),
                    "ddpg_a_reward": float(RA[i]), "ddpg_reward": float(RD[i]), "reward_diff_a_minus_d": float(RA[i] - RD[i]),
-                   "ddpg_a_success_indicator": float(SA[i]), "ddpg_success_indicator": float(SD[i]), "success_diff_a_minus_d": float(SA[i] - SD[i]),
+                   "ddpg_a_success_indicator": float(SA[i]), "ddpg_success_indicator": float(SD[i]), "success_diff_a_minus_d": float(int(SA[i]) - int(SD[i])),
                    "ddpg_a_sle_contrib": float(SLA[i]), "ddpg_sle_contrib": float(SLD[i]), "sle_diff_a_minus_d": float(SLA[i] - SLD[i]),
                    "ddpg_a_total_energy_j": float(EA[i]), "ddpg_total_energy_j": float(ED[i]), "total_energy_diff_a_minus_d": float(EA[i] - ED[i]),
                    "ddpg_a_transmission_energy_j": float(TXA[i]), "ddpg_transmission_energy_j": float(TXD[i]), "transmission_energy_diff_a_minus_d": float(TXA[i] - TXD[i]),
