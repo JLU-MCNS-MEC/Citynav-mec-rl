@@ -161,7 +161,12 @@ def reporter_text():
         glines.append(f"- 显存使用/总显存：{fmt(used,0)}/{fmt(total,0)} MiB（剩余 {fmt(free,0)} MiB）")
     # alerts / recovery
     alerts = []
-    for a in (st.get("alerts") or [])[-3:]: alerts.append(str(a.get("msg", a)))
+    _sel_ok = bool(st.get("selected_episode") or (dc.DEV / "c1_selected_checkpoint.json").exists())
+    for a in (st.get("alerts") or [])[-3:]:
+        msg_a = str(a.get("msg", a))
+        if _sel_ok and "C1 selection failed" in msg_a: continue
+        if st.get("analysis_done") and "Val-Seen analysis failed" in msg_a: continue
+        alerts.append(msg_a)
     for a in ([wd.get("alerts")] if isinstance(wd.get("alerts"), list) else []): pass
     wda = wd.get("alerts") if isinstance(wd, dict) else None
     if isinstance(wda, list) and wda: alerts.extend([str(x) for x in wda[-3:]])

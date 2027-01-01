@@ -52,7 +52,7 @@ def main():
     special = comp.get("special_ddpg_a_vs_ddpg", {}) or {}
     paired = comp.get("paired_ddpg_a_vs_ddpg", {}) or {}
     beh = comp.get("behavior", {}) or {}
-    mech = comp.get("candidate_resource_mechanism_analysis.json", {}) or comp.get("candidate_mechanism", {}) or {}
+    mech = comp.get("candidate_mechanism", {}) or R(dc.DATA / "candidate_resource_mechanism_analysis.json", {}) or {}
     par = comp.get("pareto", {}) or R(dc.DATA / "seven_algo_pareto_analysis.json", {}) or {}
     train_last = {r["algorithm"]: r for r in readcsv(dc.DATA / "training_last500_7algos.csv")}
     plots = R(dc.PLOTS / "figures_manifest.json", {}) or {}

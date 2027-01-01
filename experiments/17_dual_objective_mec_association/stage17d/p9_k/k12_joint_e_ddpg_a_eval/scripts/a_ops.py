@@ -63,6 +63,8 @@ def tail_log(path, n=30):
 def init_state():
     st = dc.read_json(STATE_PATH, None)
     if isinstance(st, dict) and isinstance(st.get("jobs"), dict):
+        if st.get("selected_episode") or (dc.DEV / "c1_selected_checkpoint.json").exists():
+            st["alerts"] = [a for a in (st.get("alerts") or []) if "C1 selection failed" not in str(a.get("msg", ""))]
         return st
     st = {"experiment": dc.EXP, "time": now(), "started": now(), "jobs": {}, "events": [],
           "stage": "dev300", "selected_episode": None, "select_attempts": 0,
@@ -263,6 +265,7 @@ def step_once(st):
                 with open(dc.LOGS / "a_select.log", "w", encoding="utf-8") as f:
                     f.write(r.stdout + "\n" + r.stderr)
                 if r.returncode == 0:
+                    st["alerts"] = []  # resolved transient selection failures
                     add_event(st, f"C1 selection completed: {r.stdout.strip()[-400:]}")
                 else:
                     add_event(st, f"ALERT C1 selection failed rc={r.returncode}: {(r.stderr or r.stdout)[-500:]}", alert=True)

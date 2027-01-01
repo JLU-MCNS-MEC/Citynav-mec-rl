@@ -1,0 +1,65 @@
+{
+  "algorithm": "ddpg_a",
+  "task_equal": {
+    "mean_power_w": 0.19405806105520773,
+    "mean_bandwidth_mhz": 9.598039896546457,
+    "joint_sat95": 0.778455408474817,
+    "joint_exact_max": 0.3873445223274406,
+    "mean_uplink_latency_ms": 55.745735348310056
+  },
+  "step_level_exact": {
+    "mean_power_w": 0.19415344910111504,
+    "mean_bandwidth_mhz": 9.65991406858036,
+    "joint_sat95": 0.7972093515846329,
+    "power_sat95": 0.9215388281394795,
+    "bandwidth_sat95": 0.8740395562498345
+  },
+  "energy_task_equal_all": {
+    "mean_task_total_energy_j": 20223.96296506856,
+    "max_task_total_energy_j": 55335.46471140755,
+    "mean_success_task_energy_j": 12516.206591187736,
+    "mean_failure_task_energy_j": 28428.582972968143,
+    "mean_transmission_energy_j": 0.8305456508211562,
+    "mean_hovering_energy_j": 884.5991360338583,
+    "mean_encoding_energy_j": 8.69164317908855,
+    "mean_service_energy_j": 894.1254638804814,
+    "mean_motion_energy_j": 19329.837501188074,
+    "transmission_energy_share": 4.106740366641789e-05,
+    "motion_energy_share": 0.9557888102631099,
+    "min_remaining_energy_j": 304664.5352885904,
+    "mean_battery_usage_ratio": 0.056177674902968225,
+    "max_battery_usage_ratio": 0.1537096241983543
+  },
+  "constraints": {
+    "power_oob_steps_step_level": 0,
+    "bandwidth_oob_steps_step_level": 0,
+    "power_bandwidth_oob_steps_task_sum": 0,
+    "invalid_mec_action_count": 0,
+    "projection_flag_steps": 11654,
+    "resource_constraint_active_steps": 18867,
+    "candidate_energy_infeasible_events": 0,
+    "candidate_deadline_infeasible_events": 0,
+    "energy_budget_violation_count": 0,
+    "energy_budget_violation_tasks": 0,
+    "energy_related_failure_tasks": 0,
+    "deadline_violation_count": 0,
+    "no_feasible_mec_count_task_sum": 0,
+    "step_deadline_invalid": 0,
+    "step_energy_invalid": 0,
+    "step_coverage_invalid": 0,
+    "step_level_projection": 11654,
+    "step_level_resource_constraint_active": 18867,
+    "candidate_resource_illegal_steps": 0,
+    "resource_index_mismatch_steps": 0
+  },
+  "candidate_resource_diagnostics_summary": {
+    "candidate_power_std_across_feasible_mean_w": 0.031086464410275738,
+    "candidate_power_range_across_feasible_mean_w": 0.08298819714262495,
+    "candidate_bandwidth_std_across_feasible_mean_hz": 448193.9726160299,
+    "candidate_bandwidth_range_across_feasible_mean_hz": 1331390.9358150864,
+    "fraction_steps_resource_outputs_vary": 1.0,
+    "selected_is_max_power_node_fraction": 0.37239005533638697,
+    "selected_is_max_bandwidth_node_fraction": 0.40237231592046385
+  },
+  "note": "All metrics computed from raw Val-Seen task journal and step log; no fixed-resource/counterfactual experiments."
+}
