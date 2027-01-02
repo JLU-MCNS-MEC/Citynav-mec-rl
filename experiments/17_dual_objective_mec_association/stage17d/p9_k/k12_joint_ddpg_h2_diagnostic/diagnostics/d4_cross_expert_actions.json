@@ -1,0 +1,1132 @@
+{
+  "time": "2027-01-02 10:31:50",
+  "scope": "D4_cross_expert_action_equivalence",
+  "D4": {
+    "n_states": 2160,
+    "n_episodes": 36,
+    "selected_expert_action_matches_historical_nav_fraction": 1.0,
+    "reconstruction_consistency": {
+      "0": {
+        "state_max_abs_diff": 0.0,
+        "reward_max_abs_diff": 0.0,
+        "latency_max_abs_diff": 0.0,
+        "remaining_energy_max_abs_diff": 0.0,
+        "nav_action_mismatches": 0,
+        "expert_action_mismatches": 0,
+        "terminal_mismatches": 0,
+        "original_pollution_events": 0
+      },
+      "1": {
+        "state_max_abs_diff": 0.0,
+        "reward_max_abs_diff": 0.0,
+        "latency_max_abs_diff": 0.0,
+        "remaining_energy_max_abs_diff": 0.0,
+        "nav_action_mismatches": 0,
+        "expert_action_mismatches": 0,
+        "terminal_mismatches": 0,
+        "original_pollution_events": 0
+      },
+      "2": {
+        "state_max_abs_diff": 0.0,
+        "reward_max_abs_diff": 0.0,
+        "latency_max_abs_diff": 0.0,
+        "remaining_energy_max_abs_diff": 0.0,
+        "nav_action_mismatches": 0,
+        "expert_action_mismatches": 0,
+        "terminal_mismatches": 0,
+        "original_pollution_events": 0
+      }
+    },
+    "reconstruction_vs_diag1_regret_exp_max_abs_diff_ms": 6.679252294361504e-06,
+    "expert_action_agreement_matrix": {
+      "experts": [
+        "small",
+        "medium",
+        "ts",
+        "tm",
+        "large"
+      ],
+      "matrix": [
+        [
+          1.0,
+          0.9671296296296297,
+          0.9597222222222223,
+          0.9518518518518518,
+          0.9564814814814815
+        ],
+        [
+          0.9671296296296297,
+          1.0,
+          0.9601851851851851,
+          0.9537037037037037,
+          0.9643518518518519
+        ],
+        [
+          0.9597222222222223,
+          0.9601851851851851,
+          1.0,
+          0.9726851851851852,
+          0.9736111111111111
+        ],
+        [
+          0.9518518518518518,
+          0.9537037037037037,
+          0.9726851851851852,
+          1.0,
+          0.9740740740740741
+        ],
+        [
+          0.9564814814814815,
+          0.9643518518518519,
+          0.9736111111111111,
+          0.9740740740740741,
+          1.0
+        ]
+      ]
+    },
+    "all_five_experts_same_action_fraction": 0.9254629629629629,
+    "at_least_two_experts_agree_fraction": 1.0,
+    "distinct_action_count_distribution": {
+      "1": 0.9254629629629629,
+      "2": 0.07407407407407407,
+      "3": 0.000462962962962963,
+      "4": 0.0,
+      "5": 0.0
+    },
+    "n_experts_matching_selected_action_distribution": {
+      "1": 0.005555555555555556,
+      "2": 0.0125,
+      "3": 0.020833333333333332,
+      "4": 0.03564814814814815,
+      "5": 0.9254629629629629
+    },
+    "same_expert_regret_ms": {
+      "n": 2160,
+      "mean": 15.212190547450458,
+      "std": 33.31440349380584,
+      "median": 0.0,
+      "p75": 7.0275368334215536,
+      "p90": 66.41172733022614,
+      "p95": 93.78054741735643,
+      "p99": 138.48217722669074,
+      "max": 243.1012566110647
+    },
+    "same_action_regret_ms": {
+      "n": 2160,
+      "mean": 41.385180113807436,
+      "std": 48.017141197365426,
+      "median": 24.187158155287953,
+      "p75": 66.2211665720847,
+      "p90": 113.02736390443235,
+      "p95": 141.75594646680096,
+      "p99": 195.72945861221493,
+      "max": 250.90738719580855
+    },
+    "same_action_vs_same_expert_candidate_set": {
+      "additional_optimization_headroom_ms": 26.172989566356975,
+      "median_additional_headroom_ms": 13.290863995936828,
+      "fraction_states_same_action_min_strictly_lower_than_same_expert_min": 0.6828703703703703,
+      "fraction_states_same_action_candidate_set_larger": 0.9944444444444445,
+      "fraction_states_same_action_regret_strictly_higher": 0.6828703703703703,
+      "mean_n_exp": 1.9777777777777779,
+      "mean_n_act": 9.529166666666667,
+      "max_n_act": 10,
+      "note": "同动作候选集是同专家候选集的超集（因同专家两者导航动作本就相同）；两者regret以各自候选集最小值为参考，因此regret_action >= regret_expert恒成立，差值即更大候选集带来的额外优化空间，而非策略变差。"
+    },
+    "by_nav_action": {
+      "STOP": {
+        "n_states": 19,
+        "fraction": 0.008796296296296297,
+        "same_regret_ms": {
+          "n": 19,
+          "mean": 44.39199435515457,
+          "std": 49.074208073884655,
+          "median": 20.696773749302736,
+          "p75": 73.57086114872685,
+          "p90": 99.80342856693774,
+          "p95": 113.07202214271767,
+          "p99": 172.2158114932053,
+          "max": 187.00175883082716
+        },
+        "same_expert_regret_ms": {
+          "n": 19,
+          "mean": 18.740886228829964,
+          "std": 28.202160463749777,
+          "median": 0.0,
+          "p75": 35.4501088022283,
+          "p90": 48.0651074497346,
+          "p95": 65.85781081174862,
+          "p99": 97.05764772646987,
+          "max": 104.85760695515015
+        },
+        "same_action_hit_fraction": 0.2631578947368421
+      },
+      "Forward": {
+        "n_states": 1962,
+        "fraction": 0.9083333333333333,
+        "same_regret_ms": {
+          "n": 1962,
+          "mean": 41.409641343423004,
+          "std": 48.07075119020397,
+          "median": 24.336971144538236,
+          "p75": 66.22321955627594,
+          "p90": 110.7621883362217,
+          "p95": 141.69657362437252,
+          "p99": 197.57213036539534,
+          "max": 250.90738719580855
+        },
+        "same_expert_regret_ms": {
+          "n": 1962,
+          "mean": 15.143947361486953,
+          "std": 33.30288429799533,
+          "median": 0.0,
+          "p75": 6.533842721474377,
+          "p90": 66.2891954304864,
+          "p95": 92.70710243676993,
+          "p99": 139.4733065170262,
+          "max": 243.1012566110647
+        },
+        "same_action_hit_fraction": 0.2543323139653415
+      },
+      "Turn Left": {
+        "n_states": 80,
+        "fraction": 0.037037037037037035,
+        "same_regret_ms": {
+          "n": 80,
+          "mean": 31.926671388703916,
+          "std": 42.27565352508327,
+          "median": 12.79789937598484,
+          "p75": 38.11715229470035,
+          "p90": 104.84808522854232,
+          "p95": 120.48210678621524,
+          "p99": 155.02962334712487,
+          "max": 169.9578446504412
+        },
+        "same_expert_regret_ms": {
+          "n": 80,
+          "mean": 13.406613147226405,
+          "std": 30.76831311640628,
+          "median": 0.0,
+          "p75": 5.886817975161726,
+          "p90": 50.954353195054985,
+          "p95": 92.75422797388808,
+          "p99": 130.62460554180817,
+          "max": 139.14565854659347
+        },
+        "same_action_hit_fraction": 0.2125
+      },
+      "Turn Right": {
+        "n_states": 99,
+        "fraction": 0.04583333333333333,
+        "same_regret_ms": {
+          "n": 99,
+          "mean": 47.966577032160494,
+          "std": 49.854044238367166,
+          "median": 29.022471696244573,
+          "p75": 69.8659390706741,
+          "p90": 130.48433273843347,
+          "p95": 157.59331059285495,
+          "p99": 179.06800455984907,
+          "max": 182.79048258382863
+        },
+        "same_expert_regret_ms": {
+          "n": 99,
+          "mean": 17.346474435653576,
+          "std": 36.160598490169214,
+          "median": 0.0,
+          "p75": 16.062115892312328,
+          "p90": 71.67090524736314,
+          "p95": 105.80842265325144,
+          "p99": 137.81078367355775,
+          "max": 164.09822344067803
+        },
+        "same_action_hit_fraction": 0.1919191919191919
+      }
+    },
+    "by_progress_bin": {
+      "0-25%": {
+        "n_states": 517,
+        "same_regret_ms": {
+          "n": 517,
+          "mean": 39.21028566465345,
+          "std": 47.36956021895824,
+          "median": 20.6811870666536,
+          "p75": 63.512640334036725,
+          "p90": 113.78129405037461,
+          "p95": 138.0877638375746,
+          "p99": 182.52193891425426,
+          "max": 237.07262180269754
+        },
+        "same_expert_regret_ms": {
+          "n": 517,
+          "mean": 13.594091123632348,
+          "std": 32.49109349226727,
+          "median": 0.0,
+          "p75": 0.0,
+          "p90": 58.66941472279585,
+          "p95": 91.70021287205132,
+          "p99": 134.4090272227708,
+          "max": 237.07262180269754
+        }
+      },
+      "25-50%": {
+        "n_states": 535,
+        "same_regret_ms": {
+          "n": 535,
+          "mean": 41.38914634559445,
+          "std": 44.737397767894926,
+          "median": 26.541233896218948,
+          "p75": 61.51284637994519,
+          "p90": 104.90389188570641,
+          "p95": 138.004090903901,
+          "p99": 183.93671842054147,
+          "max": 250.90738719580855
+        },
+        "same_expert_regret_ms": {
+          "n": 535,
+          "mean": 15.754048544661908,
+          "std": 31.75674493809843,
+          "median": 0.0,
+          "p75": 18.343007973525342,
+          "p90": 61.836319601215024,
+          "p95": 94.15745620131676,
+          "p99": 136.44219269908666,
+          "max": 198.92308366344957
+        }
+      },
+      "50-75%": {
+        "n_states": 542,
+        "same_regret_ms": {
+          "n": 542,
+          "mean": 39.19923050201657,
+          "std": 47.75376224341058,
+          "median": 25.366954232940753,
+          "p75": 62.73398833835576,
+          "p90": 107.60600523932561,
+          "p95": 143.736518269881,
+          "p99": 198.26872608671576,
+          "max": 244.25759057224346
+        },
+        "same_expert_regret_ms": {
+          "n": 542,
+          "mean": 15.148463600217337,
+          "std": 33.402461606552876,
+          "median": 0.0,
+          "p75": 3.9729790904874864,
+          "p90": 66.48929423178599,
+          "p95": 92.61269394381662,
+          "p99": 146.9216672145509,
+          "max": 243.1012566110647
+        }
+      },
+      "75-100%": {
+        "n_states": 566,
+        "same_regret_ms": {
+          "n": 566,
+          "mean": 45.461298816629366,
+          "std": 51.46126183298648,
+          "median": 27.9889807929931,
+          "p75": 71.26879251567114,
+          "p90": 122.3286643462288,
+          "p95": 146.89228930319604,
+          "p99": 204.63658867211987,
+          "max": 247.8196791045238
+        },
+        "same_expert_regret_ms": {
+          "n": 566,
+          "mean": 16.239051641100964,
+          "std": 35.29576965189302,
+          "median": 0.0,
+          "p75": 7.068612770335633,
+          "p90": 72.4780316820366,
+          "p95": 93.36990671311105,
+          "p99": 147.66405761156787,
+          "max": 240.09364781249258
+        }
+      }
+    },
+    "by_map": {
+      "birmingham_block_1": {
+        "n_states": 226,
+        "same_regret_ms": {
+          "n": 226,
+          "mean": 29.39970774660162,
+          "std": 36.03810824596851,
+          "median": 16.375725842321742,
+          "p75": 56.37246610615117,
+          "p90": 76.11680605616203,
+          "p95": 100.84201204657974,
+          "p99": 146.5794673685025,
+          "max": 167.27378135739593
+        }
+      },
+      "birmingham_block_11": {
+        "n_states": 11,
+        "same_regret_ms": {
+          "n": 11,
+          "mean": 10.450221981948834,
+          "std": 12.647497951550639,
+          "median": 7.455577397857844,
+          "p75": 8.345324506317883,
+          "p90": 11.544525302535504,
+          "p95": 30.658602822289534,
+          "p99": 45.94986483809277,
+          "max": 49.772680342043564
+        }
+      },
+      "birmingham_block_12": {
+        "n_states": 68,
+        "same_regret_ms": {
+          "n": 68,
+          "mean": 17.872209991936813,
+          "std": 22.830936210391776,
+          "median": 10.784257799155359,
+          "p75": 21.736743002406207,
+          "p90": 38.31850792665956,
+          "p95": 72.97744038382146,
+          "p99": 98.94195099079786,
+          "max": 112.90046472985509
+        }
+      },
+      "birmingham_block_13": {
+        "n_states": 66,
+        "same_regret_ms": {
+          "n": 66,
+          "mean": 3.2280886322714735,
+          "std": 4.757392995495804,
+          "median": 1.2403442999499035,
+          "p75": 5.853917264424231,
+          "p90": 8.605960899529226,
+          "p95": 9.923923577625795,
+          "p99": 22.62141984964684,
+          "max": 23.294589166434733
+        }
+      },
+      "birmingham_block_4": {
+        "n_states": 116,
+        "same_regret_ms": {
+          "n": 116,
+          "mean": 52.624585590664694,
+          "std": 44.05999869721106,
+          "median": 43.20374698993112,
+          "p75": 68.09551486782485,
+          "p90": 104.56134005642191,
+          "p95": 158.32649418871512,
+          "p99": 195.70367802925728,
+          "max": 196.48791275292763
+        }
+      },
+      "birmingham_block_7": {
+        "n_states": 11,
+        "same_regret_ms": {
+          "n": 11,
+          "mean": 45.508033348010706,
+          "std": 42.994651231031064,
+          "median": 27.911150795701246,
+          "p75": 83.46244163332771,
+          "p90": 98.53988396988464,
+          "p95": 109.65899218929003,
+          "p99": 118.55427876481436,
+          "max": 120.77810040869542
+        }
+      },
+      "birmingham_block_9": {
+        "n_states": 73,
+        "same_regret_ms": {
+          "n": 73,
+          "mean": 40.655510625299115,
+          "std": 50.73308913317851,
+          "median": 27.029155959316334,
+          "p75": 51.86598479716416,
+          "p90": 133.35844607991086,
+          "p95": 149.2960392564151,
+          "p99": 193.47876223594292,
+          "max": 210.1339138490977
+        }
+      },
+      "cambridge_block_12": {
+        "n_states": 275,
+        "same_regret_ms": {
+          "n": 275,
+          "mean": 57.69811924275291,
+          "std": 54.00230830505367,
+          "median": 54.27745331439894,
+          "p75": 97.40596180083922,
+          "p90": 135.52100718201137,
+          "p95": 158.8894922792409,
+          "p99": 199.4810285207971,
+          "max": 240.09364781249258
+        }
+      },
+      "cambridge_block_17": {
+        "n_states": 18,
+        "same_regret_ms": {
+          "n": 18,
+          "mean": 6.774896851151353,
+          "std": 14.091029614122073,
+          "median": 0.0,
+          "p75": 5.600923383540325,
+          "p90": 18.682185504471427,
+          "p95": 44.55080226092848,
+          "p99": 47.09087552351303,
+          "max": 47.72589383915917
+        }
+      },
+      "cambridge_block_18": {
+        "n_states": 29,
+        "same_regret_ms": {
+          "n": 29,
+          "mean": 23.98969556950316,
+          "std": 30.70453879036239,
+          "median": 14.051273449434177,
+          "p75": 34.24979715879018,
+          "p90": 62.35263909797823,
+          "p95": 82.52251378173702,
+          "p99": 109.76296276258012,
+          "max": 119.4747567941734
+        }
+      },
+      "cambridge_block_20": {
+        "n_states": 146,
+        "same_regret_ms": {
+          "n": 146,
+          "mean": 22.861439001026092,
+          "std": 23.39182087575365,
+          "median": 24.00386331971895,
+          "p75": 30.473983850645478,
+          "p90": 60.2716410375516,
+          "p95": 77.5369592090575,
+          "p99": 88.3316171489777,
+          "max": 96.19397321536607
+        }
+      },
+      "cambridge_block_21": {
+        "n_states": 375,
+        "same_regret_ms": {
+          "n": 375,
+          "mean": 47.698979313254945,
+          "std": 54.258203708342634,
+          "median": 26.430249768768505,
+          "p75": 73.21031694642805,
+          "p90": 132.55213612802967,
+          "p95": 164.60144358538847,
+          "p99": 216.1892416725079,
+          "max": 247.8196791045238
+        }
+      },
+      "cambridge_block_23": {
+        "n_states": 18,
+        "same_regret_ms": {
+          "n": 18,
+          "mean": 31.239233242207906,
+          "std": 28.57922110133306,
+          "median": 18.38435808700718,
+          "p75": 52.157643912497676,
+          "p90": 66.75811729243613,
+          "p95": 73.8884189410364,
+          "p99": 92.65905802446284,
+          "max": 97.3517177953195
+        }
+      },
+      "cambridge_block_28": {
+        "n_states": 504,
+        "same_regret_ms": {
+          "n": 504,
+          "mean": 43.7883031207172,
+          "std": 48.221819600013205,
+          "median": 30.148282316155537,
+          "p75": 72.30859459532488,
+          "p90": 117.02170434317846,
+          "p95": 137.24598607383493,
+          "p99": 181.04848317813696,
+          "max": 250.90738719580855
+        }
+      },
+      "cambridge_block_33": {
+        "n_states": 81,
+        "same_regret_ms": {
+          "n": 81,
+          "mean": 65.98120627540098,
+          "std": 49.67892272246033,
+          "median": 60.20094791198841,
+          "p75": 100.86215198913357,
+          "p90": 136.6736719117724,
+          "p95": 155.99787414614528,
+          "p99": 171.2845864182432,
+          "max": 174.0898785044568
+        }
+      },
+      "cambridge_block_4": {
+        "n_states": 16,
+        "same_regret_ms": {
+          "n": 16,
+          "mean": 32.82382658265215,
+          "std": 25.66541383825701,
+          "median": 30.651292204276377,
+          "p75": 31.74474601460127,
+          "p90": 56.7919810030595,
+          "p95": 80.74051075779781,
+          "p99": 103.06696267071301,
+          "max": 108.64857564894183
+        }
+      },
+      "cambridge_block_7": {
+        "n_states": 40,
+        "same_regret_ms": {
+          "n": 40,
+          "mean": 41.782651553754974,
+          "std": 48.10114279459577,
+          "median": 28.998574753020456,
+          "p75": 32.42079616609615,
+          "p90": 107.63747899541974,
+          "p95": 145.7635553952783,
+          "p99": 211.4872748288192,
+          "max": 244.25759057224346
+        }
+      },
+      "cambridge_block_9": {
+        "n_states": 87,
+        "same_regret_ms": {
+          "n": 87,
+          "mean": 40.797132677262866,
+          "std": 58.03728775880817,
+          "median": 16.04820182098303,
+          "p75": 56.388789739208164,
+          "p90": 116.947274435236,
+          "p95": 162.1396761085235,
+          "p99": 230.78532384014974,
+          "max": 237.07262180269754
+        }
+      }
+    },
+    "by_expert_selected": {
+      "small": {
+        "n_states": 493,
+        "same_regret_ms": {
+          "n": 493,
+          "mean": 42.97935746844941,
+          "std": 47.09323132949041,
+          "median": 23.531622992891073,
+          "p75": 67.80259869400643,
+          "p90": 114.06185565049805,
+          "p95": 138.2122923747054,
+          "p99": 193.94722966179128,
+          "max": 240.36041752189146
+        }
+      },
+      "medium": {
+        "n_states": 440,
+        "same_regret_ms": {
+          "n": 440,
+          "mean": 42.18050905409645,
+          "std": 48.157696518828516,
+          "median": 24.70088436923406,
+          "p75": 72.16700011188844,
+          "p90": 117.17926677714185,
+          "p95": 136.69376660803735,
+          "p99": 181.11370158057122,
+          "max": 237.07262180269754
+        }
+      },
+      "ts": {
+        "n_states": 734,
+        "same_regret_ms": {
+          "n": 734,
+          "mean": 25.946786753137037,
+          "std": 35.09228944628705,
+          "median": 13.406092819161508,
+          "p75": 35.069317019354095,
+          "p90": 67.69844594431312,
+          "p95": 94.75739693898612,
+          "p99": 165.8446757893708,
+          "max": 244.25759057224346
+        }
+      },
+      "tm": {
+        "n_states": 170,
+        "same_regret_ms": {
+          "n": 170,
+          "mean": 66.9403037107801,
+          "std": 52.93805671892665,
+          "median": 61.24720163165039,
+          "p75": 102.18614016801254,
+          "p90": 143.29190577499452,
+          "p95": 165.91094223934374,
+          "p99": 189.73381109383024,
+          "max": 240.09364781249258
+        }
+      },
+      "large": {
+        "n_states": 323,
+        "same_regret_ms": {
+          "n": 323,
+          "mean": 59.50138923356304,
+          "std": 58.160245188532556,
+          "median": 42.47336471134373,
+          "p75": 96.9917868969275,
+          "p90": 142.7021979690945,
+          "p95": 172.67453778849537,
+          "p99": 235.01502977777292,
+          "max": 250.90738719580855
+        }
+      }
+    },
+    "nav_action_mapping": {
+      "0": "STOP",
+      "1": "Forward",
+      "2": "Turn Left",
+      "3": "Turn Right"
+    },
+    "same_expert_hit_fraction": 0.7097222222222223,
+    "same_action_hit_fraction": 0.25,
+    "by_success": {
+      "success": {
+        "n": 509,
+        "mean": 30.916648766726695,
+        "std": 41.58623548859753,
+        "median": 10.924133668929265,
+        "p75": 51.76969948558089,
+        "p90": 86.65217897444688,
+        "p95": 120.65610448728822,
+        "p99": 164.19084156176578,
+        "max": 244.25759057224346
+      },
+      "failure": {
+        "n": 1651,
+        "mean": 44.61260740373117,
+        "std": 49.387184193137834,
+        "median": 27.451059396722258,
+        "p75": 68.920791744665,
+        "p90": 117.12004693926954,
+        "p95": 144.94538448787594,
+        "p99": 199.38709917520814,
+        "max": 250.90738719580855
+      }
+    },
+    "offline_counterfactual_same_action_on_reconstructed_episodes": {
+      "n_episodes_reconstructed": 36,
+      "n_success_reconstructed": 17,
+      "sr_pct": 47.22222222222222,
+      "actual_success_task_mean_latency_ms": 87.90170848715081,
+      "offline_same_action_ref_success_latency_ms": 58.34592022716516,
+      "offline_same_expert_ref_success_latency_ms": 76.15570879442112,
+      "potential_latency_reduction_same_action_ms": 29.555788259985654,
+      "potential_latency_reduction_same_expert_ms": 11.745999692729697,
+      "actual_avg_reward": 0.7217764728125108,
+      "offline_ref_avg_reward_same_action": 0.7998656640109486,
+      "offline_ref_avg_reward_same_expert": 0.7521859317473282,
+      "delta_avg_reward_same_action": 0.07808919119843782,
+      "delta_avg_reward_same_expert": 0.03040945893481739,
+      "actual_sle_train": 0.3788266569546245,
+      "offline_sle_same_action": 0.4102296819808592,
+      "offline_sle_same_expert": 0.39130678162814975,
+      "note": "Offline counterfactual reference on stratified reconstructed historical episodes (not full training distribution); fixed historical P/B; same nav action/success/T; not closed-loop gain.",
+      "delta_sle_same_action": 0.03140302502623471,
+      "delta_sle_same_expert": 0.012480124673525272
+    },
+    "caveat_online_implementation": "五种专家真实动作需要完整多模态感知并经对应专家前向推理后才获得；事后用其构造相同导航动作候选集只能作离线诊断，在线关联决策时不可直接使用，否则导致Oracle信息泄漏。基于已有预测器的在线实现需用预测器输出而非真实专家动作（本诊断未将预测器结果当作真实动作）。"
+  },
+  "selected_episodes": {
+    "time": "2027-01-02 10:20:22",
+    "seed": 42,
+    "selection_method": "Include H2 offline_states checkpoint episodes when in stage; fill to 6 episodes/stage (36 total) prioritizing map diversity; deterministic seed42; fixed historical trajectories only.",
+    "n_episodes": 36,
+    "episodes": [
+      {
+        "episode": 4,
+        "stage": "Stage1",
+        "map": "cambridge_block_23",
+        "task_id": "cambridge_block_23:19402",
+        "task_order": 745,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 11,
+        "stage": "Stage1",
+        "map": "cambridge_block_21",
+        "task_id": "cambridge_block_21:17640",
+        "task_order": 812,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 14,
+        "stage": "Stage1",
+        "map": "cambridge_block_33",
+        "task_id": "cambridge_block_33:21967",
+        "task_order": 449,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 84,
+        "stage": "Stage1",
+        "map": "birmingham_block_7",
+        "task_id": "birmingham_block_7:5639",
+        "task_order": 915,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 500,
+        "stage": "Stage1",
+        "map": "cambridge_block_12",
+        "task_id": "cambridge_block_12:11210",
+        "task_order": 366,
+        "from_offline_states_ep": true
+      },
+      {
+        "episode": 1000,
+        "stage": "Stage1",
+        "map": "cambridge_block_28",
+        "task_id": "cambridge_block_28:20689",
+        "task_order": 758,
+        "from_offline_states_ep": true
+      },
+      {
+        "episode": 1002,
+        "stage": "Stage2",
+        "map": "cambridge_block_33",
+        "task_id": "cambridge_block_33:21925",
+        "task_order": 875,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 1003,
+        "stage": "Stage2",
+        "map": "cambridge_block_12",
+        "task_id": "cambridge_block_12:12110",
+        "task_order": 395,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 1007,
+        "stage": "Stage2",
+        "map": "cambridge_block_28",
+        "task_id": "cambridge_block_28:19693",
+        "task_order": 591,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 1055,
+        "stage": "Stage2",
+        "map": "birmingham_block_4",
+        "task_id": "birmingham_block_4:4791",
+        "task_order": 456,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 1500,
+        "stage": "Stage2",
+        "map": "cambridge_block_21",
+        "task_id": "cambridge_block_21:19185",
+        "task_order": 722,
+        "from_offline_states_ep": true
+      },
+      {
+        "episode": 2000,
+        "stage": "Stage2",
+        "map": "birmingham_block_12",
+        "task_id": "birmingham_block_12:6958",
+        "task_order": 810,
+        "from_offline_states_ep": true
+      },
+      {
+        "episode": 2001,
+        "stage": "Stage3",
+        "map": "cambridge_block_7",
+        "task_id": "cambridge_block_7:8570",
+        "task_order": 826,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 2003,
+        "stage": "Stage3",
+        "map": "cambridge_block_28",
+        "task_id": "cambridge_block_28:20755",
+        "task_order": 484,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 2146,
+        "stage": "Stage3",
+        "map": "cambridge_block_18",
+        "task_id": "cambridge_block_18:15189",
+        "task_order": 573,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 2500,
+        "stage": "Stage3",
+        "map": "cambridge_block_4",
+        "task_id": "cambridge_block_4:7913",
+        "task_order": 892,
+        "from_offline_states_ep": true
+      },
+      {
+        "episode": 2669,
+        "stage": "Stage3",
+        "map": "birmingham_block_13",
+        "task_id": "birmingham_block_13:7720",
+        "task_order": 586,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 3000,
+        "stage": "Stage3",
+        "map": "cambridge_block_9",
+        "task_id": "cambridge_block_9:10294",
+        "task_order": 220,
+        "from_offline_states_ep": true
+      },
+      {
+        "episode": 3007,
+        "stage": "Stage4",
+        "map": "cambridge_block_28",
+        "task_id": "cambridge_block_28:19959",
+        "task_order": 817,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 3012,
+        "stage": "Stage4",
+        "map": "birmingham_block_4",
+        "task_id": "birmingham_block_4:4457",
+        "task_order": 979,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 3030,
+        "stage": "Stage4",
+        "map": "birmingham_block_9",
+        "task_id": "birmingham_block_9:6536",
+        "task_order": 462,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 3041,
+        "stage": "Stage4",
+        "map": "birmingham_block_11",
+        "task_id": "birmingham_block_11:6908",
+        "task_order": 291,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 3500,
+        "stage": "Stage4",
+        "map": "birmingham_block_1",
+        "task_id": "birmingham_block_1:1051",
+        "task_order": 85,
+        "from_offline_states_ep": true
+      },
+      {
+        "episode": 4000,
+        "stage": "Stage4",
+        "map": "cambridge_block_20",
+        "task_id": "cambridge_block_20:16751",
+        "task_order": 769,
+        "from_offline_states_ep": true
+      },
+      {
+        "episode": 4003,
+        "stage": "Stage5",
+        "map": "birmingham_block_1",
+        "task_id": "birmingham_block_1:2492",
+        "task_order": 661,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 4011,
+        "stage": "Stage5",
+        "map": "cambridge_block_21",
+        "task_id": "cambridge_block_21:17640",
+        "task_order": 812,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 4065,
+        "stage": "Stage5",
+        "map": "birmingham_block_12",
+        "task_id": "birmingham_block_12:7635",
+        "task_order": 115,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 4500,
+        "stage": "Stage5",
+        "map": "cambridge_block_12",
+        "task_id": "cambridge_block_12:11210",
+        "task_order": 366,
+        "from_offline_states_ep": true
+      },
+      {
+        "episode": 4851,
+        "stage": "Stage5",
+        "map": "birmingham_block_13",
+        "task_id": "birmingham_block_13:7720",
+        "task_order": 586,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 5000,
+        "stage": "Stage5",
+        "map": "cambridge_block_28",
+        "task_id": "cambridge_block_28:20689",
+        "task_order": 758,
+        "from_offline_states_ep": true
+      },
+      {
+        "episode": 5001,
+        "stage": "Stage6",
+        "map": "cambridge_block_20",
+        "task_id": "cambridge_block_20:17441",
+        "task_order": 438,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 5024,
+        "stage": "Stage6",
+        "map": "cambridge_block_17",
+        "task_id": "cambridge_block_17:14750",
+        "task_order": 829,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 5028,
+        "stage": "Stage6",
+        "map": "cambridge_block_9",
+        "task_id": "cambridge_block_9:10128",
+        "task_order": 701,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 5078,
+        "stage": "Stage6",
+        "map": "cambridge_block_7",
+        "task_id": "cambridge_block_7:9127",
+        "task_order": 255,
+        "from_offline_states_ep": false
+      },
+      {
+        "episode": 5500,
+        "stage": "Stage6",
+        "map": "cambridge_block_21",
+        "task_id": "cambridge_block_21:19185",
+        "task_order": 722,
+        "from_offline_states_ep": true
+      },
+      {
+        "episode": 6000,
+        "stage": "Stage6",
+        "map": "birmingham_block_12",
+        "task_id": "birmingham_block_12:6958",
+        "task_order": 810,
+        "from_offline_states_ep": true
+      }
+    ],
+    "selected_set": [
+      4,
+      11,
+      14,
+      84,
+      500,
+      1000,
+      1002,
+      1003,
+      1007,
+      1055,
+      1500,
+      2000,
+      2001,
+      2003,
+      2146,
+      2500,
+      2669,
+      3000,
+      3007,
+      3012,
+      3030,
+      3041,
+      3500,
+      4000,
+      4003,
+      4011,
+      4065,
+      4500,
+      4851,
+      5000,
+      5001,
+      5024,
+      5028,
+      5078,
+      5500,
+      6000
+    ]
+  },
+  "worker_summaries": {
+    "0": {
+      "shard": 0,
+      "device": "cuda:0",
+      "state_max_abs_diff": 0.0,
+      "reward_max_abs_diff": 0.0,
+      "latency_max_abs_diff": 0.0,
+      "remaining_energy_max_abs_diff": 0.0,
+      "nav_action_mismatches": 0,
+      "expert_action_mismatches": 0,
+      "terminal_mismatches": 0,
+      "cf_total_sampled": 73,
+      "cf_feasible": 73,
+      "cf_infeasible": 0,
+      "clone_self_consistency_n": 73,
+      "clone_orig_state_max_abs_diff": 0.0,
+      "clone_orig_reward_max_abs_diff": 0.0,
+      "original_pollution_events": 0,
+      "errors": [],
+      "elapsed_sec": 160.01084518432617,
+      "n_states": 446,
+      "n_cf_records": 73
+    },
+    "1": {
+      "shard": 1,
+      "device": "cuda:1",
+      "state_max_abs_diff": 0.0,
+      "reward_max_abs_diff": 0.0,
+      "latency_max_abs_diff": 0.0,
+      "remaining_energy_max_abs_diff": 0.0,
+      "nav_action_mismatches": 0,
+      "expert_action_mismatches": 0,
+      "terminal_mismatches": 0,
+      "cf_total_sampled": 154,
+      "cf_feasible": 153,
+      "cf_infeasible": 1,
+      "clone_self_consistency_n": 153,
+      "clone_orig_state_max_abs_diff": 0.0,
+      "clone_orig_reward_max_abs_diff": 0.0,
+      "original_pollution_events": 0,
+      "errors": [],
+      "elapsed_sec": 221.48118376731873,
+      "n_states": 1118,
+      "n_cf_records": 154
+    },
+    "2": {
+      "shard": 2,
+      "device": "cuda:2",
+      "state_max_abs_diff": 0.0,
+      "reward_max_abs_diff": 0.0,
+      "latency_max_abs_diff": 0.0,
+      "remaining_energy_max_abs_diff": 0.0,
+      "nav_action_mismatches": 0,
+      "expert_action_mismatches": 0,
+      "terminal_mismatches": 0,
+      "cf_total_sampled": 90,
+      "cf_feasible": 90,
+      "cf_infeasible": 0,
+      "clone_self_consistency_n": 90,
+      "clone_orig_state_max_abs_diff": 0.0,
+      "clone_orig_reward_max_abs_diff": 0.0,
+      "original_pollution_events": 0,
+      "errors": [],
+      "elapsed_sec": 172.18272948265076,
+      "n_states": 596,
+      "n_cf_records": 90
+    }
+  },
+  "elapsed_sec": 0.8449525833129883
+}

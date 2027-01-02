@@ -1,0 +1,833 @@
+{
+  "time": "2027-01-02 10:33:55",
+  "scope": "D5_counterfactual_feasibility",
+  "full_union_classification": {
+    "n_total_transitions": 412435,
+    "counts": {
+      "A": 280,
+      "B": 400213,
+      "C": 0,
+      "D": 11942
+    },
+    "proportions": {
+      "A": 0.0006788948561591523,
+      "B": 0.970366239528653,
+      "C": 0.0,
+      "D": 0.02895486561518785
+    },
+    "definitions": {
+      "A": "full counterfactual next 159-state reconstructed and validated via original env clone on reconstructed historical trajectories (subset)",
+      "B": "immediate latency/service energy/step reward/remaining energy calculable exactly; full next 159-state not reconstructable from stored state/replay alone",
+      "C": "only relative latency ordering possible (0 states: stored state+bounds suffice for immediate exact calculation)",
+      "D": "same-expert partner infeasible under fixed actual P_t,B_t / energy invalid / missing necessary data"
+    },
+    "A_subset_note": "A subset is drawn from 36 reconstructed historical episodes (see selected_episodes.json), not all 412435 transitions; B/D classification covers full union."
+  },
+  "immediate_counterfactual_full": {
+    "n_valid_transitions": 412435,
+    "n_partner_feasible": 400487,
+    "partner_feasible_fraction": 0.9710305866378944,
+    "delta_latency_ms_cf_minus_selected": {
+      "n": 400487,
+      "mean": 22.44677258583146,
+      "std": 60.036526608753384,
+      "median": 34.74783974649861,
+      "p05": -92.93418736153596,
+      "p25": -7.441700442528202,
+      "p75": 56.9913011653791,
+      "p95": 103.3547119831911,
+      "min": -316.5241972019042,
+      "max": 339.7611402972124
+    },
+    "delta_service_energy_j_cf_minus_selected": {
+      "n": 400487,
+      "mean": 3.7866365506294697,
+      "std": 10.123661699691544,
+      "median": 5.8614956566047525,
+      "p05": -15.668798648984183,
+      "p25": -1.254999670633934,
+      "p75": 9.612339577435158,
+      "p95": 17.43020624953276,
+      "min": -53.34706529606696,
+      "max": 57.263342602652685
+    },
+    "delta_step_reward_cf_minus_selected": {
+      "n": 400487,
+      "mean": -0.003336680872883595,
+      "std": 0.021859736571743775,
+      "median": -0.0013615556967101114,
+      "p05": -0.021709874496179064,
+      "p25": -0.004008636608792963,
+      "p75": 0.0003181550617510145,
+      "p95": 0.00808691048472461,
+      "min": -0.6549554997517089,
+      "max": 0.6762775775587582
+    },
+    "delta_remaining_after_energy_j": {
+      "n": 400487,
+      "mean": -3.7866365506294697,
+      "std": 10.123661699691544,
+      "median": -5.8614956566047525,
+      "p05": -17.43020624953276,
+      "p25": -9.612339577435158,
+      "p75": 1.254999670633934,
+      "p95": 15.66879864898417,
+      "min": -57.263342602652685,
+      "max": 53.34706529606696
+    },
+    "beneficial_latency_fraction_cf_faster": 0.2831827250322732,
+    "harmful_latency_fraction_cf_slower": 0.7168172749677268,
+    "partner_is_min_latency_fraction": 0.2831827250322732,
+    "min_remaining_after_orig_j": 302131.9283079768,
+    "min_remaining_after_cf_j": 302145.9337011425,
+    "n_states_remaining_after_cf_lt_10000J": 0,
+    "n_states_remaining_after_cf_lt_1000J": 0,
+    "n_cf_energy_exceeds_remaining": 0,
+    "note": "cf action = same-expert partner node at fixed historical actual P_t,B_t; delta step reward K10-A formula -0.9*DeltaL/(T*400) under same expert/nav action/T/success; remaining delta assumes motion energy unchanged (validated against env clone subset).",
+    "delta_latency_hist": [
+      {
+        "bin_low": -177.25111092424692,
+        "bin_high": -168.46583961569993,
+        "count": 580,
+        "fraction": 0.0014482367717304182
+      },
+      {
+        "bin_low": -168.46583961569993,
+        "bin_high": -159.68056830715295,
+        "count": 784,
+        "fraction": 0.001957616601787324
+      },
+      {
+        "bin_low": -159.68056830715295,
+        "bin_high": -150.89529699860597,
+        "count": 1037,
+        "fraction": 0.0025893474694559373
+      },
+      {
+        "bin_low": -150.89529699860597,
+        "bin_high": -142.110025690059,
+        "count": 1268,
+        "fraction": 0.003166145218196845
+      },
+      {
+        "bin_low": -142.110025690059,
+        "bin_high": -133.324754381512,
+        "count": 1564,
+        "fraction": 0.0039052453637696107
+      },
+      {
+        "bin_low": -133.324754381512,
+        "bin_high": -124.53948307296504,
+        "count": 2002,
+        "fraction": 0.004998913822421202
+      },
+      {
+        "bin_low": -124.53948307296504,
+        "bin_high": -115.75421176441806,
+        "count": 2340,
+        "fraction": 0.005842886285946859
+      },
+      {
+        "bin_low": -115.75421176441806,
+        "bin_high": -106.96894045587108,
+        "count": 2781,
+        "fraction": 0.00694404562445223
+      },
+      {
+        "bin_low": -106.96894045587108,
+        "bin_high": -98.1836691473241,
+        "count": 3430,
+        "fraction": 0.008564572632819543
+      },
+      {
+        "bin_low": -98.1836691473241,
+        "bin_high": -89.39839783877711,
+        "count": 3888,
+        "fraction": 0.00970818029049632
+      },
+      {
+        "bin_low": -89.39839783877711,
+        "bin_high": -80.61312653023013,
+        "count": 4789,
+        "fraction": 0.011957941206580988
+      },
+      {
+        "bin_low": -80.61312653023013,
+        "bin_high": -71.82785522168317,
+        "count": 5355,
+        "fraction": 0.013371220538993775
+      },
+      {
+        "bin_low": -71.82785522168317,
+        "bin_high": -63.042583913136184,
+        "count": 6052,
+        "fraction": 0.015111601625021537
+      },
+      {
+        "bin_low": -63.042583913136184,
+        "bin_high": -54.2573126045892,
+        "count": 6819,
+        "fraction": 0.017026769907637452
+      },
+      {
+        "bin_low": -54.2573126045892,
+        "bin_high": -45.47204129604222,
+        "count": 8092,
+        "fraction": 0.020205399925590593
+      },
+      {
+        "bin_low": -45.47204129604222,
+        "bin_high": -36.68676998749524,
+        "count": 9028,
+        "fraction": 0.022542554439969338
+      },
+      {
+        "bin_low": -36.68676998749524,
+        "bin_high": -27.901498678948258,
+        "count": 9820,
+        "fraction": 0.024520146721366737
+      },
+      {
+        "bin_low": -27.901498678948258,
+        "bin_high": -19.116227370401276,
+        "count": 11214,
+        "fraction": 0.028000908893422258
+      },
+      {
+        "bin_low": -19.116227370401276,
+        "bin_high": -10.330956061854295,
+        "count": 12803,
+        "fraction": 0.03196857825597335
+      },
+      {
+        "bin_low": -10.330956061854295,
+        "bin_high": -1.545684753307313,
+        "count": 14884,
+        "fraction": 0.03716475191454404
+      },
+      {
+        "bin_low": -1.545684753307313,
+        "bin_high": 7.2395865552396685,
+        "count": 17298,
+        "fraction": 0.043192413236884095
+      },
+      {
+        "bin_low": 7.2395865552396685,
+        "bin_high": 16.02485786378665,
+        "count": 19505,
+        "fraction": 0.04870320384931346
+      },
+      {
+        "bin_low": 16.02485786378665,
+        "bin_high": 24.81012917233363,
+        "count": 22451,
+        "fraction": 0.05605924786572348
+      },
+      {
+        "bin_low": 24.81012917233363,
+        "bin_high": 33.595400480880585,
+        "count": 26152,
+        "fraction": 0.0653004966453343
+      },
+      {
+        "bin_low": 33.595400480880585,
+        "bin_high": 42.380671789427566,
+        "count": 32494,
+        "fraction": 0.08113621665622105
+      },
+      {
+        "bin_low": 42.380671789427566,
+        "bin_high": 51.16594309797455,
+        "count": 38479,
+        "fraction": 0.09608052196450821
+      },
+      {
+        "bin_low": 51.16594309797455,
+        "bin_high": 59.95121440652153,
+        "count": 44158,
+        "fraction": 0.11026075752771002
+      },
+      {
+        "bin_low": 59.95121440652153,
+        "bin_high": 68.73648571506851,
+        "count": 19717,
+        "fraction": 0.049232559358980445
+      },
+      {
+        "bin_low": 68.73648571506851,
+        "bin_high": 77.52175702361549,
+        "count": 17077,
+        "fraction": 0.04264058508765578
+      },
+      {
+        "bin_low": 77.52175702361549,
+        "bin_high": 86.30702833216247,
+        "count": 16239,
+        "fraction": 0.04054813264850045
+      },
+      {
+        "bin_low": 86.30702833216247,
+        "bin_high": 95.09229964070948,
+        "count": 10137,
+        "fraction": 0.025311683025915948
+      },
+      {
+        "bin_low": 95.09229964070948,
+        "bin_high": 103.87757094925644,
+        "count": 6598,
+        "fraction": 0.016474941758409137
+      },
+      {
+        "bin_low": 103.87757094925644,
+        "bin_high": 112.66284225780339,
+        "count": 5711,
+        "fraction": 0.0142601382816421
+      },
+      {
+        "bin_low": 112.66284225780339,
+        "bin_high": 121.4481135663504,
+        "count": 3994,
+        "fraction": 0.00997285804532981
+      },
+      {
+        "bin_low": 121.4481135663504,
+        "bin_high": 130.23338487489735,
+        "count": 2589,
+        "fraction": 0.0064646293138104355
+      },
+      {
+        "bin_low": 130.23338487489735,
+        "bin_high": 139.01865618344436,
+        "count": 1883,
+        "fraction": 0.004701775588221341
+      },
+      {
+        "bin_low": 139.01865618344436,
+        "bin_high": 147.80392749199132,
+        "count": 1250,
+        "fraction": 0.003121199939074177
+      },
+      {
+        "bin_low": 147.80392749199132,
+        "bin_high": 156.58919880053833,
+        "count": 956,
+        "fraction": 0.002387093713403931
+      },
+      {
+        "bin_low": 156.58919880053833,
+        "bin_high": 165.37447010908528,
+        "count": 768,
+        "fraction": 0.0019176652425671745
+      },
+      {
+        "bin_low": 165.37447010908528,
+        "bin_high": 174.1597414176323,
+        "count": 495,
+        "fraction": 0.0012359951758733742
+      }
+    ],
+    "delta_service_energy_hist": [
+      {
+        "bin_low": -29.878327544086407,
+        "bin_high": -28.397492864401958,
+        "count": 584,
+        "fraction": 0.0014582246115354557
+      },
+      {
+        "bin_low": -28.397492864401958,
+        "bin_high": -26.916658184717505,
+        "count": 781,
+        "fraction": 0.001950125721933546
+      },
+      {
+        "bin_low": -26.916658184717505,
+        "bin_high": -25.435823505033056,
+        "count": 1039,
+        "fraction": 0.002594341389358456
+      },
+      {
+        "bin_low": -25.435823505033056,
+        "bin_high": -23.954988825348607,
+        "count": 1273,
+        "fraction": 0.003178630017953142
+      },
+      {
+        "bin_low": -23.954988825348607,
+        "bin_high": -22.47415414566416,
+        "count": 1559,
+        "fraction": 0.003892760564013314
+      },
+      {
+        "bin_low": -22.47415414566416,
+        "bin_high": -20.99331946597971,
+        "count": 2008,
+        "fraction": 0.005013895582128758
+      },
+      {
+        "bin_low": -20.99331946597971,
+        "bin_high": -19.512484786295257,
+        "count": 2342,
+        "fraction": 0.005847880205849378
+      },
+      {
+        "bin_low": -19.512484786295257,
+        "bin_high": -18.031650106610808,
+        "count": 2778,
+        "fraction": 0.006936554744598452
+      },
+      {
+        "bin_low": -18.031650106610808,
+        "bin_high": -16.55081542692636,
+        "count": 3430,
+        "fraction": 0.008564572632819543
+      },
+      {
+        "bin_low": -16.55081542692636,
+        "bin_high": -15.069980747241909,
+        "count": 3889,
+        "fraction": 0.00971067725044758
+      },
+      {
+        "bin_low": -15.069980747241909,
+        "bin_high": -13.589146067557458,
+        "count": 4792,
+        "fraction": 0.011965432086434765
+      },
+      {
+        "bin_low": -13.589146067557458,
+        "bin_high": -12.108311387873009,
+        "count": 5357,
+        "fraction": 0.013376214458896293
+      },
+      {
+        "bin_low": -12.108311387873009,
+        "bin_high": -10.62747670818856,
+        "count": 6046,
+        "fraction": 0.01509661986531398
+      },
+      {
+        "bin_low": -10.62747670818856,
+        "bin_high": -9.146642028504107,
+        "count": 6832,
+        "fraction": 0.017059230387003823
+      },
+      {
+        "bin_low": -9.146642028504107,
+        "bin_high": -7.6658073488196585,
+        "count": 8086,
+        "fraction": 0.020190418165883038
+      },
+      {
+        "bin_low": -7.6658073488196585,
+        "bin_high": -6.18497266913521,
+        "count": 9028,
+        "fraction": 0.022542554439969338
+      },
+      {
+        "bin_low": -6.18497266913521,
+        "bin_high": -4.704137989450761,
+        "count": 9814,
+        "fraction": 0.02450516496165918
+      },
+      {
+        "bin_low": -4.704137989450761,
+        "bin_high": -3.2233033097663117,
+        "count": 11213,
+        "fraction": 0.027998411933471
+      },
+      {
+        "bin_low": -3.2233033097663117,
+        "bin_high": -1.7424686300818593,
+        "count": 12793,
+        "fraction": 0.03194360865646076
+      },
+      {
+        "bin_low": -1.7424686300818593,
+        "bin_high": -0.26163395039741033,
+        "count": 14874,
+        "fraction": 0.03713978231503145
+      },
+      {
+        "bin_low": -0.26163395039741033,
+        "bin_high": 1.2192007292870386,
+        "count": 17292,
+        "fraction": 0.04317743147717654
+      },
+      {
+        "bin_low": 1.2192007292870386,
+        "bin_high": 2.700035408971491,
+        "count": 19480,
+        "fraction": 0.04864077985053198
+      },
+      {
+        "bin_low": 2.700035408971491,
+        "bin_high": 4.18087008865594,
+        "count": 22405,
+        "fraction": 0.05594438770796555
+      },
+      {
+        "bin_low": 4.18087008865594,
+        "bin_high": 5.661704768340389,
+        "count": 26118,
+        "fraction": 0.06521560000699149
+      },
+      {
+        "bin_low": 5.661704768340389,
+        "bin_high": 7.142539448024838,
+        "count": 32490,
+        "fraction": 0.08112622881641601
+      },
+      {
+        "bin_low": 7.142539448024838,
+        "bin_high": 8.623374127709287,
+        "count": 38377,
+        "fraction": 0.09582583204947975
+      },
+      {
+        "bin_low": 8.623374127709287,
+        "bin_high": 10.104208807393736,
+        "count": 44261,
+        "fraction": 0.11051794440268972
+      },
+      {
+        "bin_low": 10.104208807393736,
+        "bin_high": 11.585043487078192,
+        "count": 19736,
+        "fraction": 0.04928000159805437
+      },
+      {
+        "bin_low": 11.585043487078192,
+        "bin_high": 13.06587816676264,
+        "count": 17073,
+        "fraction": 0.04263059724785074
+      },
+      {
+        "bin_low": 13.06587816676264,
+        "bin_high": 14.54671284644709,
+        "count": 16232,
+        "fraction": 0.040530653928841635
+      },
+      {
+        "bin_low": 14.54671284644709,
+        "bin_high": 16.02754752613154,
+        "count": 10213,
+        "fraction": 0.025501451982211657
+      },
+      {
+        "bin_low": 16.02754752613154,
+        "bin_high": 17.508382205815987,
+        "count": 6590,
+        "fraction": 0.016454966078799062
+      },
+      {
+        "bin_low": 17.508382205815987,
+        "bin_high": 18.989216885500436,
+        "count": 5727,
+        "fraction": 0.01430008964086225
+      },
+      {
+        "bin_low": 18.989216885500436,
+        "bin_high": 20.470051565184885,
+        "count": 4013,
+        "fraction": 0.010020300284403738
+      },
+      {
+        "bin_low": 20.470051565184885,
+        "bin_high": 21.950886244869334,
+        "count": 2594,
+        "fraction": 0.006477114113566732
+      },
+      {
+        "bin_low": 21.950886244869334,
+        "bin_high": 23.431720924553783,
+        "count": 1875,
+        "fraction": 0.004681799908611266
+      },
+      {
+        "bin_low": 23.431720924553783,
+        "bin_high": 24.91255560423824,
+        "count": 1269,
+        "fraction": 0.0031686421781481045
+      },
+      {
+        "bin_low": 24.91255560423824,
+        "bin_high": 26.393390283922688,
+        "count": 950,
+        "fraction": 0.0023721119536963746
+      },
+      {
+        "bin_low": 26.393390283922688,
+        "bin_high": 27.874224963607137,
+        "count": 771,
+        "fraction": 0.0019251561224209524
+      },
+      {
+        "bin_low": 27.874224963607137,
+        "bin_high": 29.355059643291586,
+        "count": 497,
+        "fraction": 0.001240989095775893
+      }
+    ]
+  },
+  "worker_clone_validation": {
+    "worker_summaries": {
+      "0": {
+        "n_states": 446,
+        "n_cf_records": 73,
+        "state_max_abs_diff": 0.0,
+        "reward_max_abs_diff": 0.0,
+        "latency_max_abs_diff": 0.0,
+        "remaining_energy_max_abs_diff": 0.0,
+        "nav_action_mismatches": 0,
+        "expert_action_mismatches": 0,
+        "terminal_mismatches": 0,
+        "cf_total_sampled": 73,
+        "cf_feasible": 73,
+        "cf_infeasible": 0,
+        "clone_self_consistency_n": 73,
+        "clone_orig_state_max_abs_diff": 0.0,
+        "clone_orig_reward_max_abs_diff": 0.0,
+        "original_pollution_events": 0,
+        "errors": []
+      },
+      "1": {
+        "n_states": 1118,
+        "n_cf_records": 154,
+        "state_max_abs_diff": 0.0,
+        "reward_max_abs_diff": 0.0,
+        "latency_max_abs_diff": 0.0,
+        "remaining_energy_max_abs_diff": 0.0,
+        "nav_action_mismatches": 0,
+        "expert_action_mismatches": 0,
+        "terminal_mismatches": 0,
+        "cf_total_sampled": 154,
+        "cf_feasible": 153,
+        "cf_infeasible": 1,
+        "clone_self_consistency_n": 153,
+        "clone_orig_state_max_abs_diff": 0.0,
+        "clone_orig_reward_max_abs_diff": 0.0,
+        "original_pollution_events": 0,
+        "errors": []
+      },
+      "2": {
+        "n_states": 596,
+        "n_cf_records": 90,
+        "state_max_abs_diff": 0.0,
+        "reward_max_abs_diff": 0.0,
+        "latency_max_abs_diff": 0.0,
+        "remaining_energy_max_abs_diff": 0.0,
+        "nav_action_mismatches": 0,
+        "expert_action_mismatches": 0,
+        "terminal_mismatches": 0,
+        "cf_total_sampled": 90,
+        "cf_feasible": 90,
+        "cf_infeasible": 0,
+        "clone_self_consistency_n": 90,
+        "clone_orig_state_max_abs_diff": 0.0,
+        "clone_orig_reward_max_abs_diff": 0.0,
+        "original_pollution_events": 0,
+        "errors": []
+      }
+    },
+    "cf_records_total": 317,
+    "cf_records_feasible": 316,
+    "cf_records_feasible_and_cf_ok": 316,
+    "cf_records_with_orig_next_s2_comparison": 280,
+    "same_nav_action_fraction": 1.0,
+    "clone_orig_s2_max_abs_diff_max": {
+      "n": 280,
+      "mean": 0.0,
+      "max": 0.0,
+      "min": 0.0
+    },
+    "delta_reward_formula_abs_error_max": 9.020562075079397e-17,
+    "delta_reward_formula_abs_error_n": 280,
+    "next_state_diff_max_all": {
+      "n": 280,
+      "mean": 0.07220312963638986,
+      "max": 1.8909250497817993,
+      "min": 0.00037613511085510254
+    },
+    "next_state_field_groups": {
+      "base_0_74": {
+        "max_abs_diff_max": 1.8909250497817993,
+        "n_changed_mean": 1.0,
+        "max_abs_diff_mean": 0.07192735448479652
+      },
+      "energy_74_77": {
+        "max_abs_diff_max": 0.000396728515625,
+        "n_changed_mean": 2.925,
+        "max_abs_diff_mean": 8.787427629743303e-05
+      },
+      "cand_77_127": {
+        "max_abs_diff_max": 0.0,
+        "n_changed_mean": 0.0,
+        "max_abs_diff_mean": 0.0
+      },
+      "cum_sr_127_129": {
+        "max_abs_diff_max": 0.02352619171142578,
+        "n_changed_mean": 1.0,
+        "max_abs_diff_mean": 0.0052101857594347425
+      },
+      "predictor_129_154": {
+        "max_abs_diff_max": 0.04633617401123047,
+        "n_changed_mean": 6.9071428571428575,
+        "max_abs_diff_mean": 0.0008922720870470714
+      },
+      "quality_154_159": {
+        "max_abs_diff_max": 0.0,
+        "n_changed_mean": 0.0,
+        "max_abs_diff_mean": 0.0
+      }
+    },
+    "delta_latency_ms": {
+      "n": 316,
+      "mean": 23.251096347590867,
+      "max": 235.26206086257332,
+      "min": -164.09822002022315
+    },
+    "delta_remaining_energy_j": {
+      "n": 280,
+      "mean": -4.100985265970355,
+      "max": 27.6573851746507,
+      "min": -39.68627473083325
+    },
+    "next_mask_changed_nodes_fraction_nonzero": 0.0,
+    "next_mask_changed_nodes_max": 0,
+    "pollution_zero_fraction": 1.0,
+    "cf_done_matches_orig_done_fraction": 1.0,
+    "cf_s2_arrays": {
+      "n": 280,
+      "pos_xy_step_index_0_3_max_abs_diff": 0.0,
+      "mean_episode_e2e_feature3_max_abs_diff": 1.8909250497817993,
+      "energy_74_77_max_abs_diff": 0.000396728515625,
+      "candidate_77_127_max_abs_diff": 0.0,
+      "cum_latency_127_max_abs_diff": 0.02352619171142578,
+      "sr_128_max_abs_diff": 0.0,
+      "predictor_129_154_max_abs_diff": 0.04633617401123047,
+      "fields_changed_fraction": {
+        "xy_pos": 0.0,
+        "step_index": 0.0,
+        "episode_mean_e2e": 1.0,
+        "node_features_4_74": 0.0,
+        "energy": 0.9964285714285714,
+        "ref_candidate_features": 0.0,
+        "cum_latency": 1.0,
+        "sr_base": 0.0,
+        "predictor_features": 0.6035714285714285,
+        "quality_prior": 0.0
+      },
+      "fine_field_groups": {
+        "pos_xy": {
+          "max_abs_diff": 0.0,
+          "mean_max_abs_diff": 0.0,
+          "fraction_states_changed": 0.0,
+          "mean_n_changed_features": 0.0
+        },
+        "step_index": {
+          "max_abs_diff": 0.0,
+          "mean_max_abs_diff": 0.0,
+          "fraction_states_changed": 0.0,
+          "mean_n_changed_features": 0.0
+        },
+        "episode_mean_e2e": {
+          "max_abs_diff": 1.8909250497817993,
+          "mean_max_abs_diff": 0.07192735373973846,
+          "fraction_states_changed": 1.0,
+          "mean_n_changed_features": 1.0
+        },
+        "node_features_4_74": {
+          "max_abs_diff": 0.0,
+          "mean_max_abs_diff": 0.0,
+          "fraction_states_changed": 0.0,
+          "mean_n_changed_features": 0.0
+        },
+        "energy_74_77": {
+          "max_abs_diff": 0.000396728515625,
+          "mean_max_abs_diff": 8.787427941570058e-05,
+          "fraction_states_changed": 0.9964285714285714,
+          "mean_n_changed_features": 2.925
+        },
+        "ref_candidate_features_77_127": {
+          "max_abs_diff": 0.0,
+          "mean_max_abs_diff": 0.0,
+          "fraction_states_changed": 0.0,
+          "mean_n_changed_features": 0.0
+        },
+        "cum_latency_127": {
+          "max_abs_diff": 0.02352619171142578,
+          "mean_max_abs_diff": 0.005210185889154673,
+          "fraction_states_changed": 1.0,
+          "mean_n_changed_features": 1.0
+        },
+        "sr_base_128": {
+          "max_abs_diff": 0.0,
+          "mean_max_abs_diff": 0.0,
+          "fraction_states_changed": 0.0,
+          "mean_n_changed_features": 0.0
+        },
+        "predictor_features_129_154": {
+          "max_abs_diff": 0.04633617401123047,
+          "mean_max_abs_diff": 0.0008922720444388688,
+          "fraction_states_changed": 0.6035714285714285,
+          "mean_n_changed_features": 6.9071428571428575
+        },
+        "quality_prior_154_159": {
+          "max_abs_diff": 0.0,
+          "mean_max_abs_diff": 0.0,
+          "fraction_states_changed": 0.0,
+          "mean_n_changed_features": 0.0
+        }
+      }
+    }
+  },
+  "conditions_checklist": {
+    "1_same_expert_same_nav_action": {
+      "status": "confirmed_empirically",
+      "evidence": "reconstructed subset cf_nav==orig_nav fraction=1.0"
+    },
+    "2_different_node_changes_navigation_transition": {
+      "status": "no_position_stepping_change_under_same_nav_action",
+      "evidence": "cf_s2 pos_xy/step max diff see worker cf_s2 arrays; same expert deterministic action identical"
+    },
+    "3_service_latency_changes_time_related_state": {
+      "status": "yes",
+      "evidence": "next state episode_mean_e2e feature3, cumulative latency feature127, predictor features129:154 change; see cf_s2 arrays"
+    },
+    "4_remaining_energy_diff_affects_next_feasibility": {
+      "status": "negligible_in_full_dataset",
+      "evidence": "min remaining after cf=302145.9337011425, states<10000J=0; worker next_mask_changed_nodes_max=0"
+    },
+    "5_reward_depends_cumulative_latency_history": {
+      "status": "yes",
+      "evidence": "K10-A step reward depends cumulative latency & T; formula check error max=9.020562075079397e-17"
+    },
+    "6_hidden_unrecorded_state": {
+      "status": "yes",
+      "evidence": "159-d state lacks raw visual/history/belief inputs needed to recompute next predictor features; see DATA_AVAILABILITY/MATH"
+    },
+    "7_next_state_all_fields_reconstruct": {
+      "status": "only_with_env_clone_subset",
+      "evidence": "A-class subset n=280 reconstructed by env clone; B-class 400213 not reconstructable from stored state alone"
+    },
+    "8_different_mec_affects_future_observable_input": {
+      "status": "yes",
+      "evidence": "predictor feature group changes in cf_s2 arrays; cumulative latency/energy features change"
+    },
+    "9_cf_action_satisfies_constraints": {
+      "status": "yes_for_classified_B_plus_A_subset",
+      "evidence": "partner feasible count=400487; cf feasibility checked exact physics; cf_done matches orig checked in worker records"
+    },
+    "10_cf_sample_consistent_with_real_env_transition": {
+      "status": "A_subset_identical_clone_validation",
+      "evidence": "original-action clone next-state max abs diff={'n': 280, 'mean': 0.0, 'max': 0.0, 'min': 0.0}; pollution checks zero fraction=1.0"
+    }
+  },
+  "judgment": {
+    "suitable_for_extra_replay_experience": "仅A类（可由原环境确定性轨迹回放克隆完整构造并验证）适合；直接从159状态/Replay复制s2构造全量同专家反事实经验不可靠，会污染predictor/history/energy/累积时延相关特征。",
+    "suitable_for_immediate_reward_auxiliary_supervision": "B类及A类可用于即时物理时延/能耗/step reward辅助监督（公式已核验），但不应冒充完整MDP转移。",
+    "suitable_for_critic_ranking_auxiliary_loss": "同专家固定P/B候选物理时延差可直接作为Critic排序辅助约束依据（不依赖下一状态重建），但需承认Q为长期价值而非即时真值。",
+    "hidden_state_non_markov_bias_risk": "存在：s2的predictor特征依赖全部多模态输入与更新后的state129/cumulative latency/energy；同一导航动作下位置/视觉历史相同，但predictor特征因状态历史量变化而改变；159维状态无法独立重建，需原环境或完整缓存；禁止简单复制原s_{t+1}。"
+  },
+  "elapsed_sec": 1.980651617050171
+}
