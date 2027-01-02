@@ -1,0 +1,20 @@
+{
+  "time": "2027-01-02 10:46:31",
+  "experiment": "K12-Joint-DDPG-H2-Diagnostic",
+  "own_services_stopped": true,
+  "stop_method": "STOP_ALL marker + SIGTERM/SIGKILL own pids + tmux kill-session -t citynav_k12_joint_h2_diagnostic; no other sessions/processes touched",
+  "stopped_pids": [
+    1341478,
+    1341481,
+    1341484
+  ],
+  "tmux_session": "citynav_k12_joint_h2_diagnostic",
+  "tmux_session_present": false,
+  "remaining_own_diagnostic_processes": [],
+  "notes": [
+    "d_ops/d_reporter/d_watchdog were own experiment-only services; other tmux sessions (citynav_k11a_*, citynav_k12_joint_e*, citynav_mec_hetero_rl) untouched",
+    "progress reports/logs retained under reports/ and server logs",
+    "watchdog/ops STOP_ALL file retained in server ops dir",
+    "No training/closed-loop process was started by this diagnostic"
+  ]
+}

@@ -10,3 +10,7 @@
 - D6: parameter trajectory prev index bug, conditional-bound/tanh exact saturation stats, gradient nonzero-update direction split, and trajectory freeze summary added; reran; no model parameters modified (read-only checkpoint loading).
 - D7 plots: syntax/KeyError fixes and layout adjustments; all figures regenerated from real diagnostic JSON/CSV.
 - No retraining/resume/gradient update/closed-loop/Dev-300; no historical result modified; no data deleted.
+
+## 2027-01-02 10:46 K12-Joint-DDPG-H2-Diagnostic 30-min reporter bug fix
+- d_reporter.py first run at 10:27:57 failed with TypeError/UnboundLocalError in item 19/20 completion expression (None/loop variable) and did not write PROGRESS_LATEST; ops/watchdog remained healthy. No diagnostic data/model affected.
+- Fixed reporter completion-expression, D4 same-action metric key, and D6 progress wording; ran `--once` manually to write 21-item `reports/PROGRESS_LATEST.md` and `reports/PROGRESS_LOG.md` at 10:46; acceptance report will be appended after final verification. Own services stopped at 10:46 and recorded in final_status/SERVICES_CLEANED.json.
