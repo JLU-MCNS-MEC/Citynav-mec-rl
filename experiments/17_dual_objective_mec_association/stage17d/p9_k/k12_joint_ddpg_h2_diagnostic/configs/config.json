@@ -1,0 +1,269 @@
+{
+  "experiment_name": "K12-Joint-DDPG-H2-Diagnostic",
+  "title": "K12-Joint-DDPG-H2-Diagnostic: six offline diagnostics for DDPG-H2 with DDPG-C/DDPG-D auxiliary controls (no training, no closed-loop testing)",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "repo": "JLU-MCNS-MEC/Citynav-mec-rl",
+  "repo_root": "/home/zhangty/workspaces/Citynav-mec-rl",
+  "server_run_root": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_h2_diagnostic",
+  "server_log_root": "/data/citynav_mec/logs/p9_k/k12_joint_ddpg_h2_diagnostic",
+  "training_data": {
+    "tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_h2_diagnostic/configs/train1000_tasks.json",
+    "tasks_sha256": "651d9eabb519a306106890a605a7163457367a7d306d4fbff5a566c3f0ccd4af",
+    "mapping_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_h2_diagnostic/configs/episode_task_mapping_6000.csv",
+    "mapping_sha256": "b514e4ed7f2a091d524e1fef008b789e7c50f68aff73d81147e77f5cddabd642",
+    "source_tasks_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_hyperparam/configs/train1000_tasks.json",
+    "source_mapping_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_hyperparam/configs/episode_task_mapping_6000.csv",
+    "env_config": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/17_dual_objective_mec_association/stage17d/p9_g_positive_linear_reward/configs/env500.json",
+    "norm_file": "/data/citynav_mec/features/normalization_statistics_stage14_retrain.json",
+    "pool_version": "stage14r",
+    "deployment_file": "/home/zhangty/workspaces/Citynav-mec-rl/experiments/mec_deployment_feasibility/results/mec_positions_k10.json",
+    "predictor_sha": {
+      "J1A_M": "a924ca3710c7f8fa8ddfd2b09e17ac73c3927ffa6f96b157b14155371dd8cffe",
+      "J1BC_M": "2da1286a09a91d38ff1813bcbc4dfa7f8fa9a604321575553f1aa387d8670bf6"
+    },
+    "n_tasks": 1000,
+    "task_rounds": 6,
+    "episodes": 6000
+  },
+  "common": {
+    "state_dim": 159,
+    "n_mec": 10,
+    "n_joint_actions": 240,
+    "n_experts": 5,
+    "expert_order": [
+      "small",
+      "medium",
+      "ts",
+      "tm",
+      "large"
+    ],
+    "node_expert_names": [
+      "small",
+      "medium",
+      "ts",
+      "tm",
+      "large",
+      "small",
+      "medium",
+      "ts",
+      "tm",
+      "large"
+    ],
+    "node_expert_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "same_expert_pairs": [
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        9
+      ]
+    ],
+    "P_MIN_W": 0.05,
+    "P_MAX_W": 0.2,
+    "P_REF_W": 0.1,
+    "B_MIN_HZ": 2000000.0,
+    "B_MAX_HZ": 10000000.0,
+    "B_REF_HZ": 5000000.0,
+    "reward": {
+      "config_name": "K10-A",
+      "alpha": 0.1,
+      "beta": 0.9,
+      "d_ref_ms": 400.0,
+      "gamma": 1.0,
+      "formula": "R_i=0.1*S_i+0.9*(1-L_i/400), L_i=D_i/T_i; zero-service failure G_i=0"
+    }
+  },
+  "models": {
+    "h2": {
+      "label": "DDPG-H2 B64-LR1e-4",
+      "group": "h2",
+      "algorithm": "ddpg",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H2-LR1e4",
+      "fixed_lr": 0.0001,
+      "batch_size": 64,
+      "reference_last500": {
+        "avg_reward": 0.7920117870061043,
+        "sr_pct": 54.800000000000004,
+        "success_avg_single_step_latency_ms": 71.73102261307639,
+        "sle_train": 0.45955564911807684
+      }
+    },
+    "ddpg_c": {
+      "label": "DDPG-C Expert-Shared Critic",
+      "group": "ddpg_c",
+      "algorithm": "ddpg_c",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_improve/runs/K12-Joint-DDPG-C-ExpertSharedCritic",
+      "fixed_lr": 0.0001,
+      "batch_size": 64,
+      "reference_last500": {
+        "avg_reward": 0.7803009842842971,
+        "sr_pct": 46.8,
+        "success_avg_single_step_latency_ms": 72.65023097286767,
+        "sle_train": 0.3914993067855704
+      }
+    },
+    "ddpg_d": {
+      "label": "DDPG-D Gradient Coordination",
+      "group": "ddpg_d",
+      "algorithm": "ddpg_d",
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_improve/runs/K12-Joint-DDPG-D-GradientCoordination",
+      "fixed_lr": 0.0001,
+      "batch_size": 64,
+      "reference_last500": {
+        "avg_reward": 0.18504578736654975,
+        "sr_pct": 49.8,
+        "success_avg_single_step_latency_ms": 335.8635621735927,
+        "sle_train": 0.12166487858448936
+      }
+    }
+  },
+  "checkpoints": [
+    500,
+    1000,
+    1500,
+    2000,
+    2500,
+    3000,
+    3500,
+    4000,
+    4500,
+    5000,
+    5500,
+    6000
+  ],
+  "windows": {
+    "stages": {
+      "Stage1": [
+        1,
+        1000
+      ],
+      "Stage2": [
+        1001,
+        2000
+      ],
+      "Stage3": [
+        2001,
+        3000
+      ],
+      "Stage4": [
+        3001,
+        4000
+      ],
+      "Stage5": [
+        4001,
+        5000
+      ],
+      "Stage6": [
+        5001,
+        6000
+      ]
+    },
+    "last500": [
+      5501,
+      6000
+    ],
+    "last1000": [
+      5001,
+      6000
+    ]
+  },
+  "reference_runs": {
+    "h2_hyperparam": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_hyperparam",
+    "improve": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_improve",
+    "k12_joint_c": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_c",
+    "k12_joint_e": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_e",
+    "k12_joint_b_diagnostic": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_b_diagnostic"
+  },
+  "legacy_sources": {
+    "j_env.py": {
+      "source": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_hyperparam/scripts/j_env.py",
+      "sha256": "8fc980e0597a3104e2d640e257ae7ae6422c95dbc9d98628d6e205b55da336ea"
+    },
+    "j_action.py": {
+      "source": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_hyperparam/scripts/j_action.py",
+      "sha256": "3c3ee18abfd0f5b1416528c104bf070d778b3a4e32092831e8728169251000c9"
+    },
+    "j_nets.py": {
+      "source": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_improve/scripts/j_nets.py",
+      "sha256": "14a1987d47bfe8185ab5e76fdb251679c03f7b11a3e6f708916de629d95ec0ad"
+    },
+    "h2_trainer": {
+      "source": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_hyperparam/scripts/j_train.py",
+      "sha256": "8fbdea3ac78c8efb47c8cf01b5f7ea3c257db3c7f43ca70df879c8a04e3b8b7f"
+    },
+    "improve_improve": {
+      "source": "experiments/17_dual_objective_mec_association/stage17d/p9_k/k12_joint_ddpg_improve/scripts/j_improve.py",
+      "sha256": "6a6edd0c5db06aee1aef36d06a8d3a41c17d22b66601f41dd5790bd18d467d28"
+    }
+  },
+  "offline_scope": {
+    "retrain": false,
+    "resume_training": false,
+    "gradient_updates": false,
+    "dev300_c1": false,
+    "val_seen": false,
+    "val_unseen": false,
+    "test_closed_loop": false,
+    "modify_reward_state_action": false,
+    "modify_history": false,
+    "start_next_training": false
+  },
+  "statistics": {
+    "bootstrap_n": 1000,
+    "bootstrap_seed": 42,
+    "bootstrap_unit": "task_id",
+    "ci": 0.95,
+    "numerical_tol_ms": 0.0001,
+    "q_tie_tol": 1e-06,
+    "latency_tie_tol_ms": 1e-05
+  },
+  "compute": {
+    "gpu_plan": {
+      "diag12": "cpu_vectorized_stats (GPU0 optional)",
+      "diag3": "cuda:1",
+      "diag46": "cuda:2"
+    },
+    "expert_batch": 256,
+    "actor_batch": 1024,
+    "critic_batch": 512,
+    "replay_union_cache": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_h2_diagnostic/cache"
+  },
+  "reporting": {
+    "interval_sec": 1800,
+    "watchdog_interval_sec": 300,
+    "stuck_minutes": 45
+  },
+  "diagnostics": [
+    "D1_same_expert_min_latency",
+    "D2_same_expert_regret",
+    "D3_critic_q_ranking",
+    "D4_cross_expert_action_equivalence",
+    "D5_counterfactual_transition_feasibility",
+    "D6_ddpg_d_collapse"
+  ]
+}

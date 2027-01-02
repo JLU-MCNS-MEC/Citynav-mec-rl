@@ -1,0 +1,291 @@
+{
+  "time": "2027-01-02 10:02:57",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "head": "684a8bc8aa770a97d785aff545e84b0fe53b7076",
+  "h2_config_ok": true,
+  "reference_stats": {
+    "h2": {
+      "recomputed": {
+        "n": 500,
+        "n_success": 274,
+        "avg_reward": 0.7920117870061043,
+        "sr_pct": 54.800000000000004,
+        "success_avg_single_step_latency_ms": 71.73102261307639,
+        "sle_train": 0.45955564911807684
+      },
+      "ok": true
+    },
+    "ddpg_c": {
+      "recomputed": {
+        "n": 500,
+        "n_success": 234,
+        "avg_reward": 0.7803009842842971,
+        "sr_pct": 46.800000000000004,
+        "success_avg_single_step_latency_ms": 72.65023097286767,
+        "sle_train": 0.3914993067855704
+      },
+      "ok": true
+    },
+    "ddpg_d": {
+      "recomputed": {
+        "n": 500,
+        "n_success": 249,
+        "avg_reward": 0.18504578736654975,
+        "sr_pct": 49.8,
+        "success_avg_single_step_latency_ms": 335.8635621735927,
+        "sle_train": 0.12166487858448936
+      },
+      "ok": true
+    }
+  },
+  "checkpoint_rows": 57,
+  "data_availability": {
+    "h2": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_hyperparam/runs/K12-Joint-DDPG-H2-LR1e4",
+      "history_rows": 6000,
+      "history_episode_range": [
+        1,
+        6000
+      ],
+      "steps_rows": 412435,
+      "steps_unique_episodes": 6000,
+      "steps_episode_range": [
+        1,
+        6000
+      ],
+      "steps_last500": 33762,
+      "steps_exploration_flag_true": 149937,
+      "steps_exploration_fraction": 0.36354092159976725,
+      "steps_per_stage": {
+        "1": 66559,
+        "2": 68488,
+        "3": 69743,
+        "4": 68448,
+        "5": 71457,
+        "6": 67740
+      },
+      "offline_states_rows": 214,
+      "offline_states_episodes": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "replay_capacity_saved_last_ckpt": null,
+      "has_reward_nav_lat_in_replay": false
+    },
+    "ddpg_c": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_improve/runs/K12-Joint-DDPG-C-ExpertSharedCritic",
+      "history_rows": 6000,
+      "history_episode_range": [
+        1,
+        6000
+      ],
+      "steps_rows": 425120,
+      "steps_unique_episodes": 6000,
+      "steps_episode_range": [
+        1,
+        6000
+      ],
+      "steps_last500": 35941,
+      "steps_exploration_flag_true": 152177,
+      "steps_exploration_fraction": 0.3579624576590139,
+      "steps_per_stage": {
+        "1": 67433,
+        "2": 69181,
+        "3": 70232,
+        "4": 73428,
+        "5": 74365,
+        "6": 70481
+      },
+      "offline_states_rows": 214,
+      "offline_states_episodes": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "replay_capacity_saved_last_ckpt": null,
+      "has_reward_nav_lat_in_replay": true
+    },
+    "ddpg_d": {
+      "run_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_improve/runs/K12-Joint-DDPG-D-GradientCoordination",
+      "history_rows": 6000,
+      "history_episode_range": [
+        1,
+        6000
+      ],
+      "steps_rows": 454792,
+      "steps_unique_episodes": 6000,
+      "steps_episode_range": [
+        1,
+        6000
+      ],
+      "steps_last500": 40079,
+      "steps_exploration_flag_true": 158466,
+      "steps_exploration_fraction": 0.34843620820067195,
+      "steps_per_stage": {
+        "1": 68364,
+        "2": 72917,
+        "3": 74495,
+        "4": 78731,
+        "5": 79803,
+        "6": 80482
+      },
+      "offline_states_rows": 216,
+      "offline_states_episodes": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000
+      ],
+      "replay_capacity_saved_last_ckpt": null,
+      "has_reward_nav_lat_in_replay": true
+    }
+  },
+  "caches": {
+    "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_h2_diagnostic/cache/ddpg_c_last500_5501_6000": {
+      "group": "ddpg_c",
+      "scope": "last500",
+      "n_transitions": 35941,
+      "n_episodes": 500,
+      "episode_range": [
+        5501,
+        6000
+      ],
+      "n_duplicate_transitions_from_checkpoints": 0,
+      "duplicate_consistency": {
+        "s_max_abs_diff": 0.0,
+        "a_max_abs_diff": 0.0,
+        "r_max_abs_diff": 0.0,
+        "n_checked": 0
+      },
+      "files": {
+        "replay_fields.npz": {
+          "size_bytes": 1558901,
+          "sha256": "816aa23e76db72fe4b34ad37f2ab2ce2110014d6a85df9e4f2ebff367c608e64"
+        },
+        "s.npy": {
+          "size_bytes": 22858604,
+          "sha256": "54449cc56794499cd2c31b57ab4554a0194310a520ba424edb60f8705e2999ad"
+        },
+        "s2.npy": {
+          "size_bytes": 22858604,
+          "sha256": "975e7eebf27f11fd65f50a2ceea1de4ce9b0f6f837cb3bb9619cc988565006d6"
+        },
+        "steps_meta.npz": {
+          "size_bytes": 2693091,
+          "sha256": "c05ea6f416947a8a4285a8cb2c799688c95a8cfed13c40dbcfd9aa6e14f98722"
+        },
+        "steps_strings.jsonl.gz": {
+          "size_bytes": 105133,
+          "sha256": "8a452528d6390581f1b09ef1057cebb2de7bdd1b1bbe2c73050cc08243e9dc01"
+        }
+      }
+    },
+    "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_h2_diagnostic/cache/ddpg_d_last500_5501_6000": {
+      "group": "ddpg_d",
+      "scope": "last500",
+      "n_transitions": 40079,
+      "n_episodes": 500,
+      "episode_range": [
+        5501,
+        6000
+      ],
+      "n_duplicate_transitions_from_checkpoints": 0,
+      "duplicate_consistency": {
+        "s_max_abs_diff": 0.0,
+        "a_max_abs_diff": 0.0,
+        "r_max_abs_diff": 0.0,
+        "n_checked": 0
+      },
+      "files": {
+        "replay_fields.npz": {
+          "size_bytes": 1839152,
+          "sha256": "e9bcca59472e2325d0897feac8fcc14b297c884ecc8ca13e74468223e9c3382d"
+        },
+        "s.npy": {
+          "size_bytes": 25490372,
+          "sha256": "4d1a71b949e591737046d021bdfb9f718f13eb85c2c126fad2308339b7115e63"
+        },
+        "s2.npy": {
+          "size_bytes": 25490372,
+          "sha256": "4bb48377cf5f866e597ccc6df62fc76c0b711d7b664ee30ae5331cc793f7982c"
+        },
+        "steps_meta.npz": {
+          "size_bytes": 2677287,
+          "sha256": "5deb2be89deea364cd91e6071aeea3453ba0dfa6574a384bfaef41c36fa47526"
+        },
+        "steps_strings.jsonl.gz": {
+          "size_bytes": 114876,
+          "sha256": "82b0b7497257fe943523ec0f73e8f0be87a33d75c6289f73399e6560ed43afcf"
+        }
+      }
+    },
+    "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_h2_diagnostic/cache/h2_full": {
+      "group": "h2",
+      "scope": "full",
+      "n_transitions": 412435,
+      "n_episodes": 6000,
+      "episode_range": [
+        1,
+        6000
+      ],
+      "n_duplicate_transitions_from_checkpoints": 170676,
+      "duplicate_consistency": {
+        "s_max_abs_diff": 0.0,
+        "a_max_abs_diff": 0.0,
+        "r_max_abs_diff": 0.0,
+        "n_checked": 170676
+      },
+      "files": {
+        "replay_fields.npz": {
+          "size_bytes": 20225007,
+          "sha256": "30f0f6b594941da7a2868a9f05fed77b42590c1bfe70b8a85dee5e521f109a14"
+        },
+        "s.npy": {
+          "size_bytes": 262308788,
+          "sha256": "892cc592dd8cb307ad57ddd5adb3760bd595c5a0e847db292b60fc63a9649c0d"
+        },
+        "s2.npy": {
+          "size_bytes": 262308788,
+          "sha256": "200a860ebb97ccc1623d5f4aa88ada4d02c0fe70911c284a44d9ddf665e4e453"
+        },
+        "steps_meta.npz": {
+          "size_bytes": 36440975,
+          "sha256": "2ed8dea397274aeddf7cd092b765de543b9ea39041c68791e877b8e62f906261"
+        },
+        "steps_strings.jsonl.gz": {
+          "size_bytes": 1287370,
+          "sha256": "2fecac0b1ef0a28955a55079efa562c16299c5b8b2966aee410352090ce14cd3"
+        }
+      }
+    }
+  },
+  "expert_pool_sha_ok": true,
+  "elapsed": 138.2460699081421
+}

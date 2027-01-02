@@ -1,0 +1,61 @@
+{
+  "time": "2027-01-02 10:05:12",
+  "checks": {
+    "vec_vs_scalar_physics_max_abs_diff": {
+      "service_latency_ms": 0.0,
+      "uplink_latency_ms": 0.0,
+      "mec_inference_latency_ms": 0.0,
+      "channel_gain_linear": 0.0,
+      "total_service_energy_j": 0.0,
+      "transmission_energy_j": 0.0
+    },
+    "vec_vs_scalar_physics_pass": true,
+    "h2_last500_selected_latency_recompute_max_abs_error_ms": 1.3227455610831385e-05,
+    "h2_last500_selected_latency_recompute_mean_abs_error_ms": 9.263736416462662e-07,
+    "h2_state_physics_pass": true,
+    "c_last500_recompute_vs_historical_step_diag": {
+      "n": 35941,
+      "hit_mismatch": 0,
+      "hit_mismatch_numerical_tie_only": 0,
+      "hit_mismatch_substantive": 0,
+      "hit_micro_recomputed": 0.8084082245903008,
+      "hit_micro_historical": 0.8084082245903008,
+      "regret_micro_recomputed": 5.96744609505744,
+      "regret_micro_historical": 5.967446100090689,
+      "hit_ge2_micro_recomputed": 0.8068226448970431,
+      "regret_ge2_micro_recomputed": 6.016831624935742
+    },
+    "c_last500_macro_episode_mean": {
+      "hit_all": 0.8401278871048228,
+      "hit_ge2": 0.8393835581736577,
+      "regret_all_ms": 4.819896732605587,
+      "regret_ge2_ms": 4.844277385733602,
+      "historical_report_reference": {
+        "hit_all": 0.8401,
+        "hit_ge2": 0.8394,
+        "regret_all_ms": 4.82,
+        "regret_ge2_ms": 4.844
+      },
+      "note": "Existing DDPG-C report value is episode-macro average; micro step-weighted value differs because long episodes carry more service steps."
+    },
+    "h2_last500_A_micro": {
+      "n": 33762,
+      "hit_all": 0.8620638587761389,
+      "hit_ge2": 0.8608937212497759,
+      "regret_all_ms": 4.19857251938684,
+      "regret_ge2_ms": 4.234189778348124,
+      "n_eff1_fraction": 0.008411823944079142,
+      "random_hit_prob_mean": 0.5042059119720396
+    },
+    "cache_duplicate_consistency": {
+      "n_duplicates": 170676,
+      "consistency": {
+        "s_max_abs_diff": 0.0,
+        "a_max_abs_diff": 0.0,
+        "r_max_abs_diff": 0.0,
+        "n_checked": 170676
+      }
+    },
+    "all_passed": true
+  }
+}

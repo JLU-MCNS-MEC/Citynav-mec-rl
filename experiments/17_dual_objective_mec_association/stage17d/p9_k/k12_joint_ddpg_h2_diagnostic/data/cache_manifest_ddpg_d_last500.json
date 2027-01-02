@@ -1,0 +1,59 @@
+{
+  "time": "2027-01-02 09:55:18",
+  "group": "ddpg_d",
+  "scope": "last500",
+  "n_transitions": 40079,
+  "n_episodes": 500,
+  "episode_range": [
+    5501,
+    6000
+  ],
+  "n_duplicate_transitions_from_checkpoints": 0,
+  "duplicate_consistency": {
+    "s_max_abs_diff": 0.0,
+    "a_max_abs_diff": 0.0,
+    "r_max_abs_diff": 0.0,
+    "n_checked": 0
+  },
+  "checkpoint_mapping": [
+    {
+      "file": "stage_6000.pt",
+      "n_replay": 50000,
+      "ptr": 4792,
+      "n_segments": 631,
+      "n_full_segments": 630,
+      "first_truncated": 1,
+      "ep_start": 5371,
+      "ep_end": 6000,
+      "episode_ckpt": 6000,
+      "assigned_new": 40079,
+      "duplicates": 0,
+      "out_of_scope": 9901
+    }
+  ],
+  "cache_dir": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_h2_diagnostic/cache/ddpg_d_last500_5501_6000",
+  "files": {
+    "replay_fields.npz": {
+      "size_bytes": 1839152,
+      "sha256": "e9bcca59472e2325d0897feac8fcc14b297c884ecc8ca13e74468223e9c3382d"
+    },
+    "s.npy": {
+      "size_bytes": 25490372,
+      "sha256": "4d1a71b949e591737046d021bdfb9f718f13eb85c2c126fad2308339b7115e63"
+    },
+    "s2.npy": {
+      "size_bytes": 25490372,
+      "sha256": "4bb48377cf5f866e597ccc6df62fc76c0b711d7b664ee30ae5331cc793f7982c"
+    },
+    "steps_meta.npz": {
+      "size_bytes": 2677287,
+      "sha256": "5deb2be89deea364cd91e6071aeea3453ba0dfa6574a384bfaef41c36fa47526"
+    },
+    "steps_strings.jsonl.gz": {
+      "size_bytes": 114876,
+      "sha256": "82b0b7497257fe943523ec0f73e8f0be87a33d75c6289f73399e6560ed43afcf"
+    }
+  },
+  "full_union_complete": false,
+  "note": "State/action/next-state/bounds reconstructed read-only from historical checkpoint replay buffers; mapped to (episode,step) by chronological replay segmentation and 100% signature match against historical steps.jsonl.gz (selected_mec, remaining_energy_before, P, B, step count). No historical file modified."
+}
