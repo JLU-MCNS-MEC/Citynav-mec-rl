@@ -1,0 +1,90 @@
+{
+  "time": "2027-01-02 10:48:51",
+  "experiment": "K12-Joint-DDPG-H2-Diagnostic",
+  "status": "final_passed_remote_verified",
+  "n_pass": 14,
+  "n_failed": 0,
+  "n_total": 14,
+  "scope": "strictly offline diagnostic; no retraining/resume/gradient update/Dev-300 C1/Val-Seen/Val-Unseen/Test closed-loop; no reward/state/action/history modification; no automatic next-stage training",
+  "branch": "exp/citynav-mec-fixed50m-topdown",
+  "final_report": "K12_JOINT_DDPG_H2_DIAGNOSTIC_FINAL_REPORT.md",
+  "figures_manifest": "plots/figures_manifest.json",
+  "diagnostics_files": [
+    "d1_same_expert_selection.json",
+    "d2_same_expert_regret.json",
+    "d3_critic_q_ranking.json",
+    "d4_cross_expert_actions.json",
+    "d5_counterfactual.json",
+    "d6_ddpg_d_collapse.json"
+  ],
+  "data": {
+    "h2_full_transitions": 412435,
+    "h2_episodes": 6000,
+    "ddpg_c_last500_states": 35941,
+    "ddpg_d_last500_states": 40079,
+    "d4_d5_reconstructed_episodes": 36,
+    "d4_d5_reconstructed_states": 2160,
+    "d5_A": 280,
+    "d5_B": 400213,
+    "d5_C": 0,
+    "d5_D": 11942
+  },
+  "core_metrics": {
+    "h2_last500_actual_hit_ge2_micro": 0.8608937212497759,
+    "h2_last500_actual_regret_ge2_ms_micro": 4.234189778348124,
+    "c_last500_actual_hit_ge2_micro": 0.8068226448970431,
+    "c_last500_actual_regret_micro_ms": 5.967446100090689,
+    "h2_det_ep6000_hit_ge2": 0.8848043268903394,
+    "h2_critic_ep6000_online_agreement": 0.5798166100077682,
+    "h2_actor_critic_ep6000_P_ActorQ_ge2": 0.5524883510539986,
+    "h2_offline_latency_reduction_ms": 3.3379449173482953,
+    "h2_offline_reward_delta": 0.00865979316687352,
+    "ddpg_d_earliest_collapsed_checkpoint": 500
+  },
+  "stages": {
+    "Stage0_h2_diagnostic_audit": {
+      "commit": "8b557af8527caf05695989a73680c7d84aa58115",
+      "remote_verified": true,
+      "tree_match": true,
+      "time": "2027-01-02 10:07:24"
+    },
+    "Stage1": {
+      "commit": "97abaa61c36f505fba5597980d7058df2b1dc01a",
+      "remote_verified": true,
+      "tree_match": true,
+      "time": "2027-01-02 10:43:32"
+    },
+    "Stage2": {
+      "commit": "b99dcc467eaa8592e6398d47bc8c11726fef5947",
+      "remote_verified": true,
+      "tree_match": true,
+      "time": "2027-01-02 10:44:19"
+    },
+    "Stage3": {
+      "commit": "c6bcd752b22ee9b06fb3353919b80865181cd8e1",
+      "remote_verified": true,
+      "tree_match": true,
+      "time": "2027-01-02 10:45:16"
+    },
+    "Stage4": {
+      "commit": "1669112c24e846847c15050c3856b29c372a700f",
+      "remote_verified": true,
+      "tree_match": true,
+      "time": "2027-01-02 10:45:53"
+    },
+    "Stage5": {
+      "commit": "930aa5e6ddbc9d63e229a681a0a95e865cddf12a",
+      "remote_verified": true,
+      "tree_match": true,
+      "time": "2027-01-02 10:48:27"
+    }
+  },
+  "github_verify": "final_status/GITHUB_VERIFY.json",
+  "acceptance_checklist": "final_status/acceptance_checklist.json",
+  "checkpoint_manifest": "final_status/checkpoint_manifest.json",
+  "services_cleaned": "final_status/SERVICES_CLEANED.json",
+  "large_data_server_root": "/data/citynav_mec/runs/p9_k/k12_joint_ddpg_h2_diagnostic",
+  "reproduce": "REPRODUCE.md",
+  "progress_log": "reports/PROGRESS_LOG.md",
+  "recovery_log": "RECOVERY_LOG.md"
+}

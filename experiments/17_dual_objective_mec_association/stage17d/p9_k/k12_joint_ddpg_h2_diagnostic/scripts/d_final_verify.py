@@ -46,9 +46,10 @@ def main():
         {"offline_scope": os_scope, "legacy_sources": legacy_detail})
     # 2 stage0 audit
     s0files = ["DATA_AVAILABILITY.md", "STATE_SOURCE_MANIFEST.json", "CHECKPOINT_MANIFEST.csv", "ENV_AND_REWARD_AUDIT.md", "MATH_DEFINITIONS.md", "validation_physics.json", "audit_summary.json", "config_and_provenance_audit.json"]
+    val_all = bool(val.get("all_passed") or (val.get("checks") or {}).get("all_passed"))
     add("Stage0配置/数据/状态源/checkpoint/环境奖励/数学定义审计与物理校验全部通过",
-        all(nonempty(dc.AUDIT / f) for f in s0files) and bool(val.get("all_passed")) and bool(audit.get("h2_config_ok")) and bool(audit.get("expert_pool_sha_ok")) and all(v.get("ok") for v in audit.get("reference_stats", {}).values()),
-        {"audit_files": {f: nonempty(dc.AUDIT / f) for f in s0files}, "validation_all_passed": val.get("all_passed"), "h2_config_ok": audit.get("h2_config_ok"), "expert_pool_sha_ok": audit.get("expert_pool_sha_ok"), "n_checkpoint_rows": audit.get("checkpoint_rows")})
+        all(nonempty(dc.AUDIT / f) for f in s0files) and val_all and bool(audit.get("h2_config_ok")) and bool(audit.get("expert_pool_sha_ok")) and all(v.get("ok") for v in audit.get("reference_stats", {}).values()),
+        {"audit_files": {f: nonempty(dc.AUDIT / f) for f in s0files}, "validation_all_passed": val_all, "h2_config_ok": audit.get("h2_config_ok"), "expert_pool_sha_ok": audit.get("expert_pool_sha_ok"), "n_checkpoint_rows": audit.get("checkpoint_rows")})
     # 3 D1/D2 + C compare
     d1 = D1.get("D1", {}); d2 = D2.get("D2", {}); c_l5 = D1.get("C_A_last500", {}).get("last500_historical_step_diag", {})
     add("诊断1/2：H2同专家最低时延选择与时延遗憾（全量412435状态/6000episodes + last500/last1000 + 分专家/节点/阶段/差距/探索/成功失败）+ DDPG-C统一口径对比",
