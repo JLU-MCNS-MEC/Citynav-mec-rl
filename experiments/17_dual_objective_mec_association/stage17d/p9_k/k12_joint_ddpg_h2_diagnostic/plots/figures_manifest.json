@@ -1,0 +1,110 @@
+{
+  "time": "2027-01-02 10:37:42",
+  "experiment": "K12-Joint-DDPG-H2-Diagnostic",
+  "figures": [
+    {
+      "figure": "Figure 1",
+      "stem": "fig1_h2_same_expert_selection",
+      "png": "plots/fig1_h2_same_expert_selection.png",
+      "pdf": "plots/fig1_h2_same_expert_selection.pdf",
+      "source_csv": [
+        "plots/source/fig1_h2_same_expert_selection_source.csv"
+      ],
+      "source_script": "plots/source/fig1_h2_same_expert_selection_source.py",
+      "dpi": 320,
+      "note": "Actual curve uses episode-macro of preceding-500-episode historical actions on own states; deterministic/Critic curves evaluate on common full frozen H2 state set (412,435 states). 3 protocols not mixed per point."
+    },
+    {
+      "figure": "Figure 2",
+      "stem": "fig2_h2_vs_ddpg_c",
+      "png": "plots/fig2_h2_vs_ddpg_c.png",
+      "pdf": "plots/fig2_h2_vs_ddpg_c.pdf",
+      "source_csv": [
+        "plots/source/fig2_h2_vs_ddpg_c_source.csv"
+      ],
+      "source_script": "plots/source/fig2_h2_vs_ddpg_c_source.py",
+      "dpi": 320,
+      "note": "Deterministic curves on common frozen H2 states; dashed historical actual last500 macro-episode is own-trajectory protocol A and not mixed into deterministic points."
+    },
+    {
+      "figure": "Figure 3",
+      "stem": "fig3_h2_critic_q_ranking",
+      "png": "plots/fig3_h2_critic_q_ranking.png",
+      "pdf": "plots/fig3_h2_critic_q_ranking.pdf",
+      "source_csv": [
+        "plots/source/fig3_critic_q_ranking_source.csv",
+        "plots/source/fig3d_q_latency_scatter_source.csv.gz"
+      ],
+      "source_script": "plots/source/fig3_h2_critic_q_ranking_source.py",
+      "dpi": 320,
+      "note": "Source for (d): full last500 checkpoint6000 candidate pairs (CSV.GZ)."
+    },
+    {
+      "figure": "Figure 4",
+      "stem": "fig4_same_expert_regret_space",
+      "png": "plots/fig4_same_expert_regret_space.png",
+      "pdf": "plots/fig4_same_expert_regret_space.pdf",
+      "source_csv": [
+        "plots/source/fig4_same_expert_regret_space_source.csv"
+      ],
+      "source_script": "plots/source/fig4_same_expert_regret_space_source.py",
+      "dpi": 320,
+      "note": "Offline task-level reference uses same historical trajectories/success/T; not closed-loop gain."
+    },
+    {
+      "figure": "Figure 5",
+      "stem": "fig5_cross_expert_action_equivalence",
+      "png": "plots/fig5_cross_expert_action_equivalence.png",
+      "pdf": "plots/fig5_cross_expert_action_equivalence.pdf",
+      "source_csv": [
+        "plots/source/fig5_cross_expert_action_source.csv"
+      ],
+      "source_script": "plots/source/fig5_cross_expert_action_equivalence_source.py",
+      "dpi": 320,
+      "note": "True expert actions obtained by frozen expert forward on reconstructed historical percepts; cannot be used online without oracle leakage. Same-action candidate set is a superset of same-expert pair set (same-expert two nodes always share expert nav action), so regret_action uses a lower min over a larger set and is mathematically >= regret_expert; the difference is additional headroom, not worse policy."
+    },
+    {
+      "figure": "Figure 6",
+      "stem": "fig6_counterfactual_feasibility",
+      "png": "plots/fig6_counterfactual_feasibility.png",
+      "pdf": "plots/fig6_counterfactual_feasibility.pdf",
+      "source_csv": [
+        "plots/source/fig6_counterfactual_feasibility_source.csv"
+      ],
+      "source_script": "plots/source/fig6_counterfactual_feasibility_source.py",
+      "dpi": 320,
+      "note": "Offline feasibility only; full next state not reconstructable from 159-d state alone; do not copy original s_{t+1} for replay. Panel (d) zero errors plotted at 1e-18 floor on log scale and labeled 0."
+    },
+    {
+      "figure": "Figure 7",
+      "stem": "fig7_ddpg_d_collapse_diagnosis",
+      "png": "plots/fig7_ddpg_d_collapse_diagnosis.png",
+      "pdf": "plots/fig7_ddpg_d_collapse_diagnosis.pdf",
+      "source_csv": [
+        "plots/source/fig7_ddpg_d_collapse_source.csv"
+      ],
+      "source_script": "plots/source/fig7_ddpg_d_collapse_diagnosis_source.py",
+      "dpi": 320,
+      "note": "Deterministic actor evaluation on common frozen H2 state set; actual training concentration from historical logged actions; Critic sensitivity scan fixed state/MEC P/B grid."
+    },
+    {
+      "figure": "Figure 8",
+      "stem": "fig8_h2_potential_gain",
+      "png": "plots/fig8_h2_potential_gain.png",
+      "pdf": "plots/fig8_h2_potential_gain.pdf",
+      "source_csv": [
+        "plots/source/fig8_h2_potential_gain_source.csv"
+      ],
+      "source_script": "plots/source/fig8_h2_potential_gain_source.py",
+      "dpi": 320,
+      "note": "All bars are offline counterfactual estimates, not closed-loop gains; subset n=36 reconstructed historical episodes for same-action; full last500 same-expert values shown in note."
+    }
+  ],
+  "dpi": 320,
+  "colors": {
+    "h2": "#1F4E79",
+    "ddpg_c": "#2E7D32",
+    "ddpg_d": "#C62828"
+  },
+  "note": "All figures use real diagnostic data; no fabricated/simulated filling; PNG 320dpi + PDF + source CSV + reproducible Python script."
+}

@@ -259,15 +259,23 @@ def bootstrap_ci(values, groups=None, n_boot=None, seed=None, stat=np.mean, alph
     point = float(stat(vals))
     if groups is not None:
         g = np.asarray(groups)[ok]
-        uniq = np.unique(g)
-        # group index -> indices
-        buckets = {u: np.flatnonzero(g == u) for u in uniq}
-        boots = []
-        K = len(uniq)
-        for _ in range(nb):
-            pick = rng.integers(0, K, size=K)
-            idx = np.concatenate([buckets[uniq[k]] for k in pick])
-            boots.append(float(stat(vals[idx])))
+        uniq, inv = np.unique(g, return_inverse=True)
+        if getattr(stat, "__name__", "") == "mean":
+            # exact task-cluster bootstrap for micro mean via cluster sums/counts
+            sums = np.bincount(inv, weights=vals)
+            cnts = np.bincount(inv).astype(np.float64)
+            K = len(uniq)
+            picks = rng.integers(0, K, size=(nb, K))
+            bsum = sums[picks].sum(axis=1); bcnt = cnts[picks].sum(axis=1)
+            boots = (bsum / np.maximum(bcnt, 1)).tolist()
+        else:
+            buckets = {u: np.flatnonzero(g == u) for u in uniq}
+            boots = []
+            K = len(uniq)
+            for _ in range(nb):
+                pick = rng.integers(0, K, size=K)
+                idx = np.concatenate([buckets[uniq[k]] for k in pick])
+                boots.append(float(stat(vals[idx])))
     else:
         boots = []
         n = len(vals)
